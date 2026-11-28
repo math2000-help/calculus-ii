@@ -1,0 +1,604 @@
+\documentclass[11pt]{article}
+\usepackage[notes]{calc}
+\calcmodule{9}{3}{Separable Differential Equations}
+\calcxdoc{8.1}
+\calcxdoc{8.5}
+\calcxdoc{8.9}
+\calcxdoc{9.1}
+\calcxdoc{9.2}
+\calcxapp
+
+\begin{document}
+
+\section{Separable Differential Equations}
+
+\begin{guide}
+Section~9.2 gave us a picture of every solution of $y'=F(t,y)$ (the direction field) and a way to compute one solution approximately (Euler's method). Neither gives a \emph{formula}. For one important class of equations a formula can be found with nothing more than the integration techniques of Chapter~8: the equations in which the right side is a product of a function of $t$ and a function of $y$. The idea is to move everything that involves $y$ to one side and everything that involves $t$ to the other, and integrate. Two warnings shape the whole section. First, we divide by a function of $y$, and a division can lose solutions: the constant solutions at the zeros of that function. Second, the formula we get may be implicit, and it may describe only part of a curve, so we must always ask on which interval the solution lives. We prove that the method works, exactly when the lost solutions are the only ones lost, how long a solution can live, and then solve the equations that model growth, cooling, draining and population.
+\end{guide}
+
+\textbf{By the end of this section you should be able to:}
+\begin{itemize}
+  \item recognize a separable equation and carry out separation of variables, giving the reason for each step;
+  \item find the equilibrium solutions, and decide whether the general solution contains them;
+  \item find the domain of a solution of an initial value problem, including branches and finite-time blow-up;
+  \item solve exponential growth and decay, Newton's law of cooling, Torricelli's law and the logistic equation, and compare with Euler's method;
+  \item prove the separation theorem, the equilibrium theorem and the formula for the logistic solution.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\subsection*{The separable form}
+
+\begin{defn}{Separable equation}{sepdef}
+A first-order differential equation is \emph{separable} if it can be written
+\[
+y'(t)=g(t)\,h(y),
+\]
+where $g$ depends only on $t$ and $h$ depends only on $y$. A number $b$ with $h(b)=0$ gives the constant solution $y(t)=b$ (its derivative is $0=g(t)h(b)$); these are the \emph{equilibrium solutions}, as in Section~9.2 (where $g=1$).
+\end{defn}
+
+The textbook writes the same equation in the form $G(y)\,y'=H(t)$, the form we reach after dividing by $h(y)$. The equations $y'=ty$, $y'=t+ty=t(1+y)$ (factor the right side!) and $y'=te^{t+y}=(te^t)e^y$ are separable. The equations $y'=t+y$, $y'=\sin(ty)$ and $y'=t^2+y^2$ are not, because the right side is a sum or a composition that does not factor.
+
+\begin{kc}{Separable or not}{kcsep}
+Which of these are separable? In each separable case give $g(t)$ and $h(y)$. (i) $y'=ty+t$, (ii) $y'=t+y^2$, (iii) $y'=te^{t+y}$.
+\end{kc}
+
+The method comes from the Chain Rule in reverse. Suppose $y$ solves $y'=g(t)h(y)$ and $h(y(t))\ne0$. Divide by $h(y(t))$: $\dfrac{y'(t)}{h(y(t))}=g(t)$. The left side is the derivative of $H(y(t))$ whenever $H'=1/h$, because $\dfrac{d}{dt}H(y(t))=H'(y(t))\,y'(t)$. So both sides are derivatives with respect to $t$, and integrating gives $H(y(t))=G(t)+C$, where $G'=g$. The theorem states this carefully, with the hypotheses that make every step legitimate, and also says on which interval the answer is valid.
+
+\begin{thm}{Separation of variables}{sep}
+Let $g$ be continuous on an interval $I$ and let $h$ be continuous on an interval $J$ with $h(y)\ne0$ for every $y$ in $J$. Fix $t_0\in I$ and $y_0\in J$, and put
+\[
+G(t)=\int_{t_0}^{t}g(s)\,ds\quad(t\in I),\qquad H(u)=\int_{y_0}^{u}\frac{ds}{h(s)}\quad(u\in J).
+\]
+\begin{enumerate}[label=(\alph*),nosep]
+  \item $H$ is differentiable with $H'=1/h$, it is strictly monotone, and so it maps $J$ one-to-one onto an interval $H(J)$; its inverse $H^{-1}$ is differentiable with $(H^{-1})'(v)=h(H^{-1}(v))$.
+  \item If $y$ is a solution of $y'=g(t)h(y)$ on an interval $I_0\subset I$ with all values in $J$, then there is a constant $C$ with $H(y(t))=G(t)+C$ for every $t\in I_0$.
+  \item Conversely, if $I_0\subset I$ is an interval and $G(t)+C\in H(J)$ for every $t\in I_0$, then $y(t)=H^{-1}(G(t)+C)$ is a solution on $I_0$ with values in $J$.
+  \item The initial value problem $y'=g(t)h(y)$, $y(t_0)=y_0$ has the solution $y=H^{-1}(G(t))$ on the largest interval $I_0\ni t_0$ with $G(t)\in H(J)$ for $t\in I_0$, and every solution with values in $J$ on an interval containing $t_0$ agrees with it there.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(a) Since $h$ is continuous and never zero on the interval $J$, the Intermediate Value Theorem shows that $h$ has one sign on $J$. So $1/h$ is continuous, the Fundamental Theorem of Calculus gives $H'=1/h$, and $H'$ has one sign: $H$ is strictly increasing or strictly decreasing, hence one-to-one, and its range $H(J)$ is an interval (Intermediate Value Theorem). The inverse of a differentiable function with nonzero derivative is differentiable (Calculus~I), and $(H^{-1})'(v)=1/H'(H^{-1}(v))=h(H^{-1}(v))$.
+(b) For $t\in I_0$ the Chain Rule and the equation give $\dfrac{d}{dt}H(y(t))=H'(y(t))\,y'(t)=\dfrac{g(t)h(y(t))}{h(y(t))}=g(t)=G'(t)$, where the division is allowed because $y(t)\in J$ and $h\ne0$ on $J$. So $H(y(t))-G(t)$ has derivative $0$ on the interval $I_0$, and a function with derivative $0$ on an interval is constant (Mean Value Theorem; Theorem~\ref{9.1-thm:anti}).
+(c) $t\mapsto G(t)+C$ is differentiable with derivative $g(t)$, and $H^{-1}$ is differentiable by (a), so by the Chain Rule $y'(t)=(H^{-1})'(G(t)+C)\,g(t)=h(y(t))\,g(t)$.
+(d) With $t=t_0$ we have $G(t_0)=0$ and $H(y_0)=0$, so the constant in (b) is $C=H(y(t_0))-G(t_0)=0$. Thus every solution $y$ with values in $J$ on an interval $I_1\ni t_0$ satisfies $H(y(t))=G(t)$, so $G(t)\in H(J)$ and $y(t)=H^{-1}(G(t))$ on $I_1$; in particular $I_1$ lies in the largest interval described. By (c) the function $H^{-1}\circ G$ is a solution on that interval.
+\end{proof}
+
+In practice we do not name $G$ and $H$: we write $\int\frac{dy}{h(y)}=\int g(t)\,dt$. This notation is shorthand for the equation $H(y(t))=G(t)+C$ of (b); the step ``$dy=y'(t)\,dt$'' on the left is the substitution $u=y(t)$ of Section~\ref{8.1-thm:subst}.
+
+\begin{proc}{Solving a separable equation}{sepproc}
+For $y'=g(t)h(y)$, with or without an initial condition $y(t_0)=y_0$:
+\begin{enumerate}[nosep]
+  \item Solve $h(y)=0$. Each root $b$ is an equilibrium solution $y=b$ (check by substitution). These are the solutions the division in step~2 would lose.
+  \item On an interval where $h\ne0$ divide by $h(y)$: $\dfrac{y'}{h(y)}=g(t)$.
+  \item Integrate both sides with respect to $t$; on the left use $u=y(t)$, $du=y'\,dt$: $\displaystyle\int\frac{dy}{h(y)}=\int g(t)\,dt$. Write \emph{one} constant.
+  \item Solve for $y$ if possible. Remove absolute values by the sign argument: $y$ is continuous and avoids the roots of $h$, so $y-b$ keeps one sign on an interval. If you cannot solve for $y$, leave the relation implicit.
+  \item Use $y(t_0)=y_0$ to find the constant.
+  \item \emph{Domain.} Keep the interval around $t_0$ on which the formula is defined, $h(y)\ne0$, and $y$ stays in the same strip between equilibria; this is Theorem~\ref{thm:sep}(d).
+  \item Check by substituting into the equation and the initial condition, and say whether each equilibrium is in the family.
+\end{enumerate}
+\end{proc}
+
+\begin{exmp}{The simplest case, with a solution that is not lost: $y'=2ty$}{e1}
+(a) Find all solutions of $y'=2ty$. (b) Solve $y'=2ty$, $y(1)=2$, and give its domain.
+
+\textbf{Solution.} (a) Here $g(t)=2t$ and $h(y)=y$. \emph{Step 1.} $h(y)=0$ at $y=0$, and $y=0$ is a solution: $0'=0=2t\cdot0$. \emph{Step 2.} On an interval where $y\ne0$, divide by $y$: $\dfrac{y'}{y}=2t$. \emph{Step 3.} Integrate both sides with respect to $t$ (the left side by the substitution $u=y(t)$, $du=y'\,dt$): $\displaystyle\int\frac{dy}{y}=\int2t\,dt$, so $\ln\lvert y\rvert=t^2+c_1$ (one constant $c_1$). \emph{Step 4.} Exponentiate: $\lvert y\rvert=e^{c_1}e^{t^2}$. A continuous function that never vanishes on an interval has one sign there (Intermediate Value Theorem), so $y=\pm e^{c_1}e^{t^2}$, with the sign fixed; renaming $\pm e^{c_1}$ as $C$ gives $y=Ce^{t^2}$ with $C\neq0$. \emph{Step 7.} The value $C=0$ gives $y=0$, the equilibrium found in Step~1, so the single formula $y=Ce^{t^2}$, $C\in\mathbb{R}$, contains every solution. It is defined for all $t$. Check: $y'=2tCe^{t^2}=2t\,y$.
+%@ e1-a | simplify(diff(c*exp(t**2),t) - 2*t*(c*exp(t**2))) == 0 and (c*exp(t**2)).subs(c,0) == 0 | Check: $y'=2tCe^{t^2}=2t\,y$.
+(b) The condition $y(1)=2$ gives $Ce^{1}=2$, so $C=2e^{-1}$ and $y=2e^{-1}e^{t^2}=2e^{t^2-1}$. The domain is $(-\infty,\infty)$. Check: $y'=2t\cdot2e^{t^2-1}=2t\,y$ and $y(1)=2e^0=2$.
+%@ e1-b | simplify(diff(2*exp(t**2-1),t) - 2*t*(2*exp(t**2-1))) == 0 and (2*exp(t**2-1)).subs(t,1) == 2 and simplify((2/E)*exp(t**2) - 2*exp(t**2-1)) == 0 | Check: $y'=2t\cdot2e^{t^2-1}=2t\,y$ and $y(1)=2e^0=2$.
+\begin{center}
+\begin{tikzpicture}[x=1.9cm,y=0.55cm]
+  \begin{scope}
+    \clip (-1.6,-6.5) rectangle (1.6,6.5);
+    \foreach \cc/\col in {-2/gray,-1/gray,1/gray,2/gray}{\draw[\col!80,domain=-1.6:1.6,samples=60,variable=\s] plot ({\s},{\cc*exp(\s*\s)});}
+    \draw[very thick,green!50!black] (-1.6,0) -- (1.6,0);
+    \draw[very thick,blue!70!black,domain=-1.6:1.6,samples=60,variable=\s] plot ({\s},{2*exp(\s*\s-1)});
+  \end{scope}
+  \draw[->] (-1.65,0) -- (1.7,0) node[right] {$t$};
+  \draw[->] (0,-6.6) -- (0,6.7) node[above] {$y$};
+  \fill (1,2) circle (1.6pt) node[above left,font=\small] {$(1,2)$};
+%@ g-e1-a | 2*exp(1**2-1) == 2 | \fill (1,2) circle (1.6pt) node[above left,font=\small] {$(1,2)$};
+  \fill (0,0.74) circle (1.6pt) node[below right,font=\small] {$(0,2/e)$};
+%@ g-e1-b | abs((2*exp(-1)).evalf(30)-Q(74,100)) < Q(1,100) | \fill (0,0.74) circle (1.6pt) node[below right,font=\small] {$(0,2/e)$};
+  \node[green!50!black,font=\small,anchor=south west] at (0.9,0.1) {$y=0$};
+\end{tikzpicture}
+\par\small\emph{Figure.} Solutions $y=Ce^{t^2}$ for $C=-2,-1,0,1,2$ (gray, green) and the solution with $y(1)=2$ (blue), which is $C=2/e$. The green line $y=0$ is the equilibrium and it \emph{is} a member of the family ($C=0$).
+\end{center}
+\end{exmp}
+
+\begin{exmp}{Branches and domains: $y'=te^{-y}$}{e2}
+Solve $y'=te^{-y}$ with (a) $y(0)=1$ and (b) $y(2)=0$, and give the domain of each solution.
+
+\textbf{Solution.} Here $g(t)=t$ and $h(y)=e^{-y}$, which is never $0$: there are no equilibrium solutions and nothing can be lost. Divide by $e^{-y}$, that is, multiply by $e^{y}$: $e^{y}y'=t$. Integrate both sides with respect to $t$, the left by $u=y(t)$: $\int e^{y}\,dy=\int t\,dt$, so $e^{y}=\dfrac{t^2}{2}+C$. To solve for $y$, take logarithms, which requires the right side to be positive: $y=\ln\left(\dfrac{t^2}2+C\right)$ wherever $\dfrac{t^2}2+C>0$. Check: $y'=\dfrac{t}{t^2/2+C}$ and $te^{-y}=\dfrac{t}{t^2/2+C}$.
+%@ e2-a | simplify(diff(log(t**2/2+c),t) - t*exp(-log(t**2/2+c))) == 0 | Check: $y'=\dfrac{t}{t^2/2+C}$ and $te^{-y}=\dfrac{t}{t^2/2+C}$.
+(a) $y(0)=1$: $1=\ln C$, so $C=e$ and $y=\ln\left(\dfrac{t^2}2+e\right)$. Since $\frac{t^2}2+e>0$ for every $t$, the domain is $(-\infty,\infty)$.
+%@ e2-b | (t**2/2+E).subs(t,3) > 0 and (t**2/2+E).subs(t,0) > 0 and log(0+E) == 1 | Since $\frac{t^2}2+e>0$ for every $t$, the domain is $(-\infty,\infty)$.
+(b) $y(2)=0$: $0=\ln(2+C)$, so $2+C=1$ and $C=-1$. Then $y=\ln\left(\dfrac{t^2}2-1\right)$, defined only where $\frac{t^2}2>1$, that is $t^2>2$: for $t<-\sqrt2$ or $t>\sqrt2$. These are two separate branches. The initial point $t=2$ is on the right branch, and a solution must be defined on an interval, so its domain is $(\sqrt2,\infty)$. As $t\to\sqrt2^{+}$ we have $y\to-\infty$, so the solution cannot be extended to the left of $\sqrt2$.
+%@ e2-c | limit(log(t**2/2-1),t,sqrt(2),'+') == -oo and abs(sqrt(2).evalf(30)-Q(1414,1000)) < Q(1,1000) and log(Q(2**2,2)-1) == 0 | the solution cannot be extended to the left of $\sqrt2$.
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=0.9cm]
+  \begin{scope}
+    \clip (-4.2,-3) rectangle (4.2,3.4);
+    \draw[very thick,blue!70!black,domain=-4:4,samples=80,variable=\s] plot ({\s},{ln(\s*\s/2+2.71828)});
+    \draw[very thick,red!70!black,domain=1.4143:4,samples=100,variable=\s] plot ({\s},{ln(\s*\s/2-1)});
+    \draw[thin,red!70!black,dashed,domain=-4:-1.4143,samples=100,variable=\s] plot ({\s},{ln(\s*\s/2-1)});
+    \draw[gray,dashed] (1.4142,-3) -- (1.4142,3.4);
+  \end{scope}
+  \draw[->] (-4.3,0) -- (4.4,0) node[right] {$t$};
+  \draw[->] (0,-3) -- (0,3.6) node[above] {$y$};
+  \fill (0,1) circle (1.6pt) node[above left,font=\small] {$(0,1)$};
+%@ g-e2-a | log(0**2/2+E) == 1 | \fill (0,1) circle (1.6pt) node[above left,font=\small] {$(0,1)$};
+  \fill (2,0) circle (1.6pt) node[below right,font=\small] {$(2,0)$};
+%@ g-e2-b | log(Q(2**2,2)-1) == 0 | \fill (2,0) circle (1.6pt) node[below right,font=\small] {$(2,0)$};
+  \node[gray,font=\small,anchor=north west] at (1.45,-2.0) {$t=\surd2$};
+  \node[blue!70!black,font=\small,anchor=west] at (2.6,2.4) {$C=e$};
+  \node[red!70!black,font=\small,anchor=west] at (2.6,0.9) {$C=-1$};
+\end{tikzpicture}
+\par\small\emph{Figure.} Blue: the solution with $y(0)=1$, defined on all of $\mathbb{R}$. Red: $y=\ln(t^2/2-1)$; only the solid right branch on $(\sqrt2,\infty)$ solves the problem with $y(2)=0$. The dashed left branch is a different solution (it solves the same equation).
+\end{center}
+\end{exmp}
+
+\begin{exmp}{A lost solution and a blow-up: $y'=ty^2$}{e3}
+(a) Find the solutions of $y'=ty^2$. Is $y=0$ in the family you found? (b) Solve the initial value problems $y(0)=1$, $y(0)=-1$ and $y(0)=0$, with domains.
+
+\textbf{Solution.} (a) Here $g(t)=t$ and $h(y)=y^2$. \emph{Step 1.} $h(y)=0$ at $y=0$, and $y=0$ is a solution: $0'=0=t\cdot0^2$. \emph{Step 2.} On an interval where $y\ne0$, divide by $y^2$: $\dfrac{y'}{y^2}=t$. \emph{Step 3.} Integrate, the left by $u=y(t)$: $\int y^{-2}\,dy=\int t\,dt$, so $-\dfrac1y=\dfrac{t^2}2+C_0$. \emph{Step 4.} Solve: $y=-\dfrac1{t^2/2+C_0}=\dfrac{2}{K-t^2}$, where we wrote $K=-2C_0$ (multiply top and bottom by $-2$). \emph{Step 7.} No value of $K$ makes $\dfrac2{K-t^2}$ equal to $0$, so $y=0$ is \emph{not} in the family: it is a lost solution. (It is a limit of members: $\frac2{K-t^2}\to0$ as $K\to\infty$ for each fixed $t$, but a limit of solutions is not a member.) Check: $y'=\dfrac{4t}{(K-t^2)^2}=t\left(\dfrac2{K-t^2}\right)^2$.
+%@ e3-a | simplify(diff(2/(a-t**2),t) - t*(2/(a-t**2))**2) == 0 and limit(2/(a-t**2),a,oo) == 0 | Check: $y'=\dfrac{4t}{(K-t^2)^2}=t\left(\dfrac2{K-t^2}\right)^2$.
+(b) $y(0)=1$: $\frac2K=1$, so $K=2$ and $y=\dfrac{2}{2-t^2}$. The denominator is $0$ at $t=\pm\sqrt2$, so the domain is the interval containing $0$, namely $(-\sqrt2,\sqrt2)$, and $y\to\infty$ as $t\to\pm\sqrt2$ from inside: the solution \emph{blows up at the finite times} $\pm\sqrt2\approx\pm1.414$, although the coefficients $t$ and $y^2$ are perfectly smooth.
+$y(0)=-1$: $\frac2K=-1$, so $K=-2$ and $y=\dfrac{2}{-2-t^2}=-\dfrac2{2+t^2}$, with domain $(-\infty,\infty)$ because $2+t^2>0$.
+$y(0)=0$: no $K$ works (this is the lost solution); the solution is $y=0$ on $(-\infty,\infty)$.
+%@ e3-b | 2/(2-0**2) == 1 and limit(2/(2-t**2),t,sqrt(2),'-') == oo and abs(sqrt(2).evalf(30)-Q(1414,1000)) < Q(1,1000) and 2/(-2-0**2) == -1 | namely $(-\sqrt2,\sqrt2)$, and $y\to\infty$ as $t\to\pm\sqrt2$ from inside:
+\begin{center}
+\begin{tikzpicture}[x=1.6cm,y=0.7cm]
+  \begin{scope}
+    \clip (-2.1,-3.6) rectangle (2.1,4.6);
+    \draw[very thick,blue!70!black,domain=-1.3:1.3,samples=80,variable=\s] plot ({\s},{2/(2-\s*\s)});
+    \draw[very thick,red!70!black,domain=-2.1:2.1,samples=80,variable=\s] plot ({\s},{-2/(2+\s*\s)});
+    \draw[thin,gray,domain=-2.1:2.1,samples=80,variable=\s] plot ({\s},{2/(1-\s*\s)});
+    \draw[very thick,green!50!black] (-2.1,0) -- (2.1,0);
+    \draw[gray,dashed] (1.4142,-3.6) -- (1.4142,4.6);
+    \draw[gray,dashed] (-1.4142,-3.6) -- (-1.4142,4.6);
+  \end{scope}
+  \draw[->] (-2.15,0) -- (2.2,0) node[right] {$t$};
+  \draw[->] (0,-3.7) -- (0,4.7) node[above] {$y$};
+  \fill (0,1) circle (1.6pt) node[above right,font=\small] {$(0,1)$};
+%@ g-e3-a | 2/(2-0**2) == 1 | \fill (0,1) circle (1.6pt) node[above right,font=\small] {$(0,1)$};
+  \fill (0,-1) circle (1.6pt) node[below right,font=\small] {$(0,-1)$};
+%@ g-e3-b | -2/(2+0**2) == -1 | \fill (0,-1) circle (1.6pt) node[below right,font=\small] {$(0,-1)$};
+  \node[gray,font=\small,anchor=north west] at (1.42,-1.4) {$t=\surd2$};
+  \node[gray,font=\small,anchor=north east] at (-1.42,-1.4) {$t=-\surd2$};
+\end{tikzpicture}
+\par\small\emph{Figure.} $y'=ty^2$. Blue: $y(0)=1$, which blows up at $t=\pm\sqrt2$ (dashed). Red: $y(0)=-1$, which lives for all $t$. Green: the lost solution $y=0$. Thin gray: another member of the family ($K=1$).
+\end{center}
+\end{exmp}
+
+\begin{think}{Where did $y=0$ go?}{thlost}
+In Example~\ref{ex:e1} the equilibrium $y=0$ is the member $C=0$ of the family, but in Example~\ref{ex:e3} it is in no member. Explain, from the form of the antiderivative of $1/h(y)$, why the two cases differ.
+\end{think}
+
+\subsection*{Implicit solutions and the domain}
+
+Sometimes the integrals can be done but the equation cannot be solved for $y$ in a pleasant way; sometimes the relation describes several functions at once. Then the solution is left \emph{implicit}, and the initial condition chooses the piece. The domain of that piece comes from three sources: where the formula is defined, where the differential equation itself is defined, and the requirement that the solution be differentiable on an interval.
+
+\begin{exmp}{An implicit solution whose curve is an ellipse: $y'=-\dfrac{t}{4y}$, $y(1)=1$}{e4}
+Solve the initial value problem, graph the solution, and find its domain.
+
+\textbf{Solution.} The right side is $g(t)h(y)$ with $g(t)=-t$ and $h(y)=\frac1{4y}$, defined for $y\ne0$ and never zero, so there are no equilibrium solutions. Multiply by $4y$ (allowed for $y\ne0$): $4y\,y'=-t$. Integrate both sides with respect to $t$, the left by $u=y(t)$: $\int4y\,dy=-\int t\,dt$, so $2y^2=-\dfrac{t^2}2+C$. Multiply by $2$ and write $K=2C$: $t^2+4y^2=K$. The initial condition $t=1$, $y=1$ gives $K=1+4=5$. The \emph{implicit solution} is $t^2+4y^2=5$, an ellipse with semi-axes $\sqrt5$ (along the $t$-axis) and $\frac{\sqrt5}2$ (along the $y$-axis).
+%@ e4-a | 1**2+4*1**2 == 5 and 0**2+4*(sqrt(5)/2)**2 == 5 and sqrt(5)**2+4*0**2 == 5 | semi-axes $\sqrt5$ (along the $t$-axis) and $\frac{\sqrt5}2$ (along the $y$-axis).
+The ellipse is not the graph of one function; it is two: $y=\pm\frac12\sqrt{5-t^2}$. Since $y(1)=1>0$, the solution is the upper half, $y=\dfrac12\sqrt{5-t^2}$. Check: $y'=\dfrac12\cdot\dfrac{-2t}{2\sqrt{5-t^2}}=-\dfrac{t}{2\sqrt{5-t^2}}$, and $-\dfrac{t}{4y}=-\dfrac{t}{2\sqrt{5-t^2}}$; also $y(1)=\frac12\sqrt4=1$.
+%@ e4-b | simplify(diff(sqrt(5-t**2)/2,t) + t/(4*(sqrt(5-t**2)/2))) == 0 and sqrt(5-1**2)/2 == 1 | and $-\dfrac{t}{4y}=-\dfrac{t}{2\sqrt{5-t^2}}$; also $y(1)=\frac12\sqrt4=1$.
+\emph{Domain.} The formula needs $5-t^2\ge0$. But the differential equation is undefined at $y=0$, which happens at $t=\pm\sqrt5\approx\pm2.236$, and $y'=-t/(4y)$ becomes infinite there (a vertical tangent), so a solution cannot be differentiable at those points. The domain is the open interval $(-\sqrt5,\sqrt5)$. The solution with $y(1)=-1$ is the lower half, $y=-\frac12\sqrt{5-t^2}$, with the same domain.
+\begin{center}
+\begin{tikzpicture}[x=1.5cm,y=1.5cm]
+  \draw[->] (-2.7,0) -- (2.8,0) node[right] {$t$};
+  \draw[->] (0,-1.5) -- (0,1.5) node[above] {$y$};
+  \draw[thick,blue!70!black,dashed,domain=180:360,samples=80,variable=\s] plot ({2.2361*cos(\s)},{1.1180*sin(\s)});
+  \draw[very thick,blue!70!black,domain=0:180,samples=80,variable=\s] plot ({2.2361*cos(\s)},{1.1180*sin(\s)});
+  \fill (1,1) circle (1.6pt) node[above right,font=\small] {$(1,1)$};
+%@ g-e4-a | 1**2+4*1**2 == 5 | \fill (1,1) circle (1.6pt) node[above right,font=\small] {$(1,1)$};
+  \fill (0,1.118) circle (1.6pt) node[above right,font=\small] {$(0,\surd5/2)$};
+%@ g-e4-b | abs((sqrt(5)/2).evalf(30)-Q(1118,1000)) < Q(1,1000) and 0**2+4*(sqrt(5)/2)**2 == 5 | \fill (0,1.118) circle (1.6pt) node[above right,font=\small] {$(0,\surd5/2)$};
+  \draw[fill=white] (2.2361,0) circle (2pt) node[below right,font=\small] {$\surd5$};
+%@ g-e4-c | abs(sqrt(5).evalf(30)-Q(22361,10000)) < Q(1,10000) and sqrt(5)**2+4*0**2 == 5 | \draw[fill=white] (2.2361,0) circle (2pt) node[below right,font=\small] {$\surd5$};
+  \draw[fill=white] (-2.2361,0) circle (2pt) node[below left,font=\small] {$-\surd5$};
+%@ g-e4-d | abs(sqrt(5).evalf(30)-Q(22361,10000)) < Q(1,10000) and (-sqrt(5))**2+4*0**2 == 5 | \draw[fill=white] (-2.2361,0) circle (2pt) node[below left,font=\small] {$-\surd5$};
+\end{tikzpicture}
+\par\small\emph{Figure.} The ellipse $t^2+4y^2=5$. The solid upper half is the solution with $y(1)=1$, with domain $(-\sqrt5,\sqrt5)$; the open circles at $t=\pm\sqrt5$ are not on the graph of the solution. The dashed lower half solves the problem with $y(1)=-1$.
+\end{center}
+\end{exmp}
+
+\subsection*{Lost solutions, equilibria and extra solutions}
+
+When we divide by $h(y)$ we may lose a solution; whether it is lost for good depends on how $h$ behaves at its zero. The next theorem says what can happen when $h$ is differentiable there, which covers every equation of the examples but one.
+
+\begin{thm}{Equilibrium solutions}{eq}
+Let $g$ be continuous on an interval $I$, let $h$ be continuous on an interval $J$, and let $b\in J$ satisfy $h(b)=0$, with $h$ differentiable at $b$.
+\begin{enumerate}[label=(\alph*),nosep]
+  \item The constant function $y=b$ is a solution of $y'=g(t)h(y)$ on $I$.
+  \item If $y$ is a solution on an interval $I_0\subset I$ with values in $J$, and $y(t_1)\ne b$ for \emph{one} $t_1\in I_0$, then $y(t)\ne b$ for \emph{every} $t\in I_0$.
+  \item Consequently a solution that equals $b$ at one point equals $b$ on its whole interval, and if $h$ is differentiable at all of its zeros in $J$, every solution is either an equilibrium solution or has all its values in one open interval between consecutive zeros of $h$, where it is given by Theorem~\ref{thm:sep}.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(a) $0=b'=g(t)h(b)$ because $h(b)=0$.
+(b) Suppose, to get a contradiction, that $y(s)=b$ for some $s\in I_0$. Assume first $s>t_1$ (the case $s<t_1$ is the same after replacing $y(t)$ by $y(-t)$, which solves an equation of the same form with $g(t)$ replaced by $-g(-t)$). The set $\{t\in[t_1,s]:y(t)=b\}$ is closed and nonempty, so it has a smallest element $s_1$; then $s_1>t_1$ and $y(t)\ne b$ on $[t_1,s_1)$. By the Intermediate Value Theorem $y-b$ keeps one sign on $[t_1,s_1)$; say $w=y-b>0$ there (if $w<0$ use $w=b-y$ and the same argument).
+Because $h$ is differentiable at $b$ and $h(b)=0$, there are $\rho>0$ and $M>0$ with $\lvert h(u)\rvert\le M\lvert u-b\rvert$ whenever $\lvert u-b\rvert\le\rho$ (the difference quotient $h(u)/(u-b)$ has a limit, so it is bounded near $b$). Because $y$ is continuous and $y(s_1)=b$, there is $\delta\in(0,s_1-t_1)$ with $\lvert y(t)-b\rvert\le\rho$ on $[s_1-\delta,s_1]$. Let $K=M\max_{[s_1-\delta,s_1]}\lvert g\rvert$ (a maximum exists because $g$ is continuous on a closed interval). On $[s_1-\delta,s_1)$ we have $w>0$ and $\lvert w'\rvert=\lvert g(t)h(y)\rvert\le K\,w$. Hence $(\ln w)'=w'/w\ge-K$, and integrating from $s_1-\delta$ to $t$ gives $\ln w(t)\ge\ln w(s_1-\delta)-K\delta$, that is $w(t)\ge w(s_1-\delta)e^{-K\delta}>0$ for all $t\in[s_1-\delta,s_1)$. Letting $t\to s_1$ and using continuity, $w(s_1)\ge w(s_1-\delta)e^{-K\delta}>0$, contradicting $w(s_1)=y(s_1)-b=0$.
+(c) If $y(t_2)=b$ for one $t_2$ and $y(t_1)\ne b$ for another, (b) would give $y\ne b$ at $t_2$. So $y\equiv b$. Now let $b_1,b_2,\dots$ be the zeros of $h$ in $J$. A solution that is not an equilibrium never takes any value $b_i$ by (b), and its set of values is an interval (Intermediate Value Theorem), so it lies in one open interval between consecutive zeros, where Theorem~\ref{thm:sep} applies.
+\end{proof}
+
+So when $h$ is differentiable at its zeros (for example when $h$ is a polynomial, an exponential, a sine), the complete list of solutions is: the equilibria, and the solutions of the separation formula in the strips between them; \emph{no solution ever touches an equilibrium}, and the formula obtained by separation is valid on the whole interval of the solution. Whether an equilibrium is also a member of the \emph{formula} is a different question and has no general answer: it was a member in Example~\ref{ex:e1} and not in Example~\ref{ex:e3}. For the autonomous case this is also the conclusion of Theorem~\ref{9.2-thm:trap}, which we proved there for $F'$ continuous by using the uniqueness Remark; here the proof needs only that $h$ is differentiable at the zero.
+
+\begin{exmp}{Extra solutions when $h$ is not differentiable: $y'=3y^{2/3}$}{e5}
+(a) Solve $y'=3y^{2/3}$. (b) Find all solutions of $y(0)=0$. (c) Say which hypothesis of Theorem~\ref{thm:eq} fails and why.
+
+\textbf{Solution.} (a) Here $g=1$ and $h(y)=3y^{2/3}=3\left(\sqrt[3]y\right)^2\ge0$, with the real cube root. $h(y)=0$ at $y=0$, and $y=0$ is a solution. For $y\ne0$ divide by $y^{2/3}$: $y^{-2/3}y'=3$. Integrate, the left by $u=y(t)$: $\int y^{-2/3}\,dy=\int3\,dt$, so $3y^{1/3}=3t+C_1$, that is $y^{1/3}=t+c$ with $c=C_1/3$, so $y=(t+c)^3$. Check: $y'=3(t+c)^2$, and $3y^{2/3}=3\left(\sqrt[3]{(t+c)^3}\right)^2=3(t+c)^2$. This is true for \emph{every} $t$, including $t=-c$ where $y=0$. So each cubic $y=(t+c)^3$ is a solution on all of $(-\infty,\infty)$, and each one \emph{passes through the equilibrium $y=0$} at the time $t=-c$.
+%@ e5-a | all(diff((t+c)**3,t).subs({t:v,c:Q(1,3)}) == 3*(((v+Q(1,3))**6)**Q(1,3)) for v in (Q(-2,1),Q(0),Q(1,2),Q(5,1))) | and each one \emph{passes through the equilibrium $y=0$} at the time $t=-c$.
+(b) The solutions through $(0,0)$ include $y=0$ and $y=t^3$. For every $s\ge0$ the function that is $0$ for $t\le s$ and $(t-s)^3$ for $t>s$ is also a solution: on each side it is one of the solutions above, and at $t=s$ both one-sided derivatives are $0$, which equals $3\cdot0^{2/3}$, so the function is differentiable there and satisfies the equation. So there are infinitely many solutions of the same initial value problem: a solution may stay at rest as long as it likes and then leave.
+%@ e5-b | simplify(diff((t-2)**3,t).subs(t,2)) == 0 and (Q(5,2)-2)**3 == Q(1,8) and (3-2)**3 == 1 | a solution may stay at rest as long as it likes and then leave.
+(c) The solutions leave the equilibrium, so conclusion (b) of Theorem~\ref{thm:eq} fails. Its hypothesis fails: $h(u)/(u-0)=3u^{-1/3}$ is not bounded as $u\to0$, so $h$ is not differentiable at $0$ and no bound $\lvert h(u)\rvert\le M\lvert u\rvert$ holds. The same defect makes $\partial F/\partial y=2y^{-1/3}$ undefined at $y=0$, so the hypothesis of the Remark on existence and uniqueness in Section~9.1 fails too. That Remark used exactly this example to show that some hypothesis is needed.
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=0.9cm]
+  \begin{scope}
+    \clip (-2.6,-2.6) rectangle (3.6,3.2);
+    \foreach \cc in {-1,0,1.5}{\draw[gray!80,domain=-3:4,samples=80,variable=\s] plot ({\s},{(\s-\cc)^3});}
+    \draw[very thick,red!70!black] (-2.6,0) -- (1,0);
+    \draw[very thick,red!70!black,domain=1:3.6,samples=60,variable=\s] plot ({\s},{(\s-1)^3});
+  \end{scope}
+  \draw[->] (-2.65,0) -- (3.7,0) node[right] {$t$};
+  \draw[->] (0,-2.65) -- (0,3.3) node[above] {$y$};
+  \fill (1,0) circle (1.8pt) node[below right,font=\small] {$(1,0)$};
+%@ g-e5-a | (1-1)**3 == 0 | \fill (1,0) circle (1.8pt) node[below right,font=\small] {$(1,0)$};
+  \fill (2,1) circle (1.8pt) node[below right,font=\small] {$(2,1)$};
+%@ g-e5-b | (2-1)**3 == 1 | \fill (2,1) circle (1.8pt) node[below right,font=\small] {$(2,1)$};
+  \node[gray,font=\small,anchor=west] at (1.5,3.0) {$y=t^3$};
+\end{tikzpicture}
+\par\small\emph{Figure.} $y'=3y^{2/3}$: cubics $y=(t-c)^3$ for $c=-1,0,\frac32$ (gray) and the solution that rests at $0$ until $t=1$ and then follows $y=(t-1)^3$ (red). All of them solve the same equation, and many pass through $(0,0)$.
+\end{center}
+\end{exmp}
+
+\begin{kc}{Which solutions can division lose?}{kclost}
+For $y'=(t^2+1)(y^2-9)$ find the equilibrium solutions, and say why Theorem~\ref{thm:eq} applies to them.
+\end{kc}
+
+\begin{think}{Hypothesis of the equilibrium theorem}{thhyp}
+In the proof of Theorem~\ref{thm:eq}(b), which line fails for $h(y)=3y^{2/3}$ at $b=0$? Use Example~\ref{ex:e5} to explain why it must fail.
+\end{think}
+
+\subsection*{How long does a solution live?}
+
+For an autonomous equation $y'=h(y)$ Theorem~\ref{thm:sep} reduces the question of the domain to one improper integral of Section~8.9. We state it for $h>0$; if $h<0$ on $J$, apply the theorem to $z(t)=y(-t)$, which solves $z'=-h(z)>0$.
+
+\begin{thm}{Interval of a solution of $y'=h(y)$}{dom}
+Let $h$ be continuous and positive on an open interval $J=(\alpha,\beta)$ ($-\infty\le\alpha<\beta\le\infty$), let $y_0\in J$ and $H(u)=\int_{y_0}^{u}\frac{ds}{h(s)}$. Put $T_-=\lim_{u\to\alpha^+}H(u)\in[-\infty,0)$ and $T_+=\lim_{u\to\beta^-}H(u)\in(0,\infty]$.
+\begin{enumerate}[label=(\alph*),nosep]
+  \item The solution of $y'=h(y)$, $y(t_0)=y_0$ with values in $J$ is $y=H^{-1}(t-t_0)$. It is increasing, and it is defined exactly on $(t_0+T_-,\,t_0+T_+)$. As $t\to(t_0+T_+)^-$, $y\to\beta$; as $t\to(t_0+T_-)^+$, $y\to\alpha$.
+  \item $T_+<\infty$ if and only if the improper integral $\int_{y_0}^{\beta}\frac{ds}{h(s)}$ converges, and then $T_+$ is its value. (If $\beta=\infty$ the solution blows up at the finite time $t_0+T_+$.)
+  \item If $\beta$ is finite and $h(u)\to0$ as $u\to\beta^-$ with $h(u)\le M(\beta-u)$ near $\beta$ (for example when $h$ is differentiable at $\beta$ with $h(\beta)=0$), then $T_+=\infty$: the solution never reaches the equilibrium $y=\beta$ in finite time.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(a) Apply Theorem~\ref{thm:sep} with $g=1$, $I=\mathbb{R}$, so $G(t)=t-t_0$. $H$ is continuous and strictly increasing, so its range is the open interval $(T_-,T_+)$ between its limits. By Theorem~\ref{thm:sep}(d) the solution is $H^{-1}(t-t_0)$ on the largest interval with $t-t_0\in(T_-,T_+)$. As $t\to(t_0+T_+)^-$, $y=H^{-1}(t-t_0)$ is increasing and bounded by $\beta$, so it has a limit $L\le\beta$ (Theorem~\ref{app-thm:monofn} of the appendix, or, if $\beta=\infty$ and $y$ is unbounded, $L=\infty$). If $L<\beta$, then $t-t_0=H(y(t))\to H(L)$ because $H$ is continuous at $L\in J$, so $T_+=H(L)$; but $H$ is strictly increasing and $H(u)>H(L)$ for $L<u<\beta$, so $T_+\ge H(u)>H(L)$, a contradiction. So $L=\beta$. The limit at $\alpha$ is the same.
+(b) By definition of an improper integral (Section~8.9), $\int_{y_0}^\beta ds/h(s)=\lim_{u\to\beta^-}H(u)=T_+$.
+(c) Take $u_0\in J$ close to $\beta$. For $u_0\le s<\beta$ we have $\frac1{h(s)}\ge\frac1{M(\beta-s)}$, so $H(u)-H(u_0)\ge\frac1M\int_{u_0}^u\frac{ds}{\beta-s}=\frac1M\ln\frac{\beta-u_0}{\beta-u}\to\infty$ as $u\to\beta^-$.
+\end{proof}
+
+\begin{exmp}{A challenging domain from an arctangent: $y'=\dfrac{1+y^2}{1+t^2}$}{e6}
+Solve $y'=\dfrac{1+y^2}{1+t^2}$ with (a) $y(0)=1$ and (b) $y(0)=-1$, and find each domain.
+
+\textbf{Solution.} Here $g(t)=\frac1{1+t^2}$ and $h(y)=1+y^2$, which is never $0$: no equilibria, nothing lost. Divide by $1+y^2$: $\dfrac{y'}{1+y^2}=\dfrac1{1+t^2}$. Integrate, the left by $u=y(t)$: $\int\frac{dy}{1+y^2}=\int\frac{dt}{1+t^2}$, so $\arctan y=\arctan t+C$. (a) $y(0)=1$: $\arctan1=\arctan0+C$ gives $C=\frac\pi4$. So $\arctan y=\arctan t+\frac\pi4$. \emph{Solving for $y$.} The values of $\arctan y$ lie in $\left(-\frac\pi2,\frac\pi2\right)$ (this is the range $H(J)$ of Theorem~\ref{thm:sep}), so the solution exists exactly when $-\frac\pi2<\arctan t+\frac\pi4<\frac\pi2$. The right inequality says $\arctan t<\frac\pi4$, that is $t<1$ (arctangent is increasing and $\arctan1=\frac\pi4$); the left inequality, $\arctan t>-\frac{3\pi}4$, always holds. So the domain is $(-\infty,1)$. On it we apply tangent and the addition formula $\tan(A+B)=\dfrac{\tan A+\tan B}{1-\tan A\tan B}$ with $A=\arctan t$, $B=\frac\pi4$, $\tan B=1$: $y=\dfrac{t+1}{1-t}$. Check: $y'=\dfrac{(1-t)+(1+t)}{(1-t)^2}=\dfrac2{(1-t)^2}$, and $\dfrac{1+y^2}{1+t^2}=\dfrac{(1-t)^2+(1+t)^2}{(1-t)^2(1+t^2)}=\dfrac{2(1+t^2)}{(1-t)^2(1+t^2)}=\dfrac2{(1-t)^2}$. So $y\to\infty$ as $t\to1^-$: a finite-time blow-up with perfectly smooth coefficients.
+%@ e6-a | simplify(diff((t+1)/(1-t),t) - (1+((t+1)/(1-t))**2)/(1+t**2)) == 0 and simplify(tan(atan(t)+pi/4) - (t+1)/(1-t)) == 0 and (0+1)/(1-0) == 1 | Check: $y'=\dfrac{(1-t)+(1+t)}{(1-t)^2}=\dfrac2{(1-t)^2}$, and $\dfrac{1+y^2}{1+t^2}=\dfrac{(1-t)^2+(1+t)^2}{(1-t)^2(1+t^2)}=\dfrac{2(1+t^2)}{(1-t)^2(1+t^2)}=\dfrac2{(1-t)^2}$. So
+(b) $y(0)=-1$: $-\frac\pi4=C$, and $\arctan y=\arctan t-\frac\pi4$. Now we need $-\frac\pi2<\arctan t-\frac\pi4$, that is $\arctan t>-\frac\pi4$, that is $t>-1$; the other inequality always holds. The domain is $(-1,\infty)$ and, with $\tan B=-1$, $y=\dfrac{t-1}{1+t}$.
+%@ e6-b | simplify(diff((t-1)/(1+t),t) - (1+((t-1)/(1+t))**2)/(1+t**2)) == 0 and simplify(tan(atan(t)-pi/4) - (t-1)/(1+t)) == 0 and (0-1)/(1+0) == -1 | The domain is $(-1,\infty)$ and, with $\tan B=-1$, $y=\dfrac{t-1}{1+t}$.
+The same formula $y=\tan(\arctan t+C)$ for any $C$ has a pole where $\arctan t+C=\pm\frac\pi2$, so every solution except $y=t$ ($C=0$, which lives for all $t$) blows up in finite time.
+\end{exmp}
+
+\begin{exmp}{Torricelli's law: $h'=-k\sqrt h$ (compare Example~\ref{9.1-ex:e10})}{e7}
+A cylindrical tank drains according to $h'=-k\sqrt h$ with $k=0.05\ \mathrm{m^{1/2}/s}$ and $h(0)=1.69$ m. (a) Solve by separation. (b) When does the tank empty, and how long does it take to fall to half its depth? (c) What happens after it empties?
+
+\textbf{Solution.} (a) $h=0$ is an equilibrium solution ($0'=0=-k\sqrt0$). For $h>0$ divide by $\sqrt h$: $h^{-1/2}h'=-k$. Integrate, the left by $u=h(t)$: $\int h^{-1/2}\,dh=-\int k\,dt$, so $2\sqrt h=-kt+C$. The condition $h(0)=1.69$ gives $2\sqrt{1.69}=2.6=C$. So $\sqrt h=1.3-0.025t$, and $h(t)=(1.3-0.025t)^2$, valid while $1.3-0.025t>0$ (a square root is not negative). For general $H$ this is $h=\left(\sqrt H-\frac{kt}2\right)^2$, exactly the function we only verified by substitution in Section~9.1. Check: $h'=-0.05(1.3-0.025t)=-k\sqrt h$ and $h(0)=1.3^2=1.69$.
+%@ e7-a | simplify(diff((Q(13,10)-Q(1,40)*t)**2,t) + Q(1,20)*(Q(13,10)-Q(1,40)*t)) == 0 and simplify(diff((sqrt(a)-b*t/2)**2,t) + b*(sqrt(a)-b*t/2)) == 0 and (Q(13,10)-Q(1,40)*0)**2 == Q(169,100) | Check: $h'=-0.05(1.3-0.025t)=-k\sqrt h$ and $h(0)=1.3^2=1.69$.
+(b) $h=0$ when $1.3-0.025t=0$, that is $t=52$ s. This is finite because $\int_0^{H}\frac{dh}{k\sqrt h}=\frac{2\sqrt H}k$ converges (Theorem~\ref{thm:dom}(b), with $h(u)=k\sqrt u$ not differentiable at $0$). Half the depth, $h=0.845$, is reached when $\sqrt h=\frac{1.3}{\sqrt2}$, that is $t=\dfrac{1.3-1.3/\sqrt2}{0.025}=52\left(1-\frac1{\sqrt2}\right)\approx15.23$ s.
+%@ e7-b | (Q(13,10)-Q(1,40)*52) == 0 and RND(52*(1-1/sqrt(2)),2) == Q(1523,100) and RND(Q(13,10)**2/2,3) == Q(845,1000) and simplify((Q(13,10)-Q(1,40)*(52*(1-1/sqrt(2))))**2 - Q(169,200)) == 0 | Half the depth, $h=0.845$, is reached when $\sqrt h=\frac{1.3}{\sqrt2}$, that is $t=\dfrac{1.3-1.3/\sqrt2}{0.025}=52\left(1-\frac1{\sqrt2}\right)\approx15.23$ s.
+(c) For $t>52$ the formula $(1.3-0.025t)^2$ rises again, but it is not a solution there: its derivative is positive while $-k\sqrt h\le0$ (Pause and think~\ref{think:thempty}). The tank stays empty: the solution is $h(t)=(1.3-0.025t)^2$ for $0\le t\le52$ and $h=0$ for $t\ge52$. This is the equilibrium that division lost, entered at a finite time, as in Example~\ref{ex:e5}.
+\begin{center}
+\begin{tikzpicture}[x=0.09cm,y=2.2cm]
+  \draw[->] (-2,0) -- (72,0) node[right] {$t$};
+  \draw[->] (0,-0.1) -- (0,1.95) node[above] {$h$};
+  \draw[very thick,blue!70!black,domain=0:52,samples=60,variable=\s] plot ({\s},{(1.3-0.025*\s)^2});
+  \draw[very thick,blue!70!black] (52,0) -- (70,0);
+  \draw[thick,red!70!black,dashed,domain=52:66,samples=40,variable=\s] plot ({\s},{(1.3-0.025*\s)^2});
+  \fill (0,1.69) circle (1.6pt) node[right,font=\small] {$(0,1.69)$};
+%@ g-e7-a | (Q(13,10)-0)**2 == Q(169,100) | \fill (0,1.69) circle (1.6pt) node[right,font=\small] {$(0,1.69)$};
+  \fill (52,0) circle (1.6pt) node[above right,font=\small] {$(52,0)$};
+%@ g-e7-b | (Q(13,10)-Q(1,40)*52)**2 == 0 | \fill (52,0) circle (1.6pt) node[above right,font=\small] {$(52,0)$};
+  \node[red!70!black,font=\small,anchor=west] at (58,0.6) {not a solution};
+\end{tikzpicture}
+\par\small\emph{Figure.} $h'=-0.05\sqrt h$, $h(0)=1.69$. The tank is empty at $t=52$ s and stays empty (blue). The red dashed continuation of the parabola is not a solution.
+\end{center}
+\end{exmp}
+
+\begin{think}{After the tank is empty}{thempty}
+For $t>52$ the function $(1.3-0.025t)^2$ in Example~\ref{ex:e7} is positive. Compute $h'(60)$ and $-k\sqrt{h(60)}$, and say why this function is not a solution on $(52,\infty)$.
+\end{think}
+
+\begin{exmp}{Separation compared with Euler's method: $y'=y^2$ and $y'=y(2-y)$}{e8}
+(a) Solve $y'=y^2$, $y(0)=\frac12$, and compare with Euler's method for $h=\frac12$ and $h=\frac14$ at $t=\frac12,1,\frac32$. (b) Do the same for $y'=y(2-y)$, $y(0)=1$ at $t=\frac12,1,\frac32,2$.
+
+\textbf{Solution.} (a) $y=0$ is an equilibrium solution. For $y\ne0$: $y^{-2}y'=1$, so $-\frac1y=t+C_0$ and $y=\dfrac1{c-t}$ ($c=-C_0$). The initial condition gives $\frac1c=\frac12$, $c=2$: $y=\dfrac1{2-t}$, with domain $(-\infty,2)$: the solution blows up at $t=2$. (Check: $y'=\frac1{(2-t)^2}=y^2$, $y(0)=\frac12$.) Euler's method is $u_{k+1}=u_k+h\,u_k^2$, $u_0=\frac12$; with $h=\frac12$: $u_1=\frac12+\frac12\cdot\frac14=\frac58=0.6250$, $u_2=\frac58+\frac12\cdot\frac{25}{64}=0.8203$, and so on.
+%@ e8-a | simplify(diff(1/(2-t),t) - (1/(2-t))**2) == 0 and (1/(2-t)).subs(t,0) == Q(1,2) and (lambda f,t0,u0,h,n:(lambda U:([U.append(U[-1]+h*f(t0+(len(U)-1)*h,U[-1])) for _ in range(n)],U)[1])([sympify(u0)]))(lambda t,y: y**2,0,Q(1,2),Q(1,2),2) == [Q(1,2), Q(5,8), Q(525,640)] | $u_2=\frac58+\frac12\cdot\frac{25}{64}=0.8203$, and so on.
+\begin{center}
+\begin{tabular}{ccccccc}
+\toprule $t$ & Euler $h=\frac12$ & Euler $h=\frac14$ & exact $\frac1{2-t}$ & error $h=\frac12$ & error $h=\frac14$ & ratio\\\midrule
+$0.5$ & $0.6250$ & $0.6416$ & $0.6667$ & $-0.0417$ & $-0.0251$ & $1.66$\\
+$1.0$ & $0.8203$ & $0.8831$ & $1.0000$ & $-0.1797$ & $-0.1169$ & $1.54$\\
+$1.5$ & $1.1568$ & $1.3686$ & $2.0000$ & $-0.8432$ & $-0.6314$ & $1.34$\\\bottomrule
+\end{tabular}
+\end{center}
+%@ t-e8a | [RND(v,4) for v in ((lambda f,t0,u0,h,n:(lambda U:([U.append(U[-1]+h*f(t0+(len(U)-1)*h,U[-1])) for _ in range(n)],U)[1])([sympify(u0)]))(lambda t,y: y**2,0,Q(1,2),Q(1,2),3)[1:])] == [Q(6250,10000), Q(8203,10000), Q(11568,10000)] and [RND((lambda f,t0,u0,h,n:(lambda U:([U.append(U[-1]+h*f(t0+(len(U)-1)*h,U[-1])) for _ in range(n)],U)[1])([sympify(u0)]))(lambda t,y: y**2,0,Q(1,2),Q(1,4),6)[k],4) for k in (2,4,6)] == [Q(6416,10000), Q(8831,10000), Q(13686,10000)] and [RND(1/(2-s),4) for s in (Q(1,2),1,Q(3,2))] == [Q(6667,10000), 1, 2] and [RND((lambda f,t0,u0,h,n:(lambda U:([U.append(U[-1]+h*f(t0+(len(U)-1)*h,U[-1])) for _ in range(n)],U)[1])([sympify(u0)]))(lambda t,y: y**2,0,Q(1,2),Q(1,2),3)[k]-1/(2-Q(k,2)),4) for k in (1,2,3)] == [-Q(417,10000), -Q(1797,10000), -Q(8432,10000)] and [RND((lambda f,t0,u0,h,n:(lambda U:([U.append(U[-1]+h*f(t0+(len(U)-1)*h,U[-1])) for _ in range(n)],U)[1])([sympify(u0)]))(lambda t,y: y**2,0,Q(1,2),Q(1,4),6)[k]-1/(2-Q(k,4)),4) for k in (2,4,6)] == [-Q(251,10000), -Q(1169,10000), -Q(6314,10000)] | \bottomrule
+At each time the error shrinks when $h$ is halved, but the ratio falls from $1.66$ toward $1$ as $t$ approaches the blow-up at $t=2$: the first-order error estimate of Theorem~\ref{9.2-thm:global} is useless near a singularity. Euler's method also continues smoothly past $t=2$ (with $h=\frac14$ it gives $u_8\approx2.68$ at $t=2$) where the exact solution does not exist.
+%@ e8-b | RND((lambda f,t0,u0,h,n:(lambda U:([U.append(U[-1]+h*f(t0+(len(U)-1)*h,U[-1])) for _ in range(n)],U)[1])([sympify(u0)]))(lambda t,y: y**2,0,Q(1,2),Q(1,4),8)[8],2) == Q(268,100) | with $h=\frac14$ it gives $u_8\approx2.68$ at $t=2$) where the exact solution does not exist.
+(b) The equilibria are $y=0$ and $y=2$. For $y\ne0,2$ use $\dfrac1{y(2-y)}=\dfrac12\left(\dfrac1y+\dfrac1{2-y}\right)$ (partial fractions, Section~\ref{8.5-thm:pfd}). Then $\frac12\left(\ln\lvert y\rvert-\ln\lvert2-y\rvert\right)=t+c_1$, so $\left\lvert\dfrac y{2-y}\right\rvert=e^{2c_1}e^{2t}$, and (the sign of $\frac y{2-y}$ being constant on the strip $0<y<2$) $\dfrac y{2-y}=Ae^{2t}$. For $y(0)=1$: $A=1$. Solving, $y=\dfrac{2e^{2t}}{1+e^{2t}}=\dfrac2{1+e^{-2t}}=1+\tanh t$, defined for all $t$, with limits $0$ and $2$ at $\mp\infty$. In the form $y=\frac{2}{1+Ce^{-2t}}$ the equilibrium $y=2$ is $C=0$ (it is in the family), and $y=0$ is not (it needs $C=\infty$).
+%@ e8-c | simplify((diff(1+tanh(t),t) - (1+tanh(t))*(2-(1+tanh(t)))).rewrite(exp)) == 0 and simplify((1+tanh(t) - 2/(1+exp(-2*t))).rewrite(exp)) == 0 and (1+tanh(t)).subs(t,0) == 1 | the equilibrium $y=2$ is $C=0$ (it is in the family), and $y=0$ is not (it needs $C=\infty$).
+\begin{center}
+\begin{tabular}{ccccccc}
+\toprule $t$ & Euler $h=\frac12$ & Euler $h=\frac14$ & exact $1+\tanh t$ & error $h=\frac12$ & error $h=\frac14$ & ratio\\\midrule
+$0.5$ & $1.5000$ & $1.4844$ & $1.4621$ & $0.0379$ & $0.0223$ & $1.70$\\
+$1.0$ & $1.8750$ & $1.8116$ & $1.7616$ & $0.1134$ & $0.0500$ & $2.27$\\
+$1.5$ & $1.9922$ & $1.9458$ & $1.9051$ & $0.0870$ & $0.0406$ & $2.14$\\
+$2.0$ & $2.0000$ & $1.9859$ & $1.9640$ & $0.0359$ & $0.0219$ & $1.64$\\\bottomrule
+\end{tabular}
+\end{center}
+%@ t-e8b | [RND(v,4) for v in ((lambda f,t0,u0,h,n:(lambda U:([U.append(U[-1]+h*f(t0+(len(U)-1)*h,U[-1])) for _ in range(n)],U)[1])([sympify(u0)]))(lambda t,y: y*(2-y),0,1,Q(1,2),4)[1:])] == [Q(15000,10000), Q(18750,10000), Q(19922,10000), Q(20000,10000)] and [RND((lambda f,t0,u0,h,n:(lambda U:([U.append(U[-1]+h*f(t0+(len(U)-1)*h,U[-1])) for _ in range(n)],U)[1])([sympify(u0)]))(lambda t,y: y*(2-y),0,1,Q(1,4),8)[k],4) for k in (2,4,6,8)] == [Q(14844,10000), Q(18116,10000), Q(19458,10000), Q(19859,10000)] and [RND(1+tanh(s),4) for s in (Q(1,2),1,Q(3,2),2)] == [Q(14621,10000), Q(17616,10000), Q(19051,10000), Q(19640,10000)] and [RND((lambda f,t0,u0,h,n:(lambda U:([U.append(U[-1]+h*f(t0+(len(U)-1)*h,U[-1])) for _ in range(n)],U)[1])([sympify(u0)]))(lambda t,y: y*(2-y),0,1,Q(1,2),4)[k]-(1+tanh(Q(k,2))),4) for k in (1,2,3,4)] == [Q(379,10000), Q(1134,10000), Q(870,10000), Q(359,10000)] and [RND((lambda f,t0,u0,h,n:(lambda U:([U.append(U[-1]+h*f(t0+(len(U)-1)*h,U[-1])) for _ in range(n)],U)[1])([sympify(u0)]))(lambda t,y: y*(2-y),0,1,Q(1,4),8)[k]-(1+tanh(Q(k,4))),4) for k in (2,4,6,8)] == [Q(223,10000), Q(500,10000), Q(406,10000), Q(219,10000)] | \bottomrule
+Euler lies \emph{above} the exact solution: for $t>0$ the solution is concave down ($y''<0$), so tangent-line steps overshoot (Pause and think~\ref{9.2-think:thside}). Halving $h$ roughly halves the error at $t=1$ and $t=1.5$, less so elsewhere; compare the ratios in the last column with the factor $2$ predicted by Theorem~\ref{9.2-thm:global}.
+\end{exmp}
+
+\subsection*{Models: exponential laws, Newton's law of cooling, and the logistic equation}
+
+The two simplest models are $y'=ky$ (growth if $k>0$, decay if $k<0$) and Newton's law of cooling $T'=-k(T-A)$, in which the rate of change is proportional to the difference from a fixed level $A$ (a room temperature). Both are separable with $h$ a linear function, so Theorem~\ref{thm:eq} applies and each contains its equilibrium in the family. The next example does both.
+
+\begin{exmp}{Decay and cooling: $y'=-ky$ and $T'=-k(T-A)$}{e9}
+(a) A drug amount $y(t)$ (mg, $t$ in hours) satisfies $y'=-ky$ with $y(0)=120$ and $y(3)=30$. Find $y(t)$, $k$ and the half-life. (b) A cup of coffee at $82^\circ$C stands in a room at $A=22^\circ$C, and $T'=-k(T-22)$. After $4$ minutes $T=52^\circ$C. Find $T(t)$ and the time to reach $37^\circ$C.
+
+\textbf{Solution.} (a) $y=0$ is an equilibrium solution. For $y\ne0$: $\dfrac{y'}y=-k$. Integrate, the left by $u=y(t)$: $\ln\lvert y\rvert=-kt+c_1$, so $y=Ce^{-kt}$ (the sign argument of Example~\ref{ex:e1}); $C=0$ is the equilibrium. From $y(0)=120$: $C=120$. From $y(3)=30$: $120e^{-3k}=30$, so $e^{-3k}=\frac14$ and $k=\dfrac{\ln4}3\approx0.4621$ per hour. The half-life is the time at which $120e^{-kt}=60$: $e^{-kt}=\frac12$, $t=\dfrac{\ln2}k=\dfrac{3\ln2}{\ln4}=\dfrac32$ hours. Check: $y'=-120ke^{-kt}=-ky$.
+%@ e9-a | (120*exp(-log(4)/3*t)).subs(t,3) == 30 and simplify(diff(120*exp(-log(4)*t/3),t) + log(4)/3*120*exp(-log(4)*t/3)) == 0 and RND(log(4)/3,4) == Q(4621,10000) and simplify(expand_log(log(2)/(log(4)/3), force=True)) == Q(3,2) | $t=\dfrac{\ln2}k=\dfrac{3\ln2}{\ln4}=\dfrac32$ hours. Check: $y'=-120ke^{-kt}=-ky$.
+(b) $T=22$ is the equilibrium. For $T\ne22$: $\dfrac{T'}{T-22}=-k$; integrate: $\ln\lvert T-22\rvert=-kt+c_1$, so $T-22=Ce^{-kt}$, and $C=0$ is the equilibrium, so it is contained. $T(0)=82$ gives $C=60$. $T(4)=52$ gives $60e^{-4k}=30$, $e^{-4k}=\frac12$, $k=\frac{\ln2}4\approx0.1733$ per minute. Hence $T(t)=22+60\cdot2^{-t/4}$. For $37^\circ$C: $60\cdot2^{-t/4}=15$, $2^{-t/4}=\frac14=2^{-2}$, so $t=8$ minutes. Check: $T'=-\frac{\ln2}4\cdot60\cdot2^{-t/4}=-k(T-22)$; $T(0)=82$, $T(4)=22+30=52$, $T(8)=22+15=37$.
+%@ e9-b | simplify(diff(22+60*exp(-log(2)*t/4),t) + log(2)/4*((22+60*exp(-log(2)*t/4))-22)) == 0 and (22+60*exp(-log(2)*t/4)).subs(t,0) == 82 and simplify((22+60*exp(-log(2)*t/4)).subs(t,4)) == 52 and simplify((22+60*exp(-log(2)*t/4)).subs(t,8)) == 37 | Check: $T'=-\frac{\ln2}4\cdot60\cdot2^{-t/4}=-k(T-22)$; $T(0)=82$, $T(4)=22+30=52$, $T(8)=22+15=37$.
+Because $2^{-t/4}>0$ for all $t$, $T>22$ always: the coffee reaches room temperature only in the limit $t\to\infty$, never in finite time. This is Theorem~\ref{thm:eq}(b): $h(T)=-k(T-22)$ is differentiable at its zero.
+\end{exmp}
+
+\begin{kc}{The logistic constant}{kclog}
+For $P'=0.1P\left(1-\frac P{80}\right)$ with $P(0)=20$, find the constant $C=K/P_0-1$ and write $P(t)$ as in Theorem~\ref{thm:logistic} below.
+\end{kc}
+
+The logistic equation $P'=rP\left(1-\frac PK\right)$ was introduced in Section~9.2 through its direction field; we can now solve it. It is separable with $h(P)=rP(1-P/K)$, which has the two zeros $P=0$ and $P=K$, and we find the solutions in all three strips of the $P$-axis.
+
+\begin{thm}{The logistic equation}{logistic}
+Let $r>0$ and $K>0$, and consider $P'=rP\left(1-\dfrac PK\right)$, $P(0)=P_0$.
+\begin{enumerate}[label=(\alph*),nosep]
+  \item If $P_0=0$ the solution is $P=0$; if $P_0=K$ it is $P=K$.
+  \item If $P_0\ne0$, the solution is $P(t)=\dfrac{K}{1+Ce^{-rt}}$ with $C=\dfrac K{P_0}-1$, on the interval containing $0$ on which $1+Ce^{-rt}\ne0$: all of $\mathbb{R}$ if $C\ge0$ (that is, $0<P_0\le K$); $(t_*,\infty)$ with $t_*=\frac1r\ln(-C)<0$ if $-1<C<0$ ($P_0>K$); $(-\infty,t_*)$ with $t_*=\frac1r\ln(-C)>0$ if $C<-1$ ($P_0<0$).
+  \item If $P_0>0$, then $P(t)\to K$ as $t\to\infty$. If $0<P_0<K$, $P$ is increasing and $P\to0$ as $t\to-\infty$. If $P_0>K$, $P$ is decreasing and $P\to\infty$ as $t\to t_*^+$. If $P_0<0$, $P$ is decreasing, $P\to0$ as $t\to-\infty$ and $P\to-\infty$ as $t\to t_*^-$.
+  \item $P=K$ is the member $C=0$ of the family; $P=0$ is not a member for any real $C$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(a) Both are constant solutions because $h(0)=h(K)=0$. Since $h$ is a polynomial, Theorem~\ref{thm:eq}(c) shows that if $P_0\notin\{0,K\}$ then the solution stays in the strip $(-\infty,0)$, $(0,K)$ or $(K,\infty)$ that contains $P_0$, and on each strip $h\ne0$, so Theorem~\ref{thm:sep} applies with $g=1$, $t_0=0$, $y_0=P_0$: $H(P(t))=t$.
+(b) By partial fractions (Section~\ref{8.5-thm:pfd}), $\dfrac1{rP(1-P/K)}=\dfrac K{rP(K-P)}=\dfrac1r\left(\dfrac1P+\dfrac1{K-P}\right)$; check: $\frac1P+\frac1{K-P}=\frac{(K-P)+P}{P(K-P)}=\frac K{P(K-P)}$. An antiderivative is $\frac1r\left(\ln\lvert P\rvert-\ln\lvert K-P\rvert\right)=\frac1r\ln\left\lvert\frac P{K-P}\right\rvert$. So $H(P(t))=t$ reads $\frac1r\left(\ln\left\lvert\frac{P}{K-P}\right\rvert-\ln\left\lvert\frac{P_0}{K-P_0}\right\rvert\right)=t$, hence $\left\lvert\frac P{K-P}\right\rvert=\left\lvert A\right\rvert e^{rt}$ with $A=\frac{P_0}{K-P_0}\ne0$. On a strip $\frac P{K-P}$ is continuous and never $0$, so it keeps one sign, the sign of $A$ (it equals $A$ at $t=0$); therefore $\dfrac P{K-P}=Ae^{rt}$. This equation shows $1+Ae^{rt}\ne0$: otherwise $P=-(K-P)$, that is $0=-K$. Solve: $P=(K-P)Ae^{rt}$, $P\left(1+Ae^{rt}\right)=KAe^{rt}$, so $P=\dfrac{KAe^{rt}}{1+Ae^{rt}}=\dfrac K{1+A^{-1}e^{-rt}}$ and $A^{-1}=\frac{K-P_0}{P_0}=\frac K{P_0}-1=C$.
+\emph{Domain.} Let $f(t)=K/(1+Ce^{-rt})$ and let $I_*$ be the interval containing $0$ on which the denominator is not $0$. Then $f'=\dfrac{KCre^{-rt}}{(1+Ce^{-rt})^2}$ and $rf\left(1-\frac fK\right)=\dfrac{rK}{1+Ce^{-rt}}\cdot\dfrac{Ce^{-rt}}{1+Ce^{-rt}}$, which is the same, so $f$ is a solution on $I_*$ with $f(0)=P_0$. If $C\ne0$ it never takes the values $0$ or $K$, so by the Intermediate Value Theorem it stays in the strip of $P_0$, and by Theorem~\ref{thm:sep}(d) it is \emph{the} solution there. At a finite endpoint of $I_*$ the denominator tends to $0$ so $\lvert f\rvert\to\infty$; a solution is finite and continuous, so it cannot be continued past that endpoint. The denominator is $0$ when $e^{-rt}=-1/C$, which needs $C<0$ and gives $t=\frac1r\ln(-C)$. If $-1<C<0$ then $-C<1$, $t_*<0$ and $0$ lies to its right; if $C<-1$ then $t_*>0$ and $0$ lies to its left. This gives the intervals in (b).
+(c) As $t\to\infty$, $e^{-rt}\to0$ and $f\to K$. As $t\to-\infty$, $e^{-rt}\to\infty$, so for $C\ne0$ the denominator tends to $\pm\infty$ and $f\to0$. Near $t_*$ the denominator tends to $0$ from the side containing $0$: for $P_0>K$ the denominator is positive near $0$ so it tends to $0^+$ and $f\to+\infty$; for $P_0<0$ it is negative near $0$, tends to $0^-$, and $f\to-\infty$. Monotonicity: $P'=rP(1-P/K)$ has constant sign on each strip, positive on $(0,K)$ and negative on $(-\infty,0)$ and $(K,\infty)$.
+(d) $\dfrac K{1+Ce^{-rt}}$ is never $0$, and $C=0$ gives $K$.
+%@ lg-a | simplify(diff(a/(1+c*exp(-r*t)),t) - r*(a/(1+c*exp(-r*t)))*(1-(a/(1+c*exp(-r*t)))/a)) == 0 and simplify((a/(1+(a/b-1)*exp(-r*t))).subs(t,0) - b) == 0 and limit(a/(1+3*exp(-2*t)),t,oo) == a and limit(a/(1+3*exp(-2*t)),t,-oo) == 0 and (a/(1+0*exp(-r*t))) == a | \frac{K-P_0}{P_0}=\frac K{P_0}-1=C$.
+\end{proof}
+
+The proof has a lesson beyond logistic growth. The three strips give three different pictures (a rising S-curve, a decreasing curve that comes down from infinity at the finite time $t_*$, and a negative branch), and a single formula covers all of them: the constant $C$ carries the information, and its sign decides the domain.
+
+\begin{exmp}{Logistic growth in all three strips: $P'=0.3P\left(1-\dfrac P{600}\right)$}{e10}
+Solve with (a) $P(0)=150$, (b) $P(0)=900$, (c) $P(0)=-150$. In (a) find when $P=300$ and the largest growth rate.
+
+\textbf{Solution.} Here $r=0.3$, $K=600$; the equilibria are $P=0$ and $P=600$. By Theorem~\ref{thm:logistic} (whose proof used the partial fractions $\frac1P+\frac1{600-P}$ of Section~8.5), $P=\dfrac{600}{1+Ce^{-0.3t}}$ with $C=\dfrac{600}{P_0}-1$.
+(a) $C=\frac{600}{150}-1=3$, $P=\dfrac{600}{1+3e^{-0.3t}}$, defined for all $t$ because $1+3e^{-0.3t}>0$. It increases to $600$. $P=300$ when $1+3e^{-0.3t}=2$, $e^{-0.3t}=\frac13$, $t=\dfrac{\ln3}{0.3}\approx3.662$. The growth rate is $P'=0.3P\left(1-\frac P{600}\right)$; as a function of $P$ it is a downward parabola with zeros at $0$ and $600$, so its largest value is at $P=300$ (half the carrying capacity), and equals $0.3\cdot300\cdot\frac12=45$ per unit time. So the population grows fastest at the time $t\approx3.662$, the inflection point of the curve.
+%@ e10-a | simplify(diff(600/(1+3*exp(-Q(3,10)*t)),t) - Q(3,10)*(600/(1+3*exp(-Q(3,10)*t)))*(1-(600/(1+3*exp(-Q(3,10)*t)))/600)) == 0 and (600/(1+3*exp(-Q(3,10)*t))).subs(t,0) == 150 and RND(log(3)/Q(3,10),3) == Q(3662,1000) and simplify((600/(1+3*exp(-Q(3,10)*(log(3)/Q(3,10))))) - 300) == 0 and Q(3,10)*300*(1-Q(300,600)) == 45 | so its largest value is at $P=300$ (half the carrying capacity), and equals $0.3\cdot300\cdot\frac12=45$ per unit time. So the population grows fastest at the time $t\approx3.662$, the inflection point of the curve.
+(b) $C=\frac{600}{900}-1=-\frac13$, $P=\dfrac{600}{1-\frac13e^{-0.3t}}$. The denominator is $0$ when $e^{-0.3t}=3$, $t_*=-\dfrac{\ln3}{0.3}\approx-3.662$. The domain is $(-3.662,\infty)$: looking backward in time the population comes down from $+\infty$ at $t_*$, and forward it decreases to $600$.
+(c) $C=\frac{600}{-150}-1=-5$, $P=\dfrac{600}{1-5e^{-0.3t}}$. The denominator is $0$ at $e^{-0.3t}=\frac15$, $t_*=\dfrac{\ln5}{0.3}\approx5.365$. The domain is $(-\infty,5.365)$ and $P\to-\infty$ as $t\to t_*^-$ (a negative ``population'' has no meaning, but the equation has these solutions).
+%@ e10-b | simplify(1-Q(1,3)*exp(-Q(3,10)*(-log(3)/Q(3,10)))) == 0 and (600/(1-Q(1,3)*exp(-Q(3,10)*t))).subs(t,0) == 900 and simplify(1-5*exp(-Q(3,10)*(log(5)/Q(3,10)))) == 0 and (600/(1-5*exp(-Q(3,10)*t))).subs(t,0) == -150 and RND(log(5)/Q(3,10),3) == Q(5365,1000) | (a negative ``population'' has no meaning, but the equation has these solutions).
+\begin{center}
+\begin{tikzpicture}[x=0.4cm,y=0.0055cm]
+  \foreach \px in {-3,-2,...,12}{\foreach \py in {50,100,...,950}{%
+    \pgfmathsetmacro{\m}{0.3*\py*(1-\py/600)}%
+    \pgfmathsetmacro{\sl}{\m*0.01375}%
+    \pgfmathsetmacro{\d}{0.25/sqrt(1+\sl*\sl)}%
+    \draw[gray!60] (\px-\d,\py-\d*\m) -- (\px+\d,\py+\d*\m);}}
+  \begin{scope}
+    \clip (-4,0) rectangle (12.5,1000);
+    \draw[dashed,black!70] (-4,600) -- (12.5,600);
+    \draw[very thick,green!50!black] (-4,0) -- (12.5,0);
+    \draw[very thick,blue!70!black,domain=-4:12.5,samples=80,variable=\s] plot ({\s},{600/(1+3*exp(-0.3*\s))});
+    \draw[very thick,red!70!black,domain=-3.2:12.5,samples=120,variable=\s] plot ({\s},{min(1000,600/(1-exp(-0.3*\s)/3))});
+  \end{scope}
+  \draw[->] (-4,-20) -- (12.8,-20) node[right] {$t$};
+  \draw[->] (-4,-20) -- (-4,1060) node[above] {$P$};
+  \fill (0,150) circle (1.6pt) node[below right,font=\small] {$(0,150)$};
+%@ g-e10-a | 600/(1+3*exp(-Q(3,10)*0)) == 150 | \fill (0,150) circle (1.6pt) node[below right,font=\small] {$(0,150)$};
+  \fill (0,900) circle (1.6pt) node[above right,font=\small] {$(0,900)$};
+%@ g-e10-b | 600/(1-Q(1,3)*exp(-Q(3,10)*0)) == 900 | \fill (0,900) circle (1.6pt) node[above right,font=\small] {$(0,900)$};
+  \fill (3.662,300) circle (1.6pt) node[below right,font=\small] {$(3.66,300)$};
+%@ g-e10-c | abs((log(3)/Q(3,10)).evalf(30)-Q(3662,1000)) < Q(1,1000) and 600/(1+3*exp(-log(3))) == 300 | \fill (3.662,300) circle (1.6pt) node[below right,font=\small] {$(3.66,300)$};
+  \node[font=\small,anchor=south west] at (8,610) {$P=K=600$};
+  \node[font=\small,green!50!black,anchor=south west] at (8,10) {$P=0$};
+\end{tikzpicture}
+\par\small\emph{Figure.} Direction field of $P'=0.3P(1-P/600)$ with the equilibria $P=0$ (green) and $P=600$ (dashed), and the solutions with $P(0)=150$ (blue, rising to $600$, steepest at $P=300$) and $P(0)=900$ (red, falling to $600$, defined for $t>-3.66$).
+\end{center}
+\end{exmp}
+
+\subsection*{What to take away}
+
+A separable equation $y'=g(t)h(y)$ is solved by moving $y$ to the left, integrating, and solving for $y$ if possible; every step is the Chain Rule or a substitution (Theorem~\ref{thm:sep}). The division loses the equilibria at the zeros of $h$. When $h$ is differentiable there, no other solution ever touches them, so the list of equilibria plus the separated family is the whole story (Theorem~\ref{thm:eq}); when it is not, extra solutions appear (Example~\ref{ex:e5}). Whether an equilibrium belongs to the family depends on the equation. The domain of the answer is part of the answer: it comes from the range of the left-hand integral, and it can end at a blow-up, at the point where the solution reaches an equilibrium (for $h$ like a square root), or where the equation is undefined (Theorem~\ref{thm:dom}). The models of this section are all solved this way: exponential decay and Newton's law, Torricelli's law, and logistic growth.
+
+\emph{Looking ahead.} Not every first-order equation is separable. The equation $y'=t+y$ is not, and equations of the form $y'+p(t)y=q(t)$, the first-order linear equations, need a different idea, which we meet in the next section of this chapter; the case $y'=ky+b$ with constant coefficients is separable and covers loans, drug infusion and cooling. The section after that uses everything in this chapter to build models of mixing and population from first principles. The existence and uniqueness theorem for $y'=F(t,y)$, which this section used only through Theorem~\ref{thm:eq}, is proved in a later course on differential equations, together with the theory of systems of equations such as predator and prey.
+
+% ---------------------------------------------------------------------
+\subsection*{Example bank}
+
+\begin{remark}[What's in this bank]
+Fourteen examples, easiest to hardest within each group; every one is solved in full, with the reason for each step.
+\begin{itemize}[nosep]
+  \item \textbf{Group 1, separating and integrating:} two routine equations with explicit answers.
+  \item \textbf{Group 2, implicit solutions and domains:} an implicit answer that is defined for all $t$; a hyperbola with a one-sided domain.
+  \item \textbf{Group 3, lost and extra solutions:} partial fractions with equilibria inside and outside the family; a square-root equation with extra solutions.
+  \item \textbf{Group 4, blow-up and global existence:} a finite-time blow-up; a solution that lives on a long interval or for all $t$.
+  \item \textbf{Group 5, models:} decay with a half-life; warming toward room temperature.
+  \item \textbf{Group 6, logistic growth:} fitting $r$ from data; a population above carrying capacity.
+  \item \textbf{Group 7, proofs:} Newton's law by a product trick; blow-up of $y'=y^p$ from Theorem~\ref{thm:dom}.
+\end{itemize}
+\end{remark}
+
+\subsection*{Group 1: Separating and integrating}
+
+\begin{exmp}{A cube from $3y^2y'$: $y'=\dfrac{2t+1}{3y^2}$, $y(0)=1$}{b1}
+Solve the initial value problem and find its domain.
+
+\textbf{Solution.} $g(t)=2t+1$, $h(y)=\frac1{3y^2}$ is defined for $y\ne0$ and never zero, so there are no equilibria. Multiply by $3y^2$: $3y^2y'=2t+1$. Integrate both sides with respect to $t$, the left by $u=y(t)$: $\int3y^2\,dy=\int(2t+1)\,dt$, so $y^3=t^2+t+C$. The condition $y(0)=1$ gives $1=C$. So $y^3=t^2+t+1$ and, taking the real cube root, $y=\left(t^2+t+1\right)^{1/3}$. The domain: $t^2+t+1=\left(t+\frac12\right)^2+\frac34>0$ for all $t$, so $y>0$ is never $0$ (where the equation is undefined): the domain is $(-\infty,\infty)$. Check: $y'=\frac13(t^2+t+1)^{-2/3}(2t+1)=\dfrac{2t+1}{3y^2}$.
+%@ b1 | simplify(diff((t**2+t+1)**Q(1,3),t) - (2*t+1)/(3*((t**2+t+1)**Q(1,3))**2)) == 0 and expand((t+Q(1,2))**2+Q(3,4)) == t**2+t+1 and ((0+0+1)**Q(1,3)) == 1 | Check: $y'=\frac13(t^2+t+1)^{-2/3}(2t+1)=\dfrac{2t+1}{3y^2}$.
+\end{exmp}
+
+\begin{exmp}{An exponential in $y$: $y'=e^{2t-y}$, $y(0)=0$}{b2}
+Solve the initial value problem and find its domain.
+
+\textbf{Solution.} $e^{2t-y}=e^{2t}e^{-y}$, so $g(t)=e^{2t}$ and $h(y)=e^{-y}$, which is never $0$: no equilibria. Multiply by $e^{y}$: $e^{y}y'=e^{2t}$. Integrate, the left by $u=y(t)$: $\int e^{y}\,dy=\int e^{2t}\,dt$, so $e^{y}=\frac12e^{2t}+C$. From $y(0)=0$: $1=\frac12+C$, so $C=\frac12$ and $e^{y}=\dfrac{e^{2t}+1}{2}$. Take logarithms (the right side is positive for every $t$): $y=\ln\dfrac{e^{2t}+1}{2}$, with domain $(-\infty,\infty)$. Check: $y'=\dfrac{2e^{2t}}{e^{2t}+1}$ and $e^{2t-y}=e^{2t}\cdot\dfrac2{e^{2t}+1}$.
+%@ b2 | simplify(diff(log((exp(2*t)+1)/2),t) - exp(2*t-log((exp(2*t)+1)/2))) == 0 and log((exp(0)+1)/2) == 0 | Check: $y'=\dfrac{2e^{2t}}{e^{2t}+1}$ and $e^{2t-y}=e^{2t}\cdot\dfrac2{e^{2t}+1}$.
+\end{exmp}
+
+\subsection*{Group 2: Implicit solutions and domains}
+
+\begin{exmp}{An implicit solution that cannot be solved nicely: $(3y^2+1)\,y'=2t$, $y(1)=1$}{b3}
+Find the implicit solution, show that it defines $y$ as a function of $t$ for every $t$, and find $y(0)$ approximately.
+
+\textbf{Solution.} The equation is already separated. Integrate both sides with respect to $t$, the left by $u=y(t)$: $\int(3y^2+1)\,dy=\int2t\,dt$, so $y^3+y=t^2+C$. The condition $y(1)=1$ gives $2=1+C$, $C=1$: the implicit solution is $y^3+y=t^2+1$. \emph{Domain.} Let $\varphi(y)=y^3+y$. Then $\varphi'(y)=3y^2+1>0$, so $\varphi$ is strictly increasing, hence one-to-one; and $\varphi(y)\to\pm\infty$ as $y\to\pm\infty$, so its range is $\mathbb{R}$ (Intermediate Value Theorem). So for each $t$ there is exactly one $y$ with $\varphi(y)=t^2+1$; the domain is $(-\infty,\infty)$, as in Theorem~\ref{thm:sep}(d) with $H(J)=\mathbb{R}$. For $t=0$: $y^3+y=1$, and $0.6823^3+0.6823\approx0.9999$, so $y(0)\approx0.6823$. Check: differentiating $y^3+y=t^2+1$ implicitly gives $(3y^2+1)y'=2t$, and $y(1)^3+y(1)=2=1^2+1$.
+%@ b3 | abs((Q(6823,10000)**3+Q(6823,10000)-1).evalf(30)) < Q(1,10000) and 1**3+1 == 1**2+1 | Check: differentiating $y^3+y=t^2+1$ implicitly gives $(3y^2+1)y'=2t$, and $y(1)^3+y(1)=2=1^2+1$.
+\end{exmp}
+
+\begin{exmp}{A hyperbola and a one-sided domain: $y\,y'=2t$, $y(2)=1$}{b4}
+Solve the initial value problem and find its domain.
+
+\textbf{Solution.} $y'=\frac{2t}y$ means $g(t)=2t$ and $h(y)=\frac1y$, defined for $y\ne0$ and never zero. Integrate $y\,y'=2t$, the left by $u=y(t)$: $\int y\,dy=\int2t\,dt$, so $\frac{y^2}2=t^2+C_0$ and $y^2=2t^2+K$ with $K=2C_0$. The condition $y(2)=1$ gives $1=8+K$, $K=-7$, so $y^2=2t^2-7$. Since $y(2)=1>0$, we take $y=\sqrt{2t^2-7}$. This needs $2t^2-7\ge0$, but at $2t^2=7$ we get $y=0$, where the equation is undefined and $y'=2t/y$ is infinite; so we need $t^2>\frac72$, that is $t<-\sqrt{7/2}$ or $t>\sqrt{7/2}\approx1.871$. The point $t=2$ is on the right piece, so the domain is $\left(\sqrt{7/2},\infty\right)$. Check: $y'=\dfrac{4t}{2\sqrt{2t^2-7}}=\dfrac{2t}{y}$ and $y(2)=\sqrt{8-7}=1$.
+%@ b4 | simplify(diff(sqrt(2*t**2-7),t) - 2*t/sqrt(2*t**2-7)) == 0 and abs(sqrt(Q(7,2)).evalf(30)-Q(1871,1000)) < Q(1,1000) and sqrt(2*2**2-7) == 1 | Check: $y'=\dfrac{4t}{2\sqrt{2t^2-7}}=\dfrac{2t}{y}$ and $y(2)=\sqrt{8-7}=1$.
+\end{exmp}
+
+\subsection*{Group 3: Lost and extra solutions}
+
+\begin{exmp}{Equilibria inside and outside the family: $y'=2t\left(y^2-4\right)$}{b5}
+Find the equilibria and the general solution. Solve the initial value problems (i) $y(0)=0$, (ii) $y(0)=3$, (iii) $y(0)=-5$, with domains. Which equilibria are in the family?
+
+\textbf{Solution.} $g(t)=2t$, $h(y)=y^2-4=(y-2)(y+2)$, zero at $y=\pm2$: these are equilibrium solutions ($0=2t\cdot0$). For $y\ne\pm2$ divide: $\dfrac{y'}{y^2-4}=2t$. Partial fractions (Section~8.5): $\dfrac1{y^2-4}=\dfrac14\left(\dfrac1{y-2}-\dfrac1{y+2}\right)$ (check: $\frac{(y+2)-(y-2)}{(y-2)(y+2)}=\frac4{y^2-4}$). Integrate, the left by $u=y(t)$: $\frac14\ln\left\lvert\frac{y-2}{y+2}\right\rvert=t^2+c_1$, so $\ln\left\lvert\frac{y-2}{y+2}\right\rvert=4t^2+4c_1$ and $\left\lvert\frac{y-2}{y+2}\right\rvert=e^{4c_1}e^{4t^2}$. On a strip $\frac{y-2}{y+2}$ has one sign, so $\dfrac{y-2}{y+2}=Ae^{4t^2}$ with $A\ne0$. Solve: $y-2=Ae^{4t^2}(y+2)$, $y\left(1-Ae^{4t^2}\right)=2+2Ae^{4t^2}$, so
+\[
+y=\frac{2\left(1+Ae^{4t^2}\right)}{1-Ae^{4t^2}},\qquad A=\frac{y(0)-2}{y(0)+2}.
+\]
+$A=0$ gives $y=2$: the equilibrium $y=2$ is in the family. No finite $A$ gives $y=-2$ (it would need $A=\infty$): $y=-2$ is lost. Check of the general formula by differentiation: $y'=2t\left(y^2-4\right)$.
+%@ b5-a | simplify(diff(2*(1+a*exp(4*t**2))/(1-a*exp(4*t**2)),t) - 2*t*((2*(1+a*exp(4*t**2))/(1-a*exp(4*t**2)))**2-4)) == 0 and Q(0-2,0+2) == -1 and Q(3-2,3+2) == Q(1,5) and Q(-5-2,-5+2) == Q(7,3) | $A=0$ gives $y=2$: the equilibrium $y=2$ is in the family. No finite $A$ gives $y=-2$ (it would need $A=\infty$): $y=-2$ is lost. Check of the general formula by differentiation: $y'=2t\left(y^2-4\right)$.
+(i) $y(0)=0$: $A=\frac{-2}{2}=-1$, $y=\dfrac{2\left(1-e^{4t^2}\right)}{1+e^{4t^2}}=-2\tanh\left(2t^2\right)$, defined for all $t$ (denominator $1+e^{4t^2}>0$), between $-2$ and $0$, tending to $-2$ as $t\to\pm\infty$.
+(ii) $y(0)=3$: $A=\frac{1}{5}$, $y=\dfrac{2\left(5+e^{4t^2}\right)}{5-e^{4t^2}}$. The denominator vanishes when $e^{4t^2}=5$, $t=\pm\dfrac{\sqrt{\ln5}}2\approx\pm0.634$. The domain is $(-0.634,0.634)$ and $y\to\infty$ at both ends.
+(iii) $y(0)=-5$: $A=\frac{-7}{-3}=\frac73$, $y=\dfrac{2\left(3+7e^{4t^2}\right)}{3-7e^{4t^2}}$. The denominator is $3-7e^{4t^2}\le3-7<0$ for all $t$ (since $e^{4t^2}\ge1$): never zero, so the domain is $(-\infty,\infty)$; $y<-2$ and $y\to-2$ as $t\to\pm\infty$.
+%@ b5-b | NUM(2*(1-exp(4*Q(1,2)**2))/(1+exp(4*Q(1,2)**2)), -2*tanh(2*Q(1,2)**2)) == 0 and 2*(5+1)/Q(5-1) == 3 and 2*(3+7)/Q(3-7) == -5 and RND(sqrt(log(5))/2,3) == Q(634,1000) and simplify(5-exp(4*(sqrt(log(5))/2)**2)) == 0 | The denominator is $3-7e^{4t^2}\le3-7<0$ for all $t$ (since $e^{4t^2}\ge1$): never zero, so the domain is $(-\infty,\infty)$; $y<-2$ and $y\to-2$ as $t\to\pm\infty$.
+\end{exmp}
+
+\begin{exmp}{Extra solutions: $y'=2\sqrt y$, $y(0)=0$}{b6}
+Find all solutions of the initial value problem and explain why they are not unique.
+
+\textbf{Solution.} Here $g=1$ and $h(y)=2\sqrt y$ ($y\ge0$), which is $0$ at $y=0$; $y=0$ is a solution. For $y>0$ divide: $y^{-1/2}y'=2$. Integrate, the left by $u=y(t)$: $\int y^{-1/2}\,dy=\int2\,dt$, so $2\sqrt y=2t+C_1$, $\sqrt y=t-s$ (writing $s=-C_1/2$). Since $\sqrt y>0$ we need $t>s$, and $y=(t-s)^2$ for $t>s$. Check: $y'=2(t-s)=2\sqrt y$. The function $y=(t-s)^2$ for $t<s$ is \emph{not} a solution: its derivative $2(t-s)$ is negative while $2\sqrt y\ge0$. For each $s\ge0$ the function
+\[
+y(t)=\begin{cases}0,&t\le s,\\(t-s)^2,&t>s,\end{cases}
+\]
+is a solution on $(-\infty,\infty)$: it solves the equation on each side, and at $t=s$ both one-sided derivatives equal $0=2\sqrt0$. All of them satisfy $y(0)=0$ (when $s\ge0$), and so does $y=0$: there are infinitely many solutions. The reason: $h(u)/u=2/\sqrt u\to\infty$ as $u\to0^+$, so $h$ is not differentiable at $0$ and Theorem~\ref{thm:eq} does not apply; by Theorem~\ref{thm:dom}(b) the solution reaches $0$ (backward) in finite time because $\int_0\frac{ds}{2\sqrt s}=\sqrt s$ converges. (With a differentiable $h$ as in Example~\ref{ex:b5} this cannot happen.) Contrast: the problem $y(2)=4$ has the unique solution $y=t^2$ on $(0,\infty)$; to continue to the left past $t=0$ the solution must be $0$.
+%@ b6 | all(diff((t-2)**2,t).subs(t,v) == 2*sqrt((v-2)**2) for v in (Integer(3),Q(7,2),Integer(10))) and diff((t-2)**2,t).subs(t,1) == -(2*sqrt((1-2)**2)) and 2**2 == 4 | to continue to the left past $t=0$ the solution must be $0$.
+\end{exmp}
+
+\subsection*{Group 4: Blow-up and global existence}
+
+\begin{exmp}{Finite-time blow-up: $y'=t^2y^2$, $y(0)=2$}{b7}
+Solve, find the blow-up time, and name the lost solution.
+
+\textbf{Solution.} $g=t^2$, $h=y^2$; $y=0$ is the lost equilibrium. For $y\ne0$: $y^{-2}y'=t^2$. Integrate, the left by $u=y(t)$: $-\dfrac1y=\dfrac{t^3}3+C$. The condition $y(0)=2$ gives $-\frac12=C$. Then $-\frac1y=\frac{t^3}3-\frac12=\frac{2t^3-3}6$ and $y=\dfrac{6}{3-2t^3}$. The denominator is $0$ when $t^3=\frac32$, $t_*=\left(\frac32\right)^{1/3}\approx1.145$. The domain is the interval containing $0$: $(-\infty,t_*)$; $y\to\infty$ as $t\to t_*^-$, and $y\to0^+$ as $t\to-\infty$ (the lost equilibrium is approached, never reached). Check: $y'=\dfrac{36t^2}{(3-2t^3)^2}=t^2y^2$ and $y(0)=\frac63=2$.
+%@ b7 | simplify(diff(6/(3-2*t**3),t) - t**2*(6/(3-2*t**3))**2) == 0 and (6/(3-2*t**3)).subs(t,0) == 2 and RND(Q(3,2)**Q(1,3),3) == Q(1145,1000) | Check: $y'=\dfrac{36t^2}{(3-2t^3)^2}=t^2y^2$ and $y(0)=\frac63=2$.
+\end{exmp}
+
+\begin{exmp}{Blow-up decided by the initial value: $y'=(1+y^2)\cos t$}{b8}
+Solve with (a) $y(0)=0$ and (b) $y(0)=1$, and find each domain.
+
+\textbf{Solution.} $h(y)=1+y^2$ is never $0$: no equilibria. Divide by $1+y^2$ and integrate, the left by $u=y(t)$: $\int\frac{dy}{1+y^2}=\int\cos t\,dt$, so $\arctan y=\sin t+C$. The value $\arctan y$ always lies in $\left(-\frac\pi2,\frac\pi2\right)$, so a solution exists exactly where $-\frac\pi2<\sin t+C<\frac\pi2$ (Theorem~\ref{thm:sep}(d)).
+(a) $y(0)=0$: $C=0$, $y=\tan(\sin t)$. Since $\lvert\sin t\rvert\le1<\frac\pi2$ the condition holds for every $t$: the domain is $(-\infty,\infty)$. Check: $y'=\sec^2(\sin t)\cos t=\left(1+y^2\right)\cos t$.
+(b) $y(0)=1$: $C=\frac\pi4$, $y=\tan\left(\sin t+\frac\pi4\right)$. The condition becomes $-\frac{3\pi}4<\sin t<\frac\pi4$; the left inequality always holds, so we need $\sin t<\frac\pi4\approx0.785$. This holds at $t=0$. Moving right, $\sin t$ reaches $\frac\pi4$ at $t_1=\arcsin\frac\pi4\approx0.903$. Moving left, $\sin t$ stays below $\frac\pi4$ until the next point where it equals $\frac\pi4$, which is $\pi-t_1-2\pi=-\pi-t_1\approx-4.045$ (sine takes the value $\frac\pi4$ at $t_1$ and $\pi-t_1$, and repeats every $2\pi$). So the domain is $(-4.045,\,0.903)$ and $y\to\infty$ at both ends.
+%@ b8 | simplify(diff(tan(sin(t)),t) - (1+tan(sin(t))**2)*cos(t)) == 0 and RND(asin(pi/4),3) == Q(903,1000) and RND(-pi-asin(pi/4),3) == -Q(4045,1000) and simplify(sin(asin(pi/4))) == pi/4 | So the domain is $(-4.045,\,0.903)$ and $y\to\infty$ at both ends.
+\end{exmp}
+
+\subsection*{Group 5: Models}
+
+\begin{exmp}{Decay and half-life: $m'=-km$, $m(0)=200$, $m(8)=150$}{b9}
+A sample of a radioactive substance has mass $m(t)$ mg ($t$ in days) and $m'=-km$. Find $k$, the half-life, and when $25$ mg remain.
+
+\textbf{Solution.} $m=0$ is an equilibrium. For $m\ne0$: $\frac{m'}m=-k$, $\ln\lvert m\rvert=-kt+c_1$, so $m=Ce^{-kt}$ ($C=0$ is the equilibrium), and $m(0)=200$ gives $C=200$. From $m(8)=150$: $200e^{-8k}=150$, $e^{-8k}=\frac34$, $k=\frac18\ln\frac43\approx0.0360$ per day. Half-life: $200e^{-kt}=100$ gives $t=\frac{\ln2}k=\frac{8\ln2}{\ln(4/3)}\approx19.28$ days. For $25$ mg: $e^{-kt}=\frac1{8}$, $t=\frac{\ln8}k=\frac{8\ln8}{\ln(4/3)}\approx57.83$ days, which is three half-lives, as it must be since $25=200\cdot2^{-3}$.
+%@ b9 | simplify(200*exp(-log(Q(4,3))*Q(8,8))) == 150 and RND(log(Q(4,3))/8,4) == Q(360,10000) and RND(8*log(2)/log(Q(4,3)),2) == Q(1928,100) and RND(8*log(8)/log(Q(4,3)),2) == Q(5783,100) and simplify(expand_log(8*log(8)/log(Q(4,3)) - 3*(8*log(2)/log(Q(4,3))), force=True)) == 0 | which is three half-lives, as it must be since $25=200\cdot2^{-3}$.
+\end{exmp}
+
+\begin{exmp}{Warming toward room temperature: $T'=-k(T-20)$}{b10}
+A cold drink at $T(0)=2^\circ$C is left in a room at $20^\circ$C; $T(5)=8^\circ$C. Find $T(t)$, and when $T=15^\circ$C. Does the drink ever reach $20^\circ$C?
+
+\textbf{Solution.} $T=20$ is the equilibrium. For $T\ne20$: $\frac{T'}{T-20}=-k$, $\ln\lvert T-20\rvert=-kt+c_1$, so $T-20=Ce^{-kt}$ (the equilibrium is $C=0$). $T(0)=2$ gives $C=-18$, so $T=20-18e^{-kt}$. $T(5)=8$: $-12=-18e^{-5k}$, $e^{-5k}=\frac23$, $k=\frac15\ln\frac32\approx0.0811$ per minute. For $T=15$: $20-18e^{-kt}=15$, $e^{-kt}=\frac5{18}$, $t=\dfrac{\ln(18/5)}k=\dfrac{5\ln3.6}{\ln1.5}\approx15.8$ minutes. Since $e^{-kt}>0$, $T<20$ always: the drink approaches $20^\circ$C but never reaches it in finite time (Theorem~\ref{thm:eq}(b)).
+%@ b10 | (20-18*exp(-log(Q(3,2))*t/5)).subs(t,5) == 8 and simplify(diff(20-18*exp(-log(Q(3,2))*t/5),t) + log(Q(3,2))/5*((20-18*exp(-log(Q(3,2))*t/5))-20)) == 0 and RND(log(Q(3,2))/5,4) == Q(811,10000) and RND(5*log(Q(18,5))/log(Q(3,2)),1) == Q(158,10) | Since $e^{-kt}>0$, $T<20$ always: the drink approaches $20^\circ$C but never reaches it in finite time
+\end{exmp}
+
+\subsection*{Group 6: Logistic growth}
+
+\begin{exmp}{Fitting $r$ from data}{b11}
+A population obeys $P'=rP\left(1-\frac P{500}\right)$ with $P(0)=40$ and $P(2)=100$. Find $r$, the formula for $P$, and the time at which $P=250$.
+
+\textbf{Solution.} By Theorem~\ref{thm:logistic} with $K=500$: $C=\frac{500}{40}-1=\frac{23}2$ and $P=\dfrac{500}{1+\frac{23}2e^{-rt}}$. From $P(2)=100$: $1+\frac{23}2e^{-2r}=5$, so $e^{-2r}=\frac4{23/2}=\frac8{23}$ and $r=\frac12\ln\frac{23}8\approx0.528$. For $P=250$ (half the carrying capacity): $1+\frac{23}2e^{-rt}=2$, $e^{-rt}=\frac2{23}$, $t=\dfrac{\ln(23/2)}r=\dfrac{2\ln11.5}{\ln(23/8)}\approx4.63$.
+%@ b11 | Q(500,40)-1 == Q(23,2) and simplify(500/(1+Q(23,2)*exp(-2*(log(Q(23,8))/2))) - 100) == 0 and RND(log(Q(23,8))/2,3) == Q(528,1000) and simplify(500/(1+Q(23,2)*exp(-(log(Q(23,8))/2)*(2*log(Q(23,2))/log(Q(23,8))))) - 250) == 0 and RND(2*log(Q(23,2))/log(Q(23,8)),2) == Q(463,100) | $t=\dfrac{\ln(23/2)}r=\dfrac{2\ln11.5}{\ln(23/8)}\approx4.63$.
+\end{exmp}
+
+\begin{exmp}{A population above carrying capacity: $P'=0.5P\left(1-\frac P{200}\right)$, $P(0)=500$}{b12}
+Find $P$, its domain, $P(2)$ and the time at which $P=210$.
+
+\textbf{Solution.} $K=200$, $r=0.5$, $C=\frac{200}{500}-1=-\frac35\in(-1,0)$, so by Theorem~\ref{thm:logistic}(b) $P=\dfrac{200}{1-\frac35e^{-0.5t}}$ with domain $(t_*,\infty)$, $t_*=\frac1r\ln(-C)=2\ln\frac35\approx-1.022$ (the denominator is $0$ when $e^{-0.5t}=\frac53$). $P$ decreases to $200$. $P(2)=\dfrac{200}{1-0.6e^{-1}}\approx256.6$. For $P=210$: $1-0.6e^{-0.5t}=\frac{200}{210}=\frac{20}{21}$, $0.6e^{-0.5t}=\frac1{21}$, $e^{-0.5t}=\frac5{63}$, $t=2\ln\frac{63}5\approx5.07$.
+%@ b12 | Q(200,500)-1 == -Q(3,5) and simplify(1-Q(3,5)*exp(-Q(1,2)*(2*log(Q(3,5))))) == 0 and RND(2*log(Q(3,5)),3) == -Q(1022,1000) and RND(200/(1-Q(3,5)*exp(-1)),1) == Q(2566,10) and RND(2*log(Q(63,5)),2) == Q(507,100) | $0.6e^{-0.5t}=\frac1{21}$, $e^{-0.5t}=\frac5{63}$, $t=2\ln\frac{63}5\approx5.07$.
+\end{exmp}
+
+\subsection*{Group 7: Proofs}
+
+\begin{exmp}{Newton's law by a product trick (unwind a definition)}{b13}
+Prove: if $y'=k(y-A)$ on an interval $I$ ($k$ and $A$ constants) and $t_0\in I$, then $y(t)=A+(y(t_0)-A)e^{k(t-t_0)}$ on $I$. Deduce that if $y(t_0)\ne A$ then $y(t)\ne A$ for all $t$. Check with $k=0.3$, $A=5$, $y(0)=1$.
+
+\textbf{Plan.} Show that $z(t)=(y(t)-A)e^{-kt}$ has derivative $0$. This avoids dividing by $y-A$.
+\textbf{Proof.} By the Product Rule and the Chain Rule, $z'=y'e^{-kt}-k(y-A)e^{-kt}=\left(y'-k(y-A)\right)e^{-kt}=0$ because $y$ solves the equation. A function with derivative $0$ on an interval is constant (Theorem~\ref{9.1-thm:anti}), so $z(t)=z(t_0)$, that is $(y-A)e^{-kt}=(y(t_0)-A)e^{-kt_0}$, which is the formula. If $y(t_0)\ne A$ then $y(t)-A=(y(t_0)-A)e^{k(t-t_0)}\ne0$ because an exponential is never $0$. \emph{Check.} $y=5-4e^{0.3t}$ has $y'=-1.2e^{0.3t}$ and $0.3(y-5)=0.3(-4e^{0.3t})=-1.2e^{0.3t}$; $y(0)=1$. \emph{Common mistake:} dividing by $y-A$ at the start assumes $y\ne A$; the product trick covers $y=A$ as well.
+%@ b13 | simplify(diff((Function('f')(t)-a)*exp(-c*t),t) - (diff(Function('f')(t),t)-c*(Function('f')(t)-a))*exp(-c*t)) == 0 and simplify(diff(5-4*exp(Q(3,10)*t),t) - Q(3,10)*((5-4*exp(Q(3,10)*t))-5)) == 0 and (5-4*exp(Q(3,10)*0)) == 1 | \emph{Common mistake:} dividing by $y-A$ at the start assumes $y\ne A$; the product trick covers $y=A$ as well.
+\end{exmp}
+
+\begin{exmp}{Blow-up of $y'=y^p$ (use an earlier theorem)}{b14}
+Prove: for $p>0$ and $y_0>0$, the solution of $y'=y^p$, $y(0)=y_0$ blows up in finite time if and only if $p>1$, and then at $T=\dfrac{y_0^{1-p}}{p-1}$. Check with $p=3$, $y_0=2$.
+
+\textbf{Plan.} Apply Theorem~\ref{thm:dom}(b) with $h(u)=u^p$ on $J=(0,\infty)$, so $\beta=\infty$, and use the $p$-integral of Section~8.9.
+\textbf{Proof.} $h(u)=u^p$ is continuous and positive on $(0,\infty)$. By Theorem~\ref{thm:dom}, the solution (increasing, with values in $J$) is defined on $(T_-,T_+)$, tends to $\infty$ at $T_+$, and $T_+=\int_{y_0}^\infty\frac{ds}{s^p}$. By Theorem~\ref{8.9-thm:p}, this integral converges if and only if $p>1$, and then equals $\left[\dfrac{s^{1-p}}{1-p}\right]_{y_0}^{\infty}=\dfrac{y_0^{1-p}}{p-1}$ (because $s^{1-p}\to0$ when $p>1$). So $T_+<\infty$ exactly when $p>1$. For $p\le1$ the solution exists for all $t\ge0$ (for $p=1$ it is $y_0e^t$). \emph{Check.} $p=3$, $y_0=2$: $T=\frac{2^{-2}}{2}=\frac18$, and $y=\left(\frac14-2t\right)^{-1/2}$ has $y'=\left(\frac14-2t\right)^{-3/2}=y^3$, $y(0)=2$, and the base $\frac14-2t$ is $0$ at $t=\frac18$. \emph{Common mistake:} the borderline $p=1$ looks like $p>1$ but $\int^\infty ds/s$ diverges.
+%@ b14 | all(NUM(diff((Q(1,4)-2*t)**Q(-1,2),t).subs(t,v), ((Q(1,4)-2*t)**Q(-1,2)).subs(t,v)**3) == 0 for v in (0, Q(1,16), Q(1,10))) and ((Q(1,4)-0)**Q(-1,2)) == 2 and Q(1,4)-2*Q(1,8) == 0 and integrate(1/x**3,(x,2,oo)) == Q(1,8) | and the base $\frac14-2t$ is $0$ at $t=\frac18$. \emph{Common mistake:} the borderline $p=1$ looks like $p>1$ but $\int^\infty ds/s$ diverges.
+\end{exmp}
+
+% ---------------------------------------------------------------------
+\subsection*{Answers and discussion}
+
+\begin{description}
+
+  \item[Knowledge Check \ref{kc:kcsep}.] (i) $y'=ty+t=t(y+1)$: separable, $g(t)=t$, $h(y)=y+1$ (the sum factors). (ii) $y'=t+y^2$: not separable, because the right side is a sum that does not factor into a function of $t$ times a function of $y$. (iii) $y'=te^{t+y}=\left(te^t\right)e^y$: separable, $g(t)=te^t$, $h(y)=e^y$.
+%@ ans-kc1 | simplify(t*Symbol('u')+t - t*(Symbol('u')+1)) == 0 and simplify(t*exp(t+Symbol('u')) - (t*exp(t))*exp(Symbol('u'))) == 0 | (iii) $y'=te^{t+y}=\left(te^t\right)e^y$: separable, $g(t)=te^t$, $h(y)=e^y$.
+
+  \item[Knowledge Check \ref{kc:kclost}.] $h(y)=y^2-9=0$ at $y=3$ and $y=-3$, so $y=3$ and $y=-3$ are equilibrium solutions: $0=(t^2+1)(9-9)$. Division by $y^2-9$ loses them. Since $h(y)=y^2-9$ is a polynomial it is differentiable at $\pm3$, so Theorem~\ref{thm:eq} applies: no other solution ever takes the value $3$ or $-3$.
+%@ ans-kc2 | (3**2-9, (-3)**2-9) == (0, 0) | $h(y)=y^2-9=0$ at $y=3$ and $y=-3$, so $y=3$ and $y=-3$ are equilibrium solutions: $0=(t^2+1)(9-9)$.
+
+  \item[Knowledge Check \ref{kc:kclog}.] $K=80$, $P_0=20$, so $C=\frac{80}{20}-1=3$ and $P(t)=\dfrac{80}{1+3e^{-0.1t}}$. Check: $P(0)=\frac{80}4=20$.
+%@ ans-kc3 | Q(80,20)-1 == 3 and 80/(1+3*exp(-Q(1,10)*0)) == 20 | $K=80$, $P_0=20$, so $C=\frac{80}{20}-1=3$ and $P(t)=\dfrac{80}{1+3e^{-0.1t}}$.
+
+  \item[Pause and think \ref{think:thlost}.] In Example~\ref{ex:e1} the antiderivative of $\frac1h=\frac1y$ is $\ln\lvert y\rvert$. The equilibrium $y=0$ corresponds to $\ln\lvert y\rvert\to-\infty$; after exponentiating, $\lvert y\rvert=e^{c_1}e^{t^2}$ and renaming $\pm e^{c_1}$ as $C$, the value $C=0$ is a harmless member of the family, because $e^{c_1}\to0$ as $c_1\to-\infty$. In Example~\ref{ex:e3} the antiderivative of $\frac1{y^2}$ is $-\frac1y$, and $y\to0$ makes it $\to\pm\infty$: the constant would have to be infinite, so no real constant gives $y=0$. In short: when $h$ has a simple zero (like $y$ or $y-2$) the integral of $1/h$ is a logarithm and the equilibrium becomes $C=0$ after exponentiating; when the zero is of higher order (like $y^2$) it does not, and the equilibrium is lost for good. (In Example~\ref{ex:b5}, $y=2$ is in the family and $y=-2$ is not, for a related reason: the family is written with $\frac{y-2}{y+2}$, which is $0$ at $y=2$ and infinite at $y=-2$.)
+
+  \item[Pause and think \ref{think:thhyp}.] The bound $\lvert h(u)\rvert\le M\lvert u-b\rvert$ near $b$. For $h(u)=3u^{2/3}$ and $b=0$, $\lvert h(u)\rvert/\lvert u\rvert=3\lvert u\rvert^{-1/3}$ is unbounded as $u\to0$. Without the bound, the estimate $\lvert w'\rvert\le Kw$ is not available, and $w$ can reach $0$ in finite time. Example~\ref{ex:e5} shows that it does: $y=(t-s)^3$ for $t<s$ is negative with $w=-y=(s-t)^3$, which reaches $0$ at $t=s$, and $w'=-3w^{2/3}$ is much larger than $Kw$ near $0$.
+
+  \item[Pause and think \ref{think:thempty}.] For $t=60$: $1.3-0.025\cdot60=-0.2$, so $h(60)=0.04$ and $h'(60)=-0.05(-0.2)=+0.01$, while $-k\sqrt{h(60)}=-0.05\cdot0.2=-0.01$. The derivative is positive and the right side is negative, so the equation fails. The reason: the equation says $h'=-k\sqrt h$ with $\sqrt h=\sqrt{u^2}=\lvert u\rvert$ for $u=1.3-0.025t$; the formula was derived from $\sqrt h=u$, which is true only while $u\ge0$, that is for $t\le52$ (the same point as $\sqrt{u^2}=\lvert u\rvert$ in Section~9.1).
+%@ ans-th3 | -Q(1,20)*(Q(13,10)-Q(1,40)*60) == Q(1,100) and -Q(1,20)*sqrt((Q(13,10)-Q(1,40)*60)**2) == -Q(1,100) | The derivative is positive and the right side is negative, so the equation fails.
+
+\end{description}
+
+\end{document}
