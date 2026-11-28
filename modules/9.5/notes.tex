@@ -1,0 +1,825 @@
+\documentclass[11pt]{article}
+\usepackage[notes]{calc}
+\calcmodule{9}{5}{Modeling with Differential Equations}
+\calcxapp
+\calcxdoc{8.5}
+\calcxdoc{9.1}
+\calcxdoc{9.2}
+\calcxdoc{9.3}
+\calcxdoc{9.4}
+
+\begin{document}
+
+\section{Modeling with Differential Equations}
+
+\begin{guide}
+Chapter 9 so far has been about methods: how to recognize, solve and approximate a first-order differential equation. This last section turns the question around. We start from a situation, a population that grows, a tank that is being flushed, two species that eat one another, and ask how to \emph{write} the equation, what its solutions say about the situation, and where the model stops being true. Three families are studied in detail. In population models the rate of change is a function $f(P)$ of the population alone, and the shape of $f$ tells the whole story: the logistic model has $f(P)=rP(1-P/K)$, and the Gompertz model, used for tumors, has a differently shaped $f$ with a different solution. In stirred tank problems the equation $y'=ky+b$ of Section~9.4 reappears with $k=-R/V$ and $b=C_iR$, and we add the case in which the volume changes, which leads to a linear equation with a variable coefficient. In the predator--prey model two quantities change together; no formula for the solutions is available, yet a conserved quantity shows that the solution curves are closed and that both populations oscillate, out of step with one another.
+\end{guide}
+
+\textbf{By the end of this section you should be able to:}
+\begin{itemize}
+  \item carry out the modeling cycle: assumptions, equation, solution, interpretation, check against data, limits of the model;
+  \item read a growth rate function: equilibria, maximum, natural growth rate, carrying capacity, inflection of the solution; design a logistic function from an initial value, one later value and the carrying capacity;
+  \item solve the Gompertz equation and compare it with the logistic one (maximum growth rate, inflection point, speed);
+  \item set up and solve stirred tank problems, with constant and with changing volume, and interpret the steady state and the time constant $V/R$;
+  \item build a model from a verbal description (harvesting a fishery) and recognize when a model fails (negative population);
+  \item analyze the predator--prey equations: nullclines, equilibria, the four regions, circulation, the first integral, closed curves, and what they mean for the two populations over time;
+  \item prove the formulas for the growth rate maxima, the logistic design formula, the Gompertz solution, the stirred tank solutions, and the constancy of the Lotka--Volterra first integral and the closedness of its level curves.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\subsection*{The modeling cycle}
+
+A differential equation is a statement about how a quantity \emph{changes}, and changes are often easier to describe than the quantity itself. The work of modeling is to turn such a description into an equation that can be solved, and then to be honest about how far the answer can be trusted. Every example of this section follows the same cycle.
+
+\begin{proc}{The modeling cycle}{cycle}
+\begin{enumerate}[nosep]
+  \item \emph{Assumptions.} Say in words what is being modeled and what is assumed (the population has unlimited food; the tank is perfectly mixed). Choose variables and units.
+  \item \emph{Equation.} Write ``rate of change $=$ rate in $-$ rate out'' (or the like) in symbols. Check that every term has the same units.
+  \item \emph{Solve.} Find the equilibria first, then solve exactly if a method of Sections 9.3 and 9.4 applies; otherwise use a direction field or Euler's method (Section~9.2).
+  \item \emph{Interpret.} What do the parameters, the equilibria and the long-term behavior mean for the situation? Which are stable?
+  \item \emph{Check against data.} Compare the predictions with observations that were \emph{not} used to find the parameters.
+  \item \emph{Limits of the model.} Where do the assumptions fail? Does the formula give impossible values (a negative population, a concentration above the inflow)? Then go back to step~1 with better assumptions.
+\end{enumerate}
+\end{proc}
+
+% ---------------------------------------------------------------------
+\subsection*{Population models: the growth rate function}
+
+Let $P(t)$ be the size of a population at time $t\ge0$. If the rate of change depends only on the present size, the model is an autonomous equation of the kind studied in Section~9.2.
+
+\begin{defn}{Growth rate function}{growth}
+A \emph{population model} is an equation $P'(t)=f(P(t))$, where $f$ is the \emph{growth rate function}. The zeros of $f$ are the \emph{equilibrium solutions}. The two models of Section~9.3 are
+\[
+\text{exponential: } f(P)=rP,\qquad\qquad\text{logistic: } f(P)=rP\left(1-\frac PK\right),\quad r>0,\ K>0 .
+\]
+\end{defn}
+
+Because $P'=f(P)$, the sign of $f$ at the present size decides whether $P$ increases or decreases (Theorem~\ref{9.2-thm:trap}), and the size of $f$ is the speed. The graph of $f$ is therefore a graph of the \emph{speed against the size} (horizontal axis $P$, vertical axis $P'$), not a graph against time. For the exponential model $f=rP$ grows linearly with $P$: the larger the population, the faster it grows, without limit. For the logistic model $f$ is a parabola with zeros at $P=0$ and $P=K$; this is why it describes a bounded population. Section~9.3 solved this equation (Theorem~\ref{9.3-thm:logistic}); here we use that solution, $P(t)=\dfrac{K}{1+Ce^{-rt}}$ with $C=\dfrac K{P_0}-1$, and do not derive it again. What is new is reading the growth rate function.
+
+\begin{thm}{The logistic growth rate function}{growth}
+Let $r>0$, $K>0$ and $f(P)=rP\left(1-\dfrac PK\right)$.
+\begin{enumerate}[label=(\alph*),nosep]
+  \item $f(P)=\dfrac{rK}4-\dfrac rK\left(P-\dfrac K2\right)^2$. Hence $f$ has its maximum value $\dfrac{rK}4$, at $P=\dfrac K2$ and nowhere else; $f>0$ on $(0,K)$ and $f<0$ for $P>K$.
+  \item \emph{Natural growth rate.} $\dfrac{f(P)}{P}=r\left(1-\dfrac PK\right)\to r$ as $P\to0$: for $P$ much smaller than $K$ the model behaves like $P'\approx rP$, and $r$ is the growth rate per individual when there is no crowding.
+  \item Let $0<P_0<K$ and let $P$ be the solution with $P(0)=P_0$. Then $P'(t)=f(P(t))$ is largest at the time when $P=\dfrac K2$ if $P_0\le\frac K2$ (and at $t=0$ if $P_0>\frac K2$). Moreover $P''=r\left(1-\dfrac{2P}K\right)P'$, so $P$ is concave up while $P<\frac K2$ and concave down while $P>\frac K2$. If $P_0<\frac K2$ the graph of $P$ has exactly one inflection point, at the time $t_*=\dfrac1r\ln\left(\dfrac K{P_0}-1\right)$, where $P=\dfrac K2$; if $\frac K2\le P_0<K$ it has none for $t\ge0$.
+  \item For $\frac K2<P<K$ the function $t\mapsto f(P(t))$ is decreasing while $P(t)$ is increasing.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(a) Expand the right side: $\frac{rK}4-\frac rK\left(P^2-KP+\frac{K^2}4\right)=\frac{rK}4-\frac{rP^2}K+rP-\frac{rK}4=rP-\frac{rP^2}K=f(P)$. The square is $\ge0$ and equals $0$ only at $P=\frac K2$, so $f\le\frac{rK}4$ with equality only there. The signs are those of the factors $P$ and $1-\frac PK$.
+(b) For $P>0$, $\frac{f(P)}P=r\left(1-\frac PK\right)$, which tends to $r$ as $P\to0$.
+(c) By Theorem~\ref{9.3-thm:logistic}, $P=\frac K{1+Ce^{-rt}}$ with $C=\frac K{P_0}-1>0$ is defined for all $t$, lies in $(0,K)$ and is increasing, so $P'=f(P)>0$. The speed $P'(t)=f(P(t))$ is largest when $f$ is, at $P=\frac K2$, by part (a); this value is attained when $P_0\le\frac K2$, because $P$ is continuous and runs from $P_0$ up toward $K$; if $P_0>\frac K2$ then $P$ stays above $\frac K2$, where $f$ decreases, so the speed is largest at $t=0$. Differentiate $P'=f(P)$ with the Chain Rule: $P''=f'(P)P'=r\left(1-\frac{2P}K\right)P'$. Since $P'>0$, $P''$ has the sign of $1-\frac{2P}K$: positive for $P<\frac K2$, negative for $P>\frac K2$. Since $P$ is strictly increasing, it passes through $\frac K2$ at most once. $P(t)=\frac K2$ means $1+Ce^{-rt}=2$, that is $e^{-rt}=\frac1C$, $t=\frac1r\ln C$. This is $>0$ exactly when $C>1$, that is $P_0<\frac K2$; and then $P''$ changes sign there, an inflection. If $P_0\ge\frac K2$ then $C\le1$ and the solution is concave down for all $t\ge0$.
+(d) $\dfrac d{dt}f(P(t))=f'(P)P'=r\left(1-\frac{2P}K\right)P'<0$ when $\frac K2<P<K$ and $P'>0$, while $P'>0$ says that $P$ increases.
+%@ gr-thm | simplify(r*b/4 - (r/b)*(x-b/2)**2 - r*x*(1-x/b)) == 0 and simplify(diff(r*x*(1-x/b),x) - r*(1-2*x/b)) == 0 and simplify(b/(1+c*exp(-r*(log(c)/r))) - b/2) == 0 and simplify(diff(b/(1+c*exp(-r*t)),t,2) - r*(1-2*(b/(1+c*exp(-r*t)))/b)*diff(b/(1+c*exp(-r*t)),t)) == 0 | an inflection. If $P_0\ge\frac K2$ then $C\le1$ and the solution is concave down for all $t\ge0$.
+\end{proof}
+
+Part (d) answers a question that confuses many readers: the growth \emph{rate} falls once the population passes $\frac K2$, but the population keeps \emph{rising}, only more and more slowly. The two statements are about different things: $f$ is the speed of $P$, not $P$ itself.
+
+\begin{think}{Rate decreasing, population increasing}{thdecr}
+A town's population is $P(t)$ and $P'=f(P)$ with $f$ as in the theorem. A newspaper writes: ``the growth rate of the town has been falling for two years, so the town is shrinking.'' Using the graph of $f$ and the graph of $P$, say exactly what is wrong and what the falling rate does tell us.
+\end{think}
+
+\begin{exmp}{Reading a growth rate function: $P'=0.4\,P\left(1-\dfrac P{250}\right)$}{e1}
+(a) Find the equilibria, the maximum growth rate and where it occurs. (b) Compare $f(P)$ with $rP$ for small $P$. (c) For $P(0)=10$ find $P(t)$, the inflection time and check that the speed there is the maximum. (d) Say what happens for $P(0)=300$.
+
+\textbf{Solution.} (a) Here $r=0.4$, $K=250$. $f(P)=0.4P\left(1-\frac P{250}\right)=0$ when $P=0$ or $P=250$: these are the equilibria. By Theorem~\ref{thm:growth}(a) the maximum is $\frac{rK}4=\frac{0.4\cdot250}4=25$ and it occurs at $P=\frac K2=125$: a population of $125$ grows at $25$ individuals per unit time, faster than at any other size. Check: $f(125)=0.4\cdot125\cdot\left(1-\frac{125}{250}\right)=50\cdot\frac12=25$.
+%@ e1-a | Q(2,5)*Q(250)/4 == 25 and Q(2,5)*125*(1-Q(125,250)) == 25 and Q(2,5)*Q(260,1)*(1-Q(260,250)) == Q(2,5)*260*(-Q(1,25)) | Check: $f(125)=0.4\cdot125\cdot\left(1-\frac{125}{250}\right)=50\cdot\frac12=25$.
+(b) At $P=5$: $f(5)=0.4\cdot5\cdot\left(1-\frac5{250}\right)=2\cdot0.98=1.96$, while $rP=2$: the difference is only $2\%$, because $1-\frac P{250}$ is close to $1$ (Theorem~\ref{thm:growth}(b)). At $P=125$ the factor is $\frac12$ and $f$ is half of $rP$.
+%@ e1-b | Q(2,5)*5*(1-Q(5,250)) == Q(196,100) and Q(2,5)*5 == 2 and Q(196,100)/2 == Q(98,100) | and $f$ is half of $rP$.
+(c) $C=\frac K{P_0}-1=\frac{250}{10}-1=24$, so by Theorem~\ref{9.3-thm:logistic} $P(t)=\dfrac{250}{1+24e^{-0.4t}}$. Check: $P(0)=\frac{250}{25}=10$ and $P\to250$ as $t\to\infty$. The inflection is where $P=125$, i.e. $1+24e^{-0.4t}=2$, $e^{-0.4t}=\frac1{24}$, so $t_*=\frac{\ln24}{0.4}\approx7.945$ (this is $\frac1r\ln C$, Theorem~\ref{thm:growth}(c)). The speed there is $P'(t_*)=f(125)=25$; at the start it is $P'(0)=f(10)=0.4\cdot10\cdot\left(1-\frac1{25}\right)=3.84$, much slower. Check by differentiating: $P'=\dfrac{250\cdot24\cdot0.4e^{-0.4t}}{(1+24e^{-0.4t})^2}$, and at $t_*$ ($24e^{-0.4t_*}=1$) this is $\frac{250\cdot0.4}{4}=25$.
+%@ e1-c | Q(250,10)-1 == 24 and Q(250)/(1+24*exp(0)) == 10 and RND(log(24)/Q(2,5),3) == Q(7945,1000) and Q(2,5)*10*(1-Q(10,250)) == Q(384,100) and simplify(diff(250/(1+24*exp(-Q(2,5)*t)),t) - Q(2,5)*(250/(1+24*exp(-Q(2,5)*t)))*(1-(250/(1+24*exp(-Q(2,5)*t)))/250)) == 0 and simplify(diff(250/(1+24*exp(-Q(2,5)*t)),t).subs(t,5*log(24)/2) - 25) == 0 | and at $t_*$ ($24e^{-0.4t_*}=1$) this is $\frac{250\cdot0.4}{4}=25$.
+(d) For $P_0=300>K$: $f(300)=0.4\cdot300\cdot\left(1-\frac{300}{250}\right)=120\cdot(-0.2)=-24<0$, so $P$ decreases toward the equilibrium $250$ (Theorem~\ref{9.2-thm:trap}). The growth rate function is \emph{negative} above $K$: the carrying capacity attracts from both sides.
+%@ e1-d | Q(2,5)*300*(1-Q(300,250)) == -24 and Q(250,300)-1 == -Q(1,6) | the carrying capacity attracts from both sides.
+\end{exmp}
+
+\begin{kc}{Reading a growth rate function}{kcgrowth}
+For $P'=0.5\,P\left(1-\dfrac P{60}\right)$ find the equilibria, the maximum growth rate and the size at which it occurs.
+\end{kc}
+
+\subsection*{Designing a logistic function from data}
+
+In practice $K$, $P_0$ and one later measurement are known, and $r$ has to be found. Section~9.3 did this for one case; the same steps work in general.
+
+\begin{thm}{The design formula}{design}
+Let $K>0$ and let $P_0$ and $P_1$ be positive numbers on the same side of $K$ with $P_1$ strictly between $P_0$ and $K$ (so $0<P_0<P_1<K$, or $K<P_1<P_0$). For every $t_1>0$ there is exactly one $r>0$ such that the logistic solution $P=\dfrac K{1+Ce^{-rt}}$, $C=\dfrac K{P_0}-1$, satisfies $P(t_1)=P_1$, namely
+\[
+r=\frac1{t_1}\ln\frac{P_1\,(K-P_0)}{P_0\,(K-P_1)} .
+\]
+\end{thm}
+\begin{proof}
+$P(t_1)=P_1$ means $\frac K{1+Ce^{-rt_1}}=P_1$, that is $Ce^{-rt_1}=\frac K{P_1}-1=\frac{K-P_1}{P_1}$. Since $C=\frac{K-P_0}{P_0}$, $e^{-rt_1}=\frac{K-P_1}{P_1}\cdot\frac{P_0}{K-P_0}=\frac{P_0(K-P_1)}{P_1(K-P_0)}$. The quotient is positive (the factors $K-P_0$ and $K-P_1$ have the same sign). It is less than $1$: if $P_0<P_1<K$, then $P_0(K-P_1)<P_1(K-P_0)$ because $P_0K-P_0P_1<P_1K-P_0P_1$; if $K<P_1<P_0$, divide by the negative numbers and reverse the inequality, which gives the same conclusion. So $-rt_1=\ln$ of a number in $(0,1)$ has exactly one solution $r>0$, and $r=\frac1{t_1}\ln\frac{P_1(K-P_0)}{P_0(K-P_1)}$.
+%@ des-thm | simplify(((b/c-1)*exp(-r*t) - (b/x-1)).subs(r,log(x*(b-c)/(c*(b-x)))/t)) == 0 | has exactly one solution $r>0$, and $r=\frac1{t_1}\ln\frac{P_1(K-P_0)}{P_0(K-P_1)}$.
+\end{proof}
+
+\begin{exmp}{Designing a logistic model: $P(0)=20$, $P(3)=100$, $K=300$}{e2}
+A new colony of mussels on a pier is counted: $20$ at the start, $100$ after $3$ months, and a survey of similar piers suggests the colony levels off near $300$. (a) Find the logistic function. (b) Check it. (c) When will the colony reach $250$, and when is it growing fastest? (d) A later count finds $235$ at month $6$; is the model consistent?
+
+\textbf{Solution.} (a) $P_0=20$, $K=300$, $C=\frac{300}{20}-1=14$, so $P=\dfrac{300}{1+14e^{-rt}}$. Use $P(3)=100$: $1+14e^{-3r}=3$, so $e^{-3r}=\frac2{14}=\frac17$ and $r=\frac{\ln7}3\approx0.6486$ per month. (Theorem~\ref{thm:design} gives the same: $r=\frac13\ln\frac{100\cdot280}{20\cdot200}=\frac13\ln7$.) Since $e^{-rt}=e^{-t(\ln7)/3}=7^{-t/3}$,
+\[
+P(t)=\frac{300}{1+14\cdot7^{-t/3}}.
+\]
+(b) Check: $P(0)=\frac{300}{15}=20$; $P(3)=\frac{300}{1+14\cdot\frac17}=\frac{300}3=100$; and $P(t)\to300$ as $t\to\infty$.
+%@ e2-a | Q(300,20)-1 == 14 and simplify(300/(1+14*exp(-3*(log(7)/3))) - 100) == 0 and 300/(1+14) == 20 and RND(log(7)/3,4) == Q(6486,10000) and simplify(log(Q(100*280,20*200))/3 - log(7)/3) == 0 | and $P(t)\to300$ as $t\to\infty$.
+(c) $P=250$: $1+14\cdot7^{-t/3}=\frac{300}{250}=\frac65$, so $7^{-t/3}=\frac1{70}$ and $t=\frac{3\ln70}{\ln7}\approx6.55$ months. The speed is greatest at $P=\frac K2=150$ (Theorem~\ref{thm:growth}(c)), i.e. at $14\cdot7^{-t/3}=1$, $t_*=\frac{3\ln14}{\ln7}\approx4.07$ months, where $P'=\frac{rK}4=\frac{(\ln7)/3\cdot300}4=25\ln7\approx48.65$ colony members per month.
+%@ e2-c | simplify(300/(1+14*exp(-(log(7)/3)*(3*log(70)/log(7)))) - 250) == 0 and RND(3*log(70)/log(7),2) == Q(655,100) and simplify(300/(1+14*exp(-(log(7)/3)*(3*log(14)/log(7)))) - 150) == 0 and RND(3*log(14)/log(7),2) == Q(407,100) and RND(25*log(7),2) == Q(4865,100) | colony members per month.
+(d) The model predicts $P(6)=\frac{300}{1+14\cdot7^{-2}}=\frac{300}{1+\frac27}=\frac{300\cdot7}9=233.3$. The observed $235$ differs by $0.7\%$: consistent, so the model is not contradicted. A count of, say, $150$ at month $6$ would have shown that the carrying capacity or the logistic shape was wrong, and we would return to step~1 of the modeling cycle.
+%@ e2-d | Q(300,1+Q(14,49)) == Q(2100,9) and RND(Q(2100,9),1) == Q(2333,10) and RND(abs(Q(235)-Q(2100,9))/Q(235)*100,1) == Q(7,10) | and we would return to step~1 of the modeling cycle.
+\begin{center}
+\begin{tikzpicture}[x=0.78cm,y=0.0145cm]
+  \draw[->] (0,0) -- (10.6,0) node[right] {$t$ (months)};
+  \draw[->] (0,0) -- (0,345) node[above] {$P$};
+  \draw[dashed,gray] (0,300) -- (10.3,300) node[right,font=\small] {$P=300$};
+  \draw[very thick,blue!70!black,domain=0:10.2,samples=60,variable=\s] plot ({\s},{300/(1+14*exp(-0.648637*\s))});
+  \fill (0,20) circle (1.8pt) node[left,font=\small] {$(0,20)$};
+%@ g-e2-a | 300/(1+14*exp(-(log(7)/3)*0)) == 20 | \fill (0,20) circle (1.8pt) node[left,font=\small] {$(0,20)$};
+  \fill (3,100) circle (1.8pt) node[above left,font=\small] {$(3,100)$};
+%@ g-e2-b | simplify(300/(1+14*exp(-(log(7)/3)*3)) - 100) == 0 | \fill (3,100) circle (1.8pt) node[above left,font=\small] {$(3,100)$};
+  \fill[red!70!black] (4.0686,150) circle (1.8pt) node[below right,font=\small] {inflection $(4.07,150)$};
+%@ g-e2-c | simplify(300/(1+14*exp(-(log(7)/3)*(3*log(14)/log(7)))) - 150) == 0 and RND(3*log(14)/log(7),2) == Q(407,100) | \fill[red!70!black] (4.0686,150) circle (1.8pt) node[below right,font=\small] {inflection $(4.07,150)$};
+  \fill[green!50!black] (6,233.33) circle (1.8pt) node[below right,font=\small] {$(6,233.3)$ model};
+%@ g-e2-d | simplify(300/(1+14*exp(-(log(7)/3)*6)) - Q(2100,9)) == 0 | \fill[green!50!black] (6,233.33) circle (1.8pt) node[below right,font=\small] {$(6,233.3)$ model};
+  \foreach \tx in {2,4,6,8,10}{\draw (\tx,3) -- (\tx,-3) node[below,font=\small] {\tx};}
+  \foreach \py in {100,200}{\draw (0.1,\py) -- (-0.1,\py) node[left,font=\small] {\py};}
+\end{tikzpicture}
+\par\small\emph{Figure.} The designed logistic curve $P=\frac{300}{1+14\cdot7^{-t/3}}$ through the two data points, with the carrying capacity $300$ (dashed), the inflection point at $P=150$ (red) and the model value at month $6$ against which a later count is checked.
+\end{center}
+\end{exmp}
+
+% ---------------------------------------------------------------------
+\subsection*{The Gompertz model}
+
+Tumors, and some populations that are limited by their own growth history, are often modeled by the \emph{Gompertz equation}
+\[
+M'(t)=-rM\ln\frac MK,\qquad r>0,\ K>0,\ M>0,
+\]
+where $M$ is the mass of the tumor. Its growth rate function is $f(M)=-rM\ln\dfrac MK$. Like the logistic function it vanishes at $M=K$, is positive for $0<M<K$ and negative for $M>K$, but its shape is different, and so are its solutions.
+
+\begin{thm}{The Gompertz growth rate function}{gompmax}
+Let $r>0$, $K>0$ and $f(M)=-rM\ln\dfrac MK$ for $M>0$.
+\begin{enumerate}[label=(\alph*),nosep]
+  \item $f>0$ on $(0,K)$, $f(K)=0$, $f<0$ on $(K,\infty)$, and $f(M)\to0$ as $M\to0^+$.
+  \item $f$ has its maximum value $\dfrac{rK}e$, at $M=\dfrac Ke$ and nowhere else.
+\end{enumerate}
+Compare the logistic function, whose maximum is $\frac{rK}4$ at $\frac K2$: since $e<4$, the Gompertz maximum is larger ($\frac{rK}e\approx0.368\,rK$ against $0.25\,rK$) and occurs at a smaller population ($\frac Ke\approx0.368K$ against $0.5K$).
+\end{thm}
+\begin{proof}
+(a) For $0<M<K$, $\ln\frac MK<0$, so $f>0$; for $M>K$, $\ln\frac MK>0$, so $f<0$; $\ln1=0$. As $M\to0^+$, $M\ln M=\frac{\ln M}{1/M}\to\frac{1/M}{-1/M^2}=-M\to0$ by l'H\^opital's rule, so $f(M)=-rM\ln M+rM\ln K\to0$.
+(b) By the Product Rule $f'(M)=-r\ln\frac MK-rM\cdot\frac1M=-r\left(\ln\frac MK+1\right)$, and $f''(M)=-\frac rM<0$. So $f'$ is strictly decreasing, and it is $0$ only where $\ln\frac MK=-1$, that is $M=\frac Ke$; $f'>0$ to the left of this point and $f'<0$ to the right, so $f$ has its maximum there and only there. The value is $f\left(\frac Ke\right)=-r\frac Ke\ln\frac1e=\frac{rK}e$.
+%@ gm-max | simplify(diff(-r*x*log(x/b),x) - (-r*log(x/b)-r)) == 0 and simplify(diff(-r*x*log(x/b),x,2) + r/x) == 0 and limit(-x*log(x),x,0,'+') == 0 and simplify((-r*log(x/b)-r).subs(x,b/E)) == 0 and simplify((-r*x*log(x/b)).subs(x,b/E) - r*b/E) == 0 | The value is $f\left(\frac Ke\right)=-r\frac Ke\ln\frac1e=\frac{rK}e$.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1.55cm,y=2.1cm]
+  \draw[->] (0,0) -- (5.1,0) node[right] {$P,\ M$};
+  \draw[->] (0,-1.05) -- (0,1.75) node[above] {$P',\ M'$};
+  \begin{scope}
+    \clip (0,-1.05) rectangle (4.9,1.65);
+    \draw[very thick,red!70!black,domain=0:4.8,samples=60,variable=\s] plot ({\s},{\s*(1-\s/4)});
+    \draw[very thick,blue!70!black,domain=0.012:4.8,samples=90,variable=\s] plot ({\s},{-\s*ln(\s/4)});
+  \end{scope}
+  \fill[red!70!black] (2,1) circle (1.8pt) node[above right,font=\small] {logistic max $(\frac K2,\frac{rK}4)$};
+%@ g-gr-a | Q(1)*2*(1-Q(2,4)) == 1 | \fill[red!70!black] (2,1) circle (1.8pt) node[above right,font=\small] {logistic max $(\frac K2,\frac{rK}4)$};
+  \fill[blue!70!black] (1.4715,1.4715) circle (1.8pt) node[above left,font=\small] {Gompertz max $(\frac Ke,\frac{rK}e)$};
+%@ g-gr-b | simplify(-(4/E)*log((4/E)/4) - 4/E) == 0 and RND(4/E,4) == Q(14715,10000) | \fill[blue!70!black] (1.4715,1.4715) circle (1.8pt) node[above left,font=\small] {Gompertz max $(\frac Ke,\frac{rK}e)$};
+  \fill (4,0) circle (1.6pt) node[below,font=\small] {$K=4$};
+%@ g-gr-c | Q(1)*4*(1-Q(4,4)) == 0 and -4*log(Integer(4)/4) == 0 | \fill (4,0) circle (1.6pt) node[below,font=\small] {$K=4$};
+  \draw[dashed,gray] (1.4715,0) -- (1.4715,1.4715);
+  \node[below,font=\small] at (1.4715,0) {$\frac Ke$};
+  \node[below,font=\small] at (2.1,0) {$\frac K2$};
+  \draw[dashed,gray] (2,0) -- (2,1);
+\end{tikzpicture}
+\par\small\emph{Figure.} The two growth rate functions for $r=1$, $K=4$: the logistic parabola (red) and the Gompertz curve (blue) have the same zeros, but the Gompertz curve is higher and its maximum lies to the left. The horizontal axis is the \emph{size} ($P$ or $M$), the vertical axis is the \emph{speed}.
+\end{center}
+
+\subsection*{Solving the Gompertz equation}
+
+\textbf{Method 1: separate and integrate.} Divide by $M\ln\frac MK$ (this removes the equilibrium $M=K$, where $\ln\frac MK=0$; keep it in mind): $\dfrac{M'}{M\ln(M/K)}=-r$. Integrate with respect to $t$; on the left use the substitution $u=\ln\frac MK$, $du=\frac{dM}M$: $\int\dfrac{du}u=\ln\lvert u\rvert$. So $\ln\left\lvert\ln\frac MK\right\rvert=-rt+c_1$, hence $\ln\frac MK=Ce^{-rt}$ with $C=\pm e^{c_1}\ne0$, and $M=K\exp\left(Ce^{-rt}\right)$. The lost equilibrium $M=K$ is the member $C=0$.
+\textbf{Method 2: reduce to Section~9.4.} Put $u=\ln\frac MK$ (possible for $M>0$). By the Chain Rule $u'=\frac{M'}M=-r\ln\frac MK=-ru$. This is the equation $y'=ky+b$ of Section~9.4 with $k=-r$ and $b=0$, whose solutions are $u=u_0e^{-rt}$ (Theorem~\ref{9.4-thm:model}), \emph{including} $u=0$, with no division and no lost equilibrium.
+
+\begin{thm}{The solution of the Gompertz equation}{gompsol}
+Let $r>0$, $K>0$, $M_0>0$. The initial value problem $M'=-rM\ln\frac MK$, $M(0)=M_0$ has exactly one positive solution,
+\[
+M(t)=K\left(\frac{M_0}K\right)^{e^{-rt}}=K\exp\left(\ln\frac{M_0}K\;e^{-rt}\right),\qquad t\in(-\infty,\infty).
+\]
+\begin{enumerate}[label=(\alph*),nosep]
+  \item $M(t)\to K$ as $t\to\infty$. If $M_0<K$, $M$ is increasing and $M\to0$ as $t\to-\infty$; if $M_0=K$, $M=K$; if $M_0>K$, $M$ is decreasing (and $M\to\infty$ as $t\to-\infty$).
+  \item If $M_0<\frac Ke$, the graph of $M$ has exactly one inflection point, at $t_*=\dfrac1r\ln\ln\dfrac K{M_0}$, where $M=\dfrac Ke$ and $M'=\dfrac{rK}e$ is the maximum speed; if $\frac Ke\le M_0<K$ there is none for $t\ge0$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+\emph{The formula is a solution.} Let $c=\ln\frac{M_0}K$ and $M=Ke^{ce^{-rt}}$. Then $M'=M\cdot c\cdot(-r)e^{-rt}$ (Chain Rule) and $\ln\frac MK=ce^{-rt}$, so $-rM\ln\frac MK=-rMce^{-rt}=M'$. Also $M(0)=Ke^{c}=K\cdot\frac{M_0}K=M_0$.
+\emph{It is the only positive solution.} If $M>0$ is a solution, $u=\ln\frac MK$ satisfies $u'=-ru$ and $u(0)=\ln\frac{M_0}K=c$, so by Theorem~\ref{9.4-thm:model}(b)--(c) $u=ce^{-rt}$ on the whole interval of the solution; hence $M=Ke^{u}$ is the function above, which is defined for all $t$.
+(a) As $t\to\infty$, $e^{-rt}\to0$, so $ce^{-rt}\to0$ and $M\to Ke^0=K$. The exponent $u=ce^{-rt}$ has the sign of $c$, and $\frac{du}{dt}=-rce^{-rt}$ has the opposite sign. If $M_0<K$ then $c<0$, $u$ is increasing, so $M=Ke^u$ is increasing; as $t\to-\infty$, $e^{-rt}\to\infty$, $u\to-\infty$, $M\to0$. If $M_0>K$ then $c>0$ and $u$ and $M$ decrease; $M\to\infty$ as $t\to-\infty$. If $M_0=K$ then $c=0$.
+(b) Let $M_0<K$, so $M'>0$. Differentiating $M'=f(M)$ gives $M''=f'(M)M'=-r\left(\ln\frac MK+1\right)M'$ (Theorem~\ref{thm:gompmax}), whose sign is that of $-\left(u+1\right)$: positive while $u<-1$ ($M<\frac Ke$), negative while $u>-1$. Since $u$ is increasing, it passes through $-1$ at most once; $u(t)=-1$ means $ce^{-rt}=-1$, $e^{-rt}=\frac1{-c}=\frac1{\ln(K/M_0)}$, $t=\frac1r\ln\ln\frac K{M_0}$. This is positive exactly when $\ln\frac K{M_0}>1$, that is $M_0<\frac Ke$; then $M''$ changes sign there, and the speed is $f\left(\frac Ke\right)=\frac{rK}e$ (Theorem~\ref{thm:gompmax}). If $\frac Ke\le M_0<K$ then $u(0)\ge-1$ and the solution is concave down for all $t\ge0$.
+%@ gs-thm | simplify(diff(b*exp(c*exp(-r*t)),t) + r*(b*exp(c*exp(-r*t)))*(c*exp(-r*t))) == 0 and simplify((b*exp(c*exp(-r*0))).subs(c,log(x/b)) - x) == 0 and limit(exp(-3*exp(-2*t)),t,oo) == 1 and limit(exp(-3*exp(-2*t)),t,-oo) == 0 and simplify(c*exp(-r*(log(-c)/r)) + 1) == 0 | and the solution is concave down for all $t\ge0$.
+\end{proof}
+
+\begin{exmp}{A tumor: $M'=-0.3\,M\ln\dfrac M{24}$, $M(0)=0.5$}{e3}
+A tumor has mass $0.5$ g when first detected. Assume Gompertz growth with $r=0.3$ per week and ceiling $K=24$ g. (a) Find $M(t)$ and check it. (b) When does the tumor grow fastest, how large is it then and how fast does it grow? (c) How long to reach $95\%$ of $K$? (d) Compare with the logistic model with the same $r$, $K$ and $M_0$.
+
+\textbf{Solution.} (a) $\frac{M_0}K=\frac{0.5}{24}=\frac1{48}$, so by Theorem~\ref{thm:gompsol}
+\[
+M(t)=24\left(\frac1{48}\right)^{e^{-0.3t}}=24\exp\left(-\ln48\;e^{-0.3t}\right).
+\]
+Check: $M(0)=24\cdot\frac1{48}=0.5$. With $u=\ln\frac M{24}=-\ln48\,e^{-0.3t}$ we get $M'=M\cdot(0.3\ln48\,e^{-0.3t})$, and $-0.3M\ln\frac M{24}=-0.3M\cdot(-\ln48\,e^{-0.3t})$, the same. As $t\to\infty$, $M\to24$.
+%@ e3-a | Q(5,10)/24 == Q(1,48) and simplify(diff(24*exp(-log(48)*exp(-Q(3,10)*t)),t) - (-Q(3,10)*(24*exp(-log(48)*exp(-Q(3,10)*t)))*(-log(48)*exp(-Q(3,10)*t)))) == 0 and (24*exp(-log(48)*exp(0))) == Q(1,2) | As $t\to\infty$, $M\to24$.
+(b) The speed is greatest at $M=\frac Ke=\frac{24}e\approx8.83$ g, and the maximum speed is $\frac{rK}e=\frac{0.3\cdot24}e\approx2.65$ g per week. The time is $t_*=\frac1r\ln\ln\frac K{M_0}=\frac{\ln\ln48}{0.3}=\frac{\ln3.8712}{0.3}\approx\frac{1.3535}{0.3}\approx4.51$ weeks (positive, since $M_0=0.5<8.83$). Check: at $t_*$, $e^{-0.3t_*}=\frac1{\ln48}$, so $M(t_*)=24\exp(-1)=\frac{24}e$.
+%@ e3-b | RND(24/E,2) == Q(883,100) and RND(Q(3,10)*24/E,2) == Q(265,100) and RND(log(log(48))/Q(3,10),2) == Q(451,100) and simplify(24*exp(-log(48)*exp(-Q(3,10)*(log(log(48))/Q(3,10)))) - 24/E) == 0 | so $M(t_*)=24\exp(-1)=\frac{24}e$.
+(c) $M=0.95K$ means $\left(\frac1{48}\right)^{e^{-0.3t}}=0.95$. Take logarithms: $e^{-0.3t}\ln\frac1{48}=\ln0.95$, so $e^{-0.3t}=\frac{\ln(20/19)}{\ln48}\approx\frac{0.05129}{3.8712}\approx0.01325$, and $t=\frac{-\ln0.013251}{0.3}\approx14.41$ weeks.
+%@ e3-c | RND(log(Q(20,19))/log(48),5) == Q(1325,100000) and RND(-log(log(Q(20,19))/log(48))/Q(3,10),2) == Q(1441,100) and simplify(24*exp(-log(48)*(log(Q(20,19))/log(48))) - Q(24*19,20)) == 0 | $e^{-0.3t}=\frac{\ln(20/19)}{\ln48}\approx\frac{0.05129}{3.8712}\approx0.01325$, and $t=\frac{-\ln0.013251}{0.3}\approx14.41$ weeks.
+(d) The logistic solution is $P=\frac{24}{1+47e^{-0.3t}}$ ($C=\frac{24}{0.5}-1=47$). Its fastest growth is at $P=12$ g, at $t=\frac{\ln47}{0.3}\approx12.83$ weeks, with speed $\frac{rK}4=1.8$ g per week; it reaches $95\%$ of $K$ when $47e^{-0.3t}=\frac1{19}$, i.e. $t=\frac{\ln893}{0.3}\approx22.65$ weeks. So with the same $r$, $K$ and starting mass the Gompertz tumor is fastest earlier (week $4.5$ against $12.8$), at a smaller size ($8.8$ g against $12$ g), faster ($2.65$ against $1.8$ g per week), and arrives near the ceiling much sooner ($14.4$ against $22.7$ weeks). The mathematics cannot say which model describes a real tumor; that is decided by data (step~5 of the cycle).
+%@ e3-d | Q(24,Q(1,2))-1 == 47 and RND(log(47)/Q(3,10),2) == Q(1283,100) and Q(3,10)*24/4 == Q(18,10) and 47*Q(19,1) == 893 and RND(log(893)/Q(3,10),2) == Q(2265,100) | The mathematics cannot say which model describes a real tumor; that is decided by data (step~5 of the cycle).
+\end{exmp}
+
+\begin{center}
+\begin{tikzpicture}[x=0.52cm,y=0.42cm]
+  \draw[->] (0,0) -- (12.6,0) node[right] {$t$};
+  \draw[->] (0,0) -- (0,11.3) node[above] {size};
+  \draw[dashed,gray] (0,10) -- (12.3,10) node[right,font=\small] {$K=10$};
+  \draw[dashed,gray] (0,5) -- (4.394,5);
+  \draw[dashed,gray] (0,3.679) -- (1.668,3.679);
+  \draw[very thick,red!70!black,domain=0:12.2,samples=60,variable=\s] plot ({\s},{10/(1+9*exp(-0.5*\s))});
+  \draw[very thick,blue!70!black,domain=0:12.2,samples=60,variable=\s] plot ({\s},{10*exp(-2.302585*exp(-0.5*\s))});
+  \fill[red!70!black] (4.3944,5) circle (1.8pt) node[below right,font=\small] {logistic inflection $(4.39,5)$};
+%@ g-cmp-a | simplify(10/(1+9*exp(-Q(1,2)*(2*log(9)))) - 5) == 0 and RND(2*log(9),2) == Q(439,100) | \fill[red!70!black] (4.3944,5) circle (1.8pt) node[below right,font=\small] {logistic inflection $(4.39,5)$};
+  \fill[blue!70!black] (1.668,3.679) circle (1.8pt) node[above left,font=\small] {Gompertz inflection $(1.67,3.68)$};
+%@ g-cmp-b | simplify(10*exp(log(Q(1,10))*exp(-Q(1,2)*(2*log(log(10))))) - 10/E) == 0 and RND(2*log(log(10)),2) == Q(167,100) and RND(10/E,2) == Q(368,100) | \fill[blue!70!black] (1.668,3.679) circle (1.8pt) node[above left,font=\small] {Gompertz inflection $(1.67,3.68)$};
+  \fill (0,1) circle (1.6pt) node[left,font=\small] {$1$};
+%@ g-cmp-c | 10/(1+9*exp(0)) == 1 and 10*exp(log(Q(1,10))*exp(0)) == 1 | \fill (0,1) circle (1.6pt) node[left,font=\small] {$1$};
+  \foreach \tx in {2,4,6,8,10,12}{\draw (\tx,0.1) -- (\tx,-0.1) node[below,font=\small] {\tx};}
+  \node[red!70!black,font=\small] at (9.2,6.6) {logistic};
+  \node[blue!70!black,font=\small] at (8.2,9.4) {Gompertz};
+\end{tikzpicture}
+\par\small\emph{Figure.} Logistic $P=\frac{10}{1+9e^{-t/2}}$ and Gompertz $M=10\cdot(0.1)^{e^{-t/2}}$ for the same $r=\frac12$, $K=10$ and starting size $1$. The Gompertz curve turns from convex to concave at $K/e\approx3.68$, the logistic curve at $K/2=5$.
+\end{center}
+
+% ---------------------------------------------------------------------
+\subsection*{Stirred tank reactions}
+
+A \emph{stirred tank} is a vessel with volume $V$ liters that is filled with a solution of a substance (salt, sugar, a drug in the blood, a pollutant in a lake). A solution with concentration $C_i$ g/L flows in at the rate $R$ L/min, and thoroughly mixed solution flows out at the same rate $R$. Let $m(t)$ be the mass of the substance in the tank.
+
+\textbf{Assumptions.} (i) The volume is constant: the inflow and outflow rates are equal. (ii) The tank is perfectly mixed, so its concentration is $c=\frac mV$ everywhere, and the solution that leaves has this concentration. (iii) $R$ and $C_i$ are constant. \textbf{Equation.} Mass changes only by flow: $m'=\text{rate in}-\text{rate out}$. The substance enters at $C_i\ \text{g/L}\times R\ \text{L/min}=C_iR$ g/min, and leaves at $c\times R=\frac mVR$ g/min. Therefore
+\[
+m'(t)=-\frac RV\,m(t)+C_iR,\qquad m(0)=m_0 .
+\]
+(Check the units: $\frac RV$ is per minute and $C_iR$ is grams per minute.) This is exactly the equation $y'=ky+b$ of Definition~\ref{9.4-def:model}, with $k=-\frac RV<0$ and $b=C_iR$. So Section~9.4 already says everything: the equilibrium is $-\frac bk=C_iV$, and it is stable.
+
+\begin{thm}{The stirred tank}{tank}
+Let $V,R,C_i>0$, $m_0\ge0$, and $c_0=\frac{m_0}V$. Put $\tau=\dfrac VR$ (the \emph{time constant}). The solution of $m'=-\frac RVm+C_iR$, $m(0)=m_0$ is
+\[
+m(t)=C_iV+(m_0-C_iV)e^{-t/\tau},\qquad c(t)=\frac{m(t)}V=C_i+(c_0-C_i)e^{-t/\tau},\qquad t\ge0.
+\]
+\begin{enumerate}[label=(\alph*),nosep]
+  \item \emph{Steady state.} $m\to C_iV$ and $c\to C_i$ as $t\to\infty$, whatever $m_0$ is: the original contents are flushed out and replaced by the inflow. The steady state does not depend on $R$.
+  \item \emph{Time scale.} The gap $\lvert c(t)-C_i\rvert=\lvert c_0-C_i\rvert e^{-t/\tau}$ is multiplied by $e^{-1}\approx0.368$ every $\tau$ units of time, it falls to the fraction $q\in(0,1)$ of its initial size at $t=\tau\ln\dfrac1q$, and it halves every $\tau\ln2$.
+  \item \emph{Effect of $R$.} Multiplying $R$ by $\lambda>0$ does not change the steady state and divides every such time by $\lambda$: $m_{\lambda R}(t)=m_R(\lambda t)$.
+  \item \emph{Between the two values.} $c(t)$ is strictly monotone and stays strictly between $c_0$ and $C_i$ if $c_0\ne C_i$; if $c_0=C_i$ then $c(t)=C_i$ for all $t$. The concentration satisfies $c'=\frac RV(C_i-c)$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+By Theorem~\ref{9.4-thm:model}(c) with $k=-\frac RV$, $b=C_iR$, $-\frac bk=C_iV$: $m(t)=\left(m_0-C_iV\right)e^{-Rt/V}+C_iV$, and $\frac RV=\frac1\tau$. Divide by $V$ for $c$.
+(a) Since $k<0$, $e^{-t/\tau}\to0$ (Theorem~\ref{9.4-thm:stab}(a)); the limit does not contain $R$.
+(b) $c-C_i=(c_0-C_i)e^{-t/\tau}$. This equals $q(c_0-C_i)$ when $e^{-t/\tau}=q$, that is $t=\tau\ln\frac1q$ (Theorem~\ref{9.4-thm:stab}(a) with $\frac1{\lvert k\rvert}=\tau$); $q=\frac12$ gives $\tau\ln2$; at $t=\tau$ the factor is $e^{-1}$.
+(c) $m$ depends on $R$ and $t$ only through $\frac{Rt}V=\frac t\tau$ and through $C_iV$, which does not contain $R$.
+(d) $c-C_i=(c_0-C_i)e^{-t/\tau}$ has the sign of $c_0-C_i$ for all $t$ and its size strictly decreases to $0$ if $c_0\ne C_i$, so $c$ moves monotonically from $c_0$ toward $C_i$ without reaching it. Differentiating, $c'=-\frac1\tau(c_0-C_i)e^{-t/\tau}=\frac1\tau\left(C_i-c\right)=\frac RV\left(C_i-c\right)$.
+%@ tk-thm | simplify(((x-c*b)*exp(-a*0/b)+c*b) - x) == 0 and simplify(diff((x-c*b)*exp(-a*t/b)+c*b,t) - (-a/b*((x-c*b)*exp(-a*t/b)+c*b)+c*a)) == 0 and simplify(exp(-a*((b/a)*log(2))/b) - Q(1,2)) == 0 and simplify(diff(c+(x-c)*exp(-a*t/b),t) - a/b*(c-(c+(x-c)*exp(-a*t/b)))) == 0 | $c'=-\frac1\tau(c_0-C_i)e^{-t/\tau}=\frac1\tau\left(C_i-c\right)=\frac RV\left(C_i-c\right)$.
+\end{proof}
+
+The last formula shows that $c'=\frac RV(C_i-c)$ is Newton's law of cooling of Section~9.4 with the room temperature replaced by the inflow concentration and the cooling constant by $\frac RV$: a stirred tank \emph{cools} toward $C_i$, and $\tau=\frac VR$ is the time scale. Doubling the flow does not change where the tank ends up, only how fast it gets there.
+
+\begin{kc}{A tank}{kctank}
+A $200$ L tank receives $4$ L/min of a solution with concentration $3$ g/L and drains $4$ L/min. Find the time constant, the steady-state mass and the steady-state concentration.
+\end{kc}
+
+\begin{exmp}{A brine tank: $V=800$ L, $R=6$ L/min, $C_i=10$ g/L, $c_0=3$ g/L}{e4}
+(a) Write and solve the initial value problem for the mass of salt. (b) Find the concentration, the time constant and the time at which the concentration reaches $9$ g/L. (c) Check.
+
+\textbf{Solution.} (a) Initial mass: $m_0=c_0V=3\cdot800=2400$ g. Rates: $\frac RV=\frac6{800}=0.0075$ per minute and $C_iR=10\cdot6=60$ g/min. So $m'=-0.0075m+60$, $m(0)=2400$, an equation $y'=ky+b$ with $k=-0.0075$, $b=60$. The equilibrium is $-\frac bk=\frac{60}{0.0075}=8000=C_iV$. By Theorem~\ref{thm:tank}, $m(t)=8000+(2400-8000)e^{-0.0075t}=8000-5600e^{-0.0075t}$ grams.
+(b) $c=\frac m{800}=10-7e^{-0.0075t}$ g/L. The time constant is $\tau=\frac VR=\frac{800}6\approx133.3$ min; after one $\tau$ the gap $10-c=7e^{-1}$ is $36.8\%$ of its initial size $7$. For $c=9$: $7e^{-0.0075t}=1$, $e^{-0.0075t}=\frac17$, $t=\frac{\ln7}{0.0075}\approx259.5$ min.
+(c) Check: $m(0)=8000-5600=2400$. $m'=5600\cdot0.0075\,e^{-0.0075t}=42e^{-0.0075t}$, and $-0.0075m+60=-60+42e^{-0.0075t}+60=42e^{-0.0075t}$.
+%@ e4-a | Q(6,800) == Q(75,10000) and Q(60)/Q(75,10000) == 8000 and 8000-5600 == 2400 and simplify(diff(8000-5600*exp(-Q(75,10000)*t),t) - (-Q(75,10000)*(8000-5600*exp(-Q(75,10000)*t))+60)) == 0 and RND(Integer(800)/6,1) == Q(1333,10) and RND(log(7)/Q(75,10000),1) == Q(2595,10) | and $-0.0075m+60=-60+42e^{-0.0075t}+60=42e^{-0.0075t}$.
+\emph{Alternative: separate and integrate.} Factor the right side: $m'=-0.0075(m-8000)$. The equilibrium $m=8000$ is a solution. For $m\ne8000$ separate: $\dfrac{dm}{m-8000}=-0.0075\,dt$; integrate (substitution $u=m-8000$): $\ln\lvert m-8000\rvert=-0.0075t+c_1$; exponentiate: $m-8000=Ce^{-0.0075t}$, $C=\pm e^{c_1}$, and $C=0$ is the equilibrium that the division removed. The initial value gives $C=2400-8000=-5600$, the same solution.
+%@ e4-alt | simplify(diff(8000-5600*exp(-Q(75,10000)*t),t)/((8000-5600*exp(-Q(75,10000)*t))-8000) + Q(75,10000)) == 0 and 2400-8000 == -5600 | The initial value gives $C=2400-8000=-5600$, the same solution.
+\begin{center}
+\begin{tikzpicture}[x=0.0125cm,y=0.00052cm]
+  \draw[->] (0,0) -- (545,0) node[right] {$t$ (min)};
+  \draw[->] (0,0) -- (0,9200) node[above] {$m$ (g)};
+  \draw[dashed,green!50!black] (0,8000) -- (535,8000) node[right,font=\small] {$m=8000$};
+  \draw[very thick,blue!70!black,domain=0:520,samples=60,variable=\s] plot ({\s},{8000-5600*exp(-0.0075*\s)});
+  \fill (0,2400) circle (1.8pt) node[left,font=\small] {$2400$};
+%@ g-e4-a | 8000-5600*exp(0) == 2400 | \fill (0,2400) circle (1.8pt) node[left,font=\small] {$2400$};
+  \fill (133.33,5939.9) circle (1.8pt) node[below right,font=\small] {$t=\tau$: $5940$};
+%@ g-e4-b | 8000-5600*exp(-Q(3,400)*Q(400,3)) == 8000-5600/E and RND(8000-5600/E,1) == Q(59399,10) | \fill (133.33,5939.9) circle (1.8pt) node[below right,font=\small] {$t=\tau$: $5940$};
+  \fill[red!70!black] (259.45,7200) circle (1.8pt) node[below right,font=\small] {$(259.5,\,7200)$: $9$ g/L};
+%@ g-e4-c | simplify(8000-5600*exp(-Q(3,400)*(400*log(7)/3)) - 7200) == 0 and RND(400*log(7)/3,2) == Q(25945,100) | \fill[red!70!black] (259.45,7200) circle (1.8pt) node[below right,font=\small] {$(259.5,\,7200)$: $9$ g/L};
+  \foreach \tx in {100,200,300,400,500}{\draw (\tx,100) -- (\tx,-100) node[below,font=\small] {\tx};}
+\end{tikzpicture}
+\par\small\emph{Figure.} The mass of salt, $m=8000-5600e^{-0.0075t}$, rises from $2400$ g toward the steady state $C_iV=8000$ g (dashed). After one time constant $\tau\approx133$ min it has covered $63\%$ of the distance; the concentration reaches $9$ g/L, i.e.\ $m=7200$ g, at about $259.5$ min.
+\end{center}
+\end{exmp}
+
+\begin{exmp}{Flushing a pool, and the effect of the pump}{e5}
+A pool of $V=150{,}000$ L contains a chemical at $4$ mg/L. It is flushed with clean water at $R=3000$ L/h (the same amount leaves). (a) Find $c(t)$. (b) When is $c\le0.5$ mg/L? (c) How does the answer change if the pump is replaced by one with twice the flow? (d) What did we assume?
+
+\textbf{Solution.} (a) Clean water means $C_i=0$. $m_0=4\cdot150000=600000$ mg and $\frac RV=\frac{3000}{150000}=0.02$ per hour, so $m'=-0.02m$, $m(0)=600000$. By Theorem~\ref{thm:tank}, $m=600000e^{-0.02t}$ and $c=\frac m{150000}=4e^{-0.02t}$ mg/L, with $\tau=\frac VR=50$ h. Check: $c(0)=4$ and $c'=-0.08e^{-0.02t}=-0.02c$.
+(b) $4e^{-0.02t}=0.5$ gives $e^{-0.02t}=\frac18$ and $t=50\ln8\approx103.97$ h, about $4.3$ days.
+(c) With $R=6000$, $\tau=25$ h and $t=25\ln8\approx51.99$ h: half the time (Theorem~\ref{thm:tank}(c)); the final concentration is still $0$.
+(d) Step~6 of the cycle: perfect mixing. In a real pool the water near the outlet is cleaned faster than the corners, so the true time is longer than $104$ h; the formula is a lower estimate for the time, not an exact value.
+%@ e5-a | Q(3000,150000) == Q(2,100) and 4*150000 == 600000 and Q(150000,3000) == 50 and simplify(diff(4*exp(-Q(2,100)*t),t) - (-Q(2,100))*(4*exp(-Q(2,100)*t))) == 0 and RND(50*log(8),2) == Q(10397,100) and RND(25*log(8),2) == Q(5199,100) | the formula is a lower estimate for the time, not an exact value.
+\emph{Alternative: separate and integrate.} $m'=-0.02m$; $m=0$ is the equilibrium; for $m\ne0$, $\dfrac{dm}m=-0.02\,dt$, $\ln\lvert m\rvert=-0.02t+c_1$, $m=Ce^{-0.02t}$, and $m(0)=600000$ gives $C=600000$.
+\end{exmp}
+
+\begin{exmp}{Two-sided check: inflow stronger and weaker than the tank}{e6}
+A tank holds $V=500$ L at $c_0=6$ g/L and receives $R=10$ L/min (and drains $10$ L/min). Compare the inflow concentrations (i) $C_i=10$ g/L and (ii) $C_i=2$ g/L.
+
+\textbf{Solution.} $\tau=\frac{500}{10}=50$ min and $m_0=3000$ g in both cases. The steady-state masses are $C_iV=5000$ and $1000$ g. By Theorem~\ref{thm:tank}: (i) $c=10-4e^{-t/50}$, which increases from $6$ toward $10$; (ii) $c=2+4e^{-t/50}$, which decreases from $6$ toward $2$. In both cases the gap to the inflow concentration is $4e^{-t/50}$: it is the \emph{same} function, so both tanks get within $0.5$ g/L of their inflow concentration at the same time, $4e^{-t/50}=0.5$, $t=50\ln8\approx103.97$ min.
+\emph{Check against the equation} $c'=\frac RV(C_i-c)=0.02(C_i-c)$: (i) $c'=0.08e^{-t/50}$ and $0.02(10-c)=0.02\cdot4e^{-t/50}=0.08e^{-t/50}$; (ii) $c'=-0.08e^{-t/50}$ and $0.02(2-c)=-0.08e^{-t/50}$. A second check is the symmetry: $c_{(i)}+c_{(ii)}=12=2c_0$ for all $t$, because the gaps are equal and opposite. At $t=50$: $c_{(i)}=10-\frac4e\approx8.53$ and $c_{(ii)}=2+\frac4e\approx3.47$.
+%@ e6-a | Q(500,10) == 50 and 6*500 == 3000 and simplify(diff(10-4*exp(-t/50),t) - Q(2,100)*(10-(10-4*exp(-t/50)))) == 0 and simplify(diff(2+4*exp(-t/50),t) - Q(2,100)*(2-(2+4*exp(-t/50)))) == 0 and simplify((10-4*exp(-t/50))+(2+4*exp(-t/50)) - 12) == 0 and RND(10-4/E,2) == Q(853,100) and RND(2+4/E,2) == Q(347,100) | At $t=50$: $c_{(i)}=10-\frac4e\approx8.53$ and $c_{(ii)}=2+\frac4e\approx3.47$.
+\begin{center}
+\begin{tikzpicture}[x=0.033cm,y=0.36cm]
+  \draw[->] (0,0) -- (210,0) node[right] {$t$ (min)};
+  \draw[->] (0,0) -- (0,11.6) node[above] {$c$ (g/L)};
+  \draw[dashed,gray] (0,10) -- (205,10) node[right,font=\small] {$10$};
+  \draw[dashed,gray] (0,2) -- (205,2) node[right,font=\small] {$2$};
+  \draw[very thick,blue!70!black,domain=0:200,samples=50,variable=\s] plot ({\s},{10-4*exp(-\s/50)});
+  \draw[very thick,red!70!black,domain=0:200,samples=50,variable=\s] plot ({\s},{2+4*exp(-\s/50)});
+  \fill (0,6) circle (1.8pt) node[left,font=\small] {$6$};
+%@ g-e6-a | 10-4*exp(0) == 6 and 2+4*exp(0) == 6 | \fill (0,6) circle (1.8pt) node[left,font=\small] {$6$};
+  \fill (50,8.528) circle (1.8pt) node[below right,font=\small] {$8.53$};
+%@ g-e6-b | RND(10-4*exp(-1),3) == Q(8528,1000) | \fill (50,8.528) circle (1.8pt) node[below right,font=\small] {$8.53$};
+  \fill (50,3.472) circle (1.8pt) node[above right,font=\small] {$3.47$};
+%@ g-e6-c | RND(2+4*exp(-1),3) == Q(3472,1000) | \fill (50,3.472) circle (1.8pt) node[above right,font=\small] {$3.47$};
+  \foreach \tx in {50,100,150,200}{\draw (\tx,0.12) -- (\tx,-0.12) node[below,font=\small] {\tx};}
+\end{tikzpicture}
+\par\small\emph{Figure.} Two tanks that start at $6$ g/L: one fed with $10$ g/L (blue), one with $2$ g/L (red). The curves are mirror images about the line $c=6$, and each approaches its inflow concentration; the points mark one time constant, $t=50$ min.
+\end{center}
+\end{exmp}
+
+\subsection*{When the volume changes}
+
+If the inflow rate $R_{\rm in}$ and the outflow rate $R_{\rm out}$ differ, the tank fills or empties. The volume changes at the rate $V'=R_{\rm in}-R_{\rm out}=:s$, so $V(t)=V_0+st$, as long as $V(t)>0$. The mass still changes by ``in minus out'', but now the concentration in the tank is $\frac{m}{V(t)}$, which is no longer constant in the denominator:
+\[
+m'(t)=-\frac{R_{\rm out}}{V_0+st}\,m(t)+C_iR_{\rm in},\qquad m(0)=m_0 .
+\]
+This is a first-order \emph{linear} equation $m'+a(t)m=f(t)$ with $a(t)=\frac{R_{\rm out}}{V_0+st}$, a variable coefficient. It is not of the form $y'=ky+b$ of Section~9.4, so we need the integrating factor of Theorem~\ref{9.4-thm:ifactor}.
+
+\begin{thm}{The tank with changing volume}{tankvar}
+Let $R_{\rm in},R_{\rm out},V_0,C_i>0$, $s=R_{\rm in}-R_{\rm out}\ne0$, $V(t)=V_0+st$, and let $I$ be the interval containing $0$ on which $V>0$: $I=(-V_0/s,\infty)$ if $s>0$, and $I=(-\infty,V_0/\lvert s\rvert)$ if $s<0$. The solution of the initial value problem above is unique on $I$ and equals
+\[
+m(t)=C_iV(t)+\left(m_0-C_iV_0\right)\left(\frac{V_0}{V(t)}\right)^{R_{\rm out}/s},\qquad c(t)=\frac{m(t)}{V(t)}=C_i+(c_0-C_i)\left(\frac{V_0}{V(t)}\right)^{R_{\rm in}/s}.
+\]
+For $t\ge0$ in $I$: if $s>0$ the tank fills forever and $c\to C_i$; if $s<0$ the tank is empty at $T=\frac{V_0}{\lvert s\rvert}$, the formulas hold on $[0,T)$, and as $t\to T^-$ we have $m\to0$ and $c\to C_i$. (When $s\to0$ the formula tends to that of Theorem~\ref{thm:tank}.)
+\end{thm}
+\begin{proof}
+On $I$, $V>0$, so $a(t)=\frac{R_{\rm out}}{V}$ and $f=C_iR_{\rm in}$ are continuous, and Theorem~\ref{9.4-thm:ifactor} gives exactly one solution on $I$. Put $p=\frac{R_{\rm out}}s$. An antiderivative of $a$ is $\int\frac{R_{\rm out}}{V_0+st}dt=\frac{R_{\rm out}}s\ln V=p\ln V$ (substitution $v=V_0+st$, $dv=s\,dt$; $V>0$), so the integrating factor is $\mu=e^{p\ln V}=V^p$. Multiply: $(V^pm)'=C_iR_{\rm in}V^p$. Now $\int V^p\,dt=\frac{V^{p+1}}{s(p+1)}$ (as $p+1=\frac{R_{\rm out}+s}s=\frac{R_{\rm in}}s\ne0$), and $s(p+1)=R_{\rm in}$, so $\int C_iR_{\rm in}V^p\,dt=C_iV^{p+1}$. Hence $V^pm=C_iV^{p+1}+C$, $m=C_iV+CV^{-p}$. The initial value gives $m_0=C_iV_0+CV_0^{-p}$, so $C=(m_0-C_iV_0)V_0^{p}$, which is the formula. Dividing by $V$ and using $\frac{m_0-C_iV_0}{V_0}=c_0-C_i$ and $p+1=\frac{R_{\rm in}}s$ gives $c$.
+If $s>0$, $V\to\infty$ and the exponent $\frac{R_{\rm in}}s>0$, so $(V_0/V)^{R_{\rm in}/s}\to0$ and $c\to C_i$. If $s<0$, $V\to0^+$ as $t\to T^-$; the exponent $\frac{R_{\rm in}}s$ is negative, so $(V_0/V)^{R_{\rm in}/s}=(V/V_0)^{R_{\rm in}/\lvert s\rvert}\to0$, $c\to C_i$, and $m=cV\to0$.
+%@ tv-thm | (lambda Ri,Ro,V0,Ci,m0: simplify(diff(Ci*(V0+(Ri-Ro)*t)+(m0-Ci*V0)*(V0/(V0+(Ri-Ro)*t))**(Ro/(Ri-Ro)),t) - (-Ro/(V0+(Ri-Ro)*t)*(Ci*(V0+(Ri-Ro)*t)+(m0-Ci*V0)*(V0/(V0+(Ri-Ro)*t))**(Ro/(Ri-Ro)))+Ci*Ri)))(Integer(2),Integer(4),Integer(1000),Integer(6),Integer(2000)) == 0 and (lambda Ri,Ro,V0,Ci,m0: simplify(diff(Ci*(V0+(Ri-Ro)*t)+(m0-Ci*V0)*(V0/(V0+(Ri-Ro)*t))**(Ro/(Ri-Ro)),t) - (-Ro/(V0+(Ri-Ro)*t)*(Ci*(V0+(Ri-Ro)*t)+(m0-Ci*V0)*(V0/(V0+(Ri-Ro)*t))**(Ro/(Ri-Ro)))+Ci*Ri)))(Integer(6),Integer(2),Integer(400),Integer(3),Integer(400)) == 0 and Q(3,2)-1 == Q(1,2) | and $m=cV\to0$.
+\end{proof}
+
+\begin{exmp}{A draining tank: $V_0=1000$ L, inflow $2$ L/min at $6$ g/L, outflow $4$ L/min, $c_0=2$ g/L}{e7}
+(a) Write the initial value problem, state the interval on which it makes sense and solve it. (b) When is the mass largest, and what is it? (c) Check. (d) What does the model say at and after the time the tank is empty?
+
+\textbf{Solution.} (a) $s=2-4=-2$ L/min, so $V(t)=1000-2t$ and the tank is empty at $T=\frac{1000}2=500$ min: the model lives on $0\le t<500$. $m_0=c_0V_0=2000$ g, inflow of salt $C_iR_{\rm in}=6\cdot2=12$ g/min, and the outflow carries $\frac{m}{V}\cdot4$. So
+\[
+m'=-\frac4{1000-2t}\,m+12,\qquad m(0)=2000 .
+\]
+Linear, with $a(t)=\frac4{1000-2t}$ continuous on $(-\infty,500)$. Integrating factor: $\int\frac4{1000-2t}dt=-2\ln(1000-2t)$ (substitution $v=1000-2t$, $dv=-2\,dt$), so $\mu=(1000-2t)^{-2}$. Multiply: $\left(\mu m\right)'=12(1000-2t)^{-2}$. Integrate: $\int12(1000-2t)^{-2}dt=6(1000-2t)^{-1}$ (check: the derivative of $6V^{-1}$ is $-6V^{-2}\cdot(-2)=12V^{-2}$). So $\mu m=\frac6{1000-2t}+C$ and $m=6(1000-2t)+C(1000-2t)^2$. The initial value: $2000=6000+C\cdot10^6$, so $C=-0.004$. With $V=1000-2t$,
+\[
+m(t)=6V-0.004V^2=2000+4t-0.016t^2,\qquad 0\le t<500 .
+\]
+(Expanding: $6(1000-2t)-0.004(10^6-4000t+4t^2)=6000-12t-4000+16t-0.016t^2$.) The concentration is $c=\frac mV=6-0.004V=2+0.008t$ g/L, which agrees with Theorem~\ref{thm:tankvar} ($\frac{R_{\rm in}}s=-1$, so $c=C_i+(c_0-C_i)\frac V{V_0}$).
+%@ e7-a | Q(500,1) == Integer(1000)/2 and 6*1000-Q(4,1000)*10**6 == 2000 and expand(6*(1000-2*t)-Q(4,1000)*(1000-2*t)**2) == 2000+4*t-Q(16,1000)*t**2 and simplify((2000+4*t-Q(16,1000)*t**2)/(1000-2*t) - (2+Q(8,1000)*t)) == 0 | which agrees with Theorem~\ref{thm:tankvar} ($\frac{R_{\rm in}}s=-1$, so $c=C_i+(c_0-C_i)\frac V{V_0}$).
+(b) $m'=4-0.032t=0$ at $t=125$ min, and $m''=-0.032<0$, a maximum: $m(125)=2000+500-0.016\cdot15625=2250$ g, when $V=750$ L and $c=3$ g/L. After that the tank loses salt faster than it gains it. (At $t=0$, $m'=4>0$: the mass rises at first because the inflow is saltier than the tank.)
+(c) Check in the equation: $m'=4-0.032t$, and $-\frac4{1000-2t}m+12=-4(2+0.008t)+12=4-0.032t$. Also $m(0)=2000$.
+%@ e7-b | 4-Q(32,1000)*125 == 0 and 2000+4*125-Q(16,1000)*125**2 == 2250 and 1000-2*125 == 750 and 2+Q(8,1000)*125 == 3 and simplify(-4*(2+Q(8,1000)*t)+12 - (4-Q(32,1000)*t)) == 0 | Also $m(0)=2000$.
+(d) At $t=500$: $V=0$, $m=2000+2000-4000=0$ and $c=2+4=6=C_i$: the last drops in the tank are pure inflow. For $t>500$ the formula gives a negative volume, which is meaningless; the model ends at $T=500$ (step~6 of the cycle).
+%@ e7-c | 2000+4*500-Q(16,1000)*500**2 == 0 and 2+Q(8,1000)*500 == 6 and 1000-2*500 == 0 | the model ends at $T=500$ (step~6 of the cycle).
+\emph{Alternative: separate and integrate the concentration.} With $m=Vc$, $m'=V'c+Vc'=-2c+Vc'$, so $Vc'=12-4c+2c=2(6-c)$: $c'=\frac{R_{\rm in}}V(C_i-c)=\frac{2(6-c)}{1000-2t}$. This is separable: $\frac{dc}{6-c}=\frac{2\,dt}{1000-2t}$, so $-\ln\lvert6-c\rvert=-\ln(1000-2t)+c_1$ and $6-c=k(1000-2t)$. $c(0)=2$ gives $k=0.004$, so $c=6-0.004(1000-2t)=2+0.008t$ as before.
+\begin{center}
+\begin{tikzpicture}[x=0.0125cm,y=0.0016cm]
+  \draw[->] (0,0) -- (545,0) node[right] {$t$ (min)};
+  \draw[->] (0,0) -- (0,2700) node[above] {$m$ (g)};
+  \draw[very thick,blue!70!black,domain=0:500,samples=60,variable=\s] plot ({\s},{2000+4*\s-0.016*\s*\s});
+  \fill (0,2000) circle (1.8pt) node[left,font=\small] {$2000$};
+%@ g-e7-a | 2000+4*0-Q(16,1000)*0**2 == 2000 | \fill (0,2000) circle (1.8pt) node[left,font=\small] {$2000$};
+  \fill[red!70!black] (125,2250) circle (1.8pt) node[above,font=\small] {max $(125,\,2250)$};
+%@ g-e7-b | 2000+4*125-Q(16,1000)*125**2 == 2250 | \fill[red!70!black] (125,2250) circle (1.8pt) node[above,font=\small] {max $(125,\,2250)$};
+  \fill (500,0) circle (1.8pt) node[above left,font=\small] {empty at $500$};
+%@ g-e7-c | 2000+4*500-Q(16,1000)*500**2 == 0 | \fill (500,0) circle (1.8pt) node[above left,font=\small] {empty at $500$};
+  \foreach \tx in {100,200,300,400}{\draw (\tx,30) -- (\tx,-30) node[below,font=\small] {\tx};}
+\end{tikzpicture}
+\par\small\emph{Figure.} The mass of salt in the draining tank, $m=2000+4t-0.016t^2$: it rises to $2250$ g at $t=125$ (red) and falls to $0$ when the tank is empty at $t=500$.
+\end{center}
+\end{exmp}
+
+\begin{think}{Why does the concentration end at $C_i$?}{thtank}
+In the draining tank the mass goes to $0$, yet the concentration goes to $6$ g/L, the concentration of the inflow. Explain, in words, why this is reasonable, and what the same formula says when the tank fills instead ($R_{\rm in}>R_{\rm out}$).
+\end{think}
+
+% ---------------------------------------------------------------------
+\subsection*{Building a model from words: a harvested population}
+
+The modeling cycle is most visible when the equation is not given. Here the growth rate function of the logistic model is combined with a harvest, and we meet a model that breaks.
+
+\begin{exmp}{A lake with a constant harvest}{e8}
+Fish in a lake grow logistically with natural growth rate $0.4$ per year and carrying capacity $K=1000$ fish; fishers remove $84$ fish per year, whatever the fish stock. (a) Write the equation. (b) Find the equilibria and their stability, and the largest constant harvest for which the stock can survive at all. (c) Solve it for $P(0)=500$. (d) Solve it for $P(0)=200$ and say when the model fails.
+
+\textbf{Solution.} (a) \emph{Assumptions:} natural growth $rP(1-\frac PK)$ with $r=0.4$, $K=1000$; a harvest of $H=84$ per year. \emph{Equation:} rate of change $=$ growth $-$ harvest:
+\[
+P'=0.4P\left(1-\frac P{1000}\right)-84=-0.0004P^2+0.4P-84=-0.0004(P-300)(P-700).
+\]
+(Check the factorization: $-0.0004(P^2-1000P+210000)=-0.0004P^2+0.4P-84$.)
+%@ e8-a | expand(Q(4,10)*x*(1-x/1000)-84) == -Q(4,10000)*x**2+Q(4,10)*x-84 and expand(-Q(4,10000)*(x-300)*(x-700)) == -Q(4,10000)*x**2+Q(4,10)*x-84 | (Check the factorization: $-0.0004(P^2-1000P+210000)=-0.0004P^2+0.4P-84$.)
+(b) The equilibria are $P=300$ and $P=700$. The right side is positive between them and negative outside (a parabola opening downward), so by Theorem~\ref{9.2-thm:trap}, $P=700$ is stable and $P=300$ is unstable. A stock below $300$ declines. In general the right side is $f(P)-H$ with $f$ the logistic function, which has a zero exactly when $H$ is a value of $f$, i.e. $H\le\max f=\frac{rK}4=100$ (Theorem~\ref{thm:growth}(a)): the \emph{maximum sustainable harvest} is $\frac{rK}4=100$ fish per year; at $H=100$ the two equilibria merge at $P=500$, and for $H>100$ there is no equilibrium at all and every stock collapses. Here $84<100$.
+%@ e8-b | Q(4,10)*1000/4 == 100 and Q(4,10)*500*(1-Q(500,1000)) == 100 and 1000**2-4*210000 == 160000 and Q(1000+400,2) == 700 and Q(1000-400,2) == 300 | Here $84<100$.
+(c) Separate: $\dfrac{P'}{(P-300)(P-700)}=-0.0004$. Partial fractions (Section~\ref{8.5-thm:pfd}): $\dfrac1{(P-300)(P-700)}=\dfrac1{400}\left(\dfrac1{P-700}-\dfrac1{P-300}\right)$ (check: $\frac{(P-300)-(P-700)}{(P-300)(P-700)}=\frac{400}{\cdots}$). Integrate: $\frac1{400}\ln\left\lvert\frac{P-700}{P-300}\right\rvert=-0.0004t+c_1$, so $\ln\left\lvert\frac{P-700}{P-300}\right\rvert=-0.16t+c_2$ and $\frac{P-700}{P-300}=Ae^{-0.16t}$ ($A=\pm e^{c_2}$; the sign of the quotient does not change on an interval that avoids the equilibria). For $P(0)=500$: $A=\frac{500-700}{500-300}=-1$. Solve for $P$: $P-700=-e^{-0.16t}(P-300)$, $P\left(1+e^{-0.16t}\right)=700+300e^{-0.16t}$, so
+\[
+P(t)=\frac{700+300e^{-0.16t}}{1+e^{-0.16t}},\qquad t\ge0.
+\]
+Check: $P(0)=\frac{1000}2=500$; $P\to700$. Substituting in $P'=-0.0004(P-300)(P-700)$: $P-700=\frac{-400e^{-0.16t}}{1+e^{-0.16t}}$ and $P-300=\frac{400}{1+e^{-0.16t}}$, so the right side is $\frac{0.0004\cdot160000\,e^{-0.16t}}{(1+e^{-0.16t})^2}=\frac{64e^{-0.16t}}{(1+e^{-0.16t})^2}$, and $P'=\frac{0.16\cdot400e^{-0.16t}}{(1+e^{-0.16t})^2}=\frac{64e^{-0.16t}}{(1+e^{-0.16t})^2}$.
+%@ e8-c | simplify(1/((x-300)*(x-700)) - Q(1,400)*(1/(x-700)-1/(x-300))) == 0 and Q(1000,2) == 500 and (lambda P: simplify(diff(P,t) + Q(4,10000)*(P-300)*(P-700)))((700+300*exp(-Q(16,100)*t))/(1+exp(-Q(16,100)*t))) == 0 | and $P'=\frac{0.16\cdot400e^{-0.16t}}{(1+e^{-0.16t})^2}=\frac{64e^{-0.16t}}{(1+e^{-0.16t})^2}$.
+(d) For $P(0)=200$: $A=\frac{200-700}{200-300}=5$ and $P-700=5e^{-0.16t}(P-300)$, so $P\left(1-5e^{-0.16t}\right)=700-1500e^{-0.16t}$,
+\[
+P(t)=\frac{700-1500e^{-0.16t}}{1-5e^{-0.16t}} .
+\]
+$P(0)=\frac{-800}{-4}=200$. The stock reaches $0$ when $1500e^{-0.16t}=700$, i.e. $e^{-0.16t}=\frac7{15}$, $t=\frac{\ln(15/7)}{0.16}\approx4.76$ years: for example $P(2)\approx148$ and $P(4)\approx55.6$. \emph{The model fails here.} After $t\approx4.76$ the formula gives negative fish, and at $t=\frac{\ln5}{0.16}\approx10.06$ it is undefined. The mathematics is right; the \emph{assumption} that $84$ fish are removed every year no matter how few remain cannot hold. A more realistic model has the harvest proportional to the stock, $P'=rP\left(1-\frac PK\right)-EP$, which is again a logistic equation with $r$ replaced by $r-E$, and never reaches $0$ if $E<r$ (step~6 of the cycle).
+%@ e8-d | Q(200-700,200-300) == 5 and (700-1500*exp(0))/(1-5*exp(0)) == 200 and RND(log(Q(15,7))/Q(16,100),2) == Q(476,100) and (lambda w: RND((700-1500*w**2)/(1-5*w**2),1) == Q(1480,10))(exp(-Q(16,100))) and (lambda w: RND((700-1500*w**4)/(1-5*w**4),1) == Q(556,10))(exp(-Q(16,100))) and RND(log(5)/Q(16,100),2) == Q(1006,100) and simplify(700-1500*Q(7,15)) == 0 | is again a logistic equation with $r$ replaced by $r-E$, and never reaches $0$ if $E<r$ (step~6 of the cycle).
+\end{exmp}
+
+% ---------------------------------------------------------------------
+\subsection*{Predator--prey models}
+
+Records of furs sold by the Hudson Bay Company show the populations of snowshoe hares and of the lynx that hunt them rising and falling in cycles of about ten years, the peaks of the lynx following the peaks of the hares. The simplest model that produces such cycles was found independently by Lotka and by Volterra. Let $F(t)$ be the number of foxes (predators) and $H(t)$ the number of hares (prey), measured in convenient units.
+
+\textbf{Assumptions.} (i) With no foxes, the hares have unlimited food and grow exponentially, $H'=cH$. (ii) With no hares, the foxes have nothing to eat and die out exponentially, $F'=-aF$. (iii) Encounters between a fox and a hare happen at a rate proportional to $FH$; each encounter removes hares and feeds foxes, so the term $-dFH$ is added to $H'$ and the term $+bFH$ to $F'$. All of $a,b,c,d$ are positive.
+\begin{defn}{The Lotka--Volterra equations}{lv}
+\[
+F'=-aF+bFH=F\,(-a+bH),\qquad H'=cH-dFH=H\,(c-dF),\qquad a,b,c,d>0 .
+\]
+A \emph{solution} is a pair of functions $(F(t),H(t))$; its \emph{path} is the curve $(F(t),H(t))$ in the $FH$-plane, with $t$ as a hidden parameter. We consider $F,H\ge0$.
+\end{defn}
+The model is crude (step~6: food limits for hares, other prey for foxes, individuals are whole numbers), yet it explains the cycles. We have no formula for $F(t)$ and $H(t)$; the plan is to learn as much as possible from the equations themselves.
+
+\begin{thm}{Nullclines, equilibria, regions}{lvbasic}
+For the Lotka--Volterra equations:
+\begin{enumerate}[label=(\alph*),nosep]
+  \item $F'=0$ exactly on the lines $F=0$ and $H=\frac ab$; $H'=0$ exactly on $H=0$ and $F=\frac cd$. These are the \emph{nullclines}.
+  \item The equilibria are exactly $(0,0)$ and $\left(\frac cd,\frac ab\right)$ (in the order $(F,H)$).
+  \item In the open first quadrant, $F'>0$ iff $H>\frac ab$ and $H'>0$ iff $F<\frac cd$. The two lines $F=\frac cd$ and $H=\frac ab$ divide the quadrant into four regions, with the following directions of motion: lower left $(F<\frac cd,H<\frac ab)$: $F'<0$, $H'>0$ (left and up); upper left: $F'>0$, $H'>0$ (right and up); upper right: $F'>0$, $H'<0$ (right and down); lower right: $F'<0$, $H'<0$ (left and down). On the four half-lines the velocity is purely vertical or horizontal, so paths circulate clockwise around $\left(\frac cd,\frac ab\right)$.
+  \item The axes consist of solutions: if $F(0)=0$ then $F\equiv0$ and $H=H(0)e^{ct}$; if $H(0)=0$ then $H\equiv0$ and $F=F(0)e^{-at}$. A solution that starts in the open quadrant never reaches an axis: $F(t)=F(0)\exp\int_0^t(-a+bH)$ and $H(t)=H(0)\exp\int_0^t(c-dF)$ stay positive.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(a) $F'=F(-a+bH)$ is a product, so it is $0$ iff $F=0$ or $H=\frac ab$; likewise $H'=H(c-dF)$ is $0$ iff $H=0$ or $F=\frac cd$.
+(b) Both derivatives vanish iff ($F=0$ or $H=\frac ab$) and ($H=0$ or $F=\frac cd$). The four combinations give $(0,0)$; $F=0$ and $F=\frac cd$ (impossible as $c,d>0$); $H=\frac ab$ and $H=0$ (impossible); and $\left(\frac cd,\frac ab\right)$.
+(c) For $F>0$, $F'=F(-a+bH)>0$ iff $H>\frac ab$ (divide by $b>0$). For $H>0$, $H'=H(c-dF)>0$ iff $F<\frac cd$. The signs in the four regions follow; on $H=\frac ab$ with $F<\frac cd$ we get $F'=0$, $H'>0$ (the velocity points up, from the lower left into the upper left region), on $F=\frac cd$ with $H>\frac ab$ it is $F'>0$, $H'=0$ (to the right, into the upper right), on $H=\frac ab$ with $F>\frac cd$ it is $F'=0$, $H'<0$ (down) and on $F=\frac cd$ with $H<\frac ab$ it is $F'<0$, $H'=0$ (to the left): lower left $\to$ upper left $\to$ upper right $\to$ lower right $\to$ lower left, the clockwise order.
+(d) If $F(0)=0$, the pair $(0,H_0e^{ct})$ solves both equations, and by uniqueness (stated in Appendix~O) it is the solution; similarly for $H(0)=0$. For $F(0)>0$ the equation $F'=F(-a+bH)$ gives $(\ln F)'=-a+bH(t)$, so $F(t)=F(0)\exp\int_0^t(-a+bH)>0$ while the solution exists; likewise for $H$.
+%@ lv-basic | (lambda F,H: simplify(-a*F+b*F*H - F*(-a+b*H)) + simplify(c*H-r*F*H - H*(c-r*F)))(Symbol('F'),Symbol('H')) == 0 and (-a+b*(a/b)) == 0 and simplify(c-r*(c/r)) == 0 and simplify(diff(c*exp(c*t),t) - c*(c*exp(c*t))) == 0 and simplify(diff(a*exp(-a*t),t) + a*(a*exp(-a*t))) == 0 | likewise for $H$.
+\end{proof}
+
+\begin{exmp}{Nullclines, regions and circulation: $F'=-10F+2FH$, $H'=12H-3FH$}{e9}
+(a) Find the nullclines and the equilibria. (b) Find the direction of motion in each of the four regions. (c) Sketch the paths.
+
+\textbf{Solution.} (a) Here $a=10$, $b=2$, $c=12$, $d=3$. $F'=F(-10+2H)=0$ on $F=0$ and on $H=\frac{10}2=5$; $H'=H(12-3F)=0$ on $H=0$ and on $F=\frac{12}3=4$. Equilibria: $(0,0)$ and $(F,H)=\left(\frac cd,\frac ab\right)=(4,5)$.
+(b) Test one point in each region. Lower left, $(2,2.5)$: $F'=2(-10+5)=-10<0$, $H'=2.5(12-6)=15>0$. Upper left, $(2,7.5)$: $F'=2(-10+15)=10>0$, $H'=7.5(12-6)=45>0$. Upper right, $(6,7.5)$: $F'=6(5)=30>0$, $H'=7.5(12-18)=-45<0$. Lower right, $(6,2.5)$: $F'=6(-5)=-30<0$, $H'=2.5(12-18)=-15<0$. The signs agree with Theorem~\ref{thm:lvbasic}(c).
+%@ e9-a | Q(10,2) == 5 and Q(12,3) == 4 and 2*(-10+2*Q(5,2)) == -10 and Q(5,2)*(12-3*2) == 15 and 2*(-10+2*Q(15,2)) == 10 and Q(15,2)*(12-3*2) == 45 and 6*(-10+2*Q(15,2)) == 30 and Q(15,2)*(12-3*6) == -45 and 6*(-10+2*Q(5,2)) == -30 and Q(5,2)*(12-3*6) == -15 | The signs agree with Theorem~\ref{thm:lvbasic}(c).
+(c) The paths circulate clockwise around $(4,5)$: in the lower left the foxes fall and hares rise; once the hares exceed $5$ the foxes rise too; once the foxes exceed $4$ the hares fall; once the hares are below $5$ the foxes fall again.
+\begin{center}
+\begin{tikzpicture}[x=0.95cm,y=0.62cm]
+  \draw[->] (0,0) -- (8.4,0) node[right] {$F$};
+  \draw[->] (0,0) -- (0,10.6) node[above] {$H$};
+  \draw[thick,blue!70!black] (4,0) -- (4,10.2);
+  \draw[thick,blue!70!black] (0,5) -- (8.2,5);
+  \fill (4,5) circle (2pt) node[above right,font=\small] {$(4,5)$};
+%@ g-e9-a | Q(12,3) == 4 and Q(10,2) == 5 | \fill (4,5) circle (2pt) node[above right,font=\small] {$(4,5)$};
+  \fill (0,0) circle (2pt) node[below left,font=\small] {$(0,0)$};
+%@ g-e9-b | -10*0+2*0*0 == 0 and 12*0-3*0*0 == 0 | \fill (0,0) circle (2pt) node[below left,font=\small] {$(0,0)$};
+  \draw[->,very thick,red!70!black] (2.2,2.0) -- (1.5,3.2);
+  \draw[->,very thick,red!70!black] (1.5,7.0) -- (2.4,8.2);
+  \draw[->,very thick,red!70!black] (5.8,8.2) -- (6.7,7.0);
+  \draw[->,very thick,red!70!black] (6.4,3.2) -- (5.5,2.0);
+  \node[font=\small] at (2,1.2) {$F'<0,\ H'>0$};
+  \node[font=\small] at (2,9.5) {$F'>0,\ H'>0$};
+  \node[font=\small] at (6.1,9.5) {$F'>0,\ H'<0$};
+  \node[font=\small] at (6.1,1.2) {$F'<0,\ H'<0$};
+  \node[blue!70!black,font=\small,anchor=west] at (4.1,0.5) {$F=\frac cd=4$};
+  \node[blue!70!black,font=\small,anchor=south east] at (8.2,5.1) {$H=\frac ab=5$};
+\end{tikzpicture}
+\par\small\emph{Figure.} The nullclines $F=4$ and $H=5$ (blue) of $F'=-10F+2FH$, $H'=12H-3FH$, the equilibria $(0,0)$ and $(4,5)$, and the direction of motion in each region (red arrows): paths circulate clockwise around $(4,5)$.
+\end{center}
+\end{exmp}
+
+\begin{kc}{An equilibrium}{kclv}
+For $F'=-2F+FH$, $H'=3H-2FH$, find the nullclines and both equilibria, and the sign of $F'$ and $H'$ in the region $F<\frac32$, $H>2$.
+\end{kc}
+
+\subsection*{Stability in words}
+The origin is \emph{unstable}: on the $H$-axis a tiny hare population grows like $e^{ct}$ (Theorem~\ref{thm:lvbasic}(d)), so a solution that starts near the origin with a few hares and no foxes leaves its neighborhood. (On the $F$-axis a fox population with no hares decays to $0$ like $e^{-at}$; the origin attracts in one direction and repels in the other.) The equilibrium $\left(\frac cd,\frac ab\right)$ behaves differently: paths around it circulate, and we show below (Theorem~\ref{thm:lvlevel}(c)) that they are closed curves that shrink to the equilibrium as they start closer to it. A solution that starts close to $\left(\frac cd,\frac ab\right)$ therefore stays close, so the equilibrium is \emph{stable}; but no solution approaches it as $t\to\infty$ (every path is a closed curve around it), so it is not attracting. A hunted population does not settle down; it oscillates forever.
+
+\subsection*{Euler's method for the system, and why it drifts}
+Section~\ref{9.2-def:euler} defined Euler's method for one equation; for a system the same idea moves both variables at once: with step $h$,
+\[
+F_{n+1}=F_n+h\,F'(F_n,H_n),\qquad H_{n+1}=H_n+h\,H'(F_n,H_n).
+\]
+Both new values are computed from the \emph{old} point. Plotting $F_n$ and $H_n$ against $t_n=nh$ gives the populations as functions of time; plotting $(F_n,H_n)$ gives a path in the $FH$-plane. Euler's method follows the tangent line at each step, and the true paths curve around the equilibrium; the tangent leaves the curve on the outside. Theorem~\ref{thm:euldrift} below makes this exact.
+
+\subsection*{A conserved quantity}
+Dividing the second equation by the first eliminates $t$: $\dfrac{dH}{dF}=\dfrac{H'}{F'}=\dfrac{H(c-dF)}{F(-a+bH)}$. This equation is separable (Section~9.3): $\dfrac{-a+bH}{H}\,dH=\dfrac{c-dF}{F}\,dF$, that is $\left(-\dfrac aH+b\right)dH=\left(\dfrac cF-d\right)dF$. Integrating, $-a\ln H+bH=c\ln F-dF+C_1$, or $dF+bH-c\ln F-a\ln H=C_1$. Exponentiating, $e^{dF+bH}=C\,F^{c}H^{a}$ with $C=e^{C_1}$: the implicit form of the path. The quantity on the left of the middle equation is the key object.
+
+\begin{thm}{The first integral}{lvconst}
+Let $G(F,H)=dF+bH-c\ln F-a\ln H$ for $F>0$, $H>0$. If $(F(t),H(t))$ is a solution of the Lotka--Volterra equations that stays in the open first quadrant, then $G(F(t),H(t))$ is constant. The paths are therefore contained in the level sets $\{G=h\}$. Moreover $G$ is strictly convex: $G_{FF}=\frac c{F^2}>0$, $G_{HH}=\frac a{H^2}>0$, $G_{FH}=0$.
+\end{thm}
+\begin{proof}
+By the Chain Rule, $\dfrac{d}{dt}G=G_FF'+G_HH'$ with $G_F=d-\dfrac cF$ and $G_H=b-\dfrac aH$. So
+\[
+\frac d{dt}G=\left(d-\frac cF\right)F(-a+bH)+\left(b-\frac aH\right)H(c-dF)=(dF-c)(bH-a)+(bH-a)(c-dF)=0 .
+\]
+A function with derivative $0$ on an interval is constant (Mean Value Theorem). The second derivatives are read off from $G_F$ and $G_H$.
+%@ lv-const | simplify((r-c/x)*x*(-a+b*t) + (b-a/t)*t*(c-r*x) - ((r*x-c)*(b*t-a)+(b*t-a)*(c-r*x))) == 0 and simplify((r*x-c)*(b*t-a)+(b*t-a)*(c-r*x)) == 0 and simplify(diff(r*x+b*t-c*log(x)-a*log(t),x,2) - c/x**2) == 0 and simplify(diff(r*x+b*t-c*log(x)-a*log(t),t,2) - a/t**2) == 0 and simplify(diff(r*x+b*t-c*log(x)-a*log(t),x,t)) == 0 | The second derivatives are read off from $G_F$ and $G_H$.
+\end{proof}
+
+\begin{thm}{The level curves are closed curves}{lvlevel}
+Let $g(F)=dF-c\ln F$, $k(H)=bH-a\ln H$, $G=g+k$, $F^*=\frac cd$, $H^*=\frac ab$ and $h_{\min}=G(F^*,H^*)$.
+\begin{enumerate}[label=(\alph*),nosep]
+  \item $G>h_{\min}$ at every point of the open quadrant other than $(F^*,H^*)$.
+  \item For $h>h_{\min}$ the level set $\{G=h\}$ is a closed curve around $(F^*,H^*)$: there are numbers $0<F_-<F^*<F_+$ and continuous functions $\varphi_-<\varphi_+$ on $(F_-,F_+)$, with $\varphi_-<H^*<\varphi_+$, such that the level set is the union of the graphs of $\varphi_-$ and $\varphi_+$ over $[F_-,F_+]$, which meet at $(F_-,H^*)$ and $(F_+,H^*)$. It is bounded and stays away from both axes. Each vertical line $F=F_0$ with $F_-<F_0<F_+$ meets it exactly twice; the line $F=F^*$ meets it at the lowest and highest hare values of the curve.
+  \item As $h$ decreases to $h_{\min}$ the curves shrink to the point $(F^*,H^*)$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+$g'(F)=d-\frac cF$ is negative on $(0,F^*)$ and positive on $(F^*,\infty)$, so $g$ strictly decreases to its minimum value $m_g=g(F^*)$ and then strictly increases; $g\to\infty$ as $F\to0^+$ (since $-c\ln F\to\infty$) and as $F\to\infty$ (since $dF$ outgrows $c\ln F$). So for every $v>m_g$ the equation $g(F)=v$ has exactly one solution on each side of $F^*$ (Intermediate Value Theorem and monotonicity), and none for $v<m_g$. The same is true for $k$, with minimum $m_k=k(H^*)$. Here $h_{\min}=m_g+m_k$.
+(a) $G=g+k\ge m_g+m_k$, with equality only if $g(F)=m_g$ and $k(H)=m_k$, i.e. at $(F^*,H^*)$.
+(b) A point lies on the level set iff $k(H)=h-g(F)$. Since $h-m_k>m_g$, the inequality $g(F)\le h-m_k$ holds exactly on a closed interval $[F_-,F_+]$ around $F^*$ (the two solutions of $g(F)=h-m_k$ are its endpoints). For $F_-<F<F_+$ we have $h-g(F)>m_k$ and the equation $k(H)=h-g(F)$ has exactly two solutions, $\varphi_-(F)<H^*<\varphi_+(F)$; at $F=F_\pm$ the only solution is $H^*$; for other $F$ there is none. Each $\varphi_\pm$ is continuous (the inverse of a continuous strictly monotone function on an interval, composed with the continuous $h-g$). The two graphs meet at their endpoints and form one closed curve. The curve is bounded ($F_-\le F\le F_+$, and $\varphi_\pm$ are continuous on a closed interval) and stays away from the axes because $F_->0$ and $\varphi_\pm$ are continuous and positive on $[F_-,F_+]$.
+(c) As $h\downarrow h_{\min}$, $h-m_k\downarrow m_g$, so $F_\pm\to F^*$; and $k(\varphi_\pm(F))=h-g(F)\le h-m_g\to m_k$, which forces $\varphi_\pm$ to $H^*$ in the same way.
+%@ lv-level | simplify((r*(c/r)-c*log(c/r)) - (c-c*log(c/r))) == 0 and simplify(diff(r*x-c*log(x),x) - (r-c/x)) == 0 and simplify(diff(r*x-c*log(x),x).subs(x,c/r)) == 0 and simplify((b*(a/b)-a*log(a/b)) - (a-a*log(a/b))) == 0 | and $k(\varphi_\pm(F))=h-g(F)\le h-m_g\to m_k$, which forces $\varphi_\pm$ to $H^*$ in the same way.
+\end{proof}
+
+\begin{remark}[The solutions run around the closed curves: Appendix O]
+That a path lies on a closed curve does not yet say that the \emph{solution} goes around it and returns to its starting point. This is true, and it is proved in Appendix~O (Theorem~\ref{app-thm:lvperiodic}), with the one tool that this course does not prove: the existence and uniqueness theorem for systems of differential equations, which is stated there plainly. The conclusion is: \emph{every solution that starts in the open first quadrant, other than the equilibrium, is periodic: there is a time $T>0$ with $(F(t+T),H(t+T))=(F(t),H(t))$, and its path is the whole closed curve $\{G=h\}$, traced clockwise.} The same appendix proves Theorems~\ref{thm:lvconst} and~\ref{thm:lvlevel} again in a self-contained form.
+\end{remark}
+
+\textbf{What a closed curve means for the populations.} Because the solution is periodic, \emph{both} $F(t)$ and $H(t)$ are periodic with the same period $T$: each rises to a maximum, falls to a minimum, and repeats. Their extreme values are read from the curve: $H$ is largest where the curve is highest, which is on the vertical nullcline $F=\frac cd$ (there $H'=0$), and $F$ is largest where the curve is farthest to the right, on the horizontal nullcline $H=\frac ab$ (there $F'=0$). Going clockwise, the top of the curve comes before the right end: the \emph{hare peak comes first, then the fox peak}, about a quarter of a period later (the order is exact; the quarter is not). The populations are \emph{out of phase}, as in the Hudson Bay data: the foxes keep growing as long as $H>\frac ab$, which is still true just after the hares have peaked.
+
+\begin{thm}{Average populations}{avg}
+Let $(F(t),H(t))$ be a periodic solution in the open first quadrant, with period $T$. Then the time averages are the equilibrium values:
+\[
+\frac1T\int_0^TF(t)\,dt=\frac cd,\qquad \frac1T\int_0^TH(t)\,dt=\frac ab .
+\]
+\end{thm}
+\begin{proof}
+$(\ln H)'=\frac{H'}H=c-dF$. Integrate over a period: $\ln H(T)-\ln H(0)=cT-d\int_0^TF\,dt$. The left side is $0$ since $H(T)=H(0)$, so $\int_0^TF\,dt=\frac{cT}d$. In the same way $(\ln F)'=-a+bH$ gives $\int_0^TH\,dt=\frac{aT}b$.
+%@ avg-thm | simplify(diff(log(x),x) - 1/x) == 0 and simplify(r*(c/r) - c) == 0 and simplify(b*(a/b) - a) == 0 and Q(12,3) == 4 and Q(10,2) == 5 | In the same way $(\ln F)'=-a+bH$ gives $\int_0^TH\,dt=\frac{aT}b$.
+\end{proof}
+
+\begin{think}{Which peak comes first?}{thosc}
+In a predator--prey cycle, which population reaches its maximum first, the predators or the prey? Using the four regions of Theorem~\ref{thm:lvbasic}(c), explain why the maximum of one cannot be at the same time as the maximum of the other.
+\end{think}
+
+\begin{thm}{Euler's method drifts outward}{euldrift}
+Let $(F_n,H_n)$ be a point of the open first quadrant, other than the equilibrium, and let $(F_{n+1},H_{n+1})$ be the next Euler point, with step $h>0$, assumed to lie in the open first quadrant. Then $G(F_{n+1},H_{n+1})>G(F_n,H_n)$. Hence the Euler points never lie on a single closed curve $\{G=h\}$: the computed path moves to larger and larger level curves.
+\end{thm}
+\begin{proof}
+Let $p=(F_n,H_n)$, $v=(F'(p),H'(p))$ the velocity and $q=p+hv$. Put $\varphi(s)=G(p+s\,hv)$ for $0\le s\le1$ (the segment lies in the open quadrant because both endpoints do and the quadrant is convex). Then $\varphi'(0)=\nabla G(p)\cdot hv=0$, because $\nabla G\cdot v=G_FF'+G_HH'=0$ at every point (the computation in Theorem~\ref{thm:lvconst}). And $\varphi''(s)=h^2\left(\frac c{F^2}F'(p)^2+\frac a{H^2}H'(p)^2\right)>0$, because $v\ne0$ away from the equilibria (here $F=F_n+shF'$ and $H=H_n+shH'$, and $G_{FH}=0$). By Taylor's formula with remainder, $\varphi(1)=\varphi(0)+\varphi'(0)+\frac12\varphi''(\xi)>\varphi(0)$ for some $\xi\in(0,1)$. That is $G(q)>G(p)$.
+%@ eu-thm | simplify((r-c/x)*(-a*x+b*x*t) + (b-a/t)*(c*t-r*x*t)) == 0 | That is $G(q)>G(p)$.
+\end{proof}
+
+\begin{exmp}{Foxes and hares over time, the first integral and the closed curve}{e10}
+Take the system of Example~\ref{ex:e9}, $F'=-10F+2FH$, $H'=12H-3FH$, with $F(0)=4$ and $H(0)=5\ln2\approx3.466$ (foxes at their equilibrium level, hares below theirs). (a) Compute Euler points and plot $F$ and $H$ against $t$. (b) Evaluate the first integral along the Euler points. (c) Find the closed curve through the starting point and its extreme values.
+
+\textbf{Solution.} (a) Use Euler's method with $h=0.002$. First step: $F'(4,3.4657)=4(-10+2\cdot3.4657)=-12.274$ and $H'=3.4657(12-3\cdot4)=0$, so $F_1=4+0.002(-12.274)=3.97545$ and $H_1=3.4657$. Continuing for $250$ steps per half unit of time (computed by machine, as the 9.2 tables) gives
+\begin{center}
+\begin{tabular}{c|ccccccc}
+$t$ & $0$ & $0.5$ & $1.0$ & $1.5$ & $2.0$ & $2.5$ & $3.0$\\\hline
+$F$ & $4$ & $5.0440$ & $5.5709$ & $4.5632$ & $3.1242$ & $2.5402$ & $2.7740$\\
+$H$ & $3.4657$ & $3.8312$ & $5.3184$ & $7.1784$ & $6.9618$ & $5.1541$ & $3.5800$\\
+$G(F,H)$ & $-10.1333$ & $-10.0558$ & $-9.9729$ & $-9.8807$ & $-9.7783$ & $-9.6560$ & $-9.5151$
+\end{tabular}
+\end{center}
+%@ e10-a | (lambda v: [RND(v[0],4),RND(v[1],4)])((lambda n:(lambda L:([L.append((L[-1][0]+0.002*L[-1][0]*(-10+2*L[-1][1]),L[-1][1]+0.002*L[-1][1]*(12-3*L[-1][0]))) for _ in range(n)],L[-1])[1])([(4.0,5*log(2).evalf())]))(250)) == [Q(50440,10000),Q(38312,10000)] and (lambda v: [RND(v[0],4),RND(v[1],4)])((lambda n:(lambda L:([L.append((L[-1][0]+0.002*L[-1][0]*(-10+2*L[-1][1]),L[-1][1]+0.002*L[-1][1]*(12-3*L[-1][0]))) for _ in range(n)],L[-1])[1])([(4.0,5*log(2).evalf())]))(500)) == [Q(55709,10000),Q(53184,10000)] and (lambda v: [RND(v[0],4),RND(v[1],4)])((lambda n:(lambda L:([L.append((L[-1][0]+0.002*L[-1][0]*(-10+2*L[-1][1]),L[-1][1]+0.002*L[-1][1]*(12-3*L[-1][0]))) for _ in range(n)],L[-1])[1])([(4.0,5*log(2).evalf())]))(750)) == [Q(45632,10000),Q(71784,10000)] and (lambda v: [RND(v[0],4),RND(v[1],4)])((lambda n:(lambda L:([L.append((L[-1][0]+0.002*L[-1][0]*(-10+2*L[-1][1]),L[-1][1]+0.002*L[-1][1]*(12-3*L[-1][0]))) for _ in range(n)],L[-1])[1])([(4.0,5*log(2).evalf())]))(1000)) == [Q(31242,10000),Q(69618,10000)] and (lambda v: [RND(v[0],4),RND(v[1],4)])((lambda n:(lambda L:([L.append((L[-1][0]+0.002*L[-1][0]*(-10+2*L[-1][1]),L[-1][1]+0.002*L[-1][1]*(12-3*L[-1][0]))) for _ in range(n)],L[-1])[1])([(4.0,5*log(2).evalf())]))(1250)) == [Q(25402,10000),Q(51541,10000)] and (lambda v: [RND(v[0],4),RND(v[1],4)])((lambda n:(lambda L:([L.append((L[-1][0]+0.002*L[-1][0]*(-10+2*L[-1][1]),L[-1][1]+0.002*L[-1][1]*(12-3*L[-1][0]))) for _ in range(n)],L[-1])[1])([(4.0,5*log(2).evalf())]))(1500)) == [Q(27740,10000),Q(35800,10000)] and RND(Q(4)*(-10+2*5*log(2)),3) == Q(-12274,1000) | $G(F,H)$ & $-10.1333$ & $-10.0558$ & $-9.9729$ & $-9.8807$ & $-9.7783$ & $-9.6560$ & $-9.5151$
+The plot shows oscillations of both populations with period a little over half a time unit, the hares peaking first (near $t=0.31$) and the foxes about $0.12$ later (near $t=0.43$), as the clockwise circulation predicts. But the peaks \emph{grow}: the hare peaks are $7.005,\,7.166,\,7.341,\,7.532,\,7.741$, which is Euler drift, not biology.
+%@ e10-a2 | (lambda v: RND(v[1],3))((lambda n:(lambda L:([L.append((L[-1][0]+0.002*L[-1][0]*(-10+2*L[-1][1]),L[-1][1]+0.002*L[-1][1]*(12-3*L[-1][0]))) for _ in range(n)],L[-1])[1])([(4.0,5*log(2).evalf())]))(155)) == Q(7005,1000) and (lambda v: RND(v[1],3))((lambda n:(lambda L:([L.append((L[-1][0]+0.002*L[-1][0]*(-10+2*L[-1][1]),L[-1][1]+0.002*L[-1][1]*(12-3*L[-1][0]))) for _ in range(n)],L[-1])[1])([(4.0,5*log(2).evalf())]))(445)) == Q(7166,1000) and (lambda v: RND(v[1],3))((lambda n:(lambda L:([L.append((L[-1][0]+0.002*L[-1][0]*(-10+2*L[-1][1]),L[-1][1]+0.002*L[-1][1]*(12-3*L[-1][0]))) for _ in range(n)],L[-1])[1])([(4.0,5*log(2).evalf())]))(736)) == Q(7341,1000) and (lambda v: RND(v[1],3))((lambda n:(lambda L:([L.append((L[-1][0]+0.002*L[-1][0]*(-10+2*L[-1][1]),L[-1][1]+0.002*L[-1][1]*(12-3*L[-1][0]))) for _ in range(n)],L[-1])[1])([(4.0,5*log(2).evalf())]))(1027)) == Q(7532,1000) and (lambda v: RND(v[1],3))((lambda n:(lambda L:([L.append((L[-1][0]+0.002*L[-1][0]*(-10+2*L[-1][1]),L[-1][1]+0.002*L[-1][1]*(12-3*L[-1][0]))) for _ in range(n)],L[-1])[1])([(4.0,5*log(2).evalf())]))(1319)) == Q(7741,1000) and RND(Q(434,1000)-Q(310,1000),2) == Q(12,100) | which is Euler drift, not biology.
+\begin{center}
+\begin{tikzpicture}[x=2.05cm,y=0.55cm]
+  \draw[->] (0,0) -- (3.2,0) node[right] {$t$};
+  \draw[->] (0,0) -- (0,8.8) node[above] {population};
+  \draw[thick,red!70!black] plot coordinates {(0.000,3.4657) (0.020,3.4884) (0.040,3.5597) (0.060,3.6776) (0.080,3.8405) (0.100,4.0469) (0.120,4.2949) (0.140,4.5816) (0.160,4.9027) (0.180,5.2507) (0.200,5.6152) (0.220,5.9810) (0.240,6.3277) (0.260,6.6301) (0.280,6.8596) (0.300,6.9873) (0.320,6.9900) (0.340,6.8560) (0.360,6.5911) (0.380,6.2195) (0.400,5.7793) (0.420,5.3141) (0.440,4.8632) (0.460,4.4558) (0.480,4.1094) (0.500,3.8312) (0.520,3.6219) (0.540,3.4783) (0.560,3.3958) (0.580,3.3701) (0.600,3.3972) (0.620,3.4744) (0.640,3.5995) (0.660,3.7713) (0.680,3.9884) (0.700,4.2494) (0.720,4.5518) (0.740,4.8914) (0.760,5.2613) (0.780,5.6508) (0.800,6.0439) (0.820,6.4193) (0.840,6.7493) (0.860,7.0020) (0.880,7.1449) (0.900,7.1505) (0.920,7.0050) (0.940,6.7144) (0.960,6.3062) (0.980,5.8244) (1.000,5.3184) (1.020,4.8324) (1.040,4.3977) (1.060,4.0319) (1.080,3.7412) (1.100,3.5246) (1.120,3.3774) (1.140,3.2942) (1.160,3.2696) (1.180,3.2994) (1.200,3.3805) (1.220,3.5110) (1.240,3.6896) (1.260,3.9156) (1.280,4.1878) (1.300,4.5044) (1.320,4.8617) (1.340,5.2532) (1.360,5.6683) (1.380,6.0911) (1.400,6.4989) (1.420,6.8621) (1.440,7.1455) (1.460,7.3118) (1.480,7.3287) (1.500,7.1784) (1.520,6.8659) (1.540,6.4218) (1.560,5.8960) (1.580,5.3453) (1.600,4.8195) (1.620,4.3529) (1.640,3.9636) (1.660,3.6568) (1.680,3.4298) (1.700,3.2765) (1.720,3.1900) (1.740,3.1641) (1.760,3.1941) (1.780,3.2767) (1.800,3.4100) (1.820,3.5931) (1.840,3.8254) (1.860,4.1064) (1.880,4.4349) (1.900,4.8080) (1.920,5.2200) (1.940,5.6608) (1.960,6.1148) (1.980,6.5589) (2.000,6.9618) (2.020,7.2848) (2.040,7.4855) (2.060,7.5255) (2.080,7.3811) (2.100,7.0540) (2.120,6.5765) (2.140,6.0051) (2.160,5.4048) (2.180,4.8328) (2.200,4.3279) (2.220,3.9093) (2.240,3.5814) (2.260,3.3399) (2.280,3.1768) (2.300,3.0837) (2.320,3.0535) (2.340,3.0807) (2.360,3.1619) (2.380,3.2950) (2.400,3.4792) (2.420,3.7145) (2.440,4.0009) (2.460,4.3381) (2.480,4.7240) (2.500,5.1541) (2.520,5.6196) (2.540,6.1054) (2.560,6.5890) (2.580,7.0380) (2.600,7.4111) (2.620,7.6604) (2.640,7.7399) (2.660,7.6172) (2.680,7.2879) (2.700,6.7834) (2.720,6.1658) (2.740,5.5104) (2.760,4.8839) (2.780,4.3318) (2.800,3.8759) (2.820,3.5201) (2.840,3.2583) (2.860,3.0806) (2.880,2.9767) (2.900,2.9384) (2.920,2.9592) (2.940,3.0353) (2.960,3.1644) (2.980,3.3459) (3.000,3.5800)};
+  \draw[thick,blue!70!black] plot coordinates {(0.000,4.0000) (0.020,3.7621) (0.040,3.5447) (0.060,3.3524) (0.080,3.1881) (0.100,3.0542) (0.120,2.9526) (0.140,2.8849) (0.160,2.8531) (0.180,2.8597) (0.200,2.9074) (0.220,2.9995) (0.240,3.1390) (0.260,3.3284) (0.280,3.5675) (0.300,3.8521) (0.320,4.1716) (0.340,4.5070) (0.360,4.8320) (0.380,5.1159) (0.400,5.3296) (0.420,5.4524) (0.440,5.4761) (0.460,5.4055) (0.480,5.2548) (0.500,5.0440) (0.520,4.7938) (0.540,4.5233) (0.560,4.2482) (0.580,3.9808) (0.600,3.7299) (0.620,3.5019) (0.640,3.3009) (0.660,3.1298) (0.680,2.9906) (0.700,2.8850) (0.720,2.8145) (0.740,2.7811) (0.760,2.7873) (0.780,2.8362) (0.800,2.9316) (0.820,3.0772) (0.840,3.2764) (0.860,3.5300) (0.880,3.8344) (0.900,4.1788) (0.920,4.5430) (0.940,4.8975) (0.960,5.2074) (0.980,5.4397) (1.000,5.5709) (1.020,5.5925) (1.040,5.5106) (1.060,5.3426) (1.080,5.1110) (1.100,4.8392) (1.120,4.5480) (1.140,4.2540) (1.160,3.9700) (1.180,3.7049) (1.200,3.4650) (1.220,3.2541) (1.240,3.0749) (1.260,2.9289) (1.280,2.8177) (1.300,2.7428) (1.320,2.7059) (1.340,2.7097) (1.360,2.7577) (1.380,2.8539) (1.400,3.0030) (1.420,3.2094) (1.440,3.4753) (1.460,3.7983) (1.480,4.1680) (1.500,4.5632) (1.520,4.9515) (1.540,5.2935) (1.560,5.5508) (1.580,5.6963) (1.600,5.7203) (1.620,5.6302) (1.640,5.4463) (1.660,5.1943) (1.680,4.9005) (1.700,4.5874) (1.720,4.2732) (1.740,3.9710) (1.760,3.6902) (1.780,3.4367) (1.800,3.2142) (1.820,3.0251) (1.840,2.8707) (1.860,2.7521) (1.880,2.6707) (1.900,2.6282) (1.920,2.6272) (1.940,2.6713) (1.960,2.7651) (1.980,2.9143) (2.000,3.1242) (2.020,3.3989) (2.040,3.7377) (2.060,4.1317) (2.080,4.5596) (2.100,4.9867) (2.120,5.3681) (2.140,5.6593) (2.160,5.8279) (2.180,5.8613) (2.200,5.7679) (2.220,5.5708) (2.240,5.2994) (2.260,4.9830) (2.280,4.6469) (2.300,4.3107) (2.320,3.9885) (2.340,3.6897) (2.360,3.4205) (2.380,3.1843) (2.400,2.9831) (2.420,2.8180) (2.440,2.6899) (2.460,2.5996) (2.480,2.5489) (2.500,2.5402) (2.520,2.5771) (2.540,2.6647) (2.560,2.8093) (2.580,3.0177) (2.600,3.2959) (2.620,3.6458) (2.640,4.0612) (2.660,4.5221) (2.680,4.9923) (2.700,5.4221) (2.720,5.7590) (2.740,5.9628) (2.760,6.0164) (2.780,5.9275) (2.800,5.7217) (2.820,5.4327) (2.840,5.0938) (2.860,4.7334) (2.880,4.3730) (2.900,4.0281) (2.920,3.7086) (2.940,3.4209) (2.960,3.1682) (2.980,2.9523) (3.000,2.7740)};
+  \draw[dashed,gray] (0,5) -- (3.1,5) node[right,font=\small] {$H^*=5$};
+  \draw[dashed,gray] (0,4) -- (3.1,4) node[right,font=\small] {$F^*=4$};
+  \fill (0,4) circle (1.6pt) node[left,font=\small] {$4$};
+%@ g-e10-a | 4.0 == 4 | \fill (0,4) circle (1.6pt) node[left,font=\small] {$4$};
+  \fill (0,3.4657) circle (1.6pt) node[left,font=\small] {$3.47$};
+%@ g-e10-b | RND(5*log(2),4) == Q(34657,10000) | \fill (0,3.4657) circle (1.6pt) node[left,font=\small] {$3.47$};
+  \fill[red!70!black] (0.31,7.0053) circle (1.6pt) node[above,font=\small] {$7.01$};
+%@ g-e10-c | (lambda v: RND(v[1],4))((lambda n:(lambda L:([L.append((L[-1][0]+0.002*L[-1][0]*(-10+2*L[-1][1]),L[-1][1]+0.002*L[-1][1]*(12-3*L[-1][0]))) for _ in range(n)],L[-1])[1])([(4.0,5*log(2).evalf())]))(155)) == Q(70053,10000) | \fill[red!70!black] (0.31,7.0053) circle (1.6pt) node[above,font=\small] {$7.01$};
+  \fill[blue!70!black] (0.434,5.4794) circle (1.6pt) node[right,font=\small] {$5.48$};
+%@ g-e10-d | (lambda v: RND(v[0],4))((lambda n:(lambda L:([L.append((L[-1][0]+0.002*L[-1][0]*(-10+2*L[-1][1]),L[-1][1]+0.002*L[-1][1]*(12-3*L[-1][0]))) for _ in range(n)],L[-1])[1])([(4.0,5*log(2).evalf())]))(217)) == Q(54794,10000) | \fill[blue!70!black] (0.434,5.4794) circle (1.6pt) node[right,font=\small] {$5.48$};
+  \fill[red!70!black] (2.638,7.7407) circle (1.6pt) node[above,font=\small] {$7.74$};
+%@ g-e10-e | (lambda v: RND(v[1],4))((lambda n:(lambda L:([L.append((L[-1][0]+0.002*L[-1][0]*(-10+2*L[-1][1]),L[-1][1]+0.002*L[-1][1]*(12-3*L[-1][0]))) for _ in range(n)],L[-1])[1])([(4.0,5*log(2).evalf())]))(1319)) == Q(77407,10000) | \fill[red!70!black] (2.638,7.7407) circle (1.6pt) node[above,font=\small] {$7.74$};
+  \foreach \tx in {1,2,3}{\draw (\tx,0.12) -- (\tx,-0.12) node[below,font=\small] {\tx};}
+  \node[red!70!black,font=\small] at (1.5,8.2) {hares $H$};
+  \node[blue!70!black,font=\small] at (2.0,2.1) {foxes $F$};
+\end{tikzpicture}
+\par\small\emph{Figure.} Euler points ($h=0.002$) for $F'=-10F+2FH$, $H'=12H-3FH$ from $(F,H)=(4,5\ln2)$, joined by straight segments: hares (red) peak before foxes (blue). The peak heights keep rising ($7.01\to7.74$ for the hares): the exact solution is periodic with constant peaks, and the growth is Euler's drift.
+\end{center}
+(b) The last row of the table is $G=3F+2H-12\ln F-10\ln H$ at the Euler points. It starts at $G(4,5\ln2)=12+10\ln2-12\ln4-10\ln(5\ln2)\approx-10.1333$ and \emph{increases} at every step (Theorem~\ref{thm:euldrift}); on the exact solution it would stay at $-10.1333$ (Theorem~\ref{thm:lvconst}). After the first step already $G(3.97545,3.4657)\approx-10.1331>-10.1333$.
+%@ e10-b | RND(12+10*log(2)-12*log(4)-10*log(5*log(2)),4) == Q(-101333,10000) and (lambda v: RND(3*v[0]+2*v[1]-12*log(v[0])-10*log(v[1]),4))((lambda n:(lambda L:([L.append((L[-1][0]+0.002*L[-1][0]*(-10+2*L[-1][1]),L[-1][1]+0.002*L[-1][1]*(12-3*L[-1][0]))) for _ in range(n)],L[-1])[1])([(4.0,5*log(2).evalf())]))(1)) == Q(-101331,10000) and (lambda v: RND(3*v[0]+2*v[1]-12*log(v[0])-10*log(v[1]),4))((lambda n:(lambda L:([L.append((L[-1][0]+0.002*L[-1][0]*(-10+2*L[-1][1]),L[-1][1]+0.002*L[-1][1]*(12-3*L[-1][0]))) for _ in range(n)],L[-1])[1])([(4.0,5*log(2).evalf())]))(250)) == Q(-100558,10000) and (lambda v: RND(3*v[0]+2*v[1]-12*log(v[0])-10*log(v[1]),4))((lambda n:(lambda L:([L.append((L[-1][0]+0.002*L[-1][0]*(-10+2*L[-1][1]),L[-1][1]+0.002*L[-1][1]*(12-3*L[-1][0]))) for _ in range(n)],L[-1])[1])([(4.0,5*log(2).evalf())]))(500)) == Q(-99729,10000) and (lambda v: RND(3*v[0]+2*v[1]-12*log(v[0])-10*log(v[1]),4))((lambda n:(lambda L:([L.append((L[-1][0]+0.002*L[-1][0]*(-10+2*L[-1][1]),L[-1][1]+0.002*L[-1][1]*(12-3*L[-1][0]))) for _ in range(n)],L[-1])[1])([(4.0,5*log(2).evalf())]))(750)) == Q(-98807,10000) and (lambda v: RND(3*v[0]+2*v[1]-12*log(v[0])-10*log(v[1]),4))((lambda n:(lambda L:([L.append((L[-1][0]+0.002*L[-1][0]*(-10+2*L[-1][1]),L[-1][1]+0.002*L[-1][1]*(12-3*L[-1][0]))) for _ in range(n)],L[-1])[1])([(4.0,5*log(2).evalf())]))(1000)) == Q(-97783,10000) and (lambda v: RND(3*v[0]+2*v[1]-12*log(v[0])-10*log(v[1]),4))((lambda n:(lambda L:([L.append((L[-1][0]+0.002*L[-1][0]*(-10+2*L[-1][1]),L[-1][1]+0.002*L[-1][1]*(12-3*L[-1][0]))) for _ in range(n)],L[-1])[1])([(4.0,5*log(2).evalf())]))(1250)) == Q(-96560,10000) and (lambda v: RND(3*v[0]+2*v[1]-12*log(v[0])-10*log(v[1]),4))((lambda n:(lambda L:([L.append((L[-1][0]+0.002*L[-1][0]*(-10+2*L[-1][1]),L[-1][1]+0.002*L[-1][1]*(12-3*L[-1][0]))) for _ in range(n)],L[-1])[1])([(4.0,5*log(2).evalf())]))(1500)) == Q(-95151,10000) | After the first step already $G(3.97545,3.4657)\approx-10.1331>-10.1333$.
+(c) The exact path lies on the level set $G=h=-10.1333$. Its equilibrium is $(4,5)$ with $h_{\min}=G(4,5)=12+10-12\ln4-10\ln5\approx-10.7299$, and $h>h_{\min}$, so by Theorem~\ref{thm:lvlevel} it is a closed curve around $(4,5)$. \emph{Highest and lowest hares:} on $F=4$, $G=g(4)+k(H)$ with $k(H)=2H-10\ln H$; $H=5\ln2$ is one solution of $k(H)=k(5\ln2)$, and $H=10\ln2$ is the other, because $k(10\ln2)-k(5\ln2)=2\cdot5\ln2-10\ln2=0$. So the hares range from $5\ln2\approx3.466$ to $10\ln2\approx6.931$. \emph{Smallest and largest foxes:} on $H=5$ solve $g(F)=3F-12\ln F=h-k(5)\approx-4.0389$; bisection gives $F_-\approx2.868$ and $F_+\approx5.397$ (check: $g(2.868)\approx g(5.397)\approx-4.039$). The Euler peaks $7.005$ and $5.479$ of part (a) already overshoot these exact maxima $6.931$ and $5.397$.
+%@ e10-c | RND(12+10-12*log(4)-10*log(5),4) == Q(-107299,10000) and RND(Q(-101333,10000) - (2*5-10*log(5)),4) == Q(-40389,10000) and simplify(2*(10*log(2)-5*log(2)) - 10*log(2)) == 0 and RND(5*log(2),3) == Q(3466,1000) and RND(10*log(2),3) == Q(6931,1000) and abs(3*Q(2868,1000)-12*log(Q(2868,1000)) - Q(-40389,10000)) < Q(1,300) and abs(3*Q(5397,1000)-12*log(Q(5397,1000)) - Q(-40389,10000)) < Q(1,300) | exact maxima $6.931$ and $5.397$.
+\begin{center}
+\begin{tikzpicture}[x=1.25cm,y=0.74cm]
+  \draw[->] (0,0) -- (7,0) node[right] {$F$};
+  \draw[->] (0,0) -- (0,9) node[above] {$H$};
+  \draw[dashed,gray] (4,0) -- (4,8.4);
+  \draw[dashed,gray] (0,5) -- (6.6,5);
+  \draw[very thick,blue!70!black] plot coordinates {(5.3972,5.0000) (5.3918,5.1463) (5.3759,5.2925) (5.3498,5.4386) (5.3136,5.5849) (5.2670,5.7315) (5.2094,5.8787) (5.1400,6.0265) (5.0574,6.1744) (4.9602,6.3216) (4.8463,6.4659) (4.7140,6.6037) (4.5619,6.7293) (4.3898,6.8336) (4.2002,6.9052) (4.0000,6.9315) (3.7999,6.9035) (3.6129,6.8213) (3.4490,6.6957) (3.3131,6.5429) (3.2042,6.3784) (3.1187,6.2130) (3.0521,6.0527) (3.0004,5.9000) (2.9604,5.7553) (2.9296,5.6180) (2.9061,5.4870) (2.8889,5.3610) (2.8770,5.2387) (2.8700,5.1188) (2.8676,5.0000) (2.8700,4.8812) (2.8776,4.7614) (2.8910,4.6397) (2.9112,4.5152) (2.9397,4.3878) (2.9784,4.2577) (3.0294,4.1261) (3.0953,3.9953) (3.1783,3.8691) (3.2798,3.7526) (3.3995,3.6513) (3.5353,3.5699) (3.6836,3.5115) (3.8399,3.4769) (4.0000,3.4657) (4.1601,3.4764) (4.3173,3.5071) (4.4692,3.5560) (4.6137,3.6217) (4.7491,3.7026) (4.8739,3.7972) (4.9867,3.9042) (5.0864,4.0218) (5.1723,4.1483) (5.2438,4.2819) (5.3010,4.4207) (5.3443,4.5632) (5.3742,4.7079) (5.3916,4.8537)} -- cycle;
+  \fill (4,5) circle (2pt) node[above right,font=\small] {$(4,5)$};
+%@ g-e10-f | Q(12,3) == 4 and Q(10,2) == 5 | \fill (4,5) circle (2pt) node[above right,font=\small] {$(4,5)$};
+  \fill[red!70!black] (4,3.4657) circle (1.8pt) node[below,font=\small] {$(4,\,5\ln2)$};
+%@ g-e10-g | RND(5*log(2),4) == Q(34657,10000) | \fill[red!70!black] (4,3.4657) circle (1.8pt) node[below,font=\small] {$(4,\,5\ln2)$};
+  \fill[red!70!black] (4,6.9315) circle (1.8pt) node[above,font=\small] {$(4,\,10\ln2)$};
+%@ g-e10-h | RND(10*log(2),4) == Q(69315,10000) | \fill[red!70!black] (4,6.9315) circle (1.8pt) node[above,font=\small] {$(4,\,10\ln2)$};
+  \fill[red!70!black] (2.8676,5) circle (1.8pt) node[left,font=\small] {$2.87$};
+%@ g-e10-i | abs(3*Q(28676,10000)-12*log(Q(28676,10000)) - Q(-40389,10000)) < Q(1,300) | \fill[red!70!black] (2.8676,5) circle (1.8pt) node[left,font=\small] {$2.87$};
+  \fill[red!70!black] (5.3972,5) circle (1.8pt) node[right,font=\small] {$5.40$};
+%@ g-e10-j | abs(3*Q(53972,10000)-12*log(Q(53972,10000)) - Q(-40389,10000)) < Q(1,300) | \fill[red!70!black] (5.3972,5) circle (1.8pt) node[right,font=\small] {$5.40$};
+  \draw[->,thick,blue!70!black] (5.209,5.879) -- (5.267,5.731);
+  \draw[->,thick,blue!70!black] (3.119,6.213) -- (3.204,6.378);
+  \draw[->,thick,blue!70!black] (2.978,4.258) -- (2.940,4.388);
+  \draw[->,thick,blue!70!black] (4.874,3.797) -- (4.749,3.703);
+\end{tikzpicture}
+\par\small\emph{Figure.} The closed curve $3F+2H-12\ln F-10\ln H=-10.1333$ around the equilibrium $(4,5)$ (clockwise, arrows), computed point by point from the formula; its highest and lowest points $(4,10\ln2)$ and $(4,5\ln2)$ and its leftmost and rightmost points $(2.87,5)$ and $(5.40,5)$ are marked. The curve is a level curve of $G$, so the \emph{exact} solution runs round it again and again.
+\end{center}
+\end{exmp}
+
+\subsection*{Looking ahead}
+The predator--prey equations are our first \emph{system} of differential equations: two unknown functions, each equation involving both. Their study in the $FH$-plane, through nullclines, equilibria, the direction of the flow and a conserved quantity, is the beginning of what later courses call phase plane analysis, which also classifies equilibria as stable, unstable or neutral by looking at the equations linearized near them. The tank with changing volume is a first-order equation whose coefficient depends on time; second-order equations (springs, circuits, the pendulum) involve $y''$, and the exponential solutions met here return as the building blocks. Euler's method drifts, as Theorem~\ref{thm:euldrift} shows; better numerical solvers, which follow a path much more closely for the same step, are the subject of numerical analysis courses. And when the unknown depends on position as well as time, the equation involves partial derivatives; heat flow and waves lead to partial differential equations. Power series, studied in the chapter on series, also solve many differential equations term by term. Existence and uniqueness of solutions, assumed in Appendix~O, is the first theorem of a full course on differential equations.
+
+% ---------------------------------------------------------------------
+\subsection*{Example bank}
+
+\begin{remark}[What's in this bank]
+Fourteen examples, easiest to hardest within each group; every one is solved in full, with the reason for each step.
+\begin{itemize}[nosep]
+  \item \textbf{Group 1, growth rate functions and the logistic model:} reading $f(P)$ for a logistic model (maximum, inflection time); designing a logistic function from $P_0$, a later value and $K$.
+  \item \textbf{Group 2, the Gompertz model:} a tumor above its ceiling; finding $r$ from data and locating the inflection point.
+  \item \textbf{Group 3, stirred tanks:} filling a tank from pure water; choosing the flow rate for a flushing deadline.
+  \item \textbf{Group 4, changing volume:} a tank that fills; a tank that drains, with the largest mass.
+  \item \textbf{Group 5, predator--prey:} a system with the prey on the horizontal axis (the circulation reverses); exact extreme values of a population from the first integral.
+  \item \textbf{Group 6, models and their limits:} a harvest above the maximum sustainable yield and the extinction time; a model built from words, a tank with decay.
+  \item \textbf{Group 7, proofs:} when does a harvested logistic model have an equilibrium; the half-gap time of a tank.
+\end{itemize}
+\end{remark}
+
+\subsection*{Group 1: Growth rate functions and the logistic model}
+
+\begin{exmp}{Reading a logistic model: $P'=0.3\,P\left(1-\dfrac P{80}\right)$, $P(0)=10$}{b1}
+Find the equilibria, the maximum growth rate, the time at which it is reached and the speed at the start.
+
+\textbf{Solution.} $r=0.3$, $K=80$. Equilibria: $P=0$ and $P=80$. By Theorem~\ref{thm:growth}(a) the maximum speed is $\frac{rK}4=\frac{0.3\cdot80}4=6$, at $P=\frac K2=40$; check: $f(40)=0.3\cdot40\cdot\frac12=6$. By Theorem~\ref{9.3-thm:logistic}, $C=\frac{80}{10}-1=7$ and $P=\dfrac{80}{1+7e^{-0.3t}}$ (check $P(0)=\frac{80}8=10$). $P=40$ means $7e^{-0.3t}=1$, so $t_*=\frac{\ln7}{0.3}\approx6.486$ (Theorem~\ref{thm:growth}(c)). At the start the speed is $f(10)=0.3\cdot10\cdot\left(1-\frac1{8}\right)=2.625$, less than half the maximum.
+%@ b1 | Q(3,10)*80/4 == 6 and Q(3,10)*40*Q(1,2) == 6 and Q(80,10)-1 == 7 and 80/(1+7*exp(0)) == 10 and RND(log(7)/Q(3,10),3) == Q(6486,1000) and Q(3,10)*10*(1-Q(10,80)) == Q(2625,1000) | the start the speed is $f(10)=0.3\cdot10\cdot\left(1-\frac1{8}\right)=2.625$, less than half the maximum.
+\end{exmp}
+
+\begin{exmp}{Designing a logistic model: $P(0)=120$, $P(2)=200$, $K=900$}{b2}
+Find $r$ and $P(t)$, check the data, and find when $P=600$.
+
+\textbf{Solution.} $C=\frac{900}{120}-1=6.5$, so $P=\dfrac{900}{1+6.5e^{-rt}}$. From $P(2)=200$: $1+6.5e^{-2r}=\frac{900}{200}=4.5$, so $e^{-2r}=\frac{3.5}{6.5}=\frac7{13}$ and $r=\frac12\ln\frac{13}7\approx0.3095$ (Theorem~\ref{thm:design}: $\frac12\ln\frac{200\cdot780}{120\cdot700}=\frac12\ln\frac{13}7$). Check: $P(2)=\frac{900}{1+6.5\cdot\frac7{13}}=\frac{900}{4.5}=200$. For $P=600$: $1+6.5e^{-rt}=\frac32$, $e^{-rt}=\frac1{13}$, so $t=\frac{\ln13}r=\frac{2\ln13}{\ln(13/7)}\approx8.29$.
+%@ b2 | Q(900,120)-1 == Q(13,2) and Q(7,2)/Q(13,2) == Q(7,13) and simplify(log(Q(200*780,120*700))/2 - log(Q(13,7))/2) == 0 and simplify(900/(1+Q(13,2)*Q(7,13)) - 200) == 0 and RND(log(Q(13,7))/2,4) == Q(3095,10000) and RND(2*log(13)/log(Q(13,7)),2) == Q(829,100) | so $t=\frac{\ln13}r=\frac{2\ln13}{\ln(13/7)}\approx8.29$.
+\end{exmp}
+
+\subsection*{Group 2: The Gompertz model}
+
+\begin{exmp}{A tumor above its ceiling: $M'=-0.2\,M\ln\dfrac M{100}$, $M(0)=250$}{b3}
+Solve by separation of variables, say whether $M$ grows or shrinks, and find when $M$ is within $1$ of $K$.
+
+\textbf{Solution.} $r=0.2$, $K=100$. For $M>K$, $u=\ln\frac M{100}>0$ and $f(M)<0$ (Theorem~\ref{thm:gompmax}(a)): $M$ decreases. Separate (the equilibrium $M=100$, where $\ln\frac M{100}=0$, is set aside): $\dfrac{M'}{M\ln(M/100)}=-0.2$. Integrate, with $u=\ln\frac M{100}$, $du=\frac{dM}M$: $\ln\lvert u\rvert=-0.2t+c_1$, so $u=Ce^{-0.2t}$. $u(0)=\ln2.5$ gives $C=\ln2.5$, so $\ln\frac M{100}=\ln2.5\,e^{-0.2t}$ and $M=100\cdot2.5^{e^{-0.2t}}$ (Theorem~\ref{thm:gompsol}, with the equilibrium as $C=0$). Check: $M(0)=100\cdot2.5=250$; $M'=M\cdot\ln2.5\cdot(-0.2)e^{-0.2t}=-0.2M\ln\frac M{100}$. $M=101$ means $2.5^{e^{-0.2t}}=1.01$, so $e^{-0.2t}\ln2.5=\ln1.01$, $e^{-0.2t}=\frac{\ln1.01}{\ln2.5}\approx0.010859$ and $t=\frac{-\ln0.010859}{0.2}\approx22.61$.
+%@ b3 | Q(250,100) == Q(5,2) and simplify(diff(100*exp(log(Q(5,2))*exp(-Q(1,5)*t)),t) - (-Q(1,5)*(100*exp(log(Q(5,2))*exp(-Q(1,5)*t)))*(log(Q(5,2))*exp(-Q(1,5)*t)))) == 0 and 100*exp(log(Q(5,2))*exp(0)) == 250 and RND(log(Q(101,100))/log(Q(5,2)),6) == Q(10859,1000000) and RND(-log(log(Q(101,100))/log(Q(5,2)))/Q(1,5),2) == Q(2261,100) | $e^{-0.2t}=\frac{\ln1.01}{\ln2.5}\approx0.010859$ and $t=\frac{-\ln0.010859}{0.2}\approx22.61$.
+\end{exmp}
+
+\begin{exmp}{Fitting a Gompertz model: $M(0)=2$, $M(4)=10$, $K=50$}{b4}
+Find $r$ and $M(t)$, and the size and time of fastest growth.
+
+\textbf{Solution.} $M=50\left(\frac2{50}\right)^{e^{-rt}}=50\left(\frac1{25}\right)^{e^{-rt}}$. $M(4)=10$ gives $\left(\frac1{25}\right)^{e^{-4r}}=\frac15$; take logarithms: $e^{-4r}\ln\frac1{25}=\ln\frac15$, so $e^{-4r}=\frac{-\ln5}{-\ln25}=\frac{\ln5}{2\ln5}=\frac12$ and $r=\frac{\ln2}4\approx0.1733$. So $M(t)=50\cdot25^{-2^{-t/4}}$, since $e^{-rt}=2^{-t/4}$. Check: $M(0)=50\cdot25^{-1}=2$ and $M(4)=50\cdot25^{-1/2}=10$. Fastest growth: at $M=\frac Ke=\frac{50}e\approx18.39$, at $t_*=\frac1r\ln\ln\frac K{M_0}=\frac4{\ln2}\ln\ln25\approx6.75$ (positive because $M_0=2<18.39$).
+%@ b4 | simplify(log(5)/log(25) - Q(1,2)) == 0 and RND(log(2)/4,4) == Q(1733,10000) and 50*Q(1,25)**1 == 2 and simplify(50*25**(-Q(1,2)) - 10) == 0 and RND(50/E,2) == Q(1839,100) and RND(4/log(2)*log(log(25)),2) == Q(675,100) | at $t_*=\frac1r\ln\ln\frac K{M_0}=\frac4{\ln2}\ln\ln25\approx6.75$ (positive because $M_0=2<18.39$).
+\end{exmp}
+
+\subsection*{Group 3: Stirred tanks}
+
+\begin{exmp}{Filling a tank from pure water: $V=250$ L, $R=5$ L/min, $C_i=40$ g/L, $m_0=0$}{b5}
+Find $m(t)$ and $c(t)$ and the time at which $c=30$ g/L.
+
+\textbf{Solution.} $\frac RV=\frac5{250}=0.02$, $C_iR=200$ g/min: $m'=-0.02m+200$, $m(0)=0$. The equilibrium is $\frac{200}{0.02}=10000=C_iV$. By Theorem~\ref{thm:tank}, $m=10000+(0-10000)e^{-0.02t}=10000\left(1-e^{-0.02t}\right)$ and $c=\frac m{250}=40\left(1-e^{-0.02t}\right)$. $\tau=\frac VR=50$ min. For $c=30$: $1-e^{-0.02t}=\frac34$, $e^{-0.02t}=\frac14$, $t=50\ln4\approx69.31$ min. Check: $m'=200e^{-0.02t}$ and $-0.02m+200=-200+200e^{-0.02t}+200$; $m(0)=0$.
+%@ b5 | Q(5,250) == Q(2,100) and Q(200)/Q(2,100) == 10000 and simplify(diff(10000*(1-exp(-Q(2,100)*t)),t) - (-Q(2,100)*10000*(1-exp(-Q(2,100)*t))+200)) == 0 and RND(50*log(4),2) == Q(6931,100) and simplify(40*(1-exp(-Q(2,100)*50*log(4))) - 30) == 0 | $m'=200e^{-0.02t}$ and $-0.02m+200=-200+200e^{-0.02t}+200$; $m(0)=0$.
+\end{exmp}
+
+\begin{exmp}{Choosing a flow rate: $V=480$ L, $c_0=12$ g/L, clean inflow}{b6}
+The tank must reach $1$ g/L after $2$ hours. Find the needed flow rate $R$ (in L/min).
+
+\textbf{Solution.} With $C_i=0$, $c=12e^{-Rt/V}$ (Theorem~\ref{thm:tank}). Condition $c(120)=1$: $12e^{-120R/480}=1$, so $e^{-R/4}=\frac1{12}$ and $R=4\ln12\approx9.94$ L/min. Check: $12e^{-\ln12}=1$. The time constant is $\tau=\frac{480}{9.94}\approx48.3$ min, so two hours is about $2.5$ time constants and the gap has shrunk to $\frac1{12}=e^{-\ln12}$ of its initial size, as required. Doubling the deadline halves $R$, by Theorem~\ref{thm:tank}(c).
+%@ b6 | simplify(12*exp(-4*log(12)*120/480) - 1) == 0 and RND(4*log(12),2) == Q(994,100) and RND(Integer(480)/(4*log(12)),1) == Q(483,10) | Doubling the deadline halves $R$, by Theorem~\ref{thm:tank}(c).
+\end{exmp}
+
+\subsection*{Group 4: Changing volume}
+
+\begin{exmp}{A tank that fills: $V_0=400$ L, in $6$ L/min at $3$ g/L, out $2$ L/min, $c_0=1$ g/L}{b7}
+Find $m(t)$ and $c(t)$, and the concentration after $300$ min.
+
+\textbf{Solution.} $s=6-2=4$, $V=400+4t$, $m_0=400$ g, $C_iR_{\rm in}=18$: $m'=-\frac2{400+4t}m+18$. Integrating factor: $\int\frac2{400+4t}dt=\frac12\ln(400+4t)$ (substitution $v=400+4t$), $\mu=V^{1/2}$. $(V^{1/2}m)'=18V^{1/2}$, and $\int18(400+4t)^{1/2}dt=18\cdot\frac{(400+4t)^{3/2}}{6}=3V^{3/2}$ (the factor $\frac14$ from $dv=4\,dt$ and $\frac23$ from the power: $\frac14\cdot\frac23=\frac16$). So $V^{1/2}m=3V^{3/2}+C$, $m=3V+CV^{-1/2}$. $m(0)=400$: $400=1200+\frac C{20}$, $C=-16000$. So
+\[
+m(t)=3V-\frac{16000}{\sqrt V},\qquad c=\frac mV=3-\frac{16000}{V^{3/2}},\qquad V=400+4t .
+\]
+Check against Theorem~\ref{thm:tankvar}: $c=3+(1-3)\left(\frac{400}V\right)^{6/4}=3-2\cdot\frac{8000}{V^{3/2}}=3-\frac{16000}{V^{3/2}}$ ($400^{3/2}=8000$). At $t=300$: $V=1600$, $\sqrt V=40$, $m=4800-400=4400$ g and $c=\frac{4400}{1600}=2.75$ g/L, below the inflow concentration $3$ and approaching it. Check at $t=0$: the equation gives $m'(0)=-\frac2{400}\cdot400+18=16$; the formula gives, by the Chain Rule with $V'=4$, $m'=3V'+16000\cdot\frac12V^{-3/2}V'=12+32000V^{-3/2}$, which at $V=400$ is $12+\frac{32000}{8000}=16$.
+%@ b7 | 400-3*400 == -800 and Q(-16000,20) == -800 and simplify(diff(3*(400+4*t)-16000/sqrt(400+4*t),t) - (-Q(2,1)/(400+4*t)*(3*(400+4*t)-16000/sqrt(400+4*t))+18)) == 0 and 3*1600-Q(16000,40) == 4400 and Q(4400,1600) == Q(11,4) and simplify(diff(3*(400+4*t)-16000/sqrt(400+4*t),t).subs(t,0) - 16) == 0 | which at $V=400$ is $12+\frac{32000}{8000}=16$.
+\end{exmp}
+
+\begin{exmp}{A tank that drains: $V_0=400$ L, in $1$ L/min at $5$ g/L, out $3$ L/min, $c_0=1$ g/L}{b8}
+Find the domain, $m(t)$, the concentration at $t=150$ and the largest mass.
+
+\textbf{Solution.} $s=1-3=-2$, $V=400-2t$, empty at $T=200$: domain $0\le t<200$. $m_0=400$, $C_iR_{\rm in}=5$: $m'=-\frac3{400-2t}m+5$. $\int\frac3{400-2t}dt=-\frac32\ln(400-2t)$, $\mu=V^{-3/2}$. $(V^{-3/2}m)'=5V^{-3/2}$; since $\frac d{dt}V^{-1/2}=-\frac12V^{-3/2}\cdot(-2)=V^{-3/2}$, $\int5V^{-3/2}dt=5V^{-1/2}$. So $V^{-3/2}m=5V^{-1/2}+C$ and $m=5V+CV^{3/2}$. $m(0)=400$: $2000+C\cdot8000=400$, $C=-0.2$:
+\[
+m=5V-0.2V^{3/2},\qquad c=5-0.2\sqrt V,\qquad 0\le t<200 .
+\]
+At $t=150$: $V=100$, $m=500-0.2\cdot1000=300$ g, $c=5-2=3$ g/L. Largest mass: $m'=\frac{dm}{dV}V'=\left(5-0.3\sqrt V\right)(-2)=0$ at $\sqrt V=\frac{50}3$, $V=\frac{2500}9\approx277.8$, i.e. $t=\frac{400-2500/9}2=\frac{550}9\approx61.1$ min; there $m=5V-0.2V\sqrt V=\frac{12500}9-\frac{25000}{27}=\frac{12500}{27}\approx463.0$ g. ($m'(0)=-2(5-6)=2>0$, so this is a maximum.)
+%@ b8 | 400-2*200 == 0 and 5*400-Q(2,10)*400**Q(3,2) == 400 and 5*100-Q(2,10)*100**Q(3,2) == 300 and 5-Q(2,10)*10 == 3 and simplify(diff(5*(400-2*t)-Q(2,10)*(400-2*t)**Q(3,2),t) - (-3/(400-2*t)*(5*(400-2*t)-Q(2,10)*(400-2*t)**Q(3,2))+5)) == 0 and Q(5,Q(3,10)) == Q(50,3) and Q(2500,9)*5-Q(2,10)*Q(2500,9)*Q(50,3) == Q(12500,27) and RND(Q(12500,27),1) == Q(4630,10) | ($m'(0)=-2(5-6)=2>0$, so this is a maximum.)
+\end{exmp}
+
+\subsection*{Group 5: Predator--prey}
+
+\begin{exmp}{Prey on the horizontal axis: $x'=5x-2xy$, $y'=-3y+xy$}{b9}
+(a) Which species is the predator? (b) Find the nullclines and equilibria. (c) Find the direction of motion in the four regions and the direction of circulation. (d) How does this compare with the circulation in the $FH$-plane of the text?
+
+\textbf{Solution.} (a) $x'=x(5-2y)$: $x$ grows by itself ($+5x$) and is reduced by encounters ($-2xy$), so $x$ is the prey. $y'=y(-3+x)$ decays alone and gains from encounters: $y$ is the predator. (b) $x'=0$ on $x=0$ and on $y=\frac52$; $y'=0$ on $y=0$ and on $x=3$. Equilibria: $(0,0)$ and $(x,y)=\left(3,\frac52\right)$. (c) $x'>0$ iff $y<\frac52$, and $y'>0$ iff $x>3$. Lower left $(x<3,y<\frac52)$: $x'>0$, $y'<0$ (right and down); upper left: $x'<0$, $y'<0$ (left, down); upper right: $x'<0$, $y'>0$ (left, up); lower right: $x'>0$, $y'>0$ (right, up). Check the four regions at the points $(1,1)$, $(1,4)$, $(5,4)$, $(5,1)$: $x'=x(5-2y)$ is $3,-3,-15,15$ and $y'=y(-3+x)$ is $-2,-8,8,2$. On the lines: on $x=3$ with $y<\frac52$, $x'>0$ and $y'=0$ (to the right, from lower left into lower right), and so on: lower left $\to$ lower right $\to$ upper right $\to$ upper left $\to$ lower left, which is \emph{counterclockwise}. (d) In the text the predator $F$ is on the horizontal axis and the circulation is clockwise; here the prey is horizontal, so the picture is reflected across the diagonal and the circulation reverses. The direction is a feature of how the axes are drawn, not of the biology: in both pictures the prey peaks first.
+%@ b9 | 1*(5-2*1) == 3 and 1*(5-2*4) == -3 and 5*(5-2*4) == -15 and 5*(5-2*1) == 15 and 1*(-3+1) == -2 and 4*(-3+1) == -8 and 4*(-3+5) == 8 and 1*(-3+5) == 2 and Q(10,4) == Q(5,2) | the picture is reflected across the diagonal and the circulation reverses. The direction is a feature of how the axes are drawn, not of the biology: in both pictures the prey peaks first.
+\end{exmp}
+
+\begin{exmp}{Exact extreme values from the first integral: $F'=-4F+FH$, $H'=6H-2FH$}{b10}
+Here $a=4$, $b=1$, $c=6$, $d=2$. A solution starts at $F(0)=3$, $H(0)=4\ln2$. (a) Show that it lies on a closed curve. (b) Find the smallest and largest hare population exactly. (c) What are the average populations?
+
+\textbf{Solution.} Equilibrium: $\left(\frac cd,\frac ab\right)=(3,4)$. The first integral is $G=2F+H-6\ln F-4\ln H$ (Theorem~\ref{thm:lvconst}). (a) $G(3,4\ln2)=6+4\ln2-6\ln3-4\ln(4\ln2)\approx-1.898$ and $h_{\min}=G(3,4)=6+4-6\ln3-4\ln4\approx-2.137$. Since $-1.898>-2.137$, the level set is a closed curve around $(3,4)$ (Theorem~\ref{thm:lvlevel}). (b) The hare values extreme on the curve are on $F=3$ (Theorem~\ref{thm:lvlevel}(b)): they are the two solutions of $k(H)=k(4\ln2)$ with $k(H)=H-4\ln H$. One is $H_1=4\ln2$. Try $H_2=2H_1=8\ln2$: $k(H_2)-k(H_1)=(H_2-H_1)-4\ln\frac{H_2}{H_1}=4\ln2-4\ln2=0$. Since there are exactly two solutions, the hares range from $4\ln2\approx2.773$ to $8\ln2\approx5.545$, and the starting point is the lowest point. (c) By Theorem~\ref{thm:avg} the averages are the equilibrium values: $\overline F=3$ and $\overline H=4$ (note $\overline H=4$ lies between $2.773$ and $5.545$, as it must).
+%@ b10 | RND(6+4*log(2)-6*log(3)-4*log(4*log(2)),3) == Q(-1898,1000) and RND(6+4-6*log(3)-4*log(4),3) == Q(-2137,1000) and simplify((8*log(2)-4*log(2)) - 4*log(2)) == 0 and simplify((8*log(2)-4*log(8*log(2))) - (4*log(2)-4*log(4*log(2)))) == 0 and RND(4*log(2),3) == Q(2773,1000) and RND(8*log(2),3) == Q(5545,1000) | (note $\overline H=4$ lies between $2.773$ and $5.545$, as it must).
+\end{exmp}
+
+\subsection*{Group 6: Models and their limits}
+
+\begin{exmp}{Harvesting above the maximum: $P'=0.5P\left(1-\dfrac P{400}\right)-60$, $P(0)=200$}{b11}
+Show that no equilibrium exists, solve the problem and find when the population is gone.
+
+\textbf{Solution.} $\frac{rK}4=\frac{0.5\cdot400}4=50<60$: the harvest exceeds the maximum sustainable yield (Example~\ref{ex:e8}), so by Theorem~\ref{thm:growth}(a) $f(P)-60<0$ for all $P$. Explicitly, $0.5P-\frac{P^2}{800}-60=-\frac1{800}\left(P^2-400P+48000\right)=-\frac1{800}\left((P-200)^2+8000\right)<0$ (complete the square: $200^2=40000$ and $48000-40000=8000$). So $P$ always decreases. Separate: $\dfrac{P'}{(P-200)^2+8000}=-\dfrac1{800}$. Integrate with $\int\frac{dP}{(P-200)^2+8000}=\frac1{\sqrt{8000}}\arctan\frac{P-200}{\sqrt{8000}}$ (Section~8.4 style; $\sqrt{8000}=40\sqrt5$): $\frac1{40\sqrt5}\arctan\frac{P-200}{40\sqrt5}=-\frac t{800}+C$. $P(0)=200$ gives $C=0$, so $P(t)=200-40\sqrt5\tan\frac{\sqrt5\,t}{20}$ (since $\frac{40\sqrt5\,t}{800}=\frac{\sqrt5t}{20}$). Check: $P(0)=200$ and $P'=-40\sqrt5\cdot\frac{\sqrt5}{20}\sec^2\frac{\sqrt5t}{20}=-10\sec^2\frac{\sqrt5t}{20}$, while $-\frac1{800}\left(8000\tan^2+8000\right)=-10\sec^2$. $P=0$ when $\tan\frac{\sqrt5t}{20}=\frac{200}{40\sqrt5}=\sqrt5$, i.e. $t=\frac{20}{\sqrt5}\arctan\sqrt5=4\sqrt5\arctan\sqrt5\approx10.29$ years. The model is valid only up to that time (it cannot go below $0$).
+%@ b11 | Q(5,10)*400/4 == 50 and expand(Q(5,10)*x*(1-x/400)-60) == expand(-Q(1,800)*((x-200)**2+8000)) and 200**2 == 40000 and 48000-40000 == 8000 and simplify(diff(200-40*sqrt(5)*tan(sqrt(5)*t/20),t) + Q(1,800)*((200-40*sqrt(5)*tan(sqrt(5)*t/20)-200)**2+8000)) == 0 and RND(4*sqrt(5)*atan(sqrt(5)),2) == Q(1029,100) | $P=0$ when $\tan\frac{\sqrt5t}{20}=\frac{200}{40\sqrt5}=\sqrt5$, i.e. $t=\frac{20}{\sqrt5}\arctan\sqrt5=4\sqrt5\arctan\sqrt5\approx10.29$ years. The model is valid only up to that time (it cannot go below $0$).
+\end{exmp}
+
+\begin{exmp}{A model from words: a tank in which the substance also decays}{b12}
+A $2000$ L tank, initially pure water, receives $10$ L/min of a solution with $3$ g/L of a chemical and drains $10$ L/min. The chemical also breaks down inside the tank at the rate $0.01$ of its mass per minute. (a) Build and solve the model. (b) Find the steady state and compare with the case without decay. (c) When does the mass reach $90\%$ of its steady state?
+
+\textbf{Solution.} (a) \emph{Equation:} $m'=$ in $-$ out $-$ decay $=30-\frac{10}{2000}m-0.01m=-0.015m+30$, $m(0)=0$, an equation $y'=ky+b$ with $k=-0.015$, $b=30$. Equilibrium $\frac{30}{0.015}=2000$. By Theorem~\ref{9.4-thm:model}, $m=2000\left(1-e^{-0.015t}\right)$. Check: $m'=30e^{-0.015t}$ and $-0.015m+30=-30+30e^{-0.015t}+30$. (b) The steady-state mass is $2000$ g, concentration $1$ g/L; without decay it would be $C_iV=6000$ g, i.e. $3$ g/L. The decay lowers the steady state because the loss rate is $\left(\frac RV+0.01\right)m$ instead of $\frac RVm$; the time constant becomes $\frac1{0.015}\approx66.7$ min (against $200$). (c) $1-e^{-0.015t}=0.9$, $e^{-0.015t}=0.1$, $t=\frac{\ln10}{0.015}\approx153.5$ min.
+%@ b12 | Q(10,2000)+Q(1,100) == Q(15,1000) and Q(30)/Q(15,1000) == 2000 and simplify(diff(2000*(1-exp(-Q(15,1000)*t)),t) - (-Q(15,1000)*2000*(1-exp(-Q(15,1000)*t))+30)) == 0 and 3*2000 == 6000 and RND(1/Q(15,1000),1) == Q(667,10) and RND(log(10)/Q(15,1000),1) == Q(1535,10) | (c) $1-e^{-0.015t}=0.9$, $e^{-0.015t}=0.1$, $t=\frac{\ln10}{0.015}\approx153.5$ min.
+\end{exmp}
+
+\subsection*{Group 7: Proofs}
+
+\begin{exmp}{A harvested logistic population has an equilibrium exactly when $H\le rK/4$ (unwind the definition)}{b13}
+\textbf{Statement.} Let $r,K,H>0$. The equation $P'=rP\left(1-\frac PK\right)-H$ has an equilibrium solution (a constant $P>0$ with $P'=0$) if and only if $H\le\frac{rK}4$; for $H=\frac{rK}4$ the equilibrium is $P=\frac K2$ and for $H<\frac{rK}4$ there are two.
+
+\textbf{Plan.} An equilibrium is a zero of the right side $f(P)-H$; use the completed square of Theorem~\ref{thm:growth}(a).
+
+\textbf{Proof.} By definition an equilibrium is a constant $P$ with $f(P)=H$. By Theorem~\ref{thm:growth}(a), $f(P)=\frac{rK}4-\frac rK\left(P-\frac K2\right)^2$, so $f(P)=H$ iff $\frac rK\left(P-\frac K2\right)^2=\frac{rK}4-H$. The left side is $\ge0$, so a solution requires $\frac{rK}4-H\ge0$, that is $H\le\frac{rK}4$. If $H=\frac{rK}4$ the equation says $P=\frac K2$. If $H<\frac{rK}4$ it says $P=\frac K2\pm\sqrt{\frac K r\left(\frac{rK}4-H\right)}=\frac K2\pm\frac K2\sqrt{1-\frac{4H}{rK}}$, two numbers, both positive because $\sqrt{1-4H/(rK)}<1$. $\blacksquare$
+%@ b13 | simplify(r*b/4-(r/b)*(x-b/2)**2 - (r*x*(1-x/b))) == 0 and simplify((b/2+sqrt(b/r*(r*b/4-c))).subs({r:Q(4,10),b:1000,c:84}) - 700) == 0 and simplify((b/2-sqrt(b/r*(r*b/4-c))).subs({r:Q(4,10),b:1000,c:84}) - 300) == 0 and Q(1000,2) == 500 | two numbers, both positive because $\sqrt{1-4H/(rK)}<1$. $\blacksquare$
+
+\textbf{Common mistake.} Saying ``the maximum harvest is $rK$'' (the natural growth at carrying capacity). At $P=K$ the logistic growth is $0$; the largest value of $f$ is $\frac{rK}4$, at $P=\frac K2$.
+\end{exmp}
+
+\begin{exmp}{The gap of a stirred tank halves every $\tau\ln2$, whatever the concentrations (use an earlier theorem)}{b14}
+\textbf{Statement.} For the stirred tank of Theorem~\ref{thm:tank} with $c_0\ne C_i$, let $t_{1/2}$ be the time at which $\lvert c(t)-C_i\rvert=\frac12\lvert c_0-C_i\rvert$. Then $t_{1/2}=\frac VR\ln2$, which depends on neither $c_0$ nor $C_i$, and the concentration at that time is exactly the midpoint $\frac{c_0+C_i}2$.
+
+\textbf{Plan.} Use $c(t)-C_i=(c_0-C_i)e^{-t/\tau}$ from the theorem and solve for $t$.
+
+\textbf{Proof.} By Theorem~\ref{thm:tank}, $c(t)-C_i=(c_0-C_i)e^{-t/\tau}$ with $\tau=\frac VR$, so $\lvert c-C_i\rvert=\lvert c_0-C_i\rvert e^{-t/\tau}$. This equals half of $\lvert c_0-C_i\rvert$ iff $e^{-t/\tau}=\frac12$ (divide by $\lvert c_0-C_i\rvert\ne0$), that is $t=\tau\ln2=\frac VR\ln2$. At this time $c-C_i=\frac12(c_0-C_i)$, so $c=C_i+\frac12(c_0-C_i)=\frac{c_0+C_i}2$. Neither $c_0$ nor $C_i$ appeared in the solution for $t$. $\blacksquare$
+%@ b14 | simplify(exp(-(log(2))) - Q(1,2)) == 0 and simplify((c+(x-c)*Q(1,2)) - (x+c)/2) == 0 and RND(Integer(800)/6*log(2),2) == Q(9242,100) | Neither $c_0$ nor $C_i$ appeared in the solution for $t$. $\blacksquare$
+
+\textbf{Common mistake.} Confusing ``half the gap'' with ``half the concentration'': the concentration halves only when $C_i=0$. In Example~\ref{ex:e4} the half-gap time is $\frac{800}6\ln2\approx92.4$ min, whatever the salt content.
+\end{exmp}
+
+% ---------------------------------------------------------------------
+\subsection*{Answers and discussion}
+
+\begin{description}
+
+  \item[Knowledge Check \ref{kc:kcgrowth}.] $f(P)=0$ at $P=0$ and $P=60$. The maximum growth rate is $\frac{rK}4=\frac{0.5\cdot60}4=7.5$, at $P=\frac K2=30$. Check: $f(30)=0.5\cdot30\cdot\left(1-\frac{30}{60}\right)=15\cdot\frac12=7.5$.
+%@ ans-kc1 | Q(5,10)*60/4 == Q(15,2) and Q(5,10)*30*(1-Q(30,60)) == Q(15,2) | Check: $f(30)=0.5\cdot30\cdot\left(1-\frac{30}{60}\right)=15\cdot\frac12=7.5$.
+
+  \item[Knowledge Check \ref{kc:kctank}.] The time constant is $\tau=\frac VR=\frac{200}4=50$ min. The steady-state mass is $C_iV=3\cdot200=600$ g and the steady-state concentration is $C_i=3$ g/L. (Check with the equation: $m'=-\frac4{200}m+12=-0.02m+12$ is $0$ at $m=600$.)
+%@ ans-kc2 | Q(200,4) == 50 and 3*200 == 600 and Q(12,Q(2,100)) == 600 | (Check with the equation: $m'=-\frac4{200}m+12=-0.02m+12$ is $0$ at $m=600$.)
+
+  \item[Knowledge Check \ref{kc:kclv}.] $F'=F(-2+H)=0$ on $F=0$ and $H=2$; $H'=H(3-2F)=0$ on $H=0$ and $F=\frac32$. The equilibria are $(0,0)$ and $\left(\frac32,2\right)$. In the region $F<\frac32$, $H>2$: $F'=F(-2+H)>0$ because $H>2$, and $H'=H(3-2F)>0$ because $F<\frac32$: both populations increase there.
+%@ ans-kc3 | (-2+3>0) and (3-2*1>0) and Q(3,2) == Q(3,2) and Q(2,1) == 2 | both populations increase there.
+
+  \item[Pause and think \ref{think:thdecr}.] The newspaper mixes up the size of the population with its rate of change. A falling growth rate means that $P'$ is decreasing, so $P$ is increasing more and more slowly; the town is still growing as long as $f(P)>0$. On the graph of $f$ the town is moving to the right of the maximum at $P=\frac K2$ (the rate falls) but is still below $K$ (the rate is positive). The town would shrink only if its size exceeded the carrying capacity, where $f<0$. What the falling rate does tell us is that the town has passed the inflection point of its curve and is approaching $K$.
+
+  \item[Pause and think \ref{think:thtank}.] The mass goes to $0$ because the tank is emptying. The concentration is mass per volume; the liquid that is left is almost entirely recently added inflow, since the old contents drain out faster than the inflow arrives: $(V/V_0)^{R_{\rm in}/\lvert s\rvert}\to0$, the share of the original solution that remains. So $c\to C_i$ as $V\to0$. When the tank fills, $V\to\infty$ and the share of the original solution is $(V_0/V)^{R_{\rm in}/s}\to0$ again, so $c\to C_i$, but slowly (a power of $V$, not an exponential): the original solution is diluted, never completely replaced.
+
+  \item[Pause and think \ref{think:thosc}.] Hares peak first. The maximum of $H$ requires $H'=0$, that is $F=\frac cd$; just before that the foxes are below $\frac cd$, the hares are above $\frac ab$ (upper left region, going up and to the right), and $F'>0$ there, so $F$ is still increasing when $H$ peaks. The maximum of $F$ requires $F'=0$, that is $H=\frac ab$, and this happens only after $H$ has started to fall (upper right region, going down) and crossed $\frac ab$. Both maxima could occur at the same time only at the point $\left(\frac cd,\frac ab\right)$, which is the equilibrium and not on a periodic path. Hence the two peaks are at different times, hare first.
+
+\end{description}
+
+\end{document}
