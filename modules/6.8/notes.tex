@@ -1,0 +1,1200 @@
+\documentclass[11pt]{article}
+\usepackage[notes]{calc}
+\calcmodule{6}{8}{Moments, Centers of Mass and Centroids}
+\calcxdoc{6.2}
+\calcxdoc{6.3}
+\calcxdoc{6.4}
+\calcxdoc{6.5}
+\calcxdoc{6.6}
+\calcxdoc{6.7}
+
+\begin{document}
+
+\section{Moments, Centers of Mass and Centroids}
+
+\begin{guide}
+Where do you put your finger to balance a cardboard cut-out of a country, a triangle or a wrench? There is exactly one such point for a flat plate, its \emph{centroid}, and it is found by an integral. This section does three things. First, it builds the idea from point masses: a seesaw, then masses in a plane. Second, it turns a thin plate (a \emph{lamina}) into integrals of strips, taken vertically or horizontally, and shows how \emph{symmetry} and \emph{composite shapes} often give the centroid with no integral at all. Third, it proves the two theorems of Pappus: the \emph{volume} of a solid of revolution is the area of the region times the distance travelled by its centroid, and the \emph{surface area} is the length of the curve times the distance travelled by its centroid. Both come straight from the shell, washer and surface-area formulas of Sections 6.3, 6.4 and 6.6, so the section is a place where the whole chapter fits together.
+\end{guide}
+
+\textbf{By the end of this section you should be able to:}
+\begin{itemize}
+  \item find the center of mass of point masses on a line and in the plane, and use grouping to combine sub-systems;
+  \item find the centroid of a region between curves by vertical strips and by horizontal strips, and choose the easier;
+  \item use symmetry to read off one coordinate (or both), and find the centroid of a composite region, including one with a hole, by weighting centroids by area;
+  \item state and prove the First Theorem of Pappus and use it in both directions (volume from the centroid, centroid from the volume);
+  \item define the centroid of a curve, state and prove the Second Theorem of Pappus and use it;
+  \item explain why the axis must not cut the region (or the curve), and check an answer by an independent method.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\subsection*{What is assumed and what is proved}
+
+The earlier sections of this chapter took the \emph{meaning} of area, volume and length from a few plain assumptions, and Section 6.7 did the same for mass. We do the same here, and say what is assumed. Masses are positive numbers, and a \emph{uniform} lamina is a flat plate with the same mass per unit area $\sigma$ everywhere, so a region of area $A$ has mass $\sigma A$.
+
+\begin{remark}[What is assumed and what is proved]
+\emph{Assumed (the meaning of moment):} for point masses, the moment about a point or a line is the sum of mass times signed distance, and a system balances at the point where this moment is zero (this is the seesaw law, taken as the \emph{definition} of ``tends to turn''); a lamina is, in the limit, a system of point masses at the centers of thin strips (Theorem~\ref{thm:approx} proves that the sums then converge to integrals); moments of pieces that overlap only along curves add, just as areas do (A2) of Section 6.2; and the volume and area meanings (V1) to (V3) of Section 6.3 and (S1), (S2) of Section 6.6. \emph{Proved below:} the balance and grouping theorems, the convergence of the point-mass sums, symmetry, composite regions and holes, the standard centroids, the First Theorem of Pappus (Theorem~\ref{thm:pappus1}), the centroid of a curve, and the Second Theorem of Pappus (Theorem~\ref{thm:pappus2}). \emph{Calculus~I facts used:} the Fundamental Theorem of Calculus, substitution, that an odd function has integral $0$ over $[-w,w]$ (proved where used), and (F4) of Section~6.5: for a continuous $h$, every Riemann sum $\sum h(\xi_k)\Delta x_k$ is as close as we like to $\int_a^bh$ once every $\Delta x_k$ is small enough. The Pappus theorems are proved for a region between graphs and a horizontal or vertical axis (see the remark after Theorem~\ref{thm:pappus1}).
+\end{remark}
+
+% ---------------------------------------------------------------------
+\subsection*{Point masses on a line}
+
+A seesaw balances when a heavy child sits close to the support and a light child far from it: what counts is mass times distance. Put the point masses $m_1,\dots,m_n>0$ at the positions $x_1,\dots,x_n$ on a number line.
+
+\begin{defn}{Moment and center of mass on a line}{line}
+The \emph{total mass} is $m=m_1+\dots+m_n$. The \emph{moment about the point} $p$ is $M_p=\sum_{i=1}^nm_i\,(x_i-p)$, a signed number (a mass to the right of $p$ pulls one way, a mass to the left the other way). The \emph{moment about the origin} is $M_0=\sum m_ix_i$. The system is in \emph{equilibrium about $p$} if $M_p=0$. The \emph{center of mass} is
+\[
+\bar x=\frac{M_0}{m}=\frac{m_1x_1+\dots+m_nx_n}{m_1+\dots+m_n}.
+\]
+\end{defn}
+
+\begin{thm}{The balance point}{balance}
+(i) $M_p=M_0-p\,m$ for every $p$; hence $M_p=0$ if and only if $p=\bar x$: the system balances about exactly one point, its center of mass. (ii) $\bar x$ lies between the least and the greatest of $x_1,\dots,x_n$. (iii) If every position is moved by the same amount $k$, then $\bar x$ moves by $k$. If every mass is multiplied by the same $c>0$, then $\bar x$ does not change.
+\end{thm}
+\begin{proof}
+(i) $M_p=\sum m_ix_i-p\sum m_i=M_0-pm$. This is $0$ exactly when $p=M_0/m=\bar x$ (note $m>0$). (ii) Let $x_{\min}\le x_i\le x_{\max}$. Multiplying by $m_i>0$ and adding, $m\,x_{\min}\le M_0\le m\,x_{\max}$; divide by $m$. (iii) The new center is $\sum m_i(x_i+k)/m=\bar x+k$. If every mass becomes $cm_i$, numerator and denominator both get the factor $c$, which cancels.
+\end{proof}
+
+\begin{exmp}{Four masses on a line}{e1}
+Masses $4,1,3,2$ kg sit at $x=-3,0,2,5$ m. Find the center of mass, and check that the system balances there.
+
+\textbf{Solution.} \emph{Moment and mass.} $M_0=4(-3)+1(0)+3(2)+2(5)=-12+0+6+10=4$ and $m=4+1+3+2=10$.
+%@ e1-M | 4*(-3)+1*0+3*2+2*5 == 4 and 4+1+3+2 == 10 | 4(-3)+1(0)+3(2)+2(5)=-12+0+6+10=4$ and $m=4+1+3+2=10$.
+
+\emph{Center.} $\bar x=M_0/m=\frac4{10}=\frac25$ m.
+
+\emph{Check.} By Theorem~\ref{thm:balance}(i), $M_{2/5}=4-\frac25\cdot10=0$, and $\bar x$ lies between $-3$ and $5$. Term by term: $4(-3-\frac25)+1(-\frac25)+3(2-\frac25)+2(5-\frac25)=-\frac{68}5-\frac25+\frac{24}5+\frac{46}5=0$.
+%@ e1-chk | 4*(-3-Q(2,5))+(-Q(2,5))+3*(2-Q(2,5))+2*(5-Q(2,5)) == 0 and 4-Q(2,5)*10 == 0 | 5)+1(-\frac25)+3(2-\frac25)+2(5-\frac25)=-\frac{68}5-\frac25+\frac{24}5+\frac{46}5=0$.
+
+\textbf{Answer.} $\bar x=\frac25$ m.
+\end{exmp}
+
+\begin{kc}{A seesaw}{k1}
+Masses $6$ and $2$ kg are at $x=-1$ and $x=5$. (a) Find $\bar x$. (b) Where must a $4$ kg mass be added so that the center of mass moves to $x=0$?
+\end{kc}
+
+% ---------------------------------------------------------------------
+\subsection*{Point masses in the plane}
+
+In the plane there are two moments, one about each axis. A mass $m_i$ at $(x_i,y_i)$ is at signed distance $x_i$ from the $y$-axis and $y_i$ from the $x$-axis.
+
+\begin{defn}{Moments and center of mass in the plane}{plane}
+For masses $m_1,\dots,m_n$ at $(x_1,y_1),\dots,(x_n,y_n)$ with total mass $m$, the \emph{moment about the $y$-axis} is $M_y=\sum m_ix_i$ and the \emph{moment about the $x$-axis} is $M_x=\sum m_iy_i$. The \emph{center of mass} is $(\bar x,\bar y)$ with
+\[
+\bar x=\frac{M_y}m,\qquad\bar y=\frac{M_x}m .
+\]
+(The moment about the vertical line $x=k$ is $M_y-km$ and about the horizontal line $y=k$ is $M_x-km$, as in Theorem~\ref{thm:balance}(i); the plate balances about a line exactly when this moment is $0$.)
+\end{defn}
+
+The next theorem is the key to composite shapes. It says that a group of masses acts, as far as the whole system is concerned, like one mass at its own center.
+
+\begin{thm}{Grouping}{group}
+Split a system of point masses into groups $G_1,\dots,G_r$. Let $G_j$ have total mass $m_j$ and center of mass $(\bar x_j,\bar y_j)$. Then the center of mass of the whole system is the center of mass of the $r$ point masses $m_1,\dots,m_r$ placed at $(\bar x_1,\bar y_1),\dots,(\bar x_r,\bar y_r)$: 
+\[
+\bar x=\frac{m_1\bar x_1+\dots+m_r\bar x_r}{m_1+\dots+m_r},\qquad\bar y=\frac{m_1\bar y_1+\dots+m_r\bar y_r}{m_1+\dots+m_r}.
+\]
+\end{thm}
+\begin{proof}
+By Definition~\ref{def:plane}, the group $G_j$ has $M_y(G_j)=m_j\bar x_j$. The moment of the whole system is the sum of the moments of the groups, $M_y=\sum_jm_j\bar x_j$, and the total mass is $\sum_jm_j$; divide. The same argument with $M_x$ gives $\bar y$.
+\end{proof}
+
+\begin{exmp}{Four masses in the plane, directly and by grouping}{e2}
+Masses $5,2,3,4$ kg sit at $(-2,1)$, $(1,4)$, $(3,-2)$ and $(0,-3)$. Find the center of mass, and check it by grouping the first two and the last two.
+
+\textbf{Solution.} \emph{Direct.} $m=5+2+3+4=14$. The moments are $M_y=5(-2)+2(1)+3(3)+4(0)=-10+2+9+0=1$ and $M_x=5(1)+2(4)+3(-2)+4(-3)=5+8-6-12=-5$. So $(\bar x,\bar y)=\bigl(\frac1{14},-\frac5{14}\bigr)$.
+%@ e2-dir | 5+2+3+4 == 14 and 5*(-2)+2*1+3*3+4*0 == 1 and 5*1+2*4+3*(-2)+4*(-3) == -5 | 4(0)=-10+2+9+0=1$ and $M_x=5(1)+2(4)+3(-2)+4(-3)=5+8-6-12=-5$. So $(\bar x,\bar y)=\bigl(\frac1{14},-\frac5{14}\bigr)$.
+
+\emph{Grouping.} Group $G_1$ (first two masses) has $m_1=7$, $M_y=-10+2=-8$, $M_x=5+8=13$, so its center is $(-\frac87,\frac{13}7)$. Group $G_2$ (last two) has $m_2=7$, $M_y=9$, $M_x=-6-12=-18$, center $(\frac97,-\frac{18}7)$. By Theorem~\ref{thm:group}, $\bar x=\dfrac{7(-\frac87)+7(\frac97)}{14}=\dfrac{-8+9}{14}=\dfrac1{14}$ and $\bar y=\dfrac{7(\frac{13}7)+7(-\frac{18}7)}{14}=\dfrac{13-18}{14}=-\dfrac5{14}$, the same.
+%@ e2-grp | (7*(-Q(8,7))+7*Q(9,7))/14 == Q(1,14) and (7*Q(13,7)+7*(-Q(18,7)))/14 == -Q(5,14) | 14}=\dfrac{13-18}{14}=-\dfrac5{14}$, the same.
+
+\begin{center}
+\begin{tikzpicture}[x=0.9cm,y=0.9cm]
+  \draw[->] (-3,0) -- (4.2,0) node[right] {$x$};
+  \draw[->] (0,-3.6) -- (0,4.7) node[above] {$y$};
+  \fill (-2,1) circle (2.5pt) node[above left,font=\small] {$5$};
+%@ f1-p1 | 5*(-2)+2*1 == -8 | circle (2.5pt) node[above left,font=\small] {$5$};
+  \fill (1,4) circle (2pt) node[above right,font=\small] {$2$};
+%@ f1-p2 | 5+2*4 == 13 | circle (2pt) node[above right,font=\small] {$2$};
+  \fill (3,-2) circle (2.5pt) node[above right,font=\small] {$3$};
+%@ f1-p3 | 3*3+4*0 == 9 | circle (2.5pt) node[above right,font=\small] {$3$};
+  \fill (0,-3) circle (3pt) node[below left,font=\small] {$4$};
+%@ f1-p4 | -6-12 == -18 | circle (3pt) node[below left,font=\small] {$4$};
+  \draw[red!70!black,thick] (0.0714,-0.3571) circle (3pt);
+  \node[red!70!black,font=\small,right] at (0.15,-0.75) {$(\frac1{14},-\frac5{14})$};
+%@ f1-cm | Q(1,14) == Rational(1,14) and -Q(5,14) == Rational(-5,14) | \node[red!70!black,font=\small,right] at (0.15,-0.75) {$(\frac1{14},-\frac5{14})$};
+\end{tikzpicture}
+\par\small\emph{Figure.} The four masses (dot size suggests mass) and the center of mass (red circle), very close to the origin.
+\end{center}
+
+\textbf{Answer.} $(\bar x,\bar y)=\bigl(\frac1{14},-\frac5{14}\bigr)$.
+\end{exmp}
+
+% ---------------------------------------------------------------------
+\subsection*{Laminas and centroids: vertical strips}
+
+Now let the mass be spread over a region. Let $f\ge g$ be continuous on $[a,b]$ and let $R$ be the region between their graphs, of area $A=\int_a^b(f-g)\,dx>0$ (Section 6.2), with uniform density $\sigma$, so the mass is $m=\sigma A$. A thin vertical strip at $x$ of width $dx$ is almost a rectangle of height $f(x)-g(x)$. Its mass is $\sigma(f-g)\,dx$, it sits at distance $x$ from the $y$-axis, and its middle is at height $\frac12(f+g)$ above the $x$-axis. Adding the moments of all strips, in the way of Definition~\ref{def:plane}, gives integrals.
+
+\begin{defn}{Moments and centroid of a region (vertical strips)}{lam}
+For the lamina $R$ of uniform density $\sigma$ between $y=g(x)$ and $y=f(x)$, $a\le x\le b$:
+\[
+M_y=\sigma\int_a^bx\,\bigl(f(x)-g(x)\bigr)\,dx,\qquad M_x=\sigma\int_a^b\frac{f(x)+g(x)}2\bigl(f(x)-g(x)\bigr)dx=\frac\sigma2\int_a^b\bigl(f(x)^2-g(x)^2\bigr)dx,
+\]
+and the \emph{center of mass} is $(\bar x,\bar y)=(M_y/m,\,M_x/m)$. The density $\sigma$ cancels, so this point depends only on the shape. It is called the \emph{centroid} of $R$:
+\[
+\bar x=\frac1A\int_a^bx\,\bigl(f-g\bigr)\,dx,\qquad\bar y=\frac1A\int_a^b\frac12\bigl(f^2-g^2\bigr)\,dx,\qquad A=\int_a^b(f-g)\,dx .
+\]
+\end{defn}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[->] (-0.3,0) -- (6.9,0) node[right] {$x$};
+  \draw[->] (0,-0.3) -- (0,4.2) node[above] {$y$};
+  \fill[blue!10] plot[domain=0.8:6,variable=\t] ({\t},{3.4-0.12*(\t-3.5)*(\t-3.5)}) -- plot[domain=6:0.8,variable=\t] ({\t},{0.7+0.1*(\t-3)*(\t-3)}) -- cycle;
+  \draw[very thick,blue!60!black,domain=0.8:6,samples=30,variable=\t] plot ({\t},{3.4-0.12*(\t-3.5)*(\t-3.5)});
+  \draw[very thick,blue!60!black,domain=0.8:6,samples=30,variable=\t] plot ({\t},{0.7+0.1*(\t-3)*(\t-3)});
+  \node[right,font=\small] at (6,2.65) {$y=f(x)$};
+  \node[right,font=\small] at (6,1.6) {$y=g(x)$};
+  \draw[fill=red!25,draw=red!70!black] (3,0.7) rectangle (3.25,3.37);
+  \draw[<->] (3.6,0.7) -- (3.6,3.37) node[midway,right,fill=white,inner sep=1pt,font=\small] {$f(x)-g(x)$};
+  \draw[<->] (3,-0.2) -- (3.25,-0.2) node[midway,below,fill=white,inner sep=1pt,font=\small] {$dx$};
+  \fill[red!70!black] (3.125,2.035) circle (1.8pt) node[left,font=\small] {$\bigl(x,\tfrac12(f(x)+g(x))\bigr)$};
+  \draw (0.8,0.08) -- (0.8,-0.08) node[below,font=\small] {$a$};
+  \draw (6,0.08) -- (6,-0.08) node[below,font=\small] {$b$};
+\end{tikzpicture}
+\par\small\emph{Figure.} A vertical strip of width $dx$ at $x$. Its height is $f(x)-g(x)$ (upper minus lower), its mass is $\sigma\,(f(x)-g(x))\,dx$, and its middle (the red dot) is at height $\frac12\bigl(f(x)+g(x)\bigr)$.
+\end{center}
+
+The formulas are the point-mass formulas with the sum turned into an integral. We prove that this is not just a guess: point masses placed at the centers of thin strips have centers of mass that converge to $(\bar x,\bar y)$.
+
+\begin{thm}{The point-mass sums converge}{approx}
+Cut $[a,b]$ into $n$ pieces of length $\Delta=(b-a)/n$ with midpoints $\xi_1,\dots,\xi_n$. Replace the $k$th strip by the point mass $\mu_k=\sigma\bigl(f(\xi_k)-g(\xi_k)\bigr)\Delta$ at the point $\bigl(\xi_k,\frac12(f(\xi_k)+g(\xi_k))\bigr)$, the center of the rectangle of height $f(\xi_k)-g(\xi_k)$. The center of mass $(X_n,Y_n)$ of these $n$ point masses satisfies $X_n\to\bar x$ and $Y_n\to\bar y$ as $n\to\infty$.
+\end{thm}
+\begin{proof}
+By Definition~\ref{def:plane}, $X_n=\dfrac{\sum_k\xi_k\,(f-g)(\xi_k)\,\Delta}{\sum_k(f-g)(\xi_k)\,\Delta}$ (the factor $\sigma$ cancels). The numerator is a Riemann sum of the continuous function $x(f-g)$ and the denominator one of $f-g$. By (F4) they tend to $\int_a^bx(f-g)\,dx$ and to $A>0$, so $X_n\to\bar x$. Likewise $Y_n=\dfrac{\sum_k\frac12(f+g)(\xi_k)\,(f-g)(\xi_k)\,\Delta}{\sum_k(f-g)(\xi_k)\,\Delta}$, whose numerator is a Riemann sum of $\frac12(f^2-g^2)$, so $Y_n\to\bar y$.
+\end{proof}
+
+\begin{exmp}{The region under a cubic: vertical strips}{e3}
+Find the centroid of the region under $y=x^3$ for $0\le x\le2$ (above the $x$-axis).
+
+\textbf{Solution.} \emph{Area.} Here $f=x^3$, $g=0$. $A=\int_0^2x^3\,dx=\bigl[\frac{x^4}4\bigr]_0^2=4$.
+%@ e3-A | ANT(x**4/4, x**3, [Q(1,2),Q(3,1)]) == 0 and Q(2**4,4) == 4 | A=\int_0^2x^3\,dx=\bigl[\frac{x^4}4\bigr]_0^2=4$.
+
+\emph{Moment about the $y$-axis} (strip at distance $x$, height $x^3$): $\int_0^2x\cdot x^3\,dx=\int_0^2x^4\,dx=\bigl[\frac{x^5}5\bigr]_0^2=\frac{32}5$, so $\bar x=\frac1A\cdot\frac{32}5=\frac{32}{5\cdot4}=\frac85$.
+%@ e3-x | ANT(x**5/5, x**4, [Q(1,2),Q(3,1)]) == 0 and Q(32,5)/4 == Q(8,5) | frac{32}5$, so $\bar x=\frac1A\cdot\frac{32}5=\frac{32}{5\cdot4}=\frac85$.
+
+\emph{Moment about the $x$-axis} (the middle of the strip is at height $\frac12x^3$, so the integrand is $\frac12(x^3)^2$): $\int_0^2\frac12x^6\,dx=\bigl[\frac{x^7}{14}\bigr]_0^2=\frac{128}{14}=\frac{64}7$, so $\bar y=\frac1A\cdot\frac{64}7=\frac{64}{28}=\frac{16}7$.
+%@ e3-y | ANT(x**7/14, x**6/2, [Q(1,2),Q(3,1)]) == 0 and Q(128,14) == Q(64,7) and Q(64,7)/4 == Q(16,7) | =\frac{64}{28}=\frac{16}7$.
+
+\emph{Check.} $\bar x=\frac85=1.6$ lies in $[0,2]$ and is to the right of the middle, as it should be, because the region is thickest on the right. And $\bar y=\frac{16}7\approx2.29$ lies below $4$, half of the greatest height $8$.
+
+\textbf{Answer.} $(\bar x,\bar y)=\bigl(\frac85,\frac{16}7\bigr)$.
+\end{exmp}
+
+% ---------------------------------------------------------------------
+\subsection*{Horizontal strips}
+
+Sometimes it is easier to cut a region into \emph{horizontal} strips: the region between the curves $x=q(y)$ (on the left) and $x=p(y)$ (on the right) for $c\le y\le d$, with $p\ge q$ continuous. This is the region of Section 6.2 sliced with respect to $y$. Reflecting in the line $y=x$ swaps the two coordinates and carries this region to a region between graphs, so Definition~\ref{def:lam} gives, with the roles of $x$ and $y$ exchanged:
+
+\begin{defn}{Centroid of a region (horizontal strips)}{lamy}
+For the region between $x=q(y)$ and $x=p(y)$, $c\le y\le d$, of area $A=\int_c^d(p-q)\,dy>0$:
+\[
+\bar y=\frac1A\int_c^dy\,\bigl(p(y)-q(y)\bigr)\,dy,\qquad\bar x=\frac1A\int_c^d\frac12\bigl(p(y)^2-q(y)^2\bigr)\,dy .
+\]
+A horizontal strip has length $p-q$, lies at height $y$, and its middle is at distance $\frac12(p+q)$ from the $y$-axis.
+\end{defn}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[->] (-0.3,0) -- (6.6,0) node[right] {$x$};
+  \draw[->] (0,-0.3) -- (0,4.4) node[above] {$y$};
+  \fill[blue!10] plot[domain=0.4:4,variable=\t] ({0.8+0.12*(\t-2.2)*(\t-2.2)},{\t}) -- plot[domain=4:0.4,variable=\t] ({5.2-0.15*(\t-2)*(\t-2)},{\t}) -- cycle;
+  \draw[very thick,blue!60!black,domain=0.4:4,samples=30,variable=\t] plot ({0.8+0.12*(\t-2.2)*(\t-2.2)},{\t});
+  \draw[very thick,blue!60!black,domain=0.4:4,samples=30,variable=\t] plot ({5.2-0.15*(\t-2)*(\t-2)},{\t});
+  \node[above,font=\small] at (0.9,4.0) {$x=q(y)$};
+  \node[above,font=\small] at (3.4,4.0) {$x=p(y)$};
+  \draw[fill=red!25,draw=red!70!black] (0.805,2) rectangle (5.2,2.25);
+  \draw[<->] (0.805,2.65) -- (5.2,2.65) node[midway,above,fill=white,inner sep=1pt,font=\small] {$p(y)-q(y)$};
+  \draw[<->] (5.5,2) -- (5.5,2.25) node[midway,right,fill=white,inner sep=1pt,font=\small] {$dy$};
+  \fill[red!70!black] (3.0,2.125) circle (1.8pt) node[below,font=\small] {$\bigl(\tfrac12(p(y)+q(y)),\,y\bigr)$};
+\end{tikzpicture}
+\par\small\emph{Figure.} A horizontal strip of thickness $dy$ at height $y$. Its length is $p(y)-q(y)$ (right minus left) and its middle (the red dot) is at distance $\frac12\bigl(p(y)+q(y)\bigr)$ from the $y$-axis.
+\end{center}
+
+If a region can be described both ways, the two methods must give the same centroid, because the centroid is a property of the shape and not of how we cut it (additivity of moments, assumed above). The next example computes the region of Example~\ref{ex:e3} in the second way, as a check.
+
+\begin{exmp}{The same region by horizontal strips}{e4}
+Find the centroid of the region under $y=x^3$, $0\le x\le2$, by horizontal strips.
+
+\textbf{Solution.} \emph{Set-up.} Solve $y=x^3$ for $x=y^{1/3}$. The region is between $x=q(y)=y^{1/3}$ (left) and $x=p(y)=2$ (right), for $0\le y\le8$, since $2^3=8$.
+
+\emph{Area.} $A=\int_0^8\bigl(2-y^{1/3}\bigr)dy=\bigl[2y-\frac34y^{4/3}\bigr]_0^8=16-\frac34\cdot16=4$, as before ($8^{4/3}=16$).
+%@ e4-A | ANT(2*x-Q(3,4)*x**Rational(4,3), 2-x**Rational(1,3), [Q(1,8),Q(27,1)]) == 0 and 16-Q(3,4)*16 == 4 | \frac34y^{4/3}\bigr]_0^8=16-\frac34\cdot16=4$, as before ($8^{4/3}=16$).
+
+\emph{Height.} $\bar y=\frac14\int_0^8y\bigl(2-y^{1/3}\bigr)dy=\frac14\bigl[y^2-\frac37y^{7/3}\bigr]_0^8=\frac14\bigl(64-\frac37\cdot128\bigr)=\frac14\cdot\frac{64}7=\frac{16}7$ (using $8^{7/3}=128$).
+%@ e4-y | ANT(x**2-Q(3,7)*x**Rational(7,3), x*(2-x**Rational(1,3)), [Q(1,8),Q(27,1)]) == 0 and Integer(8)**Rational(7,3) == 128 and (64-Q(3,7)*128)/4 == Q(16,7) | \cdot\frac{64}7=\frac{16}7$ (using $8^{7/3}=128$).
+
+\emph{Distance from the $y$-axis.} $\bar x=\frac14\int_0^8\frac12\bigl(4-y^{2/3}\bigr)dy=\frac18\bigl[4y-\frac35y^{5/3}\bigr]_0^8=\frac18\bigl(32-\frac35\cdot32\bigr)=\frac18\cdot\frac{64}5=\frac85$ (using $8^{5/3}=32$).
+%@ e4-x | ANT(4*x-Q(3,5)*x**Rational(5,3), 4-x**Rational(2,3), [Q(1,8),Q(27,1)]) == 0 and Integer(8)**Rational(5,3) == 32 and (32-Q(3,5)*32)/8 == Q(8,5) | \frac18\cdot\frac{64}5=\frac85$ (using $8^{5/3}=32$).
+
+\emph{Check.} The answer $\bigl(\frac85,\frac{16}7\bigr)$ agrees with Example~\ref{ex:e3}.
+
+\begin{center}
+\begin{tikzpicture}[x=2.8cm,y=0.6cm]
+  \draw[->] (-0.2,0) -- (2.6,0) node[right] {$x$};
+  \draw[->] (0,-0.9) -- (0,9.4) node[above] {$y$};
+  \fill[blue!12] (0,0) -- plot[domain=0:2,samples=40,variable=\t] ({\t},{\t*\t*\t}) -- (2,0) -- cycle;
+  \draw[very thick,blue!60!black,domain=0:2,samples=40,variable=\t] plot ({\t},{\t*\t*\t});
+  \node[left,font=\small] at (1.05,6.0) {$y=x^3$};
+  \draw[dashed] (2,0) -- (2,8) -- (0,8);
+  \fill (2,8) circle (1.5pt) node[above right,font=\small] {$(2,8)$};
+%@ f2-p | 2**3 == 8 | \fill (2,8) circle (1.5pt) node[above right,font=\small] {$(2,8)$};
+  \draw[fill=red!25,draw=red!70!black] (1.2,0) rectangle (1.32,1.728);
+%@ f2-v | Q(12,10)**3 == Q(1728,1000) | \draw[fill=red!25,draw=red!70!black] (1.2,0) rectangle (1.32,1.728);
+  \draw[<->] (0.95,0) -- (0.95,1.728) node[midway,left,fill=white,inner sep=1pt,font=\small] {$f(x)=x^3$};
+  \draw[<->] (1.2,-0.5) -- (1.32,-0.5) node[midway,below,fill=white,inner sep=1pt,font=\small] {$dx$};
+  \draw[fill=green!25,draw=green!50!black] (1.5874,4) rectangle (2,4.6);
+%@ f2-h | RND(Integer(4)**Rational(1,3),4) == Q(15874,10000) | \draw[fill=green!25,draw=green!50!black] (1.5874,4) rectangle (2,4.6);
+  \draw[<->] (1.5874,5.2) -- (2,5.2) node[midway,above,fill=white,inner sep=1pt,font=\small] {$2-y^{1/3}$};
+  \draw[<->] (2.12,4) -- (2.12,4.6) node[midway,right,fill=white,inner sep=1pt,font=\small] {$dy$};
+  \fill[red!70!black] (1.6,2.2857) circle (2.5pt) node[below right,font=\small] {$(\frac85,\frac{16}7)$};
+%@ f2-c | Q(8,5) == Rational(8,5) and Q(16,7) == Rational(16,7) | \fill[red!70!black] (1.6,2.2857) circle (2.5pt) node[below right,font=\small] {$(\frac85,\frac{16}7)$};
+\end{tikzpicture}
+\par\small\emph{Figure.} The region of Examples~\ref{ex:e3} and~\ref{ex:e4}. The red strip has width $dx$ and height $f(x)=x^3$ (Example~\ref{ex:e3}); the green strip has thickness $dy$ and length $2-y^{1/3}$ (Example~\ref{ex:e4}). The centroid is the red dot.
+\end{center}
+
+\textbf{Answer.} $(\bar x,\bar y)=\bigl(\frac85,\frac{16}7\bigr)$.
+\end{exmp}
+
+\begin{think}{Why divide by the area?}{t1}
+In Definition~\ref{def:lam} the integrals $\int x(f-g)\,dx$ and $\int\frac12(f^2-g^2)\,dx$ are moments, but the centroid is a \emph{quotient}. What would go wrong if we reported a moment as the position? Test your answer on the unit square $0\le x\le1$, $0\le y\le1$ and on the same square scaled to $0\le x\le2$, $0\le y\le2$.
+\end{think}
+
+\begin{exmp}{Between a parabola and a line}{e5}
+Find the centroid of the region between $y=x^2$ and $y=2x+3$.
+
+\textbf{Solution.} \emph{Intersections.} $x^2=2x+3\iff x^2-2x-3=(x-3)(x+1)=0$, so $x=-1$ and $x=3$, at the points $(-1,1)$ and $(3,9)$. On $[-1,3]$ the line is above the parabola (at $x=0$, $3>0$), so $f=2x+3$ and $g=x^2$.
+
+\emph{Area.} $A=\int_{-1}^3(2x+3-x^2)\,dx=\bigl[x^2+3x-\frac{x^3}3\bigr]_{-1}^3=(9+9-9)-(1-3+\frac13)=9+\frac53=\frac{32}3$.
+%@ e5-A | ANT(x**2+3*x-x**3/3, 2*x+3-x**2, [Q(1,2),Q(5,2)]) == 0 and (9+9-9)-(1-3+Q(1,3)) == Q(32,3) | -\frac{x^3}3\bigr]_{-1}^3=(9+9-9)-(1-3+\frac13)=9+\frac53=\frac{32}3$.
+
+\emph{Moment about the $y$-axis.} $\int_{-1}^3x(2x+3-x^2)\,dx=\bigl[\frac{2x^3}3+\frac{3x^2}2-\frac{x^4}4\bigr]_{-1}^3=\bigl(18+\frac{27}2-\frac{81}4\bigr)-\bigl(-\frac23+\frac32-\frac14\bigr)=\frac{45}4-\frac7{12}=\frac{32}3$, so $\bar x=\frac{32/3}{32/3}=1$.
+%@ e5-x | ANT(2*x**3/3+Q(3,2)*x**2-x**4/4, x*(2*x+3-x**2), [Q(1,2),Q(5,2)]) == 0 and (18+Q(27,2)-Q(81,4))-(-Q(2,3)+Q(3,2)-Q(1,4)) == Q(32,3) and Q(32,3)/Q(32,3) == 1 | frac32-\frac14\bigr)=\frac{45}4-\frac7{12}=\frac{32}3$, so $\bar x=\frac{32/3}{32/3}=1$.
+
+\emph{Moment about the $x$-axis.} The integrand is $\frac12\bigl((2x+3)^2-x^4\bigr)=\frac12\bigl(4x^2+12x+9-x^4\bigr)$, so
+\[
+\int_{-1}^3\frac12\bigl(4x^2+12x+9-x^4\bigr)\,dx=\frac12\Bigl[\frac{4x^3}3+6x^2+9x-\frac{x^5}5\Bigr]_{-1}^3=\frac12\Bigl(\frac{342}5+\frac{62}{15}\Bigr)=\frac{544}{15},
+\]
+because the bracket is $36+54+27-\frac{243}5=\frac{342}5$ at $x=3$ and $-\frac43+6-9+\frac15=-\frac{62}{15}$ at $x=-1$. So $\bar y=\frac{544/15}{32/3}=\frac{544\cdot3}{15\cdot32}=\frac{17}5$.
+%@ e5-y | ANT(2*(4*x**3/3+6*x**2+9*x-x**5/5)/4, ((2*x+3)**2-x**4)/2, [Q(1,2),Q(5,2)]) == 0 and 36+54+27-Q(243,5) == Q(342,5) and -Q(4,3)+6-9+Q(1,5) == -Q(62,15) and Q(1,2)*(Q(342,5)+Q(62,15)) == Q(544,15) and Q(544,15)/Q(32,3) == Q(17,5) | frac{544/15}{32/3}=\frac{544\cdot3}{15\cdot32}=\frac{17}5$.
+
+\emph{Check.} $\bar x=1$ is the midpoint of $[-1,3]$; for a parabola cut by a chord this is no accident (the region is a ``parabolic segment'', symmetric in a sheared sense). And $\bar y=3.4$ lies between the $y$-values $0$ and $9$ of the region, closer to the line, where the region is thicker.
+
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=0.45cm]
+  \draw[->] (-1.8,0) -- (3.8,0) node[right] {$x$};
+  \draw[->] (0,-0.5) -- (0,10.6) node[above] {$y$};
+  \fill[blue!12] (-1,1) -- plot[domain=-1:3,samples=40,variable=\t] ({\t},{\t*\t}) -- (3,9) -- cycle;
+  \draw[very thick,blue!60!black,domain=-1.3:3.1,samples=40,variable=\t] plot ({\t},{\t*\t});
+  \draw[very thick,blue!60!black] (-1.3,0.4) -- (3.1,9.2);
+  \node[right,font=\small] at (3.1,9.2) {$y=2x+3$};
+  \node[right,font=\small] at (2.5,5.2) {$y=x^2$};
+  \fill (-1,1) circle (1.5pt) node[below left,font=\small] {$(-1,1)$};
+%@ f8-p1 | (-1)**2 == 1 and 2*(-1)+3 == 1 | \fill (-1,1) circle (1.5pt) node[below left,font=\small] {$(-1,1)$};
+  \fill (3,9) circle (1.5pt) node[above left,font=\small] {$(3,9)$};
+%@ f8-p2 | 3**2 == 9 and 2*3+3 == 9 | \fill (3,9) circle (1.5pt) node[above left,font=\small] {$(3,9)$};
+  \draw[fill=red!25,draw=red!70!black] (0.5,0.25) rectangle (0.7,4);
+%@ f8-s | Q(1,2)**2 == Q(1,4) and 2*Q(1,2)+3 == 4 | \draw[fill=red!25,draw=red!70!black] (0.5,0.25) rectangle (0.7,4);
+  \draw[<->] (0.25,0.25) -- (0.25,4) node[midway,left,fill=white,inner sep=1pt,font=\small] {$(2x+3)-x^2$};
+  \node[above,font=\small] at (0.6,4.0) {$dx$};
+  \fill[red!70!black] (1,3.4) circle (2.5pt) node[right,font=\small] {$(1,\frac{17}5)$};
+%@ f8-c | Q(17,5) == Q(34,10) | \fill[red!70!black] (1,3.4) circle (2.5pt) node[right,font=\small] {$(1,\frac{17}5)$};
+\end{tikzpicture}
+\par\small\emph{Figure.} The region of Example~\ref{ex:e5} with a vertical strip of width $dx$ and height $f(x)-g(x)=(2x+3)-x^2$ (shown at $x=\frac12$, where the height is $4-\frac14$). The centroid is the red dot.
+\end{center}
+
+\textbf{Answer.} $(\bar x,\bar y)=\bigl(1,\frac{17}5\bigr)$.
+\end{exmp}
+
+\begin{exmp}{Horizontal strips beat vertical strips}{e6}
+Find the centroid of the region between the parabola $x=\frac12y^2$ and the line $x=y+4$.
+
+\textbf{Solution.} \emph{Why horizontal.} In terms of $x$ the region has three boundary pieces (the lower half of the parabola, its upper half and the line), so vertical strips would need two integrals. In terms of $y$ the region lies between $q(y)=\frac12y^2$ on the left and $p(y)=y+4$ on the right, one formula.
+
+\emph{Intersections.} $\frac12y^2=y+4\iff y^2-2y-8=(y-4)(y+2)=0$, so $y=-2,4$ and the points are $(2,-2)$ and $(8,4)$. Test $y=0$: $q=0<p=4$.
+
+\emph{Area.} $A=\int_{-2}^4\bigl(y+4-\frac12y^2\bigr)dy=\bigl[\frac{y^2}2+4y-\frac{y^3}6\bigr]_{-2}^4=\bigl(8+16-\frac{32}3\bigr)-\bigl(2-8+\frac43\bigr)=\frac{40}3+\frac{14}3=18$.
+%@ e6-A | ANT(x**2/2+4*x-x**3/6, x+4-x**2/2, [Q(1,2),Q(3,1)]) == 0 and (8+16-Q(32,3))-(2-8+Q(4,3)) == 18 | 16-\frac{32}3\bigr)-\bigl(2-8+\frac43\bigr)=\frac{40}3+\frac{14}3=18$.
+
+\emph{Height.} $\bar y=\frac1{18}\int_{-2}^4y\bigl(y+4-\frac12y^2\bigr)dy=\frac1{18}\bigl[\frac{y^3}3+2y^2-\frac{y^4}8\bigr]_{-2}^4=\frac1{18}\bigl(\frac{64}3-\frac{10}3\bigr)=\frac{18}{18}=1$, since the bracket is $\frac{64}3+32-32=\frac{64}3$ at $4$ and $-\frac83+8-2=\frac{10}3$ at $-2$.
+%@ e6-y | ANT(x**3/3+2*x**2-x**4/8, x*(x+4-x**2/2), [Q(1,2),Q(3,1)]) == 0 and Q(64,3)+32-32 == Q(64,3) and -Q(8,3)+8-2 == Q(10,3) and (Q(64,3)-Q(10,3))/18 == 1 | \frac1{18}\bigl(\frac{64}3-\frac{10}3\bigr)=\frac{18}{18}=1$, since the bracket is $\frac{64}3+32-32=\frac{64}3$ at $4$ and $-\frac83+8-2=\frac{10}3$ at $-2$.
+
+\emph{Distance from the $y$-axis.} The integrand is $\frac12\bigl((y+4)^2-\frac14y^4\bigr)=\frac{y^2}2+4y+8-\frac{y^4}8$. Then $\bar x=\frac1{18}\bigl[\frac{y^3}6+2y^2+8y-\frac{y^5}{40}\bigr]_{-2}^4=\frac1{18}\bigl(\frac{736}{15}+\frac{128}{15}\bigr)=\frac1{18}\cdot\frac{288}5=\frac{16}5$, because the bracket is $\frac{32}3+32+32-\frac{128}5=\frac{736}{15}$ at $4$ and $-\frac43+8-16+\frac45=-\frac{128}{15}$ at $-2$.
+%@ e6-x | ANT(x**3/6+2*x**2+8*x-x**5/40, ((x+4)**2-x**4/4)/2, [Q(1,2),Q(3,1)]) == 0 and Q(32,3)+32+32-Q(128,5) == Q(736,15) and -Q(4,3)+8-16+Q(4,5) == -Q(128,15) and (Q(736,15)+Q(128,15))/18 == Q(16,5) | \frac1{18}\cdot\frac{288}5=\frac{16}5$, because the bracket is $\frac{32}3+32+32-\frac{128}5=\frac{736}{15}$ at $4$ and $-\frac43+8-16+\frac45=-\frac{128}{15}$ at $-2$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.62cm,y=0.75cm]
+  \draw[->] (-0.5,0) -- (9.8,0) node[right] {$x$};
+  \draw[->] (0,-2.7) -- (0,4.8) node[above] {$y$};
+  \fill[blue!12] plot[domain=-2:4,samples=40,variable=\t] ({\t*\t/2},{\t}) -- (8,4) -- (2,-2) -- cycle;
+  \draw[very thick,blue!60!black,domain=-2:4,samples=40,variable=\t] plot ({\t*\t/2},{\t});
+  \draw[very thick,blue!60!black] (2,-2) -- (8,4);
+  \node[left,font=\small] at (0.6,2.8) {$x=\frac12y^2$};
+  \node[right,font=\small] at (6.4,3.4) {$x=y+4$};
+  \fill (2,-2) circle (1.5pt) node[below left,font=\small] {$(2,-2)$};
+%@ f3-p1 | Q(1,2)*(-2)**2 == 2 and -2+4 == 2 | \fill (2,-2) circle (1.5pt) node[below left,font=\small] {$(2,-2)$};
+  \fill (8,4) circle (1.5pt) node[above right,font=\small] {$(8,4)$};
+%@ f3-p2 | Q(1,2)*4**2 == 8 and 4+4 == 8 | \fill (8,4) circle (1.5pt) node[above right,font=\small] {$(8,4)$};
+  \draw[fill=green!25,draw=green!50!black] (0.5,0.85) rectangle (5,1.15);
+%@ f3-s | Q(1,2)*1**2 == Q(1,2) and 1+4 == 5 | \draw[fill=green!25,draw=green!50!black] (0.5,0.85) rectangle (5,1.15);
+  \draw[<->] (0.5,1.55) -- (5,1.55) node[midway,above,fill=white,inner sep=1pt,font=\small] {$p-q=y+4-\frac12y^2$};
+  \draw[<->] (5.25,0.85) -- (5.25,1.15) node[right,font=\small] {$dy$};
+  \fill[red!70!black] (3.2,1) circle (2.5pt) node[below right,font=\small] {$(\frac{16}5,1)$};
+%@ f3-c | Q(16,5) == Rational(16,5) and Q(1,2)*1**2+0 == Q(1,2) | \fill[red!70!black] (3.2,1) circle (2.5pt) node[below right,font=\small] {$(\frac{16}5,1)$};
+\end{tikzpicture}
+\par\small\emph{Figure.} The region of Example~\ref{ex:e6} with a horizontal strip (green) of thickness $dy$ at $y=1$. Its length is $p(y)-q(y)=y+4-\frac12y^2$, from $x=\frac12$ to $x=5$. The centroid is the red dot.
+\end{center}
+
+\emph{Check.} At the strip height $y=1$ the strip runs from $x=\frac12$ to $x=5$, so it lies at the height $\bar y=1$ of the centroid: the centroid height equals the average height, and the region is the area between a parabola and a chord, so $\bar y=\frac{-2+4}2=1$ is the midpoint of the interval of $y$, as in Example~\ref{ex:e5}.
+%@ e6-chk | Q(1,2)+0 == Q(1,2) and 1+4 == 5 and Q(-2+4,2) == 1 | $\bar y=\frac{-2+4}2=1$ is the midpoint of the interval of $y$, as in Example~\ref{ex:e5}.
+
+\textbf{Answer.} $(\bar x,\bar y)=\bigl(\frac{16}5,1\bigr)$.
+\end{exmp}
+
+% ---------------------------------------------------------------------
+\subsection*{Symmetry}
+
+If a region is symmetric, the balance point is on the line of symmetry, and we need no integral for that coordinate.
+
+\begin{thm}{Symmetry}{sym}
+(i) Let $R$ be the region between $y=g(x)$ and $y=f(x)$ over $[h-w,h+w]$, where $f(h+s)=f(h-s)$ and $g(h+s)=g(h-s)$ for $0\le s\le w$ (the region is symmetric about the vertical line $x=h$). Then $\bar x=h$. (ii) Let $R$ be the region between $x=q(y)$ and $x=p(y)$ over $[k-w,k+w]$ with $p(k+s)=p(k-s)$ and $q(k+s)=q(k-s)$ (symmetric about the horizontal line $y=k$). Then $\bar y=k$. (iii) If $R$ has two lines of symmetry, one vertical and one horizontal, then its centroid is their point of intersection (the center of a rectangle, a disk, an ellipse).
+\end{thm}
+\begin{proof}
+(i) Let $F=f-g$, so $F(h+s)=F(h-s)$: $F$ is even about $h$. Substitute $x=h+s$ in the moment:
+\[
+\int_{h-w}^{h+w}x\,F(x)\,dx=\int_{-w}^wh\,F(h+s)\,ds+\int_{-w}^ws\,F(h+s)\,ds .
+\]
+The first integral is $h\int_{h-w}^{h+w}F=hA$. In the second the integrand $\varphi(s)=sF(h+s)$ is odd ($\varphi(-s)=-\varphi(s)$), and $\int_{-w}^0\varphi(s)\,ds=-\int_0^w\varphi(s)\,ds$ (substitute $s\to-s$), so the second integral is $0$. Hence $\bar x=\frac1A\bigl(hA+0\bigr)=h$. (ii) is (i) with $x$ and $y$ exchanged (reflect in $y=x$). (iii) By (i) and (ii) the vertical line of symmetry $x=h$ gives $\bar x=h$ and the horizontal one $y=k$ gives $\bar y=k$.
+\end{proof}
+
+\begin{exmp}{A lens: two lines of symmetry}{e7}
+Find the centroid of the region between the parabolas $x=y^2$ and $x=8-y^2$.
+
+\textbf{Solution.} \emph{Shape.} The curves meet where $y^2=8-y^2$, that is $y=\pm2$, at $(4,\pm2)$. Between them, for $-2\le y\le2$, the region lies between $q=y^2$ and $p=8-y^2$, both even in $y$, so the region is symmetric about the $x$-axis ($y=0$). Seen as a region between graphs over $0\le x\le8$, it is bounded by $\pm f(x)$ with $f(x)=\sqrt x$ for $x\le4$ and $f(x)=\sqrt{8-x}$ for $x\ge4$, and $f(4+s)=f(4-s)$, so it is also symmetric about $x=4$.
+
+\emph{Centroid.} By Theorem~\ref{thm:sym}(iii), $(\bar x,\bar y)=(4,0)$ with no integration.
+
+\emph{Check by integration.} $A=\int_{-2}^2(8-2y^2)\,dy=\bigl[8y-\frac23y^3\bigr]_{-2}^2=\frac{32}3+\frac{32}3=\frac{64}3$, and $\bar x=\frac1A\int_{-2}^2\frac12\bigl((8-y^2)^2-y^4\bigr)dy=\frac1A\int_{-2}^2(32-8y^2)\,dy=\frac1A\bigl[32y-\frac83y^3\bigr]_{-2}^2=\frac{3}{64}\cdot\frac{256}3=4$, since $(8-y^2)^2-y^4=64-16y^2$. Also $\bar y=\frac1A\int_{-2}^2y(8-2y^2)\,dy=0$, the integral of an odd function over $[-2,2]$.
+%@ e7-chk | ANT(8*x-2*x**3/3, 8-2*x**2, [Q(1,2),Q(3,1)]) == 0 and (8*2-Q(2,3)*8)*2 == Q(64,3) and expand((8-x**2)**2-x**4) == 64-16*x**2 and ANT(32*x-Q(8,3)*x**3, 32-8*x**2, [Q(1,2),Q(3,1)]) == 0 and Q(3,64)*(2*(64-Q(64,3))) == 4 and integrate(x*(8-2*x**2),(x,-2,2)) == 0 | \frac{3}{64}\cdot\frac{256}3=4$, since $(8-y^2)^2-y^4=64-16y^2$. Also $\bar y=\frac1A\int_{-2}^2y(8-2y^2)\,dy=0$, the integral of an odd function over $[-2,2]$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.8cm,y=0.9cm]
+  \draw[->] (-0.5,0) -- (8.8,0) node[right] {$x$};
+  \draw[->] (0,-2.7) -- (0,2.9) node[above] {$y$};
+  \fill[blue!12] plot[domain=-2:2,samples=40,variable=\t] ({\t*\t},{\t}) -- plot[domain=2:-2,samples=40,variable=\t] ({8-\t*\t},{\t}) -- cycle;
+  \draw[very thick,blue!60!black,domain=-2:2,samples=40,variable=\t] plot ({\t*\t},{\t});
+  \draw[very thick,blue!60!black,domain=-2:2,samples=40,variable=\t] plot ({8-\t*\t},{\t});
+  \node[left,font=\small] at (1.0,1.7) {$x=y^2$};
+  \node[right,font=\small] at (6.6,1.8) {$x=8-y^2$};
+  \draw[dashed] (4,-2.4) -- (4,2.4);
+  \fill (4,2) circle (1.5pt) node[above,font=\small] {$(4,2)$};
+%@ f4-p1 | 2**2 == 8-2**2 and 2**2 == 4 | \fill (4,2) circle (1.5pt) node[above,font=\small] {$(4,2)$};
+  \fill (4,-2) circle (1.5pt) node[below,font=\small] {$(4,-2)$};
+%@ f4-p2 | (-2)**2 == 8-(-2)**2 and 8-(-2)**2 == 4 | \fill (4,-2) circle (1.5pt) node[below,font=\small] {$(4,-2)$};
+  \draw[fill=green!25,draw=green!50!black] (1,1) rectangle (7,1.25);
+%@ f4-s | 1**2 == 1 and 8-1**2 == 7 | \draw[fill=green!25,draw=green!50!black] (1,1) rectangle (7,1.25);
+  \draw[<->] (1,0.6) -- (7,0.6) node[midway,below,fill=white,inner sep=1pt,font=\small] {$p-q=8-2y^2$};
+  \draw[<->] (7.3,1) -- (7.3,1.25) node[right,font=\small] {$dy$};
+  \fill[red!70!black] (4,0) circle (2.5pt) node[above right,font=\small] {$(4,0)$};
+%@ f4-c | Q(256,3)/Q(64,3) == 4 | \fill[red!70!black] (4,0) circle (2.5pt) node[above right,font=\small] {$(4,0)$};
+\end{tikzpicture}
+\par\small\emph{Figure.} The lens of Example~\ref{ex:e7} with its two lines of symmetry (the $x$-axis and the dashed line $x=4$) and a horizontal strip at $y=1$ of length $p(y)-q(y)=8-2y^2=6$ (from $x=1$ to $x=7$). The centroid is where the lines cross.
+\end{center}
+
+\textbf{Answer.} $(\bar x,\bar y)=(4,0)$.
+\end{exmp}
+
+% ---------------------------------------------------------------------
+\subsection*{Composite regions and standard shapes}
+
+A region made of simple pieces is handled by Theorem~\ref{thm:group}: each piece counts as a point mass (its area, since $\sigma=1$) at its own centroid.
+
+\begin{thm}{Composite regions and holes}{comp}
+(i) \emph{Cutting.} Let $R$ be the region of Definition~\ref{def:lam}, cut by the line $x=c$ ($a<c<b$) into $R_1$ (over $[a,c]$) and $R_2$ (over $[c,b]$). Then $A=A_1+A_2$, $A\bar x=A_1\bar x_1+A_2\bar x_2$ and $A\bar y=A_1\bar y_1+A_2\bar y_2$. The same holds for a cut by a horizontal line, and for any finite number of pieces. So the centroid of $R$ is the center of mass of the point masses $A_1,A_2,\dots$ at the centroids of the pieces.
+
+(ii) \emph{Holes.} Let $R_1$ lie between $g_1\le f_1$ over $[a,b]$, and let $R_2$ lie between $g_2\le f_2$ over $[c,d]\subseteq[a,b]$ with $g_1\le g_2\le f_2\le f_1$ on $[c,d]$ (so $R_2$ is a hole inside $R_1$). The plate $R=R_1\setminus R_2$ has $A=A_1-A_2$, $A\bar x=A_1\bar x_1-A_2\bar x_2$ and $A\bar y=A_1\bar y_1-A_2\bar y_2$: the hole is a point mass of \emph{negative} mass $-A_2$ at its own centroid.
+\end{thm}
+\begin{proof}
+(i) Each of $A$, $A\bar x=\int_a^bx(f-g)\,dx$ and $A\bar y=\int_a^b\frac12(f^2-g^2)\,dx$ is an integral over $[a,b]$, and an integral is additive over $[a,c]$ and $[c,b]$ (Calculus~I). The pieces over $[a,c]$ and $[c,b]$ are $R_1$ and $R_2$, and their integrals are $A_1,A_1\bar x_1,A_1\bar y_1$ and $A_2,A_2\bar x_2,A_2\bar y_2$. A horizontal cut is the same by Definition~\ref{def:lamy}, and several pieces follow by repeating. The last sentence is Theorem~\ref{thm:group}.
+
+(ii) Over $[c,d]$ the plate $R$ is the union of two bands: the band between $f_2$ and $f_1$ and the band between $g_1$ and $g_2$. By (i) (the moments of the bands add), its moments over $[c,d]$ are
+\[
+\int_c^dx\bigl[(f_1-f_2)+(g_2-g_1)\bigr]dx=\int_c^dx(f_1-g_1)\,dx-\int_c^dx(f_2-g_2)\,dx,
+\]
+\[
+\int_c^d\tfrac12\bigl[(f_1^2-f_2^2)+(g_2^2-g_1^2)\bigr]dx=\int_c^d\tfrac12(f_1^2-g_1^2)\,dx-\int_c^d\tfrac12(f_2^2-g_2^2)\,dx,
+\]
+and the area is $\int_c^d\bigl[(f_1-g_1)-(f_2-g_2)\bigr]dx$. Over $[a,c]$ and $[d,b]$ the plate is $R_1$ itself. Adding the three intervals, each quantity for $R$ is the quantity for $R_1$ minus the quantity for $R_2$.
+\end{proof}
+
+\begin{thm}{Standard centroids}{std}
+(i) A rectangle $a\le x\le b$, $c\le y\le d$ has centroid $\bigl(\frac{a+b}2,\frac{c+d}2\bigr)$. (ii) A triangle with vertices $(a,0)$, $(b,0)$ and $(c,t)$, where $a<b$ and $t>0$, has area $\frac12(b-a)t$ and centroid $\bigl(\frac{a+b+c}3,\frac t3\bigr)$, the average of the three vertices. (A triangle on the other side of the $x$-axis is the mirror image and has $\bar y=-\frac t3$.) (iii) A half disk $0\le y\le\sqrt{r^2-x^2}$ of radius $r$ has area $\frac12\pi r^2$ and centroid $\bigl(0,\frac{4r}{3\pi}\bigr)$, at about $0.424\,r$ above the diameter.
+\end{thm}
+\begin{proof}
+(i) The rectangle has two lines of symmetry, $x=\frac{a+b}2$ and $y=\frac{c+d}2$; apply Theorem~\ref{thm:sym}(iii).
+
+(ii) Let $\beta=b-a$. Use horizontal strips (Definition~\ref{def:lamy}), $0\le y\le t$. The left edge runs from $(a,0)$ to $(c,t)$, so $q(y)=a+(c-a)\frac yt$, and the right edge from $(b,0)$ to $(c,t)$, so $p(y)=b+(c-b)\frac yt$. Then $p-q=\beta\bigl(1-\frac yt\bigr)\ge0$ and $p+q=(a+b)+(2c-a-b)\frac yt$. With the substitution $y=tu$, $dy=t\,du$:
+\[
+A=\int_0^t\beta\Bigl(1-\frac yt\Bigr)dy=\beta t\int_0^1(1-u)\,du=\frac{\beta t}2,\qquad A\bar y=\beta t^2\int_0^1u(1-u)\,du=\beta t^2\Bigl(\frac12-\frac13\Bigr)=\frac{\beta t^2}6,
+\]
+so $\bar y=\frac{\beta t^2/6}{\beta t/2}=\frac t3$. And $A\bar x=\int_0^t\frac12(p-q)(p+q)\,dy=\frac{\beta t}2\int_0^1(1-u)\bigl[(a+b)+(2c-a-b)u\bigr]du=\frac{\beta t}2\Bigl[\frac{a+b}2+\frac{2c-a-b}6\Bigr]=\frac{\beta t}{12}\,(2a+2b+2c)=\frac{\beta t\,(a+b+c)}6$, since $\int_0^1(1-u)\,du=\frac12$ and $\int_0^1(1-u)u\,du=\frac16$. So $\bar x=\frac{\beta t(a+b+c)/6}{\beta t/2}=\frac{a+b+c}3$.
+%@ std-tri | simplify(integrate((b+(c-b)*x/t)**2/2-(a+(c-a)*x/t)**2/2,(x,0,t)) - (b-a)*t*(a+b+c)/6) == 0 and simplify(integrate(x*(b-a)*(1-x/t),(x,0,t)) - (b-a)*t**2/6) == 0 and Q(1,2)-Q(1,3) == Q(1,6) and simplify(integrate((b-a)*(1-x/t),(x,0,t)) - (b-a)*t/2) == 0 | \frac{\beta t(a+b+c)/6}{\beta t/2}=\frac{a+b+c}3$.
+
+(iii) $A=\int_{-r}^r\sqrt{r^2-x^2}\,dx=\frac12\pi r^2$ (the area of half of a disk of radius $r$). By symmetry (Theorem~\ref{thm:sym}(i)) $\bar x=0$. Then $A\bar y=\int_{-r}^r\frac12(r^2-x^2)\,dx=\frac12\bigl[r^2x-\frac{x^3}3\bigr]_{-r}^r=\frac12\Bigl(2r^3-\frac{2r^3}3\Bigr)=\frac{2r^3}3$, so $\bar y=\dfrac{2r^3/3}{\pi r^2/2}=\dfrac{4r}{3\pi}$.
+%@ std-semi | simplify(integrate((r**2-x**2)/2,(x,-r,r)) - 2*r**3/3) == 0 and simplify((2*r**3/3)/(pi*r**2/2) - 4*r/(3*pi)) == 0 | =\dfrac{2r^3/3}{\pi r^2/2}=\dfrac{4r}{3\pi}$.
+\end{proof}
+
+\begin{exmp}{An L-shaped plate}{e8}
+Find the centroid of the L-shaped plate made of the rectangle $0\le x\le6$, $0\le y\le2$ and the rectangle $0\le x\le2$, $2\le y\le7$.
+
+\textbf{Solution.} \emph{Pieces.} By Theorem~\ref{thm:std}(i): $R_1$ has area $6\cdot2=12$ and centroid $(3,1)$; $R_2$ has area $2\cdot5=10$ and centroid $(1,\frac92)$.
+
+\emph{Combine} (Theorem~\ref{thm:comp}(i)). $A=12+10=22$, $A\bar x=12(3)+10(1)=46$, $A\bar y=12(1)+10\bigl(\frac92\bigr)=12+45=57$, so $(\bar x,\bar y)=\bigl(\frac{46}{22},\frac{57}{22}\bigr)=\bigl(\frac{23}{11},\frac{57}{22}\bigr)\approx(2.09,2.59)$.
+%@ e8-c | 6*2+2*5 == 22 and 12*3+10*1 == 46 and 12*1+10*Q(9,2) == 57 and Q(46,22) == Q(23,11) | \bigl(\frac{46}{22},\frac{57}{22}\bigr)=\bigl(\frac{23}{11},\frac{57}{22}\bigr)\approx(2.09,2.59)$.
+
+\emph{Check} by cutting differently: $S_1=[0,2]\times[0,7]$ has area $14$ and centroid $(1,\frac72)$, $S_2=[2,6]\times[0,2]$ has area $8$ and centroid $(4,1)$. Then $A\bar x=14(1)+8(4)=46$ and $A\bar y=14\bigl(\frac72\bigr)+8(1)=57$, the same.
+%@ e8-chk | 14+8 == 22 and 14*1+8*4 == 46 and 14*Q(7,2)+8*1 == 57 | )+8(1)=57$, the same.
+
+\begin{center}
+\begin{tikzpicture}[x=0.8cm,y=0.5cm]
+  \draw[->] (-1.4,0) -- (8.2,0) node[right] {$x$};
+  \draw[->] (0,-1.8) -- (0,9.2) node[above] {$y$};
+  \fill[blue!12] (0,0) rectangle (6,2);
+  \fill[blue!12] (0,2) rectangle (2,7);
+  \draw[very thick,blue!60!black] (0,0) -- (6,0) -- (6,2) -- (2,2) -- (2,7) -- (0,7) -- cycle;
+  \draw[dashed,blue!60!black] (0,2) -- (2,2);
+  \node[font=\small] at (4.2,0.9) {$R_1$};
+  \node[font=\small] at (0.5,6.3) {$R_2$};
+  \draw[<->] (0,-0.9) -- (6,-0.9) node[midway,below,fill=white,inner sep=1pt,font=\small] {$6$};
+  \draw[<->] (6.4,0) -- (6.4,2) node[midway,right,fill=white,inner sep=1pt,font=\small] {$2$};
+%@ f5-d1 | 6-0 == 6 and 2-0 == 2 | \draw[<->] (6.4,0) -- (6.4,2) node[midway,right,fill=white,inner sep=1pt,font=\small] {$2$};
+  \draw[<->] (0,7.8) -- (2,7.8) node[midway,above,fill=white,inner sep=1pt,font=\small] {$2$};
+  \draw[<->] (-0.6,2) -- (-0.6,7) node[midway,left,fill=white,inner sep=1pt,font=\small] {$5$};
+%@ f5-d2 | 2-0 == 2 and 7-2 == 5 | \draw[<->] (-0.6,2) -- (-0.6,7) node[midway,left,fill=white,inner sep=1pt,font=\small] {$5$};
+  \fill (3,1) circle (1.5pt) node[above right,font=\small] {$(3,1)$};
+%@ f5-c1 | (0+6)/2 == 3 and (0+2)/2 == 1 | \fill (3,1) circle (1.5pt) node[above right,font=\small] {$(3,1)$};
+  \fill (1,4.5) circle (1.5pt) node[right,font=\small] {$(1,\frac92)$};
+%@ f5-c2 | (2+7)/Integer(2) == Q(9,2) and (0+2)/2 == 1 | \fill (1,4.5) circle (1.5pt) node[right,font=\small] {$(1,\frac92)$};
+  \fill[red!70!black] (2.0909,2.5909) circle (2.5pt) node[right,font=\small] {$(\frac{23}{11},\frac{57}{22})$};
+%@ f5-c | Q(46,22) == Q(23,11) and Q(57,22) == Rational(57,22) | \fill[red!70!black] (2.0909,2.5909) circle (2.5pt) node[right,font=\small] {$(\frac{23}{11},\frac{57}{22})$};
+\end{tikzpicture}
+\par\small\emph{Figure.} The L-shaped plate with its dimensions: $R_1$ is $6$ by $2$, $R_2$ is $2$ by $5$. The black dots are the centroids of the two rectangles and the red dot is the combined centroid.
+\end{center}
+
+\textbf{Answer.} $\bigl(\frac{23}{11},\frac{57}{22}\bigr)$.
+\end{exmp}
+
+\begin{exmp}{A triangle under a half disk}{e9}
+A plate is a half disk of radius $2$ (above the $x$-axis, centered at the origin) joined along its diameter to the triangle with vertices $(-2,0)$, $(2,0)$ and $(0,-6)$ below it. Find its centroid.
+
+\textbf{Solution.} \emph{Symmetry.} The plate is symmetric about the $y$-axis, so $\bar x=0$ (Theorem~\ref{thm:sym}(i)).
+
+\emph{Pieces} (Theorem~\ref{thm:std}). Half disk: area $\frac12\pi\cdot2^2=2\pi$, centroid height $\frac{4\cdot2}{3\pi}=\frac8{3\pi}$. Triangle: base from $-2$ to $2$ ($\beta=4$) and depth $6$ below the axis: area $\frac12\cdot4\cdot6=12$; the mirror image of a triangle of height $t=6$, so the centroid height is $-\frac63=-2$.
+
+\emph{Combine.} $A=2\pi+12$ and $A\bar y=2\pi\cdot\frac8{3\pi}+12(-2)=\frac{16}3-24=-\frac{56}3$, so $\bar y=\dfrac{-56/3}{12+2\pi}=-\dfrac{28}{3(6+\pi)}\approx-1.02$.
+%@ e9-y | Q(16,3)-24 == -Q(56,3) and simplify((-Q(56,3))/(12+2*pi) + 28/(3*(6+pi))) == 0 and RND(-28/(3*(6+pi)),2) == -Q(102,100) | }{12+2\pi}=-\dfrac{28}{3(6+\pi)}\approx-1.02$.
+
+\emph{Check.} The triangle is much heavier than the half disk (area $12$ against $2\pi\approx6.3$) and its centroid is $2$ below the axis, so $\bar y$ should be negative and between $-2$ and $0.42$; $-1.02$ is.
+
+\begin{center}
+\begin{tikzpicture}[x=0.9cm,y=0.5cm]
+  \draw[->] (-3.4,0) -- (3.2,0) node[right] {$x$};
+  \draw[->] (0,-7) -- (0,3.4) node[above] {$y$};
+  \fill[blue!12] (2,0) arc (0:180:2) -- cycle;
+  \fill[blue!12] (-2,0) -- (2,0) -- (0,-6) -- cycle;
+  \draw[very thick,blue!60!black] (2,0) arc (0:180:2) -- (2,0) -- (0,-6) -- (-2,0);
+  \draw[<->] (-2,-6.6) -- (2,-6.6) node[midway,below,fill=white,inner sep=1pt,font=\small] {$4$};
+  \draw[<->] (-2.7,0) -- (-2.7,-6) node[midway,left,fill=white,inner sep=1pt,font=\small] {$6$};
+  \draw[<->] (0,0) -- (2,0.001) node[midway,above,fill=white,inner sep=1pt,font=\small] {$2$};
+  \fill (0,0.8488) circle (1.5pt) node[right,font=\small] {$\frac8{3\pi}$};
+%@ f9-h | RND(8/(3*pi),3) == Q(849,1000) | \fill (0,0.8488) circle (1.5pt) node[right,font=\small] {$\frac8{3\pi}$};
+  \fill (0,-2) circle (1.5pt) node[right,font=\small] {$-2$};
+%@ f9-t | -6/Integer(3) == -2 | \fill (0,-2) circle (1.5pt) node[right,font=\small] {$-2$};
+  \fill[red!70!black] (0,-1.021) circle (2.5pt) node[left,font=\small] {$-1.02$};
+%@ f9-c | RND(-28/(3*(6+pi)),3) == -Q(1021,1000) | \fill[red!70!black] (0,-1.021) circle (2.5pt) node[left,font=\small] {$-1.02$};
+\end{tikzpicture}
+\par\small\emph{Figure.} The plate of Example~\ref{ex:e9}: a half disk of radius $2$ on a triangle of base $4$ and depth $6$. The black dots are the centroid heights of the pieces and the red dot is the combined centroid, at height $-\frac{28}{3(6+\pi)}\approx-1.02$.
+\end{center}
+
+\textbf{Answer.} $\bigl(0,-\frac{28}{3(6+\pi)}\bigr)$.
+\end{exmp}
+
+\begin{kc}{A plate with a hole}{k2}
+A square plate $0\le x\le4$, $0\le y\le4$ has a square hole $0\le x\le2$, $0\le y\le2$ cut from its lower left corner. (a) Find the area. (b) Find the centroid by Theorem~\ref{thm:comp}(ii). (c) Is the centroid inside the plate?
+\end{kc}
+
+% ---------------------------------------------------------------------
+\subsection*{The First Theorem of Pappus}
+
+Pappus of Alexandria (about 300 A.D.) observed that a volume of revolution does not need a new integral if we know the area and the centroid of the region. The proof is short, because we already have the shell and washer formulas of Sections 6.3 and 6.4.
+
+\begin{thm}{The First Theorem of Pappus}{pappus1}
+Let $R$ be a region between two graphs, $y=g(x)\le y=f(x)$ on $[a,b]$ (or between $x=q(y)\le x=p(y)$ on $[c,d]$), with area $A$ and centroid $(\bar x,\bar y)$. Let $L$ be a vertical or horizontal line that does not cross the interior of $R$ (the region lies on one side of $L$, and may touch it), and let $d$ be the distance from the centroid to $L$. Then the solid obtained by revolving $R$ about $L$ has volume
+\[
+V=2\pi\,d\,A .
+\]
+In words: the area of the region times the length $2\pi d$ of the circle that the centroid travels.
+\end{thm}
+\begin{proof}
+First let $R$ lie between graphs over $[a,b]$.
+
+\emph{Vertical axis $x=k$, with $k\le a$.} By Theorem~\ref{6.4-thm:lines}(1) and Definition~\ref{def:lam},
+\[
+V=2\pi\int_a^b(x-k)(f-g)\,dx=2\pi\Bigl[\int_a^bx(f-g)\,dx-k\int_a^b(f-g)\,dx\Bigr]=2\pi\bigl(A\bar x-kA\bigr)=2\pi\,A\,(\bar x-k),
+\]
+and $\bar x-k\ge0$ is the distance $d$ from the centroid to the line (the centroid has $\bar x\ge a\ge k$ by the inequality of integrals). If $k\ge b$, Theorem~\ref{6.4-thm:lines}(1) gives $V=2\pi\int_a^b(k-x)(f-g)\,dx=2\pi A(k-\bar x)$, and $d=k-\bar x$.
+
+\emph{Horizontal axis $y=k$, with $k\le g$ (below $R$).} By Theorem~\ref{6.3-thm:axis}, with $R_{\mathrm{out}}=f-k$ and $R_{\mathrm{in}}=g-k$,
+\[
+V=\pi\int_a^b\bigl[(f-k)^2-(g-k)^2\bigr]dx=\pi\int_a^b(f-g)(f+g-2k)\,dx=\pi\int_a^b(f^2-g^2)\,dx-2\pi k\int_a^b(f-g)\,dx,
+\]
+because $(f-k)^2-(g-k)^2=(f-g)(f+g-2k)$ and $(f-g)(f+g)=f^2-g^2$. By Definition~\ref{def:lam}, $\int_a^b(f^2-g^2)\,dx=2A\bar y$, so $V=2\pi A\bar y-2\pi kA=2\pi A(\bar y-k)$, and $\bar y-k=d$. If $k\ge f$ (above $R$), then $R_{\mathrm{out}}=k-g$ and $R_{\mathrm{in}}=k-f$, and $(k-g)^2-(k-f)^2=(f-g)(2k-f-g)$ gives $V=2\pi A(k-\bar y)$ in the same way, with $d=k-\bar y$.
+
+\emph{Regions between $x=q(y)$ and $x=p(y)$.} Reflect in the line $y=x$: the reflection carries $R$ to a region between graphs over $[c,d]$ (with $u$ as horizontal variable), the line $L$ to a line of the other direction that does not cross it, the centroid to the centroid (Definition~\ref{def:lamy} is Definition~\ref{def:lam} with $x$ and $y$ exchanged) and preserves areas, distances and volumes (V3). Apply what was proved.
+%@ p1-alg | expand((c-a)**2-(b-a)**2-(c-b)*(c+b-2*a)) == 0 and expand((a-b)**2-(a-c)**2-(c-b)*(2*a-c-b)) == 0 | Apply what was proved.
+\end{proof}
+
+\begin{remark}[Which axes are covered]
+The theorem is proved here for a horizontal or vertical axis, which is what the shell and washer formulas of Sections 6.3 and 6.4 cover. For an axis in any other direction, rotate the coordinate axes so that it becomes horizontal; the proof then applies whenever $R$ is still a region between two graphs in the rotated coordinates (for example a triangle or a disk). That the same formula holds for every region and every line that does not cut it is proved in a later course on double integrals; we use only what we have proved.
+\end{remark}
+
+\begin{exmp}{A torus in one line}{e10}
+Revolve the disk $x^2+(y-5)^2\le4$ about the $x$-axis. Find the volume.
+
+\textbf{Solution.} The disk has radius $2$, so $A=\pi\cdot2^2=4\pi$. It has two lines of symmetry, $x=0$ and $y=5$, so by Theorem~\ref{thm:sym}(iii) its centroid is the center $(0,5)$, at distance $d=5$ from the $x$-axis. The $x$-axis does not cross the disk (the disk lies in $3\le y\le7$). By Theorem~\ref{thm:pappus1}, $V=2\pi\cdot5\cdot4\pi=40\pi^2\approx394.8$.
+%@ e10-V | 2*pi*5*(pi*2**2) == 40*pi**2 and RND(40*pi**2,1) == Q(3948,10) | cdot4\pi=40\pi^2\approx394.8$.
+
+\emph{Check.} Theorem~\ref{6.4-thm:ballTorus}(2) says that a torus of tube radius $a$ and center distance $R$ has $V=2\pi^2Ra^2$; with $R=5$ and $a=2$ this is $2\pi^2\cdot5\cdot4=40\pi^2$, the same.
+%@ e10-chk | 2*pi**2*5*2**2 == 40*pi**2 | 5$ and $a=2$ this is $2\pi^2\cdot5\cdot4=40\pi^2$, the same.
+
+\begin{center}
+\begin{tikzpicture}[x=0.65cm,y=0.65cm]
+  \draw[->] (-3.6,0) -- (3.6,0) node[right] {$x$};
+  \draw[->] (0,-0.6) -- (0,7.9) node[above] {$y$};
+  \draw[fill=blue!12,draw=blue!60!black,very thick] (0,5) circle (2);
+  \draw[<->] (0.001,0) -- (0.001,5) node[midway,right,fill=white,inner sep=1pt,font=\small] {$d=5$};
+  \draw[<->] (0,5) -- (2,5) node[midway,below,fill=white,inner sep=1pt,font=\small] {$2$};
+  \fill[red!70!black] (0,5) circle (2.5pt) node[above left,font=\small] {$(0,5)$};
+%@ f10-c | 5-2 == 3 and 5+2 == 7 | \fill[red!70!black] (0,5) circle (2.5pt) node[above left,font=\small] {$(0,5)$};
+\end{tikzpicture}
+\par\small\emph{Figure.} The disk of Example~\ref{ex:e10} lies between $y=3$ and $y=7$; its centroid (its center) is at distance $d=5$ from the axis of revolution, the $x$-axis.
+\end{center}
+
+\textbf{Answer.} $V=40\pi^2$.
+\end{exmp}
+
+\begin{exmp}{One region, four axes}{e11}
+Let $R$ be the region under $y=x^3$, $0\le x\le2$, with $A=4$ and centroid $\bigl(\frac85,\frac{16}7\bigr)$ (Example~\ref{ex:e3}). Find the volume of the solid obtained by revolving $R$ about (a) the $y$-axis, (b) the line $y=-2$, (c) the line $x=5$. Check each with the method of Sections 6.3 and 6.4.
+
+\textbf{Solution.} In each case the line does not cross the region (it touches it for (a), and lies outside it for (b) and (c)), so Theorem~\ref{thm:pappus1} applies.
+
+(a) The distance from the centroid to the $y$-axis is $d=\frac85$, so $V=2\pi\cdot\frac85\cdot4=\frac{64\pi}5$. \emph{Check} by shells (Theorem~\ref{6.4-thm:shell}): $2\pi\int_0^2x\cdot x^3\,dx=2\pi\cdot\frac{32}5=\frac{64\pi}5$.
+%@ e11-a | 2*pi*Q(8,5)*4 == Q(64,5)*pi and integrate(2*pi*x*x**3,(x,0,2)) == Q(64,5)*pi | 2\pi\int_0^2x\cdot x^3\,dx=2\pi\cdot\frac{32}5=\frac{64\pi}5$.
+
+(b) The line $y=-2$ is below $R$, at distance $d=\frac{16}7+2=\frac{30}7$ from the centroid. So $V=2\pi\cdot\frac{30}7\cdot4=\frac{240\pi}7$. \emph{Check} by washers (Theorem~\ref{6.3-thm:axis}, $R_{\mathrm{out}}=x^3+2$, $R_{\mathrm{in}}=2$): $\pi\int_0^2\bigl[(x^3+2)^2-4\bigr]dx=\pi\int_0^2(x^6+4x^3)\,dx=\pi\bigl(\frac{128}7+16\bigr)=\frac{240\pi}7$.
+%@ e11-b | 2*pi*(Q(16,7)+2)*4 == Q(240,7)*pi and expand((x**3+2)**2-4) == x**6+4*x**3 and integrate(pi*((x**3+2)**2-4),(x,0,2)) == Q(240,7)*pi | \bigl(\frac{128}7+16\bigr)=\frac{240\pi}7$.
+
+(c) The line $x=5$ is to the right of $R$, at distance $d=5-\frac85=\frac{17}5$. So $V=2\pi\cdot\frac{17}5\cdot4=\frac{136\pi}5$. \emph{Check} by shells (Theorem~\ref{6.4-thm:lines}(1), $k=5\ge b$): $2\pi\int_0^2(5-x)x^3\,dx=2\pi\bigl(5\cdot4-\frac{32}5\bigr)=\frac{136\pi}5$.
+%@ e11-c | 2*pi*(5-Q(8,5))*4 == Q(136,5)*pi and integrate(2*pi*(5-x)*x**3,(x,0,2)) == Q(136,5)*pi | 2\pi\bigl(5\cdot4-\frac{32}5\bigr)=\frac{136\pi}5$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.3cm,y=0.42cm]
+  \draw[->] (-0.5,0) -- (5.6,0) node[right] {$x$};
+  \draw[->] (0,-2.8) -- (0,9) node[above] {$y$};
+  \fill[blue!12] (0,0) -- plot[domain=0:2,samples=40,variable=\t] ({\t},{\t*\t*\t}) -- (2,0) -- cycle;
+  \draw[very thick,blue!60!black,domain=0:2,samples=40,variable=\t] plot ({\t},{\t*\t*\t});
+  \draw[dashed,green!50!black,thick] (-0.3,-2) -- (4.2,-2) node[right,font=\small] {$y=-2$};
+  \draw[dashed,green!50!black,thick] (5,-1) -- (5,8) node[above,font=\small] {$x=5$};
+  \fill[red!70!black] (1.6,2.2857) circle (2.5pt) node[above left,font=\small] {$(\frac85,\frac{16}7)$};
+%@ f6-c | Q(8,5) == Rational(8,5) and Q(16,7) == Rational(16,7) | \fill[red!70!black] (1.6,2.2857) circle (2.5pt) node[above left,font=\small] {$(\frac85,\frac{16}7)$};
+  \draw[<->] (1.6,2.2857) -- (1.6,-2) node[midway,right,fill=white,inner sep=1pt,font=\small] {$\frac{30}7$};
+%@ f6-d | Q(16,7)+2 == Q(30,7) | \draw[<->] (1.6,2.2857) -- (1.6,-2) node[midway,right,fill=white,inner sep=1pt,font=\small] {$\frac{30}7$};
+  \draw[<->] (1.6,1.2) -- (5,1.2) node[pos=0.65,above,font=\small] {$\frac{17}5$};
+%@ f6-e | 5-Q(8,5) == Q(17,5) | \draw[<->] (1.6,1.2) -- (5,1.2) node[pos=0.65,above,font=\small] {$\frac{17}5$};
+\end{tikzpicture}
+\par\small\emph{Figure.} The region of Example~\ref{ex:e11}, its centroid, and the distances to the axes $y=-2$ and $x=5$.
+\end{center}
+
+\textbf{Answer.} (a) $\frac{64\pi}5$; (b) $\frac{240\pi}7$; (c) $\frac{136\pi}5$.
+\end{exmp}
+
+\begin{exmp}{Pappus backwards: the centroid of a half disk from the volume of a ball}{e12}
+Revolve the half disk $0\le y\le\sqrt{r^2-x^2}$ about the $x$-axis. Use the volume of the ball to find the height $\bar y$ of the centroid, and compare it with Theorem~\ref{thm:std}(iii).
+
+\textbf{Solution.} Revolving the half disk about its diameter, the $x$-axis, makes a ball of radius $r$, of volume $\frac43\pi r^3$ (Theorem~\ref{6.4-thm:ballTorus}(1)). The axis touches the half disk but does not cross it, so Theorem~\ref{thm:pappus1} gives $\frac43\pi r^3=2\pi\,\bar y\,A$ with $A=\frac12\pi r^2$ and $d=\bar y$. Solving, $\bar y=\dfrac{\frac43\pi r^3}{2\pi\cdot\frac12\pi r^2}=\dfrac{\frac43\pi r^3}{\pi^2r^2}=\dfrac{4r}{3\pi}$, exactly the value found by integration.
+%@ e12-y | simplify((Q(4,3)*pi*r**3)/(2*pi*(pi*r**2/2)) - 4*r/(3*pi)) == 0 | }{\pi^2r^2}=\dfrac{4r}{3\pi}$, exactly the value found by integration.
+
+\begin{center}
+\begin{tikzpicture}[x=2.2cm,y=2.2cm]
+  \draw[->] (-1.3,0) -- (1.4,0) node[right] {$x$};
+  \draw[->] (0,-0.2) -- (0,1.3) node[above] {$y$};
+  \fill[blue!12] (1,0) arc (0:180:1) -- cycle;
+  \draw[very thick,blue!60!black] (1,0) arc (0:180:1) -- (1,0);
+  \draw[<->] (0,0) -- (1,0.001) node[midway,below,fill=white,inner sep=1pt,font=\small] {$r$};
+  \fill[red!70!black] (0,0.4244) circle (2pt) node[right,font=\small] {$(0,\frac{4r}{3\pi})$};
+%@ f12-c | RND(4/(3*pi),4) == Q(4244,10000) | \fill[red!70!black] (0,0.4244) circle (2pt) node[right,font=\small] {$(0,\frac{4r}{3\pi})$};
+\end{tikzpicture}
+\par\small\emph{Figure.} The half disk of Example~\ref{ex:e12} drawn with $r=1$: its centroid is at height $\frac{4}{3\pi}\approx0.42$ above the diameter, which is the axis of revolution.
+\end{center}
+
+\textbf{Answer.} $\bar y=\frac{4r}{3\pi}\approx0.424\,r$.
+\end{exmp}
+
+\begin{warn}[The axis must not cut the region]
+Theorem~\ref{thm:pappus1} needs the region to lie on one side of the axis. If the axis passes through the region, the two parts sweep out overlapping solids and the formula is wrong. For example, a disk centered \emph{on} the axis has $d=0$ and the formula would give volume $0$, though the solid is a ball. Cut the region along the axis first, or use the washer or shell method.
+\end{warn}
+
+\begin{kc}{Pappus and shells}{k3}
+The rectangle $1\le x\le3$, $0\le y\le2$ is revolved about the $y$-axis. (a) Find its centroid and area. (b) Use Theorem~\ref{thm:pappus1} to find the volume. (c) Check with Theorem~\ref{6.4-thm:shell}.
+\end{kc}
+
+% ---------------------------------------------------------------------
+\subsection*{The centroid of a curve}
+
+The Second Theorem of Pappus is about a \emph{curve} instead of a region, so we need the centroid of a curve: the balance point of a thin wire of uniform density $\sigma$ bent into the shape of the curve. Let $C$ be the graph of $y=f(x)$, $a\le x\le b$, where $f$ has a continuous derivative (Section 6.5). Write $ds=\sqrt{1+f'(x)^2}\,dx$ for the length of a small piece, so that $L=\int_a^b\sqrt{1+f'(x)^2}\,dx$ is the length (Theorem~\ref{6.5-thm:arclen}).
+
+\begin{defn}{Centroid of a curve}{curve}
+The wire has mass $\sigma L$. The \emph{centroid} $(\bar x_C,\bar y_C)$ of $C$ is defined by
+\[
+\bar x_C=\frac1L\int_C x\,ds=\frac1L\int_a^bx\sqrt{1+f'(x)^2}\,dx,\qquad\bar y_C=\frac1L\int_C y\,ds=\frac1L\int_a^bf(x)\sqrt{1+f'(x)^2}\,dx .
+\]
+For a curve $x=g(y)$, $c\le y\le d$, replace $dx$ by $dy$ and $\sqrt{1+f'^2}$ by $\sqrt{1+g'(y)^2}$ (Theorem~\ref{6.5-thm:xofy}). In words: $\bar y_C$ is the average height of the points of the curve, each point counting by its arc length.
+\end{defn}
+
+As in Theorem~\ref{thm:approx}, this is the limit of the centers of mass of point masses $\sigma\,\eta(\xi_k)\Delta$ (with $\eta=\sqrt{1+f'^2}$) placed at the points $(\xi_k,f(\xi_k))$ of the curve: the sums are Riemann sums of $x\eta$, $f\eta$ and $\eta$ and tend to $\int x\eta$, $\int f\eta$ and $L$ by (F4).
+
+\begin{thm}{Centroids of some curves}{curves}
+(i) The centroid of a line segment from $(x_0,y_0)$ to $(x_1,y_1)$ is its midpoint $\bigl(\frac{x_0+x_1}2,\frac{y_0+y_1}2\bigr)$. (ii) If $f(h+s)=f(h-s)$ on $[h-w,h+w]$ then $\bar x_C=h$. (iii) If $C$ is cut at $x=c$ into $C_1$ and $C_2$ with lengths $L_1,L_2$ then $L\bar x_C=L_1\bar x_{C_1}+L_2\bar x_{C_2}$ and $L\bar y_C=L_1\bar y_{C_1}+L_2\bar y_{C_2}$.
+\end{thm}
+\begin{proof}
+(i) Suppose $x_0<x_1$ (a vertical segment is similar with $x=g(y)$). On the segment $f$ is linear, $f'=m$ is constant, and so is $\eta=\sqrt{1+m^2}$. So $L=\eta(x_1-x_0)$ and $\int x\eta\,dx=\eta\frac{x_1^2-x_0^2}2=\eta(x_1-x_0)\frac{x_0+x_1}2$; dividing by $L$ gives $\bar x_C=\frac{x_0+x_1}2$. Also $\int_{x_0}^{x_1}f\,dx$ is the area of a trapezoid, $(x_1-x_0)\frac{y_0+y_1}2$, so $\bar y_C=\frac{\eta(x_1-x_0)(y_0+y_1)/2}{\eta(x_1-x_0)}=\frac{y_0+y_1}2$. A vertical segment $x=x_0$, $y_0\le y\le y_1$ has $ds=dy$, $L=y_1-y_0$, and $\bar y_C=\frac{1}{L}\int y\,dy=\frac{y_0+y_1}2$ and $\bar x_C=x_0$.
+
+(ii) $f'(h+s)=-f'(h-s)$, so the function $\eta=\sqrt{1+f'^2}$ is also even about $h$: $\eta(h+s)=\eta(h-s)$. The proof of Theorem~\ref{thm:sym}(i) applies with $F=\eta$: $\int x\,\eta\,dx=hL+\int_{-w}^ws\,\eta(h+s)\,ds=hL+0$, so $\bar x_C=h$.
+
+(iii) The integrals over $[a,b]$ split at $c$, as in Theorem~\ref{thm:comp}(i).
+\end{proof}
+
+\begin{think}{Is the centroid of a curve on the curve?}{t2}
+For a semicircular arc of radius $r$ (a wire bent into half a circle) the balance point is at distance $\frac{2r}\pi\approx0.64\,r$ from the diameter. The wire itself is at distance $r$ from the center. Explain why the balance point is \emph{not on the wire}, and say what this does to the claim ``the centroid is the point where the whole mass could be placed''.
+\end{think}
+
+% ---------------------------------------------------------------------
+\subsection*{The Second Theorem of Pappus}
+
+\begin{thm}{The Second Theorem of Pappus}{pappus2}
+Let $C$ be the graph of $y=f(x)$, $a\le x\le b$, where $f$ has a continuous derivative (or a curve $x=g(y)$ with $g$ having a continuous derivative). Let $L_0$ be a horizontal or vertical line that does not cross $C$ (the curve lies on one side of $L_0$ and may touch it), let $\ell$ be the length of $C$ and let $d$ be the distance from the centroid of $C$ to $L_0$. Then the surface obtained by revolving $C$ about $L_0$ has area
+\[
+S=2\pi\,d\,\ell .
+\]
+In words: the length of the curve times the length $2\pi d$ of the circle that the centroid travels.
+\end{thm}
+\begin{proof}
+Let $R(x)$ be the distance from the point $(x,f(x))$ of $C$ to the line $L_0$. By Theorem~\ref{6.6-thm:surf},
+\[
+S=\int_a^b2\pi\,R(x)\sqrt{1+f'(x)^2}\,dx=2\pi\int_CR\,ds .
+\]
+Because $C$ does not cross $L_0$, the signed distance has one sign on all of $[a,b]$. If $L_0$ is the line $y=k$, then $f(x)-k$ is $\ge0$ for all $x$ or $\le0$ for all $x$, so $R=\varepsilon\,(f-k)$ with a fixed sign $\varepsilon=\pm1$; if $L_0$ is $x=k$, then $R=\varepsilon(x-k)$ in the same way. Take $L_0:y=k$. Then
+\[
+\int_CR\,ds=\varepsilon\Bigl[\int_Cf\,ds-k\int_Cds\Bigr]=\varepsilon\,(\ell\,\bar y_C-k\ell)=\ell\cdot\varepsilon(\bar y_C-k)=\ell\,d,
+\]
+because $\int_Cf\,ds=\ell\bar y_C$ by Definition~\ref{def:curve}, and $\varepsilon(\bar y_C-k)=\bigl|\bar y_C-k\bigr|=d$: the number $\bar y_C-k=\frac1\ell\int_C(f-k)\,ds$ is an average of numbers of the same sign $\varepsilon$, so it has the sign $\varepsilon$ too. Thus $S=2\pi\ell d$. For $L_0:x=k$ replace $f$ by $x$ in the same computation, using $\bar x_C$. For a curve $x=g(y)$ use Theorem~\ref{6.6-thm:yform} and the same argument with $y$ as the variable.
+\end{proof}
+
+The proof also shows what the theorem does \emph{not} say: the centroid of a curve is in general not on the curve, and a curve that is cut into pieces has its centroid found from the pieces (Theorem~\ref{thm:curves}(iii)), exactly as for regions. For a closed curve such as a circle, cut it into arcs that are graphs and add; the answer is the same formula (the arcs have vertical tangents at their ends, so the integrals are improper, as for the torus in Example~\ref{6.6-ex:e10}).
+
+\begin{exmp}{A frustum from a segment}{e13}
+Revolve the segment $y=1+\frac x2$, $0\le x\le4$, about the $x$-axis. Find the area of the surface.
+
+\textbf{Solution.} The segment goes from $(0,1)$ to $(4,3)$. By Theorem~\ref{thm:curves}(i) its centroid is the midpoint $(2,2)$, at distance $d=2$ from the $x$-axis. Its length is $\ell=\sqrt{4^2+2^2}=2\sqrt5$. The axis does not cross the segment (it lies above the axis). By Theorem~\ref{thm:pappus2}, $S=2\pi\cdot2\cdot2\sqrt5=8\sqrt5\,\pi\approx56.2$.
+%@ e13-S | (0+4)/2 == 2 and (1+3)/2 == 2 and sqrt(4**2+2**2) == 2*sqrt(5) and 2*pi*2*(2*sqrt(5)) == 8*sqrt(5)*pi and RND(8*sqrt(5)*pi,1) == Q(562,10) | 2\sqrt5=8\sqrt5\,\pi\approx56.2$.
+
+\emph{Check.} This is the same surface as in Example~\ref{6.6-ex:e1}, which gave $8\sqrt5\,\pi$ by the formula and by Theorem~\ref{6.6-thm:frustum}.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[->] (-0.5,0) -- (5,0) node[right] {$x$};
+  \draw[->] (0,-0.3) -- (0,3.8) node[above] {$y$};
+  \draw[very thick,blue!60!black] (0,1) -- (4,3);
+  \fill (0,1) circle (1.5pt) node[left,font=\small] {$(0,1)$};
+%@ f13-p1 | 1+0/2 == 1 | \fill (0,1) circle (1.5pt) node[left,font=\small] {$(0,1)$};
+  \fill (4,3) circle (1.5pt) node[above,font=\small] {$(4,3)$};
+%@ f13-p2 | 1+4/2 == 3 | \fill (4,3) circle (1.5pt) node[above,font=\small] {$(4,3)$};
+  \fill[red!70!black] (2,2) circle (2.5pt) node[above left,font=\small] {$(2,2)$};
+%@ f13-c | (0+4)/2 == 2 and (1+3)/2 == 2 | \fill[red!70!black] (2,2) circle (2.5pt) node[above left,font=\small] {$(2,2)$};
+  \draw[<->] (2.3,0) -- (2.3,1.9) node[midway,right,fill=white,inner sep=1pt,font=\small] {$d=2$};
+\end{tikzpicture}
+\par\small\emph{Figure.} The segment of Example~\ref{ex:e13}, its midpoint (the centroid of a segment) and its distance $d=2$ from the $x$-axis.
+\end{center}
+
+\textbf{Answer.} $S=8\sqrt5\,\pi$.
+\end{exmp}
+
+\begin{exmp}{A curve whose arc length is a perfect square}{e14}
+Let $C$ be the graph of $y=\dfrac{x^3}3+\dfrac1{4x}$, $1\le x\le2$. Find its length and its centroid, and the area of the surface obtained by revolving $C$ about the $y$-axis.
+
+\textbf{Solution.} \emph{Arc element.} $f'=x^2-\frac1{4x^2}$, so $1+f'^2=1+x^4-\frac12+\frac1{16x^4}=x^4+\frac12+\frac1{16x^4}=\bigl(x^2+\frac1{4x^2}\bigr)^2$, and $ds=\bigl(x^2+\frac1{4x^2}\bigr)dx$ (the bracket is positive).
+%@ e14-ds | expand(1+(x**2-1/(4*x**2))**2-(x**2+1/(4*x**2))**2) == 0 and expand((x**2+1/(4*x**2))**2-x**4-Q(1,2)-1/(16*x**4)) == 0 | )^2$, and $ds=\bigl(x^2+\frac1{4x^2}\bigr)dx$ (the bracket is positive).
+
+\emph{Length.} $\ell=\int_1^2\bigl(x^2+\frac1{4x^2}\bigr)dx=\bigl[\frac{x^3}3-\frac1{4x}\bigr]_1^2=\bigl(\frac83-\frac18\bigr)-\bigl(\frac13-\frac14\bigr)=\frac{59}{24}$.
+%@ e14-L | ANT(x**3/3-1/(4*x), x**2+1/(4*x**2), [Q(3,2),Q(5,3)]) == 0 and (Q(8,3)-Q(1,8))-(Q(1,3)-Q(1,4)) == Q(59,24) | \frac83-\frac18\bigr)-\bigl(\frac13-\frac14\bigr)=\frac{59}{24}$.
+
+\emph{Moment about the $y$-axis.} $\int_Cx\,ds=\int_1^2\bigl(x^3+\frac1{4x}\bigr)dx=\bigl[\frac{x^4}4+\frac14\ln x\bigr]_1^2=\frac{15}4+\frac{\ln2}4$, so $\bar x_C=\dfrac{(15+\ln2)/4}{59/24}=\dfrac{6(15+\ln2)}{59}\approx1.596$.
+%@ e14-x | ANT(x**4/4+log(x)/4, x**3+1/(4*x), [Q(3,2),Q(5,3)]) == 0 and (Q(1,4)*(16-1)) == Q(15,4) and simplify((15+log(2))/4/Q(59,24) - 6*(15+log(2))/59) == 0 and RND(6*(15+log(2))/59,3) == Q(1596,1000) | }{59/24}=\dfrac{6(15+\ln2)}{59}\approx1.596$.
+
+\emph{Moment about the $x$-axis.} $\int_Cy\,ds=\int_1^2\bigl(\frac{x^3}3+\frac1{4x}\bigr)\bigl(x^2+\frac1{4x^2}\bigr)dx=\int_1^2\bigl(\frac{x^5}3+\frac x{12}+\frac x4+\frac1{16x^3}\bigr)dx=\int_1^2\bigl(\frac{x^5}3+\frac x3+\frac1{16x^3}\bigr)dx=\frac{515}{128}$, so $\bar y_C=\frac{515/128}{59/24}=\frac{1545}{944}\approx1.637$.
+%@ e14-y | expand((x**3/3+1/(4*x))*(x**2+1/(4*x**2))-(x**5/3+x/3+1/(16*x**3))) == 0 and ANT(x**6/18+x**2/6-1/(32*x**2), x**5/3+x/3+1/(16*x**3), [Q(3,2),Q(5,3)]) == 0 and integrate(x**5/3+x/3+1/(16*x**3),(x,1,2)) == Q(515,128) and Q(515,128)/Q(59,24) == Q(1545,944) | ac{515/128}{59/24}=\frac{1545}{944}\approx1.637$.
+
+\emph{Surface area about the $y$-axis.} The curve is to the right of the axis ($x\ge1$), so $d=\bar x_C$ and by Theorem~\ref{thm:pappus2}
+\[
+S=2\pi\,\bar x_C\,\ell=2\pi\cdot\frac{15+\ln2}4=\frac\pi2\,(15+\ln2)\approx24.65 .
+\]
+(The factor $\ell$ cancels: $\bar x_C\ell=\int_Cx\,ds$.)
+%@ e14-S | simplify(2*pi*(6*(15+log(2))/59)*Q(59,24) - pi*(15+log(2))/2) == 0 and RND(pi*(15+log(2))/2,2) == Q(2465,100) | (The factor $\ell$ cancels: $\bar x_C\ell=\int_Cx\,ds$.)
+
+\emph{Check} with the formula of Theorem~\ref{6.6-thm:surf}: $S=\int_1^22\pi x\,\bigl(x^2+\frac1{4x^2}\bigr)dx=2\pi\int_1^2\bigl(x^3+\frac1{4x}\bigr)dx=2\pi\bigl(\frac{15}4+\frac{\ln2}4\bigr)$, the same number. Pappus does not save work here, but it gives the picture: the centroid at $x\approx1.60$ travels a circle of length $2\pi\cdot1.60\approx10.0$, and the curve has length $\ell\approx2.46$, so $S\approx24.7$.
+
+\begin{center}
+\begin{tikzpicture}[x=3cm,y=1.9cm]
+  \draw[->] (0.4,0) -- (2.4,0) node[right] {$x$};
+  \draw[->] (0.5,-0.2) -- (0.5,3.1) node[above] {$y$};
+  \draw[very thick,blue!60!black,domain=1:2,samples=40,variable=\t] plot ({\t},{\t*\t*\t/3+1/(4*\t)});
+  \fill (1,0.5833) circle (1.5pt) node[above left,font=\small] {$(1,\frac7{12})$};
+%@ f7-p1 | Q(1,3)+Q(1,4) == Q(7,12) | \fill (1,0.5833) circle (1.5pt) node[above left,font=\small] {$(1,\frac7{12})$};
+  \fill (2,2.7917) circle (1.5pt) node[above left,font=\small] {$(2,\frac{67}{24})$};
+%@ f7-p2 | Q(8,3)+Q(1,8) == Q(67,24) | \fill (2,2.7917) circle (1.5pt) node[above left,font=\small] {$(2,\frac{67}{24})$};
+  \fill[red!70!black] (1.596,1.637) circle (2.5pt) node[above left,font=\small] {centroid};
+%@ f7-c | RND(6*(15+log(2))/59,3) == Q(1596,1000) and RND(Q(1545,944),3) == Q(1637,1000) | \fill[red!70!black] (1.596,1.637) circle (2.5pt) node[above left,font=\small] {centroid};
+\end{tikzpicture}
+\par\small\emph{Figure.} The curve of Example~\ref{ex:e14} and its centroid (red), which lies \emph{above} the curve: the curve is convex (it bends upward), so its balance point falls on the concave side of it, above the curve.
+\end{center}
+
+\textbf{Answer.} $\ell=\frac{59}{24}$; $(\bar x_C,\bar y_C)=\bigl(\frac{6(15+\ln2)}{59},\frac{1545}{944}\bigr)$; $S=\frac\pi2(15+\ln2)$.
+\end{exmp}
+
+\begin{remark}[The torus and the sphere]
+A circle of radius $a$ has length $2\pi a$ (Theorem~\ref{6.5-thm:circle}) and, by its symmetry, its centroid is its center. Revolving it about a line at distance $R>a$ from its center gives a torus of surface area $2\pi R\cdot2\pi a=4\pi^2Ra$ by Theorem~\ref{thm:pappus2}, the value found in Example~\ref{6.6-ex:e10}. With the First Theorem, the volume of the same torus is $2\pi R\cdot\pi a^2$. A \emph{semicircular arc} of radius $r$ revolved about its diameter gives a sphere of area $4\pi r^2$ (Theorem~\ref{6.6-thm:arch}); Theorem~\ref{thm:pappus2} then says the arc's centroid is at distance $\frac{4\pi r^2}{2\pi\cdot\pi r}=\frac{2r}\pi$ from the diameter, the number in Pause and think~\ref{think:t2}.
+%@ rem-t | simplify(4*pi*r**2/(2*pi*(pi*r)) - 2*r/pi) == 0 and 2*pi*c*(2*pi*b) == 4*pi**2*c*b | the arc's centroid is at distance $\frac{4\pi r^2}{2\pi\cdot\pi r}=\frac{2r}\pi$ from the diameter, the number in Pause and think~\ref{think:t2}.
+\end{remark}
+
+\begin{think}{Why does the axis have to miss the curve?}{t3}
+Take the segment from $(-1,1)$ to $(1,3)$ and revolve it about the $y$-axis. The segment crosses the axis. Compute $2\pi d\ell$ with the centroid of the segment and compare it with the true surface area of the two cones that the two halves sweep out. What is the right way to apply Theorem~\ref{thm:pappus2} here?
+\end{think}
+
+% ---------------------------------------------------------------------
+\subsection*{Looking ahead}
+
+The integral formulas for the moments are the beginning of a topic that continues in later courses. For a lamina whose density varies from point to point, the same ideas give $M_y=\iint x\,\sigma\,dA$ and $M_x=\iint y\,\sigma\,dA$, double integrals met in a course on functions of several variables, and the centroid of a solid uses triple integrals in rectangular, cylindrical and spherical coordinates. The two Pappus theorems then hold for every region and every axis; the proof is the double integral in polar form. The \emph{moment of inertia} of a rotating body, which decides how hard it is to spin, uses $\int r^2\,dm$ with the square of the distance in place of the distance. For curves given by parametric equations, a later chapter on parametric and polar curves gives the centroid of a curve with the speed of the moving point in place of $\sqrt{1+f'^2}$.
+
+% ---------------------------------------------------------------------
+\subsection*{Example bank}
+
+\begin{remark}[What's in this bank]
+Fourteen further worked examples, grouped by problem type and ordered from easiest to hardest within each group.
+\begin{enumerate}[nosep]
+  \item \emph{Point masses} (Examples~\ref{ex:b1}--\ref{ex:b2}): a missing mass on a line; a missing mass and its position in the plane.
+  \item \emph{Vertical strips} (Examples~\ref{ex:b3}--\ref{ex:b4}): under a square root; between a line and a cubic.
+  \item \emph{Horizontal strips} (Examples~\ref{ex:b5}--\ref{ex:b6}): a region bounded by $x=9-y^2$; between two curves $x=g(y)$.
+  \item \emph{Symmetry} (Examples~\ref{ex:b7}--\ref{ex:b8}): a parabolic cap; a shifted parabolic cap.
+  \item \emph{Composite regions} (Examples~\ref{ex:b9}--\ref{ex:b10}): a square with a hole; a C-shaped plate whose centroid is outside it.
+  \item \emph{Pappus} (Examples~\ref{ex:b11}--\ref{ex:b12}): a triangle about the $y$-axis; an axis that cuts the region.
+  \item \emph{Proofs} (Examples~\ref{ex:b13}--\ref{ex:b14}): the moment about the centroid line is zero; the lateral area of a cone from the Second Theorem.
+\end{enumerate}
+\end{remark}
+
+\subsection*{Group 1: Point masses}
+
+\begin{exmp}{A missing mass}{b1}
+Masses $3$ kg at $x=-2$ and $5$ kg at $x=1$ are on a line. Where the third mass $m$ at $x=6$ makes the center of mass equal to $2$, find $m$.
+
+\textbf{Solution.} By Definition~\ref{def:line}, $\bar x=\dfrac{3(-2)+5(1)+6m}{3+5+m}=\dfrac{-1+6m}{8+m}$. Set this equal to $2$ and clear the denominator: $-1+6m=2(8+m)=16+2m$, so $4m=17$ and $m=\frac{17}4$ kg.
+%@ b1-m | Q(-1+6*Q(17,4),8+Q(17,4)) == 2 and 3*(-2)+5*1 == -1 and 4*Q(17,4) == 17 | $-1+6m=2(8+m)=16+2m$, so $4m=17$ and $m=\frac{17}4$ kg.
+\emph{Check.} With $m=\frac{17}4$: $M_0=-1+\frac{51}2=\frac{49}2$ and total mass $\frac{49}4$, and $\frac{49}2\cdot\frac4{49}=2$.
+%@ b1-chk | -1+6*Q(17,4) == Q(49,2) and 8+Q(17,4) == Q(49,4) and Q(49,2)*Q(4,49) == 2 | and total mass $\frac{49}4$, and $\frac{49}2\cdot\frac4{49}=2$.
+
+\textbf{Answer.} $m=\frac{17}4$ kg.
+\end{exmp}
+
+\begin{exmp}{A missing mass and its position}{b2}
+Masses $2$, $3$, $5$ kg are at $(1,1)$, $(-2,4)$, $(4,-1)$. A fourth mass of $4$ kg is to be placed at $(p,q)$ so that the center of mass of the four is the origin. Find $(p,q)$.
+
+\textbf{Solution.} The center is the origin exactly when both moments are $0$ (then $\bar x=M_y/m=0$ and $\bar y=M_x/m=0$). $M_y=2(1)+3(-2)+5(4)+4p=16+4p$, so $p=-4$. $M_x=2(1)+3(4)+5(-1)+4q=9+4q$, so $q=-\frac94$. The point is $(-4,-\frac94)$.
+%@ b2-pq | 2*1+3*(-2)+5*4 == 16 and 2*1+3*4+5*(-1) == 9 and 16+4*(-4) == 0 and 9+4*(-Q(9,4)) == 0 | $, so $q=-\frac94$. The point is $(-4,-\frac94)$.
+\emph{Check.} The first three masses have their center on the opposite side of the origin: $(\frac{16}{10},\frac9{10})$, and $-4$ and $-\frac94$ are on the opposite side, balancing at the origin.
+%@ b2-chk | Q(16,10) == Q(8,5) and Q(9,10) == Rational(9,10) | $(\frac{16}{10},\frac9{10})$, and $-4$ and $-\frac94$ are on the opposite side, balancing at the origin.
+
+\textbf{Answer.} $(p,q)=\bigl(-4,-\frac94\bigr)$.
+\end{exmp}
+
+\subsection*{Group 2: Vertical strips}
+
+\begin{exmp}{Under a square root}{b3}
+Find the centroid of the region under $y=\sqrt x$, $0\le x\le4$.
+
+\textbf{Solution.} $A=\int_0^4x^{1/2}dx=\bigl[\frac23x^{3/2}\bigr]_0^4=\frac{16}3$. Moment about the $y$-axis: $\int_0^4x\cdot x^{1/2}dx=\bigl[\frac25x^{5/2}\bigr]_0^4=\frac{64}5$, so $\bar x=\frac{64/5}{16/3}=\frac{12}5$. Moment about the $x$-axis: $\int_0^4\frac12(\sqrt x)^2dx=\bigl[\frac{x^2}4\bigr]_0^4=4$, so $\bar y=\frac4{16/3}=\frac34$.
+%@ b3-c | ANT(Q(2,3)*x**Rational(3,2), sqrt(x), [Q(1,4),Q(9,1)]) == 0 and ANT(Q(2,5)*x**Rational(5,2), x**Rational(3,2), [Q(1,4),Q(9,1)]) == 0 and Q(2,3)*8 == Q(16,3) and Q(2,5)*32 == Q(64,5) and Q(64,5)/Q(16,3) == Q(12,5) and Q(16,4) == 4 and 4/Q(16,3) == Q(3,4) | \bar y=\frac4{16/3}=\frac34$.
+\emph{Check.} $\bar x=2.4$ is right of the middle $2$ (more area on the right) and $\bar y=0.75<1$, below half of the greatest height $2$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.3cm,y=1.3cm]
+  \draw[->] (-0.3,0) -- (4.7,0) node[right] {$x$};
+  \draw[->] (0,-0.3) -- (0,2.5) node[above] {$y$};
+  \fill[blue!12] (0,0) -- plot[domain=0:4,samples=40,variable=\t] ({\t},{sqrt(\t)}) -- (4,0) -- cycle;
+  \draw[very thick,blue!60!black,domain=0:4,samples=40,variable=\t] plot ({\t},{sqrt(\t)});
+  \draw[dashed] (4,0) -- (4,2);
+  \fill (4,2) circle (1.5pt) node[above right,font=\small] {$(4,2)$};
+%@ g3-p | sqrt(Integer(4)) == 2 | \fill (4,2) circle (1.5pt) node[above right,font=\small] {$(4,2)$};
+  \draw[fill=red!25,draw=red!70!black] (1.2,0) rectangle (1.35,1.0954);
+%@ g3-s | RND(sqrt(Q(12,10)),4) == Q(10954,10000) | \draw[fill=red!25,draw=red!70!black] (1.2,0) rectangle (1.35,1.0954);
+  \draw[<->] (0.95,0) -- (0.95,1.0954) node[midway,left,fill=white,inner sep=1pt,font=\small] {$\sqrt x$};
+  \draw[<->] (1.2,-0.25) -- (1.35,-0.25) node[midway,below,fill=white,inner sep=1pt,font=\small] {$dx$};
+  \fill[red!70!black] (2.4,0.75) circle (2.2pt) node[below right,font=\small] {$(\frac{12}5,\frac34)$};
+%@ g3-c | Q(12,5) == Q(24,10) and Q(3,4) == Rational(3,4) | \fill[red!70!black] (2.4,0.75) circle (2.2pt) node[below right,font=\small] {$(\frac{12}5,\frac34)$};
+\end{tikzpicture}
+\par\small\emph{Figure.} Example~\ref{ex:b3}: strip of width $dx$ and height $f(x)=\sqrt x$ (drawn at $x=1.2$). The centroid is the red dot.
+\end{center}
+
+\textbf{Answer.} $\bigl(\frac{12}5,\frac34\bigr)$.
+\end{exmp}
+
+\begin{exmp}{Between a line and a cubic}{b4}
+Find the centroid of the region between $y=x$ and $y=x^3$ for $0\le x\le1$.
+
+\textbf{Solution.} On $[0,1]$, $x\ge x^3$, so $f=x$ and $g=x^3$. $A=\int_0^1(x-x^3)\,dx=\frac12-\frac14=\frac14$. $\int_0^1x(x-x^3)dx=\int_0^1(x^2-x^4)dx=\frac13-\frac15=\frac2{15}$, so $\bar x=\frac2{15}\cdot4=\frac8{15}$. $\int_0^1\frac12(x^2-x^6)dx=\frac12\bigl(\frac13-\frac17\bigr)=\frac2{21}$, so $\bar y=\frac2{21}\cdot4=\frac8{21}$.
+%@ b4-c | Q(1,2)-Q(1,4) == Q(1,4) and Q(1,3)-Q(1,5) == Q(2,15) and Q(2,15)*4 == Q(8,15) and Q(1,2)*(Q(1,3)-Q(1,7)) == Q(2,21) and Q(2,21)*4 == Q(8,21) | \frac12\bigl(\frac13-\frac17\bigr)=\frac2{21}$, so $\bar y=\frac2{21}\cdot4=\frac8{21}$.
+\emph{Check.} Both coordinates lie in $[0,1]$ and $\bar y=0.38<\bar x=0.53$, as the region is thin near the origin and tall near $x=1$ only in a narrow sliver.
+
+\begin{center}
+\begin{tikzpicture}[x=5cm,y=5cm]
+  \draw[->] (-0.05,0) -- (1.25,0) node[right] {$x$};
+  \draw[->] (0,-0.05) -- (0,1.15) node[above] {$y$};
+  \fill[blue!12] (0,0) -- (1,1) -- plot[domain=1:0,samples=30,variable=\t] ({\t},{\t*\t*\t}) -- cycle;
+  \draw[very thick,blue!60!black] (0,0) -- (1.1,1.1);
+  \draw[very thick,blue!60!black,domain=0:1.04,samples=30,variable=\t] plot ({\t},{\t*\t*\t});
+  \node[right,font=\small] at (1.1,1.1) {$y=x$};
+  \node[below right,font=\small] at (0.95,0.6) {$y=x^3$};
+  \fill (1,1) circle (1pt) node[above left,font=\small] {$(1,1)$};
+%@ g4-p | 1**3 == 1 and 1 == 1 | \fill (1,1) circle (1pt) node[above left,font=\small] {$(1,1)$};
+  \draw[fill=red!25,draw=red!70!black] (0.25,0.015625) rectangle (0.29,0.25);
+%@ g4-s | Q(1,4)-Q(1,4)**3 == Q(15,64) | \draw[fill=red!25,draw=red!70!black] (0.25,0.015625) rectangle (0.29,0.25);
+  \draw[<->] (0.35,0.015625) -- (0.35,0.25) node[midway,right,fill=white,inner sep=1pt,font=\small] {$x-x^3$};
+  \fill[red!70!black] (0.5333,0.381) circle (1.2pt) node[below right,font=\small] {$(\frac8{15},\frac8{21})$};
+%@ g4-c | RND(Q(8,15),4) == Q(5333,10000) and RND(Q(8,21),4) == Q(3810,10000) | \fill[red!70!black] (0.5333,0.381) circle (1.2pt) node[below right,font=\small] {$(\frac8{15},\frac8{21})$};
+\end{tikzpicture}
+\par\small\emph{Figure.} Example~\ref{ex:b4}: the strip at $x=\frac14$ has height $f(x)-g(x)=x-x^3=\frac14-\frac1{64}=\frac{15}{64}$. The centroid is the red dot.
+\end{center}
+
+\textbf{Answer.} $\bigl(\frac8{15},\frac8{21}\bigr)$.
+\end{exmp}
+
+\subsection*{Group 3: Horizontal strips}
+
+\begin{exmp}{A region bounded by $x=9-y^2$}{b5}
+Find the centroid of the region in the first quadrant bounded by $x=9-y^2$ and the coordinate axes.
+
+\textbf{Solution.} The curve meets the $y$-axis ($x=0$) at $y=3$, so the region is between $q=0$ and $p=9-y^2$ for $0\le y\le3$. $A=\int_0^3(9-y^2)dy=27-9=18$. Height: $\int_0^3y(9-y^2)dy=\bigl[\frac{9y^2}2-\frac{y^4}4\bigr]_0^3=\frac{81}2-\frac{81}4=\frac{81}4$, so $\bar y=\frac{81/4}{18}=\frac98$. Distance from the $y$-axis: $\int_0^3\frac12(9-y^2)^2dy=\frac12\int_0^3(81-18y^2+y^4)dy=\frac12\bigl[81y-6y^3+\frac{y^5}5\bigr]_0^3=\frac12\bigl(243-162+\frac{243}5\bigr)=\frac{324}5$, so $\bar x=\frac{324/5}{18}=\frac{18}5$.
+%@ b5-c | ANT(Q(9,2)*x**2-x**4/4, x*(9-x**2), [Q(1,2),Q(5,2)]) == 0 and Q(81,2)-Q(81,4) == Q(81,4) and Q(81,4)/18 == Q(9,8) and ANT(81*x-6*x**3+x**5/5, 81-18*x**2+x**4, [Q(1,2),Q(5,2)]) == 0 and Q(1,2)*(243-162+Q(243,5)) == Q(324,5) and Q(324,5)/18 == Q(18,5) | \frac{324}5$, so $\bar x=\frac{324/5}{18}=\frac{18}5$.
+\emph{Check.} The region reaches $x=9$ at $y=0$ and is thinner as $y$ grows, so a low centroid ($\bar y=1.125<1.5$) and a position of $\bar x=3.6$ well below $4.5$ are reasonable.
+
+\begin{center}
+\begin{tikzpicture}[x=0.7cm,y=1.2cm]
+  \draw[->] (-0.3,0) -- (9.8,0) node[right] {$x$};
+  \draw[->] (0,-0.3) -- (0,3.6) node[above] {$y$};
+  \fill[blue!12] (0,0) -- plot[domain=0:3,samples=40,variable=\t] ({9-\t*\t},{\t}) -- (0,3) -- cycle;
+  \draw[very thick,blue!60!black,domain=0:3,samples=40,variable=\t] plot ({9-\t*\t},{\t});
+  \node[right,font=\small] at (6.3,2.5) {$x=9-y^2$};
+  \fill (9,0) circle (1.5pt) node[above right,font=\small] {$(9,0)$};
+%@ g5-p1 | 9-0**2 == 9 | \fill (9,0) circle (1.5pt) node[above right,font=\small] {$(9,0)$};
+  \fill (0,3) circle (1.5pt) node[left,font=\small] {$(0,3)$};
+%@ g5-p2 | 9-3**2 == 0 | \fill (0,3) circle (1.5pt) node[left,font=\small] {$(0,3)$};
+  \draw[fill=green!25,draw=green!50!black] (0,2.1) rectangle (4.16,2.3);
+%@ g5-s | 9-Q(22,10)**2 == Q(416,100) | \draw[fill=green!25,draw=green!50!black] (0,2.1) rectangle (4.16,2.3);
+  \draw[<->] (0,2.65) -- (4.16,2.65) node[midway,above,fill=white,inner sep=1pt,font=\small] {$p-q=9-y^2$};
+  \draw[<->] (4.4,2.1) -- (4.4,2.3) node[right,font=\small] {$dy$};
+  \fill[red!70!black] (3.6,1.125) circle (2.2pt) node[below left,font=\small] {$(\frac{18}5,\frac98)$};
+%@ g5-c | RND(Q(18,5),1) == Q(36,10) and Q(9,8) == Rational(9,8) | \fill[red!70!black] (3.6,1.125) circle (2.2pt) node[below left,font=\small] {$(\frac{18}5,\frac98)$};
+\end{tikzpicture}
+\par\small\emph{Figure.} Example~\ref{ex:b5}: horizontal strip of thickness $dy$ and length $p(y)-q(y)=9-y^2$ (drawn at $y=2.2$, where it is $4.16$ long). The centroid is the red dot.
+\end{center}
+
+\textbf{Answer.} $\bigl(\frac{18}5,\frac98\bigr)$.
+\end{exmp}
+
+\begin{exmp}{Between two curves $x=g(y)$}{b6}
+Find the centroid of the region between $x=y^2$ and $x=2y$.
+
+\textbf{Solution.} $y^2=2y\iff y=0,2$, and for $0<y<2$, $2y>y^2$, so $p=2y$ and $q=y^2$. $A=\int_0^2(2y-y^2)dy=4-\frac83=\frac43$. Height: $\int_0^2y(2y-y^2)dy=\bigl[\frac{2y^3}3-\frac{y^4}4\bigr]_0^2=\frac{16}3-4=\frac43$, so $\bar y=1$. Distance from the $y$-axis: $\int_0^2\frac12(4y^2-y^4)dy=\frac12\bigl[\frac{4y^3}3-\frac{y^5}5\bigr]_0^2=\frac12\bigl(\frac{32}3-\frac{32}5\bigr)=\frac{32}{15}$, so $\bar x=\frac{32/15}{4/3}=\frac85$.
+%@ b6-c | ANT(Q(2,3)*x**3-x**4/4, x*(2*x-x**2), [Q(1,2),Q(3,2)]) == 0 and Q(16,3)-4 == Q(4,3) and Q(4,3)/Q(4,3) == 1 and ANT(Q(4,3)*x**3/2-x**5/10, (4*x**2-x**4)/2, [Q(1,2),Q(3,2)]) == 0 and Q(1,2)*(Q(32,3)-Q(32,5)) == Q(32,15) and Q(32,15)/Q(4,3) == Q(8,5) | \frac12\bigl(\frac{32}3-\frac{32}5\bigr)=\frac{32}{15}$, so $\bar x=\frac{32/15}{4/3}=\frac85$.
+\emph{Check.} $\bar y=1$ is the midpoint of $[0,2]$, as for any region between a parabola and a chord (Examples~\ref{ex:e5} and~\ref{ex:e6}).
+
+\begin{center}
+\begin{tikzpicture}[x=1.5cm,y=1.5cm]
+  \draw[->] (-0.3,0) -- (4.6,0) node[right] {$x$};
+  \draw[->] (0,-0.3) -- (0,2.5) node[above] {$y$};
+  \fill[blue!12] plot[domain=0:2,samples=30,variable=\t] ({\t*\t},{\t}) -- (4,2) -- cycle;
+  \draw[very thick,blue!60!black,domain=0:2.1,samples=30,variable=\t] plot ({\t*\t},{\t});
+  \draw[very thick,blue!60!black] (0,0) -- (4.2,2.1);
+  \node[left,font=\small] at (1.6,1.9) {$x=y^2$};
+  \node[above,font=\small] at (3.4,2.0) {$x=2y$};
+  \fill (4,2) circle (1.5pt) node[below right,font=\small] {$(4,2)$};
+%@ g6-p | 2**2 == 4 and 2*2 == 4 | \fill (4,2) circle (1.5pt) node[below right,font=\small] {$(4,2)$};
+  \draw[fill=green!25,draw=green!50!black] (2.25,1.45) rectangle (3,1.55);
+%@ g6-s | Q(3,2)**2 == Q(9,4) and 2*Q(3,2) == 3 | \draw[fill=green!25,draw=green!50!black] (2.25,1.45) rectangle (3,1.55);
+  \draw[<->] (2.25,1.15) -- (3,1.15) node[midway,below,fill=white,inner sep=1pt,font=\small] {$2y-y^2$};
+  \draw[<->] (3.2,1.45) -- (3.2,1.55) node[right,font=\small] {$dy$};
+  \fill[red!70!black] (1.6,1) circle (2.2pt) node[above left,font=\small] {$(\frac85,1)$};
+%@ g6-c | Q(8,5) == Rational(8,5) and 1 == 1 | \fill[red!70!black] (1.6,1) circle (2.2pt) node[above left,font=\small] {$(\frac85,1)$};
+\end{tikzpicture}
+\par\small\emph{Figure.} Example~\ref{ex:b6}: horizontal strip of length $p(y)-q(y)=2y-y^2$ (drawn at $y=\frac32$, from $x=\frac94$ to $x=3$). The centroid is the red dot.
+\end{center}
+
+\textbf{Answer.} $\bigl(\frac85,1\bigr)$.
+\end{exmp}
+
+\subsection*{Group 4: Symmetry}
+
+\begin{exmp}{A parabolic cap}{b7}
+Find the centroid of the region between $y=x^2$ and $y=4$.
+
+\textbf{Solution.} \emph{Symmetry.} The region is symmetric about the $y$-axis, so $\bar x=0$ (Theorem~\ref{thm:sym}(i), $h=0$). \emph{Height.} $A=\int_{-2}^2(4-x^2)dx=16-\frac{16}3=\frac{32}3$ and $\int_{-2}^2\frac12(16-x^4)dx=\frac12\bigl[16x-\frac{x^5}5\bigr]_{-2}^2=\frac12\bigl(64-\frac{64}5\bigr)=\frac{128}5$. So $\bar y=\frac{128/5}{32/3}=\frac{12}5$.
+%@ b7-c | ANT(4*x-x**3/3, 4-x**2, [Q(1,2),Q(3,2)]) == 0 and 16-Q(16,3) == Q(32,3) and ANT(16*x-x**5/5, 16-x**4, [Q(1,2),Q(3,2)]) == 0 and Q(1,2)*(64-Q(64,5)) == Q(128,5) and Q(128,5)/Q(32,3) == Q(12,5) | \frac{128/5}{32/3}=\frac{12}5$.
+\emph{Check.} $\bar y=\frac{12}5=\frac35\cdot4$: the centroid is at $\frac35$ of the height, above the middle, since the cap is wide at the top.
+
+\begin{center}
+\begin{tikzpicture}[x=1.3cm,y=0.9cm]
+  \draw[->] (-2.7,0) -- (2.8,0) node[right] {$x$};
+  \draw[->] (0,-0.3) -- (0,4.8) node[above] {$y$};
+  \fill[blue!12] (-2,4) -- plot[domain=-2:2,samples=40,variable=\t] ({\t},{\t*\t}) -- (2,4) -- cycle;
+  \draw[very thick,blue!60!black,domain=-2.2:2.2,samples=40,variable=\t] plot ({\t},{\t*\t});
+  \draw[very thick,blue!60!black] (-2.3,4) -- (2.3,4) node[right,font=\small] {$y=4$};
+  \node[left,font=\small] at (-1.45,2.0) {$y=x^2$};
+  \fill (-2,4) circle (1.5pt) node[below left,font=\small] {$(-2,4)$};
+%@ g7-p1 | (-2)**2 == 4 | \fill (-2,4) circle (1.5pt) node[below left,font=\small] {$(-2,4)$};
+  \fill (2,4) circle (1.5pt) node[below right,font=\small] {$(2,4)$};
+%@ g7-p2 | 2**2 == 4 | \fill (2,4) circle (1.5pt) node[below right,font=\small] {$(2,4)$};
+  \draw[fill=red!25,draw=red!70!black] (1,1) rectangle (1.12,4);
+%@ g7-s | 4-1**2 == 3 | \draw[fill=red!25,draw=red!70!black] (1,1) rectangle (1.12,4);
+  \draw[<->] (1.45,1) -- (1.45,4) node[midway,right,fill=white,inner sep=1pt,font=\small] {$4-x^2$};
+  \draw[<->] (1,0.5) -- (1.12,0.5) node[midway,below,fill=white,inner sep=1pt,font=\small] {$dx$};
+  \fill[red!70!black] (0,2.4) circle (2.2pt) node[left,font=\small] {$(0,\frac{12}5)$};
+%@ g7-c | Q(12,5) == Q(24,10) | \fill[red!70!black] (0,2.4) circle (2.2pt) node[left,font=\small] {$(0,\frac{12}5)$};
+\end{tikzpicture}
+\par\small\emph{Figure.} Example~\ref{ex:b7}: the region is symmetric about the $y$-axis, so $\bar x=0$. The strip at $x=1$ has height $4-x^2=3$. The centroid is the red dot.
+\end{center}
+
+\textbf{Answer.} $\bigl(0,\frac{12}5\bigr)$.
+\end{exmp}
+
+\begin{exmp}{A shifted cap}{b8}
+Find the centroid of the region between $y=(x-3)^2+2$ and $y=11$.
+
+\textbf{Solution.} \emph{Where they meet.} $(x-3)^2+2=11\iff(x-3)^2=9\iff x=0,6$. \emph{Symmetry.} Both bounding functions are even about $x=3$, so $\bar x=3$ (Theorem~\ref{thm:sym}(i), $h=3$, $w=3$). \emph{Height.} Let $s=x-3$, $-3\le s\le3$. $A=\int_{-3}^3(9-s^2)ds=54-18=36$. The moment is $\int_{-3}^3\frac12\bigl[121-(s^2+2)^2\bigr]ds=\frac12\int_{-3}^3(117-4s^2-s^4)ds=\frac12\bigl[117s-\frac43s^3-\frac{s^5}5\bigr]_{-3}^3=315-\frac{243}5=\frac{1332}5$. So $\bar y=\frac{1332/5}{36}=\frac{37}5$.
+%@ b8-c | ANT(117*x-Q(4,3)*x**3-x**5/5, 117-4*x**2-x**4, [Q(1,2),Q(3,2)]) == 0 and expand(121-(x**2+2)**2) == 117-4*x**2-x**4 and 54-18 == 36 and 315-Q(243,5) == Q(1332,5) and Q(1332,5)/36 == Q(37,5) | }{36}=\frac{37}5$.
+\emph{Check.} Translating the cap of Example~\ref{ex:b7}-style shape does not change its shape, only its position, and $\frac{37}5=7.4$ lies between the vertex height $2$ and the top $11$, in the upper half as for the cap above.
+
+\begin{center}
+\begin{tikzpicture}[x=0.9cm,y=0.45cm]
+  \draw[->] (-0.5,0) -- (6.9,0) node[right] {$x$};
+  \draw[->] (0,-0.5) -- (0,12.2) node[above] {$y$};
+  \fill[blue!12] (0,11) -- plot[domain=0:6,samples=40,variable=\t] ({\t},{(\t-3)*(\t-3)+2}) -- (6,11) -- cycle;
+  \draw[very thick,blue!60!black,domain=-0.3:6.3,samples=40,variable=\t] plot ({\t},{(\t-3)*(\t-3)+2});
+  \draw[very thick,blue!60!black] (-0.3,11) -- (6.3,11);
+  \draw[dashed] (3,0) -- (3,11);
+  \fill (0,11) circle (1.5pt) node[above left,font=\small] {$(0,11)$};
+%@ g8-p1 | (0-3)**2+2 == 11 | \fill (0,11) circle (1.5pt) node[above left,font=\small] {$(0,11)$};
+  \fill (6,11) circle (1.5pt) node[above right,font=\small] {$(6,11)$};
+%@ g8-p2 | (6-3)**2+2 == 11 | \fill (6,11) circle (1.5pt) node[above right,font=\small] {$(6,11)$};
+  \fill (3,2) circle (1.5pt) node[below,font=\small] {$(3,2)$};
+%@ g8-p3 | (3-3)**2+2 == 2 | \fill (3,2) circle (1.5pt) node[below,font=\small] {$(3,2)$};
+  \draw[fill=red!25,draw=red!70!black] (4.5,4.25) rectangle (4.7,11);
+%@ g8-s | (Q(9,2)-3)**2+2 == Q(17,4) | \draw[fill=red!25,draw=red!70!black] (4.5,4.25) rectangle (4.7,11);
+  \draw[<->] (4.95,4.25) -- (4.95,11) node[midway,right,fill=white,inner sep=1pt,font=\small] {$9-(x-3)^2$};
+  \draw[<->] (4.5,3.6) -- (4.7,3.6) node[midway,below,fill=white,inner sep=1pt,font=\small] {$dx$};
+  \fill[red!70!black] (3,7.4) circle (2.2pt) node[left,font=\small] {$(3,\frac{37}5)$};
+%@ g8-c | Q(37,5) == Q(74,10) | \fill[red!70!black] (3,7.4) circle (2.2pt) node[left,font=\small] {$(3,\frac{37}5)$};
+\end{tikzpicture}
+\par\small\emph{Figure.} Example~\ref{ex:b8}: the region is symmetric about $x=3$. The strip at $x=\frac92$ runs from $y=\frac{17}4$ to $y=11$, and its height is $11-\bigl((x-3)^2+2\bigr)=9-(x-3)^2$. The centroid is the red dot.
+\end{center}
+
+\textbf{Answer.} $\bigl(3,\frac{37}5\bigr)$.
+\end{exmp}
+
+\subsection*{Group 5: Composite regions}
+
+\begin{exmp}{A square with a hole}{b9}
+From the square $0\le x\le6$, $0\le y\le6$ the rectangle $2\le x\le4$, $1\le y\le3$ is cut out. Find the centroid of the plate that remains.
+
+\textbf{Solution.} The square has area $36$ and centroid $(3,3)$; the hole has area $4$ and centroid $(3,2)$. The hole lies inside the square, so Theorem~\ref{thm:comp}(ii) applies: $A=36-4=32$, $A\bar x=36(3)-4(3)=96$, $A\bar y=36(3)-4(2)=100$. So $(\bar x,\bar y)=\bigl(\frac{96}{32},\frac{100}{32}\bigr)=\bigl(3,\frac{25}8\bigr)$.
+%@ b9-c | 6*6-2*2 == 32 and 36*3-4*3 == 96 and 36*3-4*2 == 100 and Q(100,32) == Q(25,8) | A\bar y=36(3)-4(2)=100$. So $(\bar x,\bar y)=\bigl(\frac{96}{32},\frac{100}{32}\bigr)=\bigl(3,\frac{25}8\bigr)$.
+\emph{Check.} The hole is below the middle ($y$ from $1$ to $3$), so the plate is heavier above and $\bar y=3.125>3$. The hole is centered at $x=3$, so $\bar x=3$ stays.
+
+\begin{center}
+\begin{tikzpicture}[x=0.8cm,y=0.8cm]
+  \draw[->] (-0.8,0) -- (7.2,0) node[right] {$x$};
+  \draw[->] (0,-1.2) -- (0,7) node[above] {$y$};
+  \fill[blue!12] (0,0) rectangle (6,6);
+  \draw[fill=white,draw=blue!60!black,thick] (2,1) rectangle (4,3);
+  \draw[very thick,blue!60!black] (0,0) rectangle (6,6);
+  \draw[<->] (0,-0.7) -- (6,-0.7) node[midway,below,fill=white,inner sep=1pt,font=\small] {$6$};
+  \draw[<->] (2,0.45) -- (4,0.45) node[midway,above,fill=white,inner sep=1pt,font=\small] {$2$};
+  \draw[<->] (4.5,1) -- (4.5,3) node[midway,right,fill=white,inner sep=1pt,font=\small] {$2$};
+%@ g9-d | 6-0 == 6 and 4-2 == 2 and 3-1 == 2 | \draw[<->] (4.5,1) -- (4.5,3) node[midway,right,fill=white,inner sep=1pt,font=\small] {$2$};
+  \fill (3,3) circle (1.5pt) node[left,font=\small] {square $(3,3)$};
+%@ g9-c1 | Q(0+6,2) == 3 | \fill (3,3) circle (1.5pt) node[left,font=\small] {square $(3,3)$};
+  \fill (3,2) circle (1.5pt) node[below,font=\small] {hole $(3,2)$};
+%@ g9-c2 | Q(2+4,2) == 3 and Q(1+3,2) == 2 | \fill (3,2) circle (1.5pt) node[below,font=\small] {hole $(3,2)$};
+  \fill[red!70!black] (3,3.125) circle (2.2pt) node[above right,font=\small] {$(3,\frac{25}8)$};
+%@ g9-c | RND(Q(25,8),4) == Q(3125,1000) | \fill[red!70!black] (3,3.125) circle (2.2pt) node[above right,font=\small] {$(3,\frac{25}8)$};
+\end{tikzpicture}
+\par\small\emph{Figure.} Example~\ref{ex:b9}: the square plate ($6$ by $6$), the hole ($2$ by $2$) and the three centroids. The hole has negative weight, so the plate's centroid (red) is pushed up, away from the hole.
+\end{center}
+
+\textbf{Answer.} $\bigl(3,\frac{25}8\bigr)$.
+\end{exmp}
+
+\begin{exmp}{A centroid outside the region}{b10}
+A C-shaped plate is the union of the rectangles $0\le x\le4$, $0\le y\le1$; $0\le x\le1$, $1\le y\le4$; and $0\le x\le4$, $4\le y\le5$. Find its centroid and decide whether it lies in the plate.
+
+\textbf{Solution.} The pieces have areas $4$, $3$, $4$ and centroids $(2,\frac12)$, $(\frac12,\frac52)$, $(2,\frac92)$. By Theorem~\ref{thm:comp}(i), $A=11$, $A\bar x=4(2)+3\bigl(\frac12\bigr)+4(2)=\frac{35}2$, $A\bar y=4\bigl(\frac12\bigr)+3\bigl(\frac52\bigr)+4\bigl(\frac92\bigr)=2+\frac{15}2+18=\frac{55}2$. So $(\bar x,\bar y)=\bigl(\frac{35}{22},\frac52\bigr)\approx(1.59,2.5)$.
+%@ b10-c | 4+3+4 == 11 and 4*2+3*Q(1,2)+4*2 == Q(35,2) and 4*Q(1,2)+3*Q(5,2)+4*Q(9,2) == Q(55,2) and Q(35,2)/11 == Q(35,22) and Q(55,2)/11 == Q(5,2) | $. So $(\bar x,\bar y)=\bigl(\frac{35}{22},\frac52\bigr)\approx(1.59,2.5)$.
+\emph{Is it in the plate?} The plate at heights $1<y<4$ occupies only $0\le x\le1$. The point has $y=2.5$ and $x\approx1.59>1$, so it is in the opening of the C, \emph{outside the plate}. (The plate would balance on a pin at that point only if it were held there by a light frame.) \emph{Check:} $\bar y=\frac52$ is the midpoint of $[0,5]$, as it must be, since the plate is symmetric about $y=\frac52$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.7cm]
+  \draw[->] (-1.2,0) -- (6.8,0) node[right] {$x$};
+  \draw[->] (0,-1.3) -- (0,6.6) node[above] {$y$};
+  \fill[blue!12] (0,0) -- (4,0) -- (4,1) -- (1,1) -- (1,4) -- (4,4) -- (4,5) -- (0,5) -- cycle;
+  \draw[very thick,blue!60!black] (0,0) -- (4,0) -- (4,1) -- (1,1) -- (1,4) -- (4,4) -- (4,5) -- (0,5) -- cycle;
+  \draw[dashed,blue!60!black] (0,1) -- (1,1);
+  \draw[dashed,blue!60!black] (0,4) -- (1,4);
+  \draw[<->] (0,-0.7) -- (4,-0.7) node[midway,below,fill=white,inner sep=1pt,font=\small] {$4$};
+  \draw[<->] (4.35,0) -- (4.35,1) node[midway,right,fill=white,inner sep=1pt,font=\small] {$1$};
+  \draw[<->] (-0.5,1) -- (-0.5,4) node[midway,left,fill=white,inner sep=1pt,font=\small] {$3$};
+  \draw[<->] (4.35,4) -- (4.35,5) node[midway,right,fill=white,inner sep=1pt,font=\small] {$1$};
+  \draw[<->] (0,5.5) -- (1,5.5) node[midway,above,fill=white,inner sep=1pt,font=\small] {$1$};
+%@ g10-d | 4-0 == 4 and 1-0 == 1 and 4-1 == 3 and 5-4 == 1 | \draw[<->] (0,5.5) -- (1,5.5) node[midway,above,fill=white,inner sep=1pt,font=\small] {$1$};
+  \fill (2,0.5) circle (1.3pt);
+  \fill (0.5,2.5) circle (1.3pt);
+  \fill (2,4.5) circle (1.3pt);
+%@ g10-k | Q(0+4,2) == 2 and Q(1+4,2*5) == Q(1,2) and Q(1+4,2) == Q(5,2) | \fill (2,4.5) circle (1.3pt);
+  \fill[red!70!black] (1.5909,2.5) circle (2.5pt) node[right,font=\small] {$(\frac{35}{22},\frac52)$, outside};
+%@ g10-c | RND(Q(35,22),4) == Q(15909,10000) | \fill[red!70!black] (1.5909,2.5) circle (2.5pt) node[right,font=\small] {$(\frac{35}{22},\frac52)$, outside};
+\end{tikzpicture}
+\par\small\emph{Figure.} Example~\ref{ex:b10}: the C-shaped plate with its dimensions, the centroids of the three rectangles (black) and the combined centroid (red), which lies in the opening of the C.
+\end{center}
+
+\textbf{Answer.} $\bigl(\frac{35}{22},\frac52\bigr)$; it is outside the plate.
+\end{exmp}
+
+\subsection*{Group 6: Pappus}
+
+\begin{exmp}{A triangle revolved about the $y$-axis}{b11}
+Revolve the triangle with vertices $(2,0)$, $(5,0)$ and $(2,6)$ about the $y$-axis. Find the volume with Theorem~\ref{thm:pappus1}, and check by shells.
+
+\textbf{Solution.} By Theorem~\ref{thm:std}(ii) with $a=2$, $b=5$, $c=2$, $t=6$, the centroid is $\bigl(\frac{2+5+2}3,\frac63\bigr)=(3,2)$ and the area is $\frac12\cdot3\cdot6=9$. The $y$-axis ($x=0$) lies to the left of the triangle ($x\ge2$), so $d=3$ and $V=2\pi\cdot3\cdot9=54\pi$.
+
+\emph{Check by shells.} The slanted side joins $(5,0)$ and $(2,6)$, with slope $-2$, so it is $y=10-2x$. By Theorem~\ref{6.4-thm:shell}, $V=2\pi\int_2^5x(10-2x)dx=2\pi\bigl[5x^2-\frac{2x^3}3\bigr]_2^5=2\pi\bigl(125-\frac{250}3-20+\frac{16}3\bigr)=2\pi\,(105-78)=54\pi$.
+%@ b11-V | Q(2+5+2,3) == 3 and Q(1,2)*3*6 == 9 and 2*pi*3*9 == 54*pi and ANT(5*x**2-2*x**3/3, x*(10-2*x), [Q(5,2),Q(7,2)]) == 0 and 125-Q(250,3)-20+Q(16,3) == 27 and 2*pi*27 == 54*pi | 125-\frac{250}3-20+\frac{16}3\bigr)=2\pi\,(105-78)=54\pi$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.9cm,y=0.55cm]
+  \draw[->] (-0.5,0) -- (6.4,0) node[right] {$x$};
+  \draw[->] (0,-0.5) -- (0,7.4) node[above] {$y$};
+  \draw[very thick,green!50!black] (0,-0.5) -- (0,7.2);
+  \fill[blue!12] (2,0) -- (5,0) -- (2,6) -- cycle;
+  \draw[very thick,blue!60!black] (2,0) -- (5,0) -- (2,6) -- cycle;
+  \node[right,font=\small] at (4.0,2.3) {$y=10-2x$};
+  \fill (2,6) circle (1.5pt) node[above right,font=\small] {$(2,6)$};
+%@ g11-p1 | 10-2*2 == 6 | \fill (2,6) circle (1.5pt) node[above right,font=\small] {$(2,6)$};
+  \fill (5,0) circle (1.5pt) node[above right,font=\small] {$(5,0)$};
+%@ g11-p2 | 10-2*5 == 0 | \fill (5,0) circle (1.5pt) node[above right,font=\small] {$(5,0)$};
+  \draw[fill=red!25,draw=red!70!black] (3.2,0) rectangle (3.4,3.6);
+%@ g11-s | 10-2*Q(32,10) == Q(36,10) | \draw[fill=red!25,draw=red!70!black] (3.2,0) rectangle (3.4,3.6);
+  \draw[<->] (2.75,0) -- (2.75,3.6) node[midway,left,fill=white,inner sep=1pt,font=\small] {$10-2x$};
+  \draw[<->] (3.2,-0.35) -- (3.4,-0.35) node[midway,below,fill=white,inner sep=1pt,font=\small] {$dx$};
+  \fill[red!70!black] (3,2) circle (2.2pt) node[right,font=\small] {$(3,2)$};
+%@ g11-c | Q(2+5+2,3) == 3 and Q(6,3) == 2 | \fill[red!70!black] (3,2) circle (2.2pt) node[right,font=\small] {$(3,2)$};
+  \draw[<->] (0,0.4) -- (3,0.4) node[midway,above,fill=white,inner sep=1pt,font=\small] {$d=3$};
+  \node[green!50!black,font=\small,right] at (0.05,6.8) {axis};
+\end{tikzpicture}
+\par\small\emph{Figure.} Example~\ref{ex:b11}: the triangle, the axis of revolution (the $y$-axis, green), the centroid $(3,2)$ and its distance $d=3$ from the axis. The shell (red) at $x=3.2$ has height $10-2x=3.6$ and thickness $dx$.
+\end{center}
+
+\textbf{Answer.} $V=54\pi$.
+\end{exmp}
+
+\begin{exmp}{When the axis cuts the region}{b12}
+Revolve the rectangle $-1\le x\le3$, $0\le y\le2$ about the $y$-axis. Show that $2\pi dA$ with the centroid of the whole rectangle is wrong, and find the right volume.
+
+\textbf{Solution.} \emph{Naive use.} The rectangle has $A=8$ and centroid $(1,1)$, so $2\pi dA=2\pi\cdot1\cdot8=16\pi$. But the $y$-axis crosses the rectangle, so Theorem~\ref{thm:pappus1} does not apply (it needs the region on one side of the axis).
+
+\emph{What happens.} Revolving the part $0\le x\le3$ gives a cylinder of radius $3$ and height $2$. The part $-1\le x\le0$ is the mirror image of $0\le x\le1$, which already lies inside the part $0\le x\le3$, so it sweeps out a solid inside the cylinder and adds nothing. The solid is the cylinder, of volume $\pi\cdot3^2\cdot2=18\pi$.
+
+\emph{Pappus on the right piece.} The piece $0\le x\le3$ has area $6$ and centroid $\bigl(\frac32,1\bigr)$, and the axis is on its left edge, so $V=2\pi\cdot\frac32\cdot6=18\pi$, the same.
+%@ b12-V | 2*pi*1*8 == 16*pi and pi*3**2*2 == 18*pi and 2*pi*Q(3,2)*6 == 18*pi | 6$ and centroid $\bigl(\frac32,1\bigr)$, and the axis is on its left edge, so $V=2\pi\cdot\frac32\cdot6=18\pi$, the same.
+
+\begin{center}
+\begin{tikzpicture}[x=1.2cm,y=1.2cm]
+  \draw[->] (-1.6,0) -- (3.8,0) node[right] {$x$};
+  \draw[->] (0,-0.5) -- (0,2.8) node[above] {$y$};
+  \fill[blue!12] (-1,0) rectangle (3,2);
+  \draw[very thick,blue!60!black] (-1,0) rectangle (3,2);
+  \draw[very thick,green!50!black] (0,-0.4) -- (0,2.6);
+  \draw[dashed,blue!60!black] (0,0) -- (0,2);
+  \draw[<->] (-1,-0.35) -- (3,-0.35) node[midway,below,fill=white,inner sep=1pt,font=\small] {$4$};
+  \draw[<->] (3.3,0) -- (3.3,2) node[midway,right,fill=white,inner sep=1pt,font=\small] {$2$};
+%@ g12-d | 3-(-1) == 4 and 2-0 == 2 | \draw[<->] (3.3,0) -- (3.3,2) node[midway,right,fill=white,inner sep=1pt,font=\small] {$2$};
+  \fill (1,1) circle (1.5pt) node[below left,font=\small] {$(1,1)$};
+%@ g12-c1 | Q(-1+3,2) == 1 and Q(0+2,2) == 1 | \fill (1,1) circle (1.5pt) node[below left,font=\small] {$(1,1)$};
+  \fill[red!70!black] (1.5,1) circle (2.2pt) node[above right,font=\small] {$(\frac32,1)$};
+%@ g12-c2 | Q(0+3,2) == Q(3,2) | \fill[red!70!black] (1.5,1) circle (2.2pt) node[above right,font=\small] {$(\frac32,1)$};
+\end{tikzpicture}
+\par\small\emph{Figure.} Example~\ref{ex:b12}: the axis (green) cuts the rectangle. The centroid $(1,1)$ of the whole rectangle (black) is the wrong one to use; the centroid $(\frac32,1)$ of the right-hand piece (red) is the right one.
+\end{center}
+
+\textbf{Answer.} $V=18\pi$ (and $16\pi$ is wrong).
+\end{exmp}
+
+\subsection*{Group 7: Proofs}
+
+\begin{exmp}{The system balances about its centroid line}{b13}
+\textbf{Statement.} For point masses in the plane with center of mass $(\bar x,\bar y)$, the moment about the vertical line $x=\bar x$ is $0$ and the moment about the horizontal line $y=\bar y$ is $0$.
+
+\textbf{Plan.} Write the moment about a line as a sum of mass times signed distance, and use the definition of $\bar x$.
+
+\textbf{Proof.} The moment about the line $x=\bar x$ is $\sum m_i(x_i-\bar x)=\sum m_ix_i-\bar x\sum m_i=M_y-\bar x\,m$. By Definition~\ref{def:plane}, $\bar x\,m=M_y$, so the moment is $M_y-M_y=0$. The moment about $y=\bar y$ is $M_x-\bar y\,m=M_x-M_x=0$ in the same way. \qed
+
+\emph{Common mistake.} Using unsigned distances $\lvert x_i-\bar x\rvert$: the moments would not cancel; the sign says on which side of the line the mass pulls.
+\end{exmp}
+
+\begin{exmp}{The lateral area of a cone from the Second Theorem}{b14}
+\textbf{Statement.} The surface obtained by revolving the segment from $(0,0)$ to $(r,h)$ ($r,h>0$) about the $y$-axis (a cone of radius $r$ and height $h$) has area $\pi r\ell$, where $\ell=\sqrt{r^2+h^2}$ is the slant height.
+
+\textbf{Plan.} Find the centroid of the segment, its distance from the axis and its length, and apply Theorem~\ref{thm:pappus2}.
+
+\textbf{Proof.} By Theorem~\ref{thm:curves}(i) the centroid of the segment is its midpoint $\bigl(\frac r2,\frac h2\bigr)$, at distance $d=\frac r2$ from the $y$-axis. The segment lies to the right of the axis and touches it only at $(0,0)$, so the axis does not cross it. Its length is $\ell=\sqrt{r^2+h^2}$. By Theorem~\ref{thm:pappus2}, $S=2\pi\cdot\frac r2\cdot\ell=\pi r\ell$. \qed
+%@ b14-S | simplify(2*pi*(a/2)*sqrt(a**2+b**2) - pi*a*sqrt(a**2+b**2)) == 0 | $S=2\pi\cdot\frac r2\cdot\ell=\pi r\ell$. \qed
+
+\emph{Common mistake.} Using the distance from the apex or the slant height as $d$: $d$ is the distance from the \emph{centroid} to the axis, measured perpendicular to the axis.
+\end{exmp}
+
+% ---------------------------------------------------------------------
+\subsection*{Answers and discussion}
+
+\begin{description}
+\item[Knowledge Check \ref{kc:k1}.] (a) $\bar x=\frac{6(-1)+2(5)}{8}=\frac48=\frac12$. (b) With the new mass at $p$: $\frac{-6+10+4p}{12}=0$, so $4+4p=0$ and $p=-1$.
+\item[Knowledge Check \ref{kc:k2}.] (a) $16-4=12$. (b) The square has centroid $(2,2)$ and area $16$; the hole has centroid $(1,1)$ and area $4$. $A\bar x=16(2)-4(1)=28$, so $\bar x=\frac{28}{12}=\frac73$; by symmetry in $x$ and $y$, $\bar y=\frac73$. (c) $\bigl(\frac73,\frac73\bigr)$ has both coordinates larger than $2$, so it is in the part of the plate that is not cut out: yes, it is in the plate.
+\item[Knowledge Check \ref{kc:k3}.] (a) $A=2\cdot2=4$ and the centroid is $(2,1)$. (b) The $y$-axis is to the left of the rectangle, $d=2$, so $V=2\pi\cdot2\cdot4=16\pi$. (c) $V=2\pi\int_1^3x\cdot2\,dx=2\pi\bigl[x^2\bigr]_1^3=2\pi\cdot8=16\pi$.
+\item[Pause and think \ref{think:t1}.] A moment has the units of mass times length (here area times length), so it grows with the size of the plate; a position must not. For the unit square $M_y=\int_0^1x\,dx=\frac12$ and $A=1$; for the square of side $2$, $M_y=\int_0^2x\cdot2\,dx=4$ and $A=4$. The moments are $\frac12$ and $4$, but the centroids $\frac12$ and $1$ are in the same place relative to the square ($\frac12$ of the side). Reporting $M_y$ would say the second plate balances eight times farther out, which is false.
+\item[Pause and think \ref{think:t2}.] Every point of the wire is at distance $r$ from the center of the circle, but the balance point is an \emph{average} of positions, weighted by the length. The positions on the two ends of the arc pull in opposite directions along the diameter and cancel; only their heights add, and heights of the arc are between $0$ (the ends) and $r$ (the top), so the average is smaller than $r$, which puts the point inside the semicircle, off the wire. The statement ``the whole mass could be placed at the centroid'' is true for moments (balance, torque), not as a statement that the point belongs to the object.
+\item[Pause and think \ref{think:t3}.] The segment from $(-1,1)$ to $(1,3)$ has centroid $(0,2)$, on the axis, so $d=0$ and the formula would give $0$. The true area is $2\pi\sqrt2$: each half (from $(-1,1)$ to $(0,2)$, and from $(0,2)$ to $(1,3)$) has length $\sqrt2$ and sweeps a cone of radius $1$ and slant height $\sqrt2$, of area $\pi\cdot1\cdot\sqrt2$, and the two cones are different surfaces (one above, one below the point $(0,2)$ in the picture) that add. The correct use is to cut the curve at the axis into two curves, each lying on one side, and add the two areas: $2\pi\cdot\frac12\cdot\sqrt2+2\pi\cdot\frac12\cdot\sqrt2=2\pi\sqrt2$.
+\end{description}
+
+\end{document}
