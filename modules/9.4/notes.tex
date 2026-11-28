@@ -1,0 +1,732 @@
+\documentclass[11pt]{article}
+\usepackage[notes]{calc}
+\calcmodule{9}{4}{Special First-Order Linear Differential Equations}
+\calcxdoc{6.1}
+\calcxdoc{8.2}
+\calcxdoc{9.1}
+\calcxdoc{9.2}
+\calcxdoc{9.3}
+\calcxdoc{11.4}
+
+\begin{document}
+
+\section{Special First-Order Linear Differential Equations}
+
+\begin{guide}
+Section~9.3 solved every equation $y'=g(t)h(y)$ by separating the variables. One member of that family turns up so often that it earns a section of its own: the equation $y'=ky+b$, in which the rate of change is a constant multiple of the amount plus a constant. It describes a loan that earns interest while you pay it off, a drug that is eliminated by the body while it is infused, a fish farm that grows while it is harvested, and a hot object that cools toward the temperature of its room. We derive its solution, prove that it is the only one, and read off from it which long-term behaviors are possible: an \emph{equilibrium} that either attracts every solution or repels every solution. Then we ask what changes when the coefficients are allowed to depend on $t$. That equation, $y'+a(t)y=f(t)$, is \emph{not} separable in general, but one idea, the product trick of Section~9.3 with a well-chosen multiplier, solves all of them, and it settles on which interval the solution lives.
+\end{guide}
+
+\textbf{By the end of this section you should be able to:}
+\begin{itemize}
+  \item solve $y'=ky+b$ by the shifted-variable trick, including the case $ky+b<0$, and solve its initial value problems, including the equilibrium case;
+  \item find the equilibrium and decide from the sign of $k$ whether it is stable or unstable, and compute the time for a solution to cover a given fraction of the distance to a stable equilibrium;
+  \item model loan payoff, harvesting, drug dosing and Newton's law of cooling by this equation, and say what $k$ and $b$ mean in each, including when a loan can never be paid off and when a population collapses;
+  \item solve $y'+a(t)y=f(t)$ with the integrating factor $\mu=e^{\int a}$, and say where the solution is defined;
+  \item prove the solution formulas for $y'=ky+b$ and for $y'+a(t)y=f(t)$, with uniqueness, the stability theorem and the loan-payoff theorem.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\subsection*{The model equation $y'=ky+b$}
+
+Recall from Definition~\ref{9.1-def:de} that a first-order equation is \emph{linear} if it can be written $y'+a(t)\,y=f(t)$. In this section we first take the simplest case, in which $a$ and $f$ are constants. It is customary to write it as follows.
+
+\begin{defn}{The equation $y'=ky+b$}{model}
+Let $k$ and $b$ be constants. The equation
+\[
+y'(t)=k\,y(t)+b
+\]
+is a first-order linear equation with constant coefficients. The term $ky$ is the \emph{natural growth} ($k>0$) or \emph{decay} ($k<0$) of the amount $y$, proportional to $y$ itself; the constant $b$ is the \emph{external rate}: it is added to $y$ per unit time ($b>0$) or removed ($b<0$) regardless of how much $y$ there is. If $k\ne0$, the number $y^*=-\dfrac bk$ is the only constant with $ky^*+b=0$, so $y(t)=y^*$ is the (only) \emph{equilibrium solution}, as in Section~9.2.
+\end{defn}
+
+The same equation, with different signs and units, models very different things.
+
+\begin{center}
+\begin{tabular}{llccc}
+\toprule situation & equation & $k$ & $b$ & equilibrium $y^*=-b/k$\\\midrule
+fish farm, harvest $H$ per year & $p'=rp-H$ & $r>0$ & $-H<0$ & $H/r$\\
+loan, interest $r$, payment $P$ & $B'=rB-P$ & $r>0$ & $-P<0$ & $P/r$\\
+drug, elimination $k_e$, infusion $I$ & $m'=-k_em+I$ & $-k_e<0$ & $I>0$ & $I/k_e$\\
+cooling, constant $k_c$, room $A$ & $T'=-k_c(T-A)$ & $-k_c<0$ & $k_cA$ & $A$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Deriving the solution.} The equation is separable, with $g=1$ and $h(y)=ky+b$, so Section~9.3 applies, but the book's route (divide by $ky+b$ and integrate) forces two cases, $ky+b>0$ and $ky+b<0$. A shifted variable avoids them. Let $k\ne0$, put $y^*=-\frac bk$, and write $z=y-y^*$. Since $ky+b=k\left(y+\frac bk\right)=k(y-y^*)$ and $y^*$ is constant, $z'=y'$, and the equation becomes
+\[
+z'=k\,z .
+\]
+This is exponential growth or decay, which Section~9.3 solved (Example~\ref{9.3-ex:e9}). In detail: $z=0$ is an equilibrium solution. On an interval where $z\ne0$, divide: $\dfrac{z'}z=k$, so $\ln\lvert z\rvert=kt+c_1$ (integrate with respect to $t$, the left side by $u=z(t)$), hence $\lvert z\rvert=e^{c_1}e^{kt}$. A continuous function with no zero on an interval has one sign there (Intermediate Value Theorem). If $z>0$ then $z=e^{c_1}e^{kt}$; if $z<0$ then $z=-e^{c_1}e^{kt}$. In both cases $z=Ce^{kt}$ with $C=\pm e^{c_1}\ne0$, and $C=0$ is the equilibrium. Therefore
+\[
+y(t)=Ce^{kt}-\frac bk,\qquad C\in\mathbb{R}.
+\]
+%@ m-gen | simplify(diff(c*exp(a*t)-b/a,t) - (a*(c*exp(a*t)-b/a)+b)) == 0 and simplify(a*(x+b/a) - (a*x+b)) == 0 and (c*exp(a*0)-b/a).subs(c,x+b/a) == x | y(t)=Ce^{kt}-\frac bk,\qquad C\in\mathbb{R}.
+The case $z>0$ and the case $z<0$ are exactly the cases $y>y^*$ and $y<y^*$ (the book's two cases $ky+b>0$ and $ky+b<0$, which swap when $k<0$), and the shifted variable shows that they give the \emph{same} formula. A second way to see this is the product trick of Section~9.3 (Example~\ref{9.3-ex:b13}): multiply $z'=kz$ by $e^{-kt}$. By the Product Rule,
+\[
+\frac{d}{dt}\left(e^{-kt}z\right)=e^{-kt}z'-ke^{-kt}z=e^{-kt}(z'-kz)=0 .
+\]
+%@ m-trick | simplify(diff(exp(-a*t)*Function('z')(t),t) - exp(-a*t)*(diff(Function('z')(t),t) - a*Function('z')(t))) == 0 | e^{-kt}(z'-kz)=0 .
+So $e^{-kt}\left(y+\frac bk\right)$ has derivative $0$, with no division at all and no cases, and this is what we use in the proof of the theorem. (A third way is the series of Section~\ref{11.4-thm:ode1}, which expands the same solution in powers of $t$; this section does not repeat that.)
+
+\begin{thm}{The solution of $y'=ky+b$}{model}
+Let $k\ne0$ and $b$ be constants.
+\begin{enumerate}[label=(\alph*),nosep]
+  \item For every constant $C$, the function $y(t)=Ce^{kt}-\dfrac bk$ is a solution on $(-\infty,\infty)$.
+  \item Every solution on an interval $I$ has this form on $I$, for one value of $C$.
+  \item For every $t_0$ and $y_0$ the initial value problem $y'=ky+b$, $y(t_0)=y_0$ has exactly one solution, namely
+  \[
+  y(t)=\left(y_0+\frac bk\right)e^{k(t-t_0)}-\frac bk ,
+  \]
+  and its domain is $(-\infty,\infty)$. For $t_0=0$ this is $y(t)=\left(y_0+\frac bk\right)e^{kt}-\frac bk$.
+  \item If $y_0=-\frac bk$ the solution is the equilibrium $y(t)=-\frac bk$ for all $t$. If $y_0\ne-\frac bk$, then $y(t)\ne-\frac bk$ for every $t$.
+\end{enumerate}
+If $k=0$ the equation is $y'=b$ and its solutions are $y=bt+C$ (Theorem~\ref{9.1-thm:anti}).
+\end{thm}
+\begin{proof}
+(a) For $y=Ce^{kt}-\frac bk$ we have $y'=kCe^{kt}$, and $ky+b=kCe^{kt}-b+b=kCe^{kt}$. So $y'=ky+b$ for every $t$.
+(b) Let $y$ be a solution on $I$ and put $w(t)=e^{-kt}\left(y(t)+\frac bk\right)$. By the Product Rule and the Chain Rule, $w'=e^{-kt}\left(y'-ky-b\right)=0$ on $I$, because $-k\left(y+\frac bk\right)=-ky-b$ and $y$ solves the equation. A function with derivative $0$ on an interval is constant (Theorem~\ref{9.1-thm:anti}), so $w=C$ on $I$, that is $y=Ce^{kt}-\frac bk$.
+(c) By (a) and (b) every solution has the form $Ce^{kt}-\frac bk$ on its interval. The condition $y(t_0)=y_0$ gives $Ce^{kt_0}=y_0+\frac bk$, so $C=\left(y_0+\frac bk\right)e^{-kt_0}$ is determined, and substituting it gives the stated formula, which by (a) is a solution on all of $(-\infty,\infty)$. Two solutions with the same $C$ are the same function, so the solution is unique on every interval containing $t_0$.
+(d) With $y_0=-\frac bk$ the factor $y_0+\frac bk$ is $0$ and the formula is $y=-\frac bk$. Otherwise $y+\frac bk=\left(y_0+\frac bk\right)e^{k(t-t_0)}$ is a nonzero number times an exponential, which is never $0$.
+%@ m-thm | simplify(diff((c+b/a)*exp(a*t)-b/a,t) - (a*((c+b/a)*exp(a*t)-b/a)+b)) == 0 and ((c+b/a)*exp(a*0)-b/a) == c and simplify(((c+b/a)*exp(a*(t-r))-b/a).subs(t,r) - c) == 0 and simplify(diff(exp(-a*t)*(Function('y')(t)+b/a),t) - exp(-a*t)*(diff(Function('y')(t),t)-a*Function('y')(t)-b)) == 0 | Otherwise $y+\frac bk=\left(y_0+\frac bk\right)e^{k(t-t_0)}$ is a nonzero number times an exponential, which is never $0$.
+\end{proof}
+
+For a constant-coefficient equation the formula is defined for every real $t$, so the domain is all of $\mathbb{R}$. The context may still cut the solution off (a loan ends when its balance reaches $0$), but that is a decision of the model, not of the equation. Section~9.3 showed that for \emph{nonlinear} separable equations such as $y'=ty^2$ a solution can blow up at a finite time even though the coefficients are smooth; Theorem~\ref{thm:model} shows that this cannot happen here.
+
+\begin{exmp}{Both signs of $ky+b$: $y'=\dfrac12y-3$}{e1}
+Find the general solution and solve the initial value problems (a) $y(0)=9$, (b) $y(0)=3$, (c) $y(0)=6$. For each say whether $ky+b$ is positive or negative at $t=0$.
+
+\textbf{Solution.} Here $k=\frac12$ and $b=-3$, so the equilibrium is $y^*=-\frac bk=\frac{3}{1/2}=6$. \emph{General solution.} Put $z=y-6$. Then $\frac12y-3=\frac12(y-6)=\frac12z$, so $z'=\frac12z$, whose solutions are $z=Ce^{t/2}$ (the argument of the derivation above, with $k=\frac12$). Hence $y=6+Ce^{t/2}$, $C\in\mathbb{R}$. Check: $y'=\frac C2e^{t/2}$ and $\frac12y-3=3+\frac C2e^{t/2}-3=\frac C2e^{t/2}$.
+%@ e1-a | simplify(diff(6+c*exp(t/2),t) - (Q(1,2)*(6+c*exp(t/2))-3)) == 0 and -Q(-3,1)/Q(1,2) == 6 | and $\frac12y-3=3+\frac C2e^{t/2}-3=\frac C2e^{t/2}$.
+(a) $y(0)=9$: $6+C=9$, so $C=3$ and $y=6+3e^{t/2}$. At $t=0$, $ky+b=\frac12\cdot9-3=\frac32>0$. The solution lies above the equilibrium and increases without bound.
+(b) $y(0)=3$: $6+C=3$, so $C=-3$ and $y=6-3e^{t/2}$. At $t=0$, $ky+b=\frac12\cdot3-3=-\frac32<0$. This is the case that the book treats separately; the formula is the same, with $C<0$. The solution lies below the equilibrium and decreases without bound.
+(c) $y(0)=6$: $C=0$ and $y=6$ for all $t$ (the equilibrium), with $ky+b=0$.
+%@ e1-b | (6+3*exp(0)) == 9 and (6-3*exp(0)) == 3 and Q(1,2)*9-3 == Q(3,2) and Q(1,2)*3-3 == -Q(3,2) and simplify(diff(6-3*exp(t/2),t) - (Q(1,2)*(6-3*exp(t/2))-3)) == 0 and simplify(diff(6+3*exp(t/2),t) - (Q(1,2)*(6+3*exp(t/2))-3)) == 0 | (c) $y(0)=6$: $C=0$ and $y=6$ for all $t$ (the equilibrium), with $ky+b=0$.
+\emph{Alternative: separate and integrate.} Write $y'=\frac12y-3=\frac12(y-6)$; the equilibrium $y=6$ is a solution. For $y\ne6$ separate: $\dfrac{dy}{y-6}=\dfrac12\,dt$. Integrate (substitution $u=y-6$ on the left): $\ln\lvert y-6\rvert=\frac t2+c$. Exponentiate: $\lvert y-6\rvert=e^ce^{t/2}$, so $y-6=Ce^{t/2}$ with $C=\pm e^c$. The sign of $C$ is the sign of $y-6$: $C>0$ above the equilibrium (part (a)) and $C<0$ below it (part (b), where $ky+b<0$); the absolute value is what lets one formula cover both cases. $C=0$ is the equilibrium that the division removed (part (c)). Check: $\frac{y'}{y-6}=\frac{\frac C2e^{t/2}}{Ce^{t/2}}=\frac12$.
+%@ e1-alt | simplify(diff(c*exp(t/2),t)/(c*exp(t/2)) - Q(1,2)) == 0 and Q(1,2)*(6+c*exp(t/2))-3 - Q(1,2)*c*exp(t/2) == 0 | Check: $\frac{y'}{y-6}=\frac{\frac C2e^{t/2}}{Ce^{t/2}}=\frac12$.
+All three are defined on $(-\infty,\infty)$ by Theorem~\ref{thm:model}(c). The three solutions never meet, as Theorem~\ref{thm:model}(d) says: $y-6$ keeps its sign.
+\end{exmp}
+
+\begin{kc}{Reading $k$ and $b$}{kcmodel}
+For $y'=-4y+10$ find $k$, $b$ and the equilibrium. Then write the solution with $y(0)=1$.
+\end{kc}
+
+% ---------------------------------------------------------------------
+\subsection*{Equilibrium and stability}
+
+A solution of $y'=ky+b$ is determined by its distance from the equilibrium. The theorem below says what that distance does as time passes. Recall from Section~9.2 that an equilibrium is \emph{stable} if solutions that start near it approach it as $t\to\infty$ and \emph{unstable} if solutions that start near it (on at least one side) move away.
+
+\begin{thm}{Stability of the equilibrium of $y'=ky+b$}{stab}
+Let $k\ne0$, $y^*=-\frac bk$, and let $y$ be the solution with $y(0)=y_0\ne y^*$. The \emph{gap} $g(t)=y(t)-y^*$ satisfies $g(t)=g(0)\,e^{kt}$ and $g'=kg$.
+\begin{enumerate}[label=(\alph*),nosep]
+  \item \emph{Stable case, $k<0$.} The solution approaches $y^*$ as $t\to\infty$, from the side on which it starts, without ever reaching or crossing it. The gap shrinks by the factor $e^{-\lvert k\rvert t}$: it halves every $\dfrac{\ln2}{\lvert k\rvert}$ units of time, and for $0<q<1$ the gap has shrunk to the fraction $q$ of its initial size at the time $t_q=\dfrac{1}{\lvert k\rvert}\ln\dfrac1q$. Every initial value gives this behavior, so $y^*$ is stable.
+  \item \emph{Unstable case, $k>0$.} The gap grows by the factor $e^{kt}$, and it doubles every $\dfrac{\ln2}{k}$ units of time. If $y_0>y^*$ then $y(t)\to\infty$; if $y_0<y^*$ then $y(t)\to-\infty$. However close $y_0$ is to $y^*$, the solution leaves every neighborhood of $y^*$, so $y^*$ is unstable.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+By Theorem~\ref{thm:model}(c) with $t_0=0$, $y(t)=\left(y_0+\frac bk\right)e^{kt}-\frac bk=(y_0-y^*)e^{kt}+y^*$, because $\frac bk=-y^*$. So $g(t)=y(t)-y^*=g(0)e^{kt}$ and $g'=kg(0)e^{kt}=kg$. The factor $e^{kt}$ is never $0$ and $g(0)\ne0$, so $g$ never vanishes, and $g(t)$ has the sign of $g(0)$ for all $t$: the solution stays on its side of $y^*$.
+(a) If $k<0$, $e^{kt}=e^{-\lvert k\rvert t}\to0$, so $g\to0$ and $y\to y^*$. The gap equals $q\,g(0)$ when $e^{-\lvert k\rvert t}=q$, that is $t=\frac1{\lvert k\rvert}\ln\frac1q$; for $q=\frac12$ this is $\frac{\ln2}{\lvert k\rvert}$.
+(b) If $k>0$, $e^{kt}\to\infty$, so $\lvert g\rvert\to\infty$ with the sign of $g(0)$. The gap equals $2g(0)$ when $e^{kt}=2$, that is $t=\frac{\ln2}k$. For any $\varepsilon>0$ and any $y_0\ne y^*$, $\lvert g(t)\rvert=\lvert g(0)\rvert e^{kt}>\varepsilon$ for $t>\frac1k\ln\frac{\varepsilon}{\lvert g(0)\rvert}$, so the solution does not stay within $\varepsilon$ of $y^*$.
+%@ s-thm | simplify(((c+b/a)*exp(a*t)-b/a) - ((c-(-b/a))*exp(a*t)+(-b/a))) == 0 and simplify(exp(-3*(log(2)/3)) - Q(1,2)) == 0 and simplify(exp(5*(log(2)/5)) - 2) == 0 and simplify(exp(-Q(4,5)*(log(20)/Q(4,5))) - Q(1,20)) == 0 | so the solution does not stay within $\varepsilon$ of $y^*$.
+\end{proof}
+
+Two remarks connect this to earlier sections. First, Theorem~\ref{9.3-thm:eq} says in general that no solution of $y'=g(t)h(y)$ touches an equilibrium where $h$ is differentiable; for $y'=ky+b$ the formula shows it directly, and also shows that every solution, not only those near $y^*$, behaves in the same way. Second, Theorem~\ref{9.2-thm:trap} gives the same picture without a formula: for $F(y)=ky+b$ the sign of $F$ is $\mathrm{sign}(k)(y-y^*)$, so for $k<0$ solutions rise toward $y^*$ from below and fall toward it from above. What the formula adds is \emph{how fast}: the clock of the whole problem is the number $\frac1{\lvert k\rvert}$ (the \emph{time constant}), and it does not depend on $b$ or on the initial value. Do not confuse this with Theorem~\ref{9.2-thm:stab}, which is about Euler's method: the \emph{exact} solutions of $y'=-ay+b$ decay for every $a>0$, but the Euler approximations with step $h$ decay only if $h<\frac2a$. The exact solutions are the standard against which that statement was measured.
+
+\begin{exmp}{Stable and unstable: $y'=-0.8y+2.4$ and $y'=0.8y-2.4$}{e2}
+(a) Find the equilibrium of each equation and decide whether it is stable. (b) For the first equation solve $y(0)=0$, find the time for the gap to halve and the time after which $y$ is within $0.15$ of the equilibrium. (c) For the second equation solve $y(0)=2.9$ and $y(0)=3.1$ and find when each solution reaches $0$ or $6$.
+
+\textbf{Solution.} (a) First equation: $k=-0.8$, $b=2.4$, $y^*=-\frac bk=\frac{2.4}{0.8}=3$. Since $k<0$, Theorem~\ref{thm:stab}(a) says $y^*=3$ is stable. Second equation: $k=0.8$, $b=-2.4$, $y^*=\frac{2.4}{0.8}=3$; since $k>0$, it is unstable. The two equations have the same equilibrium and opposite stability.
+(b) By Theorem~\ref{thm:model}(c), $y=(y_0-y^*)e^{-0.8t}+y^*=(0-3)e^{-0.8t}+3=3-3e^{-0.8t}$. Check: $y'=2.4e^{-0.8t}$ and $-0.8y+2.4=2.4e^{-0.8t}-2.4+2.4$. The gap is $g=-3e^{-0.8t}$, so it halves every $\frac{\ln2}{0.8}\approx0.866$ time units. Within $0.15$ means $\lvert g\rvert\le0.15=0.05\cdot3$, so $q=\frac1{20}$ and $t_q=\frac{\ln20}{0.8}\approx3.745$ (Theorem~\ref{thm:stab}(a)).
+%@ e2-a | simplify(diff(3-3*exp(-Q(4,5)*t),t) - (-Q(4,5)*(3-3*exp(-Q(4,5)*t))+Q(12,5))) == 0 and Q(12,5)/Q(4,5) == 3 and RND(log(2)/Q(4,5),3) == Q(866,1000) and RND(log(20)/Q(4,5),3) == Q(3745,1000) and simplify(3*exp(-Q(4,5)*(log(20)/Q(4,5))) - Q(3,20)) == 0 | so $q=\frac1{20}$ and $t_q=\frac{\ln20}{0.8}\approx3.745$ (Theorem~\ref{thm:stab}(a)).
+(c) $y=(y_0-3)e^{0.8t}+3$. For $y(0)=2.9$: $y=3-0.1e^{0.8t}$, which falls below $3$ and reaches $0$ when $0.1e^{0.8t}=3$, $e^{0.8t}=30$, $t=\frac{\ln30}{0.8}\approx4.251$. For $y(0)=3.1$: $y=3+0.1e^{0.8t}$, which reaches $6$ when $e^{0.8t}=30$, at the same time $t\approx4.251$. Starting $0.1$ from the equilibrium on either side, the solution leaves it, exponentially, in opposite directions: that is what unstable means.
+%@ e2-b | simplify(3-Q(1,10)*exp(Q(4,5)*(log(30)/Q(4,5)))) == 0 and simplify(3+Q(1,10)*exp(Q(4,5)*(log(30)/Q(4,5))) - 6) == 0 and RND(log(30)/Q(4,5),3) == Q(4251,1000) and simplify(diff(3-Q(1,10)*exp(Q(4,5)*t),t) - (Q(4,5)*(3-Q(1,10)*exp(Q(4,5)*t))-Q(12,5))) == 0 | that is what unstable means.
+\emph{Alternative: separate and integrate.} Both equations factor through the equilibrium: $y'=-0.8(y-3)$ and $y'=0.8(y-3)$. For $y\ne3$ separate $\dfrac{dy}{y-3}=\mp0.8\,dt$ and integrate: $\ln\lvert y-3\rvert=\mp0.8t+c$, so $y-3=Ce^{\mp0.8t}$. In the first equation, $y(0)=0$ gives $C=-3$ and $y=3-3e^{-0.8t}$. In the second, $C=y_0-3$ is $-0.1$ or $+0.1$, and $y=3\mp0.1e^{0.8t}$, as in (c). The only difference between stable and unstable is the sign in the exponent: $e^{-0.8t}\to0$ shrinks the gap $y-3$, while $e^{0.8t}$ grows it.
+%@ e2-alt | simplify(diff(3-3*exp(-Q(4,5)*t),t)/((3-3*exp(-Q(4,5)*t))-3) + Q(4,5)) == 0 and simplify(diff(3+Q(1,10)*exp(Q(4,5)*t),t)/((3+Q(1,10)*exp(Q(4,5)*t))-3) - Q(4,5)) == 0 and 0-3 == -3 and Q(29,10)-3 == -Q(1,10) | $e^{0.8t}$ grows it.
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=0.5cm]
+  \begin{scope}
+    \foreach \px in {0,0.5,...,3}{\foreach \py in {0.5,1,...,5.5}{%
+      \pgfmathsetmacro{\m}{-0.8*(\py-3)}%
+      \pgfmathsetmacro{\sl}{\m*0.5/1.15}%
+      \pgfmathsetmacro{\d}{0.12/sqrt(1+\sl*\sl)}%
+      \draw[gray!55] (\px-\d,\py-\d*\m) -- (\px+\d,\py+\d*\m);}}
+    \begin{scope}
+      \clip (0,0) rectangle (3.1,6);
+      \foreach \yy in {0.5,1.5,2.5,3.5,4.5,5.5}{\draw[blue!50!black,thin,domain=0:3.1,samples=40,variable=\s] plot ({\s},{3+(\yy-3)*exp(-0.8*\s)});}
+      \draw[very thick,blue!70!black,domain=0:3.1,samples=40,variable=\s] plot ({\s},{3-3*exp(-0.8*\s)});
+      \draw[very thick,green!50!black] (0,3) -- (3.1,3);
+    \end{scope}
+    \draw[->] (0,0) -- (3.3,0) node[right] {$t$};
+    \draw[->] (0,0) -- (0,6.3) node[above] {$y$};
+    \fill (0,0) circle (1.6pt) node[below left,font=\small] {$(0,0)$};
+%@ g-e2-a | 3+(0-3)*exp(-Q(4,5)*0) == 0 | \fill (0,0) circle (1.6pt) node[below left,font=\small] {$(0,0)$};
+    \node[green!50!black,font=\small,anchor=south west] at (2.0,3.05) {$y=3$ stable};
+  \end{scope}
+  \begin{scope}[xshift=5.2cm]
+    \foreach \px in {0,0.5,...,3}{\foreach \py in {0.5,1,...,5.5}{%
+      \pgfmathsetmacro{\m}{0.8*(\py-3)}%
+      \pgfmathsetmacro{\sl}{\m*0.5/1.15}%
+      \pgfmathsetmacro{\d}{0.12/sqrt(1+\sl*\sl)}%
+      \draw[gray!55] (\px-\d,\py-\d*\m) -- (\px+\d,\py+\d*\m);}}
+    \begin{scope}
+      \clip (0,0) rectangle (3.1,6);
+      \foreach \yy in {2.5,3.5}{\draw[blue!50!black,thin,domain=0:3.1,samples=40,variable=\s] plot ({\s},{3+(\yy-3)*exp(0.8*\s)});}
+      \draw[very thick,blue!70!black,domain=0:3.1,samples=40,variable=\s] plot ({\s},{3-0.1*exp(0.8*\s)});
+      \draw[very thick,red!70!black,domain=0:3.1,samples=40,variable=\s] plot ({\s},{3+0.1*exp(0.8*\s)});
+      \draw[very thick,green!50!black] (0,3) -- (3.1,3);
+    \end{scope}
+    \draw[->] (0,0) -- (3.3,0) node[right] {$t$};
+    \draw[->] (0,0) -- (0,6.3) node[above] {$y$};
+    \fill (0,2.9) circle (1.6pt) node[below right,font=\small] {$(0,2.9)$};
+%@ g-e2-b | 3+(Q(29,10)-3)*exp(Q(4,5)*0) == Q(29,10) | \fill (0,2.9) circle (1.6pt) node[below right,font=\small] {$(0,2.9)$};
+    \fill (0,3.1) circle (1.6pt) node[above left,font=\small] {$(0,3.1)$};
+%@ g-e2-c | 3+(Q(31,10)-3)*exp(Q(4,5)*0) == Q(31,10) | \fill (0,3.1) circle (1.6pt) node[above left,font=\small] {$(0,3.1)$};
+    \node[green!50!black,font=\small,anchor=south west] at (0.3,3.45) {$y=3$ unstable};
+  \end{scope}
+\end{tikzpicture}
+\par\small\emph{Figure.} Direction fields and solutions. Left: $y'=-0.8y+2.4$; all solutions are drawn to the equilibrium $y=3$ (green), and the thick blue curve is $y(0)=0$. Right: $y'=0.8y-2.4$; solutions leave $y=3$, and the thick curves start at $2.9$ and $3.1$.
+\end{center}
+\end{exmp}
+
+\begin{think}{Reaching an equilibrium, and reaching zero}{threach}
+In Theorem~\ref{thm:stab}(a) a solution approaches the stable equilibrium but never reaches it, however long we wait. Yet in a loan model $B'=rB-P$ the balance reaches $0$ at a finite time. Is there a contradiction? Which number is the equilibrium in the loan model?
+\end{think}
+
+% ---------------------------------------------------------------------
+\subsection*{Loans and harvesting: when does the amount reach zero?}
+
+A loan and a harvested fish farm are the same equation. The balance $B$ of a loan grows by interest, $rB$ per month, and falls by the payment $P$ per month: $B'=rB-P$. A population $p$ grows at the natural rate $rp$ and is harvested at the rate $H$: $p'=rp-H$. Both are $y'=ky-c$ with $k=r>0$ and $c>0$ (so $b=-c$), and both ask the same question: starting from $y_0>0$, does the amount ever reach $0$, and when?
+
+\begin{thm}{Time to zero for $y'=ky-c$}{zero}
+Let $k>0$ and $c>0$, put $y^*=\dfrac ck$, and let $y$ be the solution of $y'=ky-c$, $y(0)=y_0>0$. Then $y(t)=(y_0-y^*)e^{kt}+y^*$, and exactly one of the following holds.
+\begin{enumerate}[label=(\alph*),nosep]
+  \item If $c<ky_0$ (the external loss is smaller than the natural growth, $y_0>y^*$), then $y$ is increasing, $y(t)\to\infty$, and $y(t)>0$ for all $t\ge0$: the amount never reaches $0$.
+  \item If $c=ky_0$ ($y_0=y^*$), then $y(t)=y_0$ for all $t$.
+  \item If $c>ky_0$ ($0<y_0<y^*$), then $y$ is decreasing and reaches $0$ at exactly the time
+  \[
+  T=\frac1k\ln\frac{c}{c-ky_0},
+  \]
+  with $y(t)>0$ for $0\le t<T$.
+  \item In case (c), $T>\dfrac{y_0}c$, that is, $cT>y_0$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+The formula is Theorem~\ref{thm:model}(c) with $b=-c$ and $-\frac bk=\frac ck=y^*$. Also $y'=ky-c=k(y-y^*)$.
+(a) If $y_0>y^*$ then $y-y^*=(y_0-y^*)e^{kt}>0$, so $y>y^*>0$, $y'=k(y-y^*)>0$, and $y-y^*\to\infty$.
+(b) If $y_0=y^*$ the factor $y_0-y^*$ is $0$ and $y=y^*=y_0$.
+(c) If $0<y_0<y^*$ then $y'=k(y-y^*)<0$ as long as $y<y^*$, and $y-y^*=-(y^*-y_0)e^{kt}<0$ for all $t$, so $y$ is strictly decreasing. The equation $y(T)=0$ reads $(y^*-y_0)e^{kT}=y^*$, that is $e^{kT}=\dfrac{y^*}{y^*-y_0}=\dfrac{c}{c-ky_0}$ (multiply the numerator and denominator by $k$), and this number exceeds $1$, so $T=\frac1k\ln\frac{c}{c-ky_0}>0$ is the unique solution. Since $y$ is strictly decreasing and $y(T)=0$, we have $y>0$ before $T$.
+(d) Put $x=\frac{ky_0}{c}$, so $0<x<1$ and $T=\frac1k\ln\frac1{1-x}=-\frac1k\ln(1-x)$. Let $f(x)=-\ln(1-x)-x$. Then $f(0)=0$ and $f'(x)=\frac1{1-x}-1=\frac x{1-x}>0$ on $(0,1)$, so $f(x)>0$ there, that is $-\ln(1-x)>x$. Hence $kT>x=\frac{ky_0}c$, so $T>\frac{y_0}c$.
+%@ z-thm | simplify((x-c/a)*(c/(c-a*x)) + c/a) == 0 and simplify(diff(-log(1-x)-x,x) - x/(1-x)) == 0 and (log(2) > Q(1,2)) == True and simplify(((x-c/a)*exp(a*0)+c/a) - x) == 0 | Hence $kT>x=\frac{ky_0}c$, so $T>\frac{y_0}c$.
+\end{proof}
+
+The theorem has a clean reading for each model. For a loan with balance $B_0$, interest rate $r$ per month and payment $P$ per month: the loan is paid off if and only if $P>rB_0$, that is, if the payment is larger than the first month's interest; if $P=rB_0$ the balance never changes (interest-only); if $P<rB_0$ the balance grows exponentially. The time to pay off is $T=\frac1r\ln\frac{P}{P-rB_0}$, and by (d) the total paid, $PT$, exceeds the amount borrowed. How much does it exceed it by? By Theorem~\ref{6.1-thm:net} the net change of the balance equals the integral of its rate, $B(T)-B(0)=\int_0^T(rB-P)\,dt$, which says
+\[
+-B_0=\underbrace{\int_0^TrB(t)\,dt}_{\text{interest}}-PT,\qquad\text{so}\qquad \text{total interest}=PT-B_0 .
+\]
+For a harvested population the same statement is: the stock survives if the harvest rate is at most $rp_0$, and collapses at the time $T$ if $H>rp_0$. The threshold harvest rate is $H^*=rp_0$.
+
+\begin{exmp}{Paying off a loan: $B'=0.006B-500$, $B(0)=24000$}{e3}
+A loan of $\$24{,}000$ has interest $0.6\%$ per month, and you pay $\$500$ per month. (a) Solve for the balance. (b) When is the loan paid off, and how much interest is paid in total? (c) Check by substituting.
+
+\textbf{Solution.} (a) Here $k=0.006$ and $b=-500$, so $y^*=-\frac bk=\frac{500}{0.006}=\frac{250000}3\approx83{,}333.33$. By Theorem~\ref{thm:model}(c), $B(t)=(24000-y^*)e^{0.006t}+y^*$, and $24000-\frac{250000}3=\frac{72000-250000}3=-\frac{178000}3$, so
+\[
+B(t)=\frac{250000}{3}-\frac{178000}{3}\,e^{0.006t}\qquad(t\text{ in months}).
+\]
+%@ e3-a | simplify(Q(250000,3)-Q(178000,3)*exp(0*t) - 24000) == 0 and Q(500,1)/Q(6,1000) == Q(250000,3) and 24000-Q(250000,3) == -Q(178000,3) and simplify(diff(Q(250000,3)-Q(178000,3)*exp(Q(6,1000)*t),t) - (Q(6,1000)*(Q(250000,3)-Q(178000,3)*exp(Q(6,1000)*t))-500)) == 0 | B(t)=\frac{250000}{3}-\frac{178000}{3}\,e^{0.006t}\qquad(t\text{ in months}).
+\emph{Alternative for (a): separate and integrate.} Write $B'=0.006B-500=0.006\left(B-\frac{250000}3\right)$, so $B=\frac{250000}3$ is an equilibrium. For $B\ne\frac{250000}3$ separate: $\dfrac{dB}{B-\frac{250000}3}=0.006\,dt$. Integrate (substitution $u=B-\frac{250000}3$ on the left): $\ln\left\lvert B-\tfrac{250000}3\right\rvert=0.006t+c$. Exponentiate: $B-\frac{250000}3=Ce^{0.006t}$, where $C=\pm e^c$ (and $C=0$ is the equilibrium). From $B(0)=24000$: $C=24000-\frac{250000}3=-\frac{178000}3$, the same $B(t)$ as above. Check: $\frac{B'}{B-\frac{250000}3}=\frac{-356e^{0.006t}}{-\frac{178000}3e^{0.006t}}=0.006$.
+%@ e3-alt | simplify(diff(Q(250000,3)-Q(178000,3)*exp(Q(6,1000)*t),t)/((Q(250000,3)-Q(178000,3)*exp(Q(6,1000)*t))-Q(250000,3)) - Q(6,1000)) == 0 and Q(178000,3)*Q(6,1000) == 356 | $\frac{B'}{B-\frac{250000}3}=\frac{-356e^{0.006t}}{-\frac{178000}3e^{0.006t}}=0.006$.
+(b) Because $c=500>ky_0=0.006\cdot24000=144$, we are in case (c) of Theorem~\ref{thm:zero}. Set $B(T)=0$: $e^{0.006T}=\frac{250000}{178000}=\frac{125}{89}$, so
+\[
+T=\frac{1}{0.006}\ln\frac{125}{89}\approx56.61\ \text{months}.
+\]
+%@ e3-b | simplify(Q(250000,3)-Q(178000,3)*exp(Q(6,1000)*(log(Q(125,89))/Q(6,1000)))) == 0 and Q(250000,178000) == Q(125,89) and Q(500,1)/(500-144) == Q(125,89) and RND(log(Q(125,89))/Q(6,1000),2) == Q(5661,100) | T=\frac{1}{0.006}\ln\frac{125}{89}\approx56.61\ \text{months}.
+The total paid is $500T\approx28{,}306.45$, so the total interest is $500T-24000\approx4{,}306.45$ dollars (the formula $PT-B_0$ above).
+%@ e3-c | RND(500*log(Q(125,89))/Q(6,1000),2) == Q(2830645,100) and RND(500*log(Q(125,89))/Q(6,1000)-24000,2) == Q(430645,100) | so the total interest is $500T-24000\approx4{,}306.45$ dollars (the formula $PT-B_0$ above).
+(c) Check: $B'=-\frac{178000}3(0.006)e^{0.006t}=-356e^{0.006t}$, and $0.006B-500=0.006\cdot\frac{250000}3-0.006\cdot\frac{178000}3e^{0.006t}-500=500-356e^{0.006t}-500=-356e^{0.006t}$; also $B(0)=\frac{250000-178000}3=24000$.
+%@ e3-d | Q(178000,3)*Q(6,1000) == 356 and Q(6,1000)*Q(250000,3) == 500 and (Q(250000,3)-Q(178000,3)) == 24000 | also $B(0)=\frac{250000-178000}3=24000$.
+\begin{center}
+\begin{tikzpicture}[x=0.1cm,y=0.11cm]
+  \begin{scope}
+    \clip (0,-4) rectangle (66,32);
+    \draw[thick,green!50!black] (0,24) -- (66,24);
+    \draw[very thick,red!70!black,domain=0:66,samples=50,variable=\s] plot ({\s},{20+4*exp(0.006*\s)});
+    \draw[very thick,blue!70!black,domain=0:56.61,samples=50,variable=\s] plot ({\s},{83.3333-59.3333*exp(0.006*\s)});
+    \draw[thin,blue!70!black,dashed,domain=56.61:66,samples=20,variable=\s] plot ({\s},{83.3333-59.3333*exp(0.006*\s)});
+  \end{scope}
+  \draw[->] (0,0) -- (68,0) node[right] {$t$ (months)};
+  \draw[->] (0,-4) -- (0,34) node[above] {$B$ (thousands of dollars)};
+  \fill (0,24) circle (1.6pt) node[above left,font=\small] {$(0,24)$};
+%@ g-e3-a | Q(250000,3)/1000-Q(178000,3)/1000*exp(0) == 24 | \fill (0,24) circle (1.6pt) node[above left,font=\small] {$(0,24)$};
+  \fill (56.61,0) circle (1.8pt) node[below,font=\small] {$T\approx56.6$};
+%@ g-e3-b | abs((log(Q(125,89))/Q(6,1000)).evalf(30)-Q(5661,100)) < Q(1,100) and simplify(Q(250000,3)-Q(178000,3)*exp(log(Q(125,89)))) == 0 | \fill (56.61,0) circle (1.8pt) node[below,font=\small] {$T\approx56.6$};
+  \node[green!50!black,font=\small,anchor=south west] at (2,24.5) {$P=144$: interest only};
+  \node[red!70!black,font=\small,anchor=south west] at (30,29.5) {$P=120$: never paid};
+  \node[blue!70!black,font=\small,anchor=north east] at (50,14) {$P=500$};
+\end{tikzpicture}
+\par\small\emph{Figure.} The balance for payments $P=500$ (blue, reaching $0$ at $T\approx56.6$ months; the dashed part is the formula after the loan has ended and has no meaning), $P=144$ (green, the equilibrium: only the interest is paid) and $P=120$ (red, the balance grows).
+\end{center}
+\end{exmp}
+
+\begin{exmp}{A payment that is too small, and the monthly recurrence}{e4}
+Keep $B_0=24000$ and $r=0.006$. (a) What happens with $P=144$? With $P=120$? (b) With $P=500$, what is the largest loan that can be paid off? (c) Payments are actually made once a month. Compare the exact monthly balances with the model of Example~\ref{ex:e3}.
+
+\textbf{Solution.} (a) The threshold is $rB_0=0.006\cdot24000=144$ dollars per month: the first month's interest. For $P=144$ we have $y_0=y^*=24000$, case (b) of Theorem~\ref{thm:zero}: the balance stays at $24000$ forever, every payment only pays the interest. For $P=120<144$ we are in case (a): $y^*=\frac{120}{0.006}=20000<24000$ and $B(t)=(24000-20000)e^{0.006t}+20000=20000+4000e^{0.006t}$. This is increasing and never $0$; after $60$ months it is $20000+4000e^{0.36}\approx25{,}733.32$. The loan grows although you pay every month.
+%@ e4-a | Q(6,1000)*24000 == 144 and Q(120,1)/Q(6,1000) == 20000 and RND(20000+4000*exp(Q(36,100)),2) == Q(2573332,100) | The loan grows although you pay every month.
+(b) With $P=500$ the loan is paid off if and only if $B_0<\frac Pr=\frac{500}{0.006}\approx83{,}333.33$ (then $P>rB_0$); at exactly that amount the payment covers only the interest. A larger loan can never be paid with this payment.
+(c) The monthly rule is $B_{j+1}=B_j+rB_j-P=B_j+1\cdot\left(rB_j-P\right)$. This is exactly Euler's method with step $h=1$ month for $B'=rB-P$ (Definition~\ref{9.2-def:euler}). By Theorem~\ref{9.2-thm:lin}(a) with $a=r$, $b=-P$, $h=1$, $A=B_0$:
+\[
+B_j=(1+r)^j\left(B_0-\frac Pr\right)+\frac Pr=-\frac{178000}3\,(1.006)^j+\frac{250000}3.
+\]
+The $56$th payment leaves $B_{56}\approx389.20$ dollars and $B_{57}\approx-108.46<0$, so $57$ payments are needed, the last one only $B_{56}(1+r)\approx391.54$ dollars. The continuous model gave $T\approx56.61$ months, so it agrees with the true schedule to within one payment, and the total paid is $56\cdot500+391.54=28{,}391.54$ against $28{,}306.45$ from the model. The model is a good approximation because $\ln(1.006)\approx0.005982$ is close to $r=0.006$.
+%@ e4-b | RND(Q(1006,1000)**56*(24000-Q(250000,3))+Q(250000,3),2) == Q(38920,100) and RND(Q(1006,1000)**57*(24000-Q(250000,3))+Q(250000,3),2) == -Q(10846,100) and RND(Q(1006,1000)**56*(24000-Q(250000,3))*Q(1006,1000)+Q(250000,3)*Q(1006,1000),2) == Q(39154,100) and RND(56*500+Q(39154,100),2) == Q(2839154,100) and RND(log(Q(1006,1000)),6) == Q(5982,1000000) | The model is a good approximation because $\ln(1.006)\approx0.005982$ is close to $r=0.006$.
+\end{exmp}
+
+\begin{kc}{Is the payment large enough?}{kcloan}
+A loan of $\$20{,}000$ has interest $1\%$ per month. (a) What is the smallest monthly payment for which the balance does not grow? (b) With a payment of $\$300$, when is it paid off?
+\end{kc}
+
+\begin{exmp}{A harvested fish farm: $p'=0.05p-H$, $p(0)=800$}{e5}
+(a) Find the threshold harvest rate. (b) Solve for $H=30$, $H=40$ and $H=55$ and describe each. (c) For $H=55$, when does the stock collapse? Which initial stocks survive?
+
+\textbf{Solution.} (a) By Theorem~\ref{thm:zero}, with $k=r=0.05$ per year and $y_0=800$, the threshold is $H^*=rp_0=0.05\cdot800=40$ fish per year. Harvesting less than $40$ per year lets the stock grow; harvesting more makes it collapse.
+(b) The equilibrium is $p^*=\frac H{0.05}=20H$. For $H=30$: $p^*=600<800$, case (a), $p=(800-600)e^{0.05t}+600=200e^{0.05t}+600$, increasing without bound. For $H=40$: $p^*=800$, case (b), $p=800$ constant. For $H=55$: $p^*=1100>800$, case (c), $p=(800-1100)e^{0.05t}+1100=1100-300e^{0.05t}$, decreasing.
+(c) For $H=55$: $T=\frac1{0.05}\ln\frac{55}{55-0.05\cdot800}=20\ln\frac{55}{15}=20\ln\frac{11}3\approx25.99$ years. Check: $1100-300e^{0.05T}=1100-300\cdot\frac{11}3=0$. With $H=55$ the equilibrium is $p^*=1100$ and it is \emph{unstable} (Theorem~\ref{thm:stab}(b), $k=0.05>0$): a stock of $p_0=1100$ stays constant, $p_0=1000$ collapses (at $T=20\ln\frac{55}{55-50}=20\ln11\approx47.96$ years) and $p_0=1200$ grows. So the stock survives exactly when $p_0\ge1100=\frac Hr$, and the line between survival and collapse is as thin as a single fish.
+%@ e5-a | 0.05*800 == 40 and Q(30,1)/Q(5,100) == 600 and Q(40,1)/Q(5,100) == 800 and Q(55,1)/Q(5,100) == 1100 and simplify(diff(200*exp(Q(5,100)*t)+600,t) - (Q(5,100)*(200*exp(Q(5,100)*t)+600)-30)) == 0 and simplify(diff(1100-300*exp(Q(5,100)*t),t) - (Q(5,100)*(1100-300*exp(Q(5,100)*t))-55)) == 0 | the stock survives exactly when $p_0\ge1100=\frac Hr$, and the line between survival and collapse is as thin as a single fish.
+%@ e5-b | simplify(1100-300*exp(Q(5,100)*(20*log(Q(11,3))))) == 0 and RND(20*log(Q(11,3)),2) == Q(2599,100) and Q(55,1)/(55-Q(5,100)*800) == Q(11,3) and RND(20*log(11),2) == Q(4796,100) and simplify(1100-100*exp(Q(5,100)*(20*log(11))) ) == 0 | =20\ln\frac{55}{15}=20\ln\frac{11}3\approx25.99$ years.
+\emph{Alternative for (b) and (c): separate and integrate once for every $H$.} Write $p'=0.05p-H=0.05\left(p-20H\right)$. For $p\ne20H$ separate: $\dfrac{dp}{p-20H}=0.05\,dt$. Integrate: $\ln\lvert p-20H\rvert=0.05t+c$, so $p-20H=Ce^{0.05t}$ ($C=0$ is the equilibrium). From $p(0)=800$: $C=800-20H$, hence
+\[
+p(t)=20H+\left(800-20H\right)e^{0.05t}.
+\]
+For $H=30$: $p=600+200e^{0.05t}$; for $H=40$: $C=0$ and $p=800$; for $H=55$: $p=1100-300e^{0.05t}$, which is $0$ when $e^{0.05T}=\frac{1100}{300}=\frac{11}3$, $T=20\ln\frac{11}3\approx25.99$ years, as before. The sign of $C=800-20H$ decides everything: $C>0$ (that is, $H<40$) growth, $C=0$ constant, $C<0$ collapse.
+%@ e5-alt | simplify(diff(20*a+(800-20*a)*exp(Q(5,100)*t),t) - (Q(5,100)*(20*a+(800-20*a)*exp(Q(5,100)*t))-a)) == 0 and 800-20*30 == 200 and 800-20*40 == 0 and 800-20*55 == -300 and Q(1100,300) == Q(11,3) | $C>0$ (that is, $H<40$) growth, $C=0$ constant, $C<0$ collapse.
+\begin{center}
+\begin{tikzpicture}[x=0.2cm,y=0.0022cm]
+  \begin{scope}
+    \clip (0,0) rectangle (31,1550);
+    \draw[very thick,blue!70!black,domain=0:30,samples=40,variable=\s] plot ({\s},{600+200*exp(0.05*\s)});
+    \draw[very thick,green!50!black] (0,800) -- (30,800);
+    \draw[very thick,red!70!black,domain=0:25.986,samples=40,variable=\s] plot ({\s},{1100-300*exp(0.05*\s)});
+    \draw[dashed,gray] (0,1100) -- (31,1100);
+  \end{scope}
+  \draw[->] (0,0) -- (32,0) node[right] {$t$ (years)};
+  \draw[->] (0,0) -- (0,1600) node[above] {$p$};
+  \fill (0,800) circle (1.6pt) node[below left,font=\small] {$(0,800)$};
+%@ g-e5-a | 600+200*exp(0) == 800 and 1100-300*exp(0) == 800 | \fill (0,800) circle (1.6pt) node[below left,font=\small] {$(0,800)$};
+  \fill (25.986,0) circle (1.8pt) node[below,font=\small] {$T\approx26.0$};
+%@ g-e5-b | abs((20*log(Q(11,3))).evalf(30)-Q(25986,1000)) < Q(1,1000) and simplify(1100-300*exp(log(Q(11,3)))) == 0 | \fill (25.986,0) circle (1.8pt) node[below,font=\small] {$T\approx26.0$};
+  \node[blue!70!black,font=\small,anchor=south west] at (20,1300) {$H=30$};
+  \node[green!50!black,font=\small,anchor=south west] at (22,810) {$H=40$};
+  \node[red!70!black,font=\small,anchor=north east] at (16,560) {$H=55$};
+  \node[gray,font=\small,anchor=south west] at (1,1110) {$p^*=1100$ for $H=55$};
+\end{tikzpicture}
+\par\small\emph{Figure.} The stock $p'=0.05p-H$ starting at $800$: growth for $H=30$ (blue), balance for $H=40$ (green), collapse at $T\approx26.0$ years for $H=55$ (red). The dashed line is the unstable equilibrium $p^*=1100$ of the $H=55$ equation.
+\end{center}
+\end{exmp}
+
+% ---------------------------------------------------------------------
+\subsection*{Drug dosing: the steady state}
+
+Let $m(t)$ be the amount of a drug in the blood (in mg). If it is eliminated at a rate proportional to the amount, with elimination constant $k_e>0$ per hour, and is infused at the constant rate $I$ mg per hour, then $m'=-k_em+I$: this is $y'=ky+b$ with $k=-k_e<0$ and $b=I>0$. By Theorem~\ref{thm:stab}(a) the equilibrium $m^*=\frac I{k_e}$, called the \emph{steady state}, is stable, so \emph{every} initial amount ends up there. The half-life of the drug, the time for the amount to halve when there is no infusion, is $\frac{\ln2}{k_e}$ (Theorem~\ref{thm:stab}(a) with $I=0$).
+
+\begin{exmp}{Intravenous dosing: $y'=-0.12y+3$}{e6}
+A drug is infused at $3$ mg per hour and eliminated at the rate $0.12\,y$ per hour. (a) Find the steady state and solve for $y(0)=0$. (b) When is $90\%$ of the steady state reached? What is the half-life, and when is $95\%$ reached? (c) What happens if the infusion rate is doubled? (d) A patient starts with an overdose $y(0)=40$ mg. When does the amount fall to the safe level $30$ mg?
+
+\textbf{Solution.} (a) $k=-0.12$, $b=3$, so $y^*=-\frac bk=\frac3{0.12}=25$ mg. By Theorem~\ref{thm:model}(c), $y=(0-25)e^{-0.12t}+25=25\left(1-e^{-0.12t}\right)$. Check: $y'=3e^{-0.12t}$ and $-0.12y+3=-3+3e^{-0.12t}+3$.
+%@ e6-a | Q(3,1)/Q(12,100) == 25 and simplify(diff(25*(1-exp(-Q(12,100)*t)),t) - (-Q(12,100)*(25*(1-exp(-Q(12,100)*t)))+3)) == 0 | Check: $y'=3e^{-0.12t}$ and $-0.12y+3=-3+3e^{-0.12t}+3$.
+(b) $90\%$ of $25$ means the gap is $10\%$ of its initial size ($q=\frac1{10}$), so $t=\frac{\ln10}{0.12}\approx19.19$ hours (Theorem~\ref{thm:stab}(a)); at that time $y=25(1-0.1)=22.5$. The half-life is $\frac{\ln2}{0.12}\approx5.78$ hours: the amount covers half of the remaining distance every $5.78$ hours. For $95\%$, $q=\frac1{20}$ and $t=\frac{\ln20}{0.12}\approx24.96$ hours, about $4.3$ half-lives.
+%@ e6-b | RND(log(10)/Q(12,100),2) == Q(1919,100) and simplify(25*(1-exp(-Q(12,100)*(log(10)/Q(12,100)))) - Q(45,2)) == 0 and RND(log(2)/Q(12,100),2) == Q(578,100) and RND(log(20)/Q(12,100),2) == Q(2496,100) and RND(log(20)/log(2),1) == Q(43,10) | $95\%$, $q=\frac1{20}$ and $t=\frac{\ln20}{0.12}\approx24.96$ hours, about $4.3$ half-lives.
+(c) With $b=6$ the steady state doubles to $\frac6{0.12}=50$ mg, but the time to reach $90\%$ of it is still $\frac{\ln10}{0.12}\approx19.19$ hours, because the time scale $\frac1{\lvert k\rvert}$ does not involve $b$. A larger infusion rate raises the level; it does not get there sooner.
+(d) $y=(40-25)e^{-0.12t}+25=25+15e^{-0.12t}$, falling toward $25$ from above. Then $25+15e^{-0.12t}=30$ when $e^{-0.12t}=\frac13$, so $t=\frac{\ln3}{0.12}\approx9.16$ hours.
+%@ e6-c | Q(6,1)/Q(12,100) == 50 and simplify(25+15*exp(-Q(12,100)*(log(3)/Q(12,100))) - 30) == 0 and RND(log(3)/Q(12,100),2) == Q(916,100) | so $t=\frac{\ln3}{0.12}\approx9.16$ hours.
+\begin{center}
+\begin{tikzpicture}[x=0.17cm,y=0.075cm]
+  \begin{scope}
+    \clip (0,0) rectangle (41,46);
+    \draw[dashed,black!70] (0,25) -- (41,25);
+    \draw[very thick,blue!70!black,domain=0:41,samples=50,variable=\s] plot ({\s},{25*(1-exp(-0.12*\s))});
+    \draw[very thick,red!70!black,domain=0:41,samples=50,variable=\s] plot ({\s},{25+15*exp(-0.12*\s)});
+  \end{scope}
+  \draw[->] (0,0) -- (42,0) node[right] {$t$ (hours)};
+  \draw[->] (0,0) -- (0,47) node[above] {$y$ (mg)};
+  \fill (19.19,22.5) circle (1.6pt) node[below right,font=\small] {$(19.2,22.5)$};
+%@ g-e6-a | abs((log(10)/Q(12,100)).evalf(30)-Q(1919,100)) < Q(1,100) and simplify(25*(1-exp(-log(10))) - Q(45,2)) == 0 | \fill (19.19,22.5) circle (1.6pt) node[below right,font=\small] {$(19.2,22.5)$};
+  \fill (9.16,30) circle (1.6pt) node[above right,font=\small] {$(9.16,30)$};
+%@ g-e6-b | abs((log(3)/Q(12,100)).evalf(30)-Q(916,100)) < Q(1,100) and simplify(25+15*exp(-log(3)) - 30) == 0 | \fill (9.16,30) circle (1.6pt) node[above right,font=\small] {$(9.16,30)$};
+  \fill (0,40) circle (1.6pt) node[left,font=\small] {$40$};
+%@ g-e6-c | 25+15*exp(0) == 40 | \fill (0,40) circle (1.6pt) node[left,font=\small] {$40$};
+  \node[font=\small,anchor=south west] at (26,25.5) {steady state $y=25$};
+\end{tikzpicture}
+\par\small\emph{Figure.} Blue: $y(0)=0$, rising to the steady state $25$ mg and passing $22.5$ ($90\%$) at $t\approx19.2$ hours. Red: the overdose $y(0)=40$, which falls to the same steady state and passes the safe level $30$ at $t\approx9.16$ hours.
+\end{center}
+\end{exmp}
+
+\begin{think}{Faster to the steady state?}{thdose}
+A doctor wants a patient to reach the steady-state level sooner. Using the formula $y=\frac b{\lvert k\rvert}\left(1-e^{-\lvert k\rvert t}\right)$ for $y(0)=0$, explain why increasing the infusion rate $b$ cannot do this, and say which feature of the drug determines how fast the steady state is approached. How could a doctor still get the patient to the target level quickly? (Compare part (d) of the example.)
+\end{think}
+
+% ---------------------------------------------------------------------
+\subsection*{Newton's law of cooling}
+
+Newton's law says that the temperature $T$ of an object changes at a rate proportional to the difference between $T$ and the temperature $A$ of its surroundings: $T'=-k(T-A)$ with $k>0$. Written as $T'=-kT+kA$ it is $y'=ky+b$ with the rate $-k<0$ and $b=kA$, and its equilibrium is $T^*=\frac{kA}{k}=A$, the temperature of the room. Section~9.3 solved it (Example~\ref{9.3-ex:e9}); in our language, Theorem~\ref{thm:model}(c) with $t_0=0$ gives
+\[
+T(t)=A+(T_0-A)\,e^{-kt},
+\]
+and Theorem~\ref{thm:stab}(a) says that the equilibrium $A$ is stable: a hot object cools to the room temperature and a cold one warms to it, in both cases never reaching $A$ in finite time, with the gap to $A$ halving every $\frac{\ln2}k$. Here $A$ is a constant. Two questions are left that the earlier section did not ask: what if the object is moved to a room with a different temperature, and what if the temperature of the room changes continuously? The first is answered now; the second after Theorem~\ref{thm:ifactor}.
+
+\begin{exmp}{Cooling from data: $T'=-k(T-18)$}{e7}
+A metal casting at $92^\circ$C is placed in a workshop at $18^\circ$C. After $6$ minutes it is at $60^\circ$C. Find $T(t)$ and the time at which $T=25^\circ$C.
+
+\textbf{Solution.} The equilibrium is $A=18$, so $T=18+(92-18)e^{-kt}=18+74e^{-kt}$. The constant $k$ comes from $T(6)=60$: $18+74e^{-6k}=60$, so $74e^{-6k}=42$, $e^{-6k}=\frac{42}{74}=\frac{21}{37}$, and $k=\frac16\ln\frac{37}{21}\approx0.0944$ per minute. Then $T=25$ when $74e^{-kt}=7$, so $e^{-kt}=\frac7{74}$ and $t=\frac1k\ln\frac{74}7=\frac{6\ln(74/7)}{\ln(37/21)}\approx24.98$ minutes. Check: at that time $18+74\cdot\frac7{74}=25$. The temperature approaches $18^\circ$C but is never equal to it: $T-18=74e^{-kt}>0$ for all $t$.
+%@ e7-a | simplify(18+74*exp(-6*(log(Q(37,21))/6)) - 60) == 0 and Q(60-18,1)/74 == Q(21,37) and RND(log(Q(37,21))/6,4) == Q(944,10000) and RND(6*log(Q(74,7))/log(Q(37,21)),2) == Q(2498,100) and simplify(18+74*Q(7,74) - 25) == 0 | The temperature approaches $18^\circ$C but is never equal to it: $T-18=74e^{-kt}>0$ for all $t$.
+\begin{center}
+\begin{tikzpicture}[x=0.16cm,y=0.035cm]
+  \begin{scope}
+    \clip (0,0) rectangle (41,100);
+    \draw[dashed,black!70] (0,18) -- (41,18);
+    \draw[very thick,blue!70!black,domain=0:41,samples=60,variable=\s] plot ({\s},{18+74*exp(-0.094399*\s)});
+  \end{scope}
+  \draw[->] (0,0) -- (42,0) node[right] {$t$ (min)};
+  \draw[->] (0,0) -- (0,104) node[above] {$T$ ($^\circ$C)};
+  \fill (0,92) circle (1.6pt) node[right,font=\small] {$(0,92)$};
+%@ g-e7-a | 18+74*exp(0) == 92 | \fill (0,92) circle (1.6pt) node[right,font=\small] {$(0,92)$};
+  \fill (6,60) circle (1.6pt) node[above right,font=\small] {$(6,60)$};
+%@ g-e7-b | simplify(18+74*exp(-6*(log(Q(37,21))/6)) - 60) == 0 | \fill (6,60) circle (1.6pt) node[above right,font=\small] {$(6,60)$};
+  \fill (24.98,25) circle (1.6pt) node[above right,font=\small] {$(25.0,25)$};
+%@ g-e7-c | abs((6*log(Q(74,7))/log(Q(37,21))).evalf(30)-Q(2498,100)) < Q(1,100) and simplify(18+74*exp(-log(Q(74,7))) - 25) == 0 | \fill (24.98,25) circle (1.6pt) node[above right,font=\small] {$(25.0,25)$};
+  \node[font=\small,anchor=south west] at (28,19) {ambient $T=18$};
+\end{tikzpicture}
+\par\small\emph{Figure.} $T=18+74e^{-0.0944t}$ with its asymptote $T=18$ (dashed).
+\end{center}
+\end{exmp}
+
+\begin{exmp}{Moving to another room: the ambient temperature changes}{e8}
+A cup of tea at $85^\circ$C stands in a kitchen at $20^\circ$C. The cooling constant is $k=0.07$ per minute. After $10$ minutes the cup is put into a refrigerator at $4^\circ$C. Find the temperature for all $t\ge0$ and the time at which the tea reaches $10^\circ$C.
+
+\textbf{Solution.} The ambient temperature is a function of time, $A(t)=20$ for $t<10$ and $A(t)=4$ for $t\ge10$. On each of the two intervals it is constant, so we solve the two initial value problems in turn, using the temperature at the first stage as the initial value of the second.
+\emph{Kitchen, $0\le t\le10$.} $T=20+(85-20)e^{-0.07t}=20+65e^{-0.07t}$, so $T(10)=20+65e^{-0.7}\approx52.28^\circ$C.
+\emph{Refrigerator, $t\ge10$.} The equation is $T'=-0.07(T-4)$ with $T(10)=52.28$; by Theorem~\ref{thm:model}(c) with $t_0=10$, $T=4+(T(10)-4)e^{-0.07(t-10)}=4+\left(16+65e^{-0.7}\right)e^{-0.07(t-10)}\approx4+48.28\,e^{-0.07(t-10)}$.
+%@ e8-a | RND(20+65*exp(-Q(7,10)),2) == Q(5228,100) and RND(16+65*exp(-Q(7,10)),2) == Q(4828,100) and simplify((4+(16+65*exp(-Q(7,10)))*exp(-Q(7,100)*(t-10))).subs(t,10) - (20+65*exp(-Q(7,10)))) == 0 | $T=4+(T(10)-4)e^{-0.07(t-10)}=4+\left(16+65e^{-0.7}\right)e^{-0.07(t-10)}\approx4+48.28\,e^{-0.07(t-10)}$.
+The temperature does not jump at $t=10$ (both formulas give $52.28$), but the slope does: just before, $T'=-0.07(52.28-20)\approx-2.26$ degrees per minute, just after, $T'=-0.07(52.28-4)\approx-3.38$. The graph has a corner, because the right side of the equation jumps. For $T=10$: $4+48.28e^{-0.07s}=10$ with $s=t-10$ gives $e^{-0.07s}=\frac6{48.28}$, $s=\frac{\ln(48.28/6)}{0.07}\approx29.79$, so $t\approx39.79$ minutes.
+%@ e8-b | RND(-Q(7,100)*(20+65*exp(-Q(7,10))-20),2) == -Q(226,100) and RND(-Q(7,100)*(20+65*exp(-Q(7,10))-4),2) == -Q(338,100) and RND(log((16+65*exp(-Q(7,10)))/6)/Q(7,100),2) == Q(2979,100) and RND(10+log((16+65*exp(-Q(7,10)))/6)/Q(7,100),2) == Q(3979,100) | so $t\approx39.79$ minutes.
+\begin{center}
+\begin{tikzpicture}[x=0.16cm,y=0.045cm]
+  \begin{scope}
+    \clip (0,0) rectangle (46,90);
+    \draw[dashed,black!70] (0,20) -- (10,20);
+    \draw[dashed,black!70] (10,4) -- (46,4);
+    \draw[dotted,gray] (10,0) -- (10,90);
+    \draw[very thick,blue!70!black,domain=0:10,samples=30,variable=\s] plot ({\s},{20+65*exp(-0.07*\s)});
+    \draw[very thick,red!70!black,domain=10:46,samples=50,variable=\s] plot ({\s},{4+48.278*exp(-0.07*(\s-10))});
+  \end{scope}
+  \draw[->] (0,0) -- (47,0) node[right] {$t$ (min)};
+  \draw[->] (0,0) -- (0,94) node[above] {$T$ ($^\circ$C)};
+  \fill (0,85) circle (1.6pt) node[right,font=\small] {$(0,85)$};
+%@ g-e8-a | 20+65*exp(0) == 85 | \fill (0,85) circle (1.6pt) node[right,font=\small] {$(0,85)$};
+  \fill (10,52.28) circle (1.6pt) node[above right,font=\small] {$(10,52.3)$};
+%@ g-e8-b | abs((20+65*exp(-Q(7,10))).evalf(30)-Q(5228,100)) < Q(1,100) | \fill (10,52.28) circle (1.6pt) node[above right,font=\small] {$(10,52.3)$};
+  \fill (39.79,10) circle (1.6pt) node[above right,font=\small] {$(39.8,10)$};
+%@ g-e8-c | abs((10+log((16+65*exp(-Q(7,10)))/6)/Q(7,100)).evalf(30)-Q(3979,100)) < Q(1,100) and simplify(4+(16+65*exp(-Q(7,10)))*exp(-log((16+65*exp(-Q(7,10)))/6)) - 10) == 0 | \fill (39.79,10) circle (1.6pt) node[above right,font=\small] {$(39.8,10)$};
+  \node[font=\small,anchor=south west] at (1,21) {kitchen $20$};
+  \node[font=\small,anchor=south west] at (28,5) {refrigerator $4$};
+\end{tikzpicture}
+\par\small\emph{Figure.} The tea cools toward $20^\circ$C for $10$ minutes (blue), then toward $4^\circ$C (red). The curve is continuous, with a corner at $t=10$; the dashed lines are the two ambient temperatures.
+\end{center}
+\end{exmp}
+
+% ---------------------------------------------------------------------
+\subsection*{The general first-order linear equation}
+
+Now let the coefficients depend on $t$: $y'+a(t)\,y=f(t)$. Examples are $y'+\frac1ty=3$ and $y'+\frac{2t}{t^2+1}y=t$. The equation $y'=ky+b$ was separable. This one, in general, is \emph{not}.
+
+\begin{thm}{A test for non-separability}{nonsep}
+Let $F(t,y)=g(t)\,h(y)$ for all $(t,y)$ in a rectangle, as in Definition~\ref{9.3-def:sepdef}. Then for all points $(t,y)$ and $(t_0,y_0)$ of the rectangle,
+\[
+F(t,y)\,F(t_0,y_0)=F(t,y_0)\,F(t_0,y).
+\]
+Consequently, if this identity fails at one choice of the four values, $y'=F(t,y)$ is not separable. In particular $y'=t-y$ (that is, $y'+y=t$) and $y'=3-\dfrac yt$ (that is, $y'+\dfrac1ty=3$, on $t>0$) are not separable.
+\end{thm}
+\begin{proof}
+Both sides equal $g(t)h(y)g(t_0)h(y_0)$: the left side is $\bigl(g(t)h(y)\bigr)\bigl(g(t_0)h(y_0)\bigr)$ and the right side is $\bigl(g(t)h(y_0)\bigr)\bigl(g(t_0)h(y)\bigr)$.
+For $F(t,y)=t-y$ take $(t,y)=(1,1)$ and $(t_0,y_0)=(0,0)$: the left side is $F(1,1)F(0,0)=0\cdot0=0$ and the right side is $F(1,0)F(0,1)=1\cdot(-1)=-1$. They differ, so $F$ is not a product $g(t)h(y)$.
+For $F(t,y)=3-\frac yt$ take $(t,y)=(2,2)$ and $(t_0,y_0)=(1,0)$: the left side is $F(2,2)F(1,0)=(3-1)\cdot3=6$ and the right side is $F(2,0)F(1,2)=3\cdot(3-2)=3$.
+%@ ns-thm | (1-1)*(0-0) == 0 and (1-0)*(0-1) == -1 and (3-Q(2,2))*(3-0) == 6 and (3-0)*(3-Q(2,1)) == 3 | the right side is $F(2,0)F(1,2)=3\cdot(3-2)=3$.
+\end{proof}
+
+(The equation with $f=0$, $y'=-a(t)y$, \emph{is} separable, and so is $y'=ky+b$ with constants. The point is that $y'+a(t)y=f(t)$ with a non-constant $a$ and $f\ne0$ usually is not, so separation of variables is not available and we need another idea.) The idea is the product trick of Section~9.3 (Example~\ref{9.3-ex:b13}), now with a multiplier $\mu(t)$ chosen so that the left side becomes one derivative. We want $\mu\,(y'+ay)=(\mu y)'=\mu y'+\mu'y$, which holds for every $y$ if and only if $\mu'=a\mu$. The function $\mu=e^{A}$ with $A'=a$ does it, because $\mu'=e^{A}A'=a\mu$.
+
+\begin{thm}{The integrating factor}{ifactor}
+Let $a$ and $f$ be continuous on an interval $I$, let $t_0\in I$, and put
+\[
+A(t)=\int_{t_0}^ta(s)\,ds,\qquad \mu(t)=e^{A(t)}\qquad(t\in I).
+\]
+\begin{enumerate}[label=(\alph*),nosep]
+  \item $\mu>0$, $\mu'=a\mu$, and for every differentiable $y$ on $I$: $\mu\,(y'+ay)=(\mu y)'$.
+  \item For every constant $C$ the function
+  \[
+  y(t)=\frac{1}{\mu(t)}\left(C+\int_{t_0}^t\mu(s)f(s)\,ds\right)
+  \]
+  is a solution of $y'+a(t)y=f(t)$ on all of $I$.
+  \item Every solution on an interval $I_0\subset I$ is of this form on $I_0$, for one value of $C$.
+  \item For every $y_0$ the initial value problem $y'+ay=f$, $y(t_0)=y_0$ has exactly one solution on $I$, namely the function in (b) with $C=y_0$. In particular a solution never ends inside $I$: it can fail to exist only at a point where $a$ or $f$ fails to be continuous.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(a) $a$ is continuous, so by the Fundamental Theorem of Calculus $A$ is differentiable with $A'=a$, and by the Chain Rule $\mu'=e^{A}A'=a\mu$; $\mu=e^{A}>0$. By the Product Rule $(\mu y)'=\mu'y+\mu y'=\mu(ay+y')$.
+(b) The function $\mu f$ is continuous, so $F(t)=\int_{t_0}^t\mu f\,ds$ has $F'=\mu f$. Then $y=\frac{C+F}{\mu}$, and $\mu y=C+F$ has derivative $\mu f$. By (a), $\mu(y'+ay)=(\mu y)'=\mu f$, and since $\mu>0$ we may divide: $y'+ay=f$.
+(c) Let $y$ be a solution on $I_0$ and put $w=\mu y-F$. By (a), $w'=\mu(y'+ay)-\mu f=\mu f-\mu f=0$ on $I_0$, so $w$ is constant on $I_0$, say $w=C$ (Theorem~\ref{9.1-thm:anti}). Then $\mu y=C+F$, which is the formula.
+(d) Since $A(t_0)=0$ and $F(t_0)=0$, we have $\mu(t_0)=1$ and the formula gives $y(t_0)=C$, so $C=y_0$ is forced, and by (b) and (c) the resulting function is a solution and the only one, on every interval in $I$ containing $t_0$.
+%@ if-thm | simplify(diff(exp(Function('A')(t))*Function('y')(t),t) - exp(Function('A')(t))*(diff(Function('y')(t),t)+diff(Function('A')(t),t)*Function('y')(t))) == 0 and ANT(-b*exp(-a*x)/a, b*exp(-a*x), [Q(1,2),Q(3,1)]) == 0 and simplify(c*exp(a*t) + exp(a*t)*(b/a)*(1-exp(-a*t)) - ((c+b/a)*exp(a*t)-b/a)) == 0 | and the only one, on every interval in $I$ containing $t_0$.
+\end{proof}
+
+Three remarks. First, the formula is the general solution in the sense of Section~9.1: it is a particular solution (take $C=0$) plus a multiple $Ce^{-A(t)}$ of the solution of $y'+ay=0$, exactly the structure of Theorem~\ref{9.1-thm:lin}(c) and (d). Second, the product trick of Example~\ref{9.3-ex:b13} and the proof of Theorem~\ref{thm:model} are the special case $a=-k$ constant, where $\mu=e^{-kt}$: with $f=b$ the formula reads $y=e^{kt}\left(y_0+\int_0^t be^{-ks}\,ds\right)=y_0e^{kt}+\frac bk\left(e^{kt}-1\right)=\left(y_0+\frac bk\right)e^{kt}-\frac bk$, the solution of Theorem~\ref{thm:model}. Third, any antiderivative of $a$ will do in practice, because replacing $A$ by $A+\text{constant}$ multiplies $\mu$ by a positive constant, which cancels from both sides of $(\mu y)'=\mu f$.
+
+\begin{proc}{Solving $y'+a(t)y=f(t)$}{ifproc}
+\begin{enumerate}[nosep]
+  \item Write the equation with $y'$ alone (divide by the coefficient of $y'$). Read off $a$ and $f$, and find the open intervals on which both are continuous. The initial time $t_0$ picks the interval $I$.
+  \item Find an antiderivative $A$ of $a$ on $I$ and put $\mu=e^{A}$ (no constant is needed).
+  \item Multiply the equation by $\mu$: the left side is $(\mu y)'$ by Theorem~\ref{thm:ifactor}(a), so $(\mu y)'=\mu f$.
+  \item Integrate: $\mu y=\int\mu f\,dt+C$.
+  \item Divide by $\mu$ to get $y$ and use $y(t_0)=y_0$ to find $C$.
+  \item The domain is $I$ (Theorem~\ref{thm:ifactor}(d)).
+  \item Check by substituting into the equation and the initial condition.
+\end{enumerate}
+\end{proc}
+
+\begin{kc}{An integrating factor}{kcif}
+For $y'+\dfrac3ty=t$ on $t>0$ find $\mu$, and find the general solution.
+\end{kc}
+
+\begin{exmp}{A variable coefficient and a restricted domain: $ty'+y=3t$, $y(2)=5$}{e9}
+Solve the initial value problem and find its domain. What changes if the condition is $y(-2)=-5$, or $y(0)=1$?
+
+\textbf{Solution.} \emph{Step 1.} Dividing by $t$ (allowed for $t\ne0$) gives $y'+\frac1ty=3$, so $a(t)=\frac1t$ and $f(t)=3$. Both are continuous on $(-\infty,0)$ and on $(0,\infty)$ but not at $0$. Since $t_0=2$, the interval is $I=(0,\infty)$. \emph{Step 2.} $A=\ln t$ is an antiderivative of $\frac1t$ on $I$, so $\mu=e^{\ln t}=t$. \emph{Step 3.} Multiply by $t$: $ty'+y=3t$, which is the left side $(ty)'$: $(ty)'=3t$. (We got the original equation back. The integrating factor is what makes the left side a derivative.) \emph{Step 4.} Integrate: $ty=\frac32t^2+C$. \emph{Step 5.} Divide by $t$: $y=\frac32t+\frac Ct$. From $y(2)=5$: $3+\frac C2=5$, so $C=4$ and $y=\frac32t+\frac4t$. \emph{Check.} $y'=\frac32-\frac4{t^2}$, so $y'+\frac yt=\frac32-\frac4{t^2}+\frac32+\frac4{t^2}=3$, and $y(2)=3+2=5$.
+%@ e9-a | simplify(diff(Q(3,2)*t+4/t,t) + (Q(3,2)*t+4/t)/t - 3) == 0 and Q(3,2)*2+Q(4,2) == 5 and simplify(diff(t*(Q(3,2)*t+4/t),t) - 3*t) == 0 | and $y(2)=3+2=5$.
+\emph{Step 6, the domain.} It is $(0,\infty)$. As $t\to0^+$, $y=\frac32t+\frac4t\to+\infty$, so the solution cannot be continued to the left, even though the formula makes sense for $t<0$.
+For $y(-2)=-5$ the interval is $(-\infty,0)$ and $-3-\frac C2=-5$ gives $C=4$ again: the same formula, but now a different solution, on $(-\infty,0)$, where $y\to-\infty$ as $t\to0^-$. The two pieces do not join. For $y(0)=1$ there is \emph{no} solution: every solution on an interval around $0$ would satisfy $ty'+y=3t$, and at $t=0$ this says $y(0)=0$. And $y(0)=0$ is attained only by $y=\frac32t$ ($C=0$), which solves $ty'+y=3t$ on all of $\mathbb{R}$. At a point where the coefficient $a$ is not continuous, Theorem~\ref{thm:ifactor} says nothing, and existence or uniqueness can fail.
+%@ e9-b | limit(Q(3,2)*t+4/t,t,0,'+') == oo and limit(Q(3,2)*t+4/t,t,0,'-') == -oo and Q(3,2)*(-2)+4/Integer(-2) == -5 and simplify(t*diff(Q(3,2)*t,t)+Q(3,2)*t - 3*t) == 0 | existence or uniqueness can fail.
+\begin{center}
+\begin{tikzpicture}[x=0.5cm,y=0.2cm]
+  \begin{scope}
+    \clip (-6.3,-14.5) rectangle (6.3,14.5);
+    \draw[very thick,blue!70!black,domain=0.27:6,samples=80,variable=\s] plot ({\s},{1.5*\s+4/\s});
+    \draw[thin,blue!70!black,dashed,domain=-6:-0.27,samples=80,variable=\s] plot ({\s},{1.5*\s+4/\s});
+    \draw[thick,green!50!black,domain=-6:6,samples=2,variable=\s] plot ({\s},{1.5*\s});
+  \end{scope}
+  \draw[->] (-6.4,0) -- (6.5,0) node[right] {$t$};
+  \draw[->] (0,-14.8) -- (0,15.5) node[above] {$y$};
+  \fill (2,5) circle (1.6pt) node[above right,font=\small] {$(2,5)$};
+%@ g-e9-a | Q(3,2)*2+Q(4,2) == 5 | \fill (2,5) circle (1.6pt) node[above right,font=\small] {$(2,5)$};
+  \fill (-2,-5) circle (1.6pt) node[below left,font=\small] {$(-2,-5)$};
+%@ g-e9-b | Q(3,2)*(-2)+4/Integer(-2) == -5 | \fill (-2,-5) circle (1.6pt) node[below left,font=\small] {$(-2,-5)$};
+  \draw[very thick,red!70!black] (0,0) -- (6.2,0);
+  \draw[fill=white,red!70!black] (0,0) circle (2pt);
+  \node[red!70!black,font=\small,anchor=north west] at (2.2,-0.8) {domain $(0,\infty)$};
+  \node[green!50!black,font=\small,anchor=north west] at (4.5,6.0) {$y=\frac32t$};
+\end{tikzpicture}
+\par\small\emph{Figure.} The solution of $ty'+y=3t$ with $y(2)=5$ is $y=\frac32t+\frac4t$ on $(0,\infty)$ (solid blue). The same formula on $(-\infty,0)$ (dashed) is a different solution, the one with $y(-2)=-5$. The line $y=\frac32t$ (green) is the only solution through $t=0$. The domain is marked in red.
+\end{center}
+\end{exmp}
+
+\begin{think}{Linear equations do not blow up inside their interval}{thnoblow}
+By Theorem~\ref{thm:ifactor}(d) a solution of $y'+a(t)y=f(t)$ exists on the whole interval where $a$ and $f$ are continuous, yet the solution $y=\frac32t+\frac4t$ of Example~\ref{ex:e9} becomes infinite at $t=0$. Is there a contradiction? And why can the nonlinear equation $y'=ty^2$ of Example~\ref{9.3-ex:e3} blow up at $t=\sqrt2$ although $t$ and $y^2$ are continuous everywhere?
+\end{think}
+
+\begin{exmp}{A room whose temperature rises: $T'=-0.2\,(T-A(t))$, $A(t)=15+0.5t$}{e10}
+A bowl of soup at $T(0)=60^\circ$C is in a room that warms steadily, $A(t)=15+0.5\,t$ degrees ($t$ in minutes). The cooling constant is $k=0.2$ per minute. Find $T(t)$ and describe what happens for large $t$.
+
+\textbf{Solution.} \emph{Step 1.} $T'=-0.2T+0.2(15+0.5t)$, so $T'+0.2T=3+0.1t$: $a=0.2$ and $f(t)=3+0.1t$ are continuous on $(-\infty,\infty)$, so $I=\mathbb{R}$. \emph{Step 2.} $A_0=0.2t$ is an antiderivative of $a$ (we write $A_0$, since $A$ is the room temperature), so $\mu=e^{0.2t}$. \emph{Step 3.} $\left(e^{0.2t}T\right)'=(3+0.1t)e^{0.2t}$. \emph{Step 4.} Integrate by parts (Theorem~\ref{8.2-thm:parts}) with $u=3+0.1t$, $dv=e^{0.2t}dt$, $du=0.1\,dt$, $v=5e^{0.2t}$:
+\[
+\int(3+0.1t)e^{0.2t}\,dt=5(3+0.1t)e^{0.2t}-\int0.5\,e^{0.2t}\,dt=(15+0.5t)e^{0.2t}-2.5e^{0.2t}=(12.5+0.5t)e^{0.2t}.
+\]
+%@ e10-a | ANT((Q(25,2)+Q(1,2)*x)*exp(Q(1,5)*x), (3+Q(1,10)*x)*exp(Q(1,5)*x), [Q(0),Q(1,2),Q(3,1)]) == 0 and 5*3 == 15 and Q(1,2)*5 == Q(5,2) | =(12.5+0.5t)e^{0.2t}.
+So $e^{0.2t}T=(12.5+0.5t)e^{0.2t}+C$, and \emph{Step 5} gives $T=12.5+0.5t+Ce^{-0.2t}$. From $T(0)=60$: $12.5+C=60$, so $C=47.5$:
+\[
+T(t)=12.5+0.5\,t+47.5\,e^{-0.2t}.
+\]
+Check: $T'=0.5-9.5e^{-0.2t}$, and $-0.2(T-A)=-0.2\left(12.5+0.5t+47.5e^{-0.2t}-15-0.5t\right)=-0.2\left(-2.5+47.5e^{-0.2t}\right)=0.5-9.5e^{-0.2t}$.
+%@ e10-b | simplify(diff(Q(25,2)+Q(1,2)*t+Q(95,2)*exp(-Q(1,5)*t),t) - (-Q(1,5)*((Q(25,2)+Q(1,2)*t+Q(95,2)*exp(-Q(1,5)*t)) - (15+Q(1,2)*t)))) == 0 and Q(25,2)+Q(95,2) == 60 | =0.5-9.5e^{-0.2t}$.
+\emph{Behavior.} The term $47.5e^{-0.2t}$ dies out, and $T$ approaches the line $12.5+0.5t$, which is $2.5$ degrees \emph{below} the room temperature $15+0.5t$ at every time. The soup follows the warming room with a constant lag $\frac{0.5}{0.2}=2.5$ degrees (the slope of the ramp divided by $k$): it can never catch up, because the room keeps moving. (For a constant room, the slope is $0$ and the lag is $0$, as in the constant-ambient formula.) The values $T(10)\approx23.93$, $T(20)\approx23.37$ and $T(40)\approx32.52$ compare with the room temperatures $20$, $25$ and $35$.
+%@ e10-c | RND(Q(25,2)+5+Q(95,2)*exp(-2),2) == Q(2393,100) and RND(Q(25,2)+10+Q(95,2)*exp(-4),2) == Q(2337,100) and RND(Q(25,2)+20+Q(95,2)*exp(-8),2) == Q(3252,100) and Q(1,2)/Q(1,5) == Q(5,2) and 15+Q(1,2)*10 == 20 and 15+Q(1,2)*20 == 25 and 15+Q(1,2)*40 == 35 | compare with the room temperatures $20$, $25$ and $35$.
+\end{exmp}
+
+% ---------------------------------------------------------------------
+\subsection*{Domains and initial value problems}
+
+We collect what the section says about where a solution lives.
+\begin{itemize}[nosep]
+  \item \emph{Constant coefficients, $y'=ky+b$.} The solution is defined for all real $t$ (Theorem~\ref{thm:model}(c)). A model may cut it off earlier, as the loan stops at $T$ (Theorem~\ref{thm:zero}).
+  \item \emph{Variable coefficients, $y'+a(t)y=f(t)$.} The solution is defined on the largest interval containing $t_0$ on which $a$ and $f$ are continuous (Theorem~\ref{thm:ifactor}(d)); in Example~\ref{ex:e9} this is $(0,\infty)$. At an endpoint where $a$ or $f$ is not continuous the solution may blow up, or it may happen to continue (the line $y=\frac32t$ in Example~\ref{ex:e9}).
+  \item \emph{Nonlinear equations}, by contrast, can blow up inside an interval where the right side is as smooth as we like (Section~9.3). Linearity is what rules this out: the rate of growth of a solution is at most proportional to its size.
+\end{itemize}
+The next list says where each tool of this chapter applies. Separation of variables (Section~9.3) solves $y'=g(t)h(y)$, which includes $y'=ky+b$ and $y'+a(t)y=0$ but not $y'+a(t)y=f(t)$ in general. The integrating factor solves every $y'+a(t)y=f(t)$ with $a$ and $f$ continuous, and nothing else. Euler's method (Section~9.2) approximates the solution of every equation, but cannot give a formula.
+
+\subsection*{Looking ahead}
+The equation $y'=ky+b$ is the first one of a family. The stirred-tank mixing problems of Section~9.5 are of exactly this form: the rate of change of the amount of salt in a tank is an inflow minus an outflow proportional to the amount, so the stable equilibrium is the concentration of the incoming brine times the volume, and the time scale is the volume divided by the flow rate. Modeling there will use the language of this section: what are $k$ and $b$, what is the equilibrium, is it stable, how long does it take to get there. In later courses on differential equations the same ideas return in two ways. \emph{Higher-order linear equations with constant coefficients}, such as $y''+py'+qy=0$ with constant $p$ and $q$, are solved by exponentials $e^{rt}$ in exactly the way $e^{kt}$ solved $y'=ky$, and the superposition principle of Theorem~\ref{9.1-thm:lin} is the central tool. \emph{Systems of equations}, like the predator--prey models, are written $\mathbf{y}'=A\mathbf{y}+\mathbf{b}$ with a matrix $A$; the equilibrium is $-A^{-1}\mathbf{b}$, and its stability is decided by the eigenvalues of $A$, which play the role of the number $k$ here. A formula for the solution of $y'+a(t)y=f(t)$ is also the starting point for ``variation of parameters'' for higher-order equations, and for the Laplace transform.
+
+% ---------------------------------------------------------------------
+\subsection*{Example bank}
+
+\begin{remark}[What's in this bank]
+Fourteen examples, easiest to hardest within each group; every one is solved in full, with the reason for each step.
+\begin{itemize}[nosep]
+  \item \textbf{Group 1, solving $y'=ky+b$:} an initial value problem with $k<0$; finding $k$ and $b$ from data.
+  \item \textbf{Group 2, equilibrium and stability:} the time to come within a tolerance of a stable equilibrium; which starting values stay positive near an unstable one.
+  \item \textbf{Group 3, loans and harvesting:} payoff time, interest and the payment needed to finish by a deadline; the threshold harvest rate and the collapse time.
+  \item \textbf{Group 4, drugs and cooling:} choosing an infusion rate and a loading dose; finding the room temperature from three readings.
+  \item \textbf{Group 5, the integrating factor:} $a(t)=\frac{2t}{t^2+1}$ with a solution defined for all $t$; $a(t)=\frac1t$ with a logarithm and integration by parts.
+  \item \textbf{Group 6, domains and reduction to a linear equation:} an initial value problem on the left of a singular point; a Bernoulli equation made linear by $v=1/y$, with blow-up.
+  \item \textbf{Group 7, proofs:} two solutions of $y'=ky+b$ differ by a multiple of $e^{kt}$; superposition and the ramp formula.
+\end{itemize}
+\end{remark}
+
+\subsection*{Group 1: Solving $y'=ky+b$}
+
+\begin{exmp}{A decay toward an equilibrium: $y'=-6y+15$, $y(0)=-2$}{b1}
+Solve the initial value problem, find the domain and say what happens as $t\to\infty$.
+
+\textbf{Solution.} Here $k=-6$ and $b=15$, so $y^*=-\frac bk=\frac{15}{6}=\frac52$. Factor: $-6y+15=-6\left(y-\frac52\right)$, so $y'=-6\left(y-\frac52\right)$ and $y=\frac52$ is an equilibrium. For $y\ne\frac52$ separate the variables: $\dfrac{dy}{y-\frac52}=-6\,dt$. Integrate both sides (substitution $u=y-\frac52$ on the left): $\ln\left\lvert y-\tfrac52\right\rvert=-6t+c$. Exponentiate: $y-\frac52=Ce^{-6t}$ with $C=\pm e^c$; $C=0$ is the equilibrium that the division removed (this agrees with Theorem~\ref{thm:model}). Hence $y=\frac52+Ce^{-6t}$. From $y(0)=-2$: $\frac52+C=-2$, so $C=-\frac92$ and
+\[
+y(t)=\frac52-\frac92e^{-6t},\qquad t\in(-\infty,\infty).
+\]
+Since $k<0$ the equilibrium is stable (Theorem~\ref{thm:stab}(a)): $y\to\frac52$ from below, because $y_0=-2<\frac52$. Check: $y'=27e^{-6t}$ and $-6y+15=-15+27e^{-6t}+15=27e^{-6t}$; $y(0)=\frac52-\frac92=-2$.
+%@ b1 | simplify(diff(Q(5,2)-Q(9,2)*exp(-6*t),t) - (-6*(Q(5,2)-Q(9,2)*exp(-6*t))+15)) == 0 and Q(15,6) == Q(5,2) and Q(5,2)-Q(9,2) == -2 | and $-6y+15=-15+27e^{-6t}+15=27e^{-6t}$; $y(0)=\frac52-\frac92=-2$.
+\end{exmp}
+
+\begin{exmp}{Finding $k$ and $b$ from data}{b2}
+A solution of $y'=ky+b$ has $y(0)=10$, $y(1)=7$, and $y(t)\to4$ as $t\to\infty$. Find $k$, $b$ and $y(t)$.
+
+\textbf{Solution.} By Theorem~\ref{thm:model}, $y=y^*+(y_0-y^*)e^{kt}$. If $k>0$ this is unbounded unless $y_0=y^*$, and then it is constant, which $y(0)\ne y(1)$ excludes; so a finite limit forces $k<0$, and then the limit is the equilibrium $y^*=4$. Hence and $y=4+(10-4)e^{kt}=4+6e^{kt}$. Use $y(1)=7$: $4+6e^{k}=7$, so $e^{k}=\frac12$ and $k=-\ln2\approx-0.693$. The equilibrium is $-\frac bk=4$, so $b=-4k=4\ln2\approx2.773$. The solution is $y=4+6\,e^{-t\ln2}=4+6\cdot2^{-t}$. Check: $y'=-6\ln2\cdot2^{-t}$ and $ky+b=-\ln2\left(4+6\cdot2^{-t}\right)+4\ln2=-6\ln2\cdot2^{-t}$; $y(0)=10$, $y(1)=4+3=7$.
+%@ b2 | simplify(4+6*exp(-log(2)*1) - 7) == 0 and 4+6*exp(0) == 10 and simplify(diff(4+6*exp(-log(2)*t),t) - (-log(2)*(4+6*exp(-log(2)*t))+4*log(2))) == 0 and RND(4*log(2),3) == Q(2773,1000) | $y(0)=10$, $y(1)=4+3=7$.
+\end{exmp}
+
+\subsection*{Group 2: Equilibrium and stability}
+
+\begin{exmp}{Time to come close to equilibrium: $y'=5-2y$, $y(0)=0$}{b3}
+Find the equilibrium and decide its stability, solve the problem, and find the time after which $y$ stays within $0.05$ of the equilibrium.
+
+\textbf{Solution.} $y'=-2y+5=-2\left(y-\frac52\right)$: $k=-2$, $b=5$, $y^*=\frac52$; since $k<0$ it is stable. Separate for $y\ne\frac52$: $\dfrac{dy}{y-\frac52}=-2\,dt$; integrate: $\ln\left\lvert y-\tfrac52\right\rvert=-2t+c$, so $y-\frac52=Ce^{-2t}$. $y(0)=0$ gives $C=-\frac52$: $y=\frac52-\frac52e^{-2t}$. Check: $y'=5e^{-2t}$ and $5-2y=5-5+5e^{-2t}$. The gap is $\left\lvert y-\frac52\right\rvert=\frac52e^{-2t}$, and it is decreasing, so $y$ stays within $0.05$ from the time at which $\frac52e^{-2t}=0.05$, that is $e^{-2t}=\frac1{50}$, $t=\frac{\ln50}2\approx1.956$ (Theorem~\ref{thm:stab}(a) with $q=\frac{0.05}{2.5}=\frac1{50}$).
+%@ b3 | simplify(diff(Q(5,2)-Q(5,2)*exp(-2*t),t) - (5-2*(Q(5,2)-Q(5,2)*exp(-2*t)))) == 0 and simplify(Q(5,2)*exp(-2*(log(50)/2)) - Q(1,20)) == 0 and RND(log(50)/2,3) == Q(1956,1000) | (Theorem~\ref{thm:stab}(a) with $q=\frac{0.05}{2.5}=\frac1{50}$).
+\end{exmp}
+
+\begin{exmp}{Which solutions stay positive? $y'=2y-6$}{b4}
+For which initial values $y(0)=y_0$ is $y(t)>0$ for all $t\ge0$? For $y_0=2$, when does the solution reach $0$?
+
+\textbf{Solution.} $k=2$, $b=-6$, $y^*=3$, and since $k>0$ the equilibrium is unstable: $y=3+(y_0-3)e^{2t}$. If $y_0>3$ the gap is positive and grows, so $y>3>0$ for all $t$. If $y_0=3$, $y=3$. If $y_0<3$ the gap $(y_0-3)e^{2t}$ is negative and tends to $-\infty$, so $y\to-\infty$ and eventually $y<0$ (it passes through $0$). So the solution stays positive for all $t\ge0$ exactly when $y_0\ge3$: the equilibrium is the dividing value. For $y_0=2$: $y=3-e^{2t}$, which is $0$ when $e^{2t}=3$, $t=\frac{\ln3}2\approx0.549$. This agrees with Theorem~\ref{thm:zero}(c) with $k=2$, $c=6$: $T=\frac12\ln\frac{6}{6-2\cdot2}=\frac12\ln3$.
+%@ b4 | simplify(3-exp(2*(log(3)/2))) == 0 and RND(log(3)/2,3) == Q(549,1000) and simplify(diff(3-exp(2*t),t) - (2*(3-exp(2*t))-6)) == 0 and Q(6,6-2*2) == 3 | $T=\frac12\ln\frac{6}{6-2\cdot2}=\frac12\ln3$.
+\end{exmp}
+
+\subsection*{Group 3: Loans and harvesting}
+
+\begin{exmp}{A car loan: $B'=0.005B-400$, $B(0)=18000$}{b5}
+(a) When is the loan paid off, and how much interest is paid? (b) What constant payment pays it off in exactly $36$ months?
+
+\textbf{Solution.} (a) $k=0.005$, $c=400$, and $ky_0=0.005\cdot18000=90<400$, so the loan is paid off (Theorem~\ref{thm:zero}(c)). $y^*=\frac{400}{0.005}=80000$ and $B=(18000-80000)e^{0.005t}+80000=80000-62000e^{0.005t}$. Setting $B(T)=0$: $e^{0.005T}=\frac{80000}{62000}=\frac{40}{31}$, so $T=200\ln\frac{40}{31}\approx50.98$ months. The total paid is $400T\approx20{,}391.38$, so the interest is $400T-18000\approx2{,}391.38$ dollars (net change, as in Example~\ref{ex:e3}).
+(b) For a payment $P$, Theorem~\ref{thm:zero} gives $e^{rT}=\frac{P}{P-rB_0}$. Solve for $P$: $e^{rT}(P-rB_0)=P$, so $P\left(e^{rT}-1\right)=rB_0e^{rT}$ and $P=\dfrac{rB_0\,e^{rT}}{e^{rT}-1}$. With $r=0.005$, $B_0=18000$, $T=36$: $rB_0=90$, $e^{0.18}\approx1.19722$, so $P=\dfrac{90\cdot1.19722}{0.19722}\approx546.35$ dollars. The total interest is then $36P-18000\approx1{,}668.57$: paying about $146$ dollars more per month saves about $723$ dollars of interest.
+%@ b5 | 80000-62000-18000 == 0 and simplify(80000-62000*exp(Q(5,1000)*(200*log(Q(40,31))))) == 0 and RND(200*log(Q(40,31)),2) == Q(5098,100) and RND(400*200*log(Q(40,31)),2) == Q(2039138,100) and RND(400*200*log(Q(40,31))-18000,2) == Q(239138,100) and RND(90*exp(Q(18,100))/(exp(Q(18,100))-1),2) == Q(54635,100) and RND(36*(90*exp(Q(18,100))/(exp(Q(18,100))-1))-18000,2) == Q(166857,100) | paying about $146$ dollars more per month saves about $723$ dollars of interest.
+\end{exmp}
+
+\begin{exmp}{Harvesting 20\% over the threshold: $p'=0.04p-H$, $p(0)=2500$}{b6}
+Find the threshold harvest rate. If $H$ is $20\%$ above it, when does the stock collapse?
+
+\textbf{Solution.} The threshold is $H^*=rp_0=0.04\cdot2500=100$ fish per year (Theorem~\ref{thm:zero}: for $H\le100$ the stock never collapses). Twenty percent above is $H=120$. Then $y^*=\frac{120}{0.04}=3000>2500$, so we are in case (c), and $p=(2500-3000)e^{0.04t}+3000=3000-500e^{0.04t}$. $p=0$ when $e^{0.04T}=6$, so $T=25\ln6\approx44.79$ years. A $20\%$ increase of the harvest turns a stock that lasts forever into one that lasts only about $45$ years. Check with the formula: $T=\frac1{0.04}\ln\frac{120}{120-0.04\cdot2500}=25\ln\frac{120}{20}=25\ln6$.
+%@ b6 | Q(4,100)*2500 == 100 and Q(12,10)*100 == 120 and Q(120,1)/Q(4,100) == 3000 and simplify(3000-500*exp(Q(4,100)*(25*log(6))) ) == 0 and Q(120,120-Q(4,100)*2500) == 6 and RND(25*log(6),2) == Q(4479,100) | $T=\frac1{0.04}\ln\frac{120}{120-0.04\cdot2500}=25\ln\frac{120}{20}=25\ln6$.
+\end{exmp}
+
+\subsection*{Group 4: Drugs and cooling}
+
+\begin{exmp}{Choosing an infusion rate and a loading dose}{b7}
+A drug is eliminated at the rate $0.2\,y$ per hour. (a) What infusion rate $b$ gives the steady state $15$ mg? (b) Starting from $y(0)=0$, when are $80\%$ and $90\%$ of the steady state reached? (c) What initial (loading) dose avoids the waiting?
+
+\textbf{Solution.} (a) The equation is $y'=-0.2y+b$, with steady state $y^*=\frac b{0.2}$. We need $\frac b{0.2}=15$, so $b=0.2\cdot15=3$ mg per hour. (b) $y=15\left(1-e^{-0.2t}\right)$. For $80\%$ the gap is $20\%$ of its initial size, $q=\frac15$, so $t=\frac{\ln5}{0.2}\approx8.05$ hours; for $90\%$, $q=\frac1{10}$ and $t=\frac{\ln10}{0.2}\approx11.51$ hours. (c) A loading dose $y(0)=15=y^*$ makes $y=15$ for all $t$ (the equilibrium solution, Theorem~\ref{thm:model}(d)): the target level is reached at once and the infusion only replaces what is eliminated, $0.2\cdot15=3$ mg per hour. Check: for $y=15\left(1-e^{-0.2t}\right)$, $y'=3e^{-0.2t}$ and $-0.2y+3=-3+3e^{-0.2t}+3$.
+%@ b7 | Q(2,10)*15 == 3 and RND(log(5)/Q(1,5),2) == Q(805,100) and RND(log(10)/Q(1,5),2) == Q(1151,100) and simplify(15*(1-exp(-Q(1,5)*(log(5)/Q(1,5)))) - 12) == 0 and simplify(diff(15*(1-exp(-Q(1,5)*t)),t) - (-Q(1,5)*(15*(1-exp(-Q(1,5)*t)))+3)) == 0 | and $-0.2y+3=-3+3e^{-0.2t}+3$.
+\end{exmp}
+
+\begin{exmp}{The unknown room temperature: three readings}{b8}
+An object is measured at $80^\circ$C at $t=0$, $50^\circ$C at $t=10$ minutes and $35^\circ$C at $t=20$ minutes. Assuming Newton's law, find the room temperature $A$, the cooling constant, and the time at which the object reaches $25^\circ$C.
+
+\textbf{Solution.} By Newton's law $T-A=(80-A)e^{-kt}$. Put $\rho=e^{-10k}$. Then $T(10)-A=(80-A)\rho$ and $T(20)-A=(80-A)\rho^2$, so $(T(10)-A)^2=(80-A)\,(T(20)-A)$, that is $(50-A)^2=(80-A)(35-A)$. Expand: $2500-100A+A^2=2800-115A+A^2$, so $15A=300$ and $A=20$. Then $\rho=\frac{50-20}{80-20}=\frac12$, so $e^{-10k}=\frac12$ and $k=\frac{\ln2}{10}\approx0.0693$ per minute, and $T=20+60\cdot2^{-t/10}$. Check: $T(20)=20+\frac{60}4=35$. For $T=25$: $60\cdot2^{-t/10}=5$, $2^{t/10}=12$, $t=\frac{10\ln12}{\ln2}\approx35.85$ minutes.
+%@ b8 | (50-20)**2 == (80-20)*(35-20) and 2500-100*20 == 2800-115*20 and 20+60*Q(1,4) == 35 and simplify(20+60*exp(-log(2)*(10*log(12)/log(2))/10) - 25) == 0 and RND(10*log(12)/log(2),2) == Q(3585,100) | For $T=25$: $60\cdot2^{-t/10}=5$, $2^{t/10}=12$, $t=\frac{10\ln12}{\ln2}\approx35.85$ minutes.
+\end{exmp}
+
+\subsection*{Group 5: The integrating factor}
+
+\begin{exmp}{A coefficient that never vanishes: $y'+\dfrac{2t}{t^2+1}y=t$, $y(0)=1$}{b9}
+Solve the initial value problem and find its domain.
+
+\textbf{Solution.} $a(t)=\frac{2t}{t^2+1}$ and $f(t)=t$ are continuous for all $t$ (the denominator is at least $1$), so $I=\mathbb{R}$. An antiderivative of $a$ is $\ln(t^2+1)$ (substitution $u=t^2+1$), so $\mu=e^{\ln(t^2+1)}=t^2+1$. Multiply: $\left((t^2+1)y\right)'=t(t^2+1)=t^3+t$. Integrate: $(t^2+1)y=\frac{t^4}4+\frac{t^2}2+C$. From $y(0)=1$: $C=1$. Divide, and use $\frac{t^4}4+\frac{t^2}2+1=\frac{(t^2+1)^2}4+\frac34$:
+\[
+y=\frac{t^2+1}4+\frac{3}{4(t^2+1)},\qquad t\in(-\infty,\infty).
+\]
+Check: $y'=\frac t2-\frac{3t}{2(t^2+1)^2}$ and $\frac{2t}{t^2+1}y=\frac t2+\frac{3t}{2(t^2+1)^2}$, so $y'+\frac{2t}{t^2+1}y=t$; and $y(0)=\frac14+\frac34=1$.
+%@ b9 | simplify(diff((t**2+1)/4+3/(4*(t**2+1)),t) + 2*t/(t**2+1)*((t**2+1)/4+3/(4*(t**2+1))) - t) == 0 and Q(1,4)+Q(3,4)/(0**2+1) == 1 and simplify(expand((t**2+1)**2/4+Q(3,4)) - (t**4/4+t**2/2+1)) == 0 | so $y'+\frac{2t}{t^2+1}y=t$; and $y(0)=\frac14+\frac34=1$.
+\end{exmp}
+
+\begin{exmp}{A logarithm on the right side: $y'+\dfrac1ty=\ln t$, $y(1)=1$}{b10}
+Solve the initial value problem and find its domain.
+
+\textbf{Solution.} $a=\frac1t$ and $f=\ln t$ are continuous on $(0,\infty)$ only (and $\ln t$ is not even defined for $t\le0$), and $t_0=1$ is in it, so $I=(0,\infty)$. $\mu=e^{\ln t}=t$. Multiply: $(ty)'=t\ln t$. Integrate by parts (Theorem~\ref{8.2-thm:parts}) with $u=\ln t$, $dv=t\,dt$, $du=\frac{dt}t$, $v=\frac{t^2}2$: $\int t\ln t\,dt=\frac{t^2}2\ln t-\int\frac t2\,dt=\frac{t^2}2\ln t-\frac{t^2}4$. So $ty=\frac{t^2}2\ln t-\frac{t^2}4+C$ and $y=\frac t2\ln t-\frac t4+\frac Ct$. From $y(1)=1$: $0-\frac14+C=1$, so $C=\frac54$:
+\[
+y=\frac t2\ln t-\frac t4+\frac5{4t},\qquad t\in(0,\infty).
+\]
+Check: $y'=\frac12\ln t+\frac12-\frac14-\frac5{4t^2}$, and $\frac yt=\frac12\ln t-\frac14+\frac5{4t^2}$; the sum is $\ln t+\frac12-\frac14-\frac14=\ln t$. As $t\to0^+$, $y\to+\infty$ because of the term $\frac5{4t}$.
+%@ b10 | simplify(diff(t*log(t)/2-t/4+Q(5,4)/t,t) + (t*log(t)/2-t/4+Q(5,4)/t)/t - log(t)) == 0 and (1*log(1)/2-Q(1,4)+Q(5,4)) == 1 and ANT(x**2*log(x)/2-x**2/4, x*log(x), [Q(1,2),Q(3,1),Q(5,2)]) == 0 | As $t\to0^+$, $y\to+\infty$ because of the term $\frac5{4t}$.
+\end{exmp}
+
+\subsection*{Group 6: Domains and reduction to a linear equation}
+
+\begin{exmp}{On the left of a singular point: $y'+\dfrac1{t-2}\,y=4$, $y(0)=1$}{b11}
+Solve the initial value problem and find its domain.
+
+\textbf{Solution.} $a=\frac1{t-2}$ is continuous on $(-\infty,2)$ and on $(2,\infty)$; $f=4$ is continuous everywhere. Since $t_0=0<2$, $I=(-\infty,2)$. On $I$ an antiderivative of $\frac1{t-2}$ is $\ln(2-t)$ (the derivative is $\frac{-1}{2-t}=\frac1{t-2}$), so $\mu=2-t>0$ on $I$. Multiply: $\left((2-t)y\right)'=4(2-t)$. Integrate: $(2-t)y=-2(2-t)^2+C$. Divide: $y=-2(2-t)+\frac C{2-t}=2t-4+\frac C{2-t}$. From $y(0)=1$: $-4+\frac C2=1$, so $C=10$ and
+\[
+y=2t-4+\frac{10}{2-t},\qquad t\in(-\infty,2).
+\]
+Check: $y'=2+\frac{10}{(2-t)^2}$ and $\frac y{t-2}=\frac{2(t-2)}{t-2}-\frac{10}{(2-t)^2}=2-\frac{10}{(2-t)^2}$, so $y'+\frac y{t-2}=4$. As $t\to2^-$, $y\to+\infty$, which is why the domain stops at $2$. (The formula also defines a function for $t>2$, but it is a different solution, which does not continue this one.)
+%@ b11 | simplify(diff(2*t-4+10/(2-t),t) + (2*t-4+10/(2-t))/(t-2) - 4) == 0 and (2*0-4+Integer(10)/(2-0)) == 1 and limit(2*t-4+10/(2-t),t,2,'-') == oo and simplify(diff(-2*(2-t)**2,t) - 4*(2-t)) == 0 | (The formula also defines a function for $t>2$, but it is a different solution, which does not continue this one.)
+\end{exmp}
+
+\begin{exmp}{A nonlinear equation made linear: $y'+2y=6y^2$, $y(0)=\frac12$}{b12}
+Solve it by the substitution $v=\frac1y$, and find the domain.
+
+\textbf{Solution.} $y=0$ is an equilibrium solution (as $0+0=0$), and since $h(y)=-2y+6y^2$ is differentiable at $0$, Theorem~\ref{9.3-thm:eq} says no other solution takes the value $0$. So the solution with $y(0)=\frac12$ never vanishes and $v=\frac1y$ is defined. Then $v'=-\frac{y'}{y^2}=-\frac{-2y+6y^2}{y^2}=\frac2y-6=2v-6$ (Chain Rule). This is $v'=2v-6$, with $k=2$, $b=-6$, $v^*=3$ and $v(0)=\frac1{1/2}=2$. By Theorem~\ref{thm:model}(c), $v=(2-3)e^{2t}+3=3-e^{2t}$. So $y=\dfrac1{3-e^{2t}}$. The denominator is $0$ at $e^{2t}=3$, $t=\frac{\ln3}2\approx0.549$, and is positive for $t<\frac{\ln3}2$: the domain is $\left(-\infty,\frac{\ln3}2\right)$ and $y\to+\infty$ as $t\to\frac{\ln3}2^-$ (a blow-up in finite time, which is impossible for a linear equation: the nonlinearity is the term $6y^2$). Check: $y'=\frac{2e^{2t}}{(3-e^{2t})^2}$ and $-2y+6y^2=\frac{-2(3-e^{2t})+6}{(3-e^{2t})^2}=\frac{2e^{2t}}{(3-e^{2t})^2}$; $y(0)=\frac12$.
+%@ b12 | simplify(diff(1/(3-exp(2*t)),t) - (-2/(3-exp(2*t))+6/(3-exp(2*t))**2)) == 0 and 1/(3-exp(0)) == Q(1,2) and simplify(diff(1/Function('y')(t),t) + diff(Function('y')(t),t)/Function('y')(t)**2) == 0 and RND(log(3)/2,3) == Q(549,1000) | $-2y+6y^2=\frac{-2(3-e^{2t})+6}{(3-e^{2t})^2}=\frac{2e^{2t}}{(3-e^{2t})^2}$; $y(0)=\frac12$.
+\end{exmp}
+
+\subsection*{Group 7: Proofs}
+
+\begin{exmp}{Two solutions of $y'=ky+b$ (unwind a definition)}{b13}
+Prove: if $y_1$ and $y_2$ are solutions of $y'=ky+b$ on $\mathbb{R}$ ($k\ne0$), then $y_1(t)-y_2(t)=\left(y_1(0)-y_2(0)\right)e^{kt}$. Deduce that two different solutions never meet, and that for $k<0$ the distance between them halves every $\frac{\ln2}{\lvert k\rvert}$. Check with $k=-\frac12$, $b=1$, $y_1=2+3e^{-t/2}$, $y_2=2-e^{-t/2}$.
+
+\textbf{Plan.} The difference $d=y_1-y_2$ satisfies the equation $d'=kd$, which has no $b$. Then use the product trick.
+\textbf{Proof.} $d'=y_1'-y_2'=(ky_1+b)-(ky_2+b)=kd$. Then $\left(e^{-kt}d\right)'=e^{-kt}(d'-kd)=0$, so $e^{-kt}d$ is constant (Theorem~\ref{9.1-thm:anti}), equal to its value $d(0)$ at $t=0$: $d(t)=d(0)e^{kt}$. If $d(0)\ne0$ then $d(t)\ne0$ for every $t$ (an exponential is never $0$), so the solutions never meet; if $d(0)=0$ they are equal. For $k<0$: $\lvert d(t+s)\rvert=\lvert d(t)\rvert e^{ks}$, which equals $\frac12\lvert d(t)\rvert$ when $e^{-\lvert k\rvert s}=\frac12$, that is $s=\frac{\ln2}{\lvert k\rvert}$, for every $t$. \emph{Check.} $y_1-y_2=4e^{-t/2}=(5-1)e^{-t/2}$, and the half-distance time is $\frac{\ln2}{1/2}=2\ln2$: $4e^{-(t+2\ln2)/2}=4e^{-t/2}\cdot\frac12$. Also $y_1'=-\frac32e^{-t/2}$ and $-\frac12y_1+1=-1-\frac32e^{-t/2}+1$. \emph{Common mistake:} the constant $b$ cancels when the two equations are subtracted; that is why the difference is a solution of the \emph{homogeneous} equation $d'=kd$.
+%@ b13 | simplify(diff(2+3*exp(-t/2),t) - (-Q(1,2)*(2+3*exp(-t/2))+1)) == 0 and simplify(diff(2-exp(-t/2),t) - (-Q(1,2)*(2-exp(-t/2))+1)) == 0 and simplify((2+3*exp(-t/2))-(2-exp(-t/2)) - (5-1)*exp(-t/2)) == 0 and simplify(exp(-Q(1,2)*(2*log(2))) - Q(1,2)) == 0 and simplify(4*exp(-(t+2*log(2))/2) - 2*exp(-t/2)) == 0 | \emph{Common mistake:} the constant $b$ cancels when the two equations are subtracted; that is why the difference is a solution of the \emph{homogeneous} equation $d'=kd$.
+\end{exmp}
+
+\begin{exmp}{Superposition and the ramp formula (use an earlier theorem)}{b14}
+Prove: for constants $k\ne0$, $A_0$, $c$, the function $T_p=A_0+ct-\frac ck$ solves $T'+kT=k(A_0+ct)$, and the solution with $T(0)=T_0$ is $T=A_0+ct-\frac ck+\left(T_0-A_0+\frac ck\right)e^{-kt}$. Check with the data of Example~\ref{ex:e10}.
+
+\textbf{Plan.} Test $T_p$ by substitution; add the solutions of the homogeneous equation $T'+kT=0$ using Theorem~\ref{9.1-thm:lin}; use uniqueness from Theorem~\ref{thm:ifactor} to say these are all.
+\textbf{Proof.} $T_p'=c$ and $kT_p=kA_0+kct-c$, so $T_p'+kT_p=kA_0+kct=k(A_0+ct)$. The homogeneous equation $T'+kT=0$ is $T'=-kT$, whose solutions are $Ce^{-kt}$ (Theorem~\ref{thm:model} with $b=0$). With $L[T]=T'+kT$, Theorem~\ref{9.1-thm:lin}(c) gives $L[T_p+Ce^{-kt}]=k(A_0+ct)+0$, so $T_p+Ce^{-kt}$ solves the equation for each $C$. At $t=0$: $T_p(0)+C=A_0-\frac ck+C=T_0$, so $C=T_0-A_0+\frac ck$. By the uniqueness in Theorem~\ref{thm:ifactor}(d) ($a=k$ and $f=k(A_0+ct)$ are continuous on $\mathbb{R}$) this is the only solution. \emph{Check.} $k=0.2$, $A_0=15$, $c=0.5$, $T_0=60$: $\frac ck=2.5$, $T_p=15+0.5t-2.5=12.5+0.5t$ and $C=60-15+2.5=47.5$: this is the solution of Example~\ref{ex:e10}. \emph{Common mistake:} $T_p=A_0+ct$ (the room temperature itself) is \emph{not} a solution: $T_p'+kT_p=c+k(A_0+ct)\ne k(A_0+ct)$. The lag $\frac ck$ is exactly what repairs this.
+%@ b14 | simplify(diff(a+c*t-c/b,t) + b*(a+c*t-c/b) - b*(a+c*t)) == 0 and simplify((a+c*t-c/b+(x-a+c/b)*exp(-b*t)).subs(t,0) - x) == 0 and Q(5,10)/Q(2,10) == Q(5,2) and (15-Q(5,2))+(60-15+Q(5,2)) == 60 and 60-15+Q(5,2) == Q(95,2) | The lag $\frac ck$ is exactly what repairs this.
+\end{exmp}
+
+% ---------------------------------------------------------------------
+\subsection*{Answers and discussion}
+
+\begin{description}
+
+  \item[Knowledge Check \ref{kc:kcmodel}.] Writing $y'=-4y+10$ as $y'=ky+b$: $k=-4$, $b=10$. The equilibrium is $y^*=-\frac bk=\frac{10}4=\frac52$, and it is stable because $k<0$. By Theorem~\ref{thm:model}(c), $y=\left(1-\frac52\right)e^{-4t}+\frac52=\frac52-\frac32e^{-4t}$. Check: $y'=6e^{-4t}$ and $-4y+10=-10+6e^{-4t}+10$; $y(0)=\frac52-\frac32=1$.
+%@ ans-kc1 | Q(10,4) == Q(5,2) and simplify(diff(Q(5,2)-Q(3,2)*exp(-4*t),t) - (-4*(Q(5,2)-Q(3,2)*exp(-4*t))+10)) == 0 and Q(5,2)-Q(3,2) == 1 | $y(0)=\frac52-\frac32=1$.
+
+  \item[Knowledge Check \ref{kc:kcloan}.] (a) The first month's interest is $0.01\cdot20000=200$ dollars. With $P=200$ the balance stays at $20000$; with $P>200$ it decreases; with $P<200$ it grows. So the smallest payment for which the balance does not grow is $\$200$, and to actually pay the loan off the payment must exceed $\$200$ (Theorem~\ref{thm:zero}). (b) $P=300>200$, so $T=\frac1{0.01}\ln\frac{300}{300-0.01\cdot20000}=100\ln\frac{300}{100}=100\ln3\approx109.86$ months, about $9.2$ years.
+%@ ans-kc2 | Q(1,100)*20000 == 200 and Q(300,300-Q(1,100)*20000) == 3 and RND(100*log(3),2) == Q(10986,100) | so $T=\frac1{0.01}\ln\frac{300}{300-0.01\cdot20000}=100\ln\frac{300}{100}=100\ln3\approx109.86$ months, about $9.2$ years.
+
+  \item[Knowledge Check \ref{kc:kcif}.] In standard form $a(t)=\frac3t$ and $f(t)=t$, continuous on $t>0$. An antiderivative of $a$ is $3\ln t$, so $\mu=e^{3\ln t}=t^3$. Multiply: $\left(t^3y\right)'=t^4$, so $t^3y=\frac{t^5}5+C$ and $y=\frac{t^2}5+\frac C{t^3}$. Check: $y'=\frac{2t}5-\frac{3C}{t^4}$, and $\frac3ty=\frac{3t}5+\frac{3C}{t^4}$; the sum is $t$.
+%@ ans-kc3 | simplify(diff(t**2/5+c/t**3,t) + 3/t*(t**2/5+c/t**3) - t) == 0 and simplify(diff(t**3*(t**2/5+c/t**3),t) - t**4) == 0 | and $\frac3ty=\frac{3t}5+\frac{3C}{t^4}$; the sum is $t$.
+
+  \item[Pause and think \ref{think:threach}.] There is no contradiction, because the two numbers are different. In the loan model $B'=rB-P$ the equilibrium is $B^*=\frac Pr$, the balance at which the payment exactly equals the interest. Zero is not an equilibrium: at $B=0$ the equation gives $B'=-P\ne0$, so a solution passes through $0$ with a nonzero slope. A solution can pass through every value except the equilibrium (Theorem~\ref{thm:model}(d)). A loan that is being paid off starts below $B^*$ (so $P>rB_0$), moves away from $B^*$ since $k=r>0$ makes it unstable, and so falls through every lower value, including $0$, in finite time $T$. For a \emph{stable} equilibrium (a drug) the solution approaches $y^*$ and never reaches it, but it still passes through every other value on its way, for example $20$ mg on the way to $25$ mg in Example~\ref{ex:e6}.
+
+  \item[Pause and think \ref{think:thdose}.] The formula is $y=\frac b{\lvert k\rvert}\left(1-e^{-\lvert k\rvert t}\right)$. The fraction of the steady state reached at time $t$ is $1-e^{-\lvert k\rvert t}$, which does not contain $b$: the infusion rate sets the \emph{level} $\frac b{\lvert k\rvert}$, not the \emph{speed}. The speed is set by the elimination constant $\lvert k\rvert$, that is, by the drug (its half-life $\frac{\ln2}{\lvert k\rvert}$): for $90\%$ one waits $\frac{\ln10}{\lvert k\rvert}$ whatever the infusion rate. The way to reach the target quickly is to change the \emph{initial value}: a loading dose $y(0)$ at or near the target. A dose equal to the steady state is itself the equilibrium solution, and a dose above it falls back toward it, as in part (d) of the example; either way the patient is at the target level without waiting.
+
+  \item[Pause and think \ref{think:thnoblow}.] There is no contradiction. Theorem~\ref{thm:ifactor}(d) gives existence on the interval of continuity of $a$ and $f$, and here $a(t)=\frac1t$ is not continuous at $t=0$: the interval is $(0,\infty)$, and the infinite value occurs at its endpoint $0$, which is not in the interval. Inside the interval the formula of Theorem~\ref{thm:ifactor} is a finite number at every $t$ (a product of exponentials and integrals of continuous functions), so there is no blow-up. In the nonlinear equation $y'=ty^2$ the right side is smooth on the whole plane, but the rate of change grows like $y^2$: the bigger $y$ is, the faster it grows, and this feeds on itself and reaches infinity at $t=\sqrt2$, inside the interval where the right side is continuous. A linear equation can feed on itself only at a rate proportional to $y$, which gives exponential growth and nothing worse on a bounded interval.
+
+\end{description}
+
+\end{document}
