@@ -25,6 +25,8 @@ The harmonic series $1+\frac12+\frac13+\cdots$ diverges. Change every second sig
   \item prove the main theorems of this section, and say why the order of terms matters for some series.
 \end{itemize}
 
+\textbf{How to read the worked solutions.} Every step of a solution is followed or accompanied by its reason: a definition, a theorem, a rule of algebra, or a computation that you can repeat. A solution ends with a sentence stating the conclusion and, where a check is quick, with the check (a substitution, a numerical value, or a picture). If you can supply the reason for each line without looking, you can reproduce the solution on a blank page. The proofs are written the same way: the hypotheses are named, each step and each case is named, and each line of a computation carries its reason. Every estimate of an error comes with a \emph{rate, sign and bound} check: the terms decrease (rate), they tend to $0$, the error has the sign of the first neglected term (sign), and the bound is stated with the correct strictness and with decimals rounded \emph{outward} (the lower end of an interval is rounded down, the upper end up). The theorems of this section are proved in full, except two statements about rearranging series, whose proofs are beyond the course (see the remark on rearranging, and the appendix). Quoted without proof, and marked where they occur: $\ln2$, $\zeta(3)$, $\sum\frac1{k^2}=\frac{\pi^2}6$ and $\sum\frac1{k^6}=\frac{\pi^6}{945}$, and the closed forms $2\ln\frac32$, $-\ln\frac43$ and $\sin1$.
+
 % ---------------------------------------------------------------------
 \subsection*{Alternating series and the Alternating Series Test}
 
@@ -32,7 +34,17 @@ The harmonic series $1+\frac12+\frac13+\cdots$ diverges. Change every second sig
 An \emph{alternating series} is a series whose terms alternate in sign, that is, a series of the form $\sum_{k=1}^\infty(-1)^{k+1}a_k$ or $\sum_{k=1}^\infty(-1)^ka_k$ with all $a_k>0$ (or all $a_k\ge0$).
 \end{defn}
 
-The partial sums of $\sum\frac{(-1)^{k+1}}k$ are $s_1=1$, $s_2=\frac12$, $s_3=\frac56$, $s_4=\frac7{12}$, $s_5=\frac{47}{60}$, $s_6=\frac{37}{60}$. Odd partial sums lie above and even partial sums below, and each new pair closes in on the value.
+The partial sums of $\sum\frac{(-1)^{k+1}}k$ are $s_1=1$, $s_2=\frac12$, $s_3=\frac56$, $s_4=\frac7{12}$, $s_5=\frac{47}{60}$, $s_6=\frac{37}{60}$. Each is the previous one plus or minus the next term, with a common denominator:
+\begin{align*}
+s_1&=1 &&\text{(first term)}\\
+s_2&=1-\tfrac12=\tfrac12 &&\text{(subtract the second term)}\\
+s_3&=\tfrac12+\tfrac13=\tfrac36+\tfrac26=\tfrac56 &&\text{(common denominator 6)}\\
+s_4&=\tfrac56-\tfrac14=\tfrac{10}{12}-\tfrac3{12}=\tfrac7{12} &&\text{(common denominator 12)}\\
+s_5&=\tfrac7{12}+\tfrac15=\tfrac{35}{60}+\tfrac{12}{60}=\tfrac{47}{60} &&\text{(common denominator 60)}\\
+s_6&=\tfrac{47}{60}-\tfrac16=\tfrac{47}{60}-\tfrac{10}{60}=\tfrac{37}{60} &&\text{(common denominator 60)}
+\end{align*}
+%@ alt-s | [sum(Q((-1)**(j+1),j) for j in range(1,i+1)) for i in range(1,7)] == [1,Q(1,2),Q(5,6),Q(7,12),Q(47,60),Q(37,60)] | =\tfrac{47}{60}-\tfrac{10}{60}=\tfrac{37}{60} &&\text{(common denominator 60)}
+Odd partial sums lie above and even partial sums below, and each new pair closes in on the value.
 
 \begin{center}
 \begin{tikzpicture}[x=11cm]
@@ -41,12 +53,14 @@ The partial sums of $\sum\frac{(-1)^{k+1}}k$ are $s_1=1$, $s_2=\frac12$, $s_3=\f
     \fill (\v,0) circle (1.6pt);
     \node[\p] at (\v,\y) {$s_\n$};
   }
+%@ g-line1 | all(abs(float(sum(Q((-1)**(j+1),j) for j in range(1,i+1)))-v)<5e-5 for i,v in [(1,1.0),(2,0.5),(3,0.8333),(4,0.5833),(5,0.7833),(6,0.6167)]) and sum(Q((-1)**(j+1),j) for j in range(1,7)) == Q(37,60) | 0.7833/5/above/0.08, 0.6167/6/below/-0.12} {
   \draw[blue!60!black] (0.6167,-0.75) -- (0.7833,-0.75);
+%@ g-line2 | abs(float(Q(37,60))-0.6167)<5e-5 and abs(float(Q(47,60))-0.7833)<5e-5 and Q(47,60)-Q(37,60) == Q(1,6) | (0.6167,-0.75) -- (0.7833,-0.75);
   \node[blue!60!black,below] at (0.70,-0.75) {the sum lies here};
 \end{tikzpicture}
 \end{center}
 
-This is the pattern the proof makes precise: the even partial sums increase, the odd ones decrease, and the sum is trapped between them.
+The blue segment runs from $s_6$ to $s_5$, and its length is $s_5-s_6=\frac{47}{60}-\frac{37}{60}=\frac16=a_6$, the next term. This is the pattern the proof makes precise: the even partial sums increase, the odd ones decrease, and the sum is trapped between them.
 
 \begin{thm}{Alternating Series Test}{ast}
 Let $a_1\ge a_2\ge a_3\ge\cdots$ and $\lim_{k\to\infty}a_k=0$. Then $\displaystyle\sum_{k=1}^\infty(-1)^{k+1}a_k$ converges. Moreover, if $s_n$ is the $n$th partial sum and $S$ the sum, then
@@ -56,47 +70,208 @@ s_2\le s_4\le s_6\le\cdots\le S\le\cdots\le s_5\le s_3\le s_1 ,
 that is, $s_{2m}\le S\le s_{2m+1}$ for every $m\ge1$.
 \end{thm}
 \begin{proof}
-First, $a_k\ge0$ for all $k$: if some $a_j<0$, then $a_k\le a_j<0$ for all $k\ge j$ and the limit would be at most $a_j<0$, not $0$.
+\emph{Hypotheses.} $a_1\ge a_2\ge a_3\ge\cdots$ and $a_k\to0$. Let $s_n=\sum_{k=1}^n(-1)^{k+1}a_k$ and $s_0=0$.
 
-\emph{Even partial sums.} Since $s_{2m}=s_{2m-2}+(a_{2m-1}-a_{2m})$ and $a_{2m-1}\ge a_{2m}$ (with $s_0=0$), $\{s_{2m}\}$ is nondecreasing. It is bounded above by $a_1$, because
+\medskip\emph{Step 1: every $a_k\ge0$.} Suppose, for a contradiction, that $a_j<0$ for some $j$. The sequence is nonincreasing, so $a_k\le a_j$ for every $k\ge j$. Limits preserve non-strict inequalities (Theorem~\ref{app-thm:ineq}), so $\lim_{k\to\infty}a_k\le a_j<0$. This contradicts $\lim a_k=0$. Hence $a_k\ge0$ for all $k$.
+
+\medskip\emph{Step 2: the even partial sums are nondecreasing.} For $m\ge1$ the sum $s_{2m}$ is $s_{2m-2}$ plus its last two terms, so
+\begin{align*}
+s_{2m}-s_{2m-2}&=(-1)^{2m}a_{2m-1}+(-1)^{2m+1}a_{2m} &&\text{(the two new terms)}\\
+&=a_{2m-1}-a_{2m} &&\text{(}(-1)^{2m}=1\text{)}\\
+&\ge0 &&\text{(}a_{2m-1}\ge a_{2m}\text{)}
+\end{align*}
+Thus $s_0\le s_2\le s_4\le\cdots$.
+
+\medskip\emph{Step 3: the even partial sums are bounded above by $a_1$.} Regroup the terms of $s_{2m}$ (for $m=1$ the sum is just $a_1-a_2$, with no brackets):
 \[
-s_{2m}=a_1-(a_2-a_3)-(a_4-a_5)-\cdots-(a_{2m-2}-a_{2m-1})-a_{2m}\le a_1 ,
+s_{2m}=a_1-(a_2-a_3)-(a_4-a_5)-\cdots-(a_{2m-2}-a_{2m-1})-a_{2m} .
 \]
-every bracket and $a_{2m}$ being $\ge0$. By the Monotone Convergence Theorem (Theorem~\ref{app-thm:mct}) $s_{2m}\to L$ for some number $L$.
+Each bracket is $\ge0$ because the terms are nonincreasing, and $a_{2m}\ge0$ by Step 1. We subtract nonnegative numbers from $a_1$, so $s_{2m}\le a_1$.
 
-\emph{Odd partial sums.} $s_{2m+1}=s_{2m}+a_{2m+1}$, and $a_{2m+1}\to0$ (a subsequence of a sequence tending to $0$, Theorem~\ref{app-thm:subseq}). By the limit laws, $s_{2m+1}\to L+0=L$.
+\medskip\emph{Step 4: the even partial sums converge.} By Steps 2 and 3, $\{s_{2m}\}$ is nondecreasing and bounded above. By the Monotone Convergence Theorem (Theorem~\ref{app-thm:mct}(a)), $s_{2m}\to L$ for some number $L$, and $L=\sup\{s_{2m}\}$.
 
-\emph{All partial sums.} The even-indexed and the odd-indexed partial sums both tend to $L$, so $s_n\to L$ by Theorem~\ref{app-thm:split}. Thus the series converges, with sum $S=L$.
+\medskip\emph{Step 5: the odd partial sums have the same limit.} For $m\ge0$,
+\begin{align*}
+s_{2m+1}&=s_{2m}+a_{2m+1} &&\text{(the next term is positive)}\\
+&\longrightarrow L+0 &&\text{(Step 4 and }a_{2m+1}\to0\text{)}
+\end{align*}
+Here $a_{2m+1}\to0$ because $\{a_{2m+1}\}$ is a subsequence of the sequence $\{a_k\}$, which tends to $0$ (Theorem~\ref{app-thm:subseq}); the limit law for sums gives the second line.
 
-\emph{The sandwich.} $\{s_{2m}\}$ is nondecreasing with limit $S$, so $s_{2m}\le S$ (Theorem~\ref{app-thm:mctbound}). The odd sums are nonincreasing: $s_{2m+1}=s_{2m-1}-(a_{2m}-a_{2m+1})\le s_{2m-1}$, and they tend to $S$, so by the nonincreasing case of the Monotone Convergence Theorem $S=\inf\{s_{2m+1}\}\le s_{2m+1}$.
+\medskip\emph{Step 6: all partial sums converge.} The even-indexed partial sums $s_{2j}$ tend to $L$, and the odd-indexed ones $s_{2j-1}=s_{2(j-1)+1}$ tend to $L$ (Step 5, shifted by one index). By Theorem~\ref{app-thm:split}, $s_n\to L$. So the series converges, with sum $S=L$.
+
+\medskip\emph{Step 7: the sandwich.} \emph{Even sums.} $\{s_{2m}\}$ is nondecreasing with limit $S=\sup\{s_{2m}\}$ (Step 4), and a supremum is an upper bound, so $s_{2m}\le S$ for every $m$ (this is also Theorem~\ref{app-thm:mctbound}, applied to the tail of the sequence that starts at $s_{2m}$). \emph{Odd sums.} For $m\ge1$,
+\begin{align*}
+s_{2m+1}-s_{2m-1}&=-a_{2m}+a_{2m+1} &&\text{(two new terms)}\\
+&\le0 &&\text{(}a_{2m}\ge a_{2m+1}\text{)}
+\end{align*}
+so $s_1\ge s_3\ge s_5\ge\cdots$ is nonincreasing and bounded below by $0$ (the even sums are $\ge s_0=0$ and $s_{2m+1}\ge s_{2m}$). By the nonincreasing case of the Monotone Convergence Theorem (Theorem~\ref{app-thm:mct}(b)), $S=\inf\{s_{2m+1}\}$, and an infimum is a lower bound, so $S\le s_{2m+1}$ for every $m\ge0$, including $S\le s_1$. Putting the two together gives
+\[
+s_2\le s_4\le\cdots\le S\le\cdots\le s_5\le s_3\le s_1 ,
+\]
+and in particular $s_{2m}\le S\le s_{2m+1}$ for every $m\ge1$.
 \end{proof}
 
-The two conditions are both needed: $a_k$ must tend to $0$, and $a_k$ must not increase. If $a_k$ is nonincreasing only from some index $N$ on, apply the theorem to the tail $\sum_{k=N}^\infty$ and add the finitely many first terms (Theorem~\ref{10.3-thm:props}(5)); a series written as $\sum(-1)^ka_k$ is $-1$ times the series $\sum(-1)^{k+1}a_k$ (Theorem~\ref{10.3-thm:props}(1)). In particular \emph{the alternating harmonic series} $\sum\frac{(-1)^{k+1}}k$ converges, although $\sum\frac1k$ diverges. Its value is $\ln2\approx0.693$, as the chapter on power series will show.
+The next figure shows the proof for the alternating harmonic series, $a_k=\frac1k$. The red dots (even sums) climb, the blue dots (odd sums) fall, and both sets close in on $S=\ln2\approx0.693$ (the value is quoted; the chapter on power series derives it). The green bar marks the interval from $s_4=\frac7{12}$ to $s_5=\frac{47}{60}$: its length is $a_5=\frac15$, and $S$ lies inside it.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=8cm]
+  \draw[->] (0,0.45) -- (12.6,0.45) node[right] {$n$};
+  \draw[->] (0,0.45) -- (0,1.07) node[above] {$s_n$};
+  \foreach \n in {1,...,10} \node[below,font=\scriptsize] at (\n,0.45) {$\n$};
+  \foreach \v in {0.5,0.6,0.7,0.8,0.9,1.0} \node[left,font=\scriptsize] at (0,\v) {$\v$};
+  \draw[gray] (1,1) -- (2,0.5) -- (3,0.8333) -- (4,0.5833) -- (5,0.7833) -- (6,0.6167) -- (7,0.7595) -- (8,0.6345) -- (9,0.7456) -- (10,0.6456);
+  \draw[dashed,gray] (0,0.6931) -- (10.6,0.6931);
+  \draw[dotted,gray] (4,0.5833) -- (10.6,0.5833);
+  \draw[dotted,gray] (5,0.7833) -- (10.6,0.7833);
+  \draw[ultra thick,green!50!black] (10.6,0.5833) -- (10.6,0.7833);
+  \node[right,font=\scriptsize,text=black] at (10.8,0.7833) {$s_5$};
+  \node[right,font=\scriptsize,text=black] at (10.8,0.6931) {$S=\ln2\approx0.693$};
+  \node[right,font=\scriptsize,text=black] at (10.8,0.5833) {$s_4$};
+  \foreach \n/\s in {2/0.5, 4/0.5833, 6/0.6167, 8/0.6345, 10/0.6456} {\fill[red!70!black] (\n,\s) circle (1.7pt);}
+%@ g-zig-e | all(abs(float(sum(Q((-1)**(j+1),j) for j in range(1,i+1)))-v)<5e-5 for i,v in [(2,0.5),(4,0.5833),(6,0.6167),(8,0.6345),(10,0.6456)]) and sum(Q((-1)**(j+1),j) for j in range(1,5)) == Q(7,12) | 8/0.6345, 10/0.6456} {\fill[red!70!black] (\n,\s) circle (1.7pt);}
+  \foreach \n/\s in {1/1, 3/0.8333, 5/0.7833, 7/0.7595, 9/0.7456} {\fill[blue!70!black] (\n,\s) circle (1.7pt);}
+%@ g-zig-o | all(abs(float(sum(Q((-1)**(j+1),j) for j in range(1,i+1)))-v)<5e-5 for i,v in [(1,1),(3,0.8333),(5,0.7833),(7,0.7595),(9,0.7456)]) and abs(float(log(2))-0.6931)<5e-5 and sum(Q((-1)**(j+1),j) for j in range(1,6)) == Q(47,60) | 7/0.7595, 9/0.7456} {\fill[blue!70!black] (\n,\s) circle (1.7pt);}
+  \node[right,font=\scriptsize,text=red!70!black] at (5.6,1.03) {red dots: even sums increase};
+  \node[right,font=\scriptsize,text=blue!70!black] at (5.6,0.97) {blue dots: odd sums decrease};
+\end{tikzpicture}
+\end{center}
+
+The two conditions are both needed: $a_k$ must tend to $0$, and $a_k$ must not increase. If $a_k$ is nonincreasing only from some index $N$ on, apply the theorem to the tail $\sum_{k=N}^\infty$, which equals $(-1)^{N-1}\sum_{j=1}^\infty(-1)^{j+1}a_{N+j-1}$ (put $j=k-N+1$) with $a_N\ge a_{N+1}\ge\cdots$, and add the finitely many first terms (Theorem~\ref{10.3-thm:props}(5)); a series written as $\sum(-1)^ka_k$ is $-1$ times the series $\sum(-1)^{k+1}a_k$ (Theorem~\ref{10.3-thm:props}(1)). In particular \emph{the alternating harmonic series} $\sum\frac{(-1)^{k+1}}k$ converges, although $\sum\frac1k$ diverges. Its value is $\ln2\approx0.693$, as the chapter on power series will show.
 
 \begin{exmp}{Using the Alternating Series Test}{astex}
 Decide whether each series converges. (a)~$\displaystyle\sum_{k=1}^\infty\frac{(-1)^{k+1}}{3k+1}$; \quad (b)~$\displaystyle\sum_{k=1}^\infty(-1)^{k+1}\frac k{k^2+3}$; \quad (c)~$\displaystyle\sum_{k=2}^\infty(-1)^k\frac{\ln k}{\sqrt k}$.
 
-\textbf{Solution.} (a) $a_k=\frac1{3k+1}$ decreases because the denominator increases, and $a_k\to0$. The series converges.
+\textbf{Solution.} In each part we write the series in the form $\sum(\pm1)^{\cdots}a_k$ with $a_k>0$ and check the two conditions of the test: $a_k\to0$ and $a_k$ nonincreasing.
 
-(b) Here $a_k=\frac k{k^2+3}\to0$. Is it nonincreasing? The first values are $a_1=\frac14$, $a_2=\frac27$, $a_3=\frac14$: not nonincreasing at the start, so look at $f(x)=\frac x{x^2+3}$, with $f'(x)=\frac{3-x^2}{(x^2+3)^2}<0$ for $x>\sqrt3\approx1.73$. So $a_k$ decreases from $k=2$ on, and the test applies to the tail from $k=2$: the series converges.
-%@ ast-b | simplify(diff(x/(x**2+3),x) - (3-x**2)/(x**2+3)**2) == 0 and [Q(j,j*j+3) for j in (1,2,3)] == [Q(1,4),Q(2,7),Q(1,4)] and limit(k/(k**2+3),k,oo) == 0 | $a_1=\frac14$, $a_2=\frac27$, $a_3=\frac14$
+\medskip\emph{(a) Step 1: the terms $a_k$.} The series alternates, with $a_k=\dfrac1{3k+1}>0$.
 
-(c) $a_k=\frac{\ln k}{\sqrt k}\to0$ (a logarithm grows more slowly than any power, Theorem~\ref{10.2-thm:growth}). For $f(x)=\frac{\ln x}{\sqrt x}$, $f'(x)=\frac{2-\ln x}{2x^{3/2}}<0$ when $\ln x>2$, that is $x>e^2\approx7.39$. So $a_k$ decreases for $k\ge8$, and the series converges. (The terms first rise, to about $0.735$ near $k=7$, before they fall.)
-%@ ast-c | simplify(diff(log(x)/sqrt(x),x) - (2-log(x))/(2*x**Q(3,2))) == 0 and abs(float(exp(2))-7.389)<1e-3 and limit(log(k)/sqrt(k),k,oo) == 0 and all(log(j)/sqrt(j) > log(j+1)/sqrt(j+1) for j in range(8,50)) and abs(float(log(7)/sqrt(7))-0.7355)<1e-4 | e^2\approx7.39
+\medskip\emph{(a) Step 2: the limit.} $3k+1\to\infty$, so $a_k=\dfrac1{3k+1}\to0$.
+
+\medskip\emph{(a) Step 3: the terms decrease.} For every $k\ge1$,
+\begin{align*}
+3(k+1)+1&=3k+4>3k+1>0 &&\text{(add 3 to the denominator)}\\
+a_{k+1}=\frac1{3k+4}&<\frac1{3k+1}=a_k &&\text{(reciprocals reverse inequalities)}
+\end{align*}
+%@ ast-a1 | all(Q(1,3*j+4) < Q(1,3*j+1) for j in range(1,60)) and limit(1/(3*k+1),k,oo) == 0 and 3*(1+1)+1 == 7 | =\frac1{3k+4}&<\frac1{3k+1}=a_k &&\text{(reciprocals reverse inequalities)}
+\emph{Conclusion:} both conditions hold, so the series converges by the Alternating Series Test. \emph{Check.} $a_1=\frac14>a_2=\frac17>a_3=\frac1{10}$, and the partial sums are $s_1=0.2500$, $s_2=0.1071$, $s_3=0.2071$, $s_4=0.1302$, which obey $s_2\le s_4\le s_3\le s_1$ as the theorem says.
+%@ ast-a2 | [Q(1,3*j+1) for j in (1,2,3)] == [Q(1,4),Q(1,7),Q(1,10)] and [round(float(sum(Q((-1)**(j+1),3*j+1) for j in range(1,i+1))),4) for i in range(1,5)] == [0.25,0.1071,0.2071,0.1302] and sum(Q((-1)**(j+1),3*j+1) for j in range(1,3)) == Q(3,28) | $s_4=0.1302$, which obey $s_2\le s_4\le s_3\le s_1$ as the theorem says.
+
+\medskip\emph{(b) Step 1: the limit.} Here $a_k=\dfrac k{k^2+3}=\dfrac{1/k}{1+3/k^2}$ (divide the numerator and the denominator by $k^2$), and $\dfrac{1/k}{1+3/k^2}\to\dfrac0{1+0}=0$.
+
+\medskip\emph{(b) Step 2: the first terms do not decrease.} $a_1=\frac14$, $a_2=\frac27$, $a_3=\frac3{12}=\frac14$. Since $a_1<a_2$, the sequence is not nonincreasing from the start. We look for the index from which it is.
+%@ ast-b0 | [Q(j,j*j+3) for j in (1,2,3)] == [Q(1,4),Q(2,7),Q(1,4)] and limit(k/(k**2+3),k,oo) == 0 and Q(2,7)-Q(1,4) == Q(1,28) | $a_1=\frac14$, $a_2=\frac27$, $a_3=\frac3{12}=\frac14$.
+
+\medskip\emph{(b) Step 3: the derivative.} Let $f(x)=\dfrac x{x^2+3}$, so $a_k=f(k)$. By the quotient rule,
+\begin{align*}
+f'(x)&=\frac{1\cdot(x^2+3)-x\cdot2x}{(x^2+3)^2} &&\text{(quotient rule)}\\
+&=\frac{3-x^2}{(x^2+3)^2} &&\text{(}x^2+3-2x^2=3-x^2\text{)}
+\end{align*}
+%@ ast-b | simplify(diff(x/(x**2+3),x) - (3-x**2)/(x**2+3)**2) == 0 | &=\frac{3-x^2}{(x^2+3)^2} &&\text{(}x^2+3-2x^2=3-x^2\text{)}
+The denominator is positive, and $3-x^2<0$ exactly when $x>\sqrt3\approx1.73$ (for $x>0$). So $f'(x)<0$ on $[\sqrt3,\infty)$, and $f$ is decreasing there.
+
+\medskip\emph{(b) Step 4: the test on the tail.} Since $2>\sqrt3$, the sequence $a_2\ge a_3\ge a_4\ge\cdots$ is nonincreasing, and it tends to $0$. The test applies to the tail $\sum_{k=2}^\infty$, and the first term does not affect convergence (Theorem~\ref{10.3-thm:props}(5)). \emph{Conclusion:} the series converges. \emph{Check.} The terms are $a_2=0.2857$, $a_3=0.2500$, $a_4=0.2105$, $a_5=0.1786$, decreasing as claimed (the figure shows $a_k$ for $k\le10$).
+%@ ast-b2 | [round(float(Q(j,j*j+3)),4) for j in (2,3,4,5)] == [0.2857,0.25,0.2105,0.1786] and abs(float(sqrt(3))-1.73)<5e-3 and 2 > sqrt(3) and round(float(Q(4,19)),4) == 0.2105 | $a_5=0.1786$, decreasing as claimed (the figure shows $a_k$ for $k\le10$).
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=14cm]
+  \draw[->] (0,0) -- (11.4,0) node[right] {$k$};
+  \draw[->] (0,0) -- (0,0.33) node[above] {$a_k$};
+  \foreach \k in {1,...,10} \node[below,font=\scriptsize] at (\k,0) {$\k$};
+  \foreach \v in {0.1,0.2,0.3} \node[left,font=\scriptsize] at (0,\v) {$\v$};
+  \draw[dashed,gray] (1.7321,0) -- (1.7321,0.31);
+  \node[right,font=\scriptsize,text=black] at (1.8,0.31) {dashed line: $x=\surd3\approx1.73$, where $f'$ changes sign};
+  \foreach \k/\a in {1/0.25, 2/0.2857, 3/0.25, 4/0.2105, 5/0.1786, 6/0.1538, 7/0.1346, 8/0.1194, 9/0.1071, 10/0.0971} {\fill[blue!70!black] (\k,\a) circle (1.7pt);}
+%@ g-ab | all(abs(float(Q(i,i*i+3))-v)<5e-5 for i,v in [(1,0.25),(2,0.2857),(3,0.25),(4,0.2105),(5,0.1786),(6,0.1538),(7,0.1346),(8,0.1194),(9,0.1071),(10,0.0971)]) and abs(float(sqrt(3))-1.7321)<5e-5 and Q(2,2*2+3) == Q(2,7) | 9/0.1071, 10/0.0971} {\fill[blue!70!black] (\k,\a) circle (1.7pt);}
+  \node[above,font=\scriptsize,text=blue!70!black] at (7,0.265) {dots: $a_k=k/(k^2+3)$ rises from $k=1$ to $k=2$, then falls};
+\end{tikzpicture}
+\end{center}
+
+\medskip\emph{(c) Step 1: the limit.} $a_k=\dfrac{\ln k}{\sqrt k}\to0$, because a logarithm grows more slowly than any power (Theorem~\ref{10.2-thm:growth}, with $q=1$ and $p=\frac12$).
+
+\medskip\emph{(c) Step 2: the derivative.} Let $f(x)=\dfrac{\ln x}{\sqrt x}=\ln x\cdot x^{-1/2}$. By the product rule,
+\begin{align*}
+f'(x)&=\frac1x\cdot x^{-1/2}+\ln x\cdot\left(-\tfrac12x^{-3/2}\right) &&\text{(product rule)}\\
+&=x^{-3/2}\left(1-\tfrac12\ln x\right) &&\text{(factor out }x^{-3/2}\text{)}\\
+&=\frac{2-\ln x}{2x^{3/2}} &&\text{(common denominator)}
+\end{align*}
+%@ ast-c | simplify(diff(log(x)/sqrt(x),x) - (2-log(x))/(2*x**Q(3,2))) == 0 | &=\frac{2-\ln x}{2x^{3/2}} &&\text{(common denominator)}
+
+\medskip\emph{(c) Step 3: where it is negative.} The denominator is positive. The numerator is negative when $\ln x>2$, that is $x>e^2\approx7.39$ (the exponential is increasing). So $f$ is decreasing on $[e^2,\infty)$.
+
+\medskip\emph{(c) Step 4: the test on the tail.} Since $8>e^2$, we have $a_8\ge a_9\ge a_{10}\ge\cdots$, and $a_k\to0$. The test applies to the tail $\sum_{k=8}^\infty$, and the first seven terms do not matter (Theorem~\ref{10.3-thm:props}(5)); the sign factor $(-1)^k$ only multiplies the series by $\pm1$ (Theorem~\ref{10.3-thm:props}(1)). \emph{Conclusion:} the series converges. \emph{Check.} The terms first rise and then fall: $a_6=0.7315$, $a_7=0.7355$, $a_8=0.7352$, $a_9=0.7324$, so the largest term is near $k=7$, at about $0.735$ (the figure shows $a_k$ for $2\le k\le20$).
+%@ ast-c2 | abs(float(exp(2))-7.389)<1e-3 and all(log(j)/sqrt(j) > log(j+1)/sqrt(j+1) for j in range(8,60)) and [round(float(log(j)/sqrt(j)),4) for j in (6,7,8,9)] == [0.7315,0.7355,0.7352,0.7324] and limit(log(k)/sqrt(k),k,oo) == 0 | $a_9=0.7324$, so the largest term is near $k=7$, at about $0.735$ (the figure shows $a_k$ for $2\le k\le20$).
+
+\begin{center}
+\begin{tikzpicture}[x=0.6cm,y=7cm]
+  \draw[->] (0,0) -- (21.6,0) node[right] {$k$};
+  \draw[->] (0,0) -- (0,0.85) node[above] {$a_k$};
+  \foreach \k in {2,4,...,20} \node[below,font=\scriptsize] at (\k,0) {$\k$};
+  \foreach \v in {0.2,0.4,0.6} \node[left,font=\scriptsize] at (0,\v) {$\v$};
+  \draw[dashed,gray] (7.389,0) -- (7.389,0.8);
+  \node[right,font=\scriptsize,text=black] at (7.5,0.8) {dashed line: $x=e^2\approx7.39$};
+  \foreach \k/\a in {2/0.4901, 3/0.6343, 4/0.6931, 5/0.7198, 6/0.7315, 7/0.7355, 8/0.7352, 9/0.7324, 10/0.7281, 11/0.723, 12/0.7173, 13/0.7114, 14/0.7053, 15/0.6992, 16/0.6931, 17/0.6872, 18/0.6813, 19/0.6755, 20/0.6699} {\fill[blue!70!black] (\k,\a) circle (1.7pt);}
+%@ g-aln | all(abs(float(log(Integer(i))/sqrt(Integer(i)))-v)<5e-5 for i,v in [(2,0.4901),(3,0.6343),(4,0.6931),(5,0.7198),(6,0.7315),(7,0.7355),(8,0.7352),(9,0.7324),(10,0.7281),(11,0.723),(12,0.7173),(13,0.7114),(14,0.7053),(15,0.6992),(16,0.6931),(17,0.6872),(18,0.6813),(19,0.6755),(20,0.6699)]) and abs(float(exp(2))-7.389)<5e-4 and simplify(expand_log(log(Integer(4))/sqrt(Integer(4))-log(2),force=True)) == 0 | 19/0.6755, 20/0.6699} {\fill[blue!70!black] (\k,\a) circle (1.7pt);}
+  \node[above,font=\scriptsize,text=blue!70!black] at (13,0.3) {dots: $a_k=\ln k/\surd k$, largest near $k=7$ ($0.7355$)};
+\end{tikzpicture}
+\end{center}
 \end{exmp}
 
 \begin{exmp}{When the Alternating Series Test fails}{astfail}
 Show that (a)~$\displaystyle\sum_{k=1}^\infty(-1)^k\frac{2k+1}{k+3}$ and (b)~$\displaystyle\sum_{k=1}^\infty(-1)^{k+1}\left(1+\frac1k\right)^k$ diverge, and show that (c)~$1-\frac14+\frac13-\frac1{16}+\frac15-\frac1{36}+\cdots$ diverges although its terms tend to $0$.
 
-\textbf{Solution.} (a) $\abs{a_k}=\frac{2k+1}{k+3}\to2\ne0$, so the terms do not tend to $0$ and the series diverges by the Divergence Test (Theorem~\ref{10.4-thm:divtest}). (b) $\abs{a_k}=\left(1+\frac1k\right)^k\to e\ne0$: diverges by the Divergence Test.
-%@ af-ab | limit((2*k+1)/(k+3),k,oo) == 2 and limit((1+1/k)**k,k,oo) == E | $\abs{a_k}=\left(1+\frac1k\right)^k\to e\ne0$
+\textbf{Solution.} In (a) and (b) the second condition fails, and the Divergence Test finishes the proof. In (c) both conditions of the test look plausible but the first one fails, and we must find another argument.
 
-(c) The terms alternate in sign and tend to $0$, but $a_k=\frac1k$ for odd $k$ and $a_k=\frac1{k^2}$ for even $k$, so $a_2=\frac14<a_3=\frac13$: the sequence $\{a_k\}$ is not nonincreasing, and the test does not apply. In fact the series diverges. The even partial sums are
+\medskip\emph{(a) Step 1: the size of the terms.} For every $k$,
+\begin{align*}
+\abs{a_k}=\frac{2k+1}{k+3}&=\frac{2+1/k}{1+3/k} &&\text{(divide the numerator and denominator by }k\text{)}\\
+&\longrightarrow\frac{2+0}{1+0}=2\ne0 &&\text{(limit laws)}
+\end{align*}
+\medskip\emph{(a) Step 2: the terms of the series.} If $a_k\to0$, then $\abs{a_k}\to0$. Since $\abs{a_k}\to2$, the terms do not tend to $0$. \emph{Conclusion:} the series diverges by the Divergence Test (Theorem~\ref{10.4-thm:divtest}). \emph{Check.} $\abs{a_1}=\frac34$, $\abs{a_{10}}=\frac{21}{13}\approx1.615$, $\abs{a_{100}}=\frac{201}{103}\approx1.951$: the terms approach $2$, not $0$.
+%@ af-a | limit((2*k+1)/(k+3),k,oo) == 2 and [Q(2*j+1,j+3) for j in (1,10,100)] == [Q(3,4),Q(21,13),Q(201,103)] and abs(float(Q(21,13))-1.615)<5e-4 and abs(float(Q(201,103))-1.951)<5e-4 and Q(201,103)-2 == Q(-5,103) | $\abs{a_{100}}=\frac{201}{103}\approx1.951$: the terms approach $2$, not $0$.
+
+\medskip\emph{(b) Step 1: the size of the terms.} $\abs{a_k}=\left(1+\frac1k\right)^k\to e\ne0$ (the standard limit from Calculus I). \emph{Step 2: conclusion.} The terms of the series do not tend to $0$, so the series diverges by the Divergence Test. \emph{Check.} $\abs{a_1}=2$, $\abs{a_{10}}\approx2.594$, $\abs{a_{100}}\approx2.705$, increasing towards $e\approx2.718$.
+%@ af-b | [round(float((1+Q(1,j))**j),3) for j in (1,10,100)] == [2.0,2.594,2.705] and abs(float(E)-2.718)<5e-4 and limit((1+1/k)**k,k,oo) == E | increasing towards $e\approx2.718$.
+
+\medskip\emph{(c) Step 1: the pattern of the terms.} The terms are $(-1)^{k+1}a_k$ with $a_k=\frac1k$ for odd $k$ and $a_k=\frac1{k^2}$ for even $k$ (so $a_2=\frac14$, $a_4=\frac1{16}$, $a_6=\frac1{36}$). We have $0<a_k\le\frac1k\to0$, so $a_k\to0$.
+
+\medskip\emph{(c) Step 2: the first condition fails.} $a_2=\frac14<a_3=\frac13$: the sequence $\{a_k\}$ is not nonincreasing, and the test does not apply. This does not yet show divergence, so we study the even partial sums (figure below).
+
+\medskip\emph{(c) Step 3: the even partial sums.} Group the terms in pairs $a_{2j-1}-a_{2j}$:
 \[
-s_{2n}=\sum_{j=1}^n\frac1{2j-1}-\sum_{j=1}^n\frac1{(2j)^2}\ \ge\ \frac12H_n-\frac12 ,
+s_{2n}=\sum_{j=1}^n\bigl(a_{2j-1}-a_{2j}\bigr)=\sum_{j=1}^n\frac1{2j-1}-\sum_{j=1}^n\frac1{(2j)^2} .
 \]
-because $\frac1{2j-1}>\frac1{2j}$ and $\sum_{j=1}^n\frac1{4j^2}<\frac14\cdot2=\frac12$ (Theorem~\ref{10.4-thm:pseries} gives $\sum\frac1{j^2}<2$). Since $H_n\to\infty$, $\{s_{2n}\}$ is unbounded, so $\{s_n\}$ is not bounded and cannot converge (Theorem~\ref{app-thm:bounded}). The sign pattern alone does not rescue a series whose positive terms are large enough.
-%@ af-c | all(sum(Q(1,2*j-1)-Q(1,4*j*j) for j in range(1,n_+1)) >= harmonic(n_)/2-Q(1,2) for n_ in range(1,40)) and Q(1,4) < Q(1,3) and all(sum(Q(1,4*j*j) for j in range(1,n_+1)) < Q(1,2) for n_ in range(1,40)) | \ \ge\ \frac12H_n-\frac12 ,
+\medskip\emph{(c) Step 4: bounds for the two sums.}
+\begin{align*}
+\frac1{2j-1}&>\frac1{2j} &&\text{(smaller denominator, larger fraction)}\\
+\sum_{j=1}^n\frac1{2j-1}&>\sum_{j=1}^n\frac1{2j}=\frac12H_n &&\text{(add; }H_n=1+\tfrac12+\cdots+\tfrac1n\text{)}\\
+\sum_{j=1}^n\frac1{(2j)^2}&=\frac14\sum_{j=1}^n\frac1{j^2}<\frac14\cdot2=\frac12 &&\text{(}\textstyle\sum1/j^2<2\text{)}
+\end{align*}
+The last bound uses the $p$-series estimate $\sum_{j=1}^\infty\frac1{j^2}<\frac p{p-1}=2$ for $p=2$ (Theorem~\ref{10.4-thm:pseries}), and the fact that a partial sum of positive terms is below the sum (Theorem~\ref{10.3-thm:posterms}(a)).
+
+\medskip\emph{(c) Step 5: subtract.} The first sum is greater than $\frac12H_n$ and the second is less than $\frac12$, so
+\[
+s_{2n}\ \ge\ \frac12H_n-\frac12 .
+\]
+%@ af-c | all(sum(Q(1,2*j-1)-Q(1,4*j*j) for j in range(1,n_+1)) >= harmonic(n_)/2-Q(1,2) for n_ in range(1,40)) and Q(1,4) < Q(1,3) and all(sum(Q(1,4*j*j) for j in range(1,n_+1)) < Q(1,2) for n_ in range(1,40)) and sum(Q(1,2*j-1)-Q(1,4*j*j) for j in range(1,4)) == Q(859,720) | s_{2n}\ \ge\ \frac12H_n-\frac12 .
+\medskip\emph{(c) Step 6: unbounded.} The harmonic series diverges (Theorem~\ref{10.4-thm:harm}), so $H_n\to\infty$ and $\frac12H_n-\frac12\to\infty$. Hence $\{s_{2n}\}$ is unbounded. A convergent sequence is bounded (Theorem~\ref{app-thm:bounded}), and $\{s_n\}$ has an unbounded subsequence, so $\{s_n\}$ does not converge. \emph{Conclusion:} the series diverges. The sign pattern alone does not rescue a series whose positive terms are large enough. \emph{Check.} For $n=3$: $s_6=1-\frac14+\frac13-\frac1{16}+\frac15-\frac1{36}\approx1.1931$, and $\frac12H_3-\frac12=\frac{11}{12}-\frac12=\frac5{12}\approx0.4167\le1.1931$. Notice $s_6>a_1=1$: the bound $s_{2n}\le a_1$ of the proof of the test is lost.
+%@ af-c2 | abs(float(sum(Q((-1)**(j+1),1)*(Q(1,j) if j%2==1 else Q(1,j*j)) for j in range(1,7)))-1.1931)<5e-5 and harmonic(3)/2-Q(1,2) == Q(5,12) and abs(float(Q(5,12))-0.4167)<5e-5 and Q(11,12)-Q(1,2) == Q(5,12) | Notice $s_6>a_1=1$: the bound $s_{2n}\le a_1$ of the proof of the test is lost.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=6cm]
+  \draw[->] (0,0) -- (11.4,0) node[right] {$k$};
+  \draw[->] (0,0) -- (0,1.12) node[above] {$a_k$};
+  \foreach \k in {1,...,10} \node[below,font=\scriptsize] at (\k,0) {$\k$};
+  \foreach \v in {0.5,1.0} \node[left,font=\scriptsize] at (0,\v) {$\v$};
+  \draw[thick,gray] (2,0.25) -- (3,0.3333);
+  \foreach \k/\a in {1/1, 3/0.3333, 5/0.2, 7/0.1429, 9/0.1111} {\fill[blue!70!black] (\k,\a) circle (1.7pt);}
+%@ g-af1 | all(abs(float(Q(1,i))-v)<5e-5 for i,v in [(1,1),(3,0.3333),(5,0.2),(7,0.1429),(9,0.1111)]) and Q(1,3) - Q(1,4) == Q(1,12) | 7/0.1429, 9/0.1111} {\fill[blue!70!black] (\k,\a) circle (1.7pt);}
+  \foreach \k/\a in {2/0.25, 4/0.0625, 6/0.0278, 8/0.0156, 10/0.01} {\fill[red!70!black] (\k,\a) circle (1.7pt);}
+%@ g-af2 | all(abs(float(Q(1,i*i))-v)<5e-5 for i,v in [(2,0.25),(4,0.0625),(6,0.0278),(8,0.0156),(10,0.01)]) and Q(1,2**2) == Q(1,4) | 8/0.0156, 10/0.01} {\fill[red!70!black] (\k,\a) circle (1.7pt);}
+  \node[right,font=\scriptsize,text=black] at (3.2,0.52) {gray segment: $a_2=1/4<a_3=1/3$, the sequence rises here};
+  \node[right,font=\scriptsize,text=blue!70!black] at (5.6,0.95) {blue dots: odd $k$, $a_k=1/k$};
+  \node[right,font=\scriptsize,text=red!70!black] at (5.6,0.85) {red dots: even $k$, $a_k=1/k^2$};
+\end{tikzpicture}
+\end{center}
 \end{exmp}
 
 \begin{kc}{The Alternating Series Test}{astkc}
@@ -120,24 +295,149 @@ Under the hypotheses of the Alternating Series Test, let $R_n=S-s_n$. Then $R_n$
 Equivalently, $S$ lies between $s_n$ and $s_{n+1}$.
 \end{thm}
 \begin{proof}
-If $n=2m$ is even, the theorem above gives $s_{2m}\le S\le s_{2m+1}$, so $0\le S-s_{2m}\le s_{2m+1}-s_{2m}=a_{2m+1}$. The first neglected term is $+a_{2m+1}$, so the sign is right. If $n=2m+1$ is odd, then $s_{2m+2}\le S\le s_{2m+1}$, so $0\le s_{2m+1}-S\le s_{2m+1}-s_{2m+2}=a_{2m+2}$, that is $-a_{2m+2}\le R_n\le0$, and the first neglected term is $-a_{2m+2}$.
+\emph{Hypotheses.} $a_1\ge a_2\ge\cdots$, $a_k\to0$, $s_n$ the $n$th partial sum, $S$ the sum, $R_n=S-s_n$. By the proof of the Alternating Series Test, $s_2\le s_4\le\cdots\le S\le\cdots\le s_5\le s_3\le s_1$. The $(n+1)$st term of the series is $(-1)^{n+2}a_{n+1}$, and $s_{n+1}=s_n+(-1)^{n+2}a_{n+1}$.
+
+\medskip\emph{Case 1: $n=2m$ is even ($m\ge1$).} Then $s_{2m}\le S\le s_{2m+1}$, and $s_{2m+1}=s_{2m}+a_{2m+1}$, so
+\begin{align*}
+0&\le S-s_{2m} &&\text{(}s_{2m}\le S\text{)}\\
+&\le s_{2m+1}-s_{2m} &&\text{(}S\le s_{2m+1}\text{)}\\
+&=a_{2m+1} &&\text{(the next term)}
+\end{align*}
+The first neglected term is $(-1)^{2m+2}a_{2m+1}=+a_{2m+1}$, so $R_n\ge0$ has the sign of the first neglected term, and $\abs{R_n}\le a_{n+1}$.
+
+\medskip\emph{Case 2: $n=2m+1$ is odd ($m\ge0$).} Then $s_{2m+2}\le S\le s_{2m+1}$ (for $m=0$ the right inequality is $S\le s_1$, the end of the chain), and $s_{2m+2}=s_{2m+1}-a_{2m+2}$, so
+\begin{align*}
+0&\le s_{2m+1}-S &&\text{(}S\le s_{2m+1}\text{)}\\
+&\le s_{2m+1}-s_{2m+2} &&\text{(}s_{2m+2}\le S\text{)}\\
+&=a_{2m+2} &&\text{(the next term)}
+\end{align*}
+that is, $-a_{2m+2}\le R_n\le0$. The first neglected term is $(-1)^{2m+3}a_{2m+2}=-a_{2m+2}$, so $R_n\le0$ has the sign of the first neglected term, and $\abs{R_n}\le a_{n+1}$.
+
+\medskip\emph{Conclusion.} In both cases $\abs{R_n}\le a_{n+1}$, and $S$ lies between $s_n$ and $s_{n+1}=s_n+(-1)^{n+2}a_{n+1}$. The figure shows both cases for $a_k=\frac1k$ (the number $\ln2\approx0.6931$ is quoted).
+\begin{center}
+\begin{tikzpicture}[x=3.5cm,y=1cm]
+  \draw[->] (0,0) -- (3.2,0) node[right] {$s$};
+  \draw[->] (0,-2.6) -- (3.2,-2.6) node[right] {$s$};
+  \draw[ultra thick,green!50!black] (0.8333,0) -- (2.8333,0);
+  \draw[thick,orange!80!black,<->] (0.8333,0.5) -- (1.9315,0.5);
+  \fill[blue!70!black] (0.8333,0) circle (1.7pt);
+  \fill[blue!70!black] (2.8333,0) circle (1.7pt);
+  \fill[red!70!black] (1.9315,0) circle (1.7pt);
+%@ g-rem1 | abs((float(Q(7,12))-0.5)*10-0.8333)<5e-4 and abs((float(Q(47,60))-0.5)*10-2.8333)<5e-4 and abs((float(log(2))-0.5)*10-1.9315)<5e-4 and Q(47,60)-Q(7,12) == Q(1,5) | \fill[red!70!black] (1.9315,0) circle (1.7pt);
+  \node[below,font=\scriptsize] at (0.8333,0) {$s_4$};
+  \node[below,font=\scriptsize] at (2.8333,0) {$s_5$};
+  \node[below,font=\scriptsize] at (1.9315,0) {$S$};
+  \node[above,font=\scriptsize,text=black] at (1.38,0.5) {$R_4>0$, $R_4\le a_5=0.2$};
+  \draw[ultra thick,green!50!black] (1.1667,-2.6) -- (2.8333,-2.6);
+  \draw[thick,orange!80!black,<->] (2.8333,-2.1) -- (1.9315,-2.1);
+  \fill[blue!70!black] (1.1667,-2.6) circle (1.7pt);
+  \fill[blue!70!black] (2.8333,-2.6) circle (1.7pt);
+  \fill[red!70!black] (1.9315,-2.6) circle (1.7pt);
+%@ g-rem2 | abs((float(Q(37,60))-0.5)*10-1.1667)<5e-4 and abs((float(Q(47,60))-0.5)*10-2.8333)<5e-4 and Q(47,60)-Q(37,60) == Q(1,6) | \fill[red!70!black] (1.9315,-2.6) circle (1.7pt);
+  \node[below,font=\scriptsize] at (1.1667,-2.6) {$s_6$};
+  \node[below,font=\scriptsize] at (2.8333,-2.6) {$s_5$};
+  \node[below,font=\scriptsize] at (1.9315,-2.6) {$S$};
+  \node[above,font=\scriptsize,text=black] at (2.38,-2.1) {$R_5<0$, $\lvert R_5\rvert\le a_6=0.1667$};
+\end{tikzpicture}
+\end{center}
 \end{proof}
+
+The figure uses the horizontal coordinate $10(s-0.5)$ (so $s_4=\frac7{12}$ is drawn at $0.8333$, $S=\ln2$ at $1.9315$, $s_5$ at $2.8333$ and $s_6$ at $1.1667$). In the upper line $n=4$ is even and $S$ lies to the right of $s_4$; in the lower line $n=5$ is odd and $S$ lies to the left of $s_5$.
+
+\medskip\textbf{Rate, sign and bound.} Before you use $\abs{R_n}\le a_{n+1}$, check three things. \emph{Rate:} the terms $a_k$ are nonincreasing (from the index you use) and tend to $0$. \emph{Sign:} $R_n$ has the sign of the first neglected term, so $S$ is above $s_n$ if that term is positive and below it if it is negative. \emph{Bound:} the inequality is non-strict, so to guarantee an error \emph{less than} $\varepsilon$ you need $a_{n+1}<\varepsilon$ with a strict inequality, and a decimal bound must be rounded outward.
 
 If the terms are nonincreasing only from index $N$ on, the same bound holds for every $n\ge N$, since the remainder is the same series started later (Theorem~\ref{10.3-thm:props}(5)).
 
 \begin{exmp}{How many terms are enough?}{howmany}
 How many terms of $\displaystyle\sum_{k=1}^\infty\frac{(-1)^{k+1}}{k^3}$ guarantee an error less than $10^{-4}$?
 
-\textbf{Solution.} The terms $\frac1{k^3}$ decrease to $0$. By the remainder theorem $\abs{R_n}\le\frac1{(n+1)^3}$, and $\frac1{(n+1)^3}<10^{-4}$ when $(n+1)^3>10^4$. Since $21^3=9261<10^4<10648=22^3$, we need $n+1\ge22$: $n=21$ terms. Then $s_{21}\approx0.901593$ and the true value is $S\approx0.901543$, an error of $5\times10^{-5}$, below the guaranteed bound $\frac1{22^3}\approx9.4\times10^{-5}$. For comparison, the positive series $\sum\frac1{k^3}$ needs $n=71$ terms for the same guarantee from the Integral Test bound $R_n<\frac1{2n^2}$ (Section~10.4), so the alternating signs help a great deal.
-%@ hm-a | 21**3 == 9261 and 22**3 == 10648 and 9261 < 10**4 and 10648 > 10**4 and abs(float(sum(Q((-1)**(j+1),j**3) for j in range(1,22)))-0.901593)<1e-6 and abs(float(3*zeta(3)/4)-0.901543)<1e-6 and abs(float(Q(1,22**3))-9.4e-5)<1e-6 and Q(1,2*71**2) < Q(1,10**4) and Q(1,2*70**2) > Q(1,10**4) | $s_{21}\approx0.901593$
+\textbf{Solution.}
+
+\medskip\emph{Step 1: the hypotheses.} $a_k=\dfrac1{k^3}>0$. The cube $k^3$ increases with $k$, so $a_k$ decreases, and $a_k\to0$. The remainder theorem applies.
+
+\medskip\emph{Step 2: the bound.} By the remainder theorem, $\abs{R_n}\le a_{n+1}=\dfrac1{(n+1)^3}$.
+
+\medskip\emph{Step 3: the condition.} We want the bound to be less than $10^{-4}$:
+\begin{align*}
+\frac1{(n+1)^3}&<10^{-4} &&\text{(the requirement)}\\
+(n+1)^3&>10^4 &&\text{(reciprocals; both sides positive)}
+\end{align*}
+\medskip\emph{Step 4: the smallest $n$.} We compute $21^3=441\cdot21=9261$ and $22^3=484\cdot22=10648$, so $21^3<10^4<22^3$. Since $n+1$ is an integer, $(n+1)^3>10^4$ holds exactly when $n+1\ge22$, that is, $n\ge21$. For $n=20$ the bound $\frac1{21^3}\approx1.08\times10^{-4}$ is not less than $10^{-4}$, so $20$ terms are not guaranteed.
+%@ hm-a | 21**2 == 441 and 21**3 == 9261 and 22**3 == 10648 and 9261 < 10**4 and 10648 > 10**4 and Q(1,21**3) > Q(1,10**4) and abs(float(Q(1,21**3))-1.08e-4)<5e-7 and Q(1,22**3) < Q(1,10**4) and 22**3 == 10648 | not less than $10^{-4}$, so $20$ terms are not guaranteed.
+\emph{Conclusion:} $n=21$ terms guarantee an error less than $10^{-4}$, and no smaller $n$ is guaranteed by this bound.
+
+\medskip\emph{Check.} $s_{21}\approx0.901593$ and the true value is $S=\frac34\zeta(3)\approx0.901543$ (the value of $\zeta(3)$ is quoted), so $\abs{R_{21}}=\abs{S-s_{21}}\approx5.0\times10^{-5}$. This is below the guaranteed bound $\frac1{22^3}\approx9.4\times10^{-5}$ (rounded up), which is below $10^{-4}$. For comparison, the positive series $\sum\frac1{k^3}$ needs $n=71$ terms for the same guarantee from the Integral Test bound $R_n<\frac1{2n^2}$ (Section~10.4): $\frac1{2n^2}<10^{-4}$ means $n^2>5000$, and $70^2=4900<5000<5041=71^2$. So the alternating signs help a great deal.
+%@ hm-b | abs(float(sum(Q((-1)**(j+1),j**3) for j in range(1,22)))-0.901593)<5e-7 and abs(float(3*zeta(3)/4)-0.901543)<5e-7 and abs(abs(float(3*zeta(3)/4-sum(Q((-1)**(j+1),j**3) for j in range(1,22))))-5.0e-5)<5e-7 and abs(float(Q(1,22**3))-9.4e-5)<1e-6 and Q(1,2*71**2) < Q(1,10**4) and Q(1,2*70**2) > Q(1,10**4) and 70**2 + 141 == 71**2 | $70^2=4900<5000<5041=71^2$. So the alternating signs help a great deal.
+
+\medskip\emph{Rate, sign and bound.} Rate: $\frac1{k^3}$ decreases to $0$. Sign: $n=21$ is odd, so the first neglected term $-a_{22}$ is negative and $R_{21}<0$, that is, $S<s_{21}$; indeed $0.901543<0.901593$. Bound: $\abs{R_{21}}\le\frac1{22^3}<10^{-4}$, with a strict inequality.
+
+\begin{center}
+\begin{tikzpicture}[x=0.42cm,y=1.3cm]
+  \draw[->] (0,-4.7) -- (27.5,-4.7) node[right] {$n$};
+  \draw[->] (0,-4.7) -- (0,-0.5) node[above] {log10};
+  \foreach \n in {1,5,10,15,20,25} \node[below,font=\scriptsize] at (\n,-4.7) {$\n$};
+  \foreach \v in {1,2,3,4} \node[left,font=\scriptsize] at (0,-\v) {$-\v$};
+  \draw[dashed,gray] (0,-4) -- (26,-4);
+  \node[right,font=\scriptsize,text=black] at (26,-4) {$0.0001$};
+  \draw[dashed,gray] (21,-4.7) -- (21,-0.5);
+  \node[above,font=\scriptsize,text=black] at (21,-0.5) {$n=21$};
+  \foreach \n/\s in {1/-0.9031, 2/-1.4314, 3/-1.8062, 4/-2.0969, 5/-2.3345, 6/-2.5353, 7/-2.7093, 8/-2.8627, 9/-3, 10/-3.1242, 11/-3.2375, 12/-3.3418, 13/-3.4384, 14/-3.5283, 15/-3.6124, 16/-3.6913, 17/-3.7658, 18/-3.8363, 19/-3.9031, 20/-3.9667, 21/-4.0273, 22/-4.0852, 23/-4.1406, 24/-4.1938, 25/-4.2449} {\fill[red!70!black] (\n,\s) circle (1.7pt);}
+%@ g-hm1 | all(abs(float(log(Q(1,(i+1)**3),10))-v)<5e-5 for i,v in [(1,-0.9031),(2,-1.4314),(3,-1.8062),(4,-2.0969),(5,-2.3345),(6,-2.5353),(7,-2.7093),(8,-2.8627),(9,-3),(10,-3.1242),(11,-3.2375),(12,-3.3418),(13,-3.4384),(14,-3.5283),(15,-3.6124),(16,-3.6913),(17,-3.7658),(18,-3.8363),(19,-3.9031),(20,-3.9667),(21,-4.0273),(22,-4.0852),(23,-4.1406),(24,-4.1938),(25,-4.2449)]) and Q(1,22**3) == Q(1,10648) | 24/-4.1938, 25/-4.2449} {\fill[red!70!black] (\n,\s) circle (1.7pt);}
+  \foreach \n/\s in {1/-1.0068, 2/-1.5761, 3/-1.979, 4/-2.2898, 5/-2.5422, 6/-2.7544, 7/-2.9373, 8/-3.098, 9/-3.2412, 10/-3.3704, 11/-3.488, 12/-3.5959, 13/-3.6956, 14/-3.7882, 15/-3.8747, 16/-3.9559, 17/-4.0323, 18/-4.1044, 19/-4.1728, 20/-4.2378, 21/-4.2997, 22/-4.3589, 23/-4.4154, 24/-4.4696, 25/-4.5216} {\fill[blue!70!black] (\n,\s) circle (1.7pt);}
+%@ g-hm2 | all(abs(float(log(abs(3*zeta(3)/4-sum(Q((-1)**(j+1),j**3) for j in range(1,i+1))),10))-v)<5e-5 for i,v in [(1,-1.0068),(2,-1.5761),(3,-1.979),(4,-2.2898),(5,-2.5422),(6,-2.7544),(7,-2.9373),(8,-3.098),(9,-3.2412),(10,-3.3704),(11,-3.488),(12,-3.5959),(13,-3.6956),(14,-3.7882),(15,-3.8747),(16,-3.9559),(17,-4.0323),(18,-4.1044),(19,-4.1728),(20,-4.2378),(21,-4.2997),(22,-4.3589),(23,-4.4154),(24,-4.4696),(25,-4.5216)]) and 22**3 == 10648 | 24/-4.4696, 25/-4.5216} {\fill[blue!70!black] (\n,\s) circle (1.7pt);}
+  \node[right,font=\scriptsize,text=red!70!black] at (8,-1.3) {red dots: log10 of the bound $1/(n+1)^3$};
+  \node[right,font=\scriptsize,text=blue!70!black] at (8,-1.7) {blue dots: log10 of the true error $\lvert R_n\rvert$};
+\end{tikzpicture}
+\end{center}
+The figure plots the base-10 logarithms of the bound $\frac1{(n+1)^3}$ (red) and of the true error (blue) for $n=1,\dots,25$. The bound drops below the line at $-4$ (that is, below $10^{-4}$) first at $n=21$, and the true error is always below the bound.
 \end{exmp}
 
 \begin{exmp}{Trapping the value between two partial sums}{bracket}
 Estimate $S=\displaystyle\sum_{k=0}^\infty\frac{(-1)^k}{2^k(k+1)}=1-\frac14+\frac1{12}-\frac1{32}+\frac1{80}-\cdots$ and say how far off the estimate can be.
 
-\textbf{Solution.} The terms $a_k=\frac1{2^k(k+1)}$ decrease to $0$. Using the first four terms, $s_4=1-\frac14+\frac1{12}-\frac1{32}=\frac{77}{96}\approx0.8021$; the next term is $+\frac1{80}$, so $s_5=\frac{391}{480}\approx0.8146$. By the theorem, $S$ lies between them: $0.8021<S<0.8146$. The remainder $R_4$ is positive (the first neglected term is positive) and at most $\frac1{80}=0.0125$. Taking the midpoint $0.8083$ as the estimate leaves an error of at most $0.0063$. (The exact value is $2\ln\frac32\approx0.8109$.)
-%@ br-a | sum(Q((-1)**j,2**j*(j+1)) for j in range(0,4)) == Q(77,96) and sum(Q((-1)**j,2**j*(j+1)) for j in range(0,5)) == Q(391,480) and abs(float(Q(77,96))-0.8021)<1e-4 and abs(float(Q(391,480))-0.8146)<1e-4 and abs(float(2*log(Q(3,2)))-0.8109)<1e-4 | $0.8021<S<0.8146$
-%@ br-b | abs(float((Q(77,96)+Q(391,480))/2)-0.8083)<1e-4 and abs(float(Q(1,160))-0.00625)<1e-6 | leaves an error of at most $0.0063$
+\textbf{Solution.}
+
+\medskip\emph{Step 1: the form of the test.} The series starts at $k=0$. Put $j=k+1$: then $(-1)^k=(-1)^{j+1}$ and the series is $\sum_{j=1}^\infty(-1)^{j+1}b_j$ with $b_j=\dfrac1{2^{j-1}j}$. So ``the first four terms'' means $s_4$ in the notation of the theorem, and the first neglected term is $b_5=\frac1{16\cdot5}=\frac1{80}$.
+
+\medskip\emph{Step 2: the hypotheses.} $b_j>0$. The denominator $2^{j-1}j$ is a product of two positive increasing factors, so it increases and $b_j$ decreases. Also $b_j\le\frac1{2^{j-1}}\to0$.
+
+\medskip\emph{Step 3: the partial sums.} With the common denominator $96$,
+\begin{align*}
+s_4&=1-\frac14+\frac1{12}-\frac1{32}=\frac{96}{96}-\frac{24}{96}+\frac8{96}-\frac3{96} &&\text{(denominator 96)}\\
+&=\frac{77}{96}\approx0.802083 &&\text{(}96-24+8-3=77\text{)}
+\end{align*}
+and with the common denominator $480$, $s_5=s_4+\frac1{80}=\frac{385}{480}+\frac6{480}=\frac{391}{480}\approx0.814583$.
+%@ br-a | sum(Q((-1)**j,2**j*(j+1)) for j in range(0,4)) == Q(77,96) and 96-24+8-3 == 77 and sum(Q((-1)**j,2**j*(j+1)) for j in range(0,5)) == Q(391,480) and Q(77,96) == Q(385,480) and abs(float(Q(77,96))-0.802083)<5e-7 and abs(float(Q(391,480))-0.814583)<5e-7 and Q(391,480) - Q(77,96) == Q(1,80) | $s_5=s_4+\frac1{80}=\frac{385}{480}+\frac6{480}=\frac{391}{480}\approx0.814583$.
+
+\medskip\emph{Step 4: the bracket.} By the remainder theorem $S$ lies between $s_4$ and $s_5$. The terms decrease strictly, so the inequalities are strict (for instance $s_4<s_6\le S$, because $s_6-s_4=b_5-b_6>0$). Rounding the lower end down and the upper end up,
+\[
+0.8020<s_4<S<s_5<0.8146 .
+\]
+\medskip\emph{Step 5: the sign and the size of the error.} The first neglected term $+\frac1{80}$ is positive, so $R_4=S-s_4>0$ and $R_4\le\frac1{80}=0.0125$. The midpoint of the bracket is $\frac12(s_4+s_5)=\frac12\cdot\frac{385+391}{480}=\frac{97}{120}\approx0.8083$. Taking it as the estimate, the error is at most half the length of the bracket, $\frac12\cdot\frac1{80}=\frac1{160}=0.00625$, which we round up to $0.0063$.
+%@ br-b | Q(77,96)+Q(1,80) == Q(391,480) and (Q(77,96)+Q(391,480))/2 == Q(97,120) and abs(float(Q(97,120))-0.8083)<5e-5 and abs(float(Q(1,160))-0.00625)<1e-9 and Q(1,160) == Q(1,80)/2 | the error is at most half the length of the bracket, $\frac12\cdot\frac1{80}=\frac1{160}=0.00625$, which we round up to $0.0063$.
+\emph{Conclusion:} $S\approx0.8083$ with an error of at most $0.0063$, and $0.8020<S<0.8146$. \emph{Check.} The exact value is $2\ln\frac32\approx0.8109$ (quoted; the next chapter derives it). It lies in the bracket, and $\abs{0.8109-0.8083}\approx0.0026\le0.0063$.
+%@ br-c | abs(float(2*log(Q(3,2)))-0.8109)<5e-5 and Q(77,96) < 2*log(Q(3,2)) and 2*log(Q(3,2)) < Q(391,480) and abs(float(2*log(Q(3,2))-Q(97,120)))<0.0063 and abs(float(2*log(Q(3,2))-Q(97,120))-0.0026)<5e-5 and Q(391,480) - Q(97,120) == Q(1,160) | $\abs{0.8109-0.8083}\approx0.0026\le0.0063$.
+
+\medskip\emph{Rate, sign and bound.} Rate: $b_j$ decreases to $0$. Sign: $R_4>0$, so $S$ is above $s_4$. Bound: $R_4\le\frac1{80}$, and the endpoints were rounded outward ($0.802083\to0.8020$ down, $0.814583\to0.8146$ up).
+
+\begin{center}
+\begin{tikzpicture}[x=0.6cm,y=1cm]
+  \draw[->] (0,0) -- (21.2,0) node[right] {$s$};
+  \foreach \t/\l in {0/0.800, 5/0.805, 10/0.810, 15/0.815, 20/0.820} \draw (\t,0.08) -- (\t,-0.08) node[below,font=\scriptsize] {$\l$};
+  \draw[ultra thick,green!50!black] (2.083,0) -- (14.583,0);
+  \fill[blue!70!black] (2.083,0) circle (1.7pt);
+  \fill[blue!70!black] (14.583,0) circle (1.7pt);
+  \fill[orange!80!black] (8.333,0) circle (1.7pt);
+  \fill[red!70!black] (10.93,0) circle (1.7pt);
+%@ g-br | abs((float(Q(77,96))-0.8)*1000-2.083)<5e-4 and abs((float(Q(391,480))-0.8)*1000-14.583)<5e-4 and abs((float(Q(97,120))-0.8)*1000-8.333)<5e-4 and abs((float(2*log(Q(3,2)))-0.8)*1000-10.93)<5e-3 and Q(391,480)-Q(77,96) == Q(1,80) | \fill[red!70!black] (10.93,0) circle (1.7pt);
+  \node[above,font=\scriptsize] at (2.083,0.1) {$s_4$};
+  \node[above,font=\scriptsize] at (14.583,0.1) {$s_5$};
+  \node[above,font=\scriptsize] at (8.333,0.1) {midpoint $0.8083$};
+  \node[below,font=\scriptsize,text=red!70!black] at (10.93,-0.45) {$S\approx0.8109$};
+  \node[above,font=\scriptsize,text=black] at (8.333,0.75) {green bar: $S$ lies here (length $a_5=1/80$)};
+\end{tikzpicture}
+\end{center}
+The figure uses the coordinate $1000(s-0.8)$ on the horizontal axis.
 \end{exmp}
 
 \begin{kc}{Remainders}{remkc}
@@ -153,11 +453,52 @@ The alternating harmonic series converges, but only because of its signs: with a
 The series $\sum a_k$ \emph{converges absolutely} if $\sum\abs{a_k}$ converges. It \emph{converges conditionally} if $\sum a_k$ converges but $\sum\abs{a_k}$ diverges.
 \end{defn}
 
+The figure compares the two series $\sum\abs{a_k}=\sum\frac1k$ and $\sum a_k=\sum\frac{(-1)^{k+1}}k$ through their partial sums. The red dots (the absolute values) keep growing, like $\ln n$; the blue dots (the signed terms) settle near $\ln2$. So this series converges, but not absolutely: it converges conditionally.
+
+\begin{center}
+\begin{tikzpicture}[x=0.9cm,y=1.5cm]
+  \draw[->] (0,0) -- (13.2,0) node[right] {$n$};
+  \draw[->] (0,0) -- (0,3.4) node[above] {partial sum};
+  \foreach \n in {1,...,12} \node[below,font=\scriptsize] at (\n,0) {$\n$};
+  \foreach \v in {1,2,3} \node[left,font=\scriptsize] at (0,\v) {$\v$};
+  \draw[dashed,gray] (0,0.6931) -- (12.6,0.6931);
+  \node[right,font=\scriptsize,text=black] at (12.6,0.6931) {$\ln2\approx0.693$};
+  \foreach \n/\s in {1/1, 2/1.5, 3/1.8333, 4/2.0833, 5/2.2833, 6/2.45, 7/2.5929, 8/2.7179, 9/2.829, 10/2.929, 11/3.0199, 12/3.1032} {\fill[red!70!black] (\n,\s) circle (1.7pt);}
+%@ g-ac1 | all(abs(float(harmonic(i))-v)<5e-5 for i,v in [(1,1),(2,1.5),(3,1.8333),(4,2.0833),(5,2.2833),(6,2.45),(7,2.5929),(8,2.7179),(9,2.829),(10,2.929),(11,3.0199),(12,3.1032)]) and harmonic(4) == Q(25,12) | 11/3.0199, 12/3.1032} {\fill[red!70!black] (\n,\s) circle (1.7pt);}
+  \foreach \n/\s in {1/1, 2/0.5, 3/0.8333, 4/0.5833, 5/0.7833, 6/0.6167, 7/0.7595, 8/0.6345, 9/0.7456, 10/0.6456, 11/0.7365, 12/0.6532} {\fill[blue!70!black] (\n,\s) circle (1.7pt);}
+%@ g-ac2 | all(abs(float(sum(Q((-1)**(j+1),j) for j in range(1,i+1)))-v)<5e-5 for i,v in [(1,1),(2,0.5),(3,0.8333),(4,0.5833),(5,0.7833),(6,0.6167),(7,0.7595),(8,0.6345),(9,0.7456),(10,0.6456),(11,0.7365),(12,0.6532)]) and sum(Q((-1)**(j+1),j) for j in range(1,5)) == Q(7,12) | 11/0.7365, 12/0.6532} {\fill[blue!70!black] (\n,\s) circle (1.7pt);}
+  \node[above,font=\scriptsize,text=red!70!black] at (6,3.1) {red dots: partial sums of $\sum\lvert a_k\rvert=\sum1/k$, still growing};
+  \node[above,font=\scriptsize,text=blue!70!black] at (6,1.2) {blue dots: partial sums of $\sum a_k$, settling near $\ln2$};
+\end{tikzpicture}
+\end{center}
+
 \begin{thm}{Absolute convergence implies convergence}{absconv}
 If $\sum\abs{a_k}$ converges, then $\sum a_k$ converges, and $\abs{\sum a_k}\le\sum\abs{a_k}$. Equivalently, if $\sum a_k$ diverges, then $\sum\abs{a_k}$ diverges.
 \end{thm}
 \begin{proof}
-For every $k$, $-\abs{a_k}\le a_k\le\abs{a_k}$, so $0\le a_k+\abs{a_k}\le2\abs{a_k}$. The series $\sum2\abs{a_k}$ converges (Theorem~\ref{10.3-thm:props}(1)), so $\sum(a_k+\abs{a_k})$ converges by the Comparison Test (Theorem~\ref{10.5-thm:comp}). Since $a_k=(a_k+\abs{a_k})-\abs{a_k}$, the series $\sum a_k$ is a difference of two convergent series and converges (Theorem~\ref{10.3-thm:props}(3)). For the inequality, let $s_n$ and $A_n$ be the partial sums of $\sum a_k$ and $\sum\abs{a_k}$. By the triangle inequality $\abs{s_n}\le A_n\le A=\sum\abs{a_k}$ (Theorem~\ref{10.3-thm:posterms}(a)). As $n\to\infty$, $\abs{s_n}\to\abs S$, and limits preserve non-strict inequalities (Theorem~\ref{app-thm:ineq}), so $\abs S\le A$. The second statement is the contrapositive.
+\emph{Hypothesis.} $\sum\abs{a_k}$ converges; let $A=\sum\abs{a_k}$, and let $s_n$ and $A_n$ be the $n$th partial sums of $\sum a_k$ and $\sum\abs{a_k}$.
+
+\medskip\emph{Step 1: a nonnegative series.} For every $k$, $-\abs{a_k}\le a_k\le\abs{a_k}$ (definition of the absolute value). Adding $\abs{a_k}$ to all three parts,
+\[
+0\le a_k+\abs{a_k}\le2\abs{a_k}\qquad\text{for every }k .
+\]
+\medskip\emph{Step 2: $\sum(a_k+\abs{a_k})$ converges.} The series $\sum2\abs{a_k}$ converges (Theorem~\ref{10.3-thm:props}(1), with $c=2$). By Step 1 and the Comparison Test (Theorem~\ref{10.5-thm:comp}(1), with $N=1$), $\sum(a_k+\abs{a_k})$ converges.
+
+\medskip\emph{Step 3: $\sum a_k$ converges.} We have $a_k=(a_k+\abs{a_k})-\abs{a_k}$. Both $\sum(a_k+\abs{a_k})$ and $\sum\abs{a_k}$ converge, so their difference $\sum a_k$ converges (Theorem~\ref{10.3-thm:props}(3)). Let $S$ be its sum.
+
+\medskip\emph{Step 4: the inequality $\abs S\le A$.} For every $n$,
+\begin{align*}
+\abs{s_n}&=\abs{a_1+\cdots+a_n} &&\text{(definition of }s_n\text{)}\\
+&\le\abs{a_1}+\cdots+\abs{a_n}=A_n &&\text{(triangle inequality, }n\text{ terms)}\\
+&\le A &&\text{(a partial sum of terms }\ge0\text{ is }\le A\text{)}
+\end{align*}
+The last line is Theorem~\ref{10.3-thm:posterms}(a): $A_n\le A$ for a series of nonnegative terms.
+Now $s_n\to S$ gives $\abs{s_n}\to\abs S$, because $\bigl|\abs{s_n}-\abs S\bigr|\le\abs{s_n-S}$. Limits preserve non-strict inequalities (Theorem~\ref{app-thm:ineq}), so $\abs S\le A$.
+
+\medskip\emph{Step 5: the second statement.} It is the contrapositive of the first: if $\sum a_k$ diverged while $\sum\abs{a_k}$ converged, Step 3 would be contradicted.
+
+\emph{Check.} For $\sum\frac{(-1)^{k+1}}{k^2}$: $\abs S=\frac{\pi^2}{12}\approx0.8225\le\frac{\pi^2}6\approx1.6449=\sum\frac1{k^2}$ (both values are quoted).
+%@ ac-chk | abs(float(pi**2/12)-0.8225)<5e-5 and abs(float(pi**2/6)-1.6449)<5e-5 and simplify(pi**2/6 - 2*(pi**2/12)) == 0 | $\abs S=\frac{\pi^2}{12}\approx0.8225\le\frac{\pi^2}6\approx1.6449=\sum\frac1{k^2}$ (both values are quoted).
 \end{proof}
 
 Consequences: if all terms are $\ge0$, convergence is absolute convergence, so ``conditional'' only concerns series with mixed signs. To test absolute convergence, apply the tests for nonnegative terms (Divergence, Integral, Comparison, Limit Comparison) to $\sum\abs{a_k}$. Series divide into three classes: absolutely convergent, conditionally convergent, divergent.
@@ -166,43 +507,175 @@ Consequences: if all terms are $\ge0$, convergence is absolute convergence, so `
 The series $\displaystyle\sum_{k=1}^\infty\frac{(-1)^{k+1}}{k^p}$ converges absolutely if $p>1$, converges conditionally if $0<p\le1$, and diverges if $p\le0$.
 \end{thm}
 \begin{proof}
-The series of absolute values is the $p$-series $\sum\frac1{k^p}$, which converges if and only if $p>1$ (Theorem~\ref{10.4-thm:pseries}); this gives absolute convergence for $p>1$ and the failure of absolute convergence for $p\le1$. If $0<p\le1$, then $a_k=k^{-p}$ is decreasing and tends to $0$, so the series converges by the Alternating Series Test: it converges conditionally. If $p\le0$, then $\abs{a_k}=k^{-p}\ge1$ does not tend to $0$, and the series diverges by the Divergence Test.
+\emph{Hypothesis.} $p$ is a real number and $a_k=k^{-p}>0$. The series of absolute values is the $p$-series $\sum\frac1{k^p}$, which converges if and only if $p>1$ (Theorem~\ref{10.4-thm:pseries}).
+
+\medskip\emph{Case 1: $p>1$.} $\sum\abs{(-1)^{k+1}k^{-p}}=\sum\frac1{k^p}$ converges, so the series converges absolutely, and then it converges (Theorem~\ref{thm:absconv}).
+
+\medskip\emph{Case 2: $0<p\le1$.}
+\begin{enumerate}[nosep,label=(\roman*)]
+  \item \emph{Not absolutely convergent.} $\sum\abs{a_k}=\sum\frac1{k^p}$ is a $p$-series with $p\le1$, which diverges.
+  \item \emph{The first condition.} For $k\ge1$, $k<k+1$ gives $k^p<(k+1)^p$ because $t\mapsto t^p$ is increasing for $p>0$, and so $a_{k+1}=\frac1{(k+1)^p}<\frac1{k^p}=a_k$: the terms decrease.
+  \item \emph{The second condition.} $k^p\to\infty$ because $p>0$, so $a_k=\frac1{k^p}\to0$.
+  \item \emph{Conclusion of the case.} By (ii), (iii) and the Alternating Series Test the series converges. With (i), it converges conditionally.
+\end{enumerate}
+\medskip\emph{Case 3: $p\le0$.} Then $-p\ge0$ and $\abs{(-1)^{k+1}k^{-p}}=k^{-p}\ge1$ for $k\ge1$ (a nonnegative power of a number $\ge1$ is $\ge1$). The terms do not tend to $0$, so the series diverges by the Divergence Test (Theorem~\ref{10.4-thm:divtest}).
+
+\medskip\emph{Conclusion.} The three cases cover every real $p$, which proves the theorem. \emph{Check.} $p=\frac12$: $a_1=1>a_2=0.7071>a_3=0.5774$, decreasing to $0$, while $\sum\frac1{\sqrt k}$ diverges ($p=\frac12\le1$).
+%@ altp-chk | all(1/sqrt(Integer(j+1)) < 1/sqrt(Integer(j)) for j in range(1,60)) and [round(float(1/sqrt(Integer(j))),4) for j in (1,2,3)] == [1.0,0.7071,0.5774] and limit(1/sqrt(k),k,oo) == 0 | $a_1=1>a_2=0.7071>a_3=0.5774$, decreasing to $0$, while $\sum\frac1{\sqrt k}$ diverges ($p=\frac12\le1$).
 \end{proof}
 
 \begin{exmp}{Classifying series}{classify}
 Classify as absolutely convergent, conditionally convergent or divergent: (a)~$\displaystyle\sum_{k=1}^\infty\frac{(-1)^{k+1}}{k^{2/3}}$; \quad (b)~$\displaystyle\sum_{k=1}^\infty\frac{(-1)^k}{k^2+1}$; \quad (c)~$\displaystyle\sum_{k=1}^\infty\frac{\cos k}{k^{3/2}+1}$; \quad (d)~$\displaystyle\sum_{k=1}^\infty(-1)^k\frac k{2k+1}$; \quad (e)~$\displaystyle\sum_{k=1}^\infty(-1)^{k+1}\frac{2+(-1)^k}{k^2}$.
 
-\textbf{Solution.} (a) Alternating $p$-series with $p=\frac23\in(0,1]$: conditionally convergent. (b) $\frac1{k^2+1}<\frac1{k^2}$, so the series of absolute values converges by the Comparison Test: absolutely convergent. (c) The signs of $\cos k$ do not alternate regularly, so the Alternating Series Test does not apply, but $\abs{\cos k}\le1$ gives $\frac{\abs{\cos k}}{k^{3/2}+1}<\frac1{k^{3/2}}$, a convergent $p$-series: absolutely convergent. (d) $\abs{a_k}=\frac k{2k+1}\to\frac12\ne0$: diverges.
-%@ cl-d | limit(k/(2*k+1),k,oo) == Q(1,2) and all(Q(1,j*j+1) < Q(1,j*j) for j in range(1,30)) and all(abs(cos(j))/(j**Q(3,2)+1) < 1/j**Q(3,2) for j in range(1,40)) | $\abs{a_k}=\frac k{2k+1}\to\frac12\ne0$: diverges
+\textbf{Solution.} For each series we look at the absolute values first. If they converge, we are done (absolutely convergent). If they diverge, we ask whether the series itself converges.
 
-(e) The terms are $+\frac1{k^2}$ for odd $k$ and $-\frac3{k^2}$ for even $k$: they alternate, but $a_k=\frac{2+(-1)^k}{k^2}$ is not nonincreasing ($a_3=\frac19<a_4=\frac3{16}$), so the Alternating Series Test is not available. It is not needed: $\abs{a_k}\le\frac3{k^2}$, so the series converges absolutely.
-%@ cl-e | [Q(2+(-1)**j,j*j) for j in range(1,5)] == [1,Q(3,4),Q(1,9),Q(3,16)] and all(Q(2+(-1)**j,j*j) <= Q(3,j*j) for j in range(1,40)) | $a_3=\frac19<a_4=\frac3{16}$
+\medskip\emph{(a) Step 1: the type.} This is the alternating $p$-series with $p=\frac23$ (Theorem~\ref{thm:altp}). \emph{Step 2: the range.} $0<\frac23\le1$, so it converges conditionally. \emph{Conclusion:} conditionally convergent. \emph{Check.} $k^{2/3}\le k$ gives $\frac1{k^{2/3}}\ge\frac1k$, and $\sum\frac1k$ diverges, so $\sum\abs{a_k}$ diverges (Comparison Test (2)): the series is not absolutely convergent; and $\frac1{k^{2/3}}$ decreases to $0$, so it converges.
+
+\medskip\emph{(b) Step 1: absolute values.} $\abs{a_k}=\dfrac1{k^2+1}$. \emph{Step 2: the inequality.} $k^2+1>k^2>0$, so $\dfrac1{k^2+1}<\dfrac1{k^2}$ (reciprocals reverse inequalities). \emph{Step 3: the comparison.} $\sum\frac1{k^2}$ converges ($p=2>1$), so $\sum\abs{a_k}$ converges by the Comparison Test (1). \emph{Conclusion:} absolutely convergent. \emph{Check.} $\abs{a_1}=\frac12<1$ and $\abs{a_2}=\frac15<\frac14$.
+%@ cl-b | all(Q(1,j*j+1) < Q(1,j*j) for j in range(1,40)) and [Q(1,j*j+1) for j in (1,2)] == [Q(1,2),Q(1,5)] and Q(1,5) < Q(1,4) | $\abs{a_1}=\frac12<1$ and $\abs{a_2}=\frac15<\frac14$.
+
+\medskip\emph{(c) Step 1: why not the test.} The signs of $\cos k$ ($k$ in radians) follow no regular alternating pattern, so the Alternating Series Test does not apply. We do not need it. \emph{Step 2: absolute values.} $\abs{\cos k}\le1$, so
+\begin{align*}
+\abs{a_k}=\frac{\abs{\cos k}}{k^{3/2}+1}&\le\frac1{k^{3/2}+1} &&\text{(}\abs{\cos k}\le1\text{)}\\
+&<\frac1{k^{3/2}} &&\text{(larger denominator, smaller fraction)}
+\end{align*}
+\emph{Step 3: the comparison.} $\sum\frac1{k^{3/2}}$ is a $p$-series with $p=\frac32>1$, so it converges. By the Comparison Test (1), $\sum\abs{a_k}$ converges. \emph{Conclusion:} absolutely convergent. \emph{Check.} $\abs{a_1}=\frac{\abs{\cos1}}2\approx0.270<1$ and $\abs{a_2}=\frac{\abs{\cos2}}{2.828+1}\approx0.109<\frac1{2.828}\approx0.354$.
+%@ cl-c | all(abs(cos(j))/(j**Q(3,2)+1) < 1/j**Q(3,2) for j in range(1,40)) and abs(float(abs(cos(1))/2)-0.270)<5e-4 and abs(float(abs(cos(2))/(2**Q(3,2)+1))-0.109)<5e-4 and abs(float(1/2**Q(3,2))-0.354)<5e-4 | $\abs{a_2}=\frac{\abs{\cos2}}{2.828+1}\approx0.109<\frac1{2.828}\approx0.354$.
+
+\medskip\emph{(d) Step 1: the size of the terms.} $\abs{a_k}=\dfrac k{2k+1}=\dfrac1{2+1/k}\to\dfrac12\ne0$ (divide the numerator and the denominator by $k$). \emph{Step 2: the Divergence Test.} The terms $(-1)^k\frac k{2k+1}$ do not tend to $0$, so the series diverges. \emph{Conclusion:} divergent. \emph{Check.} $\abs{a_{100}}=\frac{100}{201}\approx0.4975$.
+%@ cl-d | limit(k/(2*k+1),k,oo) == Q(1,2) and abs(float(Q(100,201))-0.4975)<5e-5 and Q(100,201)-Q(1,2) == Q(-1,402) | $\abs{a_{100}}=\frac{100}{201}\approx0.4975$.
+
+\medskip\emph{(e) Step 1: the terms.} The terms are $(-1)^{k+1}\dfrac{2+(-1)^k}{k^2}$: for odd $k$ the factor is $+\frac{2-1}{k^2}=+\frac1{k^2}$, for even $k$ it is $-\frac{2+1}{k^2}=-\frac3{k^2}$. They alternate in sign, but $a_k=\frac{2+(-1)^k}{k^2}$ is not nonincreasing: $a_3=\frac19<a_4=\frac3{16}$, so the Alternating Series Test is not available. \emph{Step 2: it is not needed.} $2+(-1)^k\le3$ gives $\abs{a_k}\le\frac3{k^2}$. \emph{Step 3: the comparison.} $\sum\frac3{k^2}=3\sum\frac1{k^2}$ converges (Theorem~\ref{10.3-thm:props}(1) and the $p$-series with $p=2$), so $\sum\abs{a_k}$ converges by the Comparison Test. \emph{Conclusion:} absolutely convergent. \emph{Check.} $a_1=1$, $a_2=\frac34$, $a_3=\frac19$, $a_4=\frac3{16}$, each at most $\frac3{k^2}$.
+%@ cl-e | [Q(2+(-1)**j,j*j) for j in range(1,5)] == [1,Q(3,4),Q(1,9),Q(3,16)] and all(Q(2+(-1)**j,j*j) <= Q(3,j*j) for j in range(1,40)) and Q(1,9) < Q(3,16) | $a_1=1$, $a_2=\frac34$, $a_3=\frac19$, $a_4=\frac3{16}$, each at most $\frac3{k^2}$.
 \end{exmp}
 
 \begin{exmp}{A parameter}{pparam}
 For which $p$ is $\displaystyle\sum_{k=1}^\infty(-1)^k\frac k{k^p+1}$ absolutely convergent, conditionally convergent, divergent?
 
-\textbf{Solution.} Write $a_k=\frac k{k^p+1}$. \emph{Divergent:} if $p\le1$ then $a_k\ge\frac k{k+1}\ge\frac12$ (for $p<1$, $k^p\le k$; for $p=1$ equal), so $a_k\not\to0$ and the series diverges. \emph{Convergent:} if $p>1$, $a_k\to0$ (the denominator grows faster than $k$), and $f(x)=\frac x{x^p+1}$ has $f'(x)=\frac{1-(p-1)x^p}{(x^p+1)^2}<0$ once $x^p>\frac1{p-1}$, so $a_k$ is eventually decreasing and the Alternating Series Test shows convergence. \emph{Absolute:} $\abs{a_k}\sim k^{1-p}$; by the Limit Comparison Test with $\frac1{k^{p-1}}$ (the ratio $\frac{k^p}{k^p+1}\to1$), $\sum\abs{a_k}$ converges if and only if $p-1>1$. So: absolutely convergent for $p>2$, conditionally convergent for $1<p\le2$, divergent for $p\le1$.
-%@ pp-a | simplify(diff(x/(x**Q(3,2)+1),x) - (1-(Q(3,2)-1)*x**Q(3,2))/(x**Q(3,2)+1)**2) == 0 and limit(k**Q(5,2)/(k**Q(5,2)+1),k,oo) == 1 and limit(k/(k**Q(3,2)+1),k,oo) == 0 and all(Q(j,j+1) >= Q(1,2) for j in range(1,40)) | $f'(x)=\frac{1-(p-1)x^p}{(x^p+1)^2}<0$
+\textbf{Solution.} Write $a_k=\dfrac k{k^p+1}>0$ (for every real $p$ and $k\ge1$). We consider the ranges of $p$ in turn.
+
+\medskip\emph{Case 1: $p\le1$ (divergent).} For $k\ge1$ and $p\le1$ we have $k^p=k\cdot k^{p-1}\le k$ (because $k^{p-1}\le1$ when $k\ge1$ and $p-1\le0$). Then
+\begin{align*}
+k^p+1&\le k+1 &&\text{(add 1)}\\
+a_k=\frac k{k^p+1}&\ge\frac k{k+1} &&\text{(smaller denominator, larger fraction)}\\
+&\ge\frac12 &&\text{(}2k\ge k+1\text{ for }k\ge1\text{)}
+\end{align*}
+So $a_k\not\to0$ and the series diverges by the Divergence Test. \emph{Check} ($p=1$): $a_k=\frac k{k+1}\to1$.
+
+\medskip\emph{Case 2: $p>1$ (convergent).} \emph{The limit.} $0<a_k<\dfrac k{k^p}=k^{1-p}\to0$ because $1-p<0$. \emph{Eventually decreasing.} Let $f(x)=\dfrac x{x^p+1}$. By the quotient rule,
+\begin{align*}
+f'(x)&=\frac{1\cdot(x^p+1)-x\cdot px^{p-1}}{(x^p+1)^2} &&\text{(quotient rule)}\\
+&=\frac{x^p+1-px^p}{(x^p+1)^2} &&\text{(}x\cdot x^{p-1}=x^p\text{)}\\
+&=\frac{1-(p-1)x^p}{(x^p+1)^2} &&\text{(}x^p-px^p=-(p-1)x^p\text{)}
+\end{align*}
+%@ pp-a | simplify(diff(x/(x**Q(3,2)+1),x) - (1-(Q(3,2)-1)*x**Q(3,2))/(x**Q(3,2)+1)**2) == 0 and simplify(diff(x/(x**3+1),x) - (1-(3-1)*x**3)/(x**3+1)**2) == 0 and limit(k/(k**Q(3,2)+1),k,oo) == 0 | &=\frac{1-(p-1)x^p}{(x^p+1)^2} &&\text{(}x^p-px^p=-(p-1)x^p\text{)}
+Since $p-1>0$ and the denominator is positive, $f'(x)<0$ exactly when $x^p>\frac1{p-1}$. So $f$ is decreasing for all large $x$, and $a_k$ is eventually decreasing. By the Alternating Series Test (applied to the tail) the series converges.
+
+\medskip\emph{Case 3: absolute convergence (for $p>1$).} Take $b_k=\dfrac1{k^{p-1}}>0$. The ratio is
+\[
+\frac{a_k}{b_k}=\frac k{k^p+1}\cdot k^{p-1}=\frac{k^p}{k^p+1}=\frac1{1+k^{-p}}\longrightarrow1 ,
+\]
+because $k^{-p}\to0$ for $p>0$. The limit $L=1$ lies in $(0,\infty)$, so by the Limit Comparison Test (1) $\sum\abs{a_k}$ and $\sum b_k$ both converge or both diverge. The series $\sum\frac1{k^{p-1}}$ is a $p$-series with exponent $p-1$; it converges if and only if $p-1>1$, that is, $p>2$.
+%@ pp-b | limit(k**Q(5,2)/(k**Q(5,2)+1),k,oo) == 1 and limit(k**Q(3,2)/(k**Q(3,2)+1),k,oo) == 1 and Q(2)*Q(1,2) == 1 | \frac{a_k}{b_k}=\frac k{k^p+1}\cdot k^{p-1}=\frac{k^p}{k^p+1}=\frac1{1+k^{-p}}\longrightarrow1 ,
+
+\medskip\emph{Conclusion.} The series is absolutely convergent for $p>2$, conditionally convergent for $1<p\le2$, and divergent for $p\le1$ (the figure shows the three ranges). \emph{Check} ($p=\frac32$): $a_1=0.5$, $a_2=0.5224$, $a_3=0.4842$, $a_4=0.4444$, so the terms rise once and then decrease (the threshold of Case 2 is $x>2^{2/3}\approx1.59$); the series converges by the test, and $\sum\abs{a_k}$ behaves like $\sum\frac1{\sqrt k}$, which diverges.
+%@ pp-c | [round(float(Q(j)/(Q(j)**Q(3,2)+1)),4) for j in (1,2,3,4)] == [0.5,0.5224,0.4842,0.4444] and abs(float(2**Q(2,3))-1.59)<5e-3 and Q(3,2)-1 == Q(1,2) | the series converges by the test, and $\sum\abs{a_k}$ behaves like $\sum\frac1{\sqrt k}$, which diverges.
+
+\begin{center}
+\begin{tikzpicture}[x=3cm,y=0.9cm]
+  \draw[->] (0,0) -- (3.4,0) node[right] {$p$};
+  \foreach \t in {0,1,2,3} \draw (\t,0.08) -- (\t,-0.08) node[below,font=\scriptsize] {$\t$};
+  \draw[dashed,gray] (1,0) -- (1,3.4);
+  \draw[dashed,gray] (2,0) -- (2,3.4);
+  \draw[thick,red!70!black] (0,1) -- (1,1);
+  \fill[red!70!black] (1,1) circle (1.7pt);
+%@ g-pp1 | limit(k/(k**1+1),k,oo) == 1 | \fill[red!70!black] (1,1) circle (1.7pt);
+  \draw[thick,orange!80!black] (1,2) -- (2,2);
+  \draw[orange!80!black,fill=white] (1,2) circle (1.7pt);
+  \fill[orange!80!black] (2,2) circle (1.7pt);
+%@ g-pp2 | limit(k**2/(k**2+1),k,oo) == 1 | \fill[orange!80!black] (2,2) circle (1.7pt);
+  \draw[thick,green!50!black] (2,3) -- (3,3);
+  \draw[green!50!black,fill=white] (2,3) circle (1.7pt);
+  \node[above,font=\scriptsize,text=red!70!black] at (0.5,1) {divergent: $p\le1$};
+  \node[above,font=\scriptsize,text=orange!80!black] at (1.5,2) {conditional: $1<p\le2$};
+  \node[above,font=\scriptsize,text=green!50!black] at (2.5,3) {absolute: $p>2$};
+\end{tikzpicture}
+\end{center}
 \end{exmp}
 
 \begin{exmp}{Signs that do not alternate}{sinexp}
 Show that $S=\displaystyle\sum_{k=1}^\infty\frac{\sin k}{2^k}$ converges, and bound $S$ using three terms.
 
-\textbf{Solution.} The signs of $\sin k$ follow no simple pattern, so the Alternating Series Test is of no use. But $\abs{\frac{\sin k}{2^k}}\le\frac1{2^k}$, and $\sum\frac1{2^k}=1$ converges, so the series converges absolutely, hence converges, and $\abs S\le\sum\frac1{2^k}=1$ (Theorem~\ref{thm:absconv}). The same argument applied to the tail gives $\abs{S-s_3}\le\sum_{k>3}\frac1{2^k}=\frac18$. With $s_3=\frac{\sin1}2+\frac{\sin2}4+\frac{\sin3}8\approx0.6657$ this gives $0.5407\le S\le0.7907$. (The true value is about $0.5928$.)
-%@ se-a | summation(Q(1,2)**k,(k,1,oo)) == 1 and summation(Q(1,2)**k,(k,4,oo)) == Q(1,8) and abs(float(sin(1)/2+sin(2)/4+sin(3)/8)-0.6657)<1e-4 and abs(float(sin(1)/2+sin(2)/4+sin(3)/8-Q(1,8))-0.5407)<1e-4 and abs(float(sin(1)/2+sin(2)/4+sin(3)/8+Q(1,8))-0.7907)<1e-4 and abs(sum(float(sin(j)/2**j) for j in range(1,80))-0.5928)<1e-4 | $0.5407\le S\le0.7907$
+\textbf{Solution.}
+
+\medskip\emph{Step 1: why not the test.} The signs of $\sin k$ ($k$ in radians) follow no simple pattern, so the Alternating Series Test is of no use.
+
+\medskip\emph{Step 2: absolute values.} $\abs{\sin k}\le1$, so $\abs{\dfrac{\sin k}{2^k}}\le\dfrac1{2^k}$.
+
+\medskip\emph{Step 3: the comparison series.} $\sum\frac1{2^k}$ is geometric with first term $\frac12$ and ratio $\frac12$, so its sum is $\dfrac{1/2}{1-1/2}=1$. By the Comparison Test (1), $\sum\abs{\frac{\sin k}{2^k}}\le1$ converges. So the series converges absolutely, hence converges (Theorem~\ref{thm:absconv}), and $\abs S\le\sum\abs{a_k}\le1$.
+%@ se-a | summation(Q(1,2)**k,(k,1,oo)) == 1 | and $\abs S\le\sum\abs{a_k}\le1$.
+
+\medskip\emph{Step 4: the tail.} The error after three terms is the tail $S-s_3=\sum_{k=4}^\infty\frac{\sin k}{2^k}$. The same argument applied to the tail gives
+\[
+\abs{S-s_3}\le\sum_{k=4}^\infty\frac1{2^k}=\frac{1/16}{1-1/2}=\frac18 ,
+\]
+since the tail is geometric with first term $\frac1{2^4}=\frac1{16}$ and ratio $\frac12$.
+%@ se-b | summation(Q(1,2)**k,(k,4,oo)) == Q(1,8) | since the tail is geometric with first term $\frac1{2^4}=\frac1{16}$ and ratio $\frac12$.
+
+\medskip\emph{Step 5: the three terms.} With the calculator in radian mode,
+\[
+s_3=\frac{\sin1}2+\frac{\sin2}4+\frac{\sin3}8\approx0.42074+0.22732+0.01764=0.66570 .
+\]
+\medskip\emph{Step 6: the bounds.} From $\abs{S-s_3}\le\frac18=0.125$ we get $s_3-0.125\le S\le s_3+0.125$, that is, with the lower end rounded down and the upper end up (the unrounded ends are $0.540700$ and $0.790700$),
+\[
+0.5406\le S\le0.7907 .
+\]
+\emph{Conclusion:} $S$ converges, and $0.5406\le S\le0.7907$. \emph{Check.} The true value is about $0.5928$ (summing $80$ terms), which lies in the interval; the figure shows $s_n$ for $n\le10$ inside the green band.
+%@ se-c | abs(float(sin(1)/2)-0.42074)<5e-6 and abs(float(sin(2)/4)-0.22732)<5e-6 and abs(float(sin(3)/8)-0.01764)<5e-6 and abs(float(sin(1)/2+sin(2)/4+sin(3)/8)-0.66570)<5e-6 and abs(float(sin(1)/2+sin(2)/4+sin(3)/8-Q(1,8))-0.5407)<1e-4 and float(sin(1)/2+sin(2)/4+sin(3)/8-Q(1,8)) > 0.5406 and float(sin(1)/2+sin(2)/4+sin(3)/8+Q(1,8)) < 0.7907 and abs(sum(float(sin(j)/2**j) for j in range(1,80))-0.5928)<5e-5 and Q(1,2)*Q(1,4) == Q(1,8) | which lies in the interval; the figure shows $s_n$ for $n\le10$ inside the green band.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=8cm]
+  \fill[green!15] (3,0.5406) rectangle (10.6,0.7907);
+  \draw[->] (0,0.4) -- (12.6,0.4) node[right] {$n$};
+  \draw[->] (0,0.4) -- (0,0.86) node[above] {$s_n$};
+  \foreach \n in {1,...,10} \node[below,font=\scriptsize] at (\n,0.4) {$\n$};
+  \foreach \v in {0.5,0.6,0.7,0.8} \node[left,font=\scriptsize] at (0,\v) {$\v$};
+  \draw[dashed,gray] (0,0.5928) -- (10.6,0.5928);
+  \node[right,font=\scriptsize,text=black] at (10.7,0.5928) {$S\approx0.5928$};
+  \node[right,font=\scriptsize,text=black] at (10.7,0.7907) {$0.7907$};
+  \node[right,font=\scriptsize,text=black] at (10.7,0.5406) {$0.5406$};
+  \foreach \n/\s in {1/0.4207, 2/0.6481, 3/0.6657, 4/0.6184, 5/0.5884, 6/0.5841, 7/0.5892, 8/0.5931, 9/0.5939, 10/0.5933} {\fill[blue!70!black] (\n,\s) circle (1.7pt);}
+%@ g-se | all(abs(float(sum(sin(j)/2**j for j in range(1,i+1)))-v)<5e-5 for i,v in [(1,0.4207),(2,0.6481),(3,0.6657),(4,0.6184),(5,0.5884),(6,0.5841),(7,0.5892),(8,0.5931),(9,0.5939),(10,0.5933)]) and abs(float(sin(1)/2+sin(2)/4+sin(3)/8-Q(1,8))-0.54070)<5e-5 and abs(float(sin(1)/2+sin(2)/4+sin(3)/8+Q(1,8))-0.79070)<5e-5 and Q(1,2)**4*2 == Q(1,8) | 9/0.5939, 10/0.5933} {\fill[blue!70!black] (\n,\s) circle (1.7pt);}
+  \node[right,font=\scriptsize,text=black] at (3.3,0.83) {green band: $s_3\pm\frac18$, from $0.5406$ to $0.7907$, contains every $s_n$ with $n\ge3$ and $S$};
+\end{tikzpicture}
+\end{center}
 \end{exmp}
 
 \begin{exmp}{A value from the $p$-series}{known}
 Given $\displaystyle\sum_{k=1}^\infty\frac1{k^6}=\frac{\pi^6}{945}$, find $\displaystyle\sum_{k=1}^\infty\frac{(-1)^{k+1}}{k^6}$.
 
-\textbf{Solution.} The alternating series converges absolutely (Theorem~\ref{thm:altp}, $p=6$). Its partial sum $s_{2n}$ is the sum of all $\frac1{k^6}$ for $k\le2n$ minus twice the sum over the even $k\le2n$, since each even term has the wrong sign:
-\[
-s_{2n}=\sum_{k=1}^{2n}\frac1{k^6}-2\sum_{j=1}^n\frac1{(2j)^6}=\sum_{k=1}^{2n}\frac1{k^6}-\frac2{64}\sum_{j=1}^n\frac1{j^6}.
-\]
-%@ kn-a | all(sum(Q((-1)**(i+1),i**6) for i in range(1,2*n_+1)) == sum(Q(1,i**6) for i in range(1,2*n_+1)) - Q(2,64)*sum(Q(1,j**6) for j in range(1,n_+1)) for n_ in range(1,8)) | =\sum_{k=1}^{2n}\frac1{k^6}-\frac2{64}\sum_{j=1}^n\frac1{j^6}.
-Let $n\to\infty$: both sums tend to $\frac{\pi^6}{945}$, and $s_{2n}\to S$ because the series converges. So $S=\frac{\pi^6}{945}\left(1-\frac1{32}\right)=\frac{31}{32}\cdot\frac{\pi^6}{945}=\frac{31\pi^6}{30240}\approx0.98555$.
-%@ kn-b | Q(31,32)*pi**6/945 == 31*pi**6/30240 and abs(float(31*pi**6/30240)-0.98555)<1e-5 and abs(sum(float(Q((-1)**(i+1),i**6)) for i in range(1,100))-0.98555)<1e-5 | $S=\frac{\pi^6}{945}\left(1-\frac1{32}\right)=\frac{31}{32}\cdot\frac{\pi^6}{945}=\frac{31\pi^6}{30240}\approx0.98555$.
+\textbf{Solution.}
+
+\medskip\emph{Step 1: convergence.} The alternating series converges absolutely (Theorem~\ref{thm:altp}, $p=6>1$). Call its sum $S$. Then $s_{2n}\to S$, because $\{s_{2n}\}$ is a subsequence of $\{s_n\}$ (Theorem~\ref{app-thm:subseq}).
+
+\medskip\emph{Step 2: split the partial sum.} Its partial sum $s_{2n}$ is the sum of all $\frac1{k^6}$ for $k\le2n$ minus twice the sum over the even $k\le2n$, since each even term has the wrong sign (it is counted $+1$ in the first sum but should be $-1$; the difference is $2$). The even $k$ are $2j$ with $j=1,\dots,n$, and $(2j)^6=64j^6$, so
+\begin{align*}
+s_{2n}&=\sum_{k=1}^{2n}\frac1{k^6}-2\sum_{j=1}^n\frac1{(2j)^6} &&\text{(all terms positive, then fix the even ones)}\\
+&=\sum_{k=1}^{2n}\frac1{k^6}-\frac2{64}\sum_{j=1}^n\frac1{j^6} &&\text{(}(2j)^6=64j^6\text{)}
+\end{align*}
+%@ kn-a | all(sum(Q((-1)**(i+1),i**6) for i in range(1,2*n_+1)) == sum(Q(1,i**6) for i in range(1,2*n_+1)) - Q(2,64)*sum(Q(1,j**6) for j in range(1,n_+1)) for n_ in range(1,8)) and 2**6 == 64 | &=\sum_{k=1}^{2n}\frac1{k^6}-\frac2{64}\sum_{j=1}^n\frac1{j^6} &&\text{(}(2j)^6=64j^6\text{)}
+
+\medskip\emph{Step 3: the limit.} Let $n\to\infty$. The partial sums $\sum_{k=1}^{2n}\frac1{k^6}$ and $\sum_{j=1}^n\frac1{j^6}$ both tend to $\frac{\pi^6}{945}$ (the second is the sequence of partial sums, the first a subsequence of it), and $s_{2n}\to S$. So
+\begin{align*}
+S&=\frac{\pi^6}{945}-\frac2{64}\cdot\frac{\pi^6}{945} &&\text{(limit laws)}\\
+&=\frac{\pi^6}{945}\left(1-\frac1{32}\right) &&\text{(}\tfrac2{64}=\tfrac1{32}\text{)}\\
+&=\frac{31}{32}\cdot\frac{\pi^6}{945}=\frac{31\pi^6}{30240} &&\text{(}32\cdot945=30240\text{)}
+\end{align*}
+\emph{Conclusion:} $S=\dfrac{31\pi^6}{30240}\approx0.98555$.
+%@ kn-b | Q(31,32)*pi**6/945 == 31*pi**6/30240 and 32*945 == 30240 and abs(float(31*pi**6/30240)-0.98555)<5e-6 and abs(sum(float(Q((-1)**(i+1),i**6)) for i in range(1,100))-0.98555)<5e-6 and Q(1,2)*Q(2,64) == Q(1,64) | \emph{Conclusion:} $S=\dfrac{31\pi^6}{30240}\approx0.98555$.
+
+\medskip\emph{Check.} The terms $\frac1{k^6}$ decrease to $0$, so $S$ lies between $s_4$ and $s_5$ (remainder theorem). Here $s_4=1-\frac1{64}+\frac1{729}-\frac1{4096}\approx0.985503$ and $s_5=s_4+\frac1{15625}\approx0.985567$, and $0.98555$ lies between them. \emph{Rate, sign and bound:} $\frac1{k^6}$ decreases to $0$; $n=4$ is even, so $R_4>0$ and $S>s_4$; the bound is $S\le s_5$, and the two printed values are rounded outward ($0.985503$ down is $0.98550$, $0.985567$ up is $0.98557$).
+%@ kn-c | abs(float(sum(Q((-1)**(i+1),i**6) for i in range(1,5)))-0.985503)<5e-7 and abs(float(sum(Q((-1)**(i+1),i**6) for i in range(1,6)))-0.985567)<5e-7 and sum(Q((-1)**(i+1),i**6) for i in range(1,5)) < 31*pi**6/30240 and 31*pi**6/30240 < sum(Q((-1)**(i+1),i**6) for i in range(1,6)) and float(sum(Q((-1)**(i+1),i**6) for i in range(1,5))) > 0.98550 and float(sum(Q((-1)**(i+1),i**6) for i in range(1,6))) < 0.98557 and 5**6 == 15625 | $s_5=s_4+\frac1{15625}\approx0.985567$, and $0.98555$ lies between them. \emph{Rate, sign and bound:} $\frac1{k^6}$ decreases to $0$; $n=4$ is even, so $R_4>0$ and $S>s_4$; the bound is $S\le s_5$, and the two printed values are rounded outward ($0.985503$ down is $0.98550$, $0.985567$ up is $0.98557$).
 \end{exmp}
 
 % ---------------------------------------------------------------------
@@ -217,8 +690,50 @@ For a finite sum, no. For an infinite sum, it depends on how the series converge
 \begin{exmp}{Same terms, half the sum}{rearr}
 Let $S=\sum\frac{(-1)^{k+1}}k$. Compare $s_6$ with the partial sum of the rearranged series $1-\frac12-\frac14+\frac13-\frac16-\frac18+\cdots$ over the first nine terms.
 
-\textbf{Solution.} $s_6=1-\frac12+\frac13-\frac14+\frac15-\frac16=\frac{37}{60}\approx0.617$. The first nine terms of the rearranged series are $(1-\frac12-\frac14)+(\frac13-\frac16-\frac18)+(\frac15-\frac1{10}-\frac1{12})=\frac{37}{120}\approx0.308$, exactly half of $s_6$. By Example~\ref{app-ex:rearr} this is no accident: the rearranged series converges to $\frac12S$, not to $S$. For an absolutely convergent series such as $\sum\frac{(-1)^{k+1}}{k^2}$ this cannot happen.
-%@ re-a | sum(Q((-1)**(j+1),j) for j in range(1,7)) == Q(37,60) and sum(Q(1,2*j-1)-Q(1,4*j-2)-Q(1,4*j) for j in range(1,4)) == Q(37,120) and Q(37,120)*2 == Q(37,60) | \frac{37}{120}\approx0.308
+\textbf{Solution.}
+
+\medskip\emph{Step 1: $s_6$.} With the common denominator $60$,
+\begin{align*}
+s_6&=1-\frac12+\frac13-\frac14+\frac15-\frac16 &&\text{(definition)}\\
+&=\frac{60-30+20-15+12-10}{60} &&\text{(denominator 60)}\\
+&=\frac{37}{60}\approx0.617 &&\text{(}60-30+20-15+12-10=37\text{)}
+\end{align*}
+\medskip\emph{Step 2: the rearranged series.} It takes one positive term and then two negative terms, in groups of three: group $j$ is $\frac1{2j-1}-\frac1{4j-2}-\frac1{4j}$. The first nine terms are the groups $j=1,2,3$:
+\begin{align*}
+j=1:&\quad1-\frac12-\frac14=\frac{4-2-1}4=\frac14 &&\text{(denominator 4)}\\
+j=2:&\quad\frac13-\frac16-\frac18=\frac{8-4-3}{24}=\frac1{24} &&\text{(denominator 24)}\\
+j=3:&\quad\frac15-\frac1{10}-\frac1{12}=\frac{12-6-5}{60}=\frac1{60} &&\text{(denominator 60)}
+\end{align*}
+and the sum of the three groups is $\frac14+\frac1{24}+\frac1{60}=\frac{30}{120}+\frac5{120}+\frac2{120}=\frac{37}{120}\approx0.308$.
+%@ re-a | sum(Q((-1)**(j+1),j) for j in range(1,7)) == Q(37,60) and 60-30+20-15+12-10 == 37 and [Q(1,2*j-1)-Q(1,4*j-2)-Q(1,4*j) for j in (1,2,3)] == [Q(1,4),Q(1,24),Q(1,60)] and sum(Q(1,2*j-1)-Q(1,4*j-2)-Q(1,4*j) for j in range(1,4)) == Q(37,120) | $\frac14+\frac1{24}+\frac1{60}=\frac{30}{120}+\frac5{120}+\frac2{120}=\frac{37}{120}\approx0.308$.
+
+\medskip\emph{Step 3: why exactly half.} In every group the first two terms combine:
+\begin{align*}
+\frac1{2j-1}-\frac1{4j-2}&=\frac1{2j-1}-\frac1{2(2j-1)} &&\text{(}4j-2=2(2j-1)\text{)}\\
+&=\frac1{2(2j-1)} &&\text{(}1-\tfrac12=\tfrac12\text{)}
+\end{align*}
+so group $j$ equals $\dfrac1{2(2j-1)}-\dfrac1{4j}=\dfrac12\left(\dfrac1{2j-1}-\dfrac1{2j}\right)$. The sum of the three groups is therefore $\frac12\sum_{j=1}^3\left(\frac1{2j-1}-\frac1{2j}\right)=\frac12s_6$.
+%@ re-b | all(Q(1,2*j-1)-Q(1,4*j-2)-Q(1,4*j) == Q(1,2)*(Q(1,2*j-1)-Q(1,2*j)) for j in range(1,30)) and sum(Q(1,2*j-1)-Q(1,2*j) for j in range(1,4)) == Q(37,60) | The sum of the three groups is therefore $\frac12\sum_{j=1}^3\left(\frac1{2j-1}-\frac1{2j}\right)=\frac12s_6$.
+\emph{Conclusion:} the nine rearranged terms add to $\frac{37}{120}$, exactly half of $s_6=\frac{37}{60}$. By Example~\ref{app-ex:rearr} this is no accident: the rearranged series converges to $\frac12S$, not to $S$. For an absolutely convergent series such as $\sum\frac{(-1)^{k+1}}{k^2}$ this cannot happen (Theorem~\ref{app-thm:rearrabs}). \emph{Check.} $\frac12\cdot\frac{37}{60}=\frac{37}{120}$. The figure shows both partial-sum sequences for $n\le18$; the second one settles near $\frac12\ln2\approx0.3466$ (the value $\ln2$ is quoted).
+
+\begin{center}
+\begin{tikzpicture}[x=0.65cm,y=5cm]
+  \draw[->] (0,0) -- (21.4,0) node[right] {$n$};
+  \draw[->] (0,0) -- (0,1.08) node[above] {partial sum};
+  \foreach \n in {1,3,...,17} \node[below,font=\scriptsize] at (\n,0) {$\n$};
+  \foreach \v in {0.2,0.4,0.6,0.8,1.0} \node[left,font=\scriptsize] at (0,\v) {$\v$};
+  \draw[dashed,gray] (0,0.6931) -- (18.8,0.6931);
+  \draw[dashed,gray] (0,0.3466) -- (18.8,0.3466);
+  \node[right,font=\scriptsize,text=black] at (18.9,0.6931) {$S=\ln2$};
+  \node[right,font=\scriptsize,text=black] at (18.9,0.3466) {$S/2$};
+  \foreach \n/\s in {1/1, 2/0.5, 3/0.8333, 4/0.5833, 5/0.7833, 6/0.6167, 7/0.7595, 8/0.6345, 9/0.7456, 10/0.6456, 11/0.7365, 12/0.6532, 13/0.7301, 14/0.6587, 15/0.7254, 16/0.6629, 17/0.7217, 18/0.6661} {\fill[blue!70!black] (\n,\s) circle (1.7pt);}
+%@ g-re1 | all(abs(float(sum(Q((-1)**(j+1),j) for j in range(1,i+1)))-v)<5e-5 for i,v in [(1,1),(2,0.5),(3,0.8333),(4,0.5833),(5,0.7833),(6,0.6167),(7,0.7595),(8,0.6345),(9,0.7456),(10,0.6456),(11,0.7365),(12,0.6532),(13,0.7301),(14,0.6587),(15,0.7254),(16,0.6629),(17,0.7217),(18,0.6661)]) and sum(Q((-1)**(j+1),j) for j in range(1,7)) == Q(37,60) | 17/0.7217, 18/0.6661} {\fill[blue!70!black] (\n,\s) circle (1.7pt);}
+  \foreach \n/\s in {1/1, 2/0.5, 3/0.25, 4/0.5833, 5/0.4167, 6/0.2917, 7/0.4917, 8/0.3917, 9/0.3083, 10/0.4512, 11/0.3798, 12/0.3173, 13/0.4284, 14/0.3728, 15/0.3228, 16/0.4137, 17/0.3683, 18/0.3266} {\fill[red!70!black] (\n,\s) circle (1.7pt);}
+%@ g-re2 | all(abs(float(sum([Q(1,1),Q(-1,2),Q(-1,4),Q(1,3),Q(-1,6),Q(-1,8),Q(1,5),Q(-1,10),Q(-1,12),Q(1,7),Q(-1,14),Q(-1,16),Q(1,9),Q(-1,18),Q(-1,20),Q(1,11),Q(-1,22),Q(-1,24)][:i]))-v)<5e-5 for i,v in [(1,1),(2,0.5),(3,0.25),(4,0.5833),(5,0.4167),(6,0.2917),(7,0.4917),(8,0.3917),(9,0.3083),(10,0.4512),(11,0.3798),(12,0.3173),(13,0.4284),(14,0.3728),(15,0.3228),(16,0.4137),(17,0.3683),(18,0.3266)]) and sum([Q(1,1),Q(-1,2),Q(-1,4),Q(1,3),Q(-1,6),Q(-1,8),Q(1,5),Q(-1,10),Q(-1,12),Q(1,7),Q(-1,14),Q(-1,16),Q(1,9),Q(-1,18),Q(-1,20),Q(1,11),Q(-1,22),Q(-1,24)][:9]) == Q(37,120) | 17/0.3683, 18/0.3266} {\fill[red!70!black] (\n,\s) circle (1.7pt);}
+  \node[right,font=\scriptsize,text=blue!70!black] at (6.4,1.02) {blue dots: partial sums of the series in its usual order};
+  \node[right,font=\scriptsize,text=red!70!black] at (6.4,0.96) {red dots: partial sums of the rearranged series};
+\end{tikzpicture}
+\end{center}
 \end{exmp}
 
 \begin{think}{Positive terms alone}{posalone}
@@ -252,15 +767,39 @@ Classify: (a)~$\displaystyle\sum_{k=1}^\infty\frac{(-1)^k}{k^{1.5}}$; \quad (b)~
 \begin{exmp}{A decreasing denominator}{b1}
 Does $\displaystyle\sum_{k=1}^\infty\frac{(-1)^{k+1}}{k^2+2k}$ converge?
 
-\textbf{Solution.} The series alternates, $a_k=\frac1{k^2+2k}>0$. The denominator $k^2+2k$ increases with $k$, so $a_k$ decreases, and $a_k\to0$. Both conditions hold, so the series converges. Check: $a_1=\frac13>a_2=\frac18>a_3=\frac1{15}$.
-%@ bank-1 | all(Q(1,j*j+2*j) > Q(1,(j+1)**2+2*(j+1)) for j in range(1,50)) and limit(1/(k**2+2*k),k,oo) == 0 and [Q(1,j*j+2*j) for j in (1,2,3)] == [Q(1,3),Q(1,8),Q(1,15)] | $a_1=\frac13>a_2=\frac18>a_3=\frac1{15}$
+\textbf{Solution.}
+
+\medskip\emph{Step 1: the terms.} The series alternates, with $a_k=\dfrac1{k^2+2k}>0$.
+
+\medskip\emph{Step 2: the terms decrease.} For every $k\ge1$,
+\begin{align*}
+(k+1)^2+2(k+1)&=k^2+4k+3 &&\text{(expand)}\\
+&>k^2+2k>0 &&\text{(}2k+3>0\text{)}\\
+a_{k+1}&<a_k &&\text{(reciprocals reverse inequalities)}
+\end{align*}
+\medskip\emph{Step 3: the limit.} $k^2+2k\to\infty$, so $a_k\to0$.
+
+\medskip\emph{Conclusion:} both conditions hold, so the series converges by the Alternating Series Test. \emph{Check.} $a_1=\frac13>a_2=\frac18>a_3=\frac1{15}$, and $s_2=\frac13-\frac18=\frac5{24}\approx0.2083$, $s_3=\frac5{24}+\frac1{15}=\frac{11}{40}=0.275$, so $s_2\le S\le s_3$ (the test).
+%@ bank-1 | all(Q(1,j*j+2*j) > Q(1,(j+1)**2+2*(j+1)) for j in range(1,50)) and limit(1/(k**2+2*k),k,oo) == 0 and [Q(1,j*j+2*j) for j in (1,2,3)] == [Q(1,3),Q(1,8),Q(1,15)] and (2+1)**2+2*(2+1) == 15 and Q(1,3)-Q(1,8)+Q(1,15) == Q(11,40) | $s_3=\frac5{24}+\frac1{15}=\frac{11}{40}=0.275$, so $s_2\le S\le s_3$ (the test).
 \end{exmp}
 
 \begin{exmp}{Monotone only from $k=3$}{b2}
 Does $\displaystyle\sum_{k=1}^\infty(-1)^k\frac{k^2}{k^3+10}$ converge?
 
-\textbf{Solution.} $a_k=\frac{k^2}{k^3+10}\to0$. For $f(x)=\frac{x^2}{x^3+10}$, $f'(x)=\frac{2x(x^3+10)-3x^4}{(x^3+10)^2}=\frac{x(20-x^3)}{(x^3+10)^2}$, which is negative for $x^3>20$, i.e. $x>2.71$. So $a_k$ decreases for $k\ge3$; the first values are $a_1\approx0.091$, $a_2\approx0.222$, $a_3\approx0.243$, $a_4\approx0.216$: the sequence rises until $k=3$. The test applies to the tail from $k=3$ (the first terms do not affect convergence), so the series converges.
-%@ bank-2 | simplify(diff(x**2/(x**3+10),x) - x*(20-x**3)/(x**3+10)**2) == 0 and abs(float(Q(20)**Q(1,3))-2.714)<1e-3 and limit(k**2/(k**3+10),k,oo) == 0 and [round(float(Q(j*j,j**3+10)),3) for j in range(1,5)] == [0.091,0.222,0.243,0.216] | $a_1\approx0.091$, $a_2\approx0.222$, $a_3\approx0.243$, $a_4\approx0.216$
+\textbf{Solution.}
+
+\medskip\emph{Step 1: the limit.} $a_k=\dfrac{k^2}{k^3+10}=\dfrac{1/k}{1+10/k^3}\to\dfrac01=0$ (divide the numerator and the denominator by $k^3$).
+
+\medskip\emph{Step 2: the derivative.} Let $f(x)=\dfrac{x^2}{x^3+10}$. By the quotient rule,
+\begin{align*}
+f'(x)&=\frac{2x(x^3+10)-x^2\cdot3x^2}{(x^3+10)^2} &&\text{(quotient rule)}\\
+&=\frac{2x^4+20x-3x^4}{(x^3+10)^2} &&\text{(expand the numerator)}\\
+&=\frac{x(20-x^3)}{(x^3+10)^2} &&\text{(factor out }x\text{)}
+\end{align*}
+\medskip\emph{Step 3: the sign.} For $x>0$ the denominator and the factor $x$ are positive, so $f'(x)<0$ exactly when $x^3>20$, that is, $x>20^{1/3}\approx2.71$. So $f$ is decreasing on $[2.71,\infty)$, and since $3>2.71$ we get $a_3\ge a_4\ge a_5\ge\cdots$.
+
+\medskip\emph{Step 4: the test on the tail.} The first terms do not decrease: $a_1\approx0.091$, $a_2\approx0.222$, $a_3\approx0.243$, $a_4\approx0.216$, so the sequence rises until $k=3$. The test applies to the tail from $k=3$ (the first terms do not affect convergence, Theorem~\ref{10.3-thm:props}(5)). \emph{Conclusion:} the series converges.
+%@ bank-2 | simplify(diff(x**2/(x**3+10),x) - x*(20-x**3)/(x**3+10)**2) == 0 and abs(float(Q(20)**Q(1,3))-2.714)<1e-3 and limit(k**2/(k**3+10),k,oo) == 0 and all(Q(j*j,j**3+10) > Q((j+1)**2,(j+1)**3+10) for j in range(3,60)) and [round(float(Q(j*j,j**3+10)),3) for j in range(1,5)] == [0.091,0.222,0.243,0.216] | $a_1\approx0.091$, $a_2\approx0.222$, $a_3\approx0.243$, $a_4\approx0.216$, so the sequence rises until $k=3$.
 \end{exmp}
 
 \subsection*{Group 2: When the test fails}
@@ -268,15 +807,53 @@ Does $\displaystyle\sum_{k=1}^\infty(-1)^k\frac{k^2}{k^3+10}$ converge?
 \begin{exmp}{Terms that do not tend to zero}{b3}
 Does $\displaystyle\sum_{k=1}^\infty(-1)^{k+1}\frac k{\sqrt{k^2+1}}$ converge?
 
-\textbf{Solution.} $a_k=\frac k{\sqrt{k^2+1}}=\frac1{\sqrt{1+1/k^2}}\to1\ne0$. The second condition fails, and so the terms do not tend to $0$: by the Divergence Test the series diverges. The partial sums keep oscillating: $s_{2n}$ and $s_{2n+1}$ stay about $1$ apart. Note that $a_k$ is increasing here, so the first condition fails as well, but it is the limit that decides.
-%@ bank-3 | limit(k/sqrt(k**2+1),k,oo) == 1 and all(j/sqrt(j*j+1) < (j+1)/sqrt((j+1)**2+1) for j in range(1,40)) | $a_k=\frac k{\sqrt{k^2+1}}=\frac1{\sqrt{1+1/k^2}}\to1\ne0$
+\textbf{Solution.}
+
+\medskip\emph{Step 1: simplify the terms.} For $k>0$, $\sqrt{k^2}=k$, so
+\[
+a_k=\frac k{\sqrt{k^2+1}}=\frac k{k\sqrt{1+1/k^2}}=\frac1{\sqrt{1+1/k^2}} .
+\]
+\medskip\emph{Step 2: the limit.} $\dfrac1{k^2}\to0$, so $a_k\to\dfrac1{\sqrt{1+0}}=1\ne0$. The second condition fails, and so the terms of the series do not tend to $0$.
+
+\medskip\emph{Step 3: the Divergence Test.} The terms $(-1)^{k+1}a_k$ have absolute value $a_k\to1$, so they do not tend to $0$, and the series diverges by the Divergence Test. \emph{Conclusion:} the series diverges. The partial sums keep oscillating: $s_{2n+1}-s_{2n}=a_{2n+1}\to1$, so $s_{2n}$ and $s_{2n+1}$ stay about $1$ apart. Note that $a_k$ is increasing here, so the first condition fails as well, but it is the limit that decides. \emph{Check.} $a_1=0.7071$, $a_2=0.8944$, $a_3=0.9487$, $a_4=0.9701$, approaching $1$; the figure shows the partial sums hopping between about $-0.22$ and $0.78$.
+%@ bank-3 | limit(k/sqrt(k**2+1),k,oo) == 1 and all(j/sqrt(j*j+1) < (j+1)/sqrt((j+1)**2+1) for j in range(1,40)) and [round(float(j/sqrt(j*j+1)),4) for j in (1,2,3,4)] == [0.7071,0.8944,0.9487,0.9701] and abs(float(sum(Q((-1)**(j+1),1)*j/sqrt(j*j+1) for j in range(1,15)))+0.2191)<5e-5 | the figure shows the partial sums hopping between about $-0.22$ and $0.78$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.8cm,y=3cm]
+  \draw[->] (0,-0.4) -- (15.4,-0.4) node[right] {$n$};
+  \draw[->] (0,-0.4) -- (0,1.05) node[above] {$s_n$};
+  \foreach \n in {1,...,14} \node[below,font=\scriptsize] at (\n,-0.4) {$\n$};
+  \foreach \v in {-0.2,0,0.2,0.4,0.6,0.8} \node[left,font=\scriptsize] at (0,\v) {$\v$};
+  \draw[gray] (1,0.7071) -- (2,-0.1873) -- (3,0.7614) -- (4,-0.2088) -- (5,0.7718) -- (6,-0.2146) -- (7,0.7754) -- (8,-0.2169) -- (9,0.777) -- (10,-0.2181) -- (11,0.7778) -- (12,-0.2187) -- (13,0.7783) -- (14,-0.2191);
+  \foreach \n/\s in {1/0.7071, 2/-0.1873, 3/0.7614, 4/-0.2088, 5/0.7718, 6/-0.2146, 7/0.7754, 8/-0.2169, 9/0.777, 10/-0.2181, 11/0.7778, 12/-0.2187, 13/0.7783, 14/-0.2191} {\fill[blue!70!black] (\n,\s) circle (1.7pt);}
+%@ g-b3 | all(abs(float(sum(Q((-1)**(j+1),1)*j/sqrt(j*j+1) for j in range(1,i+1)))-v)<5e-5 for i,v in [(1,0.7071),(2,-0.1873),(3,0.7614),(4,-0.2088),(5,0.7718),(6,-0.2146),(7,0.7754),(8,-0.2169),(9,0.777),(10,-0.2181),(11,0.7778),(12,-0.2187),(13,0.7783),(14,-0.2191)]) and limit(k/sqrt(k**2+1),k,oo) == 1 | 13/0.7783, 14/-0.2191} {\fill[blue!70!black] (\n,\s) circle (1.7pt);}
+  \node[right,font=\scriptsize,text=blue!70!black] at (3,0.95) {each jump is $a_n$, close to $1$: the sums keep hopping about $1$ apart};
+\end{tikzpicture}
+\end{center}
 \end{exmp}
 
 \begin{exmp}{Not decreasing, and divergent}{b4}
 Let $a_k=\frac1{\sqrt k}$ for odd $k$ and $a_k=\frac1{k^2}$ for even $k$. Does $\displaystyle\sum_{k=1}^\infty(-1)^{k+1}a_k$ converge?
 
-\textbf{Solution.} The terms alternate and tend to $0$, but $a_2=\frac14<a_3=\frac1{\sqrt3}$, so the test does not apply. The even partial sums are $s_{2n}=\sum_{j=1}^n\frac1{\sqrt{2j-1}}-\sum_{j=1}^n\frac1{4j^2}$. The second sum is less than $\frac12$ (as $\sum\frac1{j^2}<2$), and $\frac1{\sqrt{2j-1}}\ge\frac1{\sqrt{2j}}$, so $s_{2n}\ge\frac1{\sqrt2}\sum_{j=1}^n\frac1{\sqrt j}-\frac12$. The sum $\sum\frac1{\sqrt j}$ diverges ($p=\frac12$), so $\{s_{2n}\}$ is unbounded and the series diverges.
-%@ bank-4 | all(sum(1/sqrt(2*j-1)-Q(1,4*j*j) for j in range(1,n_+1)) >= sum(1/sqrt(j) for j in range(1,n_+1))/sqrt(2)-Q(1,2) for n_ in range(1,30)) and Q(1,4) < 1/sqrt(3) | $s_{2n}\ge\frac1{\sqrt2}\sum_{j=1}^n\frac1{\sqrt j}-\frac12$
+\textbf{Solution.}
+
+\medskip\emph{Step 1: the conditions.} The terms alternate, and $0<a_k\le\frac1{\sqrt k}\to0$. But $a_2=\frac14<a_3=\frac1{\sqrt3}\approx0.577$, so the sequence is not nonincreasing and the test does not apply.
+
+\medskip\emph{Step 2: the even partial sums.} Grouping the terms in pairs $a_{2j-1}-a_{2j}$,
+\[
+s_{2n}=\sum_{j=1}^n\frac1{\sqrt{2j-1}}-\sum_{j=1}^n\frac1{4j^2} .
+\]
+\medskip\emph{Step 3: the second sum.} $\sum_{j=1}^n\frac1{4j^2}=\frac14\sum_{j=1}^n\frac1{j^2}<\frac14\cdot2=\frac12$, since $\sum\frac1{j^2}<2$ (Theorem~\ref{10.4-thm:pseries}, $p=2$) and a partial sum of positive terms is below the sum.
+
+\medskip\emph{Step 4: the first sum.} For each $j\ge1$,
+\begin{align*}
+\sqrt{2j-1}&<\sqrt{2j} &&\text{(}2j-1<2j\text{; the root is increasing)}\\
+\frac1{\sqrt{2j-1}}&>\frac1{\sqrt{2j}}=\frac1{\sqrt2}\cdot\frac1{\sqrt j} &&\text{(reciprocals; }\sqrt{2j}=\sqrt2\sqrt j\text{)}
+\end{align*}
+so $\sum_{j=1}^n\frac1{\sqrt{2j-1}}\ge\frac1{\sqrt2}\sum_{j=1}^n\frac1{\sqrt j}$.
+
+\medskip\emph{Step 5: combine.} $s_{2n}\ge\dfrac1{\sqrt2}\displaystyle\sum_{j=1}^n\frac1{\sqrt j}-\frac12$. The series $\sum\frac1{\sqrt j}$ diverges ($p=\frac12\le1$), so its partial sums tend to $\infty$ (Theorem~\ref{10.3-thm:posterms}(b)). Hence $\{s_{2n}\}$ is unbounded, $\{s_n\}$ is not bounded, and it cannot converge (Theorem~\ref{app-thm:bounded}). \emph{Conclusion:} the series diverges. \emph{Check} ($n=3$): $s_6=1-\frac14+\frac1{\sqrt3}-\frac1{16}+\frac1{\sqrt5}-\frac1{36}\approx1.6843$, and $\frac1{\sqrt2}\left(1+\frac1{\sqrt2}+\frac1{\sqrt3}\right)-\frac12\approx1.1154\le1.6843$.
+%@ bank-4 | all(sum(1/sqrt(2*j-1)-Q(1,4*j*j) for j in range(1,n_+1)) >= sum(1/sqrt(j) for j in range(1,n_+1))/sqrt(2)-Q(1,2) for n_ in range(1,30)) and Q(1,4) < 1/sqrt(3) and abs(float(1-Q(1,4)+1/sqrt(3)-Q(1,16)+1/sqrt(5)-Q(1,36))-1.6843)<5e-5 and abs(float((1+1/sqrt(2)+1/sqrt(3))/sqrt(2)-Q(1,2))-1.1154)<5e-5 and Q(1,2)*Q(1,2) == Q(1,4) | $\frac1{\sqrt2}\left(1+\frac1{\sqrt2}+\frac1{\sqrt3}\right)-\frac12\approx1.1154\le1.6843$.
 \end{exmp}
 
 \subsection*{Group 3: Remainders and error bounds}
@@ -284,15 +861,61 @@ Let $a_k=\frac1{\sqrt k}$ for odd $k$ and $a_k=\frac1{k^2}$ for even $k$. Does $
 \begin{exmp}{Terms for a given accuracy}{b5}
 How many terms of $\displaystyle\sum_{k=1}^\infty\frac{(-1)^{k+1}}{k^2+1}$ guarantee an error less than $0.005$?
 
-\textbf{Solution.} $\abs{R_n}\le a_{n+1}=\frac1{(n+1)^2+1}$, and we need $(n+1)^2+1>200$, i.e. $(n+1)^2>199$. Since $14^2=196<199<225=15^2$, $n+1\ge15$, so $n=14$. Check: for $n=14$ the bound is $\frac1{226}\approx0.00442<0.005$, and for $n=13$ it is $\frac1{197}\approx0.00508>0.005$. Indeed $s_{14}\approx0.36163$ and $S\approx0.36399$, an error of $0.0024$.
-%@ bank-5 | 14**2 == 196 and 15**2 == 225 and abs(float(Q(1,226))-0.00442)<1e-5 and abs(float(Q(1,197))-0.00508)<1e-5 and abs(float(sum(Q((-1)**(j+1),j*j+1) for j in range(1,15)))-0.36163)<1e-5 and abs(sum(float(Q((-1)**(j+1),j*j+1)) for j in range(1,6000))-0.36399)<1e-4 | $s_{14}\approx0.36163$ and $S\approx0.36399$
+\textbf{Solution.}
+
+\medskip\emph{Step 1: the hypotheses.} $a_k=\dfrac1{k^2+1}>0$ decreases (the denominator increases) and tends to $0$, so the remainder theorem applies: $\abs{R_n}\le a_{n+1}=\dfrac1{(n+1)^2+1}$.
+
+\medskip\emph{Step 2: the condition.}
+\begin{align*}
+\frac1{(n+1)^2+1}&<0.005 &&\text{(the requirement)}\\
+(n+1)^2+1&>200 &&\text{(reciprocals; }1/0.005=200\text{)}\\
+(n+1)^2&>199 &&\text{(subtract 1)}
+\end{align*}
+\medskip\emph{Step 3: the smallest $n$.} $14^2=196<199<225=15^2$. Since $n+1$ is an integer, $(n+1)^2>199$ holds exactly when $n+1\ge15$, so $n\ge14$. \emph{Conclusion:} $n=14$ terms guarantee an error less than $0.005$.
+
+\medskip\emph{Step 4: check the boundary.} For $n=14$ the bound is $\frac1{226}\approx0.00443<0.005$. For $n=13$ it is $\frac1{197}\approx0.00508>0.005$ (both rounded up), so $13$ terms are not guaranteed by the bound. \emph{Check.} $s_{14}\approx0.36163$ and $S\approx0.36399$ (the closed form is $\frac12\left(1-\frac\pi{\sinh\pi}\right)$, quoted), so the true error is $\approx0.0024$, below the guaranteed $0.00443$.
+%@ bank-5 | 14**2 == 196 and 15**2 == 225 and abs(float(Q(1,226))-0.00443)<1e-5 and abs(float(Q(1,197))-0.00508)<5e-6 and abs(float(sum(Q((-1)**(j+1),j*j+1) for j in range(1,15)))-0.36163)<5e-6 and abs(sum(float(1/(j*j+1))*(-1)**(j+1) for j in range(1,3000))-0.36399)<5e-5 and abs(float((1-pi/sinh(pi))/2)-0.36399)<1e-5 and abs(float((1-pi/sinh(pi))/2-sum(Q((-1)**(j+1),j*j+1) for j in range(1,15)))-0.0024)<5e-5 and 15**2+1 == 226 | so the true error is $\approx0.0024$, below the guaranteed $0.00443$.
+\medskip\emph{Rate, sign and bound.} Rate: $\frac1{k^2+1}$ decreases to $0$. Sign: $n=14$ is even, so $R_{14}>0$ and $S>s_{14}$ ($0.36399>0.36163$). Bound: $\abs{R_{14}}\le\frac1{226}<0.005$, strict.
 \end{exmp}
 
 \begin{exmp}{The sign of the error}{b6}
 Let $S=\displaystyle\sum_{k=1}^\infty\frac{(-1)^k}{k\,3^k}$. Bracket $S$ using $s_3$, and say on which side of $s_3$ the value $S$ lies.
 
-\textbf{Solution.} The terms $a_k=\frac1{k3^k}$ decrease to $0$. Here the first term is negative: $s_3=-\frac13+\frac1{18}-\frac1{81}=-\frac{47}{162}\approx-0.2901$. The first neglected term is $+\frac1{4\cdot81}=\frac1{324}$, so $R_3$ is positive and at most $\frac1{324}\approx0.0031$: $S$ lies above $s_3$, $-0.2901<S<-0.2870$. (The value is $-\ln\frac43\approx-0.2877$, as the next chapter will show.)
-%@ bank-6 | sum(Q((-1)**j,j*3**j) for j in range(1,4)) == Q(-47,162) and abs(float(Q(-47,162))+0.2901)<1e-4 and abs(float(Q(-47,162)+Q(1,324))+0.2870)<1e-4 and abs(float(-log(Q(4,3)))+0.2877)<1e-4 and Q(-47,162) < -log(Q(4,3)) and -log(Q(4,3)) < Q(-47,162)+Q(1,324) | $-0.2901<S<-0.2870$
+\textbf{Solution.}
+
+\medskip\emph{Step 1: the form of the test.} The first term is negative, $(-1)^1\frac1{1\cdot3}=-\frac13$. The series is $-\sum(-1)^{k+1}a_k$ with $a_k=\dfrac1{k3^k}$, so the theorem applies to $\sum(-1)^{k+1}a_k$, and the bracket for $S$ is the bracket for that series, with the signs reversed (Theorem~\ref{10.3-thm:props}(1)). The terms $a_k$ decrease (the denominator $k3^k$ increases) and tend to $0$.
+
+\medskip\emph{Step 2: the partial sum $s_3$.}
+\begin{align*}
+s_3&=-\frac13+\frac1{18}-\frac1{81} &&\text{(terms }k=1,2,3\text{)}\\
+&=\frac{-54+9-2}{162} &&\text{(denominator 162)}\\
+&=-\frac{47}{162}\approx-0.290123 &&\text{(}-54+9-2=-47\text{)}
+\end{align*}
+\medskip\emph{Step 3: the first neglected term.} It is the term $k=4$: $(-1)^4\frac1{4\cdot3^4}=+\frac1{324}$, positive. So $R_3=S-s_3\ge0$ and $R_3\le\frac1{324}\approx0.003086$: $S$ lies \emph{above} $s_3$ and below $s_4=s_3+\frac1{324}$.
+
+\medskip\emph{Step 4: the bracket.} $s_4=-\frac{94}{324}+\frac1{324}=-\frac{93}{324}=-\frac{31}{108}\approx-0.287037$. Rounding the lower end down and the upper end up,
+\[
+-0.2902<S<-0.2870 .
+\]
+\emph{Conclusion:} $S$ lies above $s_3\approx-0.2901$, in the interval $(-0.2902,-0.2870)$. \emph{Check.} The value is $-\ln\frac43\approx-0.2877$ (quoted; the next chapter derives it), which lies in the interval. The figure shows $s_3$, $S$ and $s_4$ (the horizontal coordinate is $1000(s+0.291)$).
+%@ bank-6 | sum(Q((-1)**j,j*3**j) for j in range(1,4)) == Q(-47,162) and -54+9-2 == -47 and Q(-47,162)+Q(1,324) == Q(-31,108) and abs(float(Q(-47,162))+0.290123)<5e-7 and abs(float(Q(-31,108))+0.287037)<5e-7 and abs(float(Q(1,324))-0.003086)<5e-7 and -log(Q(4,3)) > Q(-47,162) and -log(Q(4,3)) < Q(-31,108) and abs(float(-log(Q(4,3)))+0.2877)<5e-5 and Q(-94,324)+Q(1,324) == Q(-93,324) | which lies in the interval. The figure shows $s_3$, $S$ and $s_4$ (the horizontal coordinate is $1000(s+0.291)$).
+
+\begin{center}
+\begin{tikzpicture}[x=2.2cm,y=1cm]
+  \draw[->] (0,0) -- (5.4,0) node[right] {$s$};
+  \foreach \t/\l in {0/-0.2910, 1/-0.2900, 2/-0.2890, 3/-0.2880, 4/-0.2870, 5/-0.2860} \draw (\t,0.08) -- (\t,-0.08) node[below,font=\scriptsize] {$\l$};
+  \draw[ultra thick,green!50!black] (0.877,0) -- (3.963,0);
+  \fill[blue!70!black] (0.877,0) circle (1.7pt);
+  \fill[blue!70!black] (3.963,0) circle (1.7pt);
+  \fill[red!70!black] (3.318,0) circle (1.7pt);
+%@ g-b6 | abs((float(Q(-47,162))+0.291)*1000-0.877)<5e-4 and abs((float(Q(-31,108))+0.291)*1000-3.963)<5e-4 and abs((float(-log(Q(4,3)))+0.291)*1000-3.318)<5e-4 and Q(-31,108)-Q(-47,162) == Q(1,324) | \fill[red!70!black] (3.318,0) circle (1.7pt);
+  \node[above,font=\scriptsize] at (0.877,0.1) {$s_3$};
+  \node[above,font=\scriptsize] at (3.963,0.1) {$s_4$};
+  \node[above,font=\scriptsize,text=red!70!black] at (3.318,0.1) {$S$};
+  \node[above,font=\scriptsize,text=black] at (2.1,0.8) {green bar: $S$ lies above $s_3$ (length $a_4=1/324$)};
+\end{tikzpicture}
+\end{center}
+\medskip\emph{Rate, sign and bound.} Rate: $\frac1{k3^k}$ decreases to $0$. Sign: the first neglected term is positive, so $R_3>0$. Bound: $R_3\le\frac1{324}$.
 \end{exmp}
 
 \subsection*{Group 4: Absolute and conditional convergence}
@@ -300,15 +923,35 @@ Let $S=\displaystyle\sum_{k=1}^\infty\frac{(-1)^k}{k\,3^k}$. Bracket $S$ using $
 \begin{exmp}{Absolute convergence by comparison}{b7}
 Classify $\displaystyle\sum_{k=1}^\infty(-1)^k\frac{2k+1}{k^3+4}$.
 
-\textbf{Solution.} Look at the absolute values: $\frac{2k+1}{k^3+4}\le\frac{3k}{k^3}=\frac3{k^2}$ (since $2k+1\le3k$ for $k\ge1$ and $k^3+4>k^3$). The series $\sum\frac3{k^2}$ converges, so $\sum\abs{a_k}$ converges by the Comparison Test: the series converges absolutely (and so converges, Theorem~\ref{thm:absconv}).
-%@ bank-7 | all(Q(2*j+1,j**3+4) <= Q(3,j**2) for j in range(1,60)) | $\frac{2k+1}{k^3+4}\le\frac{3k}{k^3}=\frac3{k^2}$
+\textbf{Solution.}
+
+\medskip\emph{Step 1: the absolute values.} $\abs{a_k}=\dfrac{2k+1}{k^3+4}>0$.
+
+\medskip\emph{Step 2: the inequality.} For $k\ge1$,
+\begin{align*}
+2k+1&\le3k &&\text{(equivalent to }1\le k\text{)}\\
+k^3+4&>k^3>0 &&\text{(add 4)}\\
+\frac{2k+1}{k^3+4}&\le\frac{3k}{k^3+4}<\frac{3k}{k^3}=\frac3{k^2} &&\text{(numerator, then denominator)}
+\end{align*}
+\medskip\emph{Step 3: the comparison.} $\sum\frac3{k^2}=3\sum\frac1{k^2}$ converges (Theorem~\ref{10.3-thm:props}(1) and the $p$-series with $p=2$), so $\sum\abs{a_k}$ converges by the Comparison Test (1). \emph{Conclusion:} the series converges absolutely (and so converges, Theorem~\ref{thm:absconv}). \emph{Check.} $\abs{a_1}=\frac35=0.6\le3$ and $\abs{a_2}=\frac5{12}\approx0.417\le\frac34$.
+%@ bank-7 | all(Q(2*j+1,j**3+4) <= Q(3,j**2) for j in range(1,60)) and all(Q(2*j+1,j**3+4) < Q(3*j,j**3) for j in range(1,60)) and [Q(2*j+1,j**3+4) for j in (1,2)] == [Q(3,5),Q(5,12)] and Q(5,12) < Q(3,4) | $\abs{a_1}=\frac35=0.6\le3$ and $\abs{a_2}=\frac5{12}\approx0.417\le\frac34$.
 \end{exmp}
 
 \begin{exmp}{Conditional convergence with a logarithm}{b8}
 Classify $\displaystyle\sum_{k=2}^\infty\frac{(-1)^k}{\sqrt k\,\ln k}$.
 
-\textbf{Solution.} \emph{Absolute values:} $\frac1{\sqrt k\ln k}$. Compare with $b_k=\frac1k$: $\frac{a_k}{b_k}=\frac{\sqrt k}{\ln k}\to\infty$ and $\sum\frac1k$ diverges, so $\sum\abs{a_k}$ diverges (Limit Comparison Test, case 3): not absolutely convergent. \emph{Alternating series:} $\sqrt k\ln k$ increases for $k\ge2$ (a product of positive increasing functions), so $a_k$ decreases, and $a_k\to0$. The Alternating Series Test shows that the series converges. Hence it converges conditionally.
-%@ bank-8 | limit(sqrt(k)/log(k),k,oo) == oo and all(1/(sqrt(j)*log(j)) > 1/(sqrt(j+1)*log(j+1)) for j in range(2,60)) and limit(1/(sqrt(k)*log(k)),k,oo) == 0 | $\frac{a_k}{b_k}=\frac{\sqrt k}{\ln k}\to\infty$
+\textbf{Solution.}
+
+\medskip\emph{Step 1: not absolutely convergent.} The absolute values are $\abs{a_k}=\dfrac1{\sqrt k\ln k}$. Compare with $b_k=\frac1k$, whose series diverges (harmonic). The ratio is
+\[
+\frac{\abs{a_k}}{b_k}=\frac{k}{\sqrt k\ln k}=\frac{\sqrt k}{\ln k}\longrightarrow\infty ,
+\]
+because $\frac{\ln k}{\sqrt k}\to0$ (Theorem~\ref{10.2-thm:growth}) and the reciprocal of a positive sequence tending to $0$ tends to $\infty$. By the Limit Comparison Test (3), $\sum\abs{a_k}$ diverges.
+
+\medskip\emph{Step 2: the Alternating Series Test.} For $k\ge2$, $\sqrt k>0$ and $\ln k>0$, and both increase with $k$. A product of positive increasing factors increases, so $\sqrt k\ln k$ increases and $\abs{a_k}$ decreases. Also $\sqrt k\ln k\to\infty$, so $\abs{a_k}\to0$. By the test the series converges.
+
+\medskip\emph{Conclusion:} the series converges but not absolutely: it converges conditionally. \emph{Check.} $\abs{a_2}\approx1.020$, $\abs{a_3}\approx0.526$, $\abs{a_4}\approx0.361$, $\abs{a_5}\approx0.278$: decreasing.
+%@ bank-8 | limit(sqrt(k)/log(k),k,oo) == oo and all(1/(sqrt(j)*log(j)) > 1/(sqrt(j+1)*log(j+1)) for j in range(2,60)) and limit(1/(sqrt(k)*log(k)),k,oo) == 0 and [round(float(1/(sqrt(Integer(j))*log(Integer(j)))),3) for j in (2,3,4,5)] == [1.02,0.526,0.361,0.278]  | $\abs{a_2}\approx1.020$, $\abs{a_3}\approx0.526$, $\abs{a_4}\approx0.361$, $\abs{a_5}\approx0.278$: decreasing.
 \end{exmp}
 
 \subsection*{Group 5: Alternating $p$-series and known sums}
@@ -316,15 +959,40 @@ Classify $\displaystyle\sum_{k=2}^\infty\frac{(-1)^k}{\sqrt k\,\ln k}$.
 \begin{exmp}{Reading off the type}{b9}
 Classify $\displaystyle\sum_{k=1}^\infty\frac{(-1)^k}{k^{0.9}}$, $\ \displaystyle\sum_{k=1}^\infty\frac{(-1)^k}{k^{1.2}}$ and $\ \displaystyle\sum_{k=1}^\infty(-1)^kk^{0.1}$.
 
-\textbf{Solution.} By Theorem~\ref{thm:altp} (the factor $(-1)^k$ instead of $(-1)^{k+1}$ only changes the overall sign): $p=0.9\in(0,1]$ gives conditional convergence; $p=1.2>1$ gives absolute convergence; the third series has $p=-0.1\le0$, and its terms $k^{0.1}\ge1$ do not tend to $0$: it diverges.
-%@ bank-9 | limit(k**Q(1,10),k,oo) == oo and Q(9,10) > 0 and Q(9,10) <= 1 and Q(12,10) == Q(6,5) | $p=1.2>1$ gives absolute convergence
+\textbf{Solution.}
+
+\medskip\emph{Step 1: the sign factor.} $(-1)^k=-(-1)^{k+1}$, so each series is $-1$ times a series of the form in Theorem~\ref{thm:altp}. Multiplying by $-1$ does not change convergence (Theorem~\ref{10.3-thm:props}(1) and (2)) or the absolute values, so we may read off the type of each.
+
+\medskip\emph{Step 2: the exponents.}
+\begin{enumerate}[nosep,label=(\roman*)]
+  \item $p=0.9\in(0,1]$: conditionally convergent.
+  \item $p=1.2>1$: absolutely convergent.
+  \item $k^{0.1}=k^{-p}$ with $p=-0.1\le0$: diverges, because $\abs{\text{term}}=k^{0.1}\ge1$ does not tend to $0$ (Divergence Test).
+\end{enumerate}
+\emph{Conclusion:} conditionally convergent, absolutely convergent, divergent. \emph{Check.} $10^{0.1}\approx1.259\ge1$ and $(10^4)^{0.1}=10^{0.4}\approx2.512$: the terms of the third series grow.
+%@ bank-9 | limit(k**Q(1,10),k,oo) == oo and Q(9,10) > 0 and Q(9,10) <= 1 and Q(12,10) == Q(6,5) and abs(float(Integer(10)**Q(1,10))-1.259)<5e-4 and abs(float(Integer(10)**Q(4,10))-2.512)<5e-4 and Q(-1,10) <= 0 and Integer(10)**Q(4,10) == (Integer(10)**4)**Q(1,10) | $10^{0.1}\approx1.259\ge1$ and $(10^4)^{0.1}=10^{0.4}\approx2.512$: the terms of the third series grow.
 \end{exmp}
 
 \begin{exmp}{The odd reciprocals squared}{b10}
 Given $\sum_{k=1}^\infty\frac1{k^2}=\frac{\pi^2}6$, find $\displaystyle\sum_{k=1}^\infty\frac1{(2k-1)^2}=1+\frac19+\frac1{25}+\cdots$.
 
-\textbf{Solution.} Let $o_n=\sum_{k=1}^n\frac1{(2k-1)^2}$. The first $2n$ terms of $\sum\frac1{k^2}$ consist of the odd-indexed terms and the even-indexed ones, $\sum_{k=1}^{2n}\frac1{k^2}=o_n+\sum_{k=1}^n\frac1{(2k)^2}=o_n+\frac14\sum_{k=1}^n\frac1{k^2}$. Letting $n\to\infty$, the left side and the last sum tend to $\frac{\pi^2}6$, so $o_n\to\frac{\pi^2}6-\frac14\cdot\frac{\pi^2}6=\frac{\pi^2}8\approx1.2337$.
-%@ bank-10 | all(sum(Q(1,i**2) for i in range(1,2*n_+1)) == sum(Q(1,(2*j-1)**2) for j in range(1,n_+1)) + Q(1,4)*sum(Q(1,j**2) for j in range(1,n_+1)) for n_ in range(1,8)) and simplify(pi**2/6 - pi**2/24 - pi**2/8) == 0 and abs(float(pi**2/8)-1.2337)<1e-4 | $o_n\to\frac{\pi^2}6-\frac14\cdot\frac{\pi^2}6=\frac{\pi^2}8\approx1.2337$
+\textbf{Solution.}
+
+\medskip\emph{Step 1: the partial sums.} Let $o_n=\sum_{k=1}^n\frac1{(2k-1)^2}$ and $T_m=\sum_{k=1}^m\frac1{k^2}$.
+
+\medskip\emph{Step 2: split $T_{2n}$.} The first $2n$ terms of $\sum\frac1{k^2}$ consist of the odd-indexed terms ($k=2j-1$, $j=1,\dots,n$) and the even-indexed ones ($k=2j$, $j=1,\dots,n$). Since $(2j)^2=4j^2$,
+\begin{align*}
+T_{2n}&=\sum_{j=1}^n\frac1{(2j-1)^2}+\sum_{j=1}^n\frac1{(2j)^2} &&\text{(odd and even indices)}\\
+&=o_n+\frac14\sum_{j=1}^n\frac1{j^2} &&\text{(}(2j)^2=4j^2\text{)}\\
+&=o_n+\frac14T_n &&\text{(definition of }T_n\text{)}
+\end{align*}
+\medskip\emph{Step 3: the limit.} Let $n\to\infty$. $T_{2n}\to\frac{\pi^2}6$ (a subsequence) and $T_n\to\frac{\pi^2}6$, so
+\begin{align*}
+o_n&=T_{2n}-\frac14T_n &&\text{(Step 2)}\\
+&\longrightarrow\frac{\pi^2}6-\frac14\cdot\frac{\pi^2}6=\frac34\cdot\frac{\pi^2}6=\frac{\pi^2}8 &&\text{(limit laws)}
+\end{align*}
+\emph{Conclusion:} $\displaystyle\sum_{k=1}^\infty\frac1{(2k-1)^2}=\frac{\pi^2}8\approx1.2337$. \emph{Check.} $o_3=1+\frac19+\frac1{25}\approx1.1511<1.2337$, as it must be for partial sums of positive terms.
+%@ bank-10 | all(sum(Q(1,i**2) for i in range(1,2*n_+1)) == sum(Q(1,(2*j-1)**2) for j in range(1,n_+1)) + Q(1,4)*sum(Q(1,j**2) for j in range(1,n_+1)) for n_ in range(1,8)) and simplify(pi**2/6 - pi**2/24 - pi**2/8) == 0 and abs(float(pi**2/8)-1.2337)<5e-5 and abs(float(1+Q(1,9)+Q(1,25))-1.1511)<5e-5 and Q(3,4)*Q(1,6) == Q(1,8) | $o_3=1+\frac19+\frac1{25}\approx1.1511<1.2337$, as it must be for partial sums of positive terms.
 \end{exmp}
 
 \subsection*{Group 6: Applications}
@@ -332,15 +1000,38 @@ Given $\sum_{k=1}^\infty\frac1{k^2}=\frac{\pi^2}6$, find $\displaystyle\sum_{k=1
 \begin{exmp}{Which $x$ work?}{b11}
 For which $x\ge0$ does $\displaystyle\sum_{k=1}^\infty\frac{(-1)^kx^k}k$ converge absolutely, conditionally, or not at all?
 
-\textbf{Solution.} The absolute values are $\frac{x^k}k$. If $0\le x<1$, $\frac{x^k}k\le x^k$ and $\sum x^k$ converges (geometric), so the series converges absolutely. If $x=1$, the series is $\sum\frac{(-1)^k}k$, the negative of the alternating harmonic series: it converges conditionally. If $x>1$, $\frac{x^k}k\to\infty$ (exponentials beat powers), so the terms do not tend to $0$ and the series diverges. So the series converges exactly for $0\le x\le1$, absolutely for $x<1$ and conditionally at the end point $x=1$. (Series like this, with powers of $x$, are the subject of the next chapter.)
-%@ bank-11 | all(Q(1,2)**j/j <= Q(1,2)**j for j in range(1,30)) and limit(2**k/k,k,oo) == oo and limit(Q(11,10)**k/k,k,oo) == oo and limit(Q(1,2)**k/k,k,oo) == 0 | $\frac{x^k}k\to\infty$
+\textbf{Solution.} The absolute values are $\abs{a_k}=\dfrac{x^k}k$ (for $x\ge0$). We split into three cases.
+
+\medskip\emph{Case 1: $0\le x<1$.} $\dfrac{x^k}k\le x^k$ (as $k\ge1$), and $\sum x^k$ is a geometric series with $\abs x<1$, so it converges. By the Comparison Test (1), $\sum\abs{a_k}$ converges: the series converges absolutely.
+
+\medskip\emph{Case 2: $x=1$.} The series is $\sum\frac{(-1)^k}k$, the negative of the alternating harmonic series: it converges (Alternating Series Test), but $\sum\frac1k$ diverges. So it converges conditionally.
+
+\medskip\emph{Case 3: $x>1$.} By the growth rates (Theorem~\ref{10.2-thm:growth}(b), with $b=x>1$ and $p=1$), $\dfrac k{x^k}\to0$, and so $\dfrac{x^k}k\to\infty$ (the reciprocal of a positive sequence tending to $0$). The terms do not tend to $0$, and the series diverges (Divergence Test).
+
+\medskip\emph{Conclusion:} the series converges exactly for $0\le x\le1$: absolutely for $x<1$ and conditionally at the end point $x=1$ (series like this, with powers of $x$, are the subject of the next chapter). \emph{Check.} $x=\frac12$: $\frac{(1/2)^k}k\le(\frac12)^k$ and $\sum(\frac12)^k=1$; $x=1.1$: $\frac{1.1^k}k\to\infty$ (for $k=100$, $\frac{1.1^{100}}{100}\approx137.8$).
+%@ bank-11 | all(Q(1,2)**j/j <= Q(1,2)**j for j in range(1,30)) and limit(2**k/k,k,oo) == oo and limit(Q(11,10)**k/k,k,oo) == oo and limit(Q(1,2)**k/k,k,oo) == 0 and abs(float(Q(11,10)**100/100)-137.8)<5e-2 and summation(Q(1,2)**k,(k,1,oo)) == 1 | $x=1.1$: $\frac{1.1^k}k\to\infty$ (for $k=100$, $\frac{1.1^{100}}{100}\approx137.8$).
 \end{exmp}
 
 \begin{exmp}{Six decimal places}{b12}
 Estimate $S=\displaystyle\sum_{k=0}^\infty\frac{(-1)^k}{(2k+1)!}=1-\frac1{3!}+\frac1{5!}-\frac1{7!}+\cdots$ with an error less than $10^{-6}$.
 
-\textbf{Solution.} The terms $a_k=\frac1{(2k+1)!}$ decrease to $0$. After $n$ terms ($k=0,\dots,n-1$) the first neglected term is $\frac1{(2n+1)!}$ and $\abs{R_n}\le\frac1{(2n+1)!}$. For $n=4$ this is $\frac1{9!}\approx2.8\times10^{-6}$, too big; for $n=5$ it is $\frac1{11!}\approx2.5\times10^{-8}<10^{-6}$. So five terms suffice: $s_5=1-\frac16+\frac1{120}-\frac1{5040}+\frac1{362880}\approx0.8414710$. (The sum is $\sin1\approx0.8414710$; the next chapter explains why.)
-%@ bank-12 | abs(float(Q(1,factorial(9)))-2.76e-6)<1e-8 and abs(float(Q(1,factorial(11)))-2.5e-8)<1e-9 and Q(1,factorial(9)) > Q(1,10**6) and Q(1,factorial(11)) < Q(1,10**6) and abs(float(sum(Q((-1)**j,factorial(2*j+1)) for j in range(0,5)))-0.8414710)<1e-7 and abs(float(sin(1))-0.8414710)<1e-7 | $s_5=1-\frac16+\frac1{120}-\frac1{5040}+\frac1{362880}\approx0.8414710$
+\textbf{Solution.}
+
+\medskip\emph{Step 1: the hypotheses.} The terms $a_k=\dfrac1{(2k+1)!}$ are positive and decrease, because $(2k+3)!=(2k+3)(2k+2)(2k+1)!>(2k+1)!$. They tend to $0$ because factorials tend to $\infty$. The remainder theorem applies (the series starts at $k=0$, so ``$n$ terms'' means $k=0,\dots,n-1$).
+
+\medskip\emph{Step 2: the bound.} After $n$ terms the first neglected term is the one with $k=n$, namely $\frac1{(2n+1)!}$, so $\abs{R_n}\le\dfrac1{(2n+1)!}$.
+
+\medskip\emph{Step 3: the smallest $n$.} For $n=4$: $\frac1{9!}=\frac1{362880}\approx2.8\times10^{-6}>10^{-6}$ (rounded up), too big. For $n=5$: $\frac1{11!}=\frac1{39916800}\approx2.6\times10^{-8}<10^{-6}$ (rounded up). So five terms suffice, and four are not guaranteed.
+
+\medskip\emph{Step 4: the estimate.} With the common denominator $9!=362880$,
+\begin{align*}
+s_5&=1-\frac16+\frac1{120}-\frac1{5040}+\frac1{362880} &&\text{(five terms)}\\
+&=\frac{362880-60480+3024-72+1}{362880} &&\text{(}362880/6=60480\text{, etc.)}\\
+&=\frac{305353}{362880}\approx0.8414710 &&\text{(}362880-60480+3024-72+1=305353\text{)}
+\end{align*}
+\emph{Conclusion:} $S\approx0.8414710$ with an error less than $10^{-6}$ (in fact less than $2.6\times10^{-8}$). \emph{Check.} The sum is $\sin1\approx0.8414710$ (quoted; the next chapter explains why), and $s_5-\sin1\approx2.5\times10^{-8}$.
+%@ bank-12 | abs(float(Q(1,factorial(9)))-2.76e-6)<1e-8 and Q(1,factorial(9)) > Q(1,10**6) and Q(1,factorial(11)) < Q(1,10**6) and abs(float(Q(1,factorial(11)))-2.51e-8)<1e-9 and factorial(9) == 362880 and factorial(11) == 39916800 and [Q(362880,6),Q(362880,120),Q(362880,5040)] == [60480,3024,72] and abs(float(Q(305353,362880)-sin(1))-2.5e-8)<5e-10 and sin(1) < Q(305353,362880) and sum(Q((-1)**j,factorial(2*j+1)) for j in range(0,5)) == Q(305353,362880) | and $s_5-\sin1\approx2.5\times10^{-8}$.
+\medskip\emph{Rate, sign and bound.} Rate: $\frac1{(2k+1)!}$ decreases to $0$. Sign: the first neglected term (index $k=5$) is negative, so $R_5\le0$ and $S\le s_5$ (indeed $\sin1\approx0.84147098<0.84147101\approx s_5$). Bound: $\abs{R_5}\le\frac1{11!}<10^{-6}$, strict.
 \end{exmp}
 
 \subsection*{Group 7: Proofs}
@@ -351,9 +1042,18 @@ Let $\sum a_k$ converge absolutely and let $\abs{b_k}\le M$ for all $k$. Prove t
 \textbf{Plan.} Bound $\abs{a_kb_k}$ by a multiple of $\abs{a_k}$ and use the Comparison Test.
 
 \begin{proof}
-$\abs{a_kb_k}=\abs{a_k}\abs{b_k}\le M\abs{a_k}$. The series $\sum M\abs{a_k}$ converges (Theorem~\ref{10.3-thm:props}(1)), so $\sum\abs{a_kb_k}$ converges by the Comparison Test. That is the definition of absolute convergence of $\sum a_kb_k$.
+\emph{Hypotheses.} $\sum\abs{a_k}$ converges, and $\abs{b_k}\le M$ for every $k$ (so $M\ge0$).
+
+\medskip\emph{Step 1: the inequality.} For every $k$,
+\begin{align*}
+\abs{a_kb_k}&=\abs{a_k}\,\abs{b_k} &&\text{(the absolute value is multiplicative)}\\
+&\le M\abs{a_k} &&\text{(}\abs{b_k}\le M\text{ and }\abs{a_k}\ge0\text{)}
+\end{align*}
+%@ bank-13 | all(abs(Q(1,j**2)*Q((-1)**j,1)) <= Q(1,j**2) for j in range(1,30)) and all(Q((-1)**j,j)*Q((-1)**j,1) == Q(1,j) for j in range(1,30)) and all(abs(Q(i,j)*Q(-1,3)) == abs(Q(i,j))*abs(Q(-1,3)) for i in range(-3,4) for j in range(1,5)) and abs(Q(-6,5)*Q(-1,3)) == abs(Q(-6,5))*abs(Q(-1,3)) | \abs{a_kb_k}&=\abs{a_k}\,\abs{b_k} &&\text{(the absolute value is multiplicative)}
+\medskip\emph{Step 2: the comparison series converges.} $\sum M\abs{a_k}$ converges, by Theorem~\ref{10.3-thm:props}(1) with $c=M$, since $\sum\abs{a_k}$ converges.
+
+\medskip\emph{Step 3: apply the Comparison Test.} $0\le\abs{a_kb_k}\le M\abs{a_k}$ and $\sum M\abs{a_k}$ converges, so $\sum\abs{a_kb_k}$ converges (Theorem~\ref{10.5-thm:comp}(1)). That is the definition of absolute convergence of $\sum a_kb_k$.
 \end{proof}
-%@ bank-13 | all(abs(Q(1,j**2)*Q((-1)**j,1)) <= Q(1,j**2) for j in range(1,30)) and all(Q((-1)**j,j)*Q((-1)**j,1) == Q(1,j) for j in range(1,30)) | $\abs{a_kb_k}=\abs{a_k}\abs{b_k}\le M\abs{a_k}$
 A common mistake is to assume only that $\sum a_k$ \emph{converges}: with $a_k=\frac{(-1)^k}k$ (conditionally convergent) and the bounded sequence $b_k=(-1)^k$, the product is $\frac1k$ and $\sum a_kb_k$ diverges.
 \end{exmp}
 
@@ -363,9 +1063,23 @@ Prove that if $\sum a_k$ converges absolutely then $\sum a_k^2$ converges.
 \textbf{Plan.} The terms $a_k$ tend to $0$, so eventually $a_k^2\le\abs{a_k}$.
 
 \begin{proof}
-Since $\sum\abs{a_k}$ converges, $\abs{a_k}\to0$ (Divergence Test, Theorem~\ref{10.4-thm:divtest}), so there is $K$ with $\abs{a_k}\le1$ for $k\ge K$. For these $k$, $a_k^2=\abs{a_k}\cdot\abs{a_k}\le\abs{a_k}$. The series $\sum_{k\ge K}\abs{a_k}$ converges, so $\sum_{k\ge K}a_k^2$ converges by the Comparison Test, and then so does $\sum_{k\ge1}a_k^2$ (Theorem~\ref{10.3-thm:props}(5)).
+\emph{Hypothesis.} $\sum\abs{a_k}$ converges.
+
+\medskip\emph{Step 1: the terms tend to $0$.} The terms of a convergent series tend to $0$ (Divergence Test, Theorem~\ref{10.4-thm:divtest}), so $\abs{a_k}\to0$.
+
+\medskip\emph{Step 2: the terms are eventually at most $1$.} By the definition of the limit with $\varepsilon=1$, there is $K$ with $\abs{a_k}<1$ for every $k\ge K$.
+
+\medskip\emph{Step 3: the inequality.} For $k\ge K$,
+\begin{align*}
+a_k^2&=\abs{a_k}\cdot\abs{a_k} &&\text{(}a^2=\abs a^2\text{)}\\
+&\le\abs{a_k}\cdot1 &&\text{(}\abs{a_k}\le1\text{ and }\abs{a_k}\ge0\text{)}\\
+&=\abs{a_k} &&\text{(multiply by 1)}
+\end{align*}
+%@ bank-14 | all(Q(i,j)**2 <= abs(Q(i,j)) for i in range(-3,4) for j in range(4,9)) and all(Q(i,j)**2 == abs(Q(i,j))**2 for i in range(-3,4) for j in range(1,9)) and Q(1,4)**2 == Q(1,16) | a_k^2&=\abs{a_k}\cdot\abs{a_k} &&\text{(}a^2=\abs a^2\text{)}
+\medskip\emph{Step 4: the comparison.} The tail $\sum_{k\ge K}\abs{a_k}$ converges (Theorem~\ref{10.3-thm:props}(5)). Since $0\le a_k^2\le\abs{a_k}$ for $k\ge K$, the tail $\sum_{k\ge K}a_k^2$ converges by the Comparison Test (Theorem~\ref{10.5-thm:comp}(1), with $N=K$).
+
+\medskip\emph{Step 5: the whole series.} Adding the finitely many terms $a_1^2,\dots,a_{K-1}^2$ does not change convergence (Theorem~\ref{10.3-thm:props}(5)), so $\sum_{k\ge1}a_k^2$ converges.
 \end{proof}
-%@ bank-14 | all(Q(i,j)**2 <= abs(Q(i,j)) for i in range(-3,4) for j in range(4,9)) | $a_k^2=\abs{a_k}\cdot\abs{a_k}\le\abs{a_k}$
 Absolute convergence is essential. The series $\sum\frac{(-1)^k}{\sqrt k}$ converges (alternating $p$-series, $p=\frac12$), but $\sum\left(\frac{(-1)^k}{\sqrt k}\right)^2=\sum\frac1k$ diverges.
 \end{exmp}
 
@@ -373,17 +1087,34 @@ Absolute convergence is essential. The series $\sum\frac{(-1)^k}{\sqrt k}$ conve
 \subsection*{Answers and discussion}
 
 \begin{description}
-  \item[Knowledge Check \ref{kc:astkc}.] (a) $a_k=\frac1{2k+7}$ decreases to $0$: converges. (b) $\abs{a_k}=\frac{k+1}k=1+\frac1k\to1\ne0$: the second condition fails, and the series diverges by the Divergence Test. (c) $a_k=\frac k{k^2+1}\to0$ and $f(x)=\frac x{x^2+1}$ has $f'(x)=\frac{1-x^2}{(x^2+1)^2}<0$ for $x>1$, so $a_k$ decreases: converges.
-%@ ans-astkc | limit((k+1)/k,k,oo) == 1 and simplify(diff(x/(x**2+1),x) - (1-x**2)/(x**2+1)**2) == 0 and limit(k/(k**2+1),k,oo) == 0 | $\abs{a_k}=\frac{k+1}k=1+\frac1k\to1\ne0$
-  \item[Knowledge Check \ref{kc:remkc}.] $\abs{R_n}\le\frac1{(n+1)^2}<0.01$ when $(n+1)^2>100$, i.e. $n+1\ge11$, so $n=10$ terms. (For $n=9$ the bound is exactly $\frac1{100}=0.01$, which is not less than $0.01$; so $9$ terms are not guaranteed.)
-%@ ans-remkc | 11**2 == 121 and Q(1,11**2) < Q(1,100) and Q(1,10**2) == Q(1,100) | $\abs{R_n}\le\frac1{(n+1)^2}<0.01$ when $(n+1)^2>100$
-  \item[Knowledge Check \ref{kc:abskc}.] (a) $p=1.5>1$: absolutely convergent. (b) $p=\frac12\in(0,1]$: conditionally convergent. (c) $\abs{a_k}=\frac{k+1}k\to1$: divergent.
-%@ ans-abskc | Q(3,2) > 1 and Q(1,2) <= 1 and limit((k+1)/k,k,oo) == 1 | $p=\frac12\in(0,1]$: conditionally convergent
-  \item[Pause and think \ref{think:conds}.] Because each bracket $a_2-a_3$, $a_4-a_5$ is $\ge0$ when the terms are nonincreasing, and $a_6\ge0$, we subtract nonnegative quantities from $a_1$, so $s_6\le a_1$; in general $s_{2m}\le a_1$, which makes the even partial sums bounded and lets the Monotone Convergence Theorem apply. If $a_3>a_2$, the bracket $a_2-a_3$ is negative and we would be \emph{adding} a positive amount; the bound by $a_1$ is lost, and this is exactly how the divergent series of Example~\ref{ex:astfail}(c) escapes.
-  \item[Pause and think \ref{think:posalone}.] The positive terms $1+\frac13+\frac15+\cdots$ exceed $\frac12\left(1+\frac12+\frac13+\cdots\right)$ term by term, so they add up to $+\infty$ (Appendix, Theorem~\ref{app-thm:parts}); the negative terms $-\frac12-\frac14-\cdots=-\frac12H_n$ go to $-\infty$. The sum converges only because the two infinities are cancelled in a particular order: one positive, one negative, one positive, \dots{} Change the proportion (one positive, two negative) and the cancellation is different, so a different answer is plausible, and the appendix shows it happens (half the sum).
-%@ ans-posalone | all(sum(Q(1,2*j-1) for j in range(1,n_+1)) > harmonic(n_)/2 for n_ in range(1,30)) | $1+\frac13+\frac15+\cdots$ exceed
-  \item[Pause and think \ref{think:needmono}.] $s_2=1-\frac34=\frac14$, and $S=0$: splitting the absolutely convergent series into its odd and even parts, the odd terms add to $\sum\frac1{(2k-1)^2}=\frac{\pi^2}8$ (Example~\ref{ex:b10}) and the even terms to $-3\sum\frac1{(2k)^2}=-\frac34\cdot\frac{\pi^2}6=-\frac{\pi^2}8$, so $S=\frac{\pi^2}8-\frac{\pi^2}8=0$. Then $\abs{S-s_2}=\frac14>\frac19=a_3$: the bound $\abs{R_n}\le a_{n+1}$ \emph{fails}. The monotonicity of the terms is used in the proof (the sandwich $s_{2m}\le S\le s_{2m+1}$), so it cannot be dropped from the remainder theorem.
-%@ ans-needmono | Q(1)-Q(3,4) == Q(1,4) and Q(1,4) > Q(1,9) and simplify(pi**2/8 - Q(3,4)*pi**2/6) == 0 and abs(sum(float(Q(2+(-1)**j,j*j)*(-1)**(j+1)) for j in range(1,6000))) < 1e-3 | $s_2=1-\frac34=\frac14$
+  \item[Knowledge Check \ref{kc:astkc}.] (a) $a_k=\frac1{2k+7}>0$ decreases (the denominator increases) and tends to $0$: the series converges by the Alternating Series Test. (b) $\abs{a_k}=\frac{k+1}k=1+\frac1k\to1\ne0$. Here $a_k=1+\frac1k$ does decrease, so the first condition holds, but the second condition fails: the terms do not tend to $0$, and the series diverges by the Divergence Test. (c) $a_k=\frac k{k^2+1}=\frac{1/k}{1+1/k^2}\to0$. For $f(x)=\frac x{x^2+1}$ the quotient rule gives $f'(x)=\frac{(x^2+1)-x\cdot2x}{(x^2+1)^2}=\frac{1-x^2}{(x^2+1)^2}<0$ for $x>1$, so $a_1\ge a_2\ge a_3\ge\cdots$ (here $a_1=\frac12$, $a_2=\frac25$): both conditions hold and the series converges.
+%@ ans-astkc | limit((k+1)/k,k,oo) == 1 and simplify(diff(x/(x**2+1),x) - (1-x**2)/(x**2+1)**2) == 0 and [Q(j,j*j+1) for j in (1,2)] == [Q(1,2),Q(2,5)] and limit(k/(k**2+1),k,oo) == 0 | $a_1\ge a_2\ge a_3\ge\cdots$ (here $a_1=\frac12$, $a_2=\frac25$): both conditions hold and the series converges.
+  \item[Knowledge Check \ref{kc:remkc}.] The terms $a_k=\frac1{k^2}$ decrease to $0$, so $\abs{R_n}\le a_{n+1}=\frac1{(n+1)^2}$. We need $\frac1{(n+1)^2}<0.01$, that is, $(n+1)^2>100$, that is, $n+1>10$, so $n+1\ge11$ and $n=10$ terms. For $n=9$ the bound is exactly $\frac1{100}=0.01$, which is not less than $0.01$, so $9$ terms are not guaranteed. (The actual error of $s_9$ is about $0.0055$, which happens to be smaller, but the bound cannot promise it.) With $n=10$: $\frac1{11^2}=\frac1{121}\approx0.00827<0.01$. \emph{Rate, sign and bound:} $\frac1{k^2}$ decreases to $0$; $n=10$ is even, so $R_{10}>0$; the bound is $\le\frac1{121}<0.01$, strict.
+%@ ans-remkc | 11**2 == 121 and Q(1,11**2) < Q(1,100) and Q(1,10**2) == Q(1,100) and abs(float(pi**2/12-sum(Q((-1)**(j+1),j*j) for j in range(1,10)))+0.0055)<5e-5 and abs(float(Q(1,121))-0.00827)<1e-5 and Q(1,11**2) == Q(1,121) | (The actual error of $s_9$ is about $0.0055$, which happens to be smaller, but the bound cannot promise it.) With $n=10$: $\frac1{11^2}=\frac1{121}\approx0.00827<0.01$.
+  \item[Knowledge Check \ref{kc:abskc}.] (a) $\abs{a_k}=\frac1{k^{1.5}}$, a $p$-series with $p=1.5>1$: absolutely convergent. (b) $\abs{a_k}=\frac1{\sqrt k}$, $p=\frac12\le1$, so $\sum\abs{a_k}$ diverges; the series itself is an alternating $p$-series with $0<p\le1$ and converges: conditionally convergent. (c) $\abs{a_k}=\frac{k+1}k=1+\frac1k\to1\ne0$: the terms do not tend to $0$, so the series is divergent (Divergence Test).
+%@ ans-abskc | Q(3,2) > 1 and Q(1,2) <= 1 and limit((k+1)/k,k,oo) == 1 | $\abs{a_k}=\frac{k+1}k=1+\frac1k\to1\ne0$: the terms do not tend to $0$, so the series is divergent (Divergence Test).
+  \item[Pause and think \ref{think:conds}.] Regrouping, $a_1-(a_2-a_3)-(a_4-a_5)-a_6=a_1-a_2+a_3-a_4+a_5-a_6=s_6$. If the terms are nonincreasing, each bracket $a_2-a_3$ and $a_4-a_5$ is $\ge0$, and $a_6\ge0$ (the terms are nonincreasing and tend to $0$, so none is negative, Step 1 of the proof). So we subtract nonnegative quantities from $a_1$, and $s_6\le a_1$. The same argument gives $s_{2m}\le a_1$ for every $m$, which makes the even partial sums bounded above and lets the Monotone Convergence Theorem apply. If $a_3>a_2$, the bracket $a_2-a_3$ is negative, so we would be \emph{adding} a positive amount; the bound by $a_1$ is lost, and this is exactly how the divergent series of Example~\ref{ex:astfail}(c) escapes: there $s_6\approx1.1931>a_1=1$.
+%@ ans-conds | abs(float(sum(Q((-1)**(j+1),1)*(Q(1,j) if j%2==1 else Q(1,j*j)) for j in range(1,7)))-1.1931)<5e-5 and sum(Q(1,j)*Q((-1)**(j+1),1) for j in range(1,7)) == Q(37,60) | there $s_6\approx1.1931>a_1=1$.
+  \item[Pause and think \ref{think:posalone}.] The positive terms $1+\frac13+\frac15+\cdots$ exceed the corresponding terms of $\frac12\left(1+\frac12+\frac13+\cdots\right)$, because $\frac1{2j-1}>\frac1{2j}$, so their partial sums exceed $\frac12H_n\to\infty$: they add up to $+\infty$ (Appendix, Theorem~\ref{app-thm:parts}). The negative terms $-\frac12-\frac14-\cdots$ have partial sums $-\frac12H_n\to-\infty$. The sum converges only because the two infinities are cancelled in a particular order: one positive, one negative, one positive, \dots{} Change the proportion (one positive, two negative) and the cancellation is different, so a different answer is plausible, and the appendix shows it happens (half the sum, as in Example~\ref{ex:rearr}).
+%@ ans-posalone | all(sum(Q(1,2*j-1) for j in range(1,n_+1)) > harmonic(n_)/2 for n_ in range(1,30)) and all(Q(1,2*j-1) > Q(1,2*j) for j in range(1,30)) and Q(1,2)*Q(1,3) == Q(1,6) | $1+\frac13+\frac15+\cdots$ exceed
+  \item[Pause and think \ref{think:needmono}.] \emph{Step 1.} $s_2=1-\frac34=\frac14$ (the terms are $+1$ and $-\frac34$). \emph{Step 2: the sum is $0$.} By the pattern of the example, $s_{2n}=\sum_{j=1}^n\frac1{(2j-1)^2}-3\sum_{j=1}^n\frac1{(2j)^2}$; both sums converge, to $\frac{\pi^2}8$ (Example~\ref{ex:b10}) and $\frac14\cdot\frac{\pi^2}6$, so $S=\lim s_{2n}=\frac{\pi^2}8-\frac34\cdot\frac{\pi^2}6=\frac{\pi^2}8-\frac{\pi^2}8=0$. \emph{Step 3: compare.} $\abs{S-s_2}=\frac14>\frac19=a_3$. So the bound $\abs{R_n}\le a_{n+1}$ \emph{fails} for this series. The monotonicity of the terms is used in the proof (the sandwich $s_{2m}\le S\le s_{2m+1}$), so it cannot be dropped from the remainder theorem. The figure shows it: the interval from $s_2$ to $s_3$ does not contain $S=0$.
+%@ ans-needmono | Q(1)-Q(3,4) == Q(1,4) and Q(1,4) > Q(1,9) and simplify(pi**2/8 - Q(3,4)*pi**2/6) == 0 and abs(sum(float(Q(2+(-1)**j,j*j)*(-1)**(j+1)) for j in range(1,3000))) < 1e-3 and Q(1,4)-Q(1,9) == Q(5,36) | \emph{Step 1.} $s_2=1-\frac34=\frac14$ (the terms are $+1$ and $-\frac34$).
+
+\begin{center}
+\begin{tikzpicture}[x=0.9cm,y=4.5cm]
+  \draw[->] (0,-0.05) -- (14.6,-0.05) node[right] {$n$};
+  \draw[->] (0,-0.05) -- (0,1.08) node[above] {$s_n$};
+  \foreach \n in {1,...,12} \node[below,font=\scriptsize] at (\n,-0.05) {$\n$};
+  \foreach \v in {0,0.25,0.5,0.75,1.0} \node[left,font=\scriptsize] at (0,\v) {$\v$};
+  \draw[dashed,gray] (0,0) -- (12.6,0);
+  \node[right,font=\scriptsize,text=black] at (12.6,0) {$S=0$};
+  \draw[ultra thick,green!50!black] (2.5,0.25) -- (2.5,0.3611);
+  \node[right,font=\scriptsize,text=black] at (2.65,0.43) {interval from $s_2$ to $s_3$ (length $a_3=1/9$)};
+  \foreach \n/\s in {1/1, 2/0.25, 3/0.3611, 4/0.1736, 5/0.2136, 6/0.1303, 7/0.1507, 8/0.1038, 9/0.1162, 10/0.0862, 11/0.0944, 12/0.0736} {\fill[blue!70!black] (\n,\s) circle (1.7pt);}
+%@ g-nm | all(abs(float(sum(Q((-1)**(j+1)*(2+(-1)**j),j*j) for j in range(1,i+1)))-v)<5e-5 for i,v in [(1,1),(2,0.25),(3,0.3611),(4,0.1736),(5,0.2136),(6,0.1303),(7,0.1507),(8,0.1038),(9,0.1162),(10,0.0862),(11,0.0944),(12,0.0736)]) and sum(Q((-1)**(j+1)*(2+(-1)**j),j*j) for j in range(1,3)) == Q(1,4) | 11/0.0944, 12/0.0736} {\fill[blue!70!black] (\n,\s) circle (1.7pt);}
+  \node[right,font=\scriptsize,text=blue!70!black] at (5.5,0.78) {the value $S=0$ is not between $s_2$ and $s_3$};
+\end{tikzpicture}
+\end{center}
 \end{description}
 
 \end{document}
