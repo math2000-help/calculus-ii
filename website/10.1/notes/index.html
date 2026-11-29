@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="zensical-0.1.3">
+      <meta name="generator" content="zensical-0.1.4">
     
     
       
@@ -34,7 +34,7 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.e2cf241e.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.5cb9f1ba.min.css">
       
         
           
@@ -135,7 +135,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
     
       <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
@@ -145,7 +145,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="none" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
     
       <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
@@ -4276,6 +4276,7 @@
 <p>write a short induction proof.</p>
 </li>
 </ul>
+<p><strong>How to read the worked solutions.</strong> Every step of a solution is followed or accompanied by its reason: a definition, a theorem, a rule of algebra, or a computation that you can repeat. A solution ends with a sentence stating the conclusion, and, where a check is quick, with the check. If you can supply the reason for each line without looking, you can reproduce the solution on a blank page.</p>
 <h2 id="sequences-lists-of-numbers">Sequences: lists of numbers<a class="headerlink" href="#sequences-lists-of-numbers" title="Permanent link">&para;</a></h2>
 <div class="admonition definition">
 <p class="admonition-title">Definition 10.1.1: Sequence</p>
@@ -4290,38 +4291,69 @@
 <p>A sequence is defined <em>explicitly</em> when a formula gives <span class="arithmatex">\(a_n\)</span> directly from <span class="arithmatex">\(n\)</span>, for example <span class="arithmatex">\(a_n=n^2\)</span>. It is defined <em>recursively</em> (or by a <em>recurrence</em>) when the first term or terms are given and a rule gives each later term from the ones before it, for example <span class="arithmatex">\(a_1=1\)</span> and <span class="arithmatex">\(a_{n+1}=2a_n+1\)</span>.</p>
 </div>
 <p>An explicit formula lets you jump straight to the thousandth term. A recurrence makes you walk there one step at a time, but it is often the more natural description: “each year the balance grows by <span class="arithmatex">\(3\%\)</span>” is a recurrence long before it is a formula.</p>
+<p>Because a sequence is a function of <span class="arithmatex">\(n\)</span>, it has a graph: the set of points <span class="arithmatex">\((n,a_n)\)</span> in the plane. Unlike the graph of a function of a real variable, it is a set of isolated dots, one above each positive integer. We draw such graphs below to see where the terms are heading.</p>
 <div class="admonition example">
 <p class="admonition-title">Example 10.1.3: Terms from an explicit formula</p>
 <p><span id="ex-explicit"></span></p>
 <p>List the first five terms of <span class="arithmatex">\(a_n=\dfrac{2n-1}{n+2}\)</span>.</p>
-<p><strong>Solution.</strong> Substitute <span class="arithmatex">\(n=1,2,3,4,5\)</span>:</p>
-<div class="arithmatex">\[a_1=\frac13,\quad a_2=\frac34,\quad a_3=\frac55=1,\quad a_4=\frac76,\quad a_5=\frac97 .\]</div>
-<p>Notice that the terms seem to creep upward without passing <span class="arithmatex">\(2\)</span>; the numerator is nearly twice the denominator when <span class="arithmatex">\(n\)</span> is large. We return to this kind of question below.</p>
+<p><strong>Solution.</strong> The sequence is defined explicitly (Definition <a href="#def-defs">10.1.2</a>), so <span class="arithmatex">\(a_n\)</span> is obtained by replacing every occurrence of <span class="arithmatex">\(n\)</span> in the formula by the given integer and then simplifying the fraction. For <span class="arithmatex">\(n=1,2,3,4,5\)</span>:</p>
+<div class="arithmatex">\[\begin{aligned}
+a_1&amp;=\frac{2(1)-1}{1+2}=\frac13, &amp; a_2&amp;=\frac{2(2)-1}{2+2}=\frac34, &amp; a_3&amp;=\frac{2(3)-1}{3+2}=\frac55=1,\\
+a_4&amp;=\frac{2(4)-1}{4+2}=\frac76, &amp; a_5&amp;=\frac{2(5)-1}{5+2}=\frac97 .
+\end{aligned}\]</div>
+<p>Hence the first five terms are <span class="arithmatex">\(\frac13,\ \frac34,\ 1,\ \frac76,\ \frac97\)</span>.</p>
+<p><em>Remark on the long run.</em> The terms seem to creep upward without passing <span class="arithmatex">\(2\)</span>; the numerator is nearly twice the denominator when <span class="arithmatex">\(n\)</span> is large. This can be seen exactly. Put the difference over a common denominator:</p>
+<div class="arithmatex">\[2-a_n=\frac{2(n+2)}{n+2}-\frac{2n-1}{n+2}=\frac{2n+4-2n+1}{n+2}=\frac5{n+2}.\]</div>
+<p>Since <span class="arithmatex">\(\frac5{n+2}&gt;0\)</span> for every <span class="arithmatex">\(n\)</span>, we have <span class="arithmatex">\(a_n&lt;2\)</span> for all <span class="arithmatex">\(n\)</span>; and since <span class="arithmatex">\(\frac5{n+2}\)</span> becomes small when <span class="arithmatex">\(n\)</span> is large, the terms come as close to <span class="arithmatex">\(2\)</span> as we like. In the graph the dots rise toward the dashed line <span class="arithmatex">\(y=2\)</span> and never reach it. We return to this kind of question below.</p>
+<p><img alt="Diagram: \(\n\); \(\v\); \(a_1=\frac13\); \(a_3=1\); \(a_5=\frac97\)" class="calc-figure" src="../figures/notes-fig1.svg" width="500" /></p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 10.1.4: Terms from a recurrence</p>
 <p><span id="ex-recur"></span></p>
 <p>A sequence has <span class="arithmatex">\(a_1=2\)</span> and <span class="arithmatex">\(a_{n+1}=3a_n-1\)</span>. List the first five terms.</p>
-<p><strong>Solution.</strong> The rule says: to get the next term, triple the current one and subtract <span class="arithmatex">\(1\)</span>. Starting from <span class="arithmatex">\(a_1=2\)</span>:</p>
-<div class="arithmatex">\[a_2=3(2)-1=5,\quad a_3=3(5)-1=14,\quad a_4=3(14)-1=41,\quad a_5=3(41)-1=122 .\]</div>
-<p>Each term uses the one just before it, so we cannot find <span class="arithmatex">\(a_5\)</span> without computing <span class="arithmatex">\(a_2\)</span>, <span class="arithmatex">\(a_3\)</span> and <span class="arithmatex">\(a_4\)</span> first. A recurrence is useless without its starting value: with <span class="arithmatex">\(a_1=0\)</span> the same rule gives <span class="arithmatex">\(-1,-4,-13,\dots\)</span></p>
+<p><strong>Solution.</strong> The rule says: to get the next term, triple the current one and subtract <span class="arithmatex">\(1\)</span> (Definition <a href="#def-defs">10.1.2</a>). The starting value <span class="arithmatex">\(a_1=2\)</span> is needed to begin, and each later term is computed from the one just before it, so we proceed in order, substituting the previous value for <span class="arithmatex">\(a_n\)</span>:</p>
+<div class="arithmatex">\[\begin{aligned}
+a_2&amp;=3a_1-1=3(2)-1=5, &amp; &amp;(\text{take } n=1)\\
+a_3&amp;=3a_2-1=3(5)-1=14, &amp; &amp;(\text{take } n=2)\\
+a_4&amp;=3a_3-1=3(14)-1=41, &amp; &amp;(\text{take } n=3)\\
+a_5&amp;=3a_4-1=3(41)-1=122. &amp; &amp;(\text{take } n=4)
+\end{aligned}\]</div>
+<p>Hence the first five terms are <span class="arithmatex">\(2,\ 5,\ 14,\ 41,\ 122\)</span>.</p>
+<p>Each term uses the one just before it, so we cannot find <span class="arithmatex">\(a_5\)</span> without computing <span class="arithmatex">\(a_2\)</span>, <span class="arithmatex">\(a_3\)</span> and <span class="arithmatex">\(a_4\)</span> first. A recurrence is useless without its starting value: with <span class="arithmatex">\(a_1=0\)</span> the same rule gives <span class="arithmatex">\(a_2=3(0)-1=-1\)</span>, <span class="arithmatex">\(a_3=3(-1)-1=-4\)</span> and <span class="arithmatex">\(a_4=3(-4)-1=-13\)</span>, a different sequence <span class="arithmatex">\(0,-1,-4,-13,\dots\)</span></p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 10.1.5: A recurrence that uses two earlier terms</p>
 <p><span id="ex-fib"></span></p>
 <p>Let <span class="arithmatex">\(a_1=1\)</span>, <span class="arithmatex">\(a_2=3\)</span> and <span class="arithmatex">\(a_{n+2}=a_{n+1}+a_n\)</span>. List the first six terms.</p>
-<p><strong>Solution.</strong> Two starting values are needed because each term uses the previous two:</p>
-<div class="arithmatex">\[a_3=3+1=4,\quad a_4=4+3=7,\quad a_5=7+4=11,\quad a_6=11+7=18 .\]</div>
-<p>With starting values <span class="arithmatex">\(1,1\)</span> the same rule produces the Fibonacci numbers <span class="arithmatex">\(1,1,2,3,5,8,\dots\)</span></p>
+<p><strong>Solution.</strong> Each term is the sum of the previous two, so two starting values are needed, and they are given. Taking <span class="arithmatex">\(n=1,2,3,4\)</span> in the rule <span class="arithmatex">\(a_{n+2}=a_{n+1}+a_n\)</span>:</p>
+<div class="arithmatex">\[\begin{aligned}
+a_3&amp;=a_2+a_1=3+1=4, &amp; &amp;(n=1)\\
+a_4&amp;=a_3+a_2=4+3=7, &amp; &amp;(n=2)\\
+a_5&amp;=a_4+a_3=7+4=11, &amp; &amp;(n=3)\\
+a_6&amp;=a_5+a_4=11+7=18. &amp; &amp;(n=4)
+\end{aligned}\]</div>
+<p>Hence the first six terms are <span class="arithmatex">\(1,\ 3,\ 4,\ 7,\ 11,\ 18\)</span>.</p>
+<p>With starting values <span class="arithmatex">\(1,1\)</span> the same rule produces <span class="arithmatex">\(1+1=2\)</span>, <span class="arithmatex">\(2+1=3\)</span>, <span class="arithmatex">\(3+2=5\)</span>, <span class="arithmatex">\(5+3=8\)</span>: the Fibonacci numbers <span class="arithmatex">\(1,1,2,3,5,8,\dots\)</span></p>
 </div>
 <h2 id="finding-a-formula-from-a-pattern">Finding a formula from a pattern<a class="headerlink" href="#finding-a-formula-from-a-pattern" title="Permanent link">&para;</a></h2>
-<p>Given a few terms, we often want a rule that produces them. This is guesswork informed by experience: look for a common difference, a common ratio, squares, factorials, alternating signs.</p>
+<p>Given a few terms, we often want a rule that produces them. This is guesswork informed by experience: look for a common difference, a common ratio, squares, factorials, alternating signs. A guess is only a <em>conjecture</em> until it is proved, and the reason for each guess below is stated so that it can be checked.</p>
 <div class="admonition example">
 <p class="admonition-title">Example 10.1.6: Four patterns</p>
 <p><span id="ex-pattern"></span></p>
 <p>Find an explicit formula <span class="arithmatex">\(a_n\)</span> (<span class="arithmatex">\(n=1,2,3,\dots\)</span>) that fits each list.</p>
 <p>(a) <span class="arithmatex">\(5,\ 8,\ 11,\ 14,\ 17,\dots\)</span> (b) <span class="arithmatex">\(3,\ 6,\ 12,\ 24,\dots\)</span> (c) <span class="arithmatex">\(\frac12,\ -\frac14,\ \frac18,\ -\frac1{16},\dots\)</span> (d) <span class="arithmatex">\(2,\ 6,\ 12,\ 20,\ 30,\dots\)</span></p>
-<p><strong>Solution.</strong> (a) Each term is <span class="arithmatex">\(3\)</span> more than the one before, so <span class="arithmatex">\(a_n=5+3(n-1)=3n+2\)</span>. (b) Each term is twice the one before, starting at <span class="arithmatex">\(3\)</span>: <span class="arithmatex">\(a_n=3\cdot2^{n-1}\)</span>. (c) The denominators are <span class="arithmatex">\(2^n\)</span> and the signs alternate, starting positive at <span class="arithmatex">\(n=1\)</span>: <span class="arithmatex">\(a_n=\dfrac{(-1)^{n+1}}{2^n}\)</span>. (d) The differences <span class="arithmatex">\(4,6,8,10\)</span> increase by <span class="arithmatex">\(2\)</span> each time, which suggests a quadratic; comparing with <span class="arithmatex">\(n^2\)</span> (<span class="arithmatex">\(1,4,9,16,25\)</span>) shows each term is <span class="arithmatex">\(n\)</span> more than <span class="arithmatex">\(n^2\)</span>, so <span class="arithmatex">\(a_n=n^2+n=n(n+1)\)</span>. Always substitute <span class="arithmatex">\(n=1,2,3,\dots\)</span> back into your formula to check that it reproduces the list.</p>
+<p><strong>Solution.</strong> <em>(a)</em> Compute the differences of consecutive terms: <span class="arithmatex">\(8-5=3\)</span>, <span class="arithmatex">\(11-8=3\)</span>, <span class="arithmatex">\(14-11=3\)</span>, <span class="arithmatex">\(17-14=3\)</span>. They are all equal, so the list looks arithmetic with first term <span class="arithmatex">\(5\)</span> and common difference <span class="arithmatex">\(3\)</span> (Definition <a href="#def-arigeo">10.1.7</a> below). Reaching <span class="arithmatex">\(a_n\)</span> from <span class="arithmatex">\(a_1\)</span> takes <span class="arithmatex">\(n-1\)</span> additions of <span class="arithmatex">\(3\)</span>, so</p>
+<div class="arithmatex">\[a_n=5+3(n-1)=3n+2 .\]</div>
+<p><em>(b)</em> Compute the ratios of consecutive terms: <span class="arithmatex">\(\frac63=2\)</span>, <span class="arithmatex">\(\frac{12}6=2\)</span>, <span class="arithmatex">\(\frac{24}{12}=2\)</span>. They are all equal, so the list looks geometric with first term <span class="arithmatex">\(3\)</span> and common ratio <span class="arithmatex">\(2\)</span>. Reaching <span class="arithmatex">\(a_n\)</span> from <span class="arithmatex">\(a_1\)</span> takes <span class="arithmatex">\(n-1\)</span> multiplications by <span class="arithmatex">\(2\)</span>, so</p>
+<div class="arithmatex">\[a_n=3\cdot2^{n-1}.\]</div>
+<p><em>(c)</em> Look at sizes and signs separately. The sizes <span class="arithmatex">\(\frac12,\frac14,\frac18,\frac1{16}\)</span> are <span class="arithmatex">\(\frac1{2^n}\)</span> for <span class="arithmatex">\(n=1,2,3,4\)</span>. The signs are <span class="arithmatex">\(+,-,+,-\)</span>, positive when <span class="arithmatex">\(n\)</span> is odd; the factor <span class="arithmatex">\((-1)^{n+1}\)</span> equals <span class="arithmatex">\(+1\)</span> for odd <span class="arithmatex">\(n\)</span> and <span class="arithmatex">\(-1\)</span> for even <span class="arithmatex">\(n\)</span>. Therefore</p>
+<div class="arithmatex">\[a_n=\frac{(-1)^{n+1}}{2^n}.\]</div>
+<p>As a consistency check, the ratio of consecutive terms is constant, <span class="arithmatex">\(-\frac14\div\frac12=-\frac12\)</span>, so the list is also geometric with <span class="arithmatex">\(a_1=\frac12\)</span> and <span class="arithmatex">\(r=-\frac12\)</span>, and <span class="arithmatex">\(\frac12\left(-\frac12\right)^{n-1}=\frac{(-1)^{n-1}}{2^n}\)</span>, which agrees with the formula because <span class="arithmatex">\((-1)^{n-1}=(-1)^{n+1}\)</span> (they differ by the factor <span class="arithmatex">\((-1)^2=1\)</span>).</p>
+<p><em>(d)</em> The differences <span class="arithmatex">\(6-2,\ 12-6,\ 20-12,\ 30-20\)</span> are <span class="arithmatex">\(4,6,8,10\)</span>, which are not constant, so the list is not arithmetic. The differences of the differences are <span class="arithmatex">\(2,2,2\)</span>, which are constant, which suggests a quadratic formula <span class="arithmatex">\(a_n=An^2+Bn+C\)</span>. Here is the reason: for such a formula,</p>
+<div class="arithmatex">\[a_{n+2}-2a_{n+1}+a_n=A\big[(n+2)^2-2(n+1)^2+n^2\big]=2A,\]</div>
+<p>because the terms in <span class="arithmatex">\(B\)</span> and <span class="arithmatex">\(C\)</span> cancel. The observed value <span class="arithmatex">\(2\)</span> therefore gives <span class="arithmatex">\(A=1\)</span>. Compare with <span class="arithmatex">\(n^2\)</span>, which is <span class="arithmatex">\(1,4,9,16,25\)</span>: the differences <span class="arithmatex">\(a_n-n^2\)</span> are <span class="arithmatex">\(1,2,3,4,5\)</span>, that is, equal to <span class="arithmatex">\(n\)</span>. Hence</p>
+<div class="arithmatex">\[a_n=n^2+n=n(n+1).\]</div>
+<p>Always substitute <span class="arithmatex">\(n=1,2,3,\dots\)</span> back into your formula to check that it reproduces the list. For (d): <span class="arithmatex">\(1\cdot2=2\)</span>, <span class="arithmatex">\(2\cdot3=6\)</span>, <span class="arithmatex">\(3\cdot4=12\)</span>, <span class="arithmatex">\(4\cdot5=20\)</span>, <span class="arithmatex">\(5\cdot6=30\)</span>.</p>
 </div>
 <div class="admonition think">
 <p class="admonition-title">Pause and think 10.1.1: Does a list determine a sequence?</p>
@@ -4329,7 +4361,13 @@
 <p>The list <span class="arithmatex">\(1,2,4,8,16,\dots\)</span> looks like <span class="arithmatex">\(a_n=2^{n-1}\)</span>. The number of regions into which <span class="arithmatex">\(n\)</span> points on a circle, joined in all possible ways, cut the disk is <span class="arithmatex">\(1,2,4,8,16\)</span> for <span class="arithmatex">\(n=1,\dots,5\)</span>. What do you predict for <span class="arithmatex">\(n=6\)</span>? Then check the formula <span class="arithmatex">\(r_n=\dfrac{n^4-6n^3+23n^2-18n+24}{24}\)</span> at <span class="arithmatex">\(n=1,\dots,6\)</span>. What does this say about guessing a formula from a finite list?</p>
 <details class="success">
 <summary>Answer and discussion</summary>
-<p>The doubling pattern predicts <span class="arithmatex">\(32\)</span> for <span class="arithmatex">\(n=6\)</span>. The formula gives <span class="arithmatex">\(1,2,4,8,16\)</span> at <span class="arithmatex">\(n=1,\dots,5\)</span>, and at <span class="arithmatex">\(n=6\)</span> it gives <span class="arithmatex">\(\frac{744}{24}=31\)</span> (the numerator is <span class="arithmatex">\(1296-1296+828-108+24\)</span>). So two different rules agree on five terms and disagree on the sixth: finitely many terms never determine a sequence. A pattern is a conjecture to be proved, for instance by induction, as in Example <a href="#ex-b3">10.1.22</a>.</p>
+<p>The doubling pattern predicts <span class="arithmatex">\(32\)</span> for <span class="arithmatex">\(n=6\)</span>. The formula gives</p>
+<div class="arithmatex">\[\begin{aligned}
+r_1&amp;=\tfrac{1-6+23-18+24}{24}=\tfrac{24}{24}=1, &amp; r_2&amp;=\tfrac{16-48+92-36+24}{24}=\tfrac{48}{24}=2,\\
+r_3&amp;=\tfrac{81-162+207-54+24}{24}=\tfrac{96}{24}=4, &amp; r_4&amp;=\tfrac{256-384+368-72+24}{24}=\tfrac{192}{24}=8,\\
+r_5&amp;=\tfrac{625-750+575-90+24}{24}=\tfrac{384}{24}=16,
+\end{aligned}\]</div>
+<p>and at <span class="arithmatex">\(n=6\)</span> it gives <span class="arithmatex">\(\frac{744}{24}=31\)</span> (the numerator is <span class="arithmatex">\(1296-1296+828-108+24\)</span>). So two different rules agree on five terms and disagree on the sixth: finitely many terms never determine a sequence. A pattern is a conjecture to be proved, for instance by induction, as in Example <a href="#ex-b3">10.1.22</a>.</p>
 </details>
 </div>
 <h2 id="arithmetic-and-geometric-sequences">Arithmetic and geometric sequences<a class="headerlink" href="#arithmetic-and-geometric-sequences" title="Permanent link">&para;</a></h2>
@@ -4344,16 +4382,40 @@
 <p><strong>(a)</strong> If <span class="arithmatex">\(a_{n+1}=a_n+d\)</span> for all <span class="arithmatex">\(n\ge1\)</span>, then <span class="arithmatex">\(a_n=a_1+(n-1)d\)</span> for all <span class="arithmatex">\(n\ge1\)</span>.</p>
 <p><strong>(b)</strong> If <span class="arithmatex">\(a_{n+1}=r\,a_n\)</span> for all <span class="arithmatex">\(n\ge1\)</span>, then <span class="arithmatex">\(a_n=a_1\,r^{\,n-1}\)</span> for all <span class="arithmatex">\(n\ge1\)</span>.</p>
 </div>
-<p><em>Proof.</em> Both are proved by induction on <span class="arithmatex">\(n\)</span>.</p>
-<p>(a) <em>Base case.</em> For <span class="arithmatex">\(n=1\)</span> the formula says <span class="arithmatex">\(a_1=a_1+0\cdot d\)</span>, which is true. <em>Inductive step.</em> Suppose <span class="arithmatex">\(a_n=a_1+(n-1)d\)</span> for some <span class="arithmatex">\(n\ge1\)</span>. Then</p>
-<div class="arithmatex">\[a_{n+1}=a_n+d=a_1+(n-1)d+d=a_1+n\,d=a_1+\big((n+1)-1\big)d,\]</div>
-<p>which is the formula for <span class="arithmatex">\(n+1\)</span>. By induction the formula holds for every <span class="arithmatex">\(n\ge1\)</span>.</p>
-<p>(b) <em>Base case.</em> For <span class="arithmatex">\(n=1\)</span> the formula says <span class="arithmatex">\(a_1=a_1r^0\)</span>, which is true. <em>Inductive step.</em> Suppose <span class="arithmatex">\(a_n=a_1r^{n-1}\)</span>. Then <span class="arithmatex">\(a_{n+1}=r\,a_n=r\cdot a_1r^{n-1}=a_1r^{n}=a_1r^{(n+1)-1}\)</span>, which is the formula for <span class="arithmatex">\(n+1\)</span>. By induction it holds for every <span class="arithmatex">\(n\ge1\)</span>. ◻ ∎</p>
+<p><em>Proof.</em> Both parts are proved by mathematical induction on <span class="arithmatex">\(n\)</span>. Recall the structure of such a proof: to show that a statement <span class="arithmatex">\(P(n)\)</span> holds for all integers <span class="arithmatex">\(n\ge1\)</span>, it suffices to prove (i) the <em>base case</em> <span class="arithmatex">\(P(1)\)</span>, and (ii) the <em>inductive step</em>: for every <span class="arithmatex">\(n\ge1\)</span>, if <span class="arithmatex">\(P(n)\)</span> is true (the <em>inductive hypothesis</em>) then <span class="arithmatex">\(P(n+1)\)</span> is true.</p>
+<p>(a) Let <span class="arithmatex">\(P(n)\)</span> be the statement “<span class="arithmatex">\(a_n=a_1+(n-1)d\)</span>”.</p>
+<p><em>Base case.</em> For <span class="arithmatex">\(n=1\)</span> the right side is <span class="arithmatex">\(a_1+(1-1)d=a_1+0\cdot d=a_1\)</span>, which equals the left side. So <span class="arithmatex">\(P(1)\)</span> is true.</p>
+<p><em>Inductive step.</em> Let <span class="arithmatex">\(n\ge1\)</span> and assume <span class="arithmatex">\(P(n)\)</span>. Then</p>
+<div class="arithmatex">\[\begin{aligned}
+a_{n+1}&amp;=a_n+d &amp;&amp;\text{(hypothesis of the theorem, applied at index } n)\\
+&amp;=\big[a_1+(n-1)d\big]+d &amp;&amp;\text{(inductive hypothesis } P(n))\\
+&amp;=a_1+n\,d &amp;&amp;\text{(collecting the multiples of } d)\\
+&amp;=a_1+\big((n+1)-1\big)d .&amp;&amp;
+\end{aligned}\]</div>
+<p>This is <span class="arithmatex">\(P(n+1)\)</span>. By induction, <span class="arithmatex">\(P(n)\)</span> holds for every <span class="arithmatex">\(n\ge1\)</span>.</p>
+<p>(b) Let <span class="arithmatex">\(P(n)\)</span> be the statement “<span class="arithmatex">\(a_n=a_1r^{n-1}\)</span>”.</p>
+<p><em>Base case.</em> For <span class="arithmatex">\(n=1\)</span> the right side is <span class="arithmatex">\(a_1r^{0}=a_1\)</span> (with the convention <span class="arithmatex">\(r^0=1\)</span>), which equals the left side.</p>
+<p><em>Inductive step.</em> Let <span class="arithmatex">\(n\ge1\)</span> and assume <span class="arithmatex">\(P(n)\)</span>. Then</p>
+<div class="arithmatex">\[\begin{aligned}
+a_{n+1}&amp;=r\,a_n &amp;&amp;\text{(hypothesis of the theorem)}\\
+&amp;=r\cdot a_1r^{n-1} &amp;&amp;\text{(inductive hypothesis)}\\
+&amp;=a_1r^{n} &amp;&amp;\text{(} r\cdot r^{n-1}=r^n\text{)}\\
+&amp;=a_1r^{(n+1)-1}.&amp;&amp;
+\end{aligned}\]</div>
+<p>This is <span class="arithmatex">\(P(n+1)\)</span>, so by induction <span class="arithmatex">\(P(n)\)</span> holds for every <span class="arithmatex">\(n\ge1\)</span>. ◻ ∎</p>
 <div class="admonition example">
 <p class="admonition-title">Example 10.1.9: Using the closed forms</p>
 <p><span id="ex-closedex"></span></p>
 <p>(a) An arithmetic sequence has <span class="arithmatex">\(a_1=7\)</span> and <span class="arithmatex">\(d=-4\)</span>. Find <span class="arithmatex">\(a_{20}\)</span>. (b) A geometric sequence has <span class="arithmatex">\(a_1=5\)</span> and <span class="arithmatex">\(r=\frac12\)</span>. Find <span class="arithmatex">\(a_8\)</span>. (c) A geometric sequence has <span class="arithmatex">\(a_4=24\)</span> and <span class="arithmatex">\(a_7=192\)</span>. Find <span class="arithmatex">\(a_1\)</span> and <span class="arithmatex">\(r\)</span>.</p>
-<p><strong>Solution.</strong> (a) By Theorem <a href="#thm-closed">10.1.8</a>(a), <span class="arithmatex">\(a_{20}=7+19(-4)=-69\)</span>. (b) By part (b) of the theorem, <span class="arithmatex">\(a_8=5\left(\frac12\right)^7=\frac5{128}\)</span>. (c) Write the two given terms with the closed form: <span class="arithmatex">\(a_4=a_1r^3=24\)</span> and <span class="arithmatex">\(a_7=a_1r^6=192\)</span>. Dividing the second equation by the first, <span class="arithmatex">\(r^3=8\)</span>, so <span class="arithmatex">\(r=2\)</span> (the real cube root). Then <span class="arithmatex">\(a_1=24/2^3=3\)</span>. Check: <span class="arithmatex">\(3\cdot2^6=192\)</span>.</p>
+<p><strong>Solution.</strong> <em>(a)</em> By Theorem <a href="#thm-closed">10.1.8</a>(a) with <span class="arithmatex">\(n=20\)</span>, <span class="arithmatex">\(a_1=7\)</span>, <span class="arithmatex">\(d=-4\)</span>:</p>
+<div class="arithmatex">\[a_{20}=7+(20-1)(-4)=7-76=-69 .\]</div>
+<p><em>(b)</em> By Theorem <a href="#thm-closed">10.1.8</a>(b) with <span class="arithmatex">\(n=8\)</span>, <span class="arithmatex">\(a_1=5\)</span>, <span class="arithmatex">\(r=\frac12\)</span>:</p>
+<div class="arithmatex">\[a_8=5\left(\frac12\right)^{8-1}=\frac{5}{2^7}=\frac5{128}.\]</div>
+<p><em>(c)</em> Write the two given terms with the closed form of Theorem <a href="#thm-closed">10.1.8</a>(b):</p>
+<div class="arithmatex">\[a_1r^{3}=24 \qquad\text{and}\qquad a_1r^{6}=192 .\]</div>
+<p>Both <span class="arithmatex">\(a_1\)</span> and <span class="arithmatex">\(r\)</span> are nonzero, because otherwise <span class="arithmatex">\(a_4=0\)</span>. Divide the second equation by the first (this is allowed because <span class="arithmatex">\(a_1r^3=24\ne0\)</span>); the factor <span class="arithmatex">\(a_1\)</span> cancels and <span class="arithmatex">\(r^6/r^3=r^3\)</span>:</p>
+<div class="arithmatex">\[r^3=\frac{192}{24}=8 .\]</div>
+<p>The function <span class="arithmatex">\(t\mapsto t^3\)</span> is strictly increasing, so it takes the value <span class="arithmatex">\(8\)</span> only once, and <span class="arithmatex">\(2^3=8\)</span>; hence <span class="arithmatex">\(r=2\)</span>. Substituting into <span class="arithmatex">\(a_1r^3=24\)</span> gives <span class="arithmatex">\(a_1=\dfrac{24}{2^3}=3\)</span>. <em>Check:</em> <span class="arithmatex">\(a_4=3\cdot2^3=24\)</span> and <span class="arithmatex">\(a_7=3\cdot2^6=192\)</span>, as required.</p>
 </div>
 <div class="admonition question">
 <p class="admonition-title">Knowledge Check 10.1.1: Terms and formulas</p>
@@ -4371,13 +4433,29 @@
 <p class="admonition-title">Example 10.1.11: Estimating a limit from a table</p>
 <p><span id="ex-table"></span></p>
 <p>Estimate <span class="arithmatex">\(\lim_{n\to\infty}\dfrac{3n+1}{n+4}\)</span>.</p>
-<p><strong>Solution.</strong> Compute some terms: <span class="arithmatex">\(a_{10}=\frac{31}{14}\approx2.2143\)</span>, <span class="arithmatex">\(a_{100}=\frac{301}{104}\approx2.8942\)</span>, <span class="arithmatex">\(a_{1000}=\frac{3001}{1004}\approx2.9890\)</span>. The terms increase toward <span class="arithmatex">\(3\)</span>. That is no accident: for large <span class="arithmatex">\(n\)</span> the <span class="arithmatex">\(+1\)</span> and the <span class="arithmatex">\(+4\)</span> hardly matter, and the ratio is close to <span class="arithmatex">\(\frac{3n}{n}=3\)</span>. We estimate that the limit is <span class="arithmatex">\(3\)</span>. This is evidence, not proof; Section 10.2 shows how to prove it with limit laws.</p>
+<p><strong>Solution.</strong> <em>Step 1: tabulate.</em> Substitute large values of <span class="arithmatex">\(n\)</span> into <span class="arithmatex">\(a_n=\frac{3n+1}{n+4}\)</span>:</p>
+<div class="arithmatex">\[\begin{aligned}
+a_{10}&amp;=\frac{3(10)+1}{10+4}=\frac{31}{14}\approx2.2143, &amp; a_{100}&amp;=\frac{301}{104}\approx2.8942, &amp; a_{1000}&amp;=\frac{3001}{1004}\approx2.9890 .
+\end{aligned}\]</div>
+<p>The terms increase toward <span class="arithmatex">\(3\)</span>.</p>
+<p><em>Step 2: explain the pattern.</em> That is no accident: for large <span class="arithmatex">\(n\)</span> the <span class="arithmatex">\(+1\)</span> and the <span class="arithmatex">\(+4\)</span> hardly matter, and the ratio is close to <span class="arithmatex">\(\frac{3n}{n}=3\)</span>. To see how close, put the difference over a common denominator:</p>
+<div class="arithmatex">\[3-a_n=\frac{3(n+4)-(3n+1)}{n+4}=\frac{3n+12-3n-1}{n+4}=\frac{11}{n+4}.\]</div>
+<p>This is positive, so the terms stay below <span class="arithmatex">\(3\)</span>, and it decreases toward <span class="arithmatex">\(0\)</span> as <span class="arithmatex">\(n\)</span> grows. For example, <span class="arithmatex">\(\frac{11}{n+4}&lt;0.01\)</span> as soon as <span class="arithmatex">\(n+4&gt;1100\)</span>, that is <span class="arithmatex">\(n\ge1097\)</span>.</p>
+<p><em>Conclusion.</em> We estimate that the limit is <span class="arithmatex">\(3\)</span>. This is evidence, not proof; Section 10.2 shows how to prove it with limit laws.</p>
+<p><img alt="Diagram: \(\n\); \(\v\)" class="calc-figure" src="../figures/notes-fig2.svg" width="538" /></p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 10.1.12: A famous limit</p>
 <p><span id="ex-e"></span></p>
 <p>Estimate <span class="arithmatex">\(\lim_{n\to\infty}\left(1+\dfrac1n\right)^n\)</span>.</p>
-<p><strong>Solution.</strong> The base tends to <span class="arithmatex">\(1\)</span> and the exponent tends to infinity, so it is not clear what happens. Tabulate: <span class="arithmatex">\(a_1=2\)</span>, <span class="arithmatex">\(a_{10}\approx2.5937\)</span>, <span class="arithmatex">\(a_{100}\approx2.7048\)</span>, <span class="arithmatex">\(a_{1000}\approx2.7169\)</span>, <span class="arithmatex">\(a_{10^6}\approx2.71828\)</span>. The terms increase and appear to level off near <span class="arithmatex">\(2.718\ldots\)</span>, the number <span class="arithmatex">\(e\)</span>. The limit is indeed <span class="arithmatex">\(e\)</span>; proving that needs more than a table (a bounded, increasing sequence converges, by the Monotone Convergence Theorem <a href="../../appendix/appendix/#thm-mct">A.5</a> of the appendix, but identifying the limit as <span class="arithmatex">\(e\)</span> comes with the calculus of logarithms). Notice what the table does <em>not</em> tell us: neither factor alone, <span class="arithmatex">\(1+\frac1n\to1\)</span> or exponent <span class="arithmatex">\(\to\infty\)</span>, gives the answer. The two effects compete and the compromise is <span class="arithmatex">\(e\)</span>.</p>
+<p><strong>Solution.</strong> <em>Step 1: why it is not obvious.</em> The base <span class="arithmatex">\(1+\frac1n\)</span> tends to <span class="arithmatex">\(1\)</span> and the exponent <span class="arithmatex">\(n\)</span> tends to infinity. Powers of numbers slightly above <span class="arithmatex">\(1\)</span> grow when the exponent is large, while powers of <span class="arithmatex">\(1\)</span> are always <span class="arithmatex">\(1\)</span>; the two effects pull in different directions, so we cannot decide the outcome by looking at either factor alone.</p>
+<p><em>Step 2: tabulate.</em> Substituting <span class="arithmatex">\(n=1,10,100,1000,10^6\)</span> and evaluating with a calculator:</p>
+<div class="arithmatex">\[\begin{aligned}
+a_1&amp;=(1+1)^1=2, &amp; a_{10}&amp;=(1.1)^{10}\approx2.5937, &amp; a_{100}&amp;=(1.01)^{100}\approx2.7048,\\
+a_{1000}&amp;=(1.001)^{1000}\approx2.7169, &amp; a_{10^6}&amp;=(1.000001)^{10^6}\approx2.71828 .
+\end{aligned}\]</div>
+<p><em>Conclusion.</em> The terms increase and appear to level off near <span class="arithmatex">\(2.718\ldots\)</span>, the number <span class="arithmatex">\(e\)</span>. The limit is indeed <span class="arithmatex">\(e\)</span>; proving that needs more than a table (a bounded, increasing sequence converges, by the Monotone Convergence Theorem <a href="../../appendix/appendix/#thm-mct">A.5</a> of the appendix, but identifying the limit as <span class="arithmatex">\(e\)</span> comes with the calculus of logarithms). Notice what the table does <em>not</em> tell us: neither factor alone, <span class="arithmatex">\(1+\frac1n\to1\)</span> or exponent <span class="arithmatex">\(\to\infty\)</span>, gives the answer. The two effects compete and the compromise is <span class="arithmatex">\(e\)</span>. The graph below (whose vertical axis starts at <span class="arithmatex">\(1.8\)</span>) shows the first twenty terms increasing and staying below the level <span class="arithmatex">\(e\approx2.71828\)</span>.</p>
+<p><img alt="Diagram: \(\n\); \(2.0\); \(2.5\)" class="calc-figure" src="../figures/notes-fig3.svg" width="549" /></p>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">A table is not a proof</p>
@@ -4394,7 +4472,7 @@
 <p>Suppose <span class="arithmatex">\(a_n=5+\dfrac{n}{10^{10}}\)</span>. Compute <span class="arithmatex">\(a_n\)</span> for <span class="arithmatex">\(n=10,\ 10^3\)</span> and <span class="arithmatex">\(10^6\)</span> and describe what a table of those values suggests. What does the sequence actually do as <span class="arithmatex">\(n\to\infty\)</span>?</p>
 <details class="success">
 <summary>Answer and discussion</summary>
-<p><span class="arithmatex">\(a_{10}=5.000000001\)</span>, <span class="arithmatex">\(a_{1000}=5.0000001\)</span> and <span class="arithmatex">\(a_{10^6}=5.0001\)</span>. A table of these values suggests the limit <span class="arithmatex">\(5\)</span>. But <span class="arithmatex">\(a_n=5+\frac n{10^{10}}\)</span> grows without bound: once <span class="arithmatex">\(n&gt;10^{11}\)</span> the term exceeds <span class="arithmatex">\(15\)</span>. So the sequence diverges, and a table that stops at <span class="arithmatex">\(10^6\)</span> cannot see it.</p>
+<p><span class="arithmatex">\(a_{10}=5+\frac{10}{10^{10}}=5.000000001\)</span>, <span class="arithmatex">\(a_{1000}=5+\frac{10^3}{10^{10}}=5.0000001\)</span> and <span class="arithmatex">\(a_{10^6}=5+\frac{10^6}{10^{10}}=5.0001\)</span>. A table of these values suggests the limit <span class="arithmatex">\(5\)</span>. But <span class="arithmatex">\(a_n=5+\frac n{10^{10}}\)</span> grows without bound: <span class="arithmatex">\(a_n&gt;15\)</span> exactly when <span class="arithmatex">\(\frac n{10^{10}}&gt;10\)</span>, that is <span class="arithmatex">\(n&gt;10^{11}\)</span>. So the sequence diverges, and a table that stops at <span class="arithmatex">\(10^6\)</span> cannot see it.</p>
 </details>
 </div>
 <h2 id="infinite-series-and-partial-sums">Infinite series and partial sums<a class="headerlink" href="#infinite-series-and-partial-sums" title="Permanent link">&para;</a></h2>
@@ -4411,50 +4489,77 @@
 <p><span id="thm-partial"></span></p>
 <p>Let <span class="arithmatex">\(S_n=a_1+\cdots+a_n\)</span> be the partial sums of the series <span class="arithmatex">\(\sum a_k\)</span>. Then <span class="arithmatex">\(a_1=S_1\)</span> and <span class="arithmatex">\(a_n=S_n-S_{n-1}\)</span> for <span class="arithmatex">\(n\ge2\)</span>. If every <span class="arithmatex">\(a_k&gt;0\)</span>, then <span class="arithmatex">\(S_1&lt;S_2&lt;S_3&lt;\cdots\)</span>, that is, the partial sums are increasing.</p>
 </div>
-<p><em>Proof.</em> <span class="arithmatex">\(S_1=a_1\)</span> by definition. For <span class="arithmatex">\(n\ge2\)</span>,</p>
-<div class="arithmatex">\[S_n-S_{n-1}=(a_1+\cdots+a_{n-1}+a_n)-(a_1+\cdots+a_{n-1})=a_n .\]</div>
-<p>If all <span class="arithmatex">\(a_k&gt;0\)</span>, then <span class="arithmatex">\(S_n-S_{n-1}=a_n&gt;0\)</span>, so <span class="arithmatex">\(S_n&gt;S_{n-1}\)</span> for every <span class="arithmatex">\(n\ge2\)</span>. ◻ ∎</p>
+<p><em>Proof.</em> <em>The first term.</em> By Definition <a href="#def-series">10.1.13</a> with <span class="arithmatex">\(n=1\)</span>, <span class="arithmatex">\(S_1=\sum_{k=1}^1a_k=a_1\)</span>.</p>
+<p><em>The later terms.</em> Let <span class="arithmatex">\(n\ge2\)</span>. Then <span class="arithmatex">\(n-1\ge1\)</span>, so <span class="arithmatex">\(S_{n-1}\)</span> is defined, and separating the last term of <span class="arithmatex">\(S_n\)</span> from the others gives <span class="arithmatex">\(S_n=S_{n-1}+a_n\)</span>. Subtracting <span class="arithmatex">\(S_{n-1}\)</span> from both sides gives <span class="arithmatex">\(S_n-S_{n-1}=a_n\)</span>; written out,</p>
+<div class="arithmatex">\[S_n-S_{n-1}=(a_1+\cdots+a_{n-1}+a_n)-(a_1+\cdots+a_{n-1})=a_n ,\]</div>
+<p>because the terms <span class="arithmatex">\(a_1,\dots,a_{n-1}\)</span> occur in both brackets and cancel.</p>
+<p><em>Positive terms.</em> Suppose <span class="arithmatex">\(a_k&gt;0\)</span> for every <span class="arithmatex">\(k\)</span>. For each <span class="arithmatex">\(n\ge2\)</span> the formula just proved gives <span class="arithmatex">\(S_n-S_{n-1}=a_n&gt;0\)</span>, that is, <span class="arithmatex">\(S_{n-1}&lt;S_n\)</span>. As this holds for every <span class="arithmatex">\(n\ge2\)</span>, we obtain <span class="arithmatex">\(S_1&lt;S_2&lt;S_3&lt;\cdots\)</span>. ◻ ∎</p>
 <div class="admonition theorem">
 <p class="admonition-title">Theorem 10.1.15: Finite geometric sum</p>
 <p><span id="thm-geosum"></span></p>
 <p>For every real number <span class="arithmatex">\(r\ne1\)</span> and every integer <span class="arithmatex">\(n\ge1\)</span>,</p>
 <div class="arithmatex">\[1+r+r^2+\cdots+r^{n-1}=\frac{1-r^n}{1-r}.\]</div>
 </div>
-<p><em>Proof.</em> Let <span class="arithmatex">\(G=1+r+\cdots+r^{n-1}\)</span>. Multiply by <span class="arithmatex">\(1-r\)</span> and let the terms cancel in pairs:</p>
-<div class="arithmatex">\[(1-r)G=(1+r+\cdots+r^{n-1})-(r+r^2+\cdots+r^{n})=1-r^n ,\]</div>
-<p>because every power <span class="arithmatex">\(r^1,\dots,r^{n-1}\)</span> appears once with each sign. Since <span class="arithmatex">\(r\ne1\)</span> we may divide by <span class="arithmatex">\(1-r\)</span>. ◻ ∎</p>
-<p>Consequently the partial sums of the geometric series <span class="arithmatex">\(\sum_{k=1}^n a r^{k-1}\)</span> are <span class="arithmatex">\(S_n=a\,\dfrac{1-r^n}{1-r}\)</span> when <span class="arithmatex">\(r\ne1\)</span>.</p>
+<p><em>Proof.</em> Let <span class="arithmatex">\(G=1+r+r^2+\cdots+r^{n-1}=\sum_{j=0}^{n-1}r^j\)</span>. Multiply by <span class="arithmatex">\(1-r\)</span>, distributing over the sum:</p>
+<div class="arithmatex">\[(1-r)G=\sum_{j=0}^{n-1}r^j-r\sum_{j=0}^{n-1}r^j=\sum_{j=0}^{n-1}r^j-\sum_{j=0}^{n-1}r^{j+1}=\sum_{j=0}^{n-1}r^j-\sum_{j=1}^{n}r^{j},\]</div>
+<p>where the last step re-indexes the second sum (put <span class="arithmatex">\(j+1\)</span> in place of <span class="arithmatex">\(j\)</span>). Now separate the term <span class="arithmatex">\(j=0\)</span> from the first sum and the term <span class="arithmatex">\(j=n\)</span> from the second:</p>
+<div class="arithmatex">\[(1-r)G=\Big(1+\sum_{j=1}^{n-1}r^j\Big)-\Big(\sum_{j=1}^{n-1}r^j+r^n\Big)=1-r^n ,\]</div>
+<p>because the common sum <span class="arithmatex">\(\sum_{j=1}^{n-1}r^j\)</span> appears once with each sign (it is empty, and equal to <span class="arithmatex">\(0\)</span>, when <span class="arithmatex">\(n=1\)</span>). Since <span class="arithmatex">\(r\ne1\)</span> we may divide both sides by <span class="arithmatex">\(1-r\ne0\)</span>, which gives <span class="arithmatex">\(G=\dfrac{1-r^n}{1-r}\)</span>. ◻ ∎</p>
+<p>Consequently the partial sums of the geometric series <span class="arithmatex">\(\sum_{k=1}^n a r^{k-1}\)</span> are <span class="arithmatex">\(S_n=a\,\dfrac{1-r^n}{1-r}\)</span> when <span class="arithmatex">\(r\ne1\)</span>: factor the constant <span class="arithmatex">\(a\)</span> out of the sum, <span class="arithmatex">\(S_n=a\,(1+r+\cdots+r^{n-1})\)</span>, and apply Theorem <a href="#thm-geosum">10.1.15</a>.</p>
 <div class="admonition example">
 <p class="admonition-title">Example 10.1.16: Zeno’s series</p>
 <p><span id="ex-zeno"></span></p>
 <p>Find the partial sums of <span class="arithmatex">\(\frac12+\frac14+\frac18+\cdots=\sum_{k=1}^\infty\left(\frac12\right)^k\)</span> and decide what the series adds up to.</p>
-<p><strong>Solution.</strong> The first partial sums are <span class="arithmatex">\(S_1=\frac12\)</span>, <span class="arithmatex">\(S_2=\frac34\)</span>, <span class="arithmatex">\(S_3=\frac78\)</span>: each time we fill half of the remaining gap to <span class="arithmatex">\(1\)</span>. This suggests <span class="arithmatex">\(S_n=1-\frac1{2^n}\)</span>. To prove it, use the finite geometric sum with first term <span class="arithmatex">\(a=\frac12\)</span> and ratio <span class="arithmatex">\(r=\frac12\)</span>:</p>
-<div class="arithmatex">\[S_n=\frac12\cdot\frac{1-(1/2)^n}{1-1/2}=1-\frac1{2^n}.\]</div>
-<p>As <span class="arithmatex">\(n\to\infty\)</span>, <span class="arithmatex">\(\frac1{2^n}\to0\)</span>, so <span class="arithmatex">\(S_n\to1\)</span> and the series converges to <span class="arithmatex">\(1\)</span>, in agreement with Zeno’s room.</p>
+<p><strong>Solution.</strong> <em>Step 1: compute the first partial sums.</em> Using <span class="arithmatex">\(S_n=S_{n-1}+a_n\)</span> (Theorem <a href="#thm-partial">10.1.14</a>):</p>
+<div class="arithmatex">\[S_1=\frac12,\qquad S_2=\frac12+\frac14=\frac34,\qquad S_3=\frac34+\frac18=\frac78 .\]</div>
+<p>Each time we fill half of the remaining gap to <span class="arithmatex">\(1\)</span>. This suggests <span class="arithmatex">\(S_n=1-\frac1{2^n}\)</span>, but three cases are only a conjecture.</p>
+<p><em>Step 2: prove the formula.</em> Write <span class="arithmatex">\(\left(\frac12\right)^k=\frac12\left(\frac12\right)^{k-1}\)</span>, so the series is geometric with first term <span class="arithmatex">\(a=\frac12\)</span> and ratio <span class="arithmatex">\(r=\frac12\ne1\)</span>. By the finite geometric sum (Theorem <a href="#thm-geosum">10.1.15</a>),</p>
+<div class="arithmatex">\[S_n=\frac12\cdot\frac{1-(1/2)^n}{1-1/2}=\frac12\cdot2\left(1-\frac1{2^n}\right)=1-\frac1{2^n}.\]</div>
+<p><em>Step 3: take the limit.</em> As <span class="arithmatex">\(n\to\infty\)</span>, <span class="arithmatex">\(2^n\)</span> grows without bound, so <span class="arithmatex">\(\frac1{2^n}\to0\)</span> and <span class="arithmatex">\(S_n=1-\frac1{2^n}\to1\)</span>.</p>
+<p><em>Conclusion.</em> The series converges and its sum is <span class="arithmatex">\(1\)</span>, in agreement with Zeno’s room. Every partial sum is less than <span class="arithmatex">\(1\)</span> (the gap is <span class="arithmatex">\(1-S_n=2^{-n}&gt;0\)</span>), yet the partial sums get and stay as close to <span class="arithmatex">\(1\)</span> as we like.</p>
+<p><img alt="Diagram: \(\frac12\); \(\frac14\); \(\frac18\); \(S_1\); \(S_2\); \(S_3\); \(S_5\); \(S_4\)" class="calc-figure" src="../figures/notes-fig4.svg" width="581" /></p>
+<p>The pieces added at each step have lengths <span class="arithmatex">\(\frac12,\frac14,\frac18,\dots\)</span>; the partial sums <span class="arithmatex">\(S_1,\dots,S_5\)</span> close in on <span class="arithmatex">\(1\)</span>.</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 10.1.17: A telescoping series</p>
 <p><span id="ex-tele"></span></p>
 <p>Find a formula for <span class="arithmatex">\(S_n=\sum_{k=1}^{n}\dfrac1{k(k+1)}\)</span> and the sum of the series.</p>
-<p><strong>Solution.</strong> The key is the partial fraction identity <span class="arithmatex">\(\dfrac1{k(k+1)}=\dfrac1k-\dfrac1{k+1}\)</span>, which holds because <span class="arithmatex">\(\dfrac1k-\dfrac1{k+1}=\dfrac{(k+1)-k}{k(k+1)}\)</span>. Then the sum collapses:</p>
-<div class="arithmatex">\[S_n=\left(1-\frac12\right)+\left(\frac12-\frac13\right)+\cdots+\left(\frac1n-\frac1{n+1}\right)=1-\frac1{n+1}=\frac n{n+1}.\]</div>
-<p>Every term except the first and the last cancels with a neighbour. Since <span class="arithmatex">\(\frac n{n+1}=1-\frac1{n+1}\to1\)</span>, the series converges to <span class="arithmatex">\(1\)</span>.</p>
+<p><strong>Solution.</strong> <em>Step 1: split each term.</em> We claim that <span class="arithmatex">\(\dfrac1{k(k+1)}=\dfrac1k-\dfrac1{k+1}\)</span> for every <span class="arithmatex">\(k\ge1\)</span>. Indeed, putting the right side over the common denominator <span class="arithmatex">\(k(k+1)\)</span>,</p>
+<div class="arithmatex">\[\frac1k-\frac1{k+1}=\frac{(k+1)-k}{k(k+1)}=\frac1{k(k+1)} .\]</div>
+<p><em>Step 2: write out the partial sum.</em> Substituting the identity of Step 1 into <span class="arithmatex">\(S_n\)</span> and writing the first and the last brackets explicitly,</p>
+<div class="arithmatex">\[S_n=\left(1-\frac12\right)+\left(\frac12-\frac13\right)+\left(\frac13-\frac14\right)+\cdots+\left(\frac1n-\frac1{n+1}\right).\]</div>
+<p><em>Step 3: cancel.</em> The negative part <span class="arithmatex">\(-\frac1{k+1}\)</span> of the <span class="arithmatex">\(k\)</span>th bracket cancels with the positive part <span class="arithmatex">\(+\frac1{k+1}\)</span> of the next bracket, for <span class="arithmatex">\(k=1,\dots,n-1\)</span>. Equivalently, <span class="arithmatex">\(\sum_{k=1}^n\frac1{k+1}=\sum_{k=2}^{n+1}\frac1k\)</span> shares the terms <span class="arithmatex">\(\frac12,\dots,\frac1n\)</span> with <span class="arithmatex">\(\sum_{k=1}^n\frac1k\)</span>. Only <span class="arithmatex">\(\frac11\)</span> from the first bracket and <span class="arithmatex">\(-\frac1{n+1}\)</span> from the last survive:</p>
+<div class="arithmatex">\[S_n=1-\frac1{n+1}=\frac n{n+1}.\]</div>
+<p><em>Check</em> with <span class="arithmatex">\(n=3\)</span>: <span class="arithmatex">\(\frac1{1\cdot2}+\frac1{2\cdot3}+\frac1{3\cdot4}=\frac12+\frac16+\frac1{12}=\frac{6+2+1}{12}=\frac34=\frac3{3+1}\)</span>.</p>
+<p><em>Step 4: take the limit.</em> Since <span class="arithmatex">\(\frac n{n+1}=1-\frac1{n+1}\)</span> and <span class="arithmatex">\(\frac1{n+1}\to0\)</span>, we get <span class="arithmatex">\(S_n\to1\)</span>.</p>
+<p><em>Conclusion.</em> The series converges, and <span class="arithmatex">\(\sum_{k=1}^\infty\frac1{k(k+1)}=1\)</span>.</p>
+<p><img alt="Diagram: \(\n\); \(\frac12\); \(1\); \(S_1=\frac12\); \(S_3=\frac34\)" class="calc-figure" src="../figures/notes-fig5.svg" width="541" /></p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 10.1.18: A repeating decimal as a series</p>
 <p><span id="ex-decimal"></span></p>
 <p>Write <span class="arithmatex">\(0.333\ldots\)</span> as a series and find its sum.</p>
-<p><strong>Solution.</strong> <span class="arithmatex">\(0.333\ldots=\frac3{10}+\frac3{100}+\frac3{1000}+\cdots\)</span>, a geometric series with <span class="arithmatex">\(a=\frac3{10}\)</span> and <span class="arithmatex">\(r=\frac1{10}\)</span>. By the finite geometric sum,</p>
-<div class="arithmatex">\[S_n=\frac3{10}\cdot\frac{1-10^{-n}}{1-\frac1{10}}=\frac{1-10^{-n}}{3}.\]</div>
-<p>Since <span class="arithmatex">\(10^{-n}\to0\)</span>, <span class="arithmatex">\(S_n\to\frac13\)</span>. So “<span class="arithmatex">\(0.333\ldots=\frac13\)</span>” is a true statement about the limit of the partial sums <span class="arithmatex">\(0.3,\ 0.33,\ 0.333,\dots\)</span></p>
+<p><strong>Solution.</strong> <em>Step 1: write the decimal as a sum.</em> By the meaning of decimal notation, <span class="arithmatex">\(0.333\ldots=\frac3{10}+\frac3{100}+\frac3{1000}+\cdots=\sum_{k=1}^\infty\frac3{10^k}\)</span>. Each term is one tenth of the term before it, so this is a geometric series with first term <span class="arithmatex">\(a=\frac3{10}\)</span> and ratio <span class="arithmatex">\(r=\frac1{10}\ne1\)</span>.</p>
+<p><em>Step 2: partial sums.</em> By the finite geometric sum (Theorem <a href="#thm-geosum">10.1.15</a>),</p>
+<div class="arithmatex">\[S_n=\frac3{10}\cdot\frac{1-10^{-n}}{1-\frac1{10}}=\frac3{10}\cdot\frac{10}{9}\left(1-10^{-n}\right)=\frac{1-10^{-n}}{3}.\]</div>
+<p><em>Check:</em> <span class="arithmatex">\(S_1=\frac{1-1/10}{3}=\frac{9}{30}=\frac3{10}=0.3\)</span> and <span class="arithmatex">\(S_2=\frac{1-1/100}{3}=\frac{99}{300}=\frac{33}{100}=0.33\)</span>.</p>
+<p><em>Step 3: limit.</em> Since <span class="arithmatex">\(10^{-n}\to0\)</span>, <span class="arithmatex">\(S_n\to\frac13\)</span>. So “<span class="arithmatex">\(0.333\ldots=\frac13\)</span>” is a true statement about the limit of the partial sums <span class="arithmatex">\(0.3,\ 0.33,\ 0.333,\dots\)</span></p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 10.1.19: From partial sums back to terms</p>
 <p><span id="ex-backsum"></span></p>
 <p>A series has partial sums <span class="arithmatex">\(S_n=2n^2+n\)</span>. Find its terms <span class="arithmatex">\(a_n\)</span> and decide whether the series converges.</p>
-<p><strong>Solution.</strong> By Theorem <a href="#thm-partial">10.1.14</a>, <span class="arithmatex">\(a_1=S_1=3\)</span> and, for <span class="arithmatex">\(n\ge2\)</span>,</p>
-<div class="arithmatex">\[a_n=S_n-S_{n-1}=(2n^2+n)-\big(2(n-1)^2+(n-1)\big)=4n-1 .\]</div>
-<p>The formula <span class="arithmatex">\(4n-1\)</span> also gives <span class="arithmatex">\(a_1=3\)</span>, so it works for every <span class="arithmatex">\(n\ge1\)</span>: the series is <span class="arithmatex">\(3+7+11+15+\cdots\)</span>. The partial sums <span class="arithmatex">\(2n^2+n\)</span> grow without bound, so the series diverges. Check: <span class="arithmatex">\(3+7+11=21=S_3=2(9)+3\)</span>.</p>
+<p><strong>Solution.</strong> <em>Step 1: the first term.</em> By Theorem <a href="#thm-partial">10.1.14</a>, <span class="arithmatex">\(a_1=S_1=2(1)^2+1=3\)</span>.</p>
+<p><em>Step 2: the later terms.</em> By Theorem <a href="#thm-partial">10.1.14</a>, for <span class="arithmatex">\(n\ge2\)</span> we have <span class="arithmatex">\(a_n=S_n-S_{n-1}\)</span>. First compute <span class="arithmatex">\(S_{n-1}\)</span> by replacing <span class="arithmatex">\(n\)</span> with <span class="arithmatex">\(n-1\)</span> in the formula for <span class="arithmatex">\(S_n\)</span> and expanding:</p>
+<div class="arithmatex">\[S_{n-1}=2(n-1)^2+(n-1)=2n^2-4n+2+n-1=2n^2-3n+1 .\]</div>
+<p>Then</p>
+<div class="arithmatex">\[\begin{aligned}
+a_n&amp;=S_n-S_{n-1}=(2n^2+n)-\big(2(n-1)^2+(n-1)\big)\\
+&amp;=(2n^2+n)-(2n^2-3n+1)\\
+&amp;=4n-1 .
+\end{aligned}\]</div>
+<p><em>Step 3: does the formula also cover <span class="arithmatex">\(n=1\)</span>?</em> Putting <span class="arithmatex">\(n=1\)</span> in <span class="arithmatex">\(4n-1\)</span> gives <span class="arithmatex">\(3=a_1\)</span>, so the formula <span class="arithmatex">\(a_n=4n-1\)</span> is valid for every <span class="arithmatex">\(n\ge1\)</span>: the series is <span class="arithmatex">\(3+7+11+15+\cdots\)</span>.</p>
+<p><em>Step 4: convergence.</em> The partial sums <span class="arithmatex">\(S_n=2n^2+n&gt;n\)</span> grow without bound, so they have no finite limit and the series diverges. <em>Check:</em> <span class="arithmatex">\(3+7+11=21\)</span> and <span class="arithmatex">\(S_3=2(9)+3=21\)</span>.</p>
 </div>
 <div class="admonition question">
 <p class="admonition-title">Knowledge Check 10.1.3: Partial sums</p>
@@ -4467,7 +4572,7 @@
 <p>Write <span class="arithmatex">\(0.999\ldots\)</span> as a series <span class="arithmatex">\(\sum_{k=1}^\infty\frac9{10^k}\)</span>, find a formula for its partial sums, and say what the series equals. Then explain, in your own words, why this is not a contradiction of the feeling that <span class="arithmatex">\(0.999\ldots\)</span> is “just below” <span class="arithmatex">\(1\)</span>.</p>
 <details class="success">
 <summary>Answer and discussion</summary>
-<p>The partial sums are <span class="arithmatex">\(S_n=9\left(\frac1{10}+\cdots+\frac1{10^n}\right)=\frac9{10}\cdot\frac{1-10^{-n}}{1-\frac1{10}}=1-10^{-n}\)</span>, and <span class="arithmatex">\(1-10^{-n}\to1\)</span>, so the series equals <span class="arithmatex">\(1\)</span>. Each partial sum (<span class="arithmatex">\(0.9,\ 0.99,\ 0.999,\dots\)</span>) is below <span class="arithmatex">\(1\)</span>, and that is the source of the feeling; but the series is not any partial sum. Its value is the limit of the partial sums, and the limit of numbers that creep up to <span class="arithmatex">\(1\)</span>, getting and staying as close to it as we like, is <span class="arithmatex">\(1\)</span>. Nothing sits strictly between <span class="arithmatex">\(0.999\ldots\)</span> and <span class="arithmatex">\(1\)</span>.</p>
+<p>The partial sums are <span class="arithmatex">\(S_n=9\left(\frac1{10}+\cdots+\frac1{10^n}\right)=\frac9{10}\cdot\frac{1-10^{-n}}{1-\frac1{10}}=\frac9{10}\cdot\frac{10}9\left(1-10^{-n}\right)=1-10^{-n}\)</span>, using the finite geometric sum with <span class="arithmatex">\(a=\frac9{10}\)</span> and <span class="arithmatex">\(r=\frac1{10}\)</span>; and <span class="arithmatex">\(1-10^{-n}\to1\)</span>, so the series equals <span class="arithmatex">\(1\)</span>. Each partial sum (<span class="arithmatex">\(0.9,\ 0.99,\ 0.999,\dots\)</span>) is below <span class="arithmatex">\(1\)</span>, and that is the source of the feeling; but the series is not any partial sum. Its value is the limit of the partial sums, and the limit of numbers that creep up to <span class="arithmatex">\(1\)</span>, getting and staying as close to it as we like, is <span class="arithmatex">\(1\)</span>. Nothing sits strictly between <span class="arithmatex">\(0.999\ldots\)</span> and <span class="arithmatex">\(1\)</span>.</p>
 </details>
 </div>
 <h2 id="looking-ahead">Looking ahead<a class="headerlink" href="#looking-ahead" title="Permanent link">&para;</a></h2>
@@ -4502,113 +4607,200 @@
 <p class="admonition-title">Example 10.1.20: Terms and a target value</p>
 <p><span id="ex-b1"></span></p>
 <p>For <span class="arithmatex">\(a_n=n^2-3n\)</span>, list <span class="arithmatex">\(a_1,\dots,a_5\)</span> and find the <span class="arithmatex">\(n\)</span> for which <span class="arithmatex">\(a_n=130\)</span>.</p>
-<p><strong>Solution.</strong> Substituting, <span class="arithmatex">\(a_1=-2\)</span>, <span class="arithmatex">\(a_2=-2\)</span>, <span class="arithmatex">\(a_3=0\)</span>, <span class="arithmatex">\(a_4=4\)</span>, <span class="arithmatex">\(a_5=10\)</span>; the sequence dips below zero at the start because <span class="arithmatex">\(3n\)</span> beats <span class="arithmatex">\(n^2\)</span> for <span class="arithmatex">\(n=1,2\)</span>. To solve <span class="arithmatex">\(n^2-3n=130\)</span>, move everything to one side: <span class="arithmatex">\(n^2-3n-130=0\)</span>, which factors as <span class="arithmatex">\((n-13)(n+10)=0\)</span>. The root <span class="arithmatex">\(n=-10\)</span> is not a positive integer, so it is rejected, and <span class="arithmatex">\(n=13\)</span>. Check: <span class="arithmatex">\(13^2-39=169-39=130\)</span>.</p>
+<p><strong>Solution.</strong> <em>Part 1: the terms.</em> Substitute <span class="arithmatex">\(n=1,\dots,5\)</span> into <span class="arithmatex">\(n^2-3n\)</span>:</p>
+<div class="arithmatex">\[\begin{aligned}
+a_1&amp;=1-3=-2, &amp; a_2&amp;=4-6=-2, &amp; a_3&amp;=9-9=0, &amp; a_4&amp;=16-12=4, &amp; a_5&amp;=25-15=10 .
+\end{aligned}\]</div>
+<p>The sequence dips below zero at the start because <span class="arithmatex">\(3n\)</span> beats <span class="arithmatex">\(n^2\)</span> for <span class="arithmatex">\(n=1,2\)</span>.</p>
+<p><em>Part 2: the target.</em> The condition is <span class="arithmatex">\(n^2-3n=130\)</span>. Move everything to one side, <span class="arithmatex">\(n^2-3n-130=0\)</span>, and factor: we need two numbers with product <span class="arithmatex">\(-130\)</span> and sum <span class="arithmatex">\(-3\)</span>, namely <span class="arithmatex">\(-13\)</span> and <span class="arithmatex">\(10\)</span>, so</p>
+<div class="arithmatex">\[(n-13)(n+10)=n^2+10n-13n-130=n^2-3n-130=0 .\]</div>
+<p>By the zero-product property, <span class="arithmatex">\(n=13\)</span> or <span class="arithmatex">\(n=-10\)</span>. The root <span class="arithmatex">\(n=-10\)</span> is not a positive integer, so it is not an index of the sequence and is rejected. Hence <span class="arithmatex">\(n=13\)</span>. <em>Check:</em> <span class="arithmatex">\(13^2-3(13)=169-39=130\)</span>.</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 10.1.21: Alternating signs and factorials</p>
 <p><span id="ex-b2"></span></p>
 <p>List the first four terms of <span class="arithmatex">\(a_n=\dfrac{(-1)^n2^n}{n!}\)</span> and say what happens to the size of the terms.</p>
-<p><strong>Solution.</strong> The factor <span class="arithmatex">\((-1)^n\)</span> gives the sign: negative for odd <span class="arithmatex">\(n\)</span>, positive for even <span class="arithmatex">\(n\)</span>. The size is <span class="arithmatex">\(2^n/n!\)</span>. So</p>
-<div class="arithmatex">\[a_1=-\frac21=-2,\quad a_2=\frac42=2,\quad a_3=-\frac86=-\frac43,\quad a_4=\frac{16}{24}=\frac23 .\]</div>
-<p>The size at first grows (from <span class="arithmatex">\(2\)</span> to <span class="arithmatex">\(2\)</span>) and then shrinks, because each step multiplies the size by <span class="arithmatex">\(\frac2{n+1}\)</span>: the ratio <span class="arithmatex">\(\frac{2^{n+1}/(n+1)!}{2^n/n!}=\frac{2}{n+1}\)</span> is less than <span class="arithmatex">\(1\)</span> once <span class="arithmatex">\(n\ge2\)</span>. For example <span class="arithmatex">\(\frac{2^6}{6!}=\frac{64}{720}=\frac4{45}\)</span>. The factorial eventually beats any power.</p>
+<p><strong>Solution.</strong> <em>Part 1: the terms.</em> The factor <span class="arithmatex">\((-1)^n\)</span> gives the sign: negative for odd <span class="arithmatex">\(n\)</span>, positive for even <span class="arithmatex">\(n\)</span>. The size is <span class="arithmatex">\(2^n/n!\)</span>. Recall that <span class="arithmatex">\(n!=n(n-1)\cdots1\)</span>. So</p>
+<div class="arithmatex">\[\begin{aligned}
+a_1&amp;=\frac{(-1)^12^1}{1!}=-\frac21=-2, &amp; a_2&amp;=\frac{(+1)\,2^2}{2!}=\frac42=2,\\
+a_3&amp;=\frac{(-1)\,2^3}{3!}=-\frac86=-\frac43, &amp; a_4&amp;=\frac{(+1)\,2^4}{4!}=\frac{16}{24}=\frac23 .
+\end{aligned}\]</div>
+<p><em>Part 2: the size.</em> Compare the sizes of consecutive terms. Using <span class="arithmatex">\((n+1)!=(n+1)\,n!\)</span>,</p>
+<div class="arithmatex">\[\frac{|a_{n+1}|}{|a_n|}=\frac{2^{n+1}/(n+1)!}{2^n/n!}=\frac{2^{n+1}}{2^n}\cdot\frac{n!}{(n+1)!}=\frac2{n+1}.\]</div>
+<p>This ratio equals <span class="arithmatex">\(1\)</span> for <span class="arithmatex">\(n=1\)</span> (so the size stays at <span class="arithmatex">\(2\)</span> from <span class="arithmatex">\(a_1\)</span> to <span class="arithmatex">\(a_2\)</span>) and is less than <span class="arithmatex">\(1\)</span> once <span class="arithmatex">\(\frac2{n+1}&lt;1\)</span>, that is <span class="arithmatex">\(n\ge2\)</span>. So the size at first grows (from <span class="arithmatex">\(2\)</span> to <span class="arithmatex">\(2\)</span>) and then shrinks: each step multiplies the size by <span class="arithmatex">\(\frac2{n+1}\)</span>. For example <span class="arithmatex">\(\frac{2^6}{6!}=\frac{64}{720}=\frac4{45}\)</span>. <em>Conclusion:</em> the factorial eventually beats any power.</p>
 </div>
 <h2 id="group-2-recurrences">Group 2: Recurrences<a class="headerlink" href="#group-2-recurrences" title="Permanent link">&para;</a></h2>
 <div class="admonition example">
 <p class="admonition-title">Example 10.1.22: A recurrence with a surprise</p>
 <p><span id="ex-b3"></span></p>
 <p>Let <span class="arithmatex">\(a_1=1\)</span> and <span class="arithmatex">\(a_{n+1}=\dfrac{a_n}{1+a_n}\)</span>. Find <span class="arithmatex">\(a_2,a_3,a_4\)</span> and guess a formula.</p>
-<p><strong>Solution.</strong> <span class="arithmatex">\(a_2=\dfrac{1}{1+1}=\dfrac12\)</span>. Then <span class="arithmatex">\(a_3=\dfrac{1/2}{1+1/2}=\dfrac{1/2}{3/2}=\dfrac13\)</span> and <span class="arithmatex">\(a_4=\dfrac{1/3}{4/3}=\dfrac14\)</span>. The pattern suggests <span class="arithmatex">\(a_n=\dfrac1n\)</span>. This is only a guess from four terms (compare Pause and think <a href="#think-pattern">10.1.1</a>); we can prove it by induction: if <span class="arithmatex">\(a_n=\frac1n\)</span> then <span class="arithmatex">\(a_{n+1}=\dfrac{1/n}{1+1/n}=\dfrac{1}{n+1}\)</span>. The guess is therefore correct.</p>
+<p><strong>Solution.</strong> <em>Part 1: compute.</em> Substitute the previous term into the rule. To divide by a fraction, multiply by its reciprocal.</p>
+<div class="arithmatex">\[\begin{aligned}
+a_2&amp;=\frac{a_1}{1+a_1}=\frac{1}{1+1}=\frac12,\\
+a_3&amp;=\frac{a_2}{1+a_2}=\frac{1/2}{1+1/2}=\frac{1/2}{3/2}=\frac12\cdot\frac23=\frac13,\\
+a_4&amp;=\frac{a_3}{1+a_3}=\frac{1/3}{1+1/3}=\frac{1/3}{4/3}=\frac13\cdot\frac34=\frac14 .
+\end{aligned}\]</div>
+<p><em>Part 2: guess and prove.</em> The pattern suggests <span class="arithmatex">\(a_n=\dfrac1n\)</span>. This is only a guess from four terms (compare Pause and think <a href="#think-pattern">10.1.1</a>); we can prove it by induction. <em>Base case:</em> <span class="arithmatex">\(a_1=1=\frac11\)</span>. <em>Inductive step:</em> if <span class="arithmatex">\(a_n=\frac1n\)</span> then, by the recurrence,</p>
+<div class="arithmatex">\[a_{n+1}=\frac{a_n}{1+a_n}=\frac{1/n}{1+1/n}=\frac{1/n}{(n+1)/n}=\frac1n\cdot\frac n{n+1}=\frac1{n+1}.\]</div>
+<p>The guess is therefore correct.</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 10.1.23: Repeated square roots</p>
 <p><span id="ex-b4"></span></p>
 <p>Let <span class="arithmatex">\(a_1=1\)</span> and <span class="arithmatex">\(a_{n+1}=\sqrt{6+a_n}\)</span>. Compute <span class="arithmatex">\(a_2,a_3,a_4,a_5\)</span> to four decimals and guess the limit.</p>
-<p><strong>Solution.</strong> Use a calculator at each step: <span class="arithmatex">\(a_2=\sqrt7\approx2.6458\)</span>, <span class="arithmatex">\(a_3=\sqrt{6+2.6458}\approx2.9404\)</span>, <span class="arithmatex">\(a_4\approx2.9900\)</span>, <span class="arithmatex">\(a_5\approx2.9983\)</span>. The terms increase and approach <span class="arithmatex">\(3\)</span>. A reason for the guess: if <span class="arithmatex">\(a_n\to L\)</span> then also <span class="arithmatex">\(a_{n+1}\to L\)</span>, so <span class="arithmatex">\(L=\sqrt{6+L}\)</span>; squaring, <span class="arithmatex">\(L^2-L-6=0\)</span>, that is <span class="arithmatex">\((L-3)(L+2)=0\)</span>. Since all terms are positive, <span class="arithmatex">\(L=3\)</span>. (This argument assumes the limit exists; Section 10.2 shows when that is justified.)</p>
+<p><strong>Solution.</strong> <em>Part 1: compute.</em> Use a calculator at each step, keeping extra digits internally and rounding the displayed value to four decimals:</p>
+<div class="arithmatex">\[\begin{aligned}
+a_2&amp;=\sqrt{6+1}=\sqrt7\approx2.6458, &amp; a_3&amp;=\sqrt{6+2.6458}=\sqrt{8.6458}\approx2.9404,\\
+a_4&amp;=\sqrt{6+2.9404}=\sqrt{8.9404}\approx2.9900, &amp; a_5&amp;=\sqrt{6+2.9900}=\sqrt{8.9900}\approx2.9983 .
+\end{aligned}\]</div>
+<p>The terms increase and approach <span class="arithmatex">\(3\)</span>.</p>
+<p><em>Part 2: a reason for the guess.</em> Suppose <span class="arithmatex">\(a_n\to L\)</span>. Then also <span class="arithmatex">\(a_{n+1}\to L\)</span> (the same terms, shifted by one place), and the square root is continuous (Calculus I), so letting <span class="arithmatex">\(n\to\infty\)</span> in <span class="arithmatex">\(a_{n+1}=\sqrt{6+a_n}\)</span> gives <span class="arithmatex">\(L=\sqrt{6+L}\)</span>. Square both sides, <span class="arithmatex">\(L^2=6+L\)</span>, so <span class="arithmatex">\(L^2-L-6=0\)</span>, that is,</p>
+<div class="arithmatex">\[(L-3)(L+2)=L^2+2L-3L-6=L^2-L-6=0 ,\]</div>
+<p>so <span class="arithmatex">\(L=3\)</span> or <span class="arithmatex">\(L=-2\)</span>. All terms are positive, so <span class="arithmatex">\(L\ge0\)</span>; therefore <span class="arithmatex">\(L=3\)</span>. Check: <span class="arithmatex">\(\sqrt{6+3}=3\)</span>. (This argument assumes the limit exists; Section 10.2 shows when that is justified.) The picture below shows the first terms as a “staircase” between the curve <span class="arithmatex">\(y=\sqrt{6+x}\)</span> and the line <span class="arithmatex">\(y=x\)</span>; it climbs to their intersection point <span class="arithmatex">\((3,3)\)</span>.</p>
+<p><img alt="Diagram: \(y=\surd(6+x)\); \(y=x\)" class="calc-figure" src="../figures/notes-fig6.svg" width="387" /></p>
 </div>
 <h2 id="group-3-formulas-from-patterns">Group 3: Formulas from patterns<a class="headerlink" href="#group-3-formulas-from-patterns" title="Permanent link">&para;</a></h2>
 <div class="admonition example">
 <p class="admonition-title">Example 10.1.24: A quadratic pattern</p>
 <p><span id="ex-b5"></span></p>
 <p>Find a formula for <span class="arithmatex">\(2,\ 5,\ 10,\ 17,\ 26,\dots\)</span></p>
-<p><strong>Solution.</strong> The differences are <span class="arithmatex">\(3,5,7,9\)</span>, increasing by <span class="arithmatex">\(2\)</span> each time, so the pattern is quadratic with leading term <span class="arithmatex">\(n^2\)</span>. Comparing with <span class="arithmatex">\(1,4,9,16,25\)</span>, each term is exactly <span class="arithmatex">\(1\)</span> larger: <span class="arithmatex">\(a_n=n^2+1\)</span>. Check: <span class="arithmatex">\(a_5=26\)</span>.</p>
+<p><strong>Solution.</strong> <em>Step 1: differences.</em> The differences of consecutive terms are <span class="arithmatex">\(5-2=3\)</span>, <span class="arithmatex">\(10-5=5\)</span>, <span class="arithmatex">\(17-10=7\)</span>, <span class="arithmatex">\(26-17=9\)</span>. They are not constant, but their differences <span class="arithmatex">\(5-3=7-5=9-7=2\)</span> are constant. As in Example <a href="#ex-pattern">10.1.6</a>(d), constant second differences equal to <span class="arithmatex">\(2\)</span> indicate a quadratic <span class="arithmatex">\(An^2+Bn+C\)</span> with <span class="arithmatex">\(2A=2\)</span>, that is, leading term <span class="arithmatex">\(n^2\)</span>.</p>
+<p><em>Step 2: remove <span class="arithmatex">\(n^2\)</span>.</em> Compare with <span class="arithmatex">\(n^2=1,4,9,16,25\)</span>: each term of the list is exactly <span class="arithmatex">\(1\)</span> larger, <span class="arithmatex">\(a_n-n^2=1\)</span>. Hence <span class="arithmatex">\(a_n=n^2+1\)</span>. <em>Check:</em> <span class="arithmatex">\(a_1,\dots,a_5=2,5,10,17,26\)</span>, and in particular <span class="arithmatex">\(a_5=25+1=26\)</span>.</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 10.1.25: Powers in the denominator and a shift</p>
 <p><span id="ex-b6"></span></p>
 <p>Find formulas for (a) <span class="arithmatex">\(\frac13,\ \frac29,\ \frac3{27},\ \frac4{81},\dots\)</span> and (b) <span class="arithmatex">\(\frac32,\ \frac54,\ \frac98,\ \frac{17}{16},\dots\)</span></p>
-<p><strong>Solution.</strong> (a) Numerators <span class="arithmatex">\(1,2,3,4\)</span> and denominators <span class="arithmatex">\(3,9,27,81=3^n\)</span>: <span class="arithmatex">\(a_n=\dfrac n{3^n}\)</span>. (b) The denominators are <span class="arithmatex">\(2^n\)</span>; the numerators <span class="arithmatex">\(3,5,9,17\)</span> are <span class="arithmatex">\(2^n+1\)</span> (that is, <span class="arithmatex">\(2+1,4+1,8+1,16+1\)</span>). So <span class="arithmatex">\(b_n=\dfrac{2^n+1}{2^n}=1+\dfrac1{2^n}\)</span>, which also shows the terms decrease toward <span class="arithmatex">\(1\)</span>.</p>
+<p><strong>Solution.</strong> <em>(a)</em> Treat numerators and denominators separately. The numerators are <span class="arithmatex">\(1,2,3,4\)</span>, which equal <span class="arithmatex">\(n\)</span>. The denominators are <span class="arithmatex">\(3,9,27,81\)</span>, which are <span class="arithmatex">\(3^1,3^2,3^3,3^4\)</span>, that is, <span class="arithmatex">\(3^n\)</span>. Hence <span class="arithmatex">\(a_n=\dfrac n{3^n}\)</span>. <em>Check:</em> <span class="arithmatex">\(n=3\)</span> gives <span class="arithmatex">\(\frac3{27}\)</span> (which equals <span class="arithmatex">\(\frac19\)</span>) and <span class="arithmatex">\(n=4\)</span> gives <span class="arithmatex">\(\frac4{81}\)</span>.</p>
+<p><em>(b)</em> The denominators <span class="arithmatex">\(2,4,8,16\)</span> are <span class="arithmatex">\(2^n\)</span>. The numerators are <span class="arithmatex">\(3,5,9,17\)</span>; their differences <span class="arithmatex">\(2,4,8\)</span> are powers of <span class="arithmatex">\(2\)</span>, which suggests comparing with <span class="arithmatex">\(2^n=2,4,8,16\)</span>: each numerator is <span class="arithmatex">\(1\)</span> more, so it equals <span class="arithmatex">\(2^n+1\)</span>. Therefore</p>
+<div class="arithmatex">\[b_n=\frac{2^n+1}{2^n}=\frac{2^n}{2^n}+\frac1{2^n}=1+\frac1{2^n},\]</div>
+<p>which also shows that the terms decrease toward <span class="arithmatex">\(1\)</span> (as <span class="arithmatex">\(n\)</span> grows, <span class="arithmatex">\(\frac1{2^n}\)</span> decreases toward <span class="arithmatex">\(0\)</span>).</p>
 </div>
 <h2 id="group-4-limits-from-tables-and-graphs">Group 4: Limits from tables and graphs<a class="headerlink" href="#group-4-limits-from-tables-and-graphs" title="Permanent link">&para;</a></h2>
 <div class="admonition example">
 <p class="admonition-title">Example 10.1.26: A convergent sequence from a table</p>
 <p><span id="ex-b7"></span></p>
 <p>Estimate <span class="arithmatex">\(\lim_{n\to\infty}\dfrac{5n}{2n+3}\)</span>.</p>
-<p><strong>Solution.</strong> <span class="arithmatex">\(a_{10}=\frac{50}{23}\approx2.1739\)</span>, <span class="arithmatex">\(a_{100}=\frac{500}{203}\approx2.4631\)</span>, <span class="arithmatex">\(a_{1000}=\frac{5000}{2003}\approx2.4963\)</span>. The terms increase toward <span class="arithmatex">\(2.5\)</span>. Dividing numerator and denominator by <span class="arithmatex">\(n\)</span> gives <span class="arithmatex">\(\dfrac{5}{2+3/n}\)</span>, and <span class="arithmatex">\(\frac3n\to0\)</span>, so the limit is <span class="arithmatex">\(\frac52\)</span>, which matches the table.</p>
+<p><strong>Solution.</strong> <em>Step 1: tabulate.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+a_{10}&amp;=\frac{50}{23}\approx2.1739, &amp; a_{100}&amp;=\frac{500}{203}\approx2.4631, &amp; a_{1000}&amp;=\frac{5000}{2003}\approx2.4963 .
+\end{aligned}\]</div>
+<p>The terms increase toward <span class="arithmatex">\(2.5\)</span>.</p>
+<p><em>Step 2: an algebraic reason.</em> Dividing numerator and denominator by <span class="arithmatex">\(n\ne0\)</span> does not change the fraction:</p>
+<div class="arithmatex">\[\frac{5n}{2n+3}=\frac{5}{2+3/n}.\]</div>
+<p>As <span class="arithmatex">\(n\to\infty\)</span>, <span class="arithmatex">\(\frac3n\to0\)</span>, so the denominator tends to <span class="arithmatex">\(2\)</span> and the quotient to <span class="arithmatex">\(\frac52\)</span>. To see the size of the gap, subtract:</p>
+<div class="arithmatex">\[\frac52-\frac{5n}{2n+3}=\frac{5(2n+3)-2(5n)}{2(2n+3)}=\frac{15}{2(2n+3)}&gt;0,\]</div>
+<p>which tends to <span class="arithmatex">\(0\)</span>. <em>Conclusion:</em> the limit is <span class="arithmatex">\(\frac52\)</span>, which matches the table.</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 10.1.27: A divergent sequence</p>
 <p><span id="ex-b8"></span></p>
 <p>Examine <span class="arithmatex">\(a_n=(-1)^n+\dfrac1n\)</span> for large <span class="arithmatex">\(n\)</span>.</p>
-<p><strong>Solution.</strong> <span class="arithmatex">\(a_2=1.5\)</span>, <span class="arithmatex">\(a_3\approx-0.6667\)</span>, <span class="arithmatex">\(a_{100}=1.01\)</span>, <span class="arithmatex">\(a_{101}\approx-0.9901\)</span>. The even-numbered terms are near <span class="arithmatex">\(1\)</span> and the odd-numbered terms are near <span class="arithmatex">\(-1\)</span>, so the terms do not settle down to one number: the sequence diverges. A graph shows two strings of dots, one hugging the line <span class="arithmatex">\(y=1\)</span> and one hugging <span class="arithmatex">\(y=-1\)</span>. (If a limit <span class="arithmatex">\(L\)</span> existed, all large terms would be near <span class="arithmatex">\(L\)</span>, and no number is within <span class="arithmatex">\(\frac12\)</span> of both <span class="arithmatex">\(1\)</span> and <span class="arithmatex">\(-1\)</span>; this is made precise in Appendix <a href="../../appendix/appendix/#ex-divproof">B.9</a>.)</p>
+<p><strong>Solution.</strong> <em>Step 1: tabulate.</em> For even <span class="arithmatex">\(n\)</span> we have <span class="arithmatex">\((-1)^n=1\)</span>, and for odd <span class="arithmatex">\(n\)</span>, <span class="arithmatex">\((-1)^n=-1\)</span>:</p>
+<div class="arithmatex">\[\begin{aligned}
+a_2&amp;=1+\frac12=1.5, &amp; a_3&amp;=-1+\frac13\approx-0.6667,\\
+a_{100}&amp;=1+\frac1{100}=1.01, &amp; a_{101}&amp;=-1+\frac1{101}\approx-0.9901 .
+\end{aligned}\]</div>
+<p><em>Step 2: interpret.</em> The even-numbered terms are near <span class="arithmatex">\(1\)</span> and the odd-numbered terms are near <span class="arithmatex">\(-1\)</span>, so the terms do not settle down to one number. A graph shows two strings of dots, one hugging the line <span class="arithmatex">\(y=1\)</span> and one hugging <span class="arithmatex">\(y=-1\)</span>.</p>
+<p><em>Step 3: a reason that no limit exists.</em> Compare an even term with the next odd term:</p>
+<div class="arithmatex">\[a_{2m}-a_{2m+1}=\left(1+\frac1{2m}\right)-\left(-1+\frac1{2m+1}\right)=2+\left(\frac1{2m}-\frac1{2m+1}\right)&gt;2 ,\]</div>
+<p>because <span class="arithmatex">\(\frac1{2m}&gt;\frac1{2m+1}\)</span>. If a limit <span class="arithmatex">\(L\)</span> existed, all large terms would lie within <span class="arithmatex">\(\frac12\)</span> of <span class="arithmatex">\(L\)</span>, and two such terms could differ by less than <span class="arithmatex">\(1\)</span>; but consecutive large terms differ by more than <span class="arithmatex">\(2\)</span>. So the sequence diverges. (The precise version of this argument is in Appendix <a href="../../appendix/appendix/#ex-divproof">B.9</a>.)</p>
+<p><img alt="Diagram: \(\n\)" class="calc-figure" src="../figures/notes-fig7.svg" width="610" /></p>
 </div>
 <h2 id="group-5-models">Group 5: Models<a class="headerlink" href="#group-5-models" title="Permanent link">&para;</a></h2>
 <div class="admonition example">
 <p class="admonition-title">Example 10.1.28: Compound growth</p>
 <p><span id="ex-b9"></span></p>
 <p>An account holds $2000 and earns <span class="arithmatex">\(3\%\)</span> per year. Write the balance as a sequence and find when it first exceeds $3000.</p>
-<p><strong>Solution.</strong> Let <span class="arithmatex">\(A_n\)</span> be the balance after <span class="arithmatex">\(n\)</span> years. Each year the balance is multiplied by <span class="arithmatex">\(1.03\)</span>, so <span class="arithmatex">\(A_{n+1}=1.03A_n\)</span> with <span class="arithmatex">\(A_0=2000\)</span>: a geometric sequence, <span class="arithmatex">\(A_n=2000(1.03)^n\)</span>. We need <span class="arithmatex">\(2000(1.03)^n&gt;3000\)</span>, that is <span class="arithmatex">\((1.03)^n&gt;1.5\)</span>. Trying values, <span class="arithmatex">\(A_{13}\approx2937.07&lt;3000\)</span> and <span class="arithmatex">\(A_{14}\approx3025.18&gt;3000\)</span>. So the balance first exceeds $3000 after <span class="arithmatex">\(14\)</span> years. (Taking logarithms, <span class="arithmatex">\(n&gt;\ln1.5/\ln1.03\approx13.72\)</span>.)</p>
+<p><strong>Solution.</strong> <em>Step 1: model.</em> Let <span class="arithmatex">\(A_n\)</span> be the balance after <span class="arithmatex">\(n\)</span> years. Each year the balance is multiplied by <span class="arithmatex">\(1+0.03=1.03\)</span>, so <span class="arithmatex">\(A_{n+1}=1.03A_n\)</span> with <span class="arithmatex">\(A_0=2000\)</span>. This is a geometric sequence with common ratio <span class="arithmatex">\(1.03\)</span> (Theorem <a href="#thm-closed">10.1.8</a>(b), applied to <span class="arithmatex">\(a_k=A_{k-1}\)</span>, whose first term is <span class="arithmatex">\(2000\)</span>), so <span class="arithmatex">\(A_n=2000(1.03)^n\)</span>.</p>
+<p><em>Step 2: the inequality.</em> We need <span class="arithmatex">\(2000(1.03)^n&gt;3000\)</span>, that is, <span class="arithmatex">\((1.03)^n&gt;1.5\)</span>. Since <span class="arithmatex">\(1.03&gt;1\)</span>, the sequence <span class="arithmatex">\(A_n\)</span> is increasing, so the first <span class="arithmatex">\(n\)</span> with <span class="arithmatex">\(A_n&gt;3000\)</span> can be found by bracketing:</p>
+<div class="arithmatex">\[A_{13}=2000(1.03)^{13}\approx2937.07&lt;3000,\qquad A_{14}=2000(1.03)^{14}\approx3025.18&gt;3000 .\]</div>
+<p><em>Conclusion.</em> The balance first exceeds $3000 after <span class="arithmatex">\(14\)</span> years. (Taking logarithms, <span class="arithmatex">\(n&gt;\ln1.5/\ln1.03\approx13.72\)</span>, which gives the same answer, since <span class="arithmatex">\(n\)</span> must be an integer.)</p>
+<p><img alt="Diagram: \(\n\); $2000; $2500; $3000; \(13.72\)" class="calc-figure" src="../figures/notes-fig8.svg" width="514" /></p>
+<p>The vertical axis starts at $2000. The curve <span class="arithmatex">\(y=2000(1.03)^x\)</span> crosses the dashed level $3000 at <span class="arithmatex">\(x\approx13.72\)</span>, between the dots for <span class="arithmatex">\(n=13\)</span> and <span class="arithmatex">\(n=14\)</span>.</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 10.1.29: A repeated dose</p>
 <p><span id="ex-b10"></span></p>
 <p>A patient takes 100 mg of a drug each morning, and each day the body removes <span class="arithmatex">\(20\%\)</span> of the drug present. Let <span class="arithmatex">\(D_n\)</span> be the amount just after the <span class="arithmatex">\(n\)</span>th dose. Find <span class="arithmatex">\(D_1,\dots,D_4\)</span>, and check that <span class="arithmatex">\(D_n=500(1-0.8^n)\)</span> fits.</p>
-<p><strong>Solution.</strong> <span class="arithmatex">\(D_1=100\)</span>. Each day <span class="arithmatex">\(80\%\)</span> remains, then <span class="arithmatex">\(100\)</span> mg is added: <span class="arithmatex">\(D_{n+1}=0.8D_n+100\)</span>. So <span class="arithmatex">\(D_2=0.8(100)+100=180\)</span>, <span class="arithmatex">\(D_3=0.8(180)+100=244\)</span>, <span class="arithmatex">\(D_4=0.8(244)+100=295.2\)</span>. The formula gives <span class="arithmatex">\(500(1-0.8)=100\)</span>, <span class="arithmatex">\(500(1-0.64)=180\)</span>, <span class="arithmatex">\(500(1-0.512)=244\)</span>, <span class="arithmatex">\(500(1-0.4096)=295.2\)</span>, all matching. As <span class="arithmatex">\(n\)</span> grows, <span class="arithmatex">\(0.8^n\to0\)</span>, so the amounts approach <span class="arithmatex">\(500\)</span> mg: the dose never builds up without limit, because the body removes more each day as the level rises. (Proof that the formula is correct for all <span class="arithmatex">\(n\)</span>: Example <a href="#ex-b14">10.1.33</a>.)</p>
+<p><strong>Solution.</strong> <em>Step 1: the recurrence.</em> After the first dose the amount is <span class="arithmatex">\(D_1=100\)</span>. Between one dose and the next, the body removes <span class="arithmatex">\(20\%\)</span>, so <span class="arithmatex">\(80\%\)</span> remains, and then <span class="arithmatex">\(100\)</span> mg is added. Hence <span class="arithmatex">\(D_{n+1}=0.8D_n+100\)</span>. Then</p>
+<div class="arithmatex">\[\begin{aligned}
+D_2&amp;=0.8D_1+100=0.8(100)+100=180,\\
+D_3&amp;=0.8D_2+100=0.8(180)+100=244,\\
+D_4&amp;=0.8D_3+100=0.8(244)+100=295.2 .
+\end{aligned}\]</div>
+<p><em>Step 2: test the formula.</em> The formula <span class="arithmatex">\(500(1-0.8^n)\)</span> gives</p>
+<div class="arithmatex">\[\begin{aligned}
+n=1&amp;:\ 500(1-0.8)=500(0.2)=100, &amp; n=2&amp;:\ 500(1-0.64)=500(0.36)=180,\\
+n=3&amp;:\ 500(1-0.512)=500(0.488)=244, &amp; n=4&amp;:\ 500(1-0.4096)=500(0.5904)=295.2,
+\end{aligned}\]</div>
+<p>all matching the values of Step 1. (A proof that the formula is correct for all <span class="arithmatex">\(n\)</span> is Example <a href="#ex-b14">10.1.33</a>.)</p>
+<p><em>Step 3: the long run.</em> As <span class="arithmatex">\(n\)</span> grows, <span class="arithmatex">\(0.8^n\to0\)</span>, so <span class="arithmatex">\(D_n\to500\)</span>: the amounts approach <span class="arithmatex">\(500\)</span> mg and the dose never builds up without limit, because the body removes more each day as the level rises. This agrees with a balance check: if <span class="arithmatex">\(D_n\)</span> were to settle at a level <span class="arithmatex">\(L\)</span>, then <span class="arithmatex">\(L=0.8L+100\)</span>, so <span class="arithmatex">\(0.2L=100\)</span> and <span class="arithmatex">\(L=500\)</span>.</p>
+<p><img alt="Diagram: \(\n\); \(100\); \(180\); \(244\); \(295.2\)" class="calc-figure" src="../figures/notes-fig9.svg" width="498" /></p>
+<p>The vertical unit is <span class="arithmatex">\(100\)</span> mg.</p>
 </div>
 <h2 id="group-6-partial-sums">Group 6: Partial sums<a class="headerlink" href="#group-6-partial-sums" title="Permanent link">&para;</a></h2>
 <div class="admonition example">
 <p class="admonition-title">Example 10.1.30: A telescoping series with step <span class="arithmatex">\(2\)</span></p>
 <p><span id="ex-b11"></span></p>
 <p>Find <span class="arithmatex">\(S_n=\sum_{k=1}^n\dfrac1{(2k-1)(2k+1)}\)</span> and the sum of the series.</p>
-<p><strong>Solution.</strong> Partial fractions: <span class="arithmatex">\(\dfrac1{(2k-1)(2k+1)}=\dfrac12\left(\dfrac1{2k-1}-\dfrac1{2k+1}\right)\)</span>, since the bracket equals <span class="arithmatex">\(\dfrac{(2k+1)-(2k-1)}{(2k-1)(2k+1)}=\dfrac2{(2k-1)(2k+1)}\)</span>. The sum telescopes:</p>
-<div class="arithmatex">\[S_n=\frac12\left[\left(1-\frac13\right)+\left(\frac13-\frac15\right)+\cdots+\left(\frac1{2n-1}-\frac1{2n+1}\right)\right]=\frac12\left(1-\frac1{2n+1}\right)=\frac n{2n+1}.\]</div>
-<p>Check with <span class="arithmatex">\(n=3\)</span>: <span class="arithmatex">\(\frac11\!\cdot\!\frac13+\frac13\!\cdot\!\frac15+\frac15\!\cdot\!\frac17=\frac13+\frac1{15}+\frac1{35}=\frac37\)</span>, and <span class="arithmatex">\(\frac3{2\cdot3+1}=\frac37\)</span>. Since <span class="arithmatex">\(\frac n{2n+1}\to\frac12\)</span>, the series converges to <span class="arithmatex">\(\frac12\)</span>.</p>
+<p><strong>Solution.</strong> <em>Step 1: partial fractions.</em> We claim <span class="arithmatex">\(\dfrac1{(2k-1)(2k+1)}=\dfrac12\left(\dfrac1{2k-1}-\dfrac1{2k+1}\right)\)</span>. Indeed, over the common denominator the bracket equals <span class="arithmatex">\(\dfrac{(2k+1)-(2k-1)}{(2k-1)(2k+1)}=\dfrac2{(2k-1)(2k+1)}\)</span>, and half of it is the left side.</p>
+<p><em>Step 2: telescope.</em> Substituting into <span class="arithmatex">\(S_n\)</span> and writing out the brackets, the term <span class="arithmatex">\(-\frac1{2k+1}\)</span> of the <span class="arithmatex">\(k\)</span>th bracket cancels with the term <span class="arithmatex">\(+\frac1{2(k+1)-1}=+\frac1{2k+1}\)</span> of the next, so only the first and last terms survive:</p>
+<div class="arithmatex">\[\begin{aligned}
+S_n&amp;=\frac12\left[\left(1-\frac13\right)+\left(\frac13-\frac15\right)+\cdots+\left(\frac1{2n-1}-\frac1{2n+1}\right)\right]\\
+&amp;=\frac12\left(1-\frac1{2n+1}\right)=\frac12\cdot\frac{(2n+1)-1}{2n+1}=\frac12\cdot\frac{2n}{2n+1}=\frac n{2n+1}.
+\end{aligned}\]</div>
+<p><em>Check</em> with <span class="arithmatex">\(n=3\)</span>: <span class="arithmatex">\(\frac11\!\cdot\!\frac13+\frac13\!\cdot\!\frac15+\frac15\!\cdot\!\frac17=\frac13+\frac1{15}+\frac1{35}=\frac{35+7+3}{105}=\frac{45}{105}=\frac37\)</span>, and <span class="arithmatex">\(\frac3{2\cdot3+1}=\frac37\)</span>.</p>
+<p><em>Step 3: limit.</em> Since <span class="arithmatex">\(\frac n{2n+1}=\frac1{2+1/n}\to\frac12\)</span>, the series converges and its sum is <span class="arithmatex">\(\frac12\)</span>.</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 10.1.31: A geometric series</p>
 <p><span id="ex-b12"></span></p>
 <p>Find <span class="arithmatex">\(S_n\)</span> for <span class="arithmatex">\(\sum_{k=1}^n5\left(\frac23\right)^{k-1}\)</span>, check <span class="arithmatex">\(S_4\)</span>, and decide what the series adds up to.</p>
-<p><strong>Solution.</strong> With <span class="arithmatex">\(a=5\)</span> and <span class="arithmatex">\(r=\frac23\)</span> the finite geometric sum gives</p>
-<div class="arithmatex">\[S_n=5\cdot\frac{1-(2/3)^n}{1-2/3}=15\left(1-\left(\frac23\right)^n\right).\]</div>
-<p>Directly, <span class="arithmatex">\(S_4=5\left(1+\frac23+\frac49+\frac8{27}\right)=5\cdot\frac{65}{27}=\frac{325}{27}\)</span>, and the formula gives <span class="arithmatex">\(15\left(1-\frac{16}{81}\right)=15\cdot\frac{65}{81}=\frac{325}{27}\)</span>.  <span class="arithmatex">\(\checkmark\)</span> Because <span class="arithmatex">\((2/3)^n\to0\)</span>, <span class="arithmatex">\(S_n\to15\)</span>, so the series converges and its sum is <span class="arithmatex">\(15\)</span>.</p>
+<p><strong>Solution.</strong> <em>Step 1: formula.</em> The series is geometric with first term <span class="arithmatex">\(a=5\)</span> and ratio <span class="arithmatex">\(r=\frac23\ne1\)</span>, so by the finite geometric sum (Theorem <a href="#thm-geosum">10.1.15</a>),</p>
+<div class="arithmatex">\[S_n=5\cdot\frac{1-(2/3)^n}{1-2/3}=5\cdot\frac{1-(2/3)^n}{1/3}=15\left(1-\left(\frac23\right)^n\right).\]</div>
+<p><em>Step 2: check <span class="arithmatex">\(S_4\)</span>.</em> Directly, <span class="arithmatex">\(S_4=5\left(1+\frac23+\frac49+\frac8{27}\right)=5\cdot\frac{27+18+12+8}{27}=5\cdot\frac{65}{27}=\frac{325}{27}\)</span>. From the formula, <span class="arithmatex">\(\left(\frac23\right)^4=\frac{16}{81}\)</span>, so <span class="arithmatex">\(15\left(1-\frac{16}{81}\right)=15\cdot\frac{65}{81}=\frac{975}{81}=\frac{325}{27}\)</span>, after dividing numerator and denominator by <span class="arithmatex">\(3\)</span>. The two values agree.  <span class="arithmatex">\(\checkmark\)</span></p>
+<p><em>Step 3: limit.</em> Because <span class="arithmatex">\(0&lt;\frac23&lt;1\)</span>, <span class="arithmatex">\((2/3)^n\to0\)</span>, so <span class="arithmatex">\(S_n\to15\)</span>. The series converges and its sum is <span class="arithmatex">\(15\)</span>.</p>
 </div>
 <h2 id="group-7-proofs">Group 7: Proofs<a class="headerlink" href="#group-7-proofs" title="Permanent link">&para;</a></h2>
 <div class="admonition example">
 <p class="admonition-title">Example 10.1.32: Induction: the sum of the first <span class="arithmatex">\(n\)</span> odd numbers</p>
 <p><span id="ex-b13"></span></p>
 <p>Prove that <span class="arithmatex">\(1+3+5+\cdots+(2n-1)=n^2\)</span> for every integer <span class="arithmatex">\(n\ge1\)</span>.</p>
-<p><em>Proof.</em> <em>Base case</em> <span class="arithmatex">\(n=1\)</span>: the left side is <span class="arithmatex">\(1\)</span> and the right side is <span class="arithmatex">\(1^2=1\)</span>.</p>
-<p><em>Inductive step.</em> Assume the formula holds for some <span class="arithmatex">\(n\ge1\)</span>, that is <span class="arithmatex">\(1+3+\cdots+(2n-1)=n^2\)</span>. The next term is <span class="arithmatex">\(2(n+1)-1=2n+1\)</span>. Adding it to both sides,</p>
-<div class="arithmatex">\[1+3+\cdots+(2n-1)+(2n+1)=n^2+2n+1=(n+1)^2 ,\]</div>
-<p>which is the formula for <span class="arithmatex">\(n+1\)</span>. By induction the formula holds for all <span class="arithmatex">\(n\ge1\)</span>. ◻ ∎</p>
-<p>In terms of partial sums, this says the series <span class="arithmatex">\(1+3+5+\cdots\)</span> has <span class="arithmatex">\(S_n=n^2\)</span>, and then Theorem <a href="#thm-partial">10.1.14</a> recovers <span class="arithmatex">\(a_n=n^2-(n-1)^2=2n-1\)</span>.</p>
+<p><em>Plan.</em> Use induction on <span class="arithmatex">\(n\)</span>. The key step is that going from <span class="arithmatex">\(n\)</span> to <span class="arithmatex">\(n+1\)</span> adds one new term, <span class="arithmatex">\(2n+1\)</span>, to the left side, and <span class="arithmatex">\((n+1)^2-n^2=2n+1\)</span> is exactly what the right side needs.</p>
+<p><em>Proof.</em> Let <span class="arithmatex">\(P(n)\)</span> be the statement “<span class="arithmatex">\(1+3+5+\cdots+(2n-1)=n^2\)</span>”.</p>
+<p><em>Base case</em> <span class="arithmatex">\(n=1\)</span>: the left side is the single term <span class="arithmatex">\(2(1)-1=1\)</span> and the right side is <span class="arithmatex">\(1^2=1\)</span>. So <span class="arithmatex">\(P(1)\)</span> is true.</p>
+<p><em>Inductive step.</em> Let <span class="arithmatex">\(n\ge1\)</span> and assume <span class="arithmatex">\(P(n)\)</span>. The next term in the sum is <span class="arithmatex">\(2(n+1)-1=2n+1\)</span>. Adding it to both sides of <span class="arithmatex">\(P(n)\)</span>,</p>
+<div class="arithmatex">\[\begin{aligned}
+1+3+\cdots+(2n-1)+(2n+1)&amp;=n^2+(2n+1) &amp;&amp;\text{(inductive hypothesis)}\\
+&amp;=n^2+2n+1=(n+1)^2 &amp;&amp;\text{(perfect square)},
+\end{aligned}\]</div>
+<p>which is the statement <span class="arithmatex">\(P(n+1)\)</span>. By induction, <span class="arithmatex">\(P(n)\)</span> holds for all <span class="arithmatex">\(n\ge1\)</span>. ◻ ∎</p>
+<p>In terms of partial sums, this says the series <span class="arithmatex">\(1+3+5+\cdots\)</span> has <span class="arithmatex">\(S_n=n^2\)</span>, and then Theorem <a href="#thm-partial">10.1.14</a> recovers <span class="arithmatex">\(a_n=n^2-(n-1)^2=2n-1\)</span>. <em>Common mistake:</em> checking a few values of <span class="arithmatex">\(n\)</span> and stopping; the base case and the inductive step together are what prove the statement for all <span class="arithmatex">\(n\)</span>. The picture shows the inductive step for <span class="arithmatex">\(n=5\)</span>: the new layer (an “L” of <span class="arithmatex">\(2n+1\)</span> squares) turns an <span class="arithmatex">\(n\times n\)</span> square into an <span class="arithmatex">\((n+1)\times(n+1)\)</span> square.</p>
+<p><img alt="Diagram: \l-0.5; \(1+3+5+7+9=25=5^2\)" class="calc-figure" src="../figures/notes-fig10.svg" width="242" /></p>
+<p>The squares of one colour band form layer <span class="arithmatex">\(\ell=1,\dots,5\)</span> (an “L”), and the number written in its corner is the number of squares in it, <span class="arithmatex">\(2\ell-1\)</span>.</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 10.1.33: Induction on a recurrence</p>
 <p><span id="ex-b14"></span></p>
 <p>Prove that if <span class="arithmatex">\(D_1=100\)</span> and <span class="arithmatex">\(D_{n+1}=0.8D_n+100\)</span>, then <span class="arithmatex">\(D_n=500(1-0.8^n)\)</span> for all <span class="arithmatex">\(n\ge1\)</span>.</p>
-<p><em>Proof.</em> <em>Base case</em> <span class="arithmatex">\(n=1\)</span>: <span class="arithmatex">\(500(1-0.8)=500(0.2)=100=D_1\)</span>.</p>
-<p><em>Inductive step.</em> Assume <span class="arithmatex">\(D_n=500(1-0.8^n)\)</span>. Then</p>
+<p><em>Plan.</em> Use induction on <span class="arithmatex">\(n\)</span>. In the inductive step substitute the formula for <span class="arithmatex">\(D_n\)</span> into the recurrence and simplify until the formula for <span class="arithmatex">\(D_{n+1}\)</span> appears.</p>
+<p><em>Proof.</em> Let <span class="arithmatex">\(P(n)\)</span> be the statement “<span class="arithmatex">\(D_n=500(1-0.8^n)\)</span>”.</p>
+<p><em>Base case</em> <span class="arithmatex">\(n=1\)</span>: <span class="arithmatex">\(500(1-0.8)=500(0.2)=100=D_1\)</span>. So <span class="arithmatex">\(P(1)\)</span> is true.</p>
+<p><em>Inductive step.</em> Let <span class="arithmatex">\(n\ge1\)</span> and assume <span class="arithmatex">\(P(n)\)</span>. Then</p>
 <div class="arithmatex">\[\begin{aligned}
-D_{n+1}&amp;=0.8D_n+100=0.8\cdot500(1-0.8^n)+100\\
-&amp;=400-500(0.8^{n+1})+100=500-500(0.8^{n+1})=500\left(1-0.8^{n+1}\right),
+D_{n+1}&amp;=0.8D_n+100 &amp;&amp;\text{(the recurrence)}\\
+&amp;=0.8\cdot500(1-0.8^n)+100 &amp;&amp;\text{(inductive hypothesis)}\\
+&amp;=400-500(0.8^{n+1})+100 &amp;&amp;\text{(} 0.8\cdot500=400 \text{ and } 400\cdot0.8^n=500\cdot0.8^{n+1}\text{)}\\
+&amp;=500-500(0.8^{n+1})=500\left(1-0.8^{n+1}\right) &amp;&amp;\text{(combine constants, factor out } 500),
 \end{aligned}\]</div>
-<p>using <span class="arithmatex">\(0.8\cdot0.8^n=0.8^{n+1}\)</span> and <span class="arithmatex">\(0.8\cdot500=400\)</span>. This is the formula for <span class="arithmatex">\(n+1\)</span>, so by induction it holds for all <span class="arithmatex">\(n\ge1\)</span>. ◻ ∎</p>
-<p>This is the formula guessed in Example <a href="#ex-b10">10.1.29</a>; the proof shows that it was not an accident of the first four terms. A general formula of this type is proved in Section 10.2.</p>
+<p>where <span class="arithmatex">\(400\cdot0.8^n=500\cdot0.8\cdot0.8^n=500\cdot0.8^{n+1}\)</span> uses <span class="arithmatex">\(400=500\cdot0.8\)</span>. This is the statement <span class="arithmatex">\(P(n+1)\)</span>, so by induction <span class="arithmatex">\(P(n)\)</span> holds for all <span class="arithmatex">\(n\ge1\)</span>. ◻ ∎</p>
+<p>This is the formula guessed in Example <a href="#ex-b10">10.1.29</a>; the proof shows that it was not an accident of the first four terms. <em>Common mistake:</em> in the inductive step, substituting the formula into the wrong side of the recurrence, or forgetting that <span class="arithmatex">\(0.8^n\)</span> becomes <span class="arithmatex">\(0.8^{n+1}\)</span> after multiplying by <span class="arithmatex">\(0.8\)</span>. A general formula of this type is proved in Section 10.2.</p>
 </div>
 <h2 id="answers-and-discussion">Answers and discussion<a class="headerlink" href="#answers-and-discussion" title="Permanent link">&para;</a></h2>
-<p><strong>Knowledge Check <a href="#kc-terms">10.1.1</a>.</strong> (a) <span class="arithmatex">\(b_2=2(4)-3=5\)</span>, <span class="arithmatex">\(b_3=2(5)-3=7\)</span>, <span class="arithmatex">\(b_4=2(7)-3=11\)</span>, so <span class="arithmatex">\(4,5,7,11\)</span>. (b) The common difference is <span class="arithmatex">\(-3\)</span> and the first term is <span class="arithmatex">\(10\)</span>, so <span class="arithmatex">\(a_n=10-3(n-1)=13-3n\)</span>; check <span class="arithmatex">\(n=4\)</span>: <span class="arithmatex">\(13-12=1\)</span>. (c) By Theorem <a href="#thm-closed">10.1.8</a>(b), <span class="arithmatex">\(a_7=64\left(\frac12\right)^6=1\)</span>.</p>
-<p><strong>Knowledge Check <a href="#kc-limits">10.1.2</a>.</strong> (a) <span class="arithmatex">\(a_{10}=\frac{39}{15}=2.6\)</span>, <span class="arithmatex">\(a_{100}=\frac{399}{105}\approx3.8\)</span>, <span class="arithmatex">\(a_{1000}=\frac{3999}{1005}\approx3.979\)</span>; the estimate is <span class="arithmatex">\(4\)</span> (dividing top and bottom by <span class="arithmatex">\(n\)</span> gives <span class="arithmatex">\(\frac{4-1/n}{1+5/n}\to4\)</span>). (b) A finite table shows only finitely many terms, and the behaviour for larger <span class="arithmatex">\(n\)</span> could differ (Pause and think <a href="#think-table">10.1.2</a>). (c) The even-numbered terms are close to <span class="arithmatex">\(+1\)</span> (<span class="arithmatex">\(c_{100}=\frac{100}{101}\)</span>) and the odd-numbered ones close to <span class="arithmatex">\(-1\)</span>, so no single number attracts all large terms: <span class="arithmatex">\(\{c_n\}\)</span> diverges.</p>
-<p><strong>Knowledge Check <a href="#kc-psums">10.1.3</a>.</strong> (a) With <span class="arithmatex">\(a=3\)</span>, <span class="arithmatex">\(r=\frac14\)</span>: <span class="arithmatex">\(S_n=3\cdot\frac{1-(1/4)^n}{3/4}=4\left(1-4^{-n}\right)\)</span>. Formula: <span class="arithmatex">\(S_3=4\left(1-\frac1{64}\right)=\frac{63}{16}\)</span>. Direct: <span class="arithmatex">\(3+\frac34+\frac3{16}=\frac{48+12+3}{16}=\frac{63}{16}\)</span>. (b) <span class="arithmatex">\(a_1=S_1=3\)</span> and, for <span class="arithmatex">\(n\ge2\)</span>, <span class="arithmatex">\(a_n=(n^2+2n)-\big((n-1)^2+2(n-1)\big)=2n+1\)</span>; this also gives <span class="arithmatex">\(a_1=3\)</span>, so <span class="arithmatex">\(a_n=2n+1\)</span> for all <span class="arithmatex">\(n\)</span>. (c) No: <span class="arithmatex">\(S_n=\frac{n(n+1)}2\to\infty\)</span>, so the partial sums have no finite limit and the series diverges.</p>
+<p><strong>Knowledge Check <a href="#kc-terms">10.1.1</a>.</strong> (a) Use <span class="arithmatex">\(b_{n+1}=2b_n-3\)</span> repeatedly: <span class="arithmatex">\(b_2=2(4)-3=5\)</span>, <span class="arithmatex">\(b_3=2(5)-3=7\)</span>, <span class="arithmatex">\(b_4=2(7)-3=11\)</span>, so <span class="arithmatex">\(4,5,7,11\)</span>. (b) The differences <span class="arithmatex">\(7-10=4-7=1-4=-3\)</span> are constant, so the sequence is arithmetic with first term <span class="arithmatex">\(10\)</span> and common difference <span class="arithmatex">\(-3\)</span>; by Theorem <a href="#thm-closed">10.1.8</a>(a), <span class="arithmatex">\(a_n=10-3(n-1)=13-3n\)</span>. Check with <span class="arithmatex">\(n=4\)</span>: <span class="arithmatex">\(13-12=1\)</span>. (c) By Theorem <a href="#thm-closed">10.1.8</a>(b), <span class="arithmatex">\(a_7=64\left(\frac12\right)^{7-1}=\frac{64}{64}=1\)</span>.</p>
+<p><strong>Knowledge Check <a href="#kc-limits">10.1.2</a>.</strong> (a) Substituting, <span class="arithmatex">\(a_{10}=\frac{4(10)-1}{10+5}=\frac{39}{15}=2.6\)</span>, <span class="arithmatex">\(a_{100}=\frac{399}{105}\approx3.8\)</span>, <span class="arithmatex">\(a_{1000}=\frac{3999}{1005}\approx3.979\)</span>. The estimate is <span class="arithmatex">\(4\)</span>: dividing top and bottom by <span class="arithmatex">\(n\)</span> gives <span class="arithmatex">\(\frac{4-1/n}{1+5/n}\)</span>, whose numerator tends to <span class="arithmatex">\(4\)</span> and denominator to <span class="arithmatex">\(1\)</span>. (b) A finite table shows only finitely many terms, and the behaviour for larger <span class="arithmatex">\(n\)</span> could differ (Pause and think <a href="#think-table">10.1.2</a>). (c) The even-numbered terms are close to <span class="arithmatex">\(+1\)</span> (<span class="arithmatex">\(c_{100}=\frac{100}{101}\)</span>) and the odd-numbered ones close to <span class="arithmatex">\(-1\)</span> (<span class="arithmatex">\(c_{101}=-\frac{101}{102}\)</span>), so no single number attracts all large terms: <span class="arithmatex">\(\{c_n\}\)</span> diverges.</p>
+<p><strong>Knowledge Check <a href="#kc-psums">10.1.3</a>.</strong> (a) With <span class="arithmatex">\(a=3\)</span>, <span class="arithmatex">\(r=\frac14\)</span>, Theorem <a href="#thm-geosum">10.1.15</a> gives <span class="arithmatex">\(S_n=3\cdot\frac{1-(1/4)^n}{1-1/4}=3\cdot\frac{1-(1/4)^n}{3/4}=4\left(1-4^{-n}\right)\)</span>. Formula: <span class="arithmatex">\(S_3=4\left(1-\frac1{64}\right)=\frac{63}{16}\)</span>. Direct: <span class="arithmatex">\(3+\frac34+\frac3{16}=\frac{48+12+3}{16}=\frac{63}{16}\)</span>. (b) <span class="arithmatex">\(a_1=S_1=1+2=3\)</span> and, for <span class="arithmatex">\(n\ge2\)</span>, <span class="arithmatex">\(a_n=S_n-S_{n-1}=(n^2+2n)-\big((n-1)^2+2(n-1)\big)=2n+1\)</span>; this also gives <span class="arithmatex">\(a_1=3\)</span>, so <span class="arithmatex">\(a_n=2n+1\)</span> for all <span class="arithmatex">\(n\)</span>. (c) No: <span class="arithmatex">\(S_n=\frac{n(n+1)}2\ge n\)</span> for all <span class="arithmatex">\(n\ge1\)</span>, so <span class="arithmatex">\(S_n\to\infty\)</span>, the partial sums have no finite limit and the series diverges.</p>
 
 
 
@@ -4673,7 +4865,7 @@ D_{n+1}&amp;=0.8D_n+100=0.8\cdot500(1-0.8^n)+100\\
       <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.sections","navigation.top","toc.follow","content.code.copy"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.9e76c64c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.ef37db6d.min.js"></script>
       
       
         <script src="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/katex.min.js"></script>
