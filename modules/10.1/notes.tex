@@ -21,6 +21,8 @@ Zeno argued that you can never walk across a room: first you must cover half the
   \item write a short induction proof.
 \end{itemize}
 
+\textbf{How to read the worked solutions.} Every step of a solution is followed or accompanied by its reason: a definition, a theorem, a rule of algebra, or a computation that you can repeat. A solution ends with a sentence stating the conclusion, and, where a check is quick, with the check. If you can supply the reason for each line without looking, you can reproduce the solution on a blank page.
+
 % ---------------------------------------------------------------------
 \subsection*{Sequences: lists of numbers}
 
@@ -38,51 +40,117 @@ A sequence is defined \emph{explicitly} when a formula gives $a_n$ directly from
 
 An explicit formula lets you jump straight to the thousandth term. A recurrence makes you walk there one step at a time, but it is often the more natural description: ``each year the balance grows by $3\%$'' is a recurrence long before it is a formula.
 
+Because a sequence is a function of $n$, it has a graph: the set of points $(n,a_n)$ in the plane. Unlike the graph of a function of a real variable, it is a set of isolated dots, one above each positive integer. We draw such graphs below to see where the terms are heading.
+
 \begin{exmp}{Terms from an explicit formula}{explicit}
 List the first five terms of $a_n=\dfrac{2n-1}{n+2}$.
 
-\textbf{Solution.} Substitute $n=1,2,3,4,5$:
+\textbf{Solution.} The sequence is defined explicitly (Definition~\ref{def:defs}), so $a_n$ is obtained by replacing every occurrence of $n$ in the formula by the given integer and then simplifying the fraction. For $n=1,2,3,4,5$:
+\begin{align*}
+a_1&=\frac{2(1)-1}{1+2}=\frac13, & a_2&=\frac{2(2)-1}{2+2}=\frac34, & a_3&=\frac{2(3)-1}{3+2}=\frac55=1,\\
+a_4&=\frac{2(4)-1}{4+2}=\frac76, & a_5&=\frac{2(5)-1}{5+2}=\frac97 .
+\end{align*}
+%@ ex-explicit | [(2*i-1)/Q(i+2) for i in range(1,6)] == [Q(1,3),Q(3,4),1,Q(7,6),Q(9,7)] | a_5&=\frac{2(5)-1}{5+2}=\frac97
+Hence the first five terms are $\frac13,\ \frac34,\ 1,\ \frac76,\ \frac97$.
+
+\medskip \emph{Remark on the long run.} The terms seem to creep upward without passing $2$; the numerator is nearly twice the denominator when $n$ is large. This can be seen exactly. Put the difference over a common denominator:
 \[
-a_1=\frac13,\quad a_2=\frac34,\quad a_3=\frac55=1,\quad a_4=\frac76,\quad a_5=\frac97 .
+2-a_n=\frac{2(n+2)}{n+2}-\frac{2n-1}{n+2}=\frac{2n+4-2n+1}{n+2}=\frac5{n+2}.
 \]
-%@ ex-explicit | [(2*i-1)/Q(i+2) for i in range(1,6)] == [Q(1,3),Q(3,4),1,Q(7,6),Q(9,7)] | a_1=\frac13,\quad a_2=\frac34,\quad a_3=\frac55=1,\quad a_4=\frac76,\quad a_5=\frac97
-Notice that the terms seem to creep upward without passing $2$; the numerator is nearly twice the denominator when $n$ is large. We return to this kind of question below.
+%@ ex-explicit2 | simplify(2-(2*n-1)/(n+2) - 5/(n+2)) == 0 | =\frac{2n+4-2n+1}{n+2}=\frac5{n+2}
+Since $\frac5{n+2}>0$ for every $n$, we have $a_n<2$ for all $n$; and since $\frac5{n+2}$ becomes small when $n$ is large, the terms come as close to $2$ as we like. In the graph the dots rise toward the dashed line $y=2$ and never reach it. We return to this kind of question below.
+
+\begin{center}
+\begin{tikzpicture}[x=0.62cm,y=2.3cm]
+  \draw[->] (0,0) -- (13.4,0) node[right] {$n$};
+  \draw[->] (0,0) -- (0,2.35) node[above] {$a_n$};
+  \draw[dashed,gray] (0,2) -- (13,2) node[right] {$y=2$};
+  \foreach \n in {2,4,...,12} \node[below,font=\scriptsize] at (\n,0) {$\n$};
+  \foreach \v in {1,2} \node[left,font=\scriptsize] at (0,\v) {$\v$};
+  \foreach \n in {1,...,12} {
+    \fill[blue!70!black] (\n,{(2*\n-1)/(\n+2)}) circle (1.7pt);
+%@ g-explicit | all((2*i-1)/Q(i+2) < 2 for i in range(1,13)) and (2*1-1)/Q(1+2) == Q(1,3) | (\n,{(2*\n-1)/(\n+2)}) circle (1.7pt);
+  }
+  \node[right,font=\scriptsize] at (1.1,0.2) {$a_1=\frac13$};
+  \node[below right,font=\scriptsize] at (3,1) {$a_3=1$};
+  \node[below right,font=\scriptsize] at (5,1.2857) {$a_5=\frac97$};
+\end{tikzpicture}
+\end{center}
 \end{exmp}
 
 \begin{exmp}{Terms from a recurrence}{recur}
 A sequence has $a_1=2$ and $a_{n+1}=3a_n-1$. List the first five terms.
 
-\textbf{Solution.} The rule says: to get the next term, triple the current one and subtract $1$. Starting from $a_1=2$:
-\[
-a_2=3(2)-1=5,\quad a_3=3(5)-1=14,\quad a_4=3(14)-1=41,\quad a_5=3(41)-1=122 .
-\]
-%@ ex-recur | [3*2-1, 3*(3*2-1)-1, 3*(3*(3*2-1)-1)-1, 3*(3*(3*(3*2-1)-1)-1)-1] == [5,14,41,122] | a_2=3(2)-1=5,\quad a_3=3(5)-1=14,\quad a_4=3(14)-1=41,\quad a_5=3(41)-1=122
-Each term uses the one just before it, so we cannot find $a_5$ without computing $a_2$, $a_3$ and $a_4$ first. A recurrence is useless without its starting value: with $a_1=0$ the same rule gives $-1,-4,-13,\dots$
+\textbf{Solution.} The rule says: to get the next term, triple the current one and subtract $1$ (Definition~\ref{def:defs}). The starting value $a_1=2$ is needed to begin, and each later term is computed from the one just before it, so we proceed in order, substituting the previous value for $a_n$:
+\begin{align*}
+a_2&=3a_1-1=3(2)-1=5, & &(\text{take } n=1)\\
+a_3&=3a_2-1=3(5)-1=14, & &(\text{take } n=2)\\
+a_4&=3a_3-1=3(14)-1=41, & &(\text{take } n=3)\\
+a_5&=3a_4-1=3(41)-1=122. & &(\text{take } n=4)
+\end{align*}
+%@ ex-recur | [3*2-1, 3*(3*2-1)-1, 3*(3*(3*2-1)-1)-1, 3*(3*(3*(3*2-1)-1)-1)-1] == [5,14,41,122] | a_5&=3a_4-1=3(41)-1=122
+Hence the first five terms are $2,\ 5,\ 14,\ 41,\ 122$.
+
+Each term uses the one just before it, so we cannot find $a_5$ without computing $a_2$, $a_3$ and $a_4$ first. A recurrence is useless without its starting value: with $a_1=0$ the same rule gives $a_2=3(0)-1=-1$, $a_3=3(-1)-1=-4$ and $a_4=3(-4)-1=-13$, a different sequence $0,-1,-4,-13,\dots$
+%@ ex-recur2 | [3*0-1, 3*(-1)-1, 3*(-4)-1] == [-1,-4,-13] | a_4=3(-4)-1=-13
 \end{exmp}
 
 \begin{exmp}{A recurrence that uses two earlier terms}{fib}
 Let $a_1=1$, $a_2=3$ and $a_{n+2}=a_{n+1}+a_n$. List the first six terms.
 
-\textbf{Solution.} Two starting values are needed because each term uses the previous two:
-\[
-a_3=3+1=4,\quad a_4=4+3=7,\quad a_5=7+4=11,\quad a_6=11+7=18 .
-\]
-%@ ex-fib | [3+1, 4+3, 7+4, 11+7] == [4,7,11,18] | a_3=3+1=4,\quad a_4=4+3=7,\quad a_5=7+4=11,\quad a_6=11+7=18
-With starting values $1,1$ the same rule produces the Fibonacci numbers $1,1,2,3,5,8,\dots$
+\textbf{Solution.} Each term is the sum of the previous two, so two starting values are needed, and they are given. Taking $n=1,2,3,4$ in the rule $a_{n+2}=a_{n+1}+a_n$:
+\begin{align*}
+a_3&=a_2+a_1=3+1=4, & &(n=1)\\
+a_4&=a_3+a_2=4+3=7, & &(n=2)\\
+a_5&=a_4+a_3=7+4=11, & &(n=3)\\
+a_6&=a_5+a_4=11+7=18. & &(n=4)
+\end{align*}
+%@ ex-fib | [3+1, 4+3, 7+4, 11+7] == [4,7,11,18] | a_6&=a_5+a_4=11+7=18
+Hence the first six terms are $1,\ 3,\ 4,\ 7,\ 11,\ 18$.
+
+With starting values $1,1$ the same rule produces $1+1=2$, $2+1=3$, $3+2=5$, $5+3=8$: the Fibonacci numbers $1,1,2,3,5,8,\dots$
+%@ ex-fib2 | [1+1, 2+1, 3+2, 5+3] == [2,3,5,8] | $5+3=8$: the Fibonacci
 \end{exmp}
 
 \subsection*{Finding a formula from a pattern}
 
-Given a few terms, we often want a rule that produces them. This is guesswork informed by experience: look for a common difference, a common ratio, squares, factorials, alternating signs.
+Given a few terms, we often want a rule that produces them. This is guesswork informed by experience: look for a common difference, a common ratio, squares, factorials, alternating signs. A guess is only a \emph{conjecture} until it is proved, and the reason for each guess below is stated so that it can be checked.
 
 \begin{exmp}{Four patterns}{pattern}
 Find an explicit formula $a_n$ ($n=1,2,3,\dots$) that fits each list.
 
 (a)~$5,\ 8,\ 11,\ 14,\ 17,\dots$ \quad (b)~$3,\ 6,\ 12,\ 24,\dots$ \quad (c)~$\frac12,\ -\frac14,\ \frac18,\ -\frac1{16},\dots$ \quad (d)~$2,\ 6,\ 12,\ 20,\ 30,\dots$
 
-\textbf{Solution.} (a) Each term is $3$ more than the one before, so $a_n=5+3(n-1)=3n+2$. (b) Each term is twice the one before, starting at $3$: $a_n=3\cdot2^{n-1}$. (c) The denominators are $2^n$ and the signs alternate, starting positive at $n=1$: $a_n=\dfrac{(-1)^{n+1}}{2^n}$. (d) The differences $4,6,8,10$ increase by $2$ each time, which suggests a quadratic; comparing with $n^2$ ($1,4,9,16,25$) shows each term is $n$ more than $n^2$, so $a_n=n^2+n=n(n+1)$.
+\textbf{Solution.} \emph{(a)} Compute the differences of consecutive terms: $8-5=3$, $11-8=3$, $14-11=3$, $17-14=3$. They are all equal, so the list looks arithmetic with first term $5$ and common difference $3$ (Definition~\ref{def:arigeo} below). Reaching $a_n$ from $a_1$ takes $n-1$ additions of $3$, so
+\[
+a_n=5+3(n-1)=3n+2 .
+\]
+%@ ex-pat-a | [8-5,11-8,14-11,17-14] == [3,3,3,3] and expand(5+3*(n-1)-(3*n+2)) == 0 | a_n=5+3(n-1)=3n+2
+
+\medskip \emph{(b)} Compute the ratios of consecutive terms: $\frac63=2$, $\frac{12}6=2$, $\frac{24}{12}=2$. They are all equal, so the list looks geometric with first term $3$ and common ratio $2$. Reaching $a_n$ from $a_1$ takes $n-1$ multiplications by $2$, so
+\[
+a_n=3\cdot2^{n-1}.
+\]
+%@ ex-pat-b | [Q(6,3),Q(12,6),Q(24,12)] == [2,2,2] and [3*2**(i-1) for i in range(1,5)] == [3,6,12,24] | a_n=3\cdot2^{n-1}.
+
+\medskip \emph{(c)} Look at sizes and signs separately. The sizes $\frac12,\frac14,\frac18,\frac1{16}$ are $\frac1{2^n}$ for $n=1,2,3,4$. The signs are $+,-,+,-$, positive when $n$ is odd; the factor $(-1)^{n+1}$ equals $+1$ for odd $n$ and $-1$ for even $n$. Therefore
+\[
+a_n=\frac{(-1)^{n+1}}{2^n}.
+\]
+%@ ex-pat-c | [Q((-1)**(i+1),2**i) for i in range(1,5)] == [Q(1,2),-Q(1,4),Q(1,8),-Q(1,16)] | a_n=\frac{(-1)^{n+1}}{2^n}.
+As a consistency check, the ratio of consecutive terms is constant, $-\frac14\div\frac12=-\frac12$, so the list is also geometric with $a_1=\frac12$ and $r=-\frac12$, and $\frac12\left(-\frac12\right)^{n-1}=\frac{(-1)^{n-1}}{2^n}$, which agrees with the formula because $(-1)^{n-1}=(-1)^{n+1}$ (they differ by the factor $(-1)^2=1$).
+
+\medskip \emph{(d)} The differences $6-2,\ 12-6,\ 20-12,\ 30-20$ are $4,6,8,10$, which are not constant, so the list is not arithmetic. The differences of the differences are $2,2,2$, which are constant, which suggests a quadratic formula $a_n=An^2+Bn+C$. Here is the reason: for such a formula,
+\[
+a_{n+2}-2a_{n+1}+a_n=A\big[(n+2)^2-2(n+1)^2+n^2\big]=2A,
+\]
+%@ ex-pat-d1 | expand((n+2)**2-2*(n+1)**2+n**2) == 2 | a_{n+2}-2a_{n+1}+a_n=A\big[(n+2)^2-2(n+1)^2+n^2\big]=2A,
+because the terms in $B$ and $C$ cancel. The observed value $2$ therefore gives $A=1$. Compare with $n^2$, which is $1,4,9,16,25$: the differences $a_n-n^2$ are $1,2,3,4,5$, that is, equal to $n$. Hence
+\[
+a_n=n^2+n=n(n+1).
+\]
 %@ ex-pat | [3*i+2 for i in range(1,6)] == [5,8,11,14,17] and [3*2**(i-1) for i in range(1,5)] == [3,6,12,24] and [Q((-1)**(i+1),2**i) for i in range(1,5)] == [Q(1,2),-Q(1,4),Q(1,8),-Q(1,16)] and [i*(i+1) for i in range(1,6)] == [2,6,12,20,30] | a_n=n^2+n=n(n+1)
-Always substitute $n=1,2,3,\dots$ back into your formula to check that it reproduces the list.
+Always substitute $n=1,2,3,\dots$ back into your formula to check that it reproduces the list. For (d): $1\cdot2=2$, $2\cdot3=6$, $3\cdot4=12$, $4\cdot5=20$, $5\cdot6=30$.
 \end{exmp}
 
 \begin{think}{Does a list determine a sequence?}{pattern}
@@ -102,22 +170,62 @@ A sequence is \emph{arithmetic} if $a_{n+1}=a_n+d$ for a constant \emph{common d
 \end{enumerate}
 \end{thm}
 \begin{proof}
-Both are proved by induction on $n$.
+Both parts are proved by mathematical induction on $n$. Recall the structure of such a proof: to show that a statement $P(n)$ holds for all integers $n\ge1$, it suffices to prove (i) the \emph{base case} $P(1)$, and (ii) the \emph{inductive step}: for every $n\ge1$, if $P(n)$ is true (the \emph{inductive hypothesis}) then $P(n+1)$ is true.
 
-(a) \emph{Base case.} For $n=1$ the formula says $a_1=a_1+0\cdot d$, which is true. \emph{Inductive step.} Suppose $a_n=a_1+(n-1)d$ for some $n\ge1$. Then
-\[
-a_{n+1}=a_n+d=a_1+(n-1)d+d=a_1+n\,d=a_1+\big((n+1)-1\big)d,
-\]
-which is the formula for $n+1$. By induction the formula holds for every $n\ge1$.
+(a) Let $P(n)$ be the statement ``$a_n=a_1+(n-1)d$''.
 
-(b) \emph{Base case.} For $n=1$ the formula says $a_1=a_1r^0$, which is true. \emph{Inductive step.} Suppose $a_n=a_1r^{n-1}$. Then $a_{n+1}=r\,a_n=r\cdot a_1r^{n-1}=a_1r^{n}=a_1r^{(n+1)-1}$, which is the formula for $n+1$. By induction it holds for every $n\ge1$.
+\medskip \emph{Base case.} For $n=1$ the right side is $a_1+(1-1)d=a_1+0\cdot d=a_1$, which equals the left side. So $P(1)$ is true.
+
+\medskip \emph{Inductive step.} Let $n\ge1$ and assume $P(n)$. Then
+\begin{align*}
+a_{n+1}&=a_n+d &&\text{(hypothesis of the theorem, applied at index } n)\\
+&=\big[a_1+(n-1)d\big]+d &&\text{(inductive hypothesis } P(n))\\
+&=a_1+n\,d &&\text{(collecting the multiples of } d)\\
+&=a_1+\big((n+1)-1\big)d .&&
+\end{align*}
+%@ pf-closed-a | expand(a+(n-1)*b+b-(a+n*b)) == 0 | &=a_1+n\,d &&\text{(collecting the multiples of } d)
+This is $P(n+1)$. By induction, $P(n)$ holds for every $n\ge1$.
+
+(b) Let $P(n)$ be the statement ``$a_n=a_1r^{n-1}$''.
+
+\medskip \emph{Base case.} For $n=1$ the right side is $a_1r^{0}=a_1$ (with the convention $r^0=1$), which equals the left side.
+
+\medskip \emph{Inductive step.} Let $n\ge1$ and assume $P(n)$. Then
+\begin{align*}
+a_{n+1}&=r\,a_n &&\text{(hypothesis of the theorem)}\\
+&=r\cdot a_1r^{n-1} &&\text{(inductive hypothesis)}\\
+&=a_1r^{n} &&\text{(} r\cdot r^{n-1}=r^n\text{)}\\
+&=a_1r^{(n+1)-1}.&&
+\end{align*}
+%@ pf-closed-b | simplify(r*(a*r**(n-1))-a*r**n) == 0 | &=a_1r^{n} &&\text{(} r\cdot r^{n-1}=r^n\text{)}
+This is $P(n+1)$, so by induction $P(n)$ holds for every $n\ge1$.
 \end{proof}
 
 \begin{exmp}{Using the closed forms}{closedex}
 (a) An arithmetic sequence has $a_1=7$ and $d=-4$. Find $a_{20}$. (b) A geometric sequence has $a_1=5$ and $r=\frac12$. Find $a_8$. (c) A geometric sequence has $a_4=24$ and $a_7=192$. Find $a_1$ and $r$.
 
-\textbf{Solution.} (a) By Theorem~\ref{thm:closed}(a), $a_{20}=7+19(-4)=-69$. (b) By part (b) of the theorem, $a_8=5\left(\frac12\right)^7=\frac5{128}$. (c) Write the two given terms with the closed form: $a_4=a_1r^3=24$ and $a_7=a_1r^6=192$. Dividing the second equation by the first, $r^3=8$, so $r=2$ (the real cube root). Then $a_1=24/2^3=3$. Check: $3\cdot2^6=192$.
-%@ ex-closed | 7+19*(-4) == -69 and 5*Q(1,2)**7 == Q(5,128) and Q(192,24) == 8 and 24/Q(2)**3 == 3 and 3*2**6 == 192 | Check: $3\cdot2^6=192$
+\textbf{Solution.} \emph{(a)} By Theorem~\ref{thm:closed}(a) with $n=20$, $a_1=7$, $d=-4$:
+\[
+a_{20}=7+(20-1)(-4)=7-76=-69 .
+\]
+%@ ex-closed-a | 7+(20-1)*(-4) == -69 | a_{20}=7+(20-1)(-4)=7-76=-69
+
+\medskip \emph{(b)} By Theorem~\ref{thm:closed}(b) with $n=8$, $a_1=5$, $r=\frac12$:
+\[
+a_8=5\left(\frac12\right)^{8-1}=\frac{5}{2^7}=\frac5{128}.
+\]
+%@ ex-closed-b | 5*Q(1,2)**7 == Q(5,128) | a_8=5\left(\frac12\right)^{8-1}=\frac{5}{2^7}=\frac5{128}.
+
+\medskip \emph{(c)} Write the two given terms with the closed form of Theorem~\ref{thm:closed}(b):
+\[
+a_1r^{3}=24 \qquad\text{and}\qquad a_1r^{6}=192 .
+\]
+Both $a_1$ and $r$ are nonzero, because otherwise $a_4=0$. Divide the second equation by the first (this is allowed because $a_1r^3=24\ne0$); the factor $a_1$ cancels and $r^6/r^3=r^3$:
+\[
+r^3=\frac{192}{24}=8 .
+\]
+The function $t\mapsto t^3$ is strictly increasing, so it takes the value $8$ only once, and $2^3=8$; hence $r=2$. Substituting into $a_1r^3=24$ gives $a_1=\dfrac{24}{2^3}=3$. \emph{Check:} $a_4=3\cdot2^3=24$ and $a_7=3\cdot2^6=192$, as required.
+%@ ex-closed | Q(192,24) == 8 and 24/Q(2)**3 == 3 and 3*2**3 == 24 and 3*2**6 == 192 | $a_4=3\cdot2^3=24$ and $a_7=3\cdot2^6=192$
 \end{exmp}
 
 \begin{kc}{Terms and formulas}{terms}
@@ -136,17 +244,70 @@ If the terms $a_n$ get and stay as close as we like to a number $L$ once $n$ is 
 \begin{exmp}{Estimating a limit from a table}{table}
 Estimate $\lim_{n\to\infty}\dfrac{3n+1}{n+4}$.
 
-\textbf{Solution.} Compute some terms: $a_{10}=\frac{31}{14}\approx2.2143$, $a_{100}=\frac{301}{104}\approx2.8942$, $a_{1000}=\frac{3001}{1004}\approx2.9890$. The terms increase toward $3$. That is no accident: for large $n$ the $+1$ and the $+4$ hardly matter, and the ratio is close to $\frac{3n}{n}=3$.
-%@ ex-table | abs(float(Q(31,14))-2.2143)<1e-4 and abs(float(Q(301,104))-2.8942)<1e-4 and abs(float(Q(3001,1004))-2.9890)<1e-4 | a_{1000}=\frac{3001}{1004}\approx2.9890
-We estimate that the limit is $3$. This is evidence, not proof; Section~10.2 shows how to prove it with limit laws.
+\textbf{Solution.} \emph{Step 1: tabulate.} Substitute large values of $n$ into $a_n=\frac{3n+1}{n+4}$:
+\begin{align*}
+a_{10}&=\frac{3(10)+1}{10+4}=\frac{31}{14}\approx2.2143, & a_{100}&=\frac{301}{104}\approx2.8942, & a_{1000}&=\frac{3001}{1004}\approx2.9890 .
+\end{align*}
+%@ ex-table | abs(float(Q(31,14))-2.2143)<1e-4 and abs(float(Q(301,104))-2.8942)<1e-4 and abs(float(Q(3001,1004))-2.9890)<1e-4 | a_{1000}&=\frac{3001}{1004}\approx2.9890
+The terms increase toward $3$.
+
+\medskip \emph{Step 2: explain the pattern.} That is no accident: for large $n$ the $+1$ and the $+4$ hardly matter, and the ratio is close to $\frac{3n}{n}=3$. To see how close, put the difference over a common denominator:
+\[
+3-a_n=\frac{3(n+4)-(3n+1)}{n+4}=\frac{3n+12-3n-1}{n+4}=\frac{11}{n+4}.
+\]
+%@ ex-table2 | simplify(3-(3*n+1)/(n+4) - 11/(n+4)) == 0 | =\frac{3n+12-3n-1}{n+4}=\frac{11}{n+4}.
+This is positive, so the terms stay below $3$, and it decreases toward $0$ as $n$ grows. For example, $\frac{11}{n+4}<0.01$ as soon as $n+4>1100$, that is $n\ge1097$.
+%@ ex-table3 | Q(11,1097+4) < Q(1,100) and Q(11,1096+4) == Q(1,100) | that is $n\ge1097$
+
+\medskip \emph{Conclusion.} We estimate that the limit is $3$. This is evidence, not proof; Section~10.2 shows how to prove it with limit laws.
+
+\begin{center}
+\begin{tikzpicture}[x=0.42cm,y=1.05cm]
+  \draw[->] (0,0) -- (21.5,0) node[right] {$n$};
+  \draw[->] (0,0) -- (0,3.5) node[above] {$a_n$};
+  \draw[dashed,gray] (0,3) -- (21,3) node[right] {$y=3$};
+  \foreach \n in {5,10,...,20} \node[below,font=\scriptsize] at (\n,0) {$\n$};
+  \foreach \v in {1,2,3} \node[left,font=\scriptsize] at (0,\v) {$\v$};
+  \foreach \n in {1,...,20} {
+    \fill[blue!70!black] (\n,{(3*\n+1)/(\n+4)}) circle (1.7pt);
+%@ g-table | all((3*i+1)/Q(i+4) < 3 for i in range(1,21)) and (3*1+1)/Q(1+4) == Q(4,5) | (\n,{(3*\n+1)/(\n+4)}) circle (1.7pt);
+  }
+  \fill[red!70!black] (10,2.2143) circle (2.6pt) node[below right,font=\scriptsize] {$n=10$, $a_n\approx2.2143$};
+%@ g-table10 | abs(float(Q(31,14))-2.2143)<1e-4 and Q(3*10+1,10+4) == Q(31,14) | \fill[red!70!black] (10,2.2143) circle (2.6pt) node[below right,font=\scriptsize] {$n=10$, $a_n\approx2.2143$};
+\end{tikzpicture}
+\end{center}
 \end{exmp}
 
 \begin{exmp}{A famous limit}{e}
 Estimate $\lim_{n\to\infty}\left(1+\dfrac1n\right)^n$.
 
-\textbf{Solution.} The base tends to $1$ and the exponent tends to infinity, so it is not clear what happens. Tabulate: $a_1=2$, $a_{10}\approx2.5937$, $a_{100}\approx2.7048$, $a_{1000}\approx2.7169$, $a_{10^6}\approx2.71828$.
-%@ ex-e | abs((1+1/10)**10-2.5937)<1e-4 and abs((1+1/100)**100-2.7048)<1e-4 and abs((1+1/1000)**1000-2.7169)<1e-4 and abs((1+1/10**6)**(10**6)-2.71828)<1e-5 | a_{10^6}\approx2.71828
-The terms increase and appear to level off near $2.718\ldots$, the number $e$. The limit is indeed $e$; proving that needs more than a table (a bounded, increasing sequence converges, by the Monotone Convergence Theorem~\ref{app-thm:mct} of the appendix, but identifying the limit as $e$ comes with the calculus of logarithms). Notice what the table does \emph{not} tell us: neither factor alone, $1+\frac1n\to1$ or exponent $\to\infty$, gives the answer. The two effects compete and the compromise is $e$.
+\textbf{Solution.} \emph{Step 1: why it is not obvious.} The base $1+\frac1n$ tends to $1$ and the exponent $n$ tends to infinity. Powers of numbers slightly above $1$ grow when the exponent is large, while powers of $1$ are always $1$; the two effects pull in different directions, so we cannot decide the outcome by looking at either factor alone.
+
+\medskip \emph{Step 2: tabulate.} Substituting $n=1,10,100,1000,10^6$ and evaluating with a calculator:
+\begin{align*}
+a_1&=(1+1)^1=2, & a_{10}&=(1.1)^{10}\approx2.5937, & a_{100}&=(1.01)^{100}\approx2.7048,\\
+a_{1000}&=(1.001)^{1000}\approx2.7169, & a_{10^6}&=(1.000001)^{10^6}\approx2.71828 .
+\end{align*}
+%@ ex-e | abs((1+1/10)**10-2.5937)<1e-4 and abs((1+1/100)**100-2.7048)<1e-4 and abs((1+1/1000)**1000-2.7169)<1e-4 and abs((1+1/10**6)**(10**6)-2.71828)<1e-5 | a_{10^6}&=(1.000001)^{10^6}\approx2.71828
+
+\medskip \emph{Conclusion.} The terms increase and appear to level off near $2.718\ldots$, the number $e$. The limit is indeed $e$; proving that needs more than a table (a bounded, increasing sequence converges, by the Monotone Convergence Theorem~\ref{app-thm:mct} of the appendix, but identifying the limit as $e$ comes with the calculus of logarithms). Notice what the table does \emph{not} tell us: neither factor alone, $1+\frac1n\to1$ or exponent $\to\infty$, gives the answer. The two effects compete and the compromise is $e$. The graph below (whose vertical axis starts at $1.8$) shows the first twenty terms increasing and staying below the level $e\approx2.71828$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.42cm,y=4cm]
+  \draw[->] (0,0) -- (21.5,0) node[right] {$n$};
+  \draw[->] (0,0) -- (0,1.05) node[above] {$a_n$};
+  \draw[dashed,gray] (0,0.91828) -- (21,0.91828) node[right] {$y=e$};
+  \foreach \n in {5,10,...,20} \node[below,font=\scriptsize] at (\n,0) {$\n$};
+  \node[left,font=\scriptsize] at (0,0.2) {$2.0$};
+  \node[left,font=\scriptsize] at (0,0.7) {$2.5$};
+  \foreach \n in {1,...,20} {
+    \fill[blue!70!black] (\n,{(1+1/\n)^\n-1.8}) circle (1.7pt);
+%@ g-e | all((1+Q(1,i))**i < (1+Q(1,i+1))**(i+1) for i in range(1,20)) and all((1+Q(1,i))**i < E for i in range(1,21)) and abs(float(E)-2.71828)<1e-5 | (\n,{(1+1/\n)^\n-1.8}) circle (1.7pt);
+  }
+  \fill[red!70!black] (10,0.7937) circle (2.6pt) node[below right,font=\scriptsize] {$n=10$, $a_n\approx2.5937$};
+%@ g-e10 | abs(float((1+Q(1,10))**10)-1.8-0.7937)<1e-4 and (1+Q(1,10))**10 == Q(11,10)**10 | \fill[red!70!black] (10,0.7937) circle (2.6pt) node[below right,font=\scriptsize] {$n=10$, $a_n\approx2.5937$};
+\end{tikzpicture}
+\end{center}
 \end{exmp}
 
 \begin{warn}[A table is not a proof]
@@ -178,11 +339,16 @@ This is exactly how the guiding question gets answered: ``what is an infinite su
 Let $S_n=a_1+\cdots+a_n$ be the partial sums of the series $\sum a_k$. Then $a_1=S_1$ and $a_n=S_n-S_{n-1}$ for $n\ge2$. If every $a_k>0$, then $S_1<S_2<S_3<\cdots$, that is, the partial sums are increasing.
 \end{thm}
 \begin{proof}
-$S_1=a_1$ by definition. For $n\ge2$,
+
+\medskip \emph{The first term.} By Definition~\ref{def:series} with $n=1$, $S_1=\sum_{k=1}^1a_k=a_1$.
+
+\medskip \emph{The later terms.} Let $n\ge2$. Then $n-1\ge1$, so $S_{n-1}$ is defined, and separating the last term of $S_n$ from the others gives $S_n=S_{n-1}+a_n$. Subtracting $S_{n-1}$ from both sides gives $S_n-S_{n-1}=a_n$; written out,
 \[
-S_n-S_{n-1}=(a_1+\cdots+a_{n-1}+a_n)-(a_1+\cdots+a_{n-1})=a_n .
+S_n-S_{n-1}=(a_1+\cdots+a_{n-1}+a_n)-(a_1+\cdots+a_{n-1})=a_n ,
 \]
-If all $a_k>0$, then $S_n-S_{n-1}=a_n>0$, so $S_n>S_{n-1}$ for every $n\ge2$.
+because the terms $a_1,\dots,a_{n-1}$ occur in both brackets and cancel.
+
+\medskip \emph{Positive terms.} Suppose $a_k>0$ for every $k$. For each $n\ge2$ the formula just proved gives $S_n-S_{n-1}=a_n>0$, that is, $S_{n-1}<S_n$. As this holds for every $n\ge2$, we obtain $S_1<S_2<S_3<\cdots$.
 \end{proof}
 
 \begin{thm}{Finite geometric sum}{geosum}
@@ -192,59 +358,147 @@ For every real number $r\ne1$ and every integer $n\ge1$,
 \]
 \end{thm}
 \begin{proof}
-Let $G=1+r+\cdots+r^{n-1}$. Multiply by $1-r$ and let the terms cancel in pairs:
+Let $G=1+r+r^2+\cdots+r^{n-1}=\sum_{j=0}^{n-1}r^j$. Multiply by $1-r$, distributing over the sum:
 \[
-(1-r)G=(1+r+\cdots+r^{n-1})-(r+r^2+\cdots+r^{n})=1-r^n ,
+(1-r)G=\sum_{j=0}^{n-1}r^j-r\sum_{j=0}^{n-1}r^j=\sum_{j=0}^{n-1}r^j-\sum_{j=0}^{n-1}r^{j+1}=\sum_{j=0}^{n-1}r^j-\sum_{j=1}^{n}r^{j},
 \]
-because every power $r^1,\dots,r^{n-1}$ appears once with each sign. Since $r\ne1$ we may divide by $1-r$.
+where the last step re-indexes the second sum (put $j+1$ in place of $j$). Now separate the term $j=0$ from the first sum and the term $j=n$ from the second:
+\[
+(1-r)G=\Big(1+\sum_{j=1}^{n-1}r^j\Big)-\Big(\sum_{j=1}^{n-1}r^j+r^n\Big)=1-r^n ,
+\]
+because the common sum $\sum_{j=1}^{n-1}r^j$ appears once with each sign (it is empty, and equal to $0$, when $n=1$). Since $r\ne1$ we may divide both sides by $1-r\ne0$, which gives $G=\dfrac{1-r^n}{1-r}$.
+%@ pf-geosum | expand((1-r)*(1+r+r**2+r**3+r**4)-(1-r**5)) == 0 | (1-r)G=\Big(1+\sum_{j=1}^{n-1}r^j\Big)-\Big(\sum_{j=1}^{n-1}r^j+r^n\Big)=1-r^n ,
 \end{proof}
 
-Consequently the partial sums of the geometric series $\sum_{k=1}^n a r^{k-1}$ are $S_n=a\,\dfrac{1-r^n}{1-r}$ when $r\ne1$.
+Consequently the partial sums of the geometric series $\sum_{k=1}^n a r^{k-1}$ are $S_n=a\,\dfrac{1-r^n}{1-r}$ when $r\ne1$: factor the constant $a$ out of the sum, $S_n=a\,(1+r+\cdots+r^{n-1})$, and apply Theorem~\ref{thm:geosum}.
 
 \begin{exmp}{Zeno's series}{zeno}
 Find the partial sums of $\frac12+\frac14+\frac18+\cdots=\sum_{k=1}^\infty\left(\frac12\right)^k$ and decide what the series adds up to.
 
-\textbf{Solution.} The first partial sums are $S_1=\frac12$, $S_2=\frac34$, $S_3=\frac78$: each time we fill half of the remaining gap to $1$. This suggests $S_n=1-\frac1{2^n}$. To prove it, use the finite geometric sum with first term $a=\frac12$ and ratio $r=\frac12$:
+\textbf{Solution.} \emph{Step 1: compute the first partial sums.} Using $S_n=S_{n-1}+a_n$ (Theorem~\ref{thm:partial}):
 \[
-S_n=\frac12\cdot\frac{1-(1/2)^n}{1-1/2}=1-\frac1{2^n}.
+S_1=\frac12,\qquad S_2=\frac12+\frac14=\frac34,\qquad S_3=\frac34+\frac18=\frac78 .
 \]
-%@ ex-zeno | simplify(Q(1,2)*(1-Q(1,2)**n)/(1-Q(1,2)) - (1 - 1/2**n)) == 0 | S_n=\frac12\cdot\frac{1-(1/2)^n}{1-1/2}=1-\frac1{2^n}.
-As $n\to\infty$, $\frac1{2^n}\to0$, so $S_n\to1$ and the series converges to $1$, in agreement with Zeno's room.
+Each time we fill half of the remaining gap to $1$. This suggests $S_n=1-\frac1{2^n}$, but three cases are only a conjecture.
+
+\medskip \emph{Step 2: prove the formula.} Write $\left(\frac12\right)^k=\frac12\left(\frac12\right)^{k-1}$, so the series is geometric with first term $a=\frac12$ and ratio $r=\frac12\ne1$. By the finite geometric sum (Theorem~\ref{thm:geosum}),
+\[
+S_n=\frac12\cdot\frac{1-(1/2)^n}{1-1/2}=\frac12\cdot2\left(1-\frac1{2^n}\right)=1-\frac1{2^n}.
+\]
+%@ ex-zeno | simplify(Q(1,2)*(1-Q(1,2)**n)/(1-Q(1,2)) - (1 - 1/2**n)) == 0 | S_n=\frac12\cdot\frac{1-(1/2)^n}{1-1/2}=\frac12\cdot2\left(1-\frac1{2^n}\right)=1-\frac1{2^n}.
+
+\medskip \emph{Step 3: take the limit.} As $n\to\infty$, $2^n$ grows without bound, so $\frac1{2^n}\to0$ and $S_n=1-\frac1{2^n}\to1$.
+
+\medskip \emph{Conclusion.} The series converges and its sum is $1$, in agreement with Zeno's room. Every partial sum is less than $1$ (the gap is $1-S_n=2^{-n}>0$), yet the partial sums get and stay as close to $1$ as we like.
+
+\begin{center}
+\begin{tikzpicture}[x=10cm]
+  \draw[->] (-0.03,0) -- (1.08,0);
+  \foreach \i/\c in {1/blue,2/red,3/blue,4/red,5/blue} {
+    \draw[ultra thick,\c!50] ({1-1/2^(\i-1)},0) -- ({1-1/2^\i},0);
+  }
+  \node[above,font=\scriptsize] at (0.25,0.04) {$\frac12$};
+  \node[above,font=\scriptsize] at (0.625,0.04) {$\frac14$};
+  \node[above,font=\scriptsize] at (0.8125,0.04) {$\frac18$};
+  \fill (0,0) circle (1.8pt) node[below] {$0$};
+  \fill (1,0) circle (1.8pt) node[below] {$1$};
+  \foreach \i/\p in {1/below,2/below,3/below,4/below,5/above} {
+    \fill ({1-1/2^\i},0) circle (1.8pt);
+%@ g-zeno | [1-Q(1,2**i) for i in range(1,6)] == [Q(1,2),Q(3,4),Q(7,8),Q(15,16),Q(31,32)] | \fill ({1-1/2^\i},0) circle (1.8pt);
+  }
+  \node[below,font=\scriptsize] at (0.5,-0.02) {$S_1$};
+  \node[below,font=\scriptsize] at (0.75,-0.02) {$S_2$};
+  \node[below,font=\scriptsize] at (0.875,-0.02) {$S_3$};
+  \node[above,font=\scriptsize] at (0.96875,0.03) {$S_5$};
+  \node[below,font=\scriptsize] at (0.9375,-0.02) {$S_4$};
+\end{tikzpicture}
+\end{center}
+The pieces added at each step have lengths $\frac12,\frac14,\frac18,\dots$; the partial sums $S_1,\dots,S_5$ close in on $1$.
 \end{exmp}
 
 \begin{exmp}{A telescoping series}{tele}
 Find a formula for $S_n=\sum_{k=1}^{n}\dfrac1{k(k+1)}$ and the sum of the series.
 
-\textbf{Solution.} The key is the partial fraction identity $\dfrac1{k(k+1)}=\dfrac1k-\dfrac1{k+1}$, which holds because $\dfrac1k-\dfrac1{k+1}=\dfrac{(k+1)-k}{k(k+1)}$. Then the sum collapses:
+\textbf{Solution.} \emph{Step 1: split each term.} We claim that $\dfrac1{k(k+1)}=\dfrac1k-\dfrac1{k+1}$ for every $k\ge1$. Indeed, putting the right side over the common denominator $k(k+1)$,
 \[
-S_n=\left(1-\frac12\right)+\left(\frac12-\frac13\right)+\cdots+\left(\frac1n-\frac1{n+1}\right)=1-\frac1{n+1}=\frac n{n+1}.
+\frac1k-\frac1{k+1}=\frac{(k+1)-k}{k(k+1)}=\frac1{k(k+1)} .
 \]
-%@ ex-tele1 | simplify(1/(k*(k+1)) - (1/k - 1/(k+1))) == 0 | \dfrac1{k(k+1)}=\dfrac1k-\dfrac1{k+1}
-%@ ex-tele2 | simplify(summation(1/(k*(k+1)), (k, 1, n)) - n/(n+1)) == 0 | =1-\frac1{n+1}=\frac n{n+1}.
-Every term except the first and the last cancels with a neighbour. Since $\frac n{n+1}=1-\frac1{n+1}\to1$, the series converges to $1$.
+%@ ex-tele1 | simplify(1/(k*(k+1)) - (1/k - 1/(k+1))) == 0 | \frac1k-\frac1{k+1}=\frac{(k+1)-k}{k(k+1)}=\frac1{k(k+1)}
+
+\medskip \emph{Step 2: write out the partial sum.} Substituting the identity of Step 1 into $S_n$ and writing the first and the last brackets explicitly,
+\[
+S_n=\left(1-\frac12\right)+\left(\frac12-\frac13\right)+\left(\frac13-\frac14\right)+\cdots+\left(\frac1n-\frac1{n+1}\right).
+\]
+
+\medskip \emph{Step 3: cancel.} The negative part $-\frac1{k+1}$ of the $k$th bracket cancels with the positive part $+\frac1{k+1}$ of the next bracket, for $k=1,\dots,n-1$. Equivalently, $\sum_{k=1}^n\frac1{k+1}=\sum_{k=2}^{n+1}\frac1k$ shares the terms $\frac12,\dots,\frac1n$ with $\sum_{k=1}^n\frac1k$. Only $\frac11$ from the first bracket and $-\frac1{n+1}$ from the last survive:
+\[
+S_n=1-\frac1{n+1}=\frac n{n+1}.
+\]
+%@ ex-tele2 | simplify(summation(1/(k*(k+1)), (k, 1, n)) - n/(n+1)) == 0 | S_n=1-\frac1{n+1}=\frac n{n+1}.
+
+\medskip \emph{Check} with $n=3$: $\frac1{1\cdot2}+\frac1{2\cdot3}+\frac1{3\cdot4}=\frac12+\frac16+\frac1{12}=\frac{6+2+1}{12}=\frac34=\frac3{3+1}$.
+%@ ex-tele3 | Q(1,2)+Q(1,6)+Q(1,12) == Q(3,4) and Q(3,3+1) == Q(3,4) | =\frac{6+2+1}{12}=\frac34=\frac3{3+1}
+
+\medskip \emph{Step 4: take the limit.} Since $\frac n{n+1}=1-\frac1{n+1}$ and $\frac1{n+1}\to0$, we get $S_n\to1$.
+
+\medskip \emph{Conclusion.} The series converges, and $\sum_{k=1}^\infty\frac1{k(k+1)}=1$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.55cm,y=3.6cm]
+  \draw[->] (0,0) -- (16.4,0) node[right] {$n$};
+  \draw[->] (0,0) -- (0,1.2) node[above] {$S_n$};
+  \draw[dashed,gray] (0,1) -- (16,1) node[right] {$y=1$};
+  \foreach \n in {5,10,15} \node[below,font=\scriptsize] at (\n,0) {$\n$};
+  \node[left,font=\scriptsize] at (0,0.5) {$\frac12$};
+  \node[left,font=\scriptsize] at (0,1) {$1$};
+  \foreach \n in {1,...,15} {
+    \fill[blue!70!black] (\n,{\n/(\n+1)}) circle (1.7pt);
+%@ g-tele | all(Q(i,i+1) < 1 for i in range(1,16)) and 1-Q(1,3+1) == Q(3,4) | (\n,{\n/(\n+1)}) circle (1.7pt);
+  }
+  \node[below right,font=\scriptsize] at (1,0.5) {$S_1=\frac12$};
+  \node[below right,font=\scriptsize] at (3,0.75) {$S_3=\frac34$};
+\end{tikzpicture}
+\end{center}
 \end{exmp}
 
 \begin{exmp}{A repeating decimal as a series}{decimal}
 Write $0.333\ldots$ as a series and find its sum.
 
-\textbf{Solution.} $0.333\ldots=\frac3{10}+\frac3{100}+\frac3{1000}+\cdots$, a geometric series with $a=\frac3{10}$ and $r=\frac1{10}$. By the finite geometric sum,
+\textbf{Solution.} \emph{Step 1: write the decimal as a sum.} By the meaning of decimal notation, $0.333\ldots=\frac3{10}+\frac3{100}+\frac3{1000}+\cdots=\sum_{k=1}^\infty\frac3{10^k}$. Each term is one tenth of the term before it, so this is a geometric series with first term $a=\frac3{10}$ and ratio $r=\frac1{10}\ne1$.
+
+\medskip \emph{Step 2: partial sums.} By the finite geometric sum (Theorem~\ref{thm:geosum}),
 \[
-S_n=\frac3{10}\cdot\frac{1-10^{-n}}{1-\frac1{10}}=\frac{1-10^{-n}}{3}.
+S_n=\frac3{10}\cdot\frac{1-10^{-n}}{1-\frac1{10}}=\frac3{10}\cdot\frac{10}{9}\left(1-10^{-n}\right)=\frac{1-10^{-n}}{3}.
 \]
-%@ ex-dec | simplify(Q(3,10)*(1-Q(1,10)**n)/(1-Q(1,10)) - (1-Q(1,10)**n)/3) == 0 | S_n=\frac3{10}\cdot\frac{1-10^{-n}}{1-\frac1{10}}=\frac{1-10^{-n}}{3}.
-Since $10^{-n}\to0$, $S_n\to\frac13$. So ``$0.333\ldots=\frac13$'' is a true statement about the limit of the partial sums $0.3,\ 0.33,\ 0.333,\dots$
+%@ ex-dec | simplify(Q(3,10)*(1-Q(1,10)**n)/(1-Q(1,10)) - (1-Q(1,10)**n)/3) == 0 | S_n=\frac3{10}\cdot\frac{1-10^{-n}}{1-\frac1{10}}=\frac3{10}\cdot\frac{10}{9}\left(1-10^{-n}\right)=\frac{1-10^{-n}}{3}.
+
+\medskip \emph{Check:} $S_1=\frac{1-1/10}{3}=\frac{9}{30}=\frac3{10}=0.3$ and $S_2=\frac{1-1/100}{3}=\frac{99}{300}=\frac{33}{100}=0.33$.
+%@ ex-dec2 | (1-Q(1,10))/3 == Q(3,10) and (1-Q(1,100))/3 == Q(33,100) | \frac{99}{300}=\frac{33}{100}=0.33
+
+\medskip \emph{Step 3: limit.} Since $10^{-n}\to0$, $S_n\to\frac13$. So ``$0.333\ldots=\frac13$'' is a true statement about the limit of the partial sums $0.3,\ 0.33,\ 0.333,\dots$
 \end{exmp}
 
 \begin{exmp}{From partial sums back to terms}{backsum}
 A series has partial sums $S_n=2n^2+n$. Find its terms $a_n$ and decide whether the series converges.
 
-\textbf{Solution.} By Theorem~\ref{thm:partial}, $a_1=S_1=3$ and, for $n\ge2$,
+\textbf{Solution.} \emph{Step 1: the first term.} By Theorem~\ref{thm:partial}, $a_1=S_1=2(1)^2+1=3$.
+
+\medskip \emph{Step 2: the later terms.} By Theorem~\ref{thm:partial}, for $n\ge2$ we have $a_n=S_n-S_{n-1}$. First compute $S_{n-1}$ by replacing $n$ with $n-1$ in the formula for $S_n$ and expanding:
 \[
-a_n=S_n-S_{n-1}=(2n^2+n)-\big(2(n-1)^2+(n-1)\big)=4n-1 .
+S_{n-1}=2(n-1)^2+(n-1)=2n^2-4n+2+n-1=2n^2-3n+1 .
 \]
-%@ ex-back1 | expand((2*n**2+n) - (2*(n-1)**2+(n-1)) - (4*n-1)) == 0 | =(2n^2+n)-\big(2(n-1)^2+(n-1)\big)=4n-1
-The formula $4n-1$ also gives $a_1=3$, so it works for every $n\ge1$: the series is $3+7+11+15+\cdots$. The partial sums $2n^2+n$ grow without bound, so the series diverges. Check: $3+7+11=21=S_3=2(9)+3$.
-%@ ex-back2 | 3+7+11 == 2*3**2+3 | $3+7+11=21=S_3=2(9)+3$
+Then
+\begin{align*}
+a_n&=S_n-S_{n-1}=(2n^2+n)-\big(2(n-1)^2+(n-1)\big)\\
+&=(2n^2+n)-(2n^2-3n+1)\\
+&=4n-1 .
+\end{align*}
+%@ ex-back1 | expand((2*n**2+n) - (2*(n-1)**2+(n-1)) - (4*n-1)) == 0 | &=4n-1 .
+
+\medskip \emph{Step 3: does the formula also cover $n=1$?} Putting $n=1$ in $4n-1$ gives $3=a_1$, so the formula $a_n=4n-1$ is valid for every $n\ge1$: the series is $3+7+11+15+\cdots$.
+
+\medskip \emph{Step 4: convergence.} The partial sums $S_n=2n^2+n>n$ grow without bound, so they have no finite limit and the series diverges. \emph{Check:} $3+7+11=21$ and $S_3=2(9)+3=21$.
+%@ ex-back2 | 3+7+11 == 2*3**2+3 | $3+7+11=21$ and $S_3=2(9)+3=21$
 \end{exmp}
 
 \begin{kc}{Partial sums}{psums}
@@ -278,21 +532,37 @@ Everything in the rest of the chapter grows out of these two ideas. Section 10.2
 \begin{exmp}{Terms and a target value}{b1}
 For $a_n=n^2-3n$, list $a_1,\dots,a_5$ and find the $n$ for which $a_n=130$.
 
-\textbf{Solution.} Substituting, $a_1=-2$, $a_2=-2$, $a_3=0$, $a_4=4$, $a_5=10$; the sequence dips below zero at the start because $3n$ beats $n^2$ for $n=1,2$.
-%@ bank-1a | [i**2-3*i for i in range(1,6)] == [-2,-2,0,4,10] | a_1=-2$, $a_2=-2$, $a_3=0$, $a_4=4$, $a_5=10$
-To solve $n^2-3n=130$, move everything to one side: $n^2-3n-130=0$, which factors as $(n-13)(n+10)=0$. The root $n=-10$ is not a positive integer, so it is rejected, and $n=13$. Check: $13^2-39=169-39=130$.
-%@ bank-1b | solve(Symbol('y')**2-3*Symbol('y')-130) == [-10, 13] and 13**2-3*13 == 130 | Check: $13^2-39=169-39=130$
+\textbf{Solution.} \emph{Part 1: the terms.} Substitute $n=1,\dots,5$ into $n^2-3n$:
+\begin{align*}
+a_1&=1-3=-2, & a_2&=4-6=-2, & a_3&=9-9=0, & a_4&=16-12=4, & a_5&=25-15=10 .
+\end{align*}
+%@ bank-1a | [i**2-3*i for i in range(1,6)] == [-2,-2,0,4,10] | a_4&=16-12=4, & a_5&=25-15=10
+The sequence dips below zero at the start because $3n$ beats $n^2$ for $n=1,2$.
+
+\medskip \emph{Part 2: the target.} The condition is $n^2-3n=130$. Move everything to one side, $n^2-3n-130=0$, and factor: we need two numbers with product $-130$ and sum $-3$, namely $-13$ and $10$, so
+\[
+(n-13)(n+10)=n^2+10n-13n-130=n^2-3n-130=0 .
+\]
+By the zero-product property, $n=13$ or $n=-10$. The root $n=-10$ is not a positive integer, so it is not an index of the sequence and is rejected. Hence $n=13$. \emph{Check:} $13^2-3(13)=169-39=130$.
+%@ bank-1b | solve(Symbol('y')**2-3*Symbol('y')-130) == [-10, 13] and expand((n-13)*(n+10)-(n**2-3*n-130)) == 0 and 13**2-3*13 == 130 | Check:} $13^2-3(13)=169-39=130$
 \end{exmp}
 
 \begin{exmp}{Alternating signs and factorials}{b2}
 List the first four terms of $a_n=\dfrac{(-1)^n2^n}{n!}$ and say what happens to the size of the terms.
 
-\textbf{Solution.} The factor $(-1)^n$ gives the sign: negative for odd $n$, positive for even $n$. The size is $2^n/n!$. So
+\textbf{Solution.} \emph{Part 1: the terms.} The factor $(-1)^n$ gives the sign: negative for odd $n$, positive for even $n$. The size is $2^n/n!$. Recall that $n!=n(n-1)\cdots1$. So
+\begin{align*}
+a_1&=\frac{(-1)^12^1}{1!}=-\frac21=-2, & a_2&=\frac{(+1)\,2^2}{2!}=\frac42=2,\\
+a_3&=\frac{(-1)\,2^3}{3!}=-\frac86=-\frac43, & a_4&=\frac{(+1)\,2^4}{4!}=\frac{16}{24}=\frac23 .
+\end{align*}
+%@ bank-2a | [Q((-1)**i*2**i, factorial(i)) for i in range(1,5)] == [-2,2,-Q(4,3),Q(2,3)] | a_3&=\frac{(-1)\,2^3}{3!}=-\frac86=-\frac43, & a_4&=\frac{(+1)\,2^4}{4!}=\frac{16}{24}=\frac23
+
+\medskip \emph{Part 2: the size.} Compare the sizes of consecutive terms. Using $(n+1)!=(n+1)\,n!$,
 \[
-a_1=-\frac21=-2,\quad a_2=\frac42=2,\quad a_3=-\frac86=-\frac43,\quad a_4=\frac{16}{24}=\frac23 .
+\frac{|a_{n+1}|}{|a_n|}=\frac{2^{n+1}/(n+1)!}{2^n/n!}=\frac{2^{n+1}}{2^n}\cdot\frac{n!}{(n+1)!}=\frac2{n+1}.
 \]
-%@ bank-2a | [Q((-1)**i*2**i, factorial(i)) for i in range(1,5)] == [-2,2,-Q(4,3),Q(2,3)] | a_4=\frac{16}{24}=\frac23
-The size at first grows (from $2$ to $2$) and then shrinks, because each step multiplies the size by $\frac2{n+1}$: the ratio $\frac{2^{n+1}/(n+1)!}{2^n/n!}=\frac{2}{n+1}$ is less than $1$ once $n\ge2$. For example $\frac{2^6}{6!}=\frac{64}{720}=\frac4{45}$. The factorial eventually beats any power.
+%@ bank-2c | simplify(gammasimp((2**(n+1)/factorial(n+1))/(2**n/factorial(n))) - 2/(n+1)) == 0 | \frac{|a_{n+1}|}{|a_n|}=\frac{2^{n+1}/(n+1)!}{2^n/n!}=\frac{2^{n+1}}{2^n}\cdot\frac{n!}{(n+1)!}=\frac2{n+1}.
+This ratio equals $1$ for $n=1$ (so the size stays at $2$ from $a_1$ to $a_2$) and is less than $1$ once $\frac2{n+1}<1$, that is $n\ge2$. So the size at first grows (from $2$ to $2$) and then shrinks: each step multiplies the size by $\frac2{n+1}$. For example $\frac{2^6}{6!}=\frac{64}{720}=\frac4{45}$. \emph{Conclusion:} the factorial eventually beats any power.
 %@ bank-2b | Q(2**6, factorial(6)) == Q(4,45) | \frac{2^6}{6!}=\frac{64}{720}=\frac4{45}
 \end{exmp}
 
@@ -301,18 +571,59 @@ The size at first grows (from $2$ to $2$) and then shrinks, because each step mu
 \begin{exmp}{A recurrence with a surprise}{b3}
 Let $a_1=1$ and $a_{n+1}=\dfrac{a_n}{1+a_n}$. Find $a_2,a_3,a_4$ and guess a formula.
 
-\textbf{Solution.} $a_2=\dfrac{1}{1+1}=\dfrac12$. Then $a_3=\dfrac{1/2}{1+1/2}=\dfrac{1/2}{3/2}=\dfrac13$ and $a_4=\dfrac{1/3}{4/3}=\dfrac14$.
-%@ bank-3 | [Q(1,2), Q(1,2)/(1+Q(1,2)), Q(1,3)/(1+Q(1,3))] == [Q(1,2), Q(1,3), Q(1,4)] | $a_3=\dfrac{1/2}{1+1/2}=\dfrac{1/2}{3/2}=\dfrac13$ and $a_4=\dfrac{1/3}{4/3}=\dfrac14$.
-The pattern suggests $a_n=\dfrac1n$. This is only a guess from four terms (compare Pause and think~\ref{think:pattern}); we can prove it by induction: if $a_n=\frac1n$ then $a_{n+1}=\dfrac{1/n}{1+1/n}=\dfrac{1}{n+1}$. The guess is therefore correct.
+\textbf{Solution.} \emph{Part 1: compute.} Substitute the previous term into the rule. To divide by a fraction, multiply by its reciprocal.
+\begin{align*}
+a_2&=\frac{a_1}{1+a_1}=\frac{1}{1+1}=\frac12,\\
+a_3&=\frac{a_2}{1+a_2}=\frac{1/2}{1+1/2}=\frac{1/2}{3/2}=\frac12\cdot\frac23=\frac13,\\
+a_4&=\frac{a_3}{1+a_3}=\frac{1/3}{1+1/3}=\frac{1/3}{4/3}=\frac13\cdot\frac34=\frac14 .
+\end{align*}
+%@ bank-3 | [Q(1,2), Q(1,2)/(1+Q(1,2)), Q(1,3)/(1+Q(1,3))] == [Q(1,2), Q(1,3), Q(1,4)] | a_4&=\frac{a_3}{1+a_3}=\frac{1/3}{1+1/3}=\frac{1/3}{4/3}=\frac13\cdot\frac34=\frac14 .
+
+\medskip \emph{Part 2: guess and prove.} The pattern suggests $a_n=\dfrac1n$. This is only a guess from four terms (compare Pause and think~\ref{think:pattern}); we can prove it by induction. \emph{Base case:} $a_1=1=\frac11$. \emph{Inductive step:} if $a_n=\frac1n$ then, by the recurrence,
+\[
+a_{n+1}=\frac{a_n}{1+a_n}=\frac{1/n}{1+1/n}=\frac{1/n}{(n+1)/n}=\frac1n\cdot\frac n{n+1}=\frac1{n+1}.
+\]
+The guess is therefore correct.
 \end{exmp}
 
 \begin{exmp}{Repeated square roots}{b4}
 Let $a_1=1$ and $a_{n+1}=\sqrt{6+a_n}$. Compute $a_2,a_3,a_4,a_5$ to four decimals and guess the limit.
 
-\textbf{Solution.} Use a calculator at each step: $a_2=\sqrt7\approx2.6458$, $a_3=\sqrt{6+2.6458}\approx2.9404$, $a_4\approx2.9900$, $a_5\approx2.9983$.
-%@ bank-4 | abs(7**.5-2.6458)<1e-4 and abs((6+7**.5)**.5-2.9404)<1e-4 and abs((6+(6+7**.5)**.5)**.5-2.9901)<1e-4 | a_4\approx2.9900$, $a_5\approx2.9983$
-The terms increase and approach $3$. A reason for the guess: if $a_n\to L$ then also $a_{n+1}\to L$, so $L=\sqrt{6+L}$; squaring, $L^2-L-6=0$, that is $(L-3)(L+2)=0$. Since all terms are positive, $L=3$. (This argument assumes the limit exists; Section~10.2 shows when that is justified.)
-%@ bank-4b | expand((Symbol('L')-3)*(Symbol('L')+2)) == Symbol('L')**2 - Symbol('L') - 6 | $L^2-L-6=0$, that is $(L-3)(L+2)=0$
+\textbf{Solution.} \emph{Part 1: compute.} Use a calculator at each step, keeping extra digits internally and rounding the displayed value to four decimals:
+\begin{align*}
+a_2&=\sqrt{6+1}=\sqrt7\approx2.6458, & a_3&=\sqrt{6+2.6458}=\sqrt{8.6458}\approx2.9404,\\
+a_4&=\sqrt{6+2.9404}=\sqrt{8.9404}\approx2.9900, & a_5&=\sqrt{6+2.9900}=\sqrt{8.9900}\approx2.9983 .
+\end{align*}
+%@ bank-4 | abs(7**.5-2.6458)<1e-4 and abs((6+7**.5)**.5-2.9404)<1e-4 and abs((6+(6+7**.5)**.5)**.5-2.9901)<1e-4 and abs((6+(6+(6+7**.5)**.5)**.5)**.5-2.9983)<1e-4 | a_4&=\sqrt{6+2.9404}=\sqrt{8.9404}\approx2.9900, & a_5&=\sqrt{6+2.9900}=\sqrt{8.9900}\approx2.9983
+The terms increase and approach $3$.
+
+\medskip \emph{Part 2: a reason for the guess.} Suppose $a_n\to L$. Then also $a_{n+1}\to L$ (the same terms, shifted by one place), and the square root is continuous (Calculus~I), so letting $n\to\infty$ in $a_{n+1}=\sqrt{6+a_n}$ gives $L=\sqrt{6+L}$. Square both sides, $L^2=6+L$, so $L^2-L-6=0$, that is,
+\[
+(L-3)(L+2)=L^2+2L-3L-6=L^2-L-6=0 ,
+\]
+so $L=3$ or $L=-2$. All terms are positive, so $L\ge0$; therefore $L=3$. Check: $\sqrt{6+3}=3$. (This argument assumes the limit exists; Section~10.2 shows when that is justified.)
+%@ bank-4b | expand((Symbol('L')-3)*(Symbol('L')+2)) == Symbol('L')**2 - Symbol('L') - 6 | =L^2+2L-3L-6=L^2-L-6=0
+The picture below shows the first terms as a ``staircase'' between the curve $y=\sqrt{6+x}$ and the line $y=x$; it climbs to their intersection point $(3,3)$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.9cm,y=1.9cm]
+  \draw[->] (0,0) -- (3.5,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,3.5) node[above] {$y$};
+  \draw[thick,blue!70!black,domain=0:3.4,samples=40,smooth,variable=\x] plot ({\x},{sqrt(6+\x)});
+  \draw[gray,domain=0:3.4,variable=\x] plot ({\x},{\x});
+  \node[blue!70!black,font=\scriptsize,above] at (1.2,2.75) {$y=\surd(6+x)$};
+  \node[gray,font=\scriptsize,above left] at (2,2) {$y=x$};
+  \draw[red!70!black] (1,1) -- (1,2.6458) -- (2.6458,2.6458) -- (2.6458,2.9404) -- (2.9404,2.9404) -- (2.9404,2.99) -- (2.99,2.99);
+%@ g-b4-path | abs(float(sqrt(7))-2.6458)<1e-4 and abs(float(sqrt(6+sqrt(7)))-2.9404)<1e-4 and abs(float(sqrt(6+sqrt(6+sqrt(7))))-2.99)<1e-4 | -- (2.6458,2.9404) -- (2.9404,2.9404) -- (2.9404,2.99) -- (2.99,2.99);
+  \fill (1,1) circle (0.03) node[below right,font=\scriptsize] {$a_1=1$};
+  \fill (2.6458,2.6458) circle (0.03) node[below right,font=\scriptsize] {$a_2$};
+%@ g-b4-a2 | abs(float(sqrt(7))-2.6458)<1e-4 and sqrt(6+1) == sqrt(7) | \fill (2.6458,2.6458) circle (0.03) node[below right,font=\scriptsize] {$a_2$};
+  \fill (2.9404,2.9404) circle (0.03) node[below right,font=\scriptsize] {$a_3$};
+%@ g-b4-a3 | abs(float(sqrt(6+sqrt(7)))-2.9404)<1e-4 and sqrt(6+sqrt(7)) > 0 | \fill (2.9404,2.9404) circle (0.03) node[below right,font=\scriptsize] {$a_3$};
+  \fill[red!70!black] (3,3) circle (0.045) node[above left,font=\scriptsize] {$(3,3)$};
+%@ g-b4-fix | sqrt(6+3) == 3 | \fill[red!70!black] (3,3) circle (0.045) node[above left,font=\scriptsize] {$(3,3)$};
+\end{tikzpicture}
+\end{center}
 \end{exmp}
 
 \subsection*{Group 3: Formulas from patterns}
@@ -320,15 +631,23 @@ The terms increase and approach $3$. A reason for the guess: if $a_n\to L$ then 
 \begin{exmp}{A quadratic pattern}{b5}
 Find a formula for $2,\ 5,\ 10,\ 17,\ 26,\dots$
 
-\textbf{Solution.} The differences are $3,5,7,9$, increasing by $2$ each time, so the pattern is quadratic with leading term $n^2$. Comparing with $1,4,9,16,25$, each term is exactly $1$ larger: $a_n=n^2+1$. Check: $a_5=26$.
-%@ bank-5 | [i**2+1 for i in range(1,6)] == [2,5,10,17,26] | a_n=n^2+1$. Check: $a_5=26$
+\textbf{Solution.} \emph{Step 1: differences.} The differences of consecutive terms are $5-2=3$, $10-5=5$, $17-10=7$, $26-17=9$. They are not constant, but their differences $5-3=7-5=9-7=2$ are constant. As in Example~\ref{ex:pattern}(d), constant second differences equal to $2$ indicate a quadratic $An^2+Bn+C$ with $2A=2$, that is, leading term $n^2$.
+
+\medskip \emph{Step 2: remove $n^2$.} Compare with $n^2=1,4,9,16,25$: each term of the list is exactly $1$ larger, $a_n-n^2=1$. Hence $a_n=n^2+1$. \emph{Check:} $a_1,\dots,a_5=2,5,10,17,26$, and in particular $a_5=25+1=26$.
+%@ bank-5 | [i**2+1 for i in range(1,6)] == [2,5,10,17,26] and [5-2,10-5,17-10,26-17] == [3,5,7,9] | $a_5=25+1=26$
 \end{exmp}
 
 \begin{exmp}{Powers in the denominator and a shift}{b6}
 Find formulas for (a) $\frac13,\ \frac29,\ \frac3{27},\ \frac4{81},\dots$ and (b) $\frac32,\ \frac54,\ \frac98,\ \frac{17}{16},\dots$
 
-\textbf{Solution.} (a) Numerators $1,2,3,4$ and denominators $3,9,27,81=3^n$: $a_n=\dfrac n{3^n}$. (b) The denominators are $2^n$; the numerators $3,5,9,17$ are $2^n+1$ (that is, $2+1,4+1,8+1,16+1$). So $b_n=\dfrac{2^n+1}{2^n}=1+\dfrac1{2^n}$, which also shows the terms decrease toward $1$.
-%@ bank-6 | [Q(i,3**i) for i in range(1,5)] == [Q(1,3),Q(2,9),Q(1,9),Q(4,81)] and [1+Q(1,2**i) for i in range(1,5)] == [Q(3,2),Q(5,4),Q(9,8),Q(17,16)] | b_n=\dfrac{2^n+1}{2^n}=1+\dfrac1{2^n}
+\textbf{Solution.} \emph{(a)} Treat numerators and denominators separately. The numerators are $1,2,3,4$, which equal $n$. The denominators are $3,9,27,81$, which are $3^1,3^2,3^3,3^4$, that is, $3^n$. Hence $a_n=\dfrac n{3^n}$. \emph{Check:} $n=3$ gives $\frac3{27}$ (which equals $\frac19$) and $n=4$ gives $\frac4{81}$.
+
+\medskip \emph{(b)} The denominators $2,4,8,16$ are $2^n$. The numerators are $3,5,9,17$; their differences $2,4,8$ are powers of $2$, which suggests comparing with $2^n=2,4,8,16$: each numerator is $1$ more, so it equals $2^n+1$. Therefore
+\[
+b_n=\frac{2^n+1}{2^n}=\frac{2^n}{2^n}+\frac1{2^n}=1+\frac1{2^n},
+\]
+which also shows that the terms decrease toward $1$ (as $n$ grows, $\frac1{2^n}$ decreases toward $0$).
+%@ bank-6 | [Q(i,3**i) for i in range(1,5)] == [Q(1,3),Q(2,9),Q(1,9),Q(4,81)] and [1+Q(1,2**i) for i in range(1,5)] == [Q(3,2),Q(5,4),Q(9,8),Q(17,16)] | =\frac{2^n}{2^n}+\frac1{2^n}=1+\frac1{2^n}
 \end{exmp}
 
 \subsection*{Group 4: Limits from tables and graphs}
@@ -336,15 +655,60 @@ Find formulas for (a) $\frac13,\ \frac29,\ \frac3{27},\ \frac4{81},\dots$ and (b
 \begin{exmp}{A convergent sequence from a table}{b7}
 Estimate $\lim_{n\to\infty}\dfrac{5n}{2n+3}$.
 
-\textbf{Solution.} $a_{10}=\frac{50}{23}\approx2.1739$, $a_{100}=\frac{500}{203}\approx2.4631$, $a_{1000}=\frac{5000}{2003}\approx2.4963$. The terms increase toward $2.5$. Dividing numerator and denominator by $n$ gives $\dfrac{5}{2+3/n}$, and $\frac3n\to0$, so the limit is $\frac52$, which matches the table.
-%@ bank-7 | abs(float(Q(50,23))-2.1739)<1e-4 and abs(float(Q(500,203))-2.4631)<1e-4 and abs(float(Q(5000,2003))-2.4963)<1e-4 and limit(5*n/(2*n+3), n, oo) == Q(5,2) | a_{1000}=\frac{5000}{2003}\approx2.4963
+\textbf{Solution.} \emph{Step 1: tabulate.}
+\begin{align*}
+a_{10}&=\frac{50}{23}\approx2.1739, & a_{100}&=\frac{500}{203}\approx2.4631, & a_{1000}&=\frac{5000}{2003}\approx2.4963 .
+\end{align*}
+The terms increase toward $2.5$.
+
+\medskip \emph{Step 2: an algebraic reason.} Dividing numerator and denominator by $n\ne0$ does not change the fraction:
+\[
+\frac{5n}{2n+3}=\frac{5}{2+3/n}.
+\]
+As $n\to\infty$, $\frac3n\to0$, so the denominator tends to $2$ and the quotient to $\frac52$. To see the size of the gap, subtract:
+\[
+\frac52-\frac{5n}{2n+3}=\frac{5(2n+3)-2(5n)}{2(2n+3)}=\frac{15}{2(2n+3)}>0,
+\]
+which tends to $0$. \emph{Conclusion:} the limit is $\frac52$, which matches the table.
+%@ bank-7 | abs(float(Q(50,23))-2.1739)<1e-4 and abs(float(Q(500,203))-2.4631)<1e-4 and abs(float(Q(5000,2003))-2.4963)<1e-4 and simplify(Q(5,2)-5*n/(2*n+3)-15/(2*(2*n+3))) == 0 and limit(5*n/(2*n+3), n, oo) == Q(5,2) | which tends to $0$. \emph{Conclusion:} the limit is $\frac52$, which matches the table.
 \end{exmp}
 
 \begin{exmp}{A divergent sequence}{b8}
 Examine $a_n=(-1)^n+\dfrac1n$ for large $n$.
 
-\textbf{Solution.} $a_2=1.5$, $a_3\approx-0.6667$, $a_{100}=1.01$, $a_{101}\approx-0.9901$. The even-numbered terms are near $1$ and the odd-numbered terms are near $-1$, so the terms do not settle down to one number: the sequence diverges. A graph shows two strings of dots, one hugging the line $y=1$ and one hugging $y=-1$. (If a limit $L$ existed, all large terms would be near $L$, and no number is within $\frac12$ of both $1$ and $-1$; this is made precise in Appendix~\ref{app-ex:divproof}.)
-%@ bank-8 | (-1)**100+1/100 == 1.01 and abs((-1)**101+1/101+0.9901)<1e-4 | $a_{100}=1.01$, $a_{101}\approx-0.9901$
+\textbf{Solution.} \emph{Step 1: tabulate.} For even $n$ we have $(-1)^n=1$, and for odd $n$, $(-1)^n=-1$:
+\begin{align*}
+a_2&=1+\frac12=1.5, & a_3&=-1+\frac13\approx-0.6667,\\
+a_{100}&=1+\frac1{100}=1.01, & a_{101}&=-1+\frac1{101}\approx-0.9901 .
+\end{align*}
+%@ bank-8 | (-1)**100+1/100 == 1.01 and abs((-1)**101+1/101+0.9901)<1e-4 | a_{101}&=-1+\frac1{101}\approx-0.9901
+
+\medskip \emph{Step 2: interpret.} The even-numbered terms are near $1$ and the odd-numbered terms are near $-1$, so the terms do not settle down to one number. A graph shows two strings of dots, one hugging the line $y=1$ and one hugging $y=-1$.
+
+\medskip \emph{Step 3: a reason that no limit exists.} Compare an even term with the next odd term:
+\[
+a_{2m}-a_{2m+1}=\left(1+\frac1{2m}\right)-\left(-1+\frac1{2m+1}\right)=2+\left(\frac1{2m}-\frac1{2m+1}\right)>2 ,
+\]
+%@ bank-8b | 2*n < 2*n+1 and simplify(1/(2*n)-1/(2*n+1) - 1/(2*n*(2*n+1))) == 0 | -\left(-1+\frac1{2m+1}\right)=2+\left(\frac1{2m}-\frac1{2m+1}\right)>2 ,
+because $\frac1{2m}>\frac1{2m+1}$. If a limit $L$ existed, all large terms would lie within $\frac12$ of $L$, and two such terms could differ by less than $1$; but consecutive large terms differ by more than $2$. So the sequence diverges. (The precise version of this argument is in Appendix~\ref{app-ex:divproof}.)
+
+\begin{center}
+\begin{tikzpicture}[x=0.5cm,y=1.3cm]
+  \draw[->] (0,0) -- (20.8,0) node[right] {$n$};
+  \draw[->] (0,-1.3) -- (0,1.8) node[above] {$a_n$};
+  \draw[dashed,gray] (0,1) -- (20.5,1) node[right,font=\scriptsize] {$y=1$};
+  \draw[dashed,gray] (0,-1) -- (20.5,-1) node[right,font=\scriptsize] {$y=-1$};
+  \foreach \n in {5,10,15,20} \node[above,font=\scriptsize] at (\n,0) {$\n$};
+  \foreach \n in {1,...,20} {
+    \fill[blue!70!black] (\n,{(-1)^\n+1/\n}) circle (1.7pt);
+%@ g-b8 | all((-1)**i+Q(1,i) > 1 for i in range(2,21,2)) and all((-1)**i+Q(1,i) < 0 for i in range(3,21,2)) and (-1)**2+Q(1,2) == Q(3,2) | (\n,{(-1)^\n+1/\n}) circle (1.7pt);
+  }
+  \fill[red!70!black] (2,1.5) circle (2.6pt) node[above right,font=\scriptsize] {$a_2=1.5$};
+%@ g-b8-a2 | abs(float(Q(3,2))-1.5)<1e-12 and (-1)**2+Q(1,2) == Q(3,2) | \fill[red!70!black] (2,1.5) circle (2.6pt) node[above right,font=\scriptsize] {$a_2=1.5$};
+  \fill[red!70!black] (3,-0.6667) circle (2.6pt) node[below right,font=\scriptsize] {$a_3\approx-0.6667$};
+%@ g-b8-a3 | abs(float((-1)**3+Q(1,3))+0.6667)<1e-4 and (-1)**3+Q(1,3) == -Q(2,3) | \fill[red!70!black] (3,-0.6667) circle (2.6pt) node[below right,font=\scriptsize] {$a_3\approx-0.6667$};
+\end{tikzpicture}
+\end{center}
 \end{exmp}
 
 \subsection*{Group 5: Models}
@@ -352,15 +716,76 @@ Examine $a_n=(-1)^n+\dfrac1n$ for large $n$.
 \begin{exmp}{Compound growth}{b9}
 An account holds \$2000 and earns $3\%$ per year. Write the balance as a sequence and find when it first exceeds \$3000.
 
-\textbf{Solution.} Let $A_n$ be the balance after $n$ years. Each year the balance is multiplied by $1.03$, so $A_{n+1}=1.03A_n$ with $A_0=2000$: a geometric sequence, $A_n=2000(1.03)^n$. We need $2000(1.03)^n>3000$, that is $(1.03)^n>1.5$. Trying values, $A_{13}\approx2937.07<3000$ and $A_{14}\approx3025.18>3000$. So the balance first exceeds \$3000 after $14$ years. (Taking logarithms, $n>\ln1.5/\ln1.03\approx13.72$.)
-%@ bank-9 | abs(2000*1.03**13-2937.07)<0.01 and abs(2000*1.03**14-3025.18)<0.01 and abs(log(1.5)/log(1.03)-13.72)<0.01 | A_{13}\approx2937.07<3000$ and $A_{14}\approx3025.18>3000$
+\textbf{Solution.} \emph{Step 1: model.} Let $A_n$ be the balance after $n$ years. Each year the balance is multiplied by $1+0.03=1.03$, so $A_{n+1}=1.03A_n$ with $A_0=2000$. This is a geometric sequence with common ratio $1.03$ (Theorem~\ref{thm:closed}(b), applied to $a_k=A_{k-1}$, whose first term is $2000$), so $A_n=2000(1.03)^n$.
+
+\medskip \emph{Step 2: the inequality.} We need $2000(1.03)^n>3000$, that is, $(1.03)^n>1.5$. Since $1.03>1$, the sequence $A_n$ is increasing, so the first $n$ with $A_n>3000$ can be found by bracketing:
+\[
+A_{13}=2000(1.03)^{13}\approx2937.07<3000,\qquad A_{14}=2000(1.03)^{14}\approx3025.18>3000 .
+\]
+%@ bank-9 | abs(2000*1.03**13-2937.07)<0.01 and abs(2000*1.03**14-3025.18)<0.01 and abs(log(1.5)/log(1.03)-13.72)<0.01 | A_{14}=2000(1.03)^{14}\approx3025.18>3000
+
+\medskip \emph{Conclusion.} The balance first exceeds \$3000 after $14$ years. (Taking logarithms, $n>\ln1.5/\ln1.03\approx13.72$, which gives the same answer, since $n$ must be an integer.)
+
+\begin{center}
+\begin{tikzpicture}[x=0.5cm,y=0.9cm]
+  \draw[->] (0,0) -- (16.8,0) node[right] {$n$};
+  \draw[->] (0,0) -- (0,5.3) node[above] {$A_n$};
+  \foreach \n in {0,5,10,15} \node[below,font=\scriptsize] at (\n,0) {$\n$};
+  \node[left,font=\scriptsize] at (0,0) {\$2000};
+  \node[left,font=\scriptsize] at (0,2) {\$2500};
+  \node[left,font=\scriptsize] at (0,4) {\$3000};
+  \draw[dashed,gray] (0,4) -- (16,4);
+  \draw[thick,blue!70!black,domain=0:16,samples=40,smooth,variable=\x] plot ({\x},{(2000*1.03^\x-2000)/250});
+  \fill (13,3.7483) circle (2.4pt) node[below right,font=\scriptsize] {$A_{13}\approx2937.07$};
+%@ g-b9-13 | abs(float(2000*Q(103,100)**13-2000)/250-3.7483)<1e-4 and 2000*Q(103,100)**13 < 3000 | \fill (13,3.7483) circle (2.4pt) node[below right,font=\scriptsize] {$A_{13}\approx2937.07$};
+  \fill (14,4.1007) circle (2.4pt) node[above left,font=\scriptsize] {$A_{14}\approx3025.18$};
+%@ g-b9-14 | abs(float(2000*Q(103,100)**14-2000)/250-4.1007)<1e-4 and 2000*Q(103,100)**14 > 3000 | \fill (14,4.1007) circle (2.4pt) node[above left,font=\scriptsize] {$A_{14}\approx3025.18$};
+  \fill[red!70!black] (13.72,4) circle (2.4pt);
+%@ g-b9-x | abs(float(log(Q(3,2))/log(Q(103,100)))-13.72)<0.01 and abs(float(2000*Q(103,100)**Rational(1372,100))-3000)<5 | \fill[red!70!black] (13.72,4) circle (2.4pt);
+  \node[red!70!black,below,font=\scriptsize] at (13.72,-0.5) {$13.72$};
+\end{tikzpicture}
+\end{center}
+The vertical axis starts at \$2000. The curve $y=2000(1.03)^x$ crosses the dashed level \$3000 at $x\approx13.72$, between the dots for $n=13$ and $n=14$.
 \end{exmp}
 
 \begin{exmp}{A repeated dose}{b10}
 A patient takes 100 mg of a drug each morning, and each day the body removes $20\%$ of the drug present. Let $D_n$ be the amount just after the $n$th dose. Find $D_1,\dots,D_4$, and check that $D_n=500(1-0.8^n)$ fits.
 
-\textbf{Solution.} $D_1=100$. Each day $80\%$ remains, then $100$ mg is added: $D_{n+1}=0.8D_n+100$. So $D_2=0.8(100)+100=180$, $D_3=0.8(180)+100=244$, $D_4=0.8(244)+100=295.2$. The formula gives $500(1-0.8)=100$, $500(1-0.64)=180$, $500(1-0.512)=244$, $500(1-0.4096)=295.2$, all matching. As $n$ grows, $0.8^n\to0$, so the amounts approach $500$ mg: the dose never builds up without limit, because the body removes more each day as the level rises. (Proof that the formula is correct for all $n$: Example~\ref{ex:b14}.)
-%@ bank-10 | [100, 0.8*100+100, 0.8*(0.8*100+100)+100] == [100, 180, 244] and abs(0.8*244+100-295.2)<1e-9 and all(abs(500*(1-0.8**i)-v)<1e-9 for i,v in [(1,100),(2,180),(3,244),(4,295.2)]) | $500(1-0.4096)=295.2$, all matching
+\textbf{Solution.} \emph{Step 1: the recurrence.} After the first dose the amount is $D_1=100$. Between one dose and the next, the body removes $20\%$, so $80\%$ remains, and then $100$ mg is added. Hence $D_{n+1}=0.8D_n+100$. Then
+\begin{align*}
+D_2&=0.8D_1+100=0.8(100)+100=180,\\
+D_3&=0.8D_2+100=0.8(180)+100=244,\\
+D_4&=0.8D_3+100=0.8(244)+100=295.2 .
+\end{align*}
+
+\medskip \emph{Step 2: test the formula.} The formula $500(1-0.8^n)$ gives
+\begin{align*}
+n=1&:\ 500(1-0.8)=500(0.2)=100, & n=2&:\ 500(1-0.64)=500(0.36)=180,\\
+n=3&:\ 500(1-0.512)=500(0.488)=244, & n=4&:\ 500(1-0.4096)=500(0.5904)=295.2,
+\end{align*}
+%@ bank-10 | [100, 0.8*100+100, 0.8*(0.8*100+100)+100] == [100, 180, 244] and abs(0.8*244+100-295.2)<1e-9 and all(abs(500*(1-0.8**i)-v)<1e-9 for i,v in [(1,100),(2,180),(3,244),(4,295.2)]) | n=3&:\ 500(1-0.512)=500(0.488)=244, & n=4&:\ 500(1-0.4096)=500(0.5904)=295.2,
+all matching the values of Step 1. (A proof that the formula is correct for all $n$ is Example~\ref{ex:b14}.)
+
+\medskip \emph{Step 3: the long run.} As $n$ grows, $0.8^n\to0$, so $D_n\to500$: the amounts approach $500$ mg and the dose never builds up without limit, because the body removes more each day as the level rises. This agrees with a balance check: if $D_n$ were to settle at a level $L$, then $L=0.8L+100$, so $0.2L=100$ and $L=500$.
+%@ bank-10b | Q(8,10)*500+100 == 500 and Q(2,10)*500 == 100 | so $0.2L=100$ and $L=500$
+
+\begin{center}
+\begin{tikzpicture}[x=0.5cm,y=0.8cm]
+  \draw[->] (0,0) -- (16.4,0) node[right] {$n$};
+  \draw[->] (0,0) -- (0,5.8) node[above] {$D_n$};
+  \draw[dashed,gray] (0,5) -- (16,5) node[right,font=\scriptsize] {$500$ mg};
+  \foreach \n in {5,10,15} \node[below,font=\scriptsize] at (\n,0) {$\n$};
+  \foreach \n in {1,...,15} {
+    \fill[blue!70!black] (\n,{5*(1-0.8^\n)}) circle (1.7pt);
+%@ g-b10 | all(500*(1-Q(8,10)**i) < 500 for i in range(1,16)) and 500*(1-Q(8,10)) == 100 | (\n,{5*(1-0.8^\n)}) circle (1.7pt);
+  }
+  \node[above left,font=\scriptsize] at (1,1) {$100$};
+  \node[above left,font=\scriptsize] at (2,1.8) {$180$};
+  \node[above left,font=\scriptsize] at (3,2.44) {$244$};
+  \node[below right,font=\scriptsize] at (4,2.952) {$295.2$};
+\end{tikzpicture}
+\end{center}
+The vertical unit is $100$ mg.
 \end{exmp}
 
 \subsection*{Group 6: Partial sums}
@@ -368,26 +793,35 @@ A patient takes 100 mg of a drug each morning, and each day the body removes $20
 \begin{exmp}{A telescoping series with step $2$}{b11}
 Find $S_n=\sum_{k=1}^n\dfrac1{(2k-1)(2k+1)}$ and the sum of the series.
 
-\textbf{Solution.} Partial fractions: $\dfrac1{(2k-1)(2k+1)}=\dfrac12\left(\dfrac1{2k-1}-\dfrac1{2k+1}\right)$, since the bracket equals $\dfrac{(2k+1)-(2k-1)}{(2k-1)(2k+1)}=\dfrac2{(2k-1)(2k+1)}$. The sum telescopes:
-\[
-S_n=\frac12\left[\left(1-\frac13\right)+\left(\frac13-\frac15\right)+\cdots+\left(\frac1{2n-1}-\frac1{2n+1}\right)\right]=\frac12\left(1-\frac1{2n+1}\right)=\frac n{2n+1}.
-\]
-%@ bank-11 | simplify(summation(1/((2*k-1)*(2*k+1)), (k, 1, n)) - n/(2*n+1)) == 0 and simplify(1/((2*k-1)*(2*k+1)) - (1/(2*k-1) - 1/(2*k+1))/2) == 0 | =\frac12\left(1-\frac1{2n+1}\right)=\frac n{2n+1}
-Check with $n=3$: $\frac11\!\cdot\!\frac13+\frac13\!\cdot\!\frac15+\frac15\!\cdot\!\frac17=\frac13+\frac1{15}+\frac1{35}=\frac37$, and $\frac3{2\cdot3+1}=\frac37$. Since $\frac n{2n+1}\to\frac12$, the series converges to $\frac12$.
-%@ bank-11b | Q(1,3)+Q(1,15)+Q(1,35) == Q(3,7) and limit(n/(2*n+1), n, oo) == Q(1,2) | \frac13+\frac1{15}+\frac1{35}=\frac37
+\textbf{Solution.} \emph{Step 1: partial fractions.} We claim $\dfrac1{(2k-1)(2k+1)}=\dfrac12\left(\dfrac1{2k-1}-\dfrac1{2k+1}\right)$. Indeed, over the common denominator the bracket equals $\dfrac{(2k+1)-(2k-1)}{(2k-1)(2k+1)}=\dfrac2{(2k-1)(2k+1)}$, and half of it is the left side.
+
+\medskip \emph{Step 2: telescope.} Substituting into $S_n$ and writing out the brackets, the term $-\frac1{2k+1}$ of the $k$th bracket cancels with the term $+\frac1{2(k+1)-1}=+\frac1{2k+1}$ of the next, so only the first and last terms survive:
+\begin{align*}
+S_n&=\frac12\left[\left(1-\frac13\right)+\left(\frac13-\frac15\right)+\cdots+\left(\frac1{2n-1}-\frac1{2n+1}\right)\right]\\
+&=\frac12\left(1-\frac1{2n+1}\right)=\frac12\cdot\frac{(2n+1)-1}{2n+1}=\frac12\cdot\frac{2n}{2n+1}=\frac n{2n+1}.
+\end{align*}
+%@ bank-11 | simplify(summation(1/((2*k-1)*(2*k+1)), (k, 1, n)) - n/(2*n+1)) == 0 and simplify(1/((2*k-1)*(2*k+1)) - (1/(2*k-1) - 1/(2*k+1))/2) == 0 | &=\frac12\left(1-\frac1{2n+1}\right)=\frac12\cdot\frac{(2n+1)-1}{2n+1}=\frac12\cdot\frac{2n}{2n+1}=\frac n{2n+1}.
+
+\medskip \emph{Check} with $n=3$: $\frac11\!\cdot\!\frac13+\frac13\!\cdot\!\frac15+\frac15\!\cdot\!\frac17=\frac13+\frac1{15}+\frac1{35}=\frac{35+7+3}{105}=\frac{45}{105}=\frac37$, and $\frac3{2\cdot3+1}=\frac37$.
+%@ bank-11b | Q(1,3)+Q(1,15)+Q(1,35) == Q(3,7) and Q(35+7+3,105) == Q(3,7) | =\frac{35+7+3}{105}=\frac{45}{105}=\frac37
+
+\medskip \emph{Step 3: limit.} Since $\frac n{2n+1}=\frac1{2+1/n}\to\frac12$, the series converges and its sum is $\frac12$.
+%@ bank-11c | limit(n/(2*n+1), n, oo) == Q(1,2) and simplify(n/(2*n+1) - 1/(2+1/n)) == 0 | $\frac n{2n+1}=\frac1{2+1/n}\to\frac12$
 \end{exmp}
 
 \begin{exmp}{A geometric series}{b12}
 Find $S_n$ for $\sum_{k=1}^n5\left(\frac23\right)^{k-1}$, check $S_4$, and decide what the series adds up to.
 
-\textbf{Solution.} With $a=5$ and $r=\frac23$ the finite geometric sum gives
+\textbf{Solution.} \emph{Step 1: formula.} The series is geometric with first term $a=5$ and ratio $r=\frac23\ne1$, so by the finite geometric sum (Theorem~\ref{thm:geosum}),
 \[
-S_n=5\cdot\frac{1-(2/3)^n}{1-2/3}=15\left(1-\left(\frac23\right)^n\right).
+S_n=5\cdot\frac{1-(2/3)^n}{1-2/3}=5\cdot\frac{1-(2/3)^n}{1/3}=15\left(1-\left(\frac23\right)^n\right).
 \]
-%@ bank-12a | simplify(5*(1-Q(2,3)**n)/(1-Q(2,3)) - 15*(1-Q(2,3)**n)) == 0 | S_n=5\cdot\frac{1-(2/3)^n}{1-2/3}=15\left(1-\left(\frac23\right)^n\right).
-Directly, $S_4=5\left(1+\frac23+\frac49+\frac8{27}\right)=5\cdot\frac{65}{27}=\frac{325}{27}$, and the formula gives $15\left(1-\frac{16}{81}\right)=15\cdot\frac{65}{81}=\frac{325}{27}$. \ $\checkmark$
-%@ bank-12b | 5*(1+Q(2,3)+Q(4,9)+Q(8,27)) == Q(325,27) and 15*(1-Q(16,81)) == Q(325,27) | $15\left(1-\frac{16}{81}\right)=15\cdot\frac{65}{81}=\frac{325}{27}$
-Because $(2/3)^n\to0$, $S_n\to15$, so the series converges and its sum is $15$.
+%@ bank-12a | simplify(5*(1-Q(2,3)**n)/(1-Q(2,3)) - 15*(1-Q(2,3)**n)) == 0 | S_n=5\cdot\frac{1-(2/3)^n}{1-2/3}=5\cdot\frac{1-(2/3)^n}{1/3}=15\left(1-\left(\frac23\right)^n\right).
+
+\medskip \emph{Step 2: check $S_4$.} Directly, $S_4=5\left(1+\frac23+\frac49+\frac8{27}\right)=5\cdot\frac{27+18+12+8}{27}=5\cdot\frac{65}{27}=\frac{325}{27}$. From the formula, $\left(\frac23\right)^4=\frac{16}{81}$, so $15\left(1-\frac{16}{81}\right)=15\cdot\frac{65}{81}=\frac{975}{81}=\frac{325}{27}$, after dividing numerator and denominator by $3$. The two values agree. \ $\checkmark$
+%@ bank-12b | 5*(1+Q(2,3)+Q(4,9)+Q(8,27)) == Q(325,27) and Q(975,81) == Q(325,27) and 15*(1-Q(16,81)) == Q(325,27) | =\frac{975}{81}=\frac{325}{27}$, after dividing numerator and denominator by $3$
+
+\medskip \emph{Step 3: limit.} Because $0<\frac23<1$, $(2/3)^n\to0$, so $S_n\to15$. The series converges and its sum is $15$.
 \end{exmp}
 
 \subsection*{Group 7: Proofs}
@@ -395,52 +829,91 @@ Because $(2/3)^n\to0$, $S_n\to15$, so the series converges and its sum is $15$.
 \begin{exmp}{Induction: the sum of the first $n$ odd numbers}{b13}
 Prove that $1+3+5+\cdots+(2n-1)=n^2$ for every integer $n\ge1$.
 
-\begin{proof}
-\emph{Base case} $n=1$: the left side is $1$ and the right side is $1^2=1$.
+\medskip \emph{Plan.} Use induction on $n$. The key step is that going from $n$ to $n+1$ adds one new term, $2n+1$, to the left side, and $(n+1)^2-n^2=2n+1$ is exactly what the right side needs.
 
-\emph{Inductive step.} Assume the formula holds for some $n\ge1$, that is $1+3+\cdots+(2n-1)=n^2$. The next term is $2(n+1)-1=2n+1$. Adding it to both sides,
-\[
-1+3+\cdots+(2n-1)+(2n+1)=n^2+2n+1=(n+1)^2 ,
-\]
-which is the formula for $n+1$. By induction the formula holds for all $n\ge1$.
+\begin{proof}
+Let $P(n)$ be the statement ``$1+3+5+\cdots+(2n-1)=n^2$''.
+
+\medskip \emph{Base case} $n=1$: the left side is the single term $2(1)-1=1$ and the right side is $1^2=1$. So $P(1)$ is true.
+
+\medskip \emph{Inductive step.} Let $n\ge1$ and assume $P(n)$. The next term in the sum is $2(n+1)-1=2n+1$. Adding it to both sides of $P(n)$,
+\begin{align*}
+1+3+\cdots+(2n-1)+(2n+1)&=n^2+(2n+1) &&\text{(inductive hypothesis)}\\
+&=n^2+2n+1=(n+1)^2 &&\text{(perfect square)},
+\end{align*}
+which is the statement $P(n+1)$. By induction, $P(n)$ holds for all $n\ge1$.
 \end{proof}
-%@ bank-13 | expand(n**2 + (2*n+1) - (n+1)**2) == 0 and summation(2*k-1,(k,1,n)) == n**2 | n^2+2n+1=(n+1)^2
-In terms of partial sums, this says the series $1+3+5+\cdots$ has $S_n=n^2$, and then Theorem~\ref{thm:partial} recovers $a_n=n^2-(n-1)^2=2n-1$.
+%@ bank-13 | expand(n**2 + (2*n+1) - (n+1)**2) == 0 and summation(2*k-1,(k,1,n)) == n**2 | &=n^2+2n+1=(n+1)^2 &&\text{(perfect square)},
+In terms of partial sums, this says the series $1+3+5+\cdots$ has $S_n=n^2$, and then Theorem~\ref{thm:partial} recovers $a_n=n^2-(n-1)^2=2n-1$. \emph{Common mistake:} checking a few values of $n$ and stopping; the base case and the inductive step together are what prove the statement for all $n$. The picture shows the inductive step for $n=5$: the new layer (an ``L'' of $2n+1$ squares) turns an $n\times n$ square into an $(n+1)\times(n+1)$ square.
+
+\begin{center}
+\begin{tikzpicture}[x=0.7cm,y=0.7cm]
+  \foreach \i in {1,...,5} {
+    \foreach \j in {1,...,5} {
+      \pgfmathtruncatemacro{\m}{max(\i,\j)}
+      \pgfmathtruncatemacro{\pr}{mod(\m,2)}
+      \ifnum\pr=1 \def\col{blue!22}\else \def\col{orange!40}\fi
+      \draw[fill=\col] ({\i-1},{\j-1}) rectangle (\i,\j);
+    }
+  }
+  \foreach \l in {1,...,5} {
+    \pgfmathtruncatemacro{\w}{2*\l-1}
+    \node[font=\scriptsize] at ({\l-0.5},{\l-0.5}) {\w};
+  }
+  \node[below] at (2.5,-0.1) {$1+3+5+7+9=25=5^2$};
+%@ g-b13 | sum([2*i-1 for i in range(1,6)]) == 25 and 5**2 == 25 | \node[below] at (2.5,-0.1) {$1+3+5+7+9=25=5^2$};
+\end{tikzpicture}
+\end{center}
+The squares of one colour band form layer $\ell=1,\dots,5$ (an ``L''), and the number written in its corner is the number of squares in it, $2\ell-1$.
 \end{exmp}
 
 \begin{exmp}{Induction on a recurrence}{b14}
 Prove that if $D_1=100$ and $D_{n+1}=0.8D_n+100$, then $D_n=500(1-0.8^n)$ for all $n\ge1$.
 
-\begin{proof}
-\emph{Base case} $n=1$: $500(1-0.8)=500(0.2)=100=D_1$.
+\medskip \emph{Plan.} Use induction on $n$. In the inductive step substitute the formula for $D_n$ into the recurrence and simplify until the formula for $D_{n+1}$ appears.
 
-\emph{Inductive step.} Assume $D_n=500(1-0.8^n)$. Then
+\begin{proof}
+Let $P(n)$ be the statement ``$D_n=500(1-0.8^n)$''.
+
+\medskip \emph{Base case} $n=1$: $500(1-0.8)=500(0.2)=100=D_1$. So $P(1)$ is true.
+
+\medskip \emph{Inductive step.} Let $n\ge1$ and assume $P(n)$. Then
 \begin{align*}
-D_{n+1}&=0.8D_n+100=0.8\cdot500(1-0.8^n)+100\\
-&=400-500(0.8^{n+1})+100=500-500(0.8^{n+1})=500\left(1-0.8^{n+1}\right),
+D_{n+1}&=0.8D_n+100 &&\text{(the recurrence)}\\
+&=0.8\cdot500(1-0.8^n)+100 &&\text{(inductive hypothesis)}\\
+&=400-500(0.8^{n+1})+100 &&\text{(} 0.8\cdot500=400 \text{ and } 400\cdot0.8^n=500\cdot0.8^{n+1}\text{)}\\
+&=500-500(0.8^{n+1})=500\left(1-0.8^{n+1}\right) &&\text{(combine constants, factor out } 500),
 \end{align*}
-using $0.8\cdot0.8^n=0.8^{n+1}$ and $0.8\cdot500=400$. This is the formula for $n+1$, so by induction it holds for all $n\ge1$.
+where $400\cdot0.8^n=500\cdot0.8\cdot0.8^n=500\cdot0.8^{n+1}$ uses $400=500\cdot0.8$. This is the statement $P(n+1)$, so by induction $P(n)$ holds for all $n\ge1$.
 \end{proof}
-%@ bank-14 | simplify(Q(8,10)*500*(1-Q(8,10)**n) + 100 - 500*(1-Q(8,10)**(n+1))) == 0 | =500-500(0.8^{n+1})=500\left(1-0.8^{n+1}\right)
-This is the formula guessed in Example~\ref{ex:b10}; the proof shows that it was not an accident of the first four terms. A general formula of this type is proved in Section~10.2.
+%@ bank-14 | simplify(Q(8,10)*500*(1-Q(8,10)**n) + 100 - 500*(1-Q(8,10)**(n+1))) == 0 | &=500-500(0.8^{n+1})=500\left(1-0.8^{n+1}\right) &&\text{(combine constants, factor out } 500),
+This is the formula guessed in Example~\ref{ex:b10}; the proof shows that it was not an accident of the first four terms. \emph{Common mistake:} in the inductive step, substituting the formula into the wrong side of the recurrence, or forgetting that $0.8^n$ becomes $0.8^{n+1}$ after multiplying by $0.8$. A general formula of this type is proved in Section~10.2.
 \end{exmp}
 
 % =====================================================================
 \subsection*{Answers and discussion}
 
 \begin{description}
-  \item[Knowledge Check \ref{kc:terms}.] (a) $b_2=2(4)-3=5$, $b_3=2(5)-3=7$, $b_4=2(7)-3=11$, so $4,5,7,11$. (b) The common difference is $-3$ and the first term is $10$, so $a_n=10-3(n-1)=13-3n$; check $n=4$: $13-12=1$. (c) By Theorem~\ref{thm:closed}(b), $a_7=64\left(\frac12\right)^6=1$.
-%@ ans-terms | [2*4-3, 2*5-3, 2*7-3]==[5,7,11] and 13-3*4==1 and 64*Q(1,2)**6==1 | a_7=64\left(\frac12\right)^6=1
-  \item[Knowledge Check \ref{kc:limits}.] (a) $a_{10}=\frac{39}{15}=2.6$, $a_{100}=\frac{399}{105}\approx3.8$, $a_{1000}=\frac{3999}{1005}\approx3.979$; the estimate is $4$ (dividing top and bottom by $n$ gives $\frac{4-1/n}{1+5/n}\to4$). (b) A finite table shows only finitely many terms, and the behaviour for larger $n$ could differ (Pause and think~\ref{think:table}). (c) The even-numbered terms are close to $+1$ ($c_{100}=\frac{100}{101}$) and the odd-numbered ones close to $-1$, so no single number attracts all large terms: $\{c_n\}$ diverges.
+  \item[Knowledge Check \ref{kc:terms}.] (a) Use $b_{n+1}=2b_n-3$ repeatedly: $b_2=2(4)-3=5$, $b_3=2(5)-3=7$, $b_4=2(7)-3=11$, so $4,5,7,11$. (b) The differences $7-10=4-7=1-4=-3$ are constant, so the sequence is arithmetic with first term $10$ and common difference $-3$; by Theorem~\ref{thm:closed}(a), $a_n=10-3(n-1)=13-3n$. Check with $n=4$: $13-12=1$. (c) By Theorem~\ref{thm:closed}(b), $a_7=64\left(\frac12\right)^{7-1}=\frac{64}{64}=1$.
+%@ ans-terms | [2*4-3, 2*5-3, 2*7-3]==[5,7,11] and 13-3*4==1 and 64*Q(1,2)**6==1 | a_7=64\left(\frac12\right)^{7-1}=\frac{64}{64}=1
+  \item[Knowledge Check \ref{kc:limits}.] (a) Substituting, $a_{10}=\frac{4(10)-1}{10+5}=\frac{39}{15}=2.6$, $a_{100}=\frac{399}{105}\approx3.8$, $a_{1000}=\frac{3999}{1005}\approx3.979$. The estimate is $4$: dividing top and bottom by $n$ gives $\frac{4-1/n}{1+5/n}$, whose numerator tends to $4$ and denominator to $1$. (b) A finite table shows only finitely many terms, and the behaviour for larger $n$ could differ (Pause and think~\ref{think:table}). (c) The even-numbered terms are close to $+1$ ($c_{100}=\frac{100}{101}$) and the odd-numbered ones close to $-1$ ($c_{101}=-\frac{101}{102}$), so no single number attracts all large terms: $\{c_n\}$ diverges.
 %@ ans-limits | Q(39,15)==Q(13,5) and abs(float(Q(399,105))-3.8)<1e-9 and abs(float(Q(3999,1005))-3.979)<1e-3 and limit((4*n-1)/(n+5),n,oo)==4 | a_{1000}=\frac{3999}{1005}\approx3.979
-  \item[Knowledge Check \ref{kc:psums}.] (a) With $a=3$, $r=\frac14$: $S_n=3\cdot\frac{1-(1/4)^n}{3/4}=4\left(1-4^{-n}\right)$. Formula: $S_3=4\left(1-\frac1{64}\right)=\frac{63}{16}$. Direct: $3+\frac34+\frac3{16}=\frac{48+12+3}{16}=\frac{63}{16}$. (b) $a_1=S_1=3$ and, for $n\ge2$, $a_n=(n^2+2n)-\big((n-1)^2+2(n-1)\big)=2n+1$; this also gives $a_1=3$, so $a_n=2n+1$ for all $n$. (c) No: $S_n=\frac{n(n+1)}2\to\infty$, so the partial sums have no finite limit and the series diverges.
+  \item[Knowledge Check \ref{kc:psums}.] (a) With $a=3$, $r=\frac14$, Theorem~\ref{thm:geosum} gives $S_n=3\cdot\frac{1-(1/4)^n}{1-1/4}=3\cdot\frac{1-(1/4)^n}{3/4}=4\left(1-4^{-n}\right)$. Formula: $S_3=4\left(1-\frac1{64}\right)=\frac{63}{16}$. Direct: $3+\frac34+\frac3{16}=\frac{48+12+3}{16}=\frac{63}{16}$. (b) $a_1=S_1=1+2=3$ and, for $n\ge2$, $a_n=S_n-S_{n-1}=(n^2+2n)-\big((n-1)^2+2(n-1)\big)=2n+1$; this also gives $a_1=3$, so $a_n=2n+1$ for all $n$. (c) No: $S_n=\frac{n(n+1)}2\ge n$ for all $n\ge1$, so $S_n\to\infty$, the partial sums have no finite limit and the series diverges.
 %@ ans-psums | 4*(1-Q(1,64))==Q(63,16) and 3+Q(3,4)+Q(3,16)==Q(63,16) and simplify((n**2+2*n)-((n-1)**2+2*(n-1))-(2*n+1))==0 | 3+\frac34+\frac3{16}=\frac{48+12+3}{16}
-  \item[Pause and think \ref{think:pattern}.] The doubling pattern predicts $32$ for $n=6$. The formula gives $1,2,4,8,16$ at $n=1,\dots,5$, and at $n=6$ it gives $\frac{744}{24}=31$ (the numerator is $1296-1296+828-108+24$). So two different rules agree on five terms and disagree on the sixth: finitely many terms never determine a sequence. A pattern is a conjecture to be proved, for instance by induction, as in Example~\ref{ex:b3}.
+  \item[Pause and think \ref{think:pattern}.] The doubling pattern predicts $32$ for $n=6$. The formula gives
+\[
+\begin{aligned}
+r_1&=\tfrac{1-6+23-18+24}{24}=\tfrac{24}{24}=1, & r_2&=\tfrac{16-48+92-36+24}{24}=\tfrac{48}{24}=2,\\
+r_3&=\tfrac{81-162+207-54+24}{24}=\tfrac{96}{24}=4, & r_4&=\tfrac{256-384+368-72+24}{24}=\tfrac{192}{24}=8,\\
+r_5&=\tfrac{625-750+575-90+24}{24}=\tfrac{384}{24}=16,
+\end{aligned}
+\]
+and at $n=6$ it gives $\frac{744}{24}=31$ (the numerator is $1296-1296+828-108+24$). So two different rules agree on five terms and disagree on the sixth: finitely many terms never determine a sequence. A pattern is a conjecture to be proved, for instance by induction, as in Example~\ref{ex:b3}.
 %@ ans-pattern | all(Q(i**4-6*i**3+23*i**2-18*i+24,24)==2**(i-1) for i in range(1,6)) and Q(6**4-6*6**3+23*36-18*6+24,24)==31 | at $n=6$ it gives $\frac{744}{24}=31$
-  \item[Pause and think \ref{think:table}.] $a_{10}=5.000000001$, $a_{1000}=5.0000001$ and $a_{10^6}=5.0001$. A table of these values suggests the limit $5$. But $a_n=5+\frac n{10^{10}}$ grows without bound: once $n>10^{11}$ the term exceeds $15$. So the sequence diverges, and a table that stops at $10^6$ cannot see it.
-%@ ans-table | abs((5+10/10**10)-5.000000001)<1e-12 and abs((5+10**6/10**10)-5.0001)<1e-12 and 5+10**11/10**10==15 | a_{10^6}=5.0001
-  \item[Pause and think \ref{think:nines}.] The partial sums are $S_n=9\left(\frac1{10}+\cdots+\frac1{10^n}\right)=\frac9{10}\cdot\frac{1-10^{-n}}{1-\frac1{10}}=1-10^{-n}$, and $1-10^{-n}\to1$, so the series equals $1$. Each partial sum ($0.9,\ 0.99,\ 0.999,\dots$) is below $1$, and that is the source of the feeling; but the series is not any partial sum. Its value is the limit of the partial sums, and the limit of numbers that creep up to $1$, getting and staying as close to it as we like, is $1$. Nothing sits strictly between $0.999\ldots$ and $1$.
-%@ ans-nines | simplify(Q(9,10)*(1-Q(1,10)**n)/(1-Q(1,10)) - (1-Q(1,10)**n))==0 and limit(1-Q(1,10)**n,n,oo)==1 | \frac9{10}\cdot\frac{1-10^{-n}}{1-\frac1{10}}
+  \item[Pause and think \ref{think:table}.] $a_{10}=5+\frac{10}{10^{10}}=5.000000001$, $a_{1000}=5+\frac{10^3}{10^{10}}=5.0000001$ and $a_{10^6}=5+\frac{10^6}{10^{10}}=5.0001$. A table of these values suggests the limit $5$. But $a_n=5+\frac n{10^{10}}$ grows without bound: $a_n>15$ exactly when $\frac n{10^{10}}>10$, that is $n>10^{11}$. So the sequence diverges, and a table that stops at $10^6$ cannot see it.
+%@ ans-table | abs((5+10/10**10)-5.000000001)<1e-12 and abs((5+10**6/10**10)-5.0001)<1e-12 and 5+10**11/10**10==15 | a_{10^6}=5+\frac{10^6}{10^{10}}=5.0001
+  \item[Pause and think \ref{think:nines}.] The partial sums are $S_n=9\left(\frac1{10}+\cdots+\frac1{10^n}\right)=\frac9{10}\cdot\frac{1-10^{-n}}{1-\frac1{10}}=\frac9{10}\cdot\frac{10}9\left(1-10^{-n}\right)=1-10^{-n}$, using the finite geometric sum with $a=\frac9{10}$ and $r=\frac1{10}$; and $1-10^{-n}\to1$, so the series equals $1$. Each partial sum ($0.9,\ 0.99,\ 0.999,\dots$) is below $1$, and that is the source of the feeling; but the series is not any partial sum. Its value is the limit of the partial sums, and the limit of numbers that creep up to $1$, getting and staying as close to it as we like, is $1$. Nothing sits strictly between $0.999\ldots$ and $1$.
+%@ ans-nines | simplify(Q(9,10)*(1-Q(1,10)**n)/(1-Q(1,10)) - (1-Q(1,10)**n))==0 and limit(1-Q(1,10)**n,n,oo)==1 | \frac9{10}\cdot\frac{1-10^{-n}}{1-\frac1{10}}=\frac9{10}\cdot\frac{10}9\left(1-10^{-n}\right)=1-10^{-n}
 \end{description}
 
 \end{document}
