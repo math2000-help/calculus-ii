@@ -24,6 +24,8 @@ The terms of $1+\frac12+\frac13+\frac14+\cdots$ shrink to $0$, and the sum of th
   \item prove the main theorems of this section.
 \end{itemize}
 
+\textbf{How to read the worked solutions.} Every step of a solution is followed or accompanied by its reason: a definition, a theorem, a rule of algebra, or a computation that you can repeat. A solution ends with a sentence stating the conclusion and, where a check is quick, with the check. If you can supply the reason for each line without looking, you can reproduce the solution on a blank page. The proofs are written the same way: the hypotheses are named, each induction has a named base case and inductive step, each case is named, and each line of a computation carries its reason. Every theorem of this section is proved in full; the only results used without proof are the ones cited from earlier sections and from the appendix, and the numerical values (such as $\pi^2/6$) that are quoted for comparison and are marked as quoted.
+
 % ---------------------------------------------------------------------
 \subsection*{The Divergence Test}
 
@@ -31,11 +33,23 @@ The terms of $1+\frac12+\frac13+\frac14+\cdots$ shrink to $0$, and the sum of th
 If $\sum a_k$ converges, then $\lim_{k\to\infty}a_k=0$. Equivalently, if $\lim_{k\to\infty}a_k$ does not exist or is not $0$, then $\sum a_k$ diverges.
 \end{thm}
 \begin{proof}
-Let $S_n=a_M+\cdots+a_{M+n-1}$ be the partial sums and suppose $S_n\to S$. Then $S_{n+1}\to S$ as well (Theorem~\ref{app-thm:tail}), and the next term is the difference of two consecutive partial sums, $a_{M+n}=S_{n+1}-S_n$. By the limit laws,
+\emph{Hypothesis.} The series $\sum_{k=M}^\infty a_k$ converges. Let $S_n=a_M+a_{M+1}+\cdots+a_{M+n-1}$ be its partial sums, so $S_n\to S$ for some number $S$ (Definition~\ref{10.3-def:conv}).
+
+\medskip\emph{Step 1: the next term is a difference of two partial sums.} For every $n\ge1$,
+\begin{align*}
+S_{n+1}-S_n&=(a_M+\cdots+a_{M+n-1}+a_{M+n})-(a_M+\cdots+a_{M+n-1}) &&\text{(definition of }S_n\text{)}\\
+&=a_{M+n} &&\text{(the first }n\text{ terms cancel)}
+\end{align*}
+%@ div-s1 | all(sum(Q(1,i**2) for i in range(3,3+j+1)) - sum(Q(1,i**2) for i in range(3,3+j)) == Q(1,(3+j)**2) for j in range(1,8)) | a_{M+n} &&\text{(the first }n\text{ terms cancel)}
+
+\medskip\emph{Step 2: the limit of the next term.} Since $S_n\to S$, also $S_{n+1}\to S$: dropping the first term of a sequence does not change its limit (Theorem~\ref{app-thm:tail}). By the difference law (Theorem~\ref{app-thm:laws}),
 \[
 a_{M+n}=S_{n+1}-S_n\ \longrightarrow\ S-S=0 .
 \]
-So the sequence $a_{M+n}$, which is $\{a_k\}$ with its first $M$ terms dropped, tends to $0$, and therefore $a_k\to0$ (Theorem~\ref{app-thm:tail}). The second sentence is the contrapositive of the first.
+
+\medskip\emph{Step 3: back to $a_k$.} The sequence $a_{M+1},a_{M+2},\dots$ is the sequence $a_M,a_{M+1},\dots$ with its first term dropped. It tends to $0$ by Step 2, so $a_k\to0$ by Theorem~\ref{app-thm:tail} again.
+
+\medskip\emph{The second sentence.} It is the contrapositive of the first: if $a_k\not\to0$ (the limit fails to exist or is not $0$), then the series cannot converge, so it diverges.
 \end{proof}
 
 In words: if the terms do not tend to zero, the partial sums cannot settle down, because each new term moves the sum by a definite amount. Be careful about which way the theorem points. It lets us \emph{reject} a series; it can never be used to \emph{accept} one.
@@ -43,32 +57,52 @@ In words: if the terms do not tend to zero, the partial sums cannot settle down,
 \begin{exmp}{Using the Divergence Test}{divex}
 Decide which of these series the Divergence Test shows to diverge, and which it cannot decide. (a)~$\displaystyle\sum_{k=1}^\infty\frac{2k^2+1}{k^2+3k}$; \quad (b)~$\displaystyle\sum_{k=1}^\infty(-1)^k\frac{k+2}{k}$; \quad (c)~$\displaystyle\sum_{k=1}^\infty k\sin\frac1k$; \quad (d)~$\displaystyle\sum_{k=1}^\infty\frac1{k^2}$ and $\displaystyle\sum_{k=1}^\infty\frac1k$.
 
-\textbf{Solution.} In each case look at $\lim a_k$.
+\textbf{Solution.} In each case we compute $\lim a_k$. If it is not $0$ (or does not exist), the series diverges by Theorem~\ref{thm:divtest}.
 
-(a) Dividing by $k^2$, $a_k=\dfrac{2+1/k^2}{1+3/k}\to2\ne0$. The series diverges.
-%@ div-a | limit((2*k**2+1)/(k**2+3*k),k,oo) == 2 | $a_k=\dfrac{2+1/k^2}{1+3/k}\to2\ne0$.
+\medskip\emph{(a) Let $a_k=\dfrac{2k^2+1}{k^2+3k}$.} Divide the numerator and the denominator by $k^2$:
+\begin{align*}
+a_k&=\frac{(2k^2+1)/k^2}{(k^2+3k)/k^2} &&\text{(divide top and bottom by }k^2\text{)}\\
+&=\frac{2+1/k^2}{1+3/k} &&\text{(simplify each fraction)}\\
+&\longrightarrow\frac{2+0}{1+0}=2 &&\text{(limit laws, }1/k^2\to0,\ 3/k\to0\text{)}
+\end{align*}
+%@ div-a | limit((2*k**2+1)/(k**2+3*k),k,oo) == 2 | &&\text{(limit laws, }1/k^2\to0,\ 3/k\to0\text{)}
+The denominator tends to $1\ne0$, so the quotient law applies. Since $2\ne0$, the series \emph{diverges}. Check: $a_{100}=\frac{20001}{10300}\approx1.942$ and $a_{1000}\approx1.994$, already close to $2$.
+%@ div-a2 | RND(Q(20001,10300),3) == Q(1942,1000) and RND(Q(2000001,1003000),3) == Q(1994,1000) | and $a_{1000}\approx1.994$, already close to $2$.
 
-(b) $|a_k|=\dfrac{k+2}k\to1$, so the terms are close to $+1$ for even $k$ and close to $-1$ for odd $k$. Two subsequences have different limits, so $\lim a_k$ does not exist (Theorem~\ref{app-thm:subseq}), in particular it is not $0$. The series diverges.
-%@ div-b | limit((k+2)/k,k,oo) == 1 | $|a_k|=\dfrac{k+2}k\to1$
+\medskip\emph{(b) Let $a_k=(-1)^k\dfrac{k+2}k=(-1)^k\left(1+\dfrac2k\right)$.} Look at two subsequences. For even $k=2j$: $a_{2j}=1+\dfrac1j\to1$. For odd $k=2j-1$: $a_{2j-1}=-\left(1+\dfrac2{2j-1}\right)\to-1$.
+%@ div-b | limit(1+Q(1,1)/n,n,oo) == 1 and limit(-(1+2/(2*n-1)),n,oo) == -1 | 1$: $a_{2j-1}=-\left(1+\dfrac2{2j-1}\right)\to-1$.
+Two subsequences have different limits ($1\ne-1$), so $\lim a_k$ does not exist (Theorem~\ref{app-thm:subseq}); in particular it is not $0$. The series \emph{diverges}. Check: $a_1,\dots,a_6=-3,\ 2,\ -\frac53,\ \frac32,\ -\frac75,\ \frac43$, alternating around $\pm1$.
+%@ div-b2 | [(-1)**i*Q(i+2,i) for i in range(1,7)] == [-3,2,-Q(5,3),Q(3,2),-Q(7,5),Q(4,3)] | ,\ -\frac75,\ \frac43$, alternating around $\pm1$.
 
-(c) By the limit of $f(n)$ (Example~\ref{10.2-ex:fnex}), $k\sin\frac1k\to1\ne0$. The series diverges.
-%@ div-c | limit(k*sin(1/k),k,oo) == 1 | $k\sin\frac1k\to1\ne0$.
+\medskip\emph{(c) Let $a_k=k\sin\dfrac1k$.} Put $f(x)=x\sin\dfrac1x$ and $u=\dfrac1x$. As $x\to\infty$, $u\to0^+$ and $f(x)=\dfrac{\sin u}u\to1$ (the basic trigonometric limit of Calculus I). By the limit of $f(n)$ (Theorem~\ref{10.2-thm:fn}; compare Example~\ref{10.2-ex:fnex}), $a_k\to1\ne0$. The series \emph{diverges}. Check: $a_{10}=10\sin0.1\approx0.99833$.
+%@ div-c | limit(k*sin(1/k),k,oo) == 1 and RND(10*sin(Q(1,10)),5) == Q(99833,10**5) | }. Check: $a_{10}=10\sin0.1\approx0.99833$.
 
-(d) Here $\frac1{k^2}\to0$ and $\frac1k\to0$. The test says \emph{nothing}: the terms tend to $0$ but that does not decide convergence.
-%@ div-d | limit(1/k**2,k,oo) == 0 and limit(1/k,k,oo) == 0 | $\frac1{k^2}\to0$ and $\frac1k\to0$
+\medskip\emph{(d) The two series $\sum\frac1{k^2}$ and $\sum\frac1k$.} Here $\frac1{k^2}\to0$ and $\frac1k\to0$ (a power of $k$ with a negative exponent). Both limits are $0$, so the test says \emph{nothing}: it does not decide either series. (Below we show that $\sum\frac1k$ diverges and $\sum\frac1{k^2}$ converges: the same hypothesis $a_k\to0$ goes with both outcomes, which is why no conclusion can be drawn from it.)
+%@ div-d | limit(1/k**2,k,oo) == 0 and limit(1/k,k,oo) == 0 | which is why no conclusion can be drawn from it.)
 \end{exmp}
 
 \begin{exmp}{Limits from the previous section feed the test}{divex2}
 Apply the Divergence Test where it can be applied: (a)~$\displaystyle\sum_{k=1}^\infty\left(1+\frac2k\right)^k$; \quad (b)~$\displaystyle\sum_{k=1}^\infty\frac{k!}{10^k}$; \quad (c)~$\displaystyle\sum_{k=1}^\infty\frac{10^k}{k!}$.
 
-\textbf{Solution.} (a) Take logarithms: $\ln a_k=k\ln\left(1+\frac2k\right)=\dfrac{\ln(1+2/x)}{1/x}$ at $x=k$. By l'H\^opital's Rule, $\dfrac{\frac{-2/x^2}{1+2/x}}{-1/x^2}=\dfrac2{1+2/x}\to2$, so $\ln a_k\to2$, and since the exponential function is continuous (Theorem~\ref{10.2-thm:contfn}), $a_k\to e^2\approx7.39\ne0$. The series diverges.
-%@ div2-a | limit((1+2/k)**k,k,oo) == exp(2) and limit(2/(1+2/k),k,oo) == 2 | $a_k\to e^2\approx7.39\ne0$.
+\textbf{Solution.} \emph{(a) Let $a_k=\left(1+\frac2k\right)^k$.} The term is positive, so we may take logarithms:
+\begin{align*}
+\ln a_k&=k\ln\left(1+\frac2k\right) &&\text{(}\ln u^v=v\ln u\text{)}\\
+&=\frac{\ln(1+2/k)}{1/k} &&\text{(write }k=1/(1/k)\text{)}
+\end{align*}
+Let $g(x)=\dfrac{\ln(1+2/x)}{1/x}$. As $x\to\infty$ numerator and denominator both tend to $0$, so l'H\^opital's Rule applies. Differentiate the top and the bottom:
+\begin{align*}
+\frac{\frac d{dx}\ln(1+2/x)}{\frac d{dx}(1/x)}&=\frac{\frac1{1+2/x}\cdot\left(-\frac2{x^2}\right)}{-\frac1{x^2}} &&\text{(chain rule)}\\
+&=\frac2{1+2/x}\longrightarrow2 &&\text{(cancel }-1/x^2\text{; }2/x\to0\text{)}
+\end{align*}
+%@ div2-a | limit(2/(1+2/x),x,oo) == 2 and limit(log(1+2/x)*x,x,oo) == 2 | &&\text{(cancel }-1/x^2\text{; }2/x\to0\text{)}
+So $g(x)\to2$, hence $\ln a_k=g(k)\to2$ (Theorem~\ref{10.2-thm:fn}). The exponential function is continuous, so $a_k=e^{\ln a_k}\to e^2$ (Theorem~\ref{10.2-thm:contfn}), and $e^2\approx7.389\ne0$. The series \emph{diverges}. Check: $a_{100}=1.02^{100}\approx7.245$ and $a_{1000}\approx7.374$ are already near $7.389$.
+%@ div2-a2 | limit((1+2/k)**k,k,oo) == exp(2) and RND(Q(102,100)**100,3) == Q(7245,1000) and RND(Q(1002,1000)**1000,3) == Q(7374,1000) and RND(exp(2),3) == Q(7389,1000) | $a_{1000}\approx7.374$ are already near $7.389$.
 
-(b) By Theorem~\ref{10.2-thm:growth}(c), $\frac{10^k}{k!}\to0$ through positive values, so the reciprocal $\frac{k!}{10^k}\to\infty$. The terms do not tend to $0$ and the series diverges. (The terms first exceed $1$ at $k=25$: $\frac{25!}{10^{25}}\approx1.55$.)
-%@ div2-b | limit(factorial(k)/10**k,k,oo) == oo and factorial(25)/Integer(10)**25 > 1 and factorial(24)/Integer(10)**24 < 1 and abs(float(factorial(25)/Integer(10)**25)-1.55)<0.01 | $\frac{25!}{10^{25}}\approx1.55$
+\medskip\emph{(b) Let $a_k=\dfrac{k!}{10^k}$.} By Theorem~\ref{10.2-thm:growth}(c), $\dfrac{10^k}{k!}\to0$, and these numbers are positive. The reciprocal of a positive sequence that tends to $0$ tends to $\infty$, so $a_k\to\infty\ne0$. The series \emph{diverges}. Where do the terms pass $1$? Since $a_{k+1}=a_k\cdot\dfrac{k+1}{10}$, the terms decrease while $k+1<10$, are equal at $k=9$ and $k=10$, and increase afterwards; direct computation gives $a_{24}\approx0.620<1<a_{25}\approx1.551$.
+%@ div2-b | limit(factorial(k)/10**k,k,oo) == oo and factorial(24)/Integer(10)**24 < 1 and factorial(25)/Integer(10)**25 > 1 and RND(factorial(24)/Integer(10)**24,3) == Q(620,1000) and RND(factorial(25)/Integer(10)**25,3) == Q(1551,1000) | gives $a_{24}\approx0.620<1<a_{25}\approx1.551$.
 
-(c) Now $\frac{10^k}{k!}\to0$ by the same theorem. The test is inconclusive. (This series does converge, as a later test will show; the Divergence Test cannot tell.)
-%@ div2-c | limit(10**k/factorial(k),k,oo) == 0 | $\frac{10^k}{k!}\to0$ by the same theorem
+\medskip\emph{(c) Let $a_k=\dfrac{10^k}{k!}$.} By the same theorem $a_k\to0$, so the test is \emph{inconclusive}. (This series does converge, as a later test will show; the Divergence Test cannot tell.)
+%@ div2-c | limit(10**k/factorial(k),k,oo) == 0 | test will show; the Divergence Test cannot tell.)
 \end{exmp}
 
 \begin{kc}{The Divergence Test}{divkc}
@@ -82,22 +116,74 @@ For each series, say whether the Divergence Test shows divergence or is inconclu
 The harmonic series $\displaystyle\sum_{k=1}^\infty\frac1k$ diverges, although its terms tend to $0$. More precisely, $H_{2^m}\ge1+\dfrac m2$ for every integer $m\ge0$, where $H_n=1+\frac12+\cdots+\frac1n$.
 \end{thm}
 \begin{proof}
-We show by induction that $H_{2^m}\ge1+\frac m2$. For $m=0$: $H_1=1$. For the inductive step, the terms added between $H_{2^m}$ and $H_{2^{m+1}}$ are $\frac1{2^m+1},\dots,\frac1{2^{m+1}}$, which are $2^m$ numbers, each at least the smallest of them, $\frac1{2^{m+1}}$. So
-\[
-H_{2^{m+1}}-H_{2^m}\ge2^m\cdot\frac1{2^{m+1}}=\frac12 ,
-\]
-and the inductive hypothesis gives $H_{2^{m+1}}\ge1+\frac m2+\frac12=1+\frac{m+1}2$.
-%@ harm-a | all(harmonic(2**j) >= 1+Q(j,2) for j in range(0,11)) and all(harmonic(2**(j+1))-harmonic(2**j) >= Q(1,2) for j in range(0,10)) | H_{2^{m+1}}-H_{2^m}\ge2^m\cdot\frac1{2^{m+1}}=\frac12 ,
+\emph{Claim $P(m)$:} $H_{2^m}\ge1+\dfrac m2$. We prove $P(m)$ for every integer $m\ge0$ by induction.
 
-The partial sums $H_n$ are increasing (the terms are positive) and the subsequence $H_{2^m}\ge1+\frac m2$ is not bounded above, so $\{H_n\}$ is not bounded above. By Theorem~\ref{10.3-thm:posterms}(b), $H_n\to\infty$.
+\medskip\emph{Base case $m=0$.} $H_{2^0}=H_1=1=1+\dfrac02$, so $P(0)$ holds.
+
+\medskip\emph{Inductive step.} Let $m\ge0$ and assume $P(m)$ (the inductive hypothesis). Going from $H_{2^m}$ to $H_{2^{m+1}}$ adds the terms with $k=2^m+1,\dots,2^{m+1}$. There are $2^{m+1}-2^m=2^m$ of them, and for each of them $k\le2^{m+1}$, so $\frac1k\ge\frac1{2^{m+1}}$. Therefore
+\begin{align*}
+H_{2^{m+1}}-H_{2^m}&=\sum_{k=2^m+1}^{2^{m+1}}\frac1k &&\text{(definition of }H_n\text{)}\\
+&\ge2^m\cdot\frac1{2^{m+1}} &&\text{(}2^m\text{ terms, each }\ge\tfrac1{2^{m+1}}\text{)}\\
+&=\frac12 &&\text{(}2^m/2^{m+1}=\tfrac12\text{)}
+\end{align*}
+%@ harm-a | all(harmonic(2**j) >= 1+Q(j,2) for j in range(0,11)) and all(harmonic(2**(j+1))-harmonic(2**j) >= Q(1,2) for j in range(0,10)) and 2**3*Q(1,2**4) == Q(1,2) | &=\frac12 &&\text{(}2^m/2^{m+1}=\tfrac12\text{)}
+and the inductive hypothesis gives
+\[
+H_{2^{m+1}}=H_{2^m}+\bigl(H_{2^{m+1}}-H_{2^m}\bigr)\ge1+\frac m2+\frac12=1+\frac{m+1}2 .
+\]
+This is $P(m+1)$, which completes the induction. The figure shows the blocks for $m=0,1,2,3$: the terms of block $m$ (the bars with $k=2^m+1,\dots,2^{m+1}$) are all at least as high as the thick segment at height $\frac1{2^{m+1}}$, and the thick segment over the block has area $2^m\cdot\frac1{2^{m+1}}=\frac12$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.7cm,y=3.2cm]
+  \foreach \k/\c in {1/gray!25,2/blue!15,3/red!15,4/red!15,5/green!15,6/green!15,7/green!15,8/green!15,9/orange!15,10/orange!15,11/orange!15,12/orange!15,13/orange!15,14/orange!15,15/orange!15,16/orange!15} {\draw[fill=\c] (\k-0.5,0) rectangle (\k+0.5,{1/\k});}
+  \draw[->] (-0.3,0) -- (17.3,0) node[right] {$k$};
+  \draw[ultra thick] (1.5,0.5) -- (2.5,0.5);
+  \draw[ultra thick] (2.5,0.25) -- (4.5,0.25);
+  \draw[ultra thick] (4.5,0.125) -- (8.5,0.125);
+  \draw[ultra thick] (8.5,0.0625) -- (16.5,0.0625);
+%@ harm-blk | all(2**i*Q(1,2**(i+1)) == Q(1,2) for i in range(0,4)) and 2**3*Q(1,2**4) == Q(1,2) | \draw[ultra thick] (8.5,0.0625) -- (16.5,0.0625);
+  \foreach \k in {1,2,4,8,16} \node[below,font=\scriptsize] at (\k,0) {$\k$};
+  \node[font=\scriptsize] at (2,-0.2) {$m=0$};
+  \node[font=\scriptsize] at (3.5,-0.2) {$m=1$};
+  \node[font=\scriptsize] at (6.5,-0.2) {$m=2$};
+  \node[font=\scriptsize] at (12.5,-0.2) {$m=3$};
+  \node[right,font=\scriptsize] at (3,0.8) {block $m$: thick segment at height $\frac1{2^{m+1}}$, area $\frac12$};
+\end{tikzpicture}
+\end{center}
+
+\medskip\emph{Conclusion: divergence.} The terms $\frac1k$ are positive, so $\{H_n\}$ is nondecreasing. It is not bounded above: given any number $K$, choose an integer $m\ge2K$; then $H_{2^m}\ge1+\frac m2\ge1+K>K$. By Theorem~\ref{10.3-thm:posterms}(b), $H_n\to\infty$, so the harmonic series diverges.
 \end{proof}
 
 \begin{exmp}{How slowly does the harmonic series diverge?}{harmex}
 How many terms are needed for the partial sums $H_n$ to exceed $10$?
 
-\textbf{Solution.} The theorem gives $H_{2^m}\ge1+\frac m2$, which reaches $10$ when $m=18$. So $2^{18}=262144$ terms are enough. That is generous: in fact $H_n$ first exceeds $10$ at $n=12367$ ($H_{12366}\approx9.99996$ and $H_{12367}\approx10.00004$). Even so, adding a million terms gives only $H_{10^6}\approx14.39$.
-%@ harm-b | 1+Q(18,2) == 10 and 2**18 == 262144 and sum(1.0/i for i in range(1,12368)) > 10 and sum(1.0/i for i in range(1,12367)) < 10 | $H_{12366}\approx9.99996$ and $H_{12367}\approx10.00004$
-%@ harm-c | abs(float(log(10**6)+EulerGamma+Q(1,2*10**6))-14.3927)<1e-3 | $H_{10^6}\approx14.39$
+\textbf{Solution.} \emph{Step 1: a number of terms that is enough.} By Theorem~\ref{thm:harm}, $H_{2^m}\ge1+\frac m2$. We want $1+\frac m2\ge10$, that is $m\ge18$. Take $m=18$: $H_{2^{18}}\ge10$, and $2^{18}=262144$. So $262144$ terms are enough.
+
+\medskip\emph{Step 2: the true answer.} That is generous. Adding the terms one by one (a computation, not a formula) shows that $H_{12366}\approx9.99996<10<H_{12367}\approx10.00004$, so $H_n$ first exceeds $10$ at $n=12367$.
+%@ harm-b | sum(1.0/i for i in range(1,12368)) > 10 and sum(1.0/i for i in range(1,12367)) < 10 and RND(sum(1.0/i for i in range(1,12367)),5) == Q(999996,10**5) and RND(sum(1.0/i for i in range(1,12368)),5) == Q(1000004,10**5) | .00004$, so $H_n$ first exceeds $10$ at $n=12367$.
+(A cross-check: the quoted estimate $H_n\approx\ln n+0.5772$ gives $\ln n\approx9.4228$, so $n\approx12366$.)
+%@ harm-x | RND(10-EulerGamma,4) == Q(94228,10**4) | $ gives $\ln n\approx9.4228$, so $n\approx12366$.)
+Even a million terms give only $H_{10^6}\approx14.39$.
+%@ harm-c | abs(float(log(10**6)+EulerGamma+Q(1,2*10**6))-14.3927)<1e-3 and RND(log(10**6)+EulerGamma+Q(1,2*10**6),2) == Q(1439,100) | a million terms give only $H_{10^6}\approx14.39$.
+
+\medskip\emph{Conclusion.} The theorem guarantees $H_n>10$ for $n\ge262144$, and in fact $n=12367$ is the first such index. The figure shows $H_{2^m}$ against the guaranteed line $1+\frac m2$: the partial sums always lie above the line, but both climb only by $\frac12$ (the line) or about $0.69$ (the dots) each time the number of terms doubles.
+
+\begin{center}
+\begin{tikzpicture}[x=0.8cm,y=0.75cm]
+  \draw[->] (0,0) -- (11,0) node[right] {$m$};
+  \draw[->] (0,0) -- (0,8.3) node[above] {sum};
+  \foreach \m in {2,4,...,10} \node[below,font=\scriptsize] at (\m,0) {$\m$};
+  \foreach \v in {2,4,6,8} \node[left,font=\scriptsize] at (0,\v) {$\v$};
+  \draw[thick,red!70!black] (0,1) -- (10,6);
+  \foreach \m/\v in {0/1,1/1.5,2/2.0833,3/2.7179,4/3.3807,5/4.0585,6/4.7439,7/5.4331,8/6.1243,9/6.8165,10/7.5092} {
+    \fill[blue!70!black] (\m,\v) circle (1.7pt);
+  }
+%@ g-harm | all(abs(float(harmonic(2**i))-v)<5e-4 for i,v in [(0,1),(1,1.5),(2,2.0833),(3,2.7179),(4,3.3807),(5,4.0585),(6,4.7439),(7,5.4331),(8,6.1243),(9,6.8165),(10,7.5092)]) and all(harmonic(2**i) >= 1+Q(i,2) for i in range(0,11)) and 1+Q(10,2) == 6 | ,6/4.7439,7/5.4331,8/6.1243,9/6.8165,10/7.5092} {
+  \node[right,font=\scriptsize,text=black] at (10.2,7.5) {$7.51$};
+  \node[right,font=\scriptsize,text=red!70!black] at (10.2,6) {$1+m/2$};
+  \node[right,font=\scriptsize,blue!70!black] at (0.3,6.8) {dots: $H$ at $n=2^m$};
+\end{tikzpicture}
+\end{center}
 A series whose partial sums need more than $10^{4}$ terms to reach $10$ is a vivid reminder that a table of values cannot decide convergence (compare Pause and think~\ref{10.1-think:table}).
 \end{exmp}
 
@@ -122,6 +208,8 @@ An integral is a limit of sums, and a series is a sum, so it is natural to compa
   \node[below] at (1,0) {$1$};
   \node[below] at (6,0) {$6$};
   \node[above] at (3.5,1) {above the curve};
+  \node[below,font=\scriptsize] at (3.5,-0.2) {area $=H_5\approx2.283$};
+%@ g-int1 | abs(float(harmonic(5))-2.2833)<1e-4 and RND(harmonic(5),3) == Q(2283,1000) | ] at (3.5,-0.2) {area $=H_5\approx2.283$};
   \begin{scope}[xshift=8.5cm]
     \foreach \k in {1,...,5} {\draw[fill=red!15] (\k,0) rectangle (\k+1,{1/(\k+1)});}
     \draw[thick,domain=1:6,samples=60,variable=\x] plot ({\x},{1/\x});
@@ -129,11 +217,15 @@ An integral is a limit of sums, and a series is a sum, so it is natural to compa
     \node[below] at (1,0) {$1$};
     \node[below] at (6,0) {$6$};
     \node[above] at (3.5,1) {below the curve};
+    \node[below,font=\scriptsize] at (3.5,-0.2) {area $=H_6-1=1.450$};
+%@ g-int2 | RND(harmonic(6)-1,3) == Q(1450,1000) | =\scriptsize] at (3.5,-0.2) {area $=H_6-1=1.450$};
   \end{scope}
 \end{tikzpicture}
 \end{center}
 
-The left rectangles have total area $f(1)+\cdots+f(5)$, which is at least $\int_1^6f$; the right ones have total area $f(2)+\cdots+f(6)$, which is at most $\int_1^6f$. Squeezing the integral between two sums of the series is exactly what the proof does. For a function that is decreasing, each rectangle comparison goes the same way, so we need that hypothesis.
+The left rectangles have total area $f(1)+\cdots+f(5)=H_5\approx2.283$, which is at least $\int_1^6f=\ln6\approx1.792$; the right ones have total area $f(2)+\cdots+f(6)=H_6-1=1.45$, which is at most $\int_1^6f$.
+%@ g-int3 | RND(log(6),3) == Q(1792,1000) and harmonic(6)-1 < log(6) and log(6) < harmonic(5) and harmonic(5) == Q(137,60) | +f(6)=H_6-1=1.45$, which is at most $\int_1^6f$.
+Squeezing the integral between two sums of the series is exactly what the proof does. For a function that is decreasing, each rectangle comparison goes the same way, so we need that hypothesis.
 
 A function $f$ is \emph{decreasing} on an interval if $f(x)>f(y)$ whenever $x<y$ in the interval.
 
@@ -146,30 +238,86 @@ Let $N$ be a positive integer. Let $f$ be continuous, positive and decreasing on
 \end{enumerate}
 \end{thm}
 \begin{proof}
-Write $F(b)=\int_N^bf(x)\,dx$ and $s_n=\sum_{k=N}^na_k$.
+\emph{Hypotheses.} $N$ is a positive integer; $f$ is continuous, positive and decreasing on $[N,\infty)$; $a_k=f(k)$. Write $F(b)=\int_N^bf(x)\,dx$ for $b\ge N$ and $s_n=\sum_{k=N}^na_k$.
 
-\emph{Step 1: one rectangle at a time.} For every $k\ge N$,
+\medskip\emph{Step 1: one rectangle at a time.} For every integer $k\ge N$,
 \[
 a_{k+1}<\int_k^{k+1}f(x)\,dx<a_k .
 \]
-Indeed, $f(k+1)\le f(x)\le f(k)$ for $k\le x\le k+1$. The functions $f(x)-f(k+1)$ and $f(k)-f(x)$ are continuous, are $\ge0$ on $[k,k+1]$, and are positive at the midpoint $x=k+\frac12$ (because $f$ is decreasing). A continuous nonnegative function that is positive at some point has a positive integral, so both inequalities are strict (the interval has length $1$).
+\emph{Proof of Step 1.} Fix $k\ge N$. On $[k,k+1]$ define $g(x)=f(x)-f(k+1)$ and $h(x)=f(k)-f(x)$. Both are continuous. Because $f$ is decreasing, $f(x)\ge f(k+1)$ and $f(k)\ge f(x)$ for $k\le x\le k+1$, so $g\ge0$ and $h\ge0$. At the midpoint $x=k+\frac12$ we have $k<k+\frac12<k+1$, so $f(k+\frac12)>f(k+1)$ and $f(k)>f(k+\frac12)$: that is, $g(k+\frac12)>0$ and $h(k+\frac12)>0$. A continuous function that is nonnegative on an interval and positive at one point has a positive integral over the interval (it exceeds a positive number on a small subinterval around the point, and is $\ge0$ elsewhere). Hence $\int_k^{k+1}g>0$ and $\int_k^{k+1}h>0$. Since the interval has length $1$,
+\begin{align*}
+\int_k^{k+1}g&=\int_k^{k+1}f(x)\,dx-f(k+1) &&\text{(integral of a constant)}\\
+\int_k^{k+1}h&=f(k)-\int_k^{k+1}f(x)\,dx &&\text{(integral of a constant)}
+\end{align*}
+and both left sides are positive, which gives $a_{k+1}=f(k+1)<\int_k^{k+1}f<f(k)=a_k$. The figure shows the case $f(x)=\frac1x$, $k=2$.
 
-\emph{Step 2: add up.} Adding the inequalities of Step 1 for $k=N,\dots,n$ gives
+\begin{center}
+\begin{tikzpicture}[x=3cm,y=6cm]
+  \draw[fill=blue!10,dashed] (2,0) rectangle (3,0.5);
+  \draw[fill=blue!25] (2,0) rectangle (3,{1/3});
+  \draw[thick,domain=2:3,samples=40,variable=\x] plot ({\x},{1/\x});
+  \draw[->] (1.5,0) -- (3.6,0) node[right] {$x$};
+  \node[below] at (2,0) {$k=2$};
+  \node[below] at (3,0) {$k+1=3$};
+  \fill (2,0.5) circle (1.7pt);
+%@ g-st1 | Q(1,3) < log(Q(3,2)) and log(Q(3,2)) < Q(1,2) and RND(log(Q(3,2)),3) == Q(405,1000) | \fill (2,0.5) circle (1.7pt);
+  \fill (3,{1/3}) circle (1.7pt);
+%@ g-st2 | RND(1/Integer(3),3) == Q(333,1000) | \fill (3,{1/3}) circle (1.7pt);
+  \node[left] at (2,0.5) {$a_k=f(2)=\frac12$};
+  \node[right] at (3,{1/3}) {$a_{k+1}=f(3)=\frac13$};
+  \node[above] at (2.5,0.56) {$\int_k^{k+1}f=\ln\frac32\approx0.405$};
+  \node[font=\scriptsize] at (2.5,0.15) {darker: area $=a_{k+1}$};
+\end{tikzpicture}
+\end{center}
+
+\medskip\emph{Step 2: add up.} Add the inequalities of Step 1 for $k=N,N+1,\dots,n$ (with $n\ge N$). The left sides add to $a_{N+1}+\cdots+a_{n+1}=s_{n+1}-a_N$ (reindex and drop the first term). The middle terms add to $\int_N^{N+1}f+\cdots+\int_n^{n+1}f=\int_N^{n+1}f=F(n+1)$ (additivity of the integral over adjacent intervals). The right sides add to $a_N+\cdots+a_n=s_n$. So
 \[
 s_{n+1}-a_N<F(n+1)<s_n\qquad(n\ge N).\tag{$*$}
 \]
-The right inequality is the first claim of (c); replacing $n$ by $n-1$ in the left one gives $s_n<a_N+F(n)$ for $n\ge N+1$, the second claim.
+The right inequality is the first claim of (c). Replacing $n$ by $n-1$ in the left inequality (this needs $n-1\ge N$) gives $s_n-a_N<F(n)$, that is $s_n<a_N+F(n)$ for $n\ge N+1$: the second claim of (c). So part (c) is proved.
+%@ int-s2 | all(float(harmonic(j+1))-1 < float(log(j+1)) and float(log(j+1)) < float(harmonic(j)) for j in range(1,40)) and harmonic(3)-1 == Q(5,6) | $: the second claim of (c). So part (c) is proved.
 
-\emph{Step 3: part (a).} Suppose $\sum a_k$ converges to $S$. The terms are positive, so $s_n\le S$ for every $n$ (Theorem~\ref{10.3-thm:posterms}(a)), and by $(*)$, $F(n+1)<S$ for every integer $n\ge N$. The function $F$ is nondecreasing, so by Theorem~\ref{app-thm:posint}(b) it is bounded above, and by part (a) of that theorem the improper integral converges. Conversely, suppose $\int_N^\infty f$ converges to $I$. Theorem~\ref{app-thm:posint}(a) gives $F(b)\le I$ for all $b$, so by $(*)$, $s_{n+1}<a_N+F(n+1)\le a_N+I$: the partial sums of the positive series are bounded above, so the series converges by Theorem~\ref{10.3-thm:posterms}. Each of the two statements implies the other, so if one diverges, so does the other.
+\medskip\emph{Step 3: part (a).} We prove two implications.
 
-\emph{Step 4: part (b).} Now let both converge. For $k\ge N$ put $p_k=a_k-\int_k^{k+1}f$ and $q_k=\int_k^{k+1}f-a_{k+1}$; both are positive by Step 1. Adding up,
+\emph{(i) If $\sum a_k$ converges, then $\int_N^\infty f$ converges.} Let $S$ be the sum. The terms are positive, so $s_n\le S$ for every $n$ (Theorem~\ref{10.3-thm:posterms}(a)). By the right inequality of $(*)$, $F(n+1)<s_n\le S$ for every integer $n\ge N$. So the numbers $F(m)$, $m$ an integer, are bounded above by $S$. The function $F$ is nondecreasing (Theorem~\ref{app-thm:posint}, because $f\ge0$), so by Theorem~\ref{app-thm:posint}(b) $F$ is bounded above, and by Theorem~\ref{app-thm:posint}(a) the improper integral converges.
+
+\emph{(ii) If $\int_N^\infty f$ converges, then $\sum a_k$ converges.} Let $I$ be the integral. Theorem~\ref{app-thm:posint}(a) gives $F(b)\le I$ for every $b$. By the left inequality of $(*)$, $s_{n+1}<a_N+F(n+1)\le a_N+I$ for every $n\ge N$. So the partial sums of the positive series are bounded above by $a_N+I$, and the series converges by Theorem~\ref{10.3-thm:posterms}(a).
+
+By (i) and (ii), each of the two statements implies the other. So if one of them diverges, the other cannot converge, and so it diverges too. This proves (a).
+
+\medskip\emph{Step 4: part (b).} Now let both converge, to $S$ and $I$. For $k\ge N$ put
 \[
-\sum_{k=N}^np_k=s_n-F(n+1),\qquad\sum_{k=N}^nq_k=a_N+F(n+1)-s_{n+1}.
+p_k=a_k-\int_k^{k+1}f(x)\,dx,\qquad q_k=\int_k^{k+1}f(x)\,dx-a_{k+1}.
 \]
-As $n\to\infty$, $s_n\to S$ and $F(n+1)\to I$ (Theorem~\ref{app-thm:fofa}(b)), so the two sums on the left converge to $S-I$ and $a_N+I-S$ by the limit laws. Each is the value of a series of positive terms, hence at least its first term (Theorem~\ref{10.3-thm:posterms}(a)): $S-I\ge p_N>0$ and $a_N+I-S\ge q_N>0$. This is (b).
+Both are positive by Step 1. Adding for $k=N,\dots,n$ and using the same sums as in Step 2,
+\[
+\sum_{k=N}^np_k=s_n-F(n+1),\qquad\sum_{k=N}^nq_k=F(n+1)-\bigl(s_{n+1}-a_N\bigr)=a_N+F(n+1)-s_{n+1}.
+\]
+Let $n\to\infty$. Then $s_n\to S$, $s_{n+1}\to S$, and $F(n+1)\to I$ (Theorem~\ref{app-thm:fofa}(b) applied to the function $x\mapsto F(x+1)$, which tends to $I$). By the limit laws the two sums on the left converge to $S-I$ and $a_N+I-S$. Each is the value of a series of positive terms, hence at least its first term (Theorem~\ref{10.3-thm:posterms}(a), the partial sums are nondecreasing): $S-I\ge p_N>0$ and $a_N+I-S\ge q_N>0$. These two inequalities say $I<S$ and $S<a_N+I$. This is (b), and it shows $S\ne I$.
+%@ int-s4 | 1 < zeta(2) and zeta(2) < 2 and RND(zeta(2),4) == Q(16449,10**4) | and $S<a_N+I$. This is (b), and it shows $S\ne I$.
 \end{proof}
 
-If $f$ is only nonincreasing, the same proof works with $\le$ in Step 1, and (a) still holds; the inequalities in (b) and (c) then become non-strict. Note what the theorem does \emph{not} say: the value of the integral is not the value of the series.
+If $f$ is only nonincreasing, the same proof works with $\le$ in Step 1 (the midpoint argument, which needs a strict inequality, is not available), and (a) still holds because it only uses $\le$; the inequalities in (b) and (c) then become non-strict. Note what the theorem does \emph{not} say: the value of the integral is not the value of the series.
+
+\medskip The next picture shows part (c) for $f(x)=\frac1x$ and $N=1$: the partial sums $H_n$ (dots) lie between $\ln(n+1)$ (the lower curve) and $1+\ln n$ (the upper curve). At $n=1$ the upper bound is an equality because part (c) only claims it for $n\ge N+1=2$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.8cm,y=1.5cm]
+  \draw[->] (0,0) -- (11,0) node[right] {$n$};
+  \draw[->] (0,0) -- (0,3.6) node[above] {$H_n$};
+  \foreach \n in {2,4,...,10} \node[below,font=\scriptsize] at (\n,0) {$\n$};
+  \foreach \v in {1,2,3} \node[left,font=\scriptsize] at (0,\v) {$\v$};
+  \draw[thick,domain=1:10,samples=60,variable=\x,red!70!black] plot ({\x},{ln(\x+1)});
+  \draw[thick,domain=1:10,samples=60,variable=\x,green!50!black] plot ({\x},{1+ln(\x)});
+  \foreach \n/\v in {1/1,2/1.5,3/1.8333,4/2.0833,5/2.2833,6/2.45,7/2.5929,8/2.7179,9/2.829,10/2.929} {
+    \fill[blue!70!black] (\n,\v) circle (1.7pt);
+  }
+%@ g-int5 | all(abs(float(harmonic(i))-v)<5e-4 for i,v in [(1,1),(2,1.5),(3,1.8333),(4,2.0833),(5,2.2833),(6,2.45),(7,2.5929),(8,2.7179),(9,2.829),(10,2.929)]) and all(float(log(i+1)) < float(harmonic(i)) for i in range(1,11)) and all(float(harmonic(i)) < 1+float(log(i)) for i in range(2,11)) and harmonic(10) == Q(7381,2520) | .2833,6/2.45,7/2.5929,8/2.7179,9/2.829,10/2.929} {
+  \node[right,font=\scriptsize,text=red!70!black] at (10.2,2.4) {$\ln(n+1)$};
+  \node[right,font=\scriptsize,text=green!50!black] at (10.2,3.3) {$1+\ln n$};
+  \node[right,font=\scriptsize,text=blue!70!black] at (10.2,2.93) {$H_n$};
+\end{tikzpicture}
+\end{center}
 
 \begin{proc}{Using the Integral Test}{intproc}
 \begin{enumerate}[nosep]
@@ -183,36 +331,156 @@ If $f$ is only nonincreasing, the same proof works with $\le$ in Step 1, and (a)
 \begin{exmp}{Convergence with bounds on the sum}{intex}
 Show that $\displaystyle\sum_{k=1}^\infty ke^{-k^2}$ converges and trap its sum between two numbers.
 
-\textbf{Solution.} Let $f(x)=xe^{-x^2}$. It is continuous and positive. Its derivative is $f'(x)=(1-2x^2)e^{-x^2}$, which is negative for $x\ge1$, so $f$ is decreasing on $[1,\infty)$ and $N=1$ works. The integral is
+\textbf{Solution.} Follow Procedure~\ref{proc:intproc}.
+
+\medskip\emph{Step 1: the function.} Let $f(x)=xe^{-x^2}$, so $a_k=f(k)$.
+
+\medskip\emph{Step 2: the hypotheses.} $f$ is a product of continuous functions, so it is continuous; it is positive for $x>0$. By the product and chain rules,
+\begin{align*}
+f'(x)&=1\cdot e^{-x^2}+x\cdot(-2x)e^{-x^2} &&\text{(product rule, chain rule)}\\
+&=(1-2x^2)e^{-x^2} &&\text{(factor }e^{-x^2}\text{)}
+\end{align*}
+%@ int-a1 | simplify(diff(x*exp(-x**2),x) - (1-2*x**2)*exp(-x**2)) == 0 | (1-2x^2)e^{-x^2} &&\text{(factor }e^{-x^2}\text{)}
+For $x\ge1$, $1-2x^2\le-1<0$ and $e^{-x^2}>0$, so $f'(x)<0$: $f$ is decreasing on $[1,\infty)$ and $N=1$ works.
+
+\medskip\emph{Step 3: the integral.} An antiderivative is $-\frac12e^{-x^2}$, because $\frac d{dx}\left(-\frac12e^{-x^2}\right)=-\frac12\cdot(-2x)e^{-x^2}=xe^{-x^2}$ (chain rule). So
+\begin{align*}
+\int_1^\infty xe^{-x^2}\,dx&=\lim_{b\to\infty}\Big[-\tfrac12e^{-x^2}\Big]_1^b &&\text{(definition of the improper integral)}\\
+&=\lim_{b\to\infty}\Bigl(-\tfrac12e^{-b^2}+\tfrac12e^{-1}\Bigr) &&\text{(evaluate at }b\text{ and at }1\text{)}\\
+&=\frac1{2e}\approx0.184 &&\text{(}e^{-b^2}\to0\text{)}
+\end{align*}
+%@ int-a | integrate(x*exp(-x**2),(x,1,oo)) == exp(-1)/2 and RND(exp(-1)/2,3) == Q(184,1000) and ANT(-exp(-x**2)/2, x*exp(-x**2), [Q(1,2),1,Q(3,2),2]) == 0 | {2e}\approx0.184 &&\text{(}e^{-b^2}\to0\text{)}
+\medskip\emph{Step 4: conclusion.} The integral converges, so the series converges by the Integral Test. By part (b), $I<S<a_1+I$ with $I=\frac1{2e}$ and $a_1=e^{-1}$, so
 \[
-\int_1^\infty xe^{-x^2}\,dx=\lim_{b\to\infty}\left[-\frac12e^{-x^2}\right]_1^b=\frac1{2e}\approx0.184 .
+\frac1{2e}<S<\frac1e+\frac1{2e}=\frac3{2e},\qquad\text{that is}\qquad0.184<S<0.552 .
 \]
-%@ int-a | simplify(diff(x*exp(-x**2),x) - (1-2*x**2)*exp(-x**2)) == 0 and integrate(x*exp(-x**2),(x,1,oo)) == exp(-1)/2 | =\frac1{2e}\approx0.184 .
-It converges, so the series converges, by the Integral Test. By part (b), $\dfrac1{2e}<S<a_1+\dfrac1{2e}=\dfrac3{2e}$, that is, $0.184<S<0.552$. (The sum is in fact about $0.405$.)
-%@ int-b | abs(float(exp(-1)/2)-0.1839)<1e-4 and abs(float(3*exp(-1)/2)-0.5518)<1e-4 and 0.1839 < sum(float(j*exp(-j**2)) for j in range(1,30)) < 0.5518 | $0.184<S<0.552$
+%@ int-b | 0.1839 < sum(float(j*exp(-j**2)) for j in range(1,30)) and sum(float(j*exp(-j**2)) for j in range(1,30)) < 0.5518 and RND(exp(-1)/2,3) == Q(184,1000) and RND(3*exp(-1)/2,3) == Q(552,1000) | {2e},\qquad\text{that is}\qquad0.184<S<0.552 .
+\emph{Check.} The first three terms already give $S\approx0.3679+0.0366+0.0004=0.4049$, inside the interval.
+%@ int-b2 | RND(sum(j*exp(-j**2) for j in range(1,5)),4) == Q(4049,10**4) | .3679+0.0366+0.0004=0.4049$, inside the interval.
+
+\begin{center}
+\begin{tikzpicture}[x=2cm,y=7cm]
+  \fill[blue!15] (1,0) -- plot[domain=1:4,samples=60,variable=\x] ({\x},{\x*exp(-\x*\x)}) -- (4,0) -- cycle;
+  \draw[thick,domain=0.2:4,samples=80,variable=\x] plot ({\x},{\x*exp(-\x*\x)});
+  \draw[->] (0,0) -- (4.3,0) node[right] {$x$};
+  \foreach \k in {1,2,3} \node[below,font=\scriptsize] at (\k,0) {$\k$};
+  \fill (1,{exp(-1)}) circle (1.7pt);
+%@ g-int6 | RND(exp(-1),3) == Q(368,1000) | \fill (1,{exp(-1)}) circle (1.7pt);
+  \fill (2,{2*exp(-4)}) circle (1.7pt);
+%@ g-int7 | RND(2*exp(-4),3) == Q(37,1000) | \fill (2,{2*exp(-4)}) circle (1.7pt);
+  \fill (0.7071,{0.7071*exp(-0.5)}) circle (1.7pt);
+%@ g-int8 | abs(float(sqrt(Q(1,2))*exp(-Q(1,2)))-0.4289)<1e-4 and RND(sqrt(Q(1,2)),4) == Q(7071,10**4) | \fill (0.7071,{0.7071*exp(-0.5)}) circle (1.7pt);
+  \draw[gray] (1,{exp(-1)}) -- (1.45,0.33);
+  \node[right,font=\scriptsize] at (1.45,0.33) {$a_1=e^{-1}\approx0.368$};
+  \draw[gray] (2,{2*exp(-4)}) -- (2.4,0.15);
+  \node[right,font=\scriptsize] at (2.4,0.15) {$a_2=2e^{-4}\approx0.037$};
+  \draw[gray] (0.7071,{0.7071*exp(-0.5)}) -- (0.35,0.47);
+  \node[left,font=\scriptsize] at (0.35,0.47) {maximum at $x=1/\surd2$};
+  \node[font=\scriptsize] at (1.4,0.055) {$\int_1^\infty f=\frac1{2e}$};
+\end{tikzpicture}
+\end{center}
+The figure shows $f$ rising to its maximum at $x=\frac1{\sqrt2}\approx0.707$ and decreasing from there on (so certainly from $x=1$); the shaded area is the integral $\frac1{2e}$.
 \end{exmp}
 
 \begin{exmp}{Logarithms in the denominator}{lnex}
 Decide whether (a)~$\displaystyle\sum_{k=2}^\infty\frac1{k\ln k}$ and (b)~$\displaystyle\sum_{k=2}^\infty\frac1{k(\ln k)^2}$ converge.
 
-\textbf{Solution.} Both functions are positive and continuous on $[2,\infty)$, and both are decreasing there because their denominators ($x\ln x$ and $x(\ln x)^2$) are positive and increasing. Use $N=2$.
+\textbf{Solution.} \emph{Hypotheses for both.} Let $f(x)=\dfrac1{x\ln x}$ in (a) and $f(x)=\dfrac1{x(\ln x)^2}$ in (b), on $[2,\infty)$. For $x\ge2$, $\ln x\ge\ln2>0$, so each denominator is positive and each $f$ is continuous and positive. For the denominators $g(x)=x\ln x$ and $h(x)=x(\ln x)^2$ we compute
+\begin{align*}
+g'(x)&=\ln x+x\cdot\frac1x=\ln x+1>0 &&\text{(product rule)}\\
+h'(x)&=(\ln x)^2+x\cdot\frac{2\ln x}x=\ln x\,(\ln x+2)>0 &&\text{(product, chain rule)}
+\end{align*}
+%@ ln-h | simplify(diff(x*log(x),x) - (log(x)+1)) == 0 and simplify(diff(x*log(x)**2,x) - log(x)*(log(x)+2)) == 0 | =\ln x\,(\ln x+2)>0 &&\text{(product, chain rule)}
+for $x\ge2$. So both denominators are positive and increasing, and a reciprocal of a positive increasing function is decreasing: $f$ is decreasing on $[2,\infty)$. Use $N=2$.
 
-(a) Since $\frac d{dx}\ln(\ln x)=\frac1{x\ln x}$, $\displaystyle\int_2^b\frac{dx}{x\ln x}=\ln(\ln b)-\ln(\ln2)\to\infty$ as $b\to\infty$. The integral diverges, so the series diverges (extremely slowly).
-%@ ln-a | limit(log(log(b)),b,oo) == oo and simplify(diff(log(log(x)),x) - 1/(x*log(x))) == 0 | $\displaystyle\int_2^b\frac{dx}{x\ln x}=\ln(\ln b)-\ln(\ln2)\to\infty$
+\medskip\emph{(a) The integral.} Substitute $u=\ln x$, $du=\dfrac{dx}x$; the limits $2$ and $b$ become $\ln2$ and $\ln b$:
+\begin{align*}
+\int_2^b\frac{dx}{x\ln x}&=\int_{\ln2}^{\ln b}\frac{du}u &&\text{(substitution }u=\ln x\text{)}\\
+&=\ln(\ln b)-\ln(\ln2) &&\text{(antiderivative }\ln u\text{)}
+\end{align*}
+%@ ln-a | limit(log(log(b)),b,oo) == oo and simplify(diff(log(log(x)),x) - 1/(x*log(x))) == 0 | )-\ln(\ln2) &&\text{(antiderivative }\ln u\text{)}
+As $b\to\infty$, $\ln b\to\infty$ and then $\ln(\ln b)\to\infty$, so the integral diverges. By the Integral Test the series (a) \emph{diverges}. It does so extremely slowly: by part (c) of the test, $s_n>\int_2^{n+1}f=\ln\ln(n+1)-\ln\ln2$, and for $n=10^6$ the bound is only about $2.99$ (the partial sum is also below $a_2+\int_2^{n}f\approx3.71$).
+%@ ln-a2 | RND(log(log(10**6+1))-log(log(2)),2) == Q(299,100) and RND(1/(2*log(2))+log(log(10**6))-log(log(2)),2) == Q(371,100) | sum is also below $a_2+\int_2^{n}f\approx3.71$).
 
-(b) Since $\frac d{dx}\left(-\frac1{\ln x}\right)=\frac1{x(\ln x)^2}$, $\displaystyle\int_2^b\frac{dx}{x(\ln x)^2}=\frac1{\ln2}-\frac1{\ln b}\to\frac1{\ln2}\approx1.443$. The integral converges, so the series converges, with $1.443<S<\frac1{2(\ln2)^2}+1.443$.
-%@ ln-b | simplify(diff(-1/log(x),x) - 1/(x*log(x)**2)) == 0 and limit(1/log(2)-1/log(b),b,oo) == 1/log(2) and abs(float(1/log(2))-1.4427)<1e-4 | \to\frac1{\ln2}\approx1.443
+\medskip\emph{(b) The integral.} Substitute $u=\ln x$ again:
+\begin{align*}
+\int_2^b\frac{dx}{x(\ln x)^2}&=\int_{\ln2}^{\ln b}u^{-2}\,du &&\text{(substitution }u=\ln x\text{)}\\
+&=\frac1{\ln2}-\frac1{\ln b} &&\text{(antiderivative }-u^{-1}\text{)}\\
+&\longrightarrow\frac1{\ln2}\approx1.443 &&\text{(}1/\ln b\to0\text{)}
+\end{align*}
+%@ ln-b | simplify(diff(-1/log(x),x) - 1/(x*log(x)**2)) == 0 and limit(1/log(2)-1/log(b),b,oo) == 1/log(2) and RND(1/log(2),3) == Q(1443,1000) | {\ln2}\approx1.443 &&\text{(}1/\ln b\to0\text{)}
+The integral converges, so the series (b) \emph{converges} by the Integral Test. By part (b) of the test its sum satisfies $\dfrac1{\ln2}<S<a_2+\dfrac1{\ln2}$ with $a_2=\dfrac1{2(\ln2)^2}\approx1.041$, that is $1.443<S<2.483$.
+%@ ln-b2 | RND(1/(2*log(2)**2),3) == Q(1041,1000) and RND(1/(2*log(2)**2)+1/log(2),3) == Q(2483,1000) | {2(\ln2)^2}\approx1.041$, that is $1.443<S<2.483$.
+\emph{Check.} The partial sum $s_{2000}\approx1.978$ is below the upper bound $2.483$, as it must be, because $s_n<S$.
+%@ ln-b3 | RND(sum(1.0/(j*log(float(j))**2) for j in range(2,2001)),3) == Q(1978,1000) | bound $2.483$, as it must be, because $s_n<S$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=4cm]
+  \draw[->] (1.5,0) -- (8.6,0) node[right] {$x$};
+  \foreach \k in {2,...,8} \node[below,font=\scriptsize] at (\k,0) {$\k$};
+  \draw[thick,blue!70!black,domain=2:8,samples=60,variable=\x] plot ({\x},{1/(\x*ln(\x))});
+  \draw[thick,red!70!black,domain=2:8,samples=60,variable=\x] plot ({\x},{1/(\x*ln(\x)*ln(\x))});
+  \foreach \k/\v in {2/0.7213,3/0.3034,4/0.1803,5/0.1243,6/0.093,8/0.0601} {
+    \fill[blue!70!black] (\k,\v) circle (1.7pt);
+  }
+%@ g-ln1 | all(abs(float(1/(i*log(i)))-v)<5e-4 for i,v in [(2,0.7213),(3,0.3034),(4,0.1803),(5,0.1243),(6,0.093),(8,0.0601)]) and RND(1/(2*log(2)),4) == Q(7213,10**4) | ,3/0.3034,4/0.1803,5/0.1243,6/0.093,8/0.0601} {
+  \foreach \k/\v in {2/1.0407,3/0.2762,4/0.1301,5/0.0772,6/0.0519,8/0.0289} {
+    \fill[red!70!black] (\k,\v) circle (1.7pt);
+  }
+%@ g-ln2 | all(abs(float(1/(i*log(i)**2))-v)<5e-4 for i,v in [(2,1.0407),(3,0.2762),(4,0.1301),(5,0.0772),(6,0.0519),(8,0.0289)]) and RND(1/(2*log(2)**2),4) == Q(10407,10**4) | ,3/0.2762,4/0.1301,5/0.0772,6/0.0519,8/0.0289} {
+  \node[right,font=\scriptsize,blue!70!black] at (4.4,0.95) {(a) $\frac1{x\ln x}$: integral diverges};
+  \node[right,font=\scriptsize,red!70!black] at (4.4,0.8) {(b) $\frac1{x(\ln x)^2}$: integral converges};
+\end{tikzpicture}
+\end{center}
 \end{exmp}
 
 \begin{exmp}{A function that decreases only eventually}{evdec}
 Show that $\displaystyle\sum_{k=1}^\infty k^2e^{-k}$ converges.
 
-\textbf{Solution.} Let $f(x)=x^2e^{-x}$. Then $f'(x)=x(2-x)e^{-x}$, which is positive on $(0,2)$ and negative for $x>2$. So $f$ is \emph{not} decreasing on $[1,\infty)$: indeed $a_1=e^{-1}\approx0.368<a_2=4e^{-2}\approx0.541$. But $f$ is decreasing on $[2,\infty)$, so the Integral Test applies with $N=2$:
+\textbf{Solution.} \emph{Step 1: where is $f$ decreasing?} Let $f(x)=x^2e^{-x}$, which is continuous and positive for $x>0$. By the product rule,
+\begin{align*}
+f'(x)&=2xe^{-x}-x^2e^{-x} &&\text{(product rule)}\\
+&=x(2-x)e^{-x} &&\text{(factor }xe^{-x}\text{)}
+\end{align*}
+%@ ev-a1 | simplify(diff(x**2*exp(-x),x) - x*(2-x)*exp(-x)) == 0 | &=x(2-x)e^{-x} &&\text{(factor }xe^{-x}\text{)}
+For $x>0$ the factors $x$ and $e^{-x}$ are positive, so $f'>0$ on $(0,2)$ and $f'<0$ for $x>2$. So $f$ is \emph{not} decreasing on $[1,\infty)$: indeed $a_1=e^{-1}\approx0.368<a_2=4e^{-2}\approx0.541$. But $f$ is decreasing on $[2,\infty)$, so the Integral Test applies with $N=2$.
+%@ ev-a2 | (exp(-1) < 4*exp(-2)) == True and RND(exp(-1),3) == Q(368,1000) and RND(4*exp(-2),3) == Q(541,1000) | \infty)$, so the Integral Test applies with $N=2$.
+
+\medskip\emph{Step 2: the integral.} We claim $-(x^2+2x+2)e^{-x}$ is an antiderivative of $x^2e^{-x}$. Differentiate (product rule):
+\begin{align*}
+\frac d{dx}\Bigl[-(x^2+2x+2)e^{-x}\Bigr]&=-(2x+2)e^{-x}+(x^2+2x+2)e^{-x} &&\text{(product rule)}\\
+&=x^2e^{-x} &&\text{(the terms }2x+2\text{ cancel)}
+\end{align*}
+%@ ev-a3 | ANT(-(x**2+2*x+2)*exp(-x), x**2*exp(-x), [Q(1,2),1,Q(3,2),2,5]) == 0 | =x^2e^{-x} &&\text{(the terms }2x+2\text{ cancel)}
+Hence
 \[
-\int_2^\infty x^2e^{-x}\,dx=\lim_{b\to\infty}\Big[-(x^2+2x+2)e^{-x}\Big]_2^b=10e^{-2}\approx1.35 .
+\int_2^\infty x^2e^{-x}\,dx=\lim_{b\to\infty}\Big[-(x^2+2x+2)e^{-x}\Big]_2^b=\lim_{b\to\infty}\Bigl(10e^{-2}-(b^2+2b+2)e^{-b}\Bigr)=10e^{-2}\approx1.35 ,
 \]
-%@ ev-a | simplify(diff(x*(2-x)*exp(-x) - diff(x**2*exp(-x),x),x)) == 0 and (exp(-1) < 4*exp(-2)) == True and integrate(x**2*exp(-x),(x,2,oo)) == 10*exp(-2) | =10e^{-2}\approx1.35 .
-So $\sum_{k=2}^\infty k^2e^{-k}$ converges. Adding the single term $a_1$ does not change convergence (Theorem~\ref{10.3-thm:props}(5)), so $\sum_{k=1}^\infty k^2e^{-k}$ converges too. The moral: the test needs ``decreasing'' only from some point on, and removing finitely many terms is harmless.
+since $(b^2+2b+2)e^{-b}\to0$ (the exponential grows faster than any polynomial, Theorem~\ref{10.2-thm:growth}(b) applied to $b^2e^{-b}$, $be^{-b}$ and $e^{-b}$).
+%@ ev-a | integrate(x**2*exp(-x),(x,2,oo)) == 10*exp(-2) and RND(10*exp(-2),2) == Q(135,100) | ) applied to $b^2e^{-b}$, $be^{-b}$ and $e^{-b}$).
+
+\medskip\emph{Step 3: conclusion.} The integral converges, so $\sum_{k=2}^\infty k^2e^{-k}$ converges by the Integral Test. Adding the single term $a_1$ does not change convergence (Theorem~\ref{10.3-thm:props}(5)), so $\sum_{k=1}^\infty k^2e^{-k}$ converges too. The moral: the test needs ``decreasing'' only from some point on, and removing finitely many terms is harmless.
+
+\emph{Check by part (b).} $\sum_{k=2}^\infty k^2e^{-k}$ must lie between $10e^{-2}\approx1.353$ and $4e^{-2}+10e^{-2}=14e^{-2}\approx1.895$; its value is about $1.624$.
+%@ ev-b | RND(10*exp(-2),3) == Q(1353,1000) and RND(14*exp(-2),3) == Q(1895,1000) and RND(sum(j*j*exp(-j) for j in range(2,80)),3) == Q(1624,1000) | 14e^{-2}\approx1.895$; its value is about $1.624$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.3cm,y=7cm]
+  \draw[thick,domain=0:7,samples=80,variable=\x] plot ({\x},{\x*\x*exp(-\x)});
+  \draw[->] (0,0) -- (7.4,0) node[right] {$x$};
+  \foreach \k in {1,...,6} \node[below,font=\scriptsize] at (\k,0) {$\k$};
+  \foreach \k/\v in {1/0.3679,2/0.5413,3/0.4481,4/0.2931,5/0.1684,6/0.0892} {
+    \fill[blue!70!black] (\k,\v) circle (1.7pt);
+  }
+%@ g-ev1 | all(abs(float(i**2*exp(-i))-v)<5e-4 for i,v in [(1,0.3679),(2,0.5413),(3,0.4481),(4,0.2931),(5,0.1684),(6,0.0892)]) and RND(4*exp(-2),4) == Q(5413,10**4) | ,2/0.5413,3/0.4481,4/0.2931,5/0.1684,6/0.0892} {
+  \draw[dashed,gray] (2,0.5413) -- (2,0);
+  \draw[gray] (2,0.5413) -- (3.2,0.63);
+  \node[right,font=\scriptsize] at (3.2,0.63) {peak at $x=2$: $a_2=4e^{-2}$};
+  \draw[gray] (1,0.3679) -- (0.5,0.5);
+  \node[left,font=\scriptsize] at (0.5,0.5) {$a_1<a_2$};
+  \node[font=\scriptsize] at (5.4,0.4) {decreasing for $x\ge2$};
+\end{tikzpicture}
+\end{center}
 \end{exmp}
 
 \begin{kc}{The Integral Test}{intkc}
@@ -230,32 +498,67 @@ Let $f(x)=\sin^2(\pi x)$. Find $a_k=f(k)$ and decide whether $\sum a_k$ converge
 The $p$-series $\displaystyle\sum_{k=1}^\infty\frac1{k^p}$ converges if $p>1$ and diverges if $p\le1$. If $p>1$ its sum $S$ satisfies $\dfrac1{p-1}<S<\dfrac p{p-1}$.
 \end{thm}
 \begin{proof}
-\emph{Case $p\le0$.} Then $\frac1{k^p}=k^{-p}\ge1$ for all $k$, so the terms do not tend to $0$ and the series diverges by the Divergence Test.
+\emph{Case 1: $p\le0$.} Then $-p\ge0$ and $\frac1{k^p}=k^{-p}\ge1$ for every $k\ge1$ (a power with a nonnegative exponent of a number $\ge1$ is $\ge1$). The terms do not tend to $0$, so the series diverges by the Divergence Test (Theorem~\ref{thm:divtest}).
 
-\emph{Case $p>0$.} The function $f(x)=x^{-p}$ is continuous and positive on $[1,\infty)$, and $f'(x)=-px^{-p-1}<0$, so it is decreasing. For $b>1$,
+\medskip\emph{Case 2: $p>0$.} \emph{Hypotheses of the Integral Test.} Let $f(x)=x^{-p}$ on $[1,\infty)$ and $N=1$, so $a_k=f(k)=k^{-p}$. The function $f$ is continuous and positive, and $f'(x)=-px^{-p-1}<0$ for $x>0$, so $f$ is decreasing. \emph{The integral.} For $b>1$ the power rule (and $\int\frac{dx}x=\ln x$ for $p=1$) gives
 \[
 \int_1^bx^{-p}\,dx=\begin{cases}\ln b & p=1,\\[2pt] \dfrac{b^{1-p}-1}{1-p} & p\ne1.\end{cases}
 \]
-If $p=1$, $\ln b\to\infty$. If $0<p<1$, $1-p>0$ and $b^{1-p}\to\infty$, so the integral diverges. If $p>1$, $b^{1-p}\to0$ and the integral converges to $\frac1{p-1}$. By the Integral Test (part (a)) the series diverges for $0<p\le1$ and converges for $p>1$. In the convergent case part (b) of the Integral Test with $a_1=1$ gives $\frac1{p-1}<S<1+\frac1{p-1}=\frac p{p-1}$.
-%@ ps-a | all(simplify(integrate(x**(-p_),(x,1,b)) - (b**(1-p_)-1)/(1-p_)) == 0 for p_ in (Q(1,2),Q(3,2),2,3)) and Q(1,2-1)+1 == Q(2,2-1) and Q(1,3-1)+1 == Q(3,3-1) | $\frac1{p-1}<S<1+\frac1{p-1}=\frac p{p-1}$
+%@ ps-i | all(simplify(integrate(x**(-p_),(x,1,b)) - (b**(1-p_)-1)/(1-p_)) == 0 for p_ in (Q(1,2),Q(3,2),2,3)) and simplify(integrate(1/x,(x,1,b)) - log(b)) == 0 | \\[2pt] \dfrac{b^{1-p}-1}{1-p} & p\ne1.\end{cases}
+We let $b\to\infty$ in three subcases.
+
+\emph{Subcase $p=1$.} $\ln b\to\infty$, so the integral diverges.
+
+\emph{Subcase $0<p<1$.} Then $1-p>0$, so $b^{1-p}\to\infty$ and $\dfrac{b^{1-p}-1}{1-p}\to\infty$: the integral diverges.
+
+\emph{Subcase $p>1$.} Then $1-p<0$, so $b^{1-p}\to0$ and $\dfrac{b^{1-p}-1}{1-p}\to\dfrac{0-1}{1-p}=\dfrac1{p-1}$: the integral converges, to $\dfrac1{p-1}$.
+
+\medskip\emph{Conclusion of Case 2.} By the Integral Test, part (a), the series diverges for $0<p\le1$ and converges for $p>1$. In the convergent case part (b) of the Integral Test, with $I=\frac1{p-1}$ and $a_1=1$, gives
+\[
+\frac1{p-1}<S<1+\frac1{p-1}=\frac{(p-1)+1}{p-1}=\frac p{p-1} .
+\]
+%@ ps-a | all(Q(1,pp-1)+1 == Q(pp,pp-1) for pp in (2,3,4,5)) and Q(1,3-1)+1 == Q(3,3-1) and Q(1,2-1)+1 == Q(2,2-1) | S<1+\frac1{p-1}=\frac{(p-1)+1}{p-1}=\frac p{p-1} .
+Together, Cases 1 and 2 cover every real $p$.
 \end{proof}
+
+The next figure plots the two bounds $\frac1{p-1}$ and $\frac p{p-1}$ as functions of $p$ and marks the actual sums at $p=1.5,\,2,\,3,\,4$ (the sums are $2.612$, $1.645$, $1.202$ and $1.082$; for $p=2$ the value $\frac{\pi^2}6$ is quoted here and derived in a later course). Every dot lies between the two curves, as the theorem says, and both curves blow up as $p\to1^+$.
+
+\begin{center}
+\begin{tikzpicture}[x=2.2cm,y=0.9cm]
+  \draw[->] (1,0) -- (4.9,0) node[right] {$p$};
+  \draw[->] (1,0) -- (1,6.5) node[above] {$S$};
+  \foreach \p in {2,3,4} \node[below,font=\scriptsize] at (\p,0) {$\p$};
+  \foreach \v in {1,2,...,6} \node[left,font=\scriptsize] at (1,\v) {$\v$};
+  \draw[thick,red!70!black,domain=1.2:4.5,samples=60,variable=\x] plot ({\x},{1/(\x-1)});
+  \draw[thick,green!50!black,domain=1.2:4.5,samples=60,variable=\x] plot ({\x},{\x/(\x-1)});
+  \foreach \p/\v in {1.5/2.6124,2/1.6449,3/1.2021,4/1.0823} {
+    \fill[blue!70!black] (\p,\v) circle (1.7pt);
+  }
+%@ g-ps | abs(float(zeta(Q(3,2)))-2.6124)<1e-4 and abs(float(zeta(3))-1.2021)<1e-4 and abs(float(zeta(4))-1.0823)<1e-4 and Q(1,Q(3,2)-1) < zeta(Q(3,2)) and zeta(Q(3,2)) < Q(3,2)/(Q(3,2)-1) and RND(pi**2/6,4) == Q(16449,10**4) | \p/\v in {1.5/2.6124,2/1.6449,3/1.2021,4/1.0823} {
+  \node[right,font=\scriptsize,text=green!50!black] at (4.55,1.35) {$\frac p{p-1}$};
+  \node[right,font=\scriptsize,text=red!70!black] at (4.55,0.3) {$\frac1{p-1}$};
+  \node[right,font=\scriptsize,text=blue!70!black] at (2.6,4.3) {dots: sums at $p=1.5,2,3,4$};
+\end{tikzpicture}
+\end{center}
 
 For $p=1$ the theorem contains the harmonic series again, now as a one-line consequence of the Integral Test. The $p$-series and the geometric series are the two yardsticks of this chapter: later sections compare other series with them. For example, $p=2$ gives $1<\sum\frac1{k^2}<2$, in agreement with the bound found in Example~\ref{10.2-ex:b10}.
 
 \begin{exmp}{Recognising $p$-series}{pex}
 Decide whether each series converges. (a)~$\displaystyle\sum_{k=1}^\infty\frac1{k^{1.01}}$; \quad (b)~$\displaystyle\sum_{k=1}^\infty\frac1{\sqrt[3]{k^2}}$; \quad (c)~$\displaystyle\sum_{k=1}^\infty\frac4{k^3}$; \quad (d)~$\displaystyle\sum_{k=3}^\infty\frac1{k\sqrt k}$.
 
-\textbf{Solution.} (a) $p=1.01>1$, so it converges. By the theorem its sum is between $\frac1{0.01}=100$ and $101$: a convergent series with a huge sum.
-%@ pex-a | Q(1,Q(101,100)-1) == 100 and Q(101,100)/(Q(101,100)-1) == 101 | between $\frac1{0.01}=100$ and $101$
+\textbf{Solution.} The method: write the term as $k^{-p}$ (laws of exponents) and compare $p$ with $1$ (Theorem~\ref{thm:pseries}).
 
-(b) $\frac1{\sqrt[3]{k^2}}=k^{-2/3}$, so $p=\frac23\le1$: it diverges.
-%@ pex-b | simplify(1/k**Q(2,3) - k**(-Q(2,3))) == 0 and Q(2,3) <= 1 | $\frac1{\sqrt[3]{k^2}}=k^{-2/3}$, so $p=\frac23\le1$: it diverges.
+\medskip\emph{(a)} $\dfrac1{k^{1.01}}=k^{-1.01}$, so $p=1.01>1$ and the series \emph{converges}. By the theorem its sum is between $\dfrac1{1.01-1}=\dfrac1{0.01}=100$ and $\dfrac{1.01}{0.01}=101$: a convergent series with a huge sum.
+%@ pex-a | Q(1,Q(101,100)-1) == 100 and Q(101,100)/(Q(101,100)-1) == 101 | }{0.01}=101$: a convergent series with a huge sum.
 
-(c) $\sum\frac1{k^3}$ converges ($p=3$), so by property (1) of Theorem~\ref{10.3-thm:props} the series $\sum\frac4{k^3}$ converges, with $4\cdot\frac12<S<4\cdot\frac32$.
-%@ pex-c | Q(1,3-1) == Q(1,2) and Q(3,3-1) == Q(3,2) and 4*Q(1,2) == 2 and 4*Q(3,2) == 6 | with $4\cdot\frac12<S<4\cdot\frac32$.
+\medskip\emph{(b)} $\sqrt[3]{k^2}=k^{2/3}$ (a root is a fractional power), so $\dfrac1{\sqrt[3]{k^2}}=k^{-2/3}$ and $p=\frac23\le1$: the series \emph{diverges}.
+%@ pex-b | simplify(1/k**Q(2,3) - k**(-Q(2,3))) == 0 and Q(2,3) <= 1 and Q(2,3)+Q(1,3) == 1 | $ and $p=\frac23\le1$: the series \emph{diverges}.
 
-(d) $\frac1{k\sqrt k}=k^{-3/2}$, so $p=\frac32>1$ and $\sum_{k=1}^\infty k^{-3/2}$ converges. The series in (d) starts at $k=3$; by property (5) removing the first two terms does not affect convergence, so it converges as well.
-%@ pex-d | simplify(1/(k*sqrt(k)) - k**(-Q(3,2))) == 0 and Q(3,2) > 1 | $\frac1{k\sqrt k}=k^{-3/2}$, so $p=\frac32>1$
+\medskip\emph{(c)} $\sum\frac1{k^3}$ is a $p$-series with $p=3>1$, so it converges, with sum $S$ between $\frac1{3-1}=\frac12$ and $\frac3{3-1}=\frac32$. By property (1) of Theorem~\ref{10.3-thm:props} (a constant multiple of a convergent series converges), $\sum\frac4{k^3}=4S$ \emph{converges}, and $4\cdot\frac12<4S<4\cdot\frac32$, that is $2<4S<6$. Check: $4S\approx4.808$.
+%@ pex-c | Q(1,3-1) == Q(1,2) and Q(3,3-1) == Q(3,2) and 4*Q(1,2) == 2 and 4*Q(3,2) == 6 and RND(4*zeta(3),3) == Q(4808,1000) | $, that is $2<4S<6$. Check: $4S\approx4.808$.
+
+\medskip\emph{(d)} $k\sqrt k=k\cdot k^{1/2}=k^{3/2}$, so the term is $k^{-3/2}$ and $p=\frac32>1$: $\sum_{k=1}^\infty k^{-3/2}$ converges. The series in (d) starts at $k=3$. By property (5) of Theorem~\ref{10.3-thm:props}, removing the first two terms does not affect convergence, so it \emph{converges} as well (its sum is $\sum_{k=1}^\infty k^{-3/2}-1-2^{-3/2}\approx1.259$).
+%@ pex-d | simplify(1/(k*sqrt(k)) - k**(-Q(3,2))) == 0 and Q(3,2) > 1 and RND(zeta(Q(3,2))-1-2**(-Q(3,2)),3) == Q(1259,1000) | _{k=1}^\infty k^{-3/2}-1-2^{-3/2}\approx1.259$).
 \end{exmp}
 
 \begin{kc}{$p$-series and bounds}{pkc}
@@ -279,31 +582,135 @@ L_n=s_n+\int_{n+1}^\infty f(x)\,dx\ <\ S\ <\ s_n+\int_n^\infty f(x)\,dx=U_n .
 Moreover $U_n-L_n=\displaystyle\int_n^{n+1}f(x)\,dx<a_n$, so the midpoint $\frac12(L_n+U_n)$ differs from $S$ by less than $\frac12\displaystyle\int_n^{n+1}f(x)\,dx$.
 \end{thm}
 \begin{proof}
-The series $\sum_{k=n+1}^\infty a_k$ converges (to $R_n$, by Theorem~\ref{10.3-thm:props}(5)), and $f$ is positive, continuous and decreasing on $[n+1,\infty)$, so the Integral Test with $N$ replaced by $n+1$ applies: the integral $\int_{n+1}^\infty f$ converges, and part (b) gives
+\emph{Hypotheses.} $f$ is continuous, positive and decreasing on $[N,\infty)$; $a_k=f(k)$; $S=\sum_{k=N}^\infty a_k$ converges; $n\ge N$ is fixed.
+
+\medskip\emph{Step 1: the lower bound for $R_n$.} The series $\sum_{k=n+1}^\infty a_k$ converges, to $R_n$ (Theorem~\ref{10.3-thm:props}(5)), and $f$ is positive, continuous and decreasing on $[n+1,\infty)\subseteq[N,\infty)$. So the Integral Test applies with $N$ replaced by $n+1$: the integral $\int_{n+1}^\infty f$ converges, and part (b) gives
 \[
 \int_{n+1}^\infty f(x)\,dx<R_n<a_{n+1}+\int_{n+1}^\infty f(x)\,dx .
 \]
-This is the lower bound. For the upper bound, Step 1 of the proof of the Integral Test gives $a_{n+1}<\int_n^{n+1}f$, so $R_n<\int_n^{n+1}f+\int_{n+1}^\infty f=\int_n^\infty f$. Adding $s_n$ to each side gives the bounds $L_n<S<U_n$. Finally $U_n-L_n=\int_n^\infty f-\int_{n+1}^\infty f=\int_n^{n+1}f<a_n$ by Step 1, and the midpoint of an interval of length $U_n-L_n$ that contains $S$ is within half that length of $S$.
+The left inequality is the lower bound.
+
+\medskip\emph{Step 2: the upper bound for $R_n$.} Step 1 of the proof of the Integral Test (with $k=n\ge N$) gives $a_{n+1}<\int_n^{n+1}f$. Putting this into the right inequality of Step 1,
+\begin{align*}
+R_n&<\int_n^{n+1}f(x)\,dx+\int_{n+1}^\infty f(x)\,dx &&\text{(replace }a_{n+1}\text{ by the larger number)}\\
+&=\int_n^\infty f(x)\,dx &&\text{(additivity of the integral)}
+\end{align*}
+\medskip\emph{Step 3: bounds for $S$.} Since $S=s_n+R_n$, adding $s_n$ to the inequalities of Steps 1 and 2 gives $L_n<S<U_n$.
+
+\medskip\emph{Step 4: the width and the midpoint.} The width is
+\[
+U_n-L_n=\int_n^\infty f-\int_{n+1}^\infty f=\int_n^{n+1}f(x)\,dx ,
+\]
+which is less than $a_n$ by Step 1 of the proof of the Integral Test (right inequality, $k=n$). The number $S$ lies in the open interval $(L_n,U_n)$, and the midpoint of an interval is at distance half the length from each end, so every point of the interval, in particular $S$, differs from the midpoint by less than $\frac12(U_n-L_n)=\frac12\int_n^{n+1}f$.
+%@ est-a | all(Q(1,n_+1) < zeta(2)-sum(Q(1,i**2) for i in range(1,n_+1)) and zeta(2)-sum(Q(1,i**2) for i in range(1,n_+1)) < Q(1,n_) for n_ in range(1,12)) and Q(1,10)-Q(1,11) == Q(1,110) | less than $\frac12(U_n-L_n)=\frac12\int_n^{n+1}f$.
 \end{proof}
+
+The figure shows the two pictures behind Steps 1 and 2 for $f(x)=\frac1{x^2}$ and $n=3$. On the left, the rectangles of height $a_k$ over $[k-1,k]$ ($k=4,5,\dots$) lie below the curve to the right of $x=3$, so $R_3<\int_3^\infty f=\frac13$. On the right, the rectangles of height $a_k$ over $[k,k+1]$ lie above the curve to the right of $x=4$, so $R_3>\int_4^\infty f=\frac14$. The true remainder is $R_3=\frac{\pi^2}6-\left(1+\frac14+\frac19\right)\approx0.284$ (the value $\frac{\pi^2}6$ is quoted).
+
+\begin{center}
+\begin{tikzpicture}[x=0.6cm,y=20cm]
+  \foreach \k in {4,...,9} {\draw[fill=blue!15] (\k-1,0) rectangle (\k,{1/(\k*\k)});}
+  \draw[thick,domain=3:10,samples=50,variable=\x] plot ({\x},{1/(\x*\x)});
+  \draw[->] (2.6,0) -- (10.6,0) node[right] {$x$};
+  \node[below] at (3,0) {$3$};
+  \node[below,font=\scriptsize] at (6.5,-0.012) {rectangles under the curve: $R_3<\int_3^\infty f=\frac13$};
+%@ g-est1 | Q(1,3) > zeta(2)-Q(49,36) and zeta(2)-Q(49,36) > Q(1,4) and RND(zeta(2)-Q(49,36),3) == Q(284,1000) | under the curve: $R_3<\int_3^\infty f=\frac13$};
+  \begin{scope}[xshift=9cm]
+    \foreach \k in {4,...,9} {\draw[fill=red!15] (\k,0) rectangle (\k+1,{1/(\k*\k)});}
+    \draw[thick,domain=3:10,samples=50,variable=\x] plot ({\x},{1/(\x*\x)});
+    \draw[->] (2.6,0) -- (10.6,0) node[right] {$x$};
+    \node[below] at (4,0) {$4$};
+    \node[below,font=\scriptsize] at (6.5,-0.012) {rectangles above the curve: $R_3>\int_4^\infty f=\frac14$};
+%@ g-est2 | Q(1,4) < zeta(2)-Q(49,36) and 1+Q(1,4)+Q(1,9) == Q(49,36) | above the curve: $R_3>\int_4^\infty f=\frac14$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
 
 \begin{exmp}{How many terms are enough?}{howmany}
 How many terms of $\displaystyle\sum_{k=1}^\infty\frac1{k^3}$ guarantee an error less than $0.001$?
 
-\textbf{Solution.} With $f(x)=x^{-3}$, $\displaystyle\int_n^\infty x^{-3}\,dx=\frac1{2n^2}$. The theorem gives $\dfrac1{2(n+1)^2}<R_n<\dfrac1{2n^2}$. For a \emph{guarantee} use the upper bound: $\frac1{2n^2}<0.001$ when $n^2>500$, that is $n\ge23$ (since $22^2=484<500<529=23^2$). So $23$ terms suffice. Can fewer do? The lower bound says $R_{21}>\frac1{2\cdot22^2}\approx0.00103>0.001$, so $21$ terms do not. For $n=22$ the bounds $0.000945<R_{22}<0.001033$ straddle $0.001$ and cannot decide; the true remainder is $R_{22}\approx0.000987$, so $22$ terms happen to be enough.
-%@ how-a | 22**2 == 484 and 23**2 == 529 and Q(1,2*22**2) > Q(1,1000) and Q(1,2*23**2) < Q(1,1000) and Q(1,2*22**2) == Q(1,968) | $\frac1{2n^2}<0.001$ when $n^2>500$
-%@ how-b | abs(float(Q(1,2*23**2))-0.000945)<1e-6 and abs(float(Q(1,2*22**2))-0.001033)<1e-6 and abs(float(zeta(3).evalf(20)-sum(Q(1,j**3) for j in range(1,23)))-0.000987)<1e-6 and float(zeta(3).evalf(20)-sum(Q(1,j**3) for j in range(1,22))) > 0.001 | $0.000945<R_{22}<0.001033$
+\textbf{Solution.} \emph{Step 1: the hypotheses and the integrals.} Let $f(x)=x^{-3}$: continuous, positive and decreasing on $[1,\infty)$ (Theorem~\ref{thm:pseries}, $p=3$; the series converges). For $m\ge1$,
+\begin{align*}
+\int_m^\infty x^{-3}\,dx&=\lim_{b\to\infty}\Big[-\frac1{2x^2}\Big]_m^b &&\text{(power rule)}\\
+&=\lim_{b\to\infty}\Bigl(\frac1{2m^2}-\frac1{2b^2}\Bigr) &&\text{(evaluate)}\\
+&=\frac1{2m^2} &&\text{(}1/(2b^2)\to0\text{)}
+\end{align*}
+%@ how-i | simplify(integrate(x**(-3),(x,n,b)) - (1/(2*n**2)-1/(2*b**2))) == 0 and limit(1/(2*b**2),b,oo) == 0 | &=\frac1{2m^2} &&\text{(}1/(2b^2)\to0\text{)}
+So Theorem~\ref{thm:estimate} gives $\dfrac1{2(n+1)^2}<R_n<\dfrac1{2n^2}$.
+
+\medskip\emph{Step 2: a number of terms that is guaranteed.} We need $R_n<0.001$. By the upper bound, it is enough that $\frac1{2n^2}\le0.001$, that is $n^2\ge500$, that is $n\ge\sqrt{500}\approx22.36$. The smallest integer is $n=23$ (check: $22^2=484<500<529=23^2$, and $\frac1{2\cdot23^2}\approx0.000945<0.001$). So $23$ terms suffice.
+%@ how-a | 22**2 == 484 and 23**2 == 529 and Q(1,2*23**2) < Q(1,1000) and Q(1,2*22**2) > Q(1,1000) and RND(Q(1,2*23**2),6) == Q(945,10**6) | ^2}\approx0.000945<0.001$). So $23$ terms suffice.
+
+\medskip\emph{Step 3: can fewer terms do?} The lower bound says $R_{21}>\dfrac1{2\cdot22^2}=\dfrac1{968}\approx0.00103>0.001$. The remainders decrease ($R_n-R_{n+1}=a_{n+1}>0$), so $R_n\ge R_{21}>0.001$ for every $n\le21$: $21$ terms or fewer do not give the error $0.001$. For $n=22$ the bounds are $0.000945<R_{22}<0.001033$, which straddle $0.001$: the theorem cannot decide. The true remainder (from the numerical value of the sum, $1.2020569\ldots$, which is quoted, not derived here) is $R_{22}\approx0.000987<0.001$, so $22$ terms happen to be enough.
+%@ how-b | RND(Q(1,2*22**2),6) == Q(1033,10**6) and RND(zeta(3).evalf(20)-sum(Q(1,j**3) for j in range(1,22)),5) == Q(108,10**5) and RND(zeta(3).evalf(20)-sum(Q(1,j**3) for j in range(1,23)),6) == Q(987,10**6) | .000987<0.001$, so $22$ terms happen to be enough.
+
+\medskip\emph{Conclusion.} $23$ terms guarantee an error below $0.001$ (and $22$ happen to suffice, but only a longer computation can show it). The figure shows the bounds (in units of $10^{-3}$) and the true remainders.
+
+\begin{center}
+\begin{tikzpicture}[x=0.7cm,y=2.6cm]
+  \draw[->] (14.5,0) -- (29.5,0) node[right] {$n$};
+  \draw[->] (14.5,0) -- (14.5,2.3) node[above] {$R_n$ (units of $10^{-3}$)};
+  \foreach \n in {16,18,...,28} \node[below,font=\scriptsize] at (\n,0) {$\n$};
+  \foreach \v in {1,2} \node[left,font=\scriptsize] at (14.5,\v) {$\v$};
+  \draw[thick,green!50!black,domain=15:29,samples=40,variable=\x] plot ({\x},{500/(\x*\x)});
+  \draw[thick,red!70!black,domain=15:29,samples=40,variable=\x] plot ({\x},{500/((\x+1)*(\x+1))});
+  \draw[dashed,gray] (14.5,1) -- (29.5,1);
+  \foreach \n/\v in {16/1.8349,17/1.6313,18/1.4599,19/1.3141,20/1.1891,21/1.0811,22/0.9872,23/0.905,24/0.8326,25/0.7686,26/0.7117,27/0.6609,28/0.6154} {
+    \fill[blue!70!black] (\n,\v) circle (1.7pt);
+  }
+%@ g-how1 | all(abs(float(zeta(3).evalf(20)-sum(Q(1,j**3) for j in range(1,i+1)))*1000-v)<5e-4 for i,v in [(16,1.8349),(17,1.6313),(18,1.4599),(19,1.3141),(20,1.1891),(21,1.0811),(22,0.9872),(23,0.905),(24,0.8326),(25,0.7686),(26,0.7117),(27,0.6609),(28,0.6154)]) and RND(1000*zeta(3).evalf(20)-1000*sum(Q(1,j**3) for j in range(1,23)),3) == Q(987,1000) | /0.8326,25/0.7686,26/0.7117,27/0.6609,28/0.6154} {
+  \draw[gray] (22,0.9872) -- (22,0.4);
+  \node[below,font=\scriptsize] at (22,0.4) {$R_{22}\approx0.987$};
+  \node[right,font=\scriptsize,text=green!50!black] at (23.3,1.75) {upper bound $\frac1{2n^2}$};
+  \node[right,font=\scriptsize,text=red!70!black] at (24.3,1.4) {lower bound $\frac1{2(n+1)^2}$};
+  \node[right,font=\scriptsize,text=blue!70!black] at (25.2,0.4) {dots: true $R_n$};
+  \node[right,font=\scriptsize] at (14.7,1.12) {level $10^{-3}$};
+\end{tikzpicture}
+\end{center}
 \end{exmp}
 
 \begin{exmp}{Estimating $\sum1/k^2$ from ten terms}{midpoint}
 Use $n=10$ to bracket $\displaystyle\sum_{k=1}^\infty\frac1{k^2}$ and estimate it by the midpoint.
 
-\textbf{Solution.} The partial sum is $s_{10}=\sum_{k=1}^{10}\frac1{k^2}\approx1.549768$. With $f(x)=x^{-2}$, $\int_{11}^\infty f=\frac1{11}$ and $\int_{10}^\infty f=\frac1{10}$, so
+\textbf{Solution.} \emph{Step 1: the partial sum.} $s_{10}=\sum_{k=1}^{10}\frac1{k^2}=1+\frac14+\frac19+\cdots+\frac1{100}=\dfrac{1968329}{1270080}\approx1.549768$ (a sum of ten fractions, computed with a common denominator).
+%@ mid-s | sum(Q(1,j**2) for j in range(1,11)) == Q(1968329,1270080) and RND(Q(1968329,1270080),6) == Q(1549768,10**6) | fractions, computed with a common denominator).
+
+\medskip\emph{Step 2: the integrals.} The function $f(x)=x^{-2}$ is continuous, positive and decreasing on $[1,\infty)$ and $\sum\frac1{k^2}$ converges ($p=2$). For $m\ge1$, $\int_m^\infty x^{-2}dx=\lim_{b\to\infty}\left[-\frac1x\right]_m^b=\frac1m$. So $\int_{11}^\infty f=\frac1{11}$ and $\int_{10}^\infty f=\frac1{10}$.
+
+\medskip\emph{Step 3: the bracket.} By Theorem~\ref{thm:estimate},
 \[
 1.640677\approx L_{10}=s_{10}+\frac1{11}<S<s_{10}+\frac1{10}=U_{10}\approx1.649768 .
 \]
-%@ mid-a | sum(Q(1,j**2) for j in range(1,11)) == Q(1968329,1270080) and abs(float(Q(1968329,1270080)+Q(1,11))-1.640677)<1e-6 and abs(float(Q(1968329,1270080)+Q(1,10))-1.649768)<1e-6 | 1.640677\approx L_{10}=s_{10}+\frac1{11}<S<s_{10}+\frac1{10}=U_{10}\approx1.649768 .
-The midpoint is $\approx1.645222$, and the error is less than $\frac12(U_{10}-L_{10})=\frac12\cdot\frac1{110}=\frac1{220}\approx0.0045$. (The exact sum is $\frac{\pi^2}6\approx1.644934$, so the actual error is about $0.0003$.)
-%@ mid-b | abs(float(Q(1968329,1270080)+(Q(1,11)+Q(1,10))/2)-1.645222)<1e-6 and Q(1,10)-Q(1,11) == Q(1,110) and Q(1,110)/2 == Q(1,220) and abs(float(pi**2/6)-1.644934)<1e-6 and (Q(1968329,1270080)+Q(1,11) < pi**2/6) == True and (pi**2/6 < Q(1968329,1270080)+Q(1,10)) == True | $\frac12(U_{10}-L_{10})=\frac12\cdot\frac1{110}=\frac1{220}\approx0.0045$
+%@ mid-a | RND(Q(1968329,1270080)+Q(1,11),6) == Q(1640677,10**6) and RND(Q(1968329,1270080)+Q(1,10),6) == Q(1649768,10**6) | {11}<S<s_{10}+\frac1{10}=U_{10}\approx1.649768 .
+
+\medskip\emph{Step 4: the midpoint and its error.} The midpoint is $\frac12(L_{10}+U_{10})\approx1.645222$. The width is $U_{10}-L_{10}=\frac1{10}-\frac1{11}=\frac1{110}$, so the error is less than $\frac12\cdot\frac1{110}=\frac1{220}\approx0.0045$.
+%@ mid-b | Q(1,10)-Q(1,11) == Q(1,110) and Q(1,110)/2 == Q(1,220) and RND(Q(1,220),4) == Q(45,10**4) | \frac12\cdot\frac1{110}=\frac1{220}\approx0.0045$.
+\medskip\emph{Check.} The exact sum is $\frac{\pi^2}6\approx1.644934$ (quoted), which lies inside the bracket, and the actual error of the midpoint is about $0.0003$, far below the guaranteed $0.0045$. The figure puts the four numbers on a number line.
+%@ mid-c | (Q(1968329,1270080)+Q(1,11) < pi**2/6) == True and (pi**2/6 < Q(1968329,1270080)+Q(1,10)) == True and RND(Q(1968329,1270080)+(Q(1,11)+Q(1,10))/2,6) == Q(1645222,10**6) and RND(pi**2/6,6) == Q(1644934,10**6) | The figure puts the four numbers on a number line.
+
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=1cm]
+  \draw[->] (-0.3,0) -- (10.5,0);
+  \foreach \i in {0,2,...,10} {\draw (\i,0.08) -- (\i,-0.08);}
+  \foreach \i/\t in {0/1.640,2/1.642,4/1.644,6/1.646,8/1.648,10/1.650} \node[below,font=\scriptsize] at (\i,-0.1) {$\t$};
+  \fill[blue!70!black] (0.677,0) circle (1.7pt);
+%@ g-mid1 | RND(1000*(Q(1968329,1270080)+Q(1,11))-1640,3) == Q(677,1000) | \fill[blue!70!black] (0.677,0) circle (1.7pt);
+  \fill[blue!70!black] (9.768,0) circle (1.7pt);
+%@ g-mid2 | RND(1000*(Q(1968329,1270080)+Q(1,10))-1640,3) == Q(9768,1000) | \fill[blue!70!black] (9.768,0) circle (1.7pt);
+  \fill[red!70!black] (5.222,0) circle (1.7pt);
+%@ g-mid3 | RND(1000*(Q(1968329,1270080)+(Q(1,11)+Q(1,10))/2)-1640,3) == Q(5222,1000) | \fill[red!70!black] (5.222,0) circle (1.7pt);
+  \fill[green!50!black] (4.934,0) circle (1.7pt);
+%@ g-mid4 | RND(1000*pi**2/6-1640,3) == Q(4934,1000) | \fill[green!50!black] (4.934,0) circle (1.7pt);
+  \draw[gray] (0.677,0) -- (0.677,1);
+  \node[above,font=\scriptsize,text=black] at (0.677,1) {$L=1.640677$};
+  \draw[gray] (9.768,0) -- (9.768,1);
+  \node[above,font=\scriptsize,text=black] at (9.768,1) {$U=1.649768$};
+  \draw[gray] (5.222,0) -- (5.222,1);
+  \node[above,font=\scriptsize,text=black] at (5.222,1) {midpoint $1.645222$};
+  \draw[gray] (4.934,0) -- (4.934,-1.1);
+  \node[below,font=\scriptsize,text=black] at (4.934,-1.1) {$S=\frac{\pi^2}6=1.644934$};
+\end{tikzpicture}
+\end{center}
 \end{exmp}
 
 \begin{think}{The integral is not the sum}{notsum}
@@ -329,15 +736,58 @@ The series $\sum_{k=1}^\infty\frac1{2^k}$ has sum $1$. Compute $\int_1^\infty2^{
 \begin{exmp}{A rational term}{b1}
 Does $\displaystyle\sum_{k=1}^\infty\frac{5k^2-2}{3k^2+k}$ converge?
 
-\textbf{Solution.} Divide numerator and denominator by $k^2$: $a_k=\dfrac{5-2/k^2}{3+1/k}\to\dfrac53\ne0$. By the Divergence Test the series diverges. Check: $a_{1000}=\dfrac{4999998}{3001000}\approx1.666$, already close to $\frac53$, far from $0$.
-%@ bank-1 | limit((5*k**2-2)/(3*k**2+k),k,oo) == Q(5,3) and abs(float(Q(5*10**6-2,3*10**6+1000))-1.666)<1e-3 | $a_{1000}=\dfrac{4999998}{3001000}\approx1.666$
+\textbf{Solution.} \emph{Step 1: the limit of the term.} Divide the numerator and the denominator by $k^2$ (the highest power of $k$):
+\begin{align*}
+a_k&=\frac{(5k^2-2)/k^2}{(3k^2+k)/k^2} &&\text{(divide top and bottom by }k^2\text{)}\\
+&=\frac{5-2/k^2}{3+1/k} &&\text{(simplify each fraction)}\\
+&\longrightarrow\frac{5-0}{3+0}=\frac53 &&\text{(limit laws; denominator }\to3\ne0\text{)}
+\end{align*}
+%@ bank-1 | limit((5*k**2-2)/(3*k**2+k),k,oo) == Q(5,3) | &&\text{(limit laws; denominator }\to3\ne0\text{)}
+\emph{Step 2: conclusion.} $\lim a_k=\frac53\ne0$, so the series \emph{diverges} by the Divergence Test. \emph{Check:} $a_{1000}=\dfrac{4999998}{3001000}\approx1.666$, already close to $\frac53$ and far from $0$ (the figure shows the terms approaching $\frac53$).
+%@ bank-1b | abs(float(Q(5*10**6-2,3*10**6+1000))-1.666)<1e-3 and RND(Q(5*10**6-2,3*10**6+1000),3) == Q(1666,1000) | the figure shows the terms approaching $\frac53$).
+
+\begin{center}
+\begin{tikzpicture}[x=0.8cm,y=2.4cm]
+  \draw[->] (0,0) -- (13,0) node[right] {$k$};
+  \draw[->] (0,0) -- (0,1.95) node[above] {$a_k$};
+  \foreach \k in {2,4,...,12} \node[below,font=\scriptsize] at (\k,0) {$\k$};
+  \foreach \v in {1} \node[left,font=\scriptsize] at (0,\v) {$\v$};
+  \draw[dashed,gray] (0,1.6667) -- (12.6,1.6667) node[right,font=\scriptsize,text=black] {$\frac53$};
+  \foreach \k/\v in {1/0.75,2/1.2857,3/1.4333,4/1.5,5/1.5375,6/1.5614,7/1.5779,8/1.59,9/1.5992,10/1.6065,11/1.6123,12/1.6171} {
+    \fill[blue!70!black] (\k,\v) circle (1.7pt);
+  }
+%@ g-b1 | all(abs(float(Q(5*i**2-2,3*i**2+i))-v)<5e-5 for i,v in [(1,0.75),(2,1.2857),(3,1.4333),(4,1.5),(5,1.5375),(6,1.5614),(7,1.5779),(8,1.59),(9,1.5992),(10,1.6065),(11,1.6123),(12,1.6171)]) and RND(Q(5,3),4) == Q(16667,10**4) | ,8/1.59,9/1.5992,10/1.6065,11/1.6123,12/1.6171} {
+\end{tikzpicture}
+\end{center}
 \end{exmp}
 
 \begin{exmp}{A term that tends to $e^{-1}$}{b2}
 Does $\displaystyle\sum_{k=1}^\infty\left(\frac k{k+1}\right)^k$ converge?
 
-\textbf{Solution.} Take logarithms: $\ln a_k=k\ln\dfrac k{k+1}=-k\ln\left(1+\dfrac1k\right)=-\dfrac{\ln(1+u)}{u}$ with $u=\frac1k\to0$. Since $\frac{\ln(1+u)}u\to1$ (l'H\^opital, or the derivative of $\ln$ at $1$), $\ln a_k\to-1$, so $a_k\to e^{-1}\approx0.368\ne0$ by continuity of the exponential. The series diverges. Check: $a_{100}=\left(\frac{100}{101}\right)^{100}\approx0.3697$.
-%@ bank-2 | limit((k/(k+1))**k,k,oo) == exp(-1) and limit(log(1+u_)/u_,u_,0) == 1 if False else limit(log(1+x)/x,x,0) == 1 and abs(float((Q(100,101))**100)-0.3697)<1e-4 | $a_{100}=\left(\frac{100}{101}\right)^{100}\approx0.3697$
+\textbf{Solution.} \emph{Step 1: take logarithms.} The terms are positive, so $\ln a_k$ is defined:
+\begin{align*}
+\ln a_k&=k\ln\frac k{k+1} &&\text{(}\ln u^v=v\ln u\text{)}\\
+&=-k\ln\Bigl(1+\frac1k\Bigr) &&\text{(}\tfrac k{k+1}=\bigl(\tfrac{k+1}k\bigr)^{-1}=\bigl(1+\tfrac1k\bigr)^{-1}\text{)}\\
+&=-\frac{\ln(1+u)}u\quad\text{with }u=\frac1k &&\text{(}k=1/u\text{)}
+\end{align*}
+\emph{Step 2: the limit.} As $k\to\infty$, $u=\frac1k\to0^+$, and $\dfrac{\ln(1+u)}u\to1$ (this is the derivative of $\ln$ at $1$, which is $\frac11=1$; or use l'H\^opital's Rule: $\frac{1/(1+u)}1\to1$). So $\ln a_k\to-1$. The exponential is continuous (Theorem~\ref{10.2-thm:contfn}), so $a_k=e^{\ln a_k}\to e^{-1}\approx0.368$.
+%@ bank-2 | limit((k/(k+1))**k,k,oo) == exp(-1) and limit(log(1+x)/x,x,0) == 1 and RND(exp(-1),3) == Q(368,1000) | }), so $a_k=e^{\ln a_k}\to e^{-1}\approx0.368$.
+\emph{Step 3: conclusion.} $e^{-1}\ne0$, so the series \emph{diverges} by the Divergence Test. \emph{Check:} $a_{100}=\left(\frac{100}{101}\right)^{100}\approx0.3697$ is already close to $0.368$ and the terms decrease toward it, never toward $0$ (figure).
+%@ bank-2b | abs(float((Q(100,101))**100)-0.3697)<1e-4 and RND(Q(100,101)**100,4) == Q(3697,10**4) | decrease toward it, never toward $0$ (figure).
+
+\begin{center}
+\begin{tikzpicture}[x=0.8cm,y=7cm]
+  \draw[->] (0,0) -- (16.2,0) node[right] {$k$};
+  \draw[->] (0,0) -- (0,0.6) node[above] {$a_k$};
+  \foreach \k in {2,4,...,14} \node[below,font=\scriptsize] at (\k,0) {$\k$};
+  \foreach \v in {0.2,0.4} \node[left,font=\scriptsize] at (0,\v) {$\v$};
+  \draw[dashed,gray] (0,0.3679) -- (15.6,0.3679) node[right,font=\scriptsize,text=black] {$e^{-1}$};
+  \foreach \k/\v in {1/0.5,2/0.4444,3/0.4219,4/0.4096,5/0.4019,6/0.3966,7/0.3927,8/0.3897,9/0.3874,10/0.3855,11/0.384,12/0.3827,13/0.3816,14/0.3806,15/0.3798} {
+    \fill[blue!70!black] (\k,\v) circle (1.7pt);
+  }
+%@ g-b2 | all(abs(float(Q(i,i+1)**i)-v)<5e-5 for i,v in [(1,0.5),(2,0.4444),(3,0.4219),(4,0.4096),(5,0.4019),(6,0.3966),(7,0.3927),(8,0.3897),(9,0.3874),(10,0.3855),(11,0.384),(12,0.3827),(13,0.3816),(14,0.3806),(15,0.3798)]) and RND(exp(-1),4) == Q(3679,10**4) | /0.384,12/0.3827,13/0.3816,14/0.3806,15/0.3798} {
+\end{tikzpicture}
+\end{center}
 \end{exmp}
 
 \subsection*{Group 2: The Integral Test}
@@ -345,20 +795,50 @@ Does $\displaystyle\sum_{k=1}^\infty\left(\frac k{k+1}\right)^k$ converge?
 \begin{exmp}{A linear denominator}{b3}
 Does $\displaystyle\sum_{k=1}^\infty\frac1{2k+3}$ converge?
 
-\textbf{Solution.} Let $f(x)=\dfrac1{2x+3}$: positive, continuous, and decreasing on $[1,\infty)$ because $f'(x)=-\dfrac2{(2x+3)^2}<0$. Then $\displaystyle\int_1^b\frac{dx}{2x+3}=\frac12\ln(2b+3)-\frac12\ln5\to\infty$. The integral diverges, so the series diverges. (It behaves like half of the harmonic series.)
-%@ bank-3 | limit(log(2*b+3)/2-log(5)/2,b,oo) == oo and simplify(diff(1/(2*x+3),x) + 2/(2*x+3)**2) == 0 and simplify(integrate(1/(2*x+3),(x,1,b)) - (log(2*b+3)/2 - log(5)/2)) == 0 | $\displaystyle\int_1^b\frac{dx}{2x+3}=\frac12\ln(2b+3)-\frac12\ln5\to\infty$
+\textbf{Solution.} \emph{Step 1: the hypotheses.} Let $f(x)=\dfrac1{2x+3}$. It is continuous and positive for $x\ge1$ (the denominator is positive), and $f'(x)=-\dfrac2{(2x+3)^2}<0$ (chain rule), so $f$ is decreasing on $[1,\infty)$: $N=1$.
+%@ bank-3a | simplify(diff(1/(2*x+3),x) + 2/(2*x+3)**2) == 0 | ), so $f$ is decreasing on $[1,\infty)$: $N=1$.
+\emph{Step 2: the integral.} Substitute $u=2x+3$, $du=2\,dx$; the limits $1$ and $b$ become $5$ and $2b+3$:
+\begin{align*}
+\int_1^b\frac{dx}{2x+3}&=\frac12\int_5^{2b+3}\frac{du}u &&\text{(substitution; }dx=\tfrac12du\text{)}\\
+&=\frac12\ln(2b+3)-\frac12\ln5 &&\text{(antiderivative }\ln u\text{)}
+\end{align*}
+%@ bank-3 | limit(log(2*b+3)/2-log(5)/2,b,oo) == oo and simplify(integrate(1/(2*x+3),(x,1,b)) - (log(2*b+3)/2 - log(5)/2)) == 0 | \frac12\ln5 &&\text{(antiderivative }\ln u\text{)}
+As $b\to\infty$ this tends to $\infty$. \emph{Step 3: conclusion.} The integral diverges, so the series \emph{diverges} by the Integral Test (it behaves like half of the harmonic series). \emph{Check} with part (c) of the test: $s_n>\int_1^{n+1}f=\frac12\ln(2n+5)-\frac12\ln5$, and for $n=1000$ this is $\frac12\ln401\approx2.997$, while $s_{1000}\approx3.103$.
+%@ bank-3b | RND(log(401)/2,3) == Q(2997,1000) and RND(sum(1.0/(2*j+3) for j in range(1,1001)),3) == Q(3103,1000) | \ln401\approx2.997$, while $s_{1000}\approx3.103$.
 \end{exmp}
 
 \begin{exmp}{An arctangent integral, with bounds}{b4}
 Show that $\displaystyle\sum_{k=1}^\infty\frac1{k^2+4}$ converges and trap its sum.
 
-\textbf{Solution.} $f(x)=\dfrac1{x^2+4}$ is positive and continuous, and $f'(x)=-\dfrac{2x}{(x^2+4)^2}<0$ for $x>0$, so it is decreasing on $[1,\infty)$. Then
-\[
-\int_1^\infty\frac{dx}{x^2+4}=\lim_{b\to\infty}\frac12\arctan\frac b2-\frac12\arctan\frac12=\frac12\left(\frac\pi2-\arctan\frac12\right)\approx0.5536 ,
-\]
-%@ bank-4a | simplify(diff(atan(x/2)/2,x) - 1/(x**2+4)) == 0 and abs(float(Q(1,2)*(pi/2-atan(Q(1,2))))-0.5536)<1e-4 | =\frac12\left(\frac\pi2-\arctan\frac12\right)\approx0.5536 ,
-so the series converges. By part (b), $0.5536<S<a_1+0.5536=\frac15+0.5536=0.7536$.
-%@ bank-4b | abs(float(Q(1,5)+Q(1,2)*(pi/2-atan(Q(1,2))))-0.7536)<1e-4 and 0.5536 < sum(1.0/(j*j+4) for j in range(1,5000)) < 0.7536 | \frac15+0.5536=0.7536
+\textbf{Solution.} \emph{Step 1: the hypotheses.} Let $f(x)=\dfrac1{x^2+4}$: continuous and positive, and $f'(x)=-\dfrac{2x}{(x^2+4)^2}<0$ for $x>0$ (chain rule), so $f$ is decreasing on $[1,\infty)$: $N=1$.
+
+\medskip\emph{Step 2: the integral.} An antiderivative is $\frac12\arctan\frac x2$: by the chain rule its derivative is $\frac12\cdot\frac{1/2}{1+x^2/4}=\frac1{4+x^2}$. Therefore
+\begin{align*}
+\int_1^\infty\frac{dx}{x^2+4}&=\lim_{b\to\infty}\Bigl[\tfrac12\arctan\tfrac x2\Bigr]_1^b &&\text{(definition)}\\
+&=\lim_{b\to\infty}\tfrac12\arctan\tfrac b2-\tfrac12\arctan\tfrac12 &&\text{(evaluate)}\\
+&=\frac12\left(\frac\pi2-\arctan\frac12\right)\approx0.5536 &&\text{(}\arctan t\to\tfrac\pi2\text{ as }t\to\infty\text{)}
+\end{align*}
+%@ bank-4a | simplify(diff(atan(x/2)/2,x) - 1/(x**2+4)) == 0 and RND(Q(1,2)*(pi/2-atan(Q(1,2))),4) == Q(5536,10**4) | arctan t\to\tfrac\pi2\text{ as }t\to\infty\text{)}
+\emph{Step 3: conclusion.} The integral converges, so the series \emph{converges}. By part (b), $0.5536<S<a_1+0.5536=\frac15+0.5536=0.7536$.
+%@ bank-4b | RND(Q(1,5)+Q(1,2)*(pi/2-atan(Q(1,2))),4) == Q(7536,10**4) | (b), $0.5536<S<a_1+0.5536=\frac15+0.5536=0.7536$.
+\emph{Check.} Adding many terms numerically gives $S\approx0.6604$ (a computed value), inside the interval. In the figure the dots are the terms $a_1,\dots,a_5$, and the shaded region is the integral.
+%@ bank-4c | 0.5536 < sum(1.0/(j*j+4) for j in range(1,5000)) and sum(1.0/(j*j+4) for j in range(1,5000)) < 0.7536 and RND(sum(1.0/(j*j+4) for j in range(1,20000)),3) == Q(660,1000) | \dots,a_5$, and the shaded region is the integral.
+
+\begin{center}
+\begin{tikzpicture}[x=1.2cm,y=12cm]
+  \fill[blue!15] (1,0) -- plot[domain=1:6,samples=50,variable=\x] ({\x},{1/(\x*\x+4)}) -- (6,0) -- cycle;
+  \draw[thick,domain=0:6,samples=50,variable=\x] plot ({\x},{1/(\x*\x+4)});
+  \draw[->] (0,0) -- (6.4,0) node[right] {$x$};
+  \foreach \k in {1,...,5} \node[below,font=\scriptsize] at (\k,0) {$\k$};
+  \foreach \k/\v in {1/0.2,2/0.125,3/0.0769,4/0.05,5/0.0345} {
+    \fill[blue!70!black] (\k,\v) circle (1.7pt);
+  }
+%@ g-b4 | all(abs(float(Q(1,i*i+4))-v)<5e-5 for i,v in [(1,0.2),(2,0.125),(3,0.0769),(4,0.05),(5,0.0345)]) and RND(Q(1,2)*(pi/2-atan(Q(1,2))),4) == Q(5536,10**4) | k/\v in {1/0.2,2/0.125,3/0.0769,4/0.05,5/0.0345} {
+  \draw[gray] (1,0.2) -- (1.7,0.2);
+  \node[right,font=\scriptsize] at (1.7,0.2) {$a_1=\frac15$};
+  \node[font=\scriptsize] at (4,0.1) {area $=0.5536$};
+\end{tikzpicture}
+\end{center}
 \end{exmp}
 
 \subsection*{Group 3: $p$-series and combinations}
@@ -366,15 +846,25 @@ so the series converges. By part (b), $0.5536<S<a_1+0.5536=\frac15+0.5536=0.7536
 \begin{exmp}{Reading off $p$}{b5}
 Which of these converge? (a)~$\displaystyle\sum_{k=1}^\infty\frac3{k^{1.5}}$; (b)~$\displaystyle\sum_{k=1}^\infty k^{-0.8}$; (c)~$\displaystyle\sum_{k=1}^\infty\frac1{k\sqrt[4]{k}}$; (d)~$\displaystyle\sum_{k=1}^\infty\frac{1}{\sqrt{k}}$.
 
-\textbf{Solution.} Write each as a multiple of $k^{-p}$ and compare $p$ with $1$. (a) $p=1.5>1$: converges (a constant multiple of a convergent series converges). (b) $p=0.8\le1$: diverges. (c) $k\sqrt[4]k=k^{5/4}$, so $p=1.25>1$: converges. (d) $p=\frac12\le1$: diverges.
-%@ bank-5 | Q(3,2) > 1 and Q(8,10) <= 1 and 1+Q(1,4) == Q(5,4) and Q(5,4) > 1 and Q(1,2) <= 1 | $k\sqrt[4]k=k^{5/4}$, so $p=1.25>1$: converges.
+\textbf{Solution.} Write each term as a constant times $k^{-p}$ and compare $p$ with $1$ (Theorem~\ref{thm:pseries}).
+
+\medskip\emph{(a)} $\frac3{k^{1.5}}=3\,k^{-1.5}$, so $p=1.5>1$: $\sum k^{-1.5}$ converges, and a constant multiple of a convergent series converges (property (1) of Theorem~\ref{10.3-thm:props}). The series \emph{converges}.
+
+\medskip\emph{(b)} $p=0.8\le1$: the series \emph{diverges}.
+
+\medskip\emph{(c)} $k\sqrt[4]k=k\cdot k^{1/4}=k^{1+1/4}=k^{5/4}$ (add exponents), so the term is $k^{-5/4}$ and $p=1.25>1$: the series \emph{converges}.
+
+\medskip\emph{(d)} $\frac1{\sqrt k}=k^{-1/2}$, $p=\frac12\le1$: the series \emph{diverges}.
+%@ bank-5 | Q(3,2) > 1 and Q(8,10) <= 1 and Q(5,4) > 1 and Q(1,2) <= 1 and 1+Q(1,4) == Q(5,4) | /2}$, $p=\frac12\le1$: the series \emph{diverges}.
 \end{exmp}
 
 \begin{exmp}{Combining $p$-series with other series}{b6}
 Decide (a)~$\displaystyle\sum_{k=1}^\infty\left[\frac4{k^3}+\left(\frac23\right)^k\right]$ and (b)~$\displaystyle\sum_{k=1}^\infty\left[\frac7{\sqrt k}-\frac1{k^2}\right]$.
 
-\textbf{Solution.} (a) $\sum\frac4{k^3}$ converges ($p=3$) and $\sum\left(\frac23\right)^k$ converges (geometric, $|r|<1$, value $2$), so the sum of the two converges by property (3) of Theorem~\ref{10.3-thm:props}. (b) $\sum\frac7{\sqrt k}$ diverges (property (2) applied to the divergent $p$-series with $p=\frac12$), while $\sum\frac1{k^2}$ converges ($p=2$); by property (4) the difference diverges. Note that (b) is \emph{not} an $\infty-\infty$ problem: exactly one of the two pieces diverges.
-%@ bank-6 | Q(2,3)/(1-Q(2,3)) == 2 and Q(1,2) <= 1 and 2 > 1 and 3 > 1 | $\sum\frac1{k^2}$ converges ($p=2$)
+\textbf{Solution.} \emph{(a)} $\sum\frac4{k^3}$ converges: it is $4$ times the $p$-series with $p=3>1$ (property (1)). $\sum\left(\frac23\right)^k$ is geometric with ratio $\frac23$, $\lvert r\rvert<1$, so it converges (to $\frac{2/3}{1-2/3}=2$). The sum of two convergent series converges (property (3) of Theorem~\ref{10.3-thm:props}): the series (a) \emph{converges}.
+
+\medskip\emph{(b)} $\sum\frac7{\sqrt k}$ diverges: it is $7$ times the $p$-series with $p=\frac12\le1$, and a nonzero multiple of a divergent series diverges (property (2)). $\sum\frac1{k^2}$ converges ($p=2$). A divergent series plus or minus a convergent one diverges (property (4)): the series (b) \emph{diverges}. Note that (b) is \emph{not} an $\infty-\infty$ problem: exactly one of the two pieces diverges.
+%@ bank-6 | Q(2,3)/(1-Q(2,3)) == 2 and Q(1,2) <= 1 and 2 > 1 and 3 > 1 and Q(7,1)*1 == 7 | $ problem: exactly one of the two pieces diverges.
 \end{exmp}
 
 \subsection*{Group 4: Hypotheses and the starting index}
@@ -382,24 +872,81 @@ Decide (a)~$\displaystyle\sum_{k=1}^\infty\left[\frac4{k^3}+\left(\frac23\right)
 \begin{exmp}{Decreasing from $x=2$ on}{b7}
 Show that $\displaystyle\sum_{k=1}^\infty\frac{\ln k}{k^2}$ converges.
 
-\textbf{Solution.} Let $f(x)=\dfrac{\ln x}{x^2}$. Then $f'(x)=\dfrac{1-2\ln x}{x^3}$, which is negative when $\ln x>\frac12$, that is $x>e^{1/2}\approx1.65$. So $f$ is positive on $(1,\infty)$ and decreasing on $[2,\infty)$, and we use $N=2$. Integrating by parts,
+\textbf{Solution.} \emph{Step 1: the hypotheses.} Let $f(x)=\dfrac{\ln x}{x^2}$, continuous for $x>0$ and positive for $x>1$. By the quotient rule,
+\begin{align*}
+f'(x)&=\frac{\frac1x\cdot x^2-\ln x\cdot2x}{x^4} &&\text{(quotient rule)}\\
+&=\frac{x-2x\ln x}{x^4}=\frac{1-2\ln x}{x^3} &&\text{(cancel a factor }x\text{)}
+\end{align*}
+%@ bank-7a | simplify(diff(log(x)/x**2,x) - (1-2*log(x))/x**3) == 0 | 1-2\ln x}{x^3} &&\text{(cancel a factor }x\text{)}
+The sign of $f'$ is the sign of $1-2\ln x$, which is negative when $\ln x>\frac12$, that is $x>e^{1/2}\approx1.65$. So $f$ is decreasing on $[2,\infty)$ (since $2>1.65$), and we use $N=2$ (the function is not decreasing at $x=1$: $f(1)=0<f(2)$).
+
+\medskip\emph{Step 2: the integral.} Integrate by parts with $u=\ln x$, $dv=x^{-2}dx$, so $du=\frac{dx}x$, $v=-\frac1x$:
+\begin{align*}
+\int\frac{\ln x}{x^2}\,dx&=-\frac{\ln x}x+\int\frac1{x^2}\,dx &&\text{(parts: }\textstyle\int u\,dv=uv-\int v\,du\text{)}\\
+&=-\frac{\ln x+1}x+C &&\text{(}\textstyle\int x^{-2}dx=-1/x\text{)}
+\end{align*}
+%@ bank-7b | simplify(diff(-(log(x)+1)/x,x) - log(x)/x**2) == 0 | x+C &&\text{(}\textstyle\int x^{-2}dx=-1/x\text{)}
+Then
 \[
-\int_2^\infty\frac{\ln x}{x^2}\,dx=\lim_{b\to\infty}\Big[-\frac{\ln x+1}x\Big]_2^b=\frac{\ln2+1}2\approx0.847 .
+\int_2^\infty\frac{\ln x}{x^2}\,dx=\lim_{b\to\infty}\Bigl[-\frac{\ln x+1}x\Bigr]_2^b=\lim_{b\to\infty}\Bigl(-\frac{\ln b+1}b\Bigr)+\frac{\ln2+1}2=\frac{\ln2+1}2\approx0.847 ,
 \]
-%@ bank-7 | simplify(diff(log(x)/x**2,x) - (1-2*log(x))/x**3) == 0 and simplify(diff(-(log(x)+1)/x,x) - log(x)/x**2) == 0 and integrate(log(x)/x**2,(x,2,oo)) == (log(2)+1)/2 and abs(float((log(2)+1)/2)-0.8466)<1e-4 | =\frac{\ln2+1}2\approx0.847 .
-So $\sum_{k=2}^\infty\frac{\ln k}{k^2}$ converges. The term at $k=1$ is $\ln1=0$ and does not matter in any case, so the original series converges.
+because $\frac{\ln b+1}b\to0$ (l'H\^opital: $\frac{1/b}1\to0$).
+%@ bank-7 | integrate(log(x)/x**2,(x,2,oo)) == (log(2)+1)/2 and RND((log(2)+1)/2,3) == Q(847,1000) | {\ln b+1}b\to0$ (l'H\^opital: $\frac{1/b}1\to0$).
+\emph{Step 3: conclusion.} The integral converges, so $\sum_{k=2}^\infty\frac{\ln k}{k^2}$ converges. The term at $k=1$ is $\ln1=0$ and does not matter in any case (property (5) of Theorem~\ref{10.3-thm:props}), so the original series converges. In the figure the terms rise to a maximum near $x=\sqrt e$ and then decrease.
+
+\begin{center}
+\begin{tikzpicture}[x=1.2cm,y=12cm]
+  \draw[thick,domain=1:8.5,samples=80,variable=\x] plot ({\x},{ln(\x)/(\x*\x)});
+  \draw[->] (0,0) -- (9,0) node[right] {$x$};
+  \foreach \k in {1,...,8} \node[below,font=\scriptsize] at (\k,0) {$\k$};
+  \foreach \k/\v in {2/0.1733,3/0.1221,4/0.0866,5/0.0644,6/0.0498,7/0.0397,8/0.0325} {
+    \fill[blue!70!black] (\k,\v) circle (1.7pt);
+  }
+%@ g-b7a | all(abs(float(log(i)/i**2)-v)<5e-5 for i,v in [(2,0.1733),(3,0.1221),(4,0.0866),(5,0.0644),(6,0.0498),(7,0.0397),(8,0.0325)]) and RND(log(2)/4,4) == Q(1733,10**4) | ,4/0.0866,5/0.0644,6/0.0498,7/0.0397,8/0.0325} {
+  \fill[red!70!black] (1.6487,0.1839) circle (1.7pt);
+%@ g-b7b | abs(float(1/(2*E))-0.1839)<1e-4 and RND(exp(Q(1,2)),4) == Q(16487,10**4) | fill[red!70!black] (1.6487,0.1839) circle (1.7pt);
+  \draw[gray] (1.6487,0.1839) -- (2.6,0.21);
+  \node[right,font=\scriptsize] at (2.6,0.21) {maximum at $x=\sqrt e$};
+  \draw[gray] (1,0) -- (0.4,0.07);
+  \node[above left,font=\scriptsize] at (0.4,0.07) {$a_1=0$};
+\end{tikzpicture}
+\end{center}
 \end{exmp}
 
 \begin{exmp}{A longer wait for monotonicity}{b8}
 Show that $\displaystyle\sum_{k=1}^\infty ke^{-k/3}$ converges.
 
-\textbf{Solution.} Let $f(x)=xe^{-x/3}$. Then $f'(x)=\left(1-\dfrac x3\right)e^{-x/3}$, positive for $x<3$ and negative for $x>3$. So $f$ increases up to $x=3$ and decreases afterwards: the terms are $a_1\approx0.72$, $a_2\approx1.03$, $a_3\approx1.10$, $a_4\approx1.05,\dots$. We use $N=3$. Then
+\textbf{Solution.} \emph{Step 1: where is $f$ decreasing?} Let $f(x)=xe^{-x/3}$ (continuous and positive for $x>0$). By the product and chain rules,
+\begin{align*}
+f'(x)&=e^{-x/3}+x\cdot\Bigl(-\frac13\Bigr)e^{-x/3} &&\text{(product, chain rule)}\\
+&=\Bigl(1-\frac x3\Bigr)e^{-x/3} &&\text{(factor }e^{-x/3}\text{)}
+\end{align*}
+%@ bank-8a | simplify(diff(x*exp(-x/3),x) - (1-x/3)*exp(-x/3)) == 0 | x3\Bigr)e^{-x/3} &&\text{(factor }e^{-x/3}\text{)}
+This is positive for $x<3$ and negative for $x>3$. So $f$ increases up to $x=3$ and decreases afterwards: the terms are $a_1\approx0.72$, $a_2\approx1.03$, $a_3\approx1.10$, $a_4\approx1.05,\dots$ We use $N=3$.
+%@ bank-8b | abs(float(exp(Q(-1,3)))-0.7165)<1e-4 and abs(float(2*exp(Q(-2,3)))-1.0268)<1e-4 and abs(float(3*exp(-1))-1.1036)<1e-4 and abs(float(4*exp(Q(-4,3)))-1.0544)<1e-4 and RND(3*exp(-1),2) == Q(110,100) | \approx1.10$, $a_4\approx1.05,\dots$ We use $N=3$.
+
+\medskip\emph{Step 2: the integral.} An antiderivative is $-(3x+9)e^{-x/3}$: differentiating (product rule) gives $-3e^{-x/3}+(3x+9)\cdot\frac13e^{-x/3}=(-3+x+3)e^{-x/3}=xe^{-x/3}$. Hence
 \[
-\int_3^\infty xe^{-x/3}\,dx=\lim_{b\to\infty}\Big[-(3x+9)e^{-x/3}\Big]_3^b=\frac{18}e\approx6.62 ,
+\int_3^\infty xe^{-x/3}\,dx=\lim_{b\to\infty}\Big[-(3x+9)e^{-x/3}\Big]_3^b=\lim_{b\to\infty}\Bigl(18e^{-1}-(3b+9)e^{-b/3}\Bigr)=\frac{18}e\approx6.62 ,
 \]
-%@ bank-8a | simplify(diff(x*exp(-x/3),x) - (1-x/3)*exp(-x/3)) == 0 and simplify(diff(-(3*x+9)*exp(-x/3),x) - x*exp(-x/3)) == 0 and integrate(x*exp(-x/3),(x,3,oo)) == 18*exp(-1) | =\frac{18}e\approx6.62 ,
-so $\sum_{k=3}^\infty ke^{-k/3}$ converges, hence the series from $k=1$ converges (property (5)). The first term that is larger than its successor is $a_3$: this is why $N=1$ or $N=2$ would be wrong.
-%@ bank-8b | abs(float(exp(Q(-1,3)))-0.7165)<1e-4 and abs(float(2*exp(Q(-2,3)))-1.0268)<1e-4 and abs(float(3*exp(-1))-1.1036)<1e-4 and abs(float(4*exp(Q(-4,3)))-1.0544)<1e-4 and abs(float(18*exp(-1))-6.6218)<1e-4 | $a_1\approx0.72$, $a_2\approx1.03$, $a_3\approx1.10$, $a_4\approx1.05,\dots$
+because $(3b+9)e^{-b/3}\to0$ (exponentials beat polynomials, Theorem~\ref{10.2-thm:growth}(b)).
+%@ bank-8c | simplify(diff(-(3*x+9)*exp(-x/3),x) - x*exp(-x/3)) == 0 and integrate(x*exp(-x/3),(x,3,oo)) == 18*exp(-1) and RND(18*exp(-1),2) == Q(662,100) | polynomials, Theorem~\ref{10.2-thm:growth}(b)).
+\emph{Step 3: conclusion.} The integral converges, so $\sum_{k=3}^\infty ke^{-k/3}$ converges, hence the series from $k=1$ converges (property (5) of Theorem~\ref{10.3-thm:props}). The first term that is larger than its successor is $a_3$: this is why $N=1$ or $N=2$ would not satisfy the hypothesis ($a_1<a_2<a_3$).
+
+\begin{center}
+\begin{tikzpicture}[x=0.9cm,y=3.2cm]
+  \draw[thick,domain=0:11,samples=80,variable=\x] plot ({\x},{\x*exp(-\x/3)});
+  \draw[->] (0,0) -- (11.6,0) node[right] {$x$};
+  \foreach \k in {2,4,...,10} \node[below,font=\scriptsize] at (\k,0) {$\k$};
+  \foreach \k/\v in {1/0.7165,2/1.0268,3/1.1036,4/1.0544,5/0.9444,6/0.812,7/0.6788,8/0.5559,9/0.4481,10/0.3567} {
+    \fill[blue!70!black] (\k,\v) circle (1.7pt);
+  }
+%@ g-b8 | all(abs(float(i*exp(Q(-i,3)))-v)<5e-5 for i,v in [(1,0.7165),(2,1.0268),(3,1.1036),(4,1.0544),(5,0.9444),(6,0.812),(7,0.6788),(8,0.5559),(9,0.4481),(10,0.3567)]) and RND(3*exp(-1),4) == Q(11036,10**4) | ,6/0.812,7/0.6788,8/0.5559,9/0.4481,10/0.3567} {
+  \draw[gray] (3,1.1036) -- (5,1.3);
+  \node[right,font=\scriptsize] at (5,1.3) {maximum $a_3=3/e$ at $x=3$};
+  \draw[dashed,gray] (3,1.1036) -- (3,0);
+\end{tikzpicture}
+\end{center}
 \end{exmp}
 
 \subsection*{Group 5: Estimates and remainders}
@@ -407,20 +954,47 @@ so $\sum_{k=3}^\infty ke^{-k/3}$ converges, hence the series from $k=1$ converge
 \begin{exmp}{Bracketing $\sum1/k^4$}{b9}
 Bracket $\displaystyle\sum_{k=1}^\infty\frac1{k^4}$ using $n=5$.
 
-\textbf{Solution.} $s_5=1+\frac1{16}+\frac1{81}+\frac1{256}+\frac1{625}\approx1.080352$. With $f(x)=x^{-4}$, $\int_n^\infty f=\frac1{3n^3}$, so $\int_6^\infty f=\frac1{648}\approx0.001543$ and $\int_5^\infty f=\frac1{375}\approx0.002667$. Hence
+\textbf{Solution.} \emph{Step 1: the partial sum.} $s_5=1+\frac1{16}+\frac1{81}+\frac1{256}+\frac1{625}=\dfrac{14001361}{12960000}\approx1.080352$.
+
+\medskip\emph{Step 2: the integrals.} $f(x)=x^{-4}$ is continuous, positive and decreasing on $[1,\infty)$ and $\sum\frac1{k^4}$ converges ($p=4$). With the antiderivative $-\frac1{3x^3}$, $\int_m^\infty x^{-4}\,dx=\lim_{b\to\infty}\left(\frac1{3m^3}-\frac1{3b^3}\right)=\frac1{3m^3}$. So $\int_6^\infty f=\frac1{648}\approx0.001543$ and $\int_5^\infty f=\frac1{375}\approx0.002667$.
+%@ bank-9s | sum(Q(1,j**4) for j in range(1,6)) == Q(14001361,12960000) and Q(1,3*6**3) == Q(1,648) and Q(1,3*5**3) == Q(1,375) and RND(Q(14001361,12960000),6) == Q(1080352,10**6) | and $\int_5^\infty f=\frac1{375}\approx0.002667$.
+
+\medskip\emph{Step 3: the bracket.} By Theorem~\ref{thm:estimate},
 \[
 1.081895\approx s_5+\frac1{648}<S<s_5+\frac1{375}\approx1.083019 .
 \]
-%@ bank-9a | sum(Q(1,j**4) for j in range(1,6)) == Q(14001361,12960000) and Q(1,3*6**3) == Q(1,648) and Q(1,3*5**3) == Q(1,375) and abs(float(Q(14001361,12960000)+Q(1,648))-1.081895)<1e-6 and abs(float(Q(14001361,12960000)+Q(1,375))-1.083019)<1e-6 | 1.081895\approx s_5+\frac1{648}<S<s_5+\frac1{375}\approx1.083019 .
-The exact sum is $\frac{\pi^4}{90}\approx1.082323$, inside the bracket, as the theorem promises, and the bracket is only $0.0011$ wide after five terms.
-%@ bank-9b | abs(float(pi**4/90)-1.082323)<1e-6 and (Q(14001361,12960000)+Q(1,648) < pi**4/90) == True and (pi**4/90 < Q(14001361,12960000)+Q(1,375)) == True and abs(float(Q(1,375)-Q(1,648))-0.001124)<1e-6 | the bracket is only $0.0011$ wide after five terms.
+%@ bank-9a | RND(Q(14001361,12960000)+Q(1,648),6) == Q(1081895,10**6) and RND(Q(14001361,12960000)+Q(1,375),6) == Q(1083019,10**6) | s_5+\frac1{648}<S<s_5+\frac1{375}\approx1.083019 .
+\emph{Check.} The exact sum is $\frac{\pi^4}{90}\approx1.082323$ (quoted), inside the bracket, as the theorem promises, and the bracket is only $\frac1{375}-\frac1{648}\approx0.0011$ wide after five terms.
+%@ bank-9b | (Q(14001361,12960000)+Q(1,648) < pi**4/90) == True and (pi**4/90 < Q(14001361,12960000)+Q(1,375)) == True and RND(Q(1,375)-Q(1,648),4) == Q(11,10**4) and RND(pi**4/90,6) == Q(1082323,10**6) | }-\frac1{648}\approx0.0011$ wide after five terms.
 \end{exmp}
 
 \begin{exmp}{Terms needed for six decimal places}{b10}
 How many terms of $\displaystyle\sum_{k=1}^\infty\frac1{k^3}$ guarantee an error less than $10^{-6}$?
 
-\textbf{Solution.} Use the upper bound $R_n<\int_n^\infty x^{-3}\,dx=\frac1{2n^2}$. We need $\frac1{2n^2}\le10^{-6}$, that is $n^2\ge500000$, so $n\ge\sqrt{500000}\approx707.1$ and $n=708$ is the smallest integer that the bound guarantees. Check: $\frac1{2\cdot708^2}\approx9.97\times10^{-7}<10^{-6}$, while $\frac1{2\cdot707^2}\approx1.0004\times10^{-6}>10^{-6}$. Compare with the geometric series: there six decimal places needed a few dozen terms; here $700$ terms are needed because the terms shrink only like $\frac1{k^3}$.
-%@ bank-10 | 708**2 == 501264 and 707**2 == 499849 and Q(1,2*708**2) < Q(1,10**6) and Q(1,2*707**2) > Q(1,10**6) and abs(float(sqrt(Q(500000)))-707.1)<0.01 | $\frac1{2\cdot707^2}\approx1.0004\times10^{-6}>10^{-6}$
+\textbf{Solution.} \emph{Step 1: the bound.} As in Example~\ref{ex:howmany}, $R_n<\displaystyle\int_n^\infty x^{-3}\,dx=\frac1{2n^2}$.
+
+\medskip\emph{Step 2: solve for $n$.} It is enough that $\frac1{2n^2}\le10^{-6}$, that is $n^2\ge500000$, that is $n\ge\sqrt{500000}\approx707.1$. The smallest integer is $n=708$.
+
+\medskip\emph{Check.} $\dfrac1{2\cdot708^2}\approx9.97\times10^{-7}<10^{-6}$, while $\dfrac1{2\cdot707^2}\approx1.0003\times10^{-6}>10^{-6}$, so $n=707$ is not guaranteed by this bound.
+%@ bank-10 | 708**2 == 501264 and 707**2 == 499849 and Q(1,2*708**2) < Q(1,10**6) and Q(1,2*707**2) > Q(1,10**6) and abs(float(sqrt(Q(500000)))-707.1)<0.01 and RND(10**6*Q(1,2*707**2),4) == Q(10003,10**4) | {-6}$, so $n=707$ is not guaranteed by this bound.
+\emph{Conclusion.} $708$ terms guarantee an error below $10^{-6}$. Compare with the geometric series: there six decimal places needed a few dozen terms; here about $700$ terms are needed because the terms shrink only like $\frac1{k^3}$. The figure shows the bound $\frac1{2n^2}$ (in units of $10^{-6}$) crossing the level $1$ between $n=707$ and $n=708$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.9cm,y=60cm]
+  \draw[->] (2.5,0.98) -- (14,0.98) node[right] {$n$};
+  \foreach \n in {704,706,708,710,712} \node[below,font=\scriptsize] at (\n-700,0.98) {$\n$};
+  \draw[dashed,gray] (2.5,1) -- (13.5,1);
+  \foreach \n/\v in {703/1.0117,704/1.0088,705/1.006,706/1.0031,707/1.0003,708/0.9975,709/0.9947,710/0.9919,711/0.9891,712/0.9863,713/0.9835} {
+    \fill[blue!70!black] (\n-700,\v) circle (1.7pt);
+  }
+%@ g-b10 | all(abs(500000/Integer(i)**2-v)<5e-5 for i,v in [(703,1.0117),(704,1.0088),(705,1.006),(706,1.0031),(707,1.0003),(708,0.9975),(709,0.9947),(710,0.9919),(711,0.9891),(712,0.9863),(713,0.9835)]) and RND(10**6*Q(1,2*708**2),4) == Q(9975,10**4) | ,710/0.9919,711/0.9891,712/0.9863,713/0.9835} {
+  \draw[gray] (7,1.0003) -- (6.3,1.0155);
+  \node[above,font=\scriptsize] at (6.3,1.0155) {$n=707$: $1.0003$};
+  \draw[gray] (8,0.9975) -- (10.3,1.0115);
+  \node[above,font=\scriptsize] at (10.8,1.0115) {$n=708$: $0.9975$};
+  \node[left,font=\scriptsize] at (2.5,1) {level $10^{-6}$};
+\end{tikzpicture}
+\end{center}
 \end{exmp}
 
 \subsection*{Group 6: Applications: harmonic bounds and slow convergence}
@@ -428,15 +1002,65 @@ How many terms of $\displaystyle\sum_{k=1}^\infty\frac1{k^3}$ guarantee an error
 \begin{exmp}{Bounding the harmonic numbers}{b11}
 Show that $\ln(n+1)<H_n<1+\ln n$ for $n\ge2$, and use this to say roughly how many terms make $H_n$ exceed $20$.
 
-\textbf{Solution.} Apply part (c) of the Integral Test to $f(x)=\frac1x$ with $N=1$: $\int_1^{n+1}\frac{dx}x<H_n<1+\int_1^n\frac{dx}x$, that is $\ln(n+1)<H_n<1+\ln n$. For instance $n=1000$: $6.909<H_{1000}\approx7.485<7.908$. For $H_n>20$ it is \emph{sufficient} that $\ln(n+1)\ge20$, i.e. $n\ge e^{20}-1\approx4.9\times10^8$, and it is \emph{necessary} that $1+\ln n>20$, i.e. $n>e^{19}\approx1.8\times10^8$. So about $10^8$ to $10^9$ terms are needed (the true value is near $2.7\times10^8$): a computer could do it, but no table by hand would.
-%@ bank-11 | abs(float(log(1001))-6.909)<1e-3 and abs(sum(1.0/i for i in range(1,1001))-7.4855)<1e-4 and abs(float(1+log(1000))-7.908)<1e-3 and abs(float(exp(19))-1.785e8)<1e5 and abs(float(exp(20)-1)-4.85e8)<1e6 | For instance $n=1000$: $6.909<H_{1000}\approx7.485<7.908$.
+\textbf{Solution.} \emph{Step 1: the bounds.} Apply part (c) of the Integral Test to $f(x)=\frac1x$ (continuous, positive, decreasing on $[1,\infty)$) with $N=1$. For $n\ge2$: $\int_1^{n+1}\frac{dx}x<H_n<1+\int_1^n\frac{dx}x$, that is $\ln(n+1)<H_n<1+\ln n$. For instance, for $n=1000$: $6.909<H_{1000}\approx7.485<7.908$.
+%@ bank-11a | RND(log(1001),3) == Q(6909,1000) and RND(1+log(1000),3) == Q(7908,1000) and RND(harmonic(1000),3) == Q(7485,1000) | for $n=1000$: $6.909<H_{1000}\approx7.485<7.908$.
+
+\medskip\emph{Step 2: a sufficient $n$.} If $\ln(n+1)\ge20$ then $H_n>\ln(n+1)\ge20$. This holds when $n+1\ge e^{20}$, that is $n\ge e^{20}-1\approx4.9\times10^8$. So $H_n>20$ for every $n\ge4.9\times10^8$.
+
+\medskip\emph{Step 3: a necessary $n$.} If $H_n>20$ then $1+\ln n>H_n>20$, so $\ln n>19$ and $n>e^{19}\approx1.8\times10^8$. So no $n$ below $1.8\times10^8$ works.
+%@ bank-11 | abs(float(exp(19))-1.785e8)<1e5 and abs(float(exp(20)-1)-4.85e8)<1e6 and RND(exp(19)/10**8,1) == Q(18,10) and RND((exp(20)-1)/10**8,1) == Q(49,10) | times10^8$. So no $n$ below $1.8\times10^8$ works.
+\medskip\emph{Conclusion.} The first $n$ with $H_n>20$ lies between $1.8\times10^8$ and $4.9\times10^8$ (the quoted estimate $H_n\approx\ln n+0.5772$ puts it near $2.7\times10^8$): a computer could do it, but no table by hand would. The figure plots against $\log_{10}n$, where $\ln n=(\ln10)\log_{10}n$ is a straight line.
+%@ bank-11c | RND(exp(20-EulerGamma)/10**8,1) == Q(27,10) | $\ln n=(\ln10)\log_{10}n$ is a straight line.
+
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=0.22cm]
+  \draw[->] (0,0) -- (10,0) node[right] {$\log_{10}n$};
+  \draw[->] (0,0) -- (0,24) node[above] {$H_n$};
+  \foreach \j in {2,4,...,8} \node[below,font=\scriptsize] at (\j,0) {$\j$};
+  \foreach \v in {5,10,15,20} \node[left,font=\scriptsize] at (0,\v) {$\v$};
+  \draw[dashed,gray] (0,20) -- (9.5,20);
+  \draw[thick,red!70!black] (0,0) -- (9.3,21.41);
+  \draw[thick,green!50!black] (0,1) -- (9.3,22.41);
+  \foreach \j/\v in {1/2.929,2/5.1874,3/7.4855,4/9.7876,5/12.0901,6/14.3927,7/16.6953,8/18.9979,9/21.3005} {
+    \fill[blue!70!black] (\j,\v) circle (1.7pt);
+  }
+%@ g-b11 | abs(float(harmonic(10))-2.929)<1e-3 and abs(float(harmonic(100))-5.1874)<1e-3 and abs(float(harmonic(1000))-7.4855)<1e-3 and all(abs(float(log(10**i)+EulerGamma+Q(1,2*10**i))-v)<1e-3 for i,v in [(4,9.7876),(5,12.0901),(6,14.3927),(7,16.6953),(8,18.9979),(9,21.3005)]) and RND(log(10),4) == Q(23026,10**4) | 12.0901,6/14.3927,7/16.6953,8/18.9979,9/21.3005} {
+  \node[right,font=\scriptsize,text=red!70!black] at (9.4,21) {$\ln n$};
+  \node[right,font=\scriptsize,text=green!50!black] at (9.4,23.6) {$1+\ln n$};
+  \node[right,font=\scriptsize,text=blue!70!black] at (4.5,6) {dots: $H_n$ at $n=10^j$};
+  \node[above,font=\scriptsize] at (3,20) {the level $20$ is reached near $\log_{10}n=8.4$};
+\end{tikzpicture}
+\end{center}
 \end{exmp}
 
 \begin{exmp}{A convergent series that no table can sum}{b12}
 Show that $\displaystyle\sum_{k=1}^\infty\frac1{k^{1.1}}$ converges and explain why partial sums approximate it badly.
 
-\textbf{Solution.} It is a $p$-series with $p=1.1>1$, so it converges, and by Theorem~\ref{thm:pseries} its sum lies between $\frac1{0.1}=10$ and $11$ (it is about $10.58$). The remainder satisfies $R_n<\int_n^\infty x^{-1.1}\,dx=10\,n^{-0.1}$. After a million terms the bound is $10\cdot(10^6)^{-0.1}=10\cdot10^{-0.6}\approx2.5$, so the first million terms may still be about $2.5$ short of the sum (in fact $s_{10^6}\approx8.07$). To guarantee $R_n<0.01$ we would need $10\,n^{-0.1}<0.01$, that is $n^{0.1}>1000$ and $n>10^{30}$. Convergence is a statement about the infinite tail, and for $p$ close to $1$ the tail is enormous.
-%@ bank-12 | Q(1,Q(11,10)-1) == 10 and abs(float(10*Integer(10)**(-0.6))-2.512)<1e-3 and abs(float(zeta(Q(11,10)).evalf(20))-10.5844)<1e-3 and abs(float(zeta(Q(11,10)).evalf(20))-10*float(Integer(10)**(-0.6))*1.0-8.07)<0.02 | and $n>10^{30}$
+\textbf{Solution.} \emph{Step 1: convergence and the sum.} It is a $p$-series with $p=1.1>1$, so it converges, and by Theorem~\ref{thm:pseries} its sum lies between $\frac1{0.1}=10$ and $\frac{1.1}{0.1}=11$ (it is about $10.58$, a quoted numerical value).
+%@ bank-12a | Q(1,Q(11,10)-1) == 10 and Q(Q(11,10),Q(11,10)-1) == 11 and RND(zeta(Q(11,10)).evalf(20),2) == Q(1058,100) | $ (it is about $10.58$, a quoted numerical value).
+
+\medskip\emph{Step 2: the remainder.} For $f(x)=x^{-1.1}$ an antiderivative is $-10x^{-0.1}$, so $\int_n^\infty x^{-1.1}\,dx=\lim_{b\to\infty}\bigl(10n^{-0.1}-10b^{-0.1}\bigr)=10\,n^{-0.1}$, and by Theorem~\ref{thm:estimate} $R_n<10\,n^{-0.1}$.
+
+\medskip\emph{Step 3: after a million terms.} For $n=10^6$ the bound is $10\cdot(10^6)^{-0.1}=10\cdot10^{-0.6}\approx2.5$. So the first million terms may still be about $2.5$ short of the sum (in fact $s_{10^6}\approx8.07$).
+%@ bank-12 | abs(float(10*Integer(10)**(-0.6))-2.512)<1e-3 and RND(10*Integer(10)**(-Q(6,10)),3) == Q(2512,1000) and RND(zeta(Q(11,10)).evalf(20)-zeta(Q(11,10),10**6+1).evalf(20),2) == Q(807,100) | short of the sum (in fact $s_{10^6}\approx8.07$).
+
+\medskip\emph{Step 4: for a small error.} To guarantee $R_n<0.01$ it is enough that $10\,n^{-0.1}<0.01$, that is $n^{0.1}>1000$, so $n>1000^{10}=10^{30}$.
+%@ bank-12b | 1000**10 == 10**30 and 10*Integer(10)**(-Q(1,10)*30) == Q(1,100) | that is $n^{0.1}>1000$, so $n>1000^{10}=10^{30}$.
+\medskip\emph{Conclusion.} Convergence is a statement about the infinite tail, and for $p$ close to $1$ the tail is enormous. The figure shows the partial sums $s_n$ at $n=10^j$ creeping toward the sum $10.58$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.8cm,y=0.45cm]
+  \draw[->] (0,0) -- (13.5,0) node[right] {$\log_{10}n$};
+  \draw[->] (0,0) -- (0,12) node[above] {$s_n$};
+  \foreach \j in {2,4,...,12} \node[below,font=\scriptsize] at (\j,0) {$\j$};
+  \foreach \v in {2,4,...,10} \node[left,font=\scriptsize] at (0,\v) {$\v$};
+  \draw[dashed,gray] (0,10.5844) -- (12.8,10.5844) node[right,font=\scriptsize,text=black] {$10.58$};
+  \foreach \j/\v in {0/1,1/2.6802,2/4.278,3/5.5728,4/6.6034,5/7.4222,6/8.0726,7/8.5892,8/8.9996,9/9.3255,10/9.5844,11/9.7901,12/9.9535} {
+    \fill[blue!70!black] (\j,\v) circle (1.7pt);
+  }
+%@ g-b12 | all(abs(float(zeta(Q(11,10)).evalf(20)-zeta(Q(11,10),10**i+1).evalf(20))-v)<5e-4 for i,v in [(0,1),(1,2.6802),(2,4.278),(3,5.5728),(4,6.6034),(5,7.4222),(6,8.0726),(7,8.5892),(8,8.9996),(9,9.3255),(10,9.5844),(11,9.7901),(12,9.9535)]) and RND(zeta(Q(11,10)).evalf(20),4) == Q(105844,10**4) | 8/8.9996,9/9.3255,10/9.5844,11/9.7901,12/9.9535} {
+\end{tikzpicture}
+\end{center}
 \end{exmp}
 
 \subsection*{Group 7: Proofs}
@@ -447,9 +1071,15 @@ Prove that $\displaystyle\sum_{k=1}^\infty\frac1{2k}$ diverges.
 \textbf{Plan.} Suppose it converged; use property (1) to make the harmonic series converge, which is false.
 
 \begin{proof}
-Suppose $\sum_{k=1}^\infty\frac1{2k}$ converged, to $A$. By property (1) of Theorem~\ref{10.3-thm:props} with $c=2$, the series $\sum_{k=1}^\infty2\cdot\frac1{2k}=\sum_{k=1}^\infty\frac1k$ would converge (to $2A$). But the harmonic series diverges (Theorem~\ref{thm:harm}). This contradiction shows that $\sum\frac1{2k}$ diverges.
+\emph{Hypothesis for contradiction.} Suppose $\sum_{k=1}^\infty\frac1{2k}$ converges, to a number $A$.
+
+\medskip\emph{Step 1: multiply by $2$.} By property (1) of Theorem~\ref{10.3-thm:props} with $c=2$, the series $\sum_{k=1}^\infty2\cdot\frac1{2k}$ converges, to $2A$.
+
+\medskip\emph{Step 2: identify the series.} For every $k$, $2\cdot\frac1{2k}=\frac1k$ (cancel the $2$). So the series of Step 1 is the harmonic series $\sum_{k=1}^\infty\frac1k$, which would converge.
+%@ bank-13 | 2*Q(1,2*7) == Q(1,7) and all(2*sum(Q(1,2*i) for i in range(1,j+1)) == harmonic(j) for j in range(1,12)) and 2*Q(1,2*5) == Q(1,5) | $\sum_{k=1}^\infty\frac1k$, which would converge.
+
+\medskip\emph{Step 3: contradiction.} But the harmonic series diverges (Theorem~\ref{thm:harm}). This contradicts Step 2, so the hypothesis was false: $\sum\frac1{2k}$ diverges.
 \end{proof}
-%@ bank-13 | 2*Q(1,2*7) == Q(1,7) and all(2*sum(Q(1,2*i) for i in range(1,j+1)) == harmonic(j) for j in range(1,12)) | the series $\sum_{k=1}^\infty2\cdot\frac1{2k}=\sum_{k=1}^\infty\frac1k$ would converge
 A common mistake is to say ``the terms tend to $0$, so it converges'', which is the reverse of the Divergence Test.
 \end{exmp}
 
@@ -459,28 +1089,67 @@ Prove that for $p>1$, $\ \dfrac1{p-1}<\displaystyle\sum_{k=1}^\infty\dfrac1{k^p}
 \textbf{Plan.} Apply part (b) of the Integral Test to $f(x)=x^{-p}$ with $N=1$.
 
 \begin{proof}
-For $p>1$ the function $f(x)=x^{-p}$ is continuous, positive and decreasing on $[1,\infty)$ (because $f'(x)=-px^{-p-1}<0$), and $a_k=f(k)=k^{-p}$. The improper integral is $\int_1^\infty x^{-p}\,dx=\lim_{b\to\infty}\frac{b^{1-p}-1}{1-p}=\frac1{p-1}$, since $b^{1-p}\to0$. By the Integral Test (b), $I<S<a_1+I$ with $I=\frac1{p-1}$ and $a_1=1$, so $\frac1{p-1}<S<1+\frac1{p-1}=\frac p{p-1}$.
+\emph{Hypotheses of the Integral Test.} Let $p>1$ and $f(x)=x^{-p}$ on $[1,\infty)$, so $a_k=f(k)=k^{-p}$. The function $f$ is continuous and positive, and $f'(x)=-px^{-p-1}<0$ for $x>0$, so $f$ is decreasing.
+
+\medskip\emph{Step 1: the integral.} For $b>1$, $\int_1^bx^{-p}\,dx=\dfrac{b^{1-p}-1}{1-p}$ (power rule, $p\ne1$). Since $1-p<0$, $b^{1-p}\to0$, so
+\[
+\int_1^\infty x^{-p}\,dx=\frac{0-1}{1-p}=\frac1{p-1}=I .
+\]
+
+\medskip\emph{Step 2: apply part (b).} The integral converges, so the series converges, and $I<S<a_1+I$ with $a_1=1$:
+\[
+\frac1{p-1}<S<1+\frac1{p-1}=\frac{(p-1)+1}{p-1}=\frac p{p-1} .
+\]
+%@ bank-14 | simplify(1+1/(a-1) - a/(a-1)) == 0 and Q(1,Q(3,2)-1) == 2 and 2 < zeta(Q(3,2)) and zeta(Q(3,2)) < Q(3,2)/(Q(3,2)-1) and Q(3,2)/(Q(3,2)-1) == 3 | S<1+\frac1{p-1}=\frac{(p-1)+1}{p-1}=\frac p{p-1} .
 \end{proof}
-%@ bank-14 | simplify(1+1/(p_-1) - p_/(p_-1)) == 0 if False else simplify(1+1/(a-1) - a/(a-1)) == 0 and Q(1,Q(3,2)-1) == 2 and Q(3,2)/(Q(3,2)-1) == 3 and 2 < float(zeta(Q(3,2)).evalf(20)) < 3 | $\frac1{p-1}<S<1+\frac1{p-1}=\frac p{p-1}$
-For $p=\frac32$ this gives $2<\sum\frac1{k^{3/2}}<3$ (the true value is about $2.612$). A common mistake is to forget that part (b) has \emph{strict} inequalities and the upper bound contains the first term $a_1$.
+For $p=\frac32$ this gives $\frac1{3/2-1}=2<\sum\frac1{k^{3/2}}<\frac{3/2}{3/2-1}=3$ (the true value is about $2.612$). A common mistake is to forget that part (b) has \emph{strict} inequalities and that the upper bound contains the first term $a_1$.
 \end{exmp}
 
 % =====================================================================
 \subsection*{Answers and discussion}
 
 \begin{description}
-  \item[Knowledge Check \ref{kc:divkc}.] (a) $a_k=\frac{3k+1}{2k+5}\to\frac32\ne0$: the series diverges. (b) $a_k=(-1)^k$ has no limit (it alternates between $1$ and $-1$), so it does not tend to $0$: the series diverges. (c) $\frac1{k+10}\to0$: the test is inconclusive (and in fact the series diverges, since it is the harmonic series with the first ten terms missing, by property (5) of series; but the Divergence Test cannot show that).
-%@ ans-divkc | limit((3*k+1)/(2*k+5),k,oo) == Q(3,2) and limit(1/(k+10),k,oo) == 0 and [(-1)**i for i in range(6)] == [1,-1,1,-1,1,-1] | $a_k=\frac{3k+1}{2k+5}\to\frac32\ne0$
-  \item[Knowledge Check \ref{kc:intkc}.] (a) $f(x)=\frac1{3x+2}$ is positive, continuous and decreasing on $[1,\infty)$; $\int_1^b\frac{dx}{3x+2}=\frac13\ln(3b+2)-\frac13\ln5\to\infty$, so the series diverges. (b) $f(x)=\frac{2x}{(x^2+1)^2}$ is positive and continuous, and $f'(x)=\frac{2(1-3x^2)}{(x^2+1)^3}<0$ for $x\ge1$; $\int_1^\infty f=\lim_{b\to\infty}\left[-\frac1{x^2+1}\right]_1^b=\frac12$, so the series converges, and its sum is between $\frac12$ and $\frac12+a_1=\frac12+\frac12=1$.
-%@ ans-intkc | simplify(integrate(1/(3*x+2),(x,1,b)) - (log(3*b+2)/3-log(5)/3)) == 0 and simplify(diff(2*x/(x**2+1)**2,x) - 2*(1-3*x**2)/(x**2+1)**3) == 0 and integrate(2*x/(x**2+1)**2,(x,1,oo)) == Q(1,2) | $\int_1^\infty f=\lim_{b\to\infty}\left[-\frac1{x^2+1}\right]_1^b=\frac12$
-  \item[Knowledge Check \ref{kc:pkc}.] (a) By property (1) the series converges exactly when $\sum k^{-p}$ does, that is, when $p>1$. (b) Theorem~\ref{thm:pseries} with $p=3$ gives $\frac1{3-1}<S<\frac3{3-1}$, that is $\frac12<S<\frac32$. (c) $\frac1{\sqrt{k^3}}=k^{-3/2}$, so $p=\frac32>1$ and it converges.
-%@ ans-pkc | Q(1,3-1) == Q(1,2) and Q(3,3-1) == Q(3,2) and simplify(1/sqrt(k**3) - k**(-Q(3,2))) == 0 and Q(3,2) > 1 | $\frac1{3-1}<S<\frac3{3-1}$
-  \item[Pause and think \ref{think:twoterms}.] Between $2^m$ and $2^{m+1}$ there are $2^m$ terms. For $\sum\frac1k$ each of them is at least $\frac1{2^{m+1}}$, so the block contributes at least $\frac12$, and every block does, so the total is infinite. For $\sum\frac1{k^2}$ each term in the block is at most $\frac1{4^m}$, so the block contributes at most $2^m\cdot\frac1{4^m}=\frac1{2^m}$, and these block sums form a convergent geometric series. The rate matters: for a series of positive terms to converge the terms must shrink faster than $\frac1k$ (the $p$-series theorem says exactly that the borderline is $p=1$).
-%@ ans-twoterms | all(2**j*Q(1,4**j) == Q(1,2**j) for j in range(0,8)) and all(2**j*Q(1,2**(j+1)) == Q(1,2) for j in range(0,8)) | each term in the block is at most $\frac1{4^m}$
-  \item[Pause and think \ref{think:whydec}.] $a_k=\sin^2(\pi k)=0$ for every integer $k$, so $\sum a_k=0+0+\cdots=0$ converges. But $\int_1^b\sin^2(\pi x)\,dx=\frac{b-1}2-\frac{\sin(2\pi b)}{4\pi}\to\infty$ (each unit interval contributes $\frac12$), so the integral diverges. The function is continuous and nonnegative (it is $0$ at the integers, so ``positive'' fails there too) but it is \emph{not decreasing}: it oscillates. Step 1 of the proof needs $f(k+1)\le f(x)\le f(k)$ on each interval; here the integral over $[k,k+1]$ is $\frac12$ although $f(k)=f(k+1)=0$.
-%@ ans-whydec | simplify(integrate(sin(pi*x)**2,(x,1,b)) - ((b-1)/2 - sin(2*pi*b)/(4*pi))) == 0 and integrate(sin(pi*x)**2,(x,1,2)) == Q(1,2) and [sin(pi*j) for j in range(1,6)] == [0]*5 | $\int_1^b\sin^2(\pi x)\,dx=\frac{b-1}2-\frac{\sin(2\pi b)}{4\pi}\to\infty$
-  \item[Pause and think \ref{think:notsum}.] $\int_1^\infty2^{-x}\,dx=\left[-\frac{2^{-x}}{\ln2}\right]_1^\infty=\frac1{2\ln2}\approx0.721$. Then $0.721<S=1<a_1+I=\frac12+0.721=1.221$, so the inequality holds. The integral is always strictly less than the sum because each rectangle of height $a_k$ over $[k,k+1]$ sticks out strictly above the curve (Step 1 of the proof): the sum is the total area of rectangles above the curve, the integral is the area under it, and the difference $\sum p_k$ is a positive number. Also the sum is strictly less than $a_N+I$ because the rectangles on the right lie strictly below it.
-%@ ans-notsum | simplify(integrate(2**(-x),(x,1,oo)) - 1/(2*log(2))) == 0 and abs(float(1/(2*log(2)))-0.7213)<1e-4 and abs(float(Q(1,2)+1/(2*log(2)))-1.2213)<1e-4 | \frac1{2\ln2}\approx0.721
+  \item[Knowledge Check \ref{kc:divkc}.] (a) Divide the numerator and the denominator by $k$: $a_k=\dfrac{3k+1}{2k+5}=\dfrac{3+1/k}{2+5/k}\to\dfrac32\ne0$ (limit laws; the denominator tends to $2\ne0$). By the Divergence Test the series diverges.
+%@ ans-divkc | limit((3*k+1)/(2*k+5),k,oo) == Q(3,2) | ne0$). By the Divergence Test the series diverges.
+  (b) The terms are $a_k=(-1)^k$: $1,-1,1,-1,\dots$ The subsequence of even-numbered terms is constant $1$ and the subsequence of odd-numbered terms is constant $-1$, so the two subsequences have different limits and $\lim a_k$ does not exist (Theorem~\ref{app-thm:subseq}). In particular $a_k\not\to0$, so the series diverges.
+%@ ans-divkc2 | [(-1)**i for i in range(6)] == [1,-1,1,-1,1,-1] | particular $a_k\not\to0$, so the series diverges.
+  (c) $a_k=\frac1{k+10}\to0$, so the test is inconclusive. (In fact the series diverges: it is $\sum_{j=11}^\infty\frac1j$, the harmonic series with the first ten terms removed, and removing finitely many terms does not change divergence by property (5) of Theorem~\ref{10.3-thm:props}; but the Divergence Test cannot show that.)
+%@ ans-divkc3 | limit(1/(k+10),k,oo) == 0 and sum(Q(1,j) for j in range(11,15)) == harmonic(14)-harmonic(10) | props}; but the Divergence Test cannot show that.)
+  \item[Knowledge Check \ref{kc:intkc}.] (a) \emph{Function and hypotheses.} $f(x)=\frac1{3x+2}$ is continuous and positive on $[1,\infty)$, and $f'(x)=-\frac3{(3x+2)^2}<0$, so it is decreasing. \emph{Integral.} With $u=3x+2$, $du=3\,dx$: $\int_1^b\frac{dx}{3x+2}=\frac13\int_5^{3b+2}\frac{du}u=\frac13\ln(3b+2)-\frac13\ln5\to\infty$. The integral diverges, so the series diverges.
+%@ ans-intkc | simplify(integrate(1/(3*x+2),(x,1,b)) - (log(3*b+2)/3-log(5)/3)) == 0 and simplify(diff(1/(3*x+2),x) + 3/(3*x+2)**2) == 0 | $. The integral diverges, so the series diverges.
+  (b) \emph{Function and hypotheses.} $f(x)=\frac{2x}{(x^2+1)^2}$ is continuous and positive for $x>0$. By the quotient rule $f'(x)=\frac{2(x^2+1)^2-2x\cdot2(x^2+1)\cdot2x}{(x^2+1)^4}=\frac{2(x^2+1)-8x^2}{(x^2+1)^3}=\frac{2(1-3x^2)}{(x^2+1)^3}<0$ for $x\ge1$, so $f$ is decreasing on $[1,\infty)$. \emph{Integral.} With $u=x^2+1$, $du=2x\,dx$: $\int_1^\infty f=\lim_{b\to\infty}\left[-\frac1{x^2+1}\right]_1^b=0+\frac12=\frac12$. The series converges, and by part (b) of the test its sum lies between $\frac12$ and $\frac12+a_1=\frac12+\frac12=1$ (the sum is about $0.80$).
+%@ ans-intkc2 | simplify(diff(2*x/(x**2+1)**2,x) - 2*(1-3*x**2)/(x**2+1)**3) == 0 and integrate(2*x/(x**2+1)**2,(x,1,oo)) == Q(1,2) and 0.5 < sum(1.0*2*j/(j*j+1)**2 for j in range(1,3000)) and sum(1.0*2*j/(j*j+1)**2 for j in range(1,3000)) < 1 and RND(sum(1.0*2*j/(j*j+1)**2 for j in range(1,3000)),1) == Q(8,10) | +a_1=\frac12+\frac12=1$ (the sum is about $0.80$).
+  \item[Knowledge Check \ref{kc:pkc}.] (a) By property (1) of Theorem~\ref{10.3-thm:props} (and property (2) for the divergent case), $\sum\frac5{k^p}=5\sum k^{-p}$ converges exactly when $\sum k^{-p}$ does, which by Theorem~\ref{thm:pseries} is exactly when $p>1$. (b) Theorem~\ref{thm:pseries} with $p=3$ gives $\frac1{3-1}<S<\frac3{3-1}$, that is $\frac12<S<\frac32$. (c) $\frac1{\sqrt{k^3}}=\frac1{k^{3/2}}=k^{-3/2}$, so $p=\frac32>1$ and the series converges.
+%@ ans-pkc | Q(3,2) > 1 and Q(1,3-1) == Q(1,2) and Q(3,3-1) == Q(3,2) and simplify(1/sqrt(k**3) - k**(-Q(3,2))) == 0 | -3/2}$, so $p=\frac32>1$ and the series converges.
+  \item[Pause and think \ref{think:twoterms}.] Call the numbers $k=2^m+1,\dots,2^{m+1}$ block $m$. It has $2^{m+1}-2^m=2^m$ terms, for both series. \emph{For $\sum\frac1k$:} each term in block $m$ is at least $\frac1{2^{m+1}}$, so the block contributes at least $2^m\cdot\frac1{2^{m+1}}=\frac12$; every block does, so the total is infinite (this is the proof of Theorem~\ref{thm:harm}). \emph{For $\sum\frac1{k^2}$:} each term in block $m$ is at most $\frac1{(2^m)^2}=\frac1{4^m}$ (the smallest $k$ in the block exceeds $2^m$), so the block contributes at most $2^m\cdot\frac1{4^m}=\frac1{2^m}$; these block bounds form a geometric series with ratio $\frac12$, so the partial sums $s_n$ stay below $1+1+\frac12+\frac14+\cdots=3$ and the series of positive terms converges (Theorem~\ref{10.3-thm:posterms}). The rate matters: for a series of positive terms to converge the terms must shrink faster than $\frac1k$ (the $p$-series theorem says that the borderline is exactly $p=1$).
+%@ ans-twoterms | all(2**j*Q(1,4**j) == Q(1,2**j) for j in range(0,8)) and all(2**j*Q(1,2**(j+1)) == Q(1,2) for j in range(0,8)) and 2**3*Q(1,4**3) == Q(1,8) | says that the borderline is exactly $p=1$).
+  \item[Pause and think \ref{think:whydec}.] \emph{The series.} $a_k=\sin^2(\pi k)=0$ for every integer $k$ (because $\sin(\pi k)=0$), so $\sum a_k=0+0+\cdots=0$ converges. \emph{The integral.} With $\sin^2u=\frac{1-\cos2u}2$,
+\[
+\int_1^b\sin^2(\pi x)\,dx=\int_1^b\frac{1-\cos2\pi x}2\,dx=\frac{b-1}2-\frac{\sin(2\pi b)}{4\pi}\longrightarrow\infty ,
+\]
+because $\frac{b-1}2\to\infty$ while $\left|\frac{\sin(2\pi b)}{4\pi}\right|\le\frac1{4\pi}$ stays bounded (each unit interval contributes exactly $\frac12$). So the integral diverges although the series converges.
+%@ ans-whydec | simplify(integrate(sin(pi*x)**2,(x,1,b)) - ((b-1)/2 - sin(2*pi*b)/(4*pi))) == 0 and [sin(pi*j) for j in range(1,6)] == [0]*5 and integrate(sin(pi*x)**2,(x,1,2)) == Q(1,2) | integral diverges although the series converges.
+\emph{Which hypothesis fails.} The function is continuous and nonnegative, but it is \emph{not decreasing}: it oscillates, rising from $0$ at each integer to $1$ at each half-integer. (It is not even positive, since it is $0$ at the integers.) The proof uses ``decreasing'' in Step 1, which needs $f(k+1)\le f(x)\le f(k)$ on each interval; here $f(k)=f(k+1)=0$ while the integral over $[k,k+1]$ is $\frac12$, so the squeeze $a_{k+1}<\int_k^{k+1}f<a_k$ fails.
+  \item[Pause and think \ref{think:notsum}.] \emph{The integral.} $\int_1^\infty2^{-x}\,dx=\lim_{b\to\infty}\left[-\frac{2^{-x}}{\ln2}\right]_1^b=\frac{2^{-1}}{\ln2}=\frac1{2\ln2}\approx0.721$ (the antiderivative is correct because $\frac d{dx}2^{-x}=-\ln2\cdot2^{-x}$). \emph{The inequality.} With $a_1=\frac12$ and $I=0.721$: $0.721<S=1<a_1+I=\frac12+0.721=1.221$, so $I<S<a_1+I$ holds.
+%@ ans-notsum | simplify(integrate(2**(-x),(x,1,oo)) - 1/(2*log(2))) == 0 and RND(1/(2*log(2)),3) == Q(721,1000) and RND(Q(1,2)+1/(2*log(2)),3) == Q(1221,1000) | <a_1+I=\frac12+0.721=1.221$, so $I<S<a_1+I$ holds.
+\emph{Why the integral never equals the sum.} In the picture, the rectangles of height $a_k$ over $[k,k+1]$ ($k=1,2,\dots$) together have area $S=\sum a_k$, and they lie above the curve; the curve bounds the area $I$. By Step 1 of the proof of the Integral Test each rectangle sticks out strictly above the curve, so the difference $S-I=\sum p_k$ is a sum of positive numbers and is therefore positive (it is at least $p_N>0$). The other inequality, $S<a_N+I$, holds because the rectangles of height $a_{k+1}$ over $[k,k+1]$ lie strictly below the curve.
+
+\begin{center}
+\begin{tikzpicture}[x=1.5cm,y=7cm]
+  \foreach \k in {1,...,5} {\draw[fill=blue!15] (\k,0) rectangle (\k+1,{0.5^\k});}
+  \draw[thick,domain=1:6,samples=60,variable=\x] plot ({\x},{0.5^\x});
+  \draw[->] (0.6,0) -- (6.5,0) node[right] {$x$};
+  \foreach \k in {1,...,6} \node[below,font=\scriptsize] at (\k,0) {$\k$};
+  \foreach \k/\v in {1/0.5,2/0.25,3/0.125,4/0.0625,5/0.03125} {
+    \fill[blue!70!black] (\k,\v) circle (1.7pt);
+  }
+%@ g-notsum | all(Q(1,2**i) == Q(1,2)**i for i in range(1,6)) and sum(Q(1,2**i) for i in range(1,6)) == Q(31,32) | /\v in {1/0.5,2/0.25,3/0.125,4/0.0625,5/0.03125} {
+  \draw[gray] (1,0.5) -- (2.2,0.55);
+  \node[right,font=\scriptsize] at (2.2,0.55) {$a_1=\frac12$};
+  \node[font=\scriptsize] at (4.3,0.42) {rectangles: $S=1$ (all terms)};
+  \node[font=\scriptsize] at (4.3,0.35) {curve: $I=\frac1{2\ln2}\approx0.721$};
+\end{tikzpicture}
+\end{center}
 \end{description}
 
 \end{document}
