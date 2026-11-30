@@ -26,7 +26,7 @@ You now own nine tools for infinite series, and a series such as $\sum\frac{\ln 
   \item recognise ``wrong test'' arguments and repair them.
 \end{itemize}
 
-% ---------------------------------------------------------------------
+\textbf{How to read the worked solutions.} This is a strategy section, so every example answers one question first: \emph{which test, and why not the others?} Each solution therefore has four parts. (i)~The first test tried, with the reason it fits the terms. (ii)~The work, with every limit and inequality written line by line and the reason for each step (a rule of algebra, a theorem, a computation you can repeat). (iii)~A line headed \emph{Why this test, and why not the others}, which shows, with the limit or the inequality, that each rejected test either does not apply (a hypothesis fails) or is inconclusive (it applies and says nothing). A bare ``the Divergence Test is inconclusive'' is never enough: the limit $a_k\to0$ is shown. (iv)~A conclusion sentence naming the test and the class (absolutely convergent, conditionally convergent, divergent), and a quick check where one exists (a numerical value, a second test, or a picture). The proofs are written the same way: the hypotheses are named, every step and case is named, and each line of a computation carries its reason. Every estimate of a tail or an error comes with a \emph{rate, sign and bound} check, and bounds are rounded \emph{outward} (lower bounds down, upper bounds up). Quoted without proof, and marked where they occur: the limits $\left(1+\frac ak\right)^k\to e^a$, $\frac{\sin t}t\to1$ and $\frac{1-\cos t}{t^2}\to\frac12$ (Calculus I); the fact that $\int\frac{dx}{x^2\ln x}$ is not an elementary function (Example~\ref{ex:threefail}); and the closed forms $\frac{\pi^2}6$ and $\frac{\pi\coth\pi-1}2$, which appear only in numerical checks and in the answers.
 \subsection*{The tests at a glance}
 
 \textbf{Tests for series of positive terms} (for mixed signs, apply them to $\sum\abs{a_k}$):
@@ -54,8 +54,6 @@ Root (Thm~\ref{10.7-thm:root}) & $r=\lim\abs{a_k}^{1/k}$ & same as the Ratio Tes
 \endgroup
 
 Three remarks on the tables. First, the Divergence Test and the tests of the second table accept terms of any sign; the Integral, Comparison and Limit Comparison Tests need positive terms. Second, ``fails'' has two meanings: a hypothesis is false (the test does not \emph{apply}), or the test applies and returns no verdict (it is \emph{inconclusive}). Either way another test must be used. Third, if the Ratio Test limit exists, the Root Test limit exists and is equal to it (Theorem~\ref{10.7-thm:ratroot}); running both on the same series tells you nothing new when the ratio limit exists, and when that limit is $1$ both are silent.
-
-% ---------------------------------------------------------------------
 \subsection*{A strategy}
 
 \begin{proc}{Choosing a convergence test}{choose}
@@ -83,6 +81,38 @@ a sum of two different kinds of terms & split (Theorem~\ref{thm:sumclass})\\\bot
 \end{tabular}
 \endgroup
 
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+  \node[draw,text width=6cm,minimum height=0.9cm,inner sep=3pt] (q1) at (3.4,0) {1. Is the series geometric, a $p$-series, telescoping, or easy to split?};
+  \node[draw,text width=6cm,minimum height=0.9cm,inner sep=3pt,fill=blue!6] (t1) at (11.4,0) {Use that series: shift, factor or split first; sum it if it telescopes.};
+  \node[draw,text width=6cm,minimum height=0.9cm,inner sep=3pt] (q2) at (3.4,-1.5) {2. Does $a_k\to0$? Compute the limit.};
+  \node[draw,text width=6cm,minimum height=0.9cm,inner sep=3pt,fill=red!8] (t2) at (11.4,-1.5) {No: the series diverges (Divergence Test). Stop.};
+  \node[draw,text width=6cm,minimum height=0.9cm,inner sep=3pt] (q3) at (3.4,-3) {3. Do the signs vary?};
+  \node[draw,text width=6cm,minimum height=0.9cm,inner sep=3pt,fill=blue!6] (t3) at (11.4,-3) {Test $\sum\lvert a_k\rvert$ first; if it diverges, try the Alternating Series Test, or split.};
+  \node[draw,text width=6cm,minimum height=0.9cm,inner sep=3pt] (q4) at (3.4,-4.5) {4. Does $a_k$ contain $k!$, $c^k$ or a whole $k$th power?};
+  \node[draw,text width=6cm,minimum height=0.9cm,inner sep=3pt,fill=blue!6] (t4) at (11.4,-4.5) {Ratio Test (factorials, $c^k$) or Root Test ($k$th powers).};
+  \node[draw,text width=6cm,minimum height=0.9cm,inner sep=3pt] (q5) at (3.4,-6) {5. Is $a_k$ a rational function of $k$, or roots of one?};
+  \node[draw,text width=6cm,minimum height=0.9cm,inner sep=3pt,fill=blue!6] (t5) at (11.4,-6) {Limit Comparison with the $p$-series of the leading terms.};
+  \node[draw,text width=6cm,minimum height=0.9cm,inner sep=3pt] (q6) at (3.4,-7.5) {6. Is there a $\ln k$, a bounded factor, or an easy $\int f$?};
+  \node[draw,text width=6cm,minimum height=0.9cm,inner sep=3pt,fill=blue!6] (t6) at (11.4,-7.5) {Comparison (bound the factor) or Integral Test.};
+  \node[draw,text width=13.6cm,minimum height=0.8cm,inner sep=3pt,fill=yellow!15] (w) at (7.4,-9.2) {A test returns $r=1$, $L=0$ or $L=\infty$, or an inequality points the wrong way: \emph{wrong tool}. Go back and change tests.};
+  \draw[->] (q1.east) -- node[above] {yes} (t1.west);
+  \draw[->] (q2.east) -- node[above] {no} (t2.west);
+  \draw[->] (q3.east) -- node[above] {yes} (t3.west);
+  \draw[->] (q4.east) -- node[above] {yes} (t4.west);
+  \draw[->] (q5.east) -- node[above] {yes} (t5.west);
+  \draw[->] (q6.east) -- node[above] {yes} (t6.west);
+  \draw[->] (q1.south) -- node[right] {no} (q2.north);
+  \draw[->] (q2.south) -- node[right] {yes} (q3.north);
+  \draw[->] (q3.south) -- node[right] {no} (q4.north);
+  \draw[->] (q4.south) -- node[right] {no} (q5.north);
+  \draw[->] (q5.south) -- node[right] {no} (q6.north);
+  \draw[->] (q6.south) -- node[right] {no} (3.4,-8.8);
+\end{tikzpicture}
+\end{center}
+
+The chart is the procedure in picture form. Questions 4 to 6 may be asked in any order; what matters is that the terms are \emph{looked at} before any computation, and that an inconclusive answer sends you back up the left column, not to a new idea from nowhere.
+
 \begin{kc}{Which test first?}{firstkc}
 Say which test you would try first, and why, for (a)~$\displaystyle\sum_{k=1}^\infty\frac{2k^2+1}{5k^2-3}$; \quad (b)~$\displaystyle\sum_{k=1}^\infty\frac{k!}{10^k}$; \quad (c)~$\displaystyle\sum_{k=2}^\infty\frac1{k\,(\ln k)^2}$. You do not need to finish the test.
 \end{kc}
@@ -101,37 +131,104 @@ Let $\sum a_k$ converge absolutely.
 \end{enumerate}
 \end{thm}
 \begin{proof}
-(a) For every $k$,
-\[
-\abs{a_k+b_k}\le\abs{a_k}+\abs{b_k}.
-\]
-The series with terms $\abs{a_k}+\abs{b_k}$ converges (Theorem~\ref{10.3-thm:props}(3)), so $\sum\abs{a_k+b_k}$ converges by the Comparison Test (Theorem~\ref{10.5-thm:comp}).
+\emph{Hypothesis.} $\sum\abs{a_k}$ converges, so $\sum a_k$ converges (Theorem~\ref{10.6-thm:absconv}).
 
-(b) $\sum a_k$ converges (Theorem~\ref{10.6-thm:absconv}), so $\sum(a_k+b_k)$ converges, as a sum of two convergent series. Suppose it converged absolutely. Since $b_k=(a_k+b_k)-a_k$, we have $\abs{b_k}\le\abs{a_k+b_k}+\abs{a_k}$, and $\sum\left(\abs{a_k+b_k}+\abs{a_k}\right)$ converges. By the Comparison Test $\sum\abs{b_k}$ converges, contradicting the assumption that $\sum b_k$ converges only conditionally. So $\sum(a_k+b_k)$ converges but not absolutely: it converges conditionally.
+\medskip\emph{(a), Step 1: the triangle inequality.} Here $\sum\abs{b_k}$ converges as well. For every $k$,
+\begin{align*}
+0\le\abs{a_k+b_k}&\le\abs{a_k}+\abs{b_k} &&\text{(triangle inequality)}
+\end{align*}
+\medskip\emph{(a), Step 2: the majorant converges.} The series $\sum\left(\abs{a_k}+\abs{b_k}\right)$ is a sum of two convergent series, so it converges (Theorem~\ref{10.3-thm:props}(3)).
 
-(c) $\sum a_k$ converges and $\sum b_k$ diverges, so $\sum(a_k+b_k)$ diverges (Theorem~\ref{10.3-thm:props}(4)).
+\medskip\emph{(a), Step 3: comparison.} By Step 1 and Step 2 the Comparison Test (Theorem~\ref{10.5-thm:comp}(1)) shows that $\sum\abs{a_k+b_k}$ converges. This is absolute convergence of $\sum(a_k+b_k)$.
+%@ sumclass-a | all(abs(Q(1,2**j)+Q(1,j**2)) <= Q(1,2**j)+Q(1,j**2) for j in range(1,40)) and summation(Q(1,2)**k+1/k**2,(k,1,oo)) == 1+pi**2/6 | This is absolute convergence of $\sum(a_k+b_k)$.
+
+\medskip\emph{(b), Step 1: the sum converges.} By hypothesis $\sum b_k$ converges. With $\sum a_k$ convergent, $\sum(a_k+b_k)$ converges (Theorem~\ref{10.3-thm:props}(3)).
+
+\medskip\emph{(b), Step 2: suppose it converged absolutely.} Assume, for a contradiction, that $\sum\abs{a_k+b_k}$ converges. Write $b_k=(a_k+b_k)-a_k$. By the triangle inequality,
+\begin{align*}
+\abs{b_k}&=\abs{(a_k+b_k)-a_k} &&\text{(rewrite }b_k\text{)}\\
+&\le\abs{a_k+b_k}+\abs{a_k} &&\text{(triangle inequality)}
+\end{align*}
+\medskip\emph{(b), Step 3: the contradiction.} The series $\sum\left(\abs{a_k+b_k}+\abs{a_k}\right)$ converges (sum of two convergent series), so $\sum\abs{b_k}$ converges by the Comparison Test. That contradicts the hypothesis that $\sum b_k$ converges only conditionally, that is, $\sum\abs{b_k}$ diverges. So $\sum(a_k+b_k)$ converges but not absolutely: it converges conditionally.
+%@ sumclass-b | all(Q(1,j) <= abs(Q(1,2**j)+Q((-1)**j,j))+Q(1,2**j) for j in range(1,60)) and summation(Q(1,2)**k,(k,1,oo)) == 1 | it converges conditionally.
+
+\medskip\emph{(c), Step 1: the roles in Theorem~\ref{10.3-thm:props}(4).} Now $\sum a_k$ converges and $\sum b_k$ diverges. Since $a_k+b_k=b_k+a_k$, the series $\sum(a_k+b_k)$ is the sum of a divergent series $\sum b_k$ and a convergent series $\sum a_k$, so it diverges (Theorem~\ref{10.3-thm:props}(4)).
+%@ sumclass-c | all(Q(1,2**j)+Q(1,j) == Q(1,j)+Q(1,2**j) for j in range(1,40)) and harmonic(2**5) >= 1+Q(5,2) and 2*Q(1,2) == 1 | so it diverges (Theorem~\ref{10.3-thm:props}(4)).
 \end{proof}
 
-The hypothesis that $\sum a_k$ is \emph{absolutely} convergent matters for (a) and (b). Two conditionally convergent series can add up to anything: $\sum\frac{(-1)^k}k+\sum\frac{(-1)^{k+1}}k$ has every term $0$, while $\sum\frac{(-1)^k}k+\sum\frac{(-1)^k}k=2\sum\frac{(-1)^k}k$ converges only conditionally.
+The hypothesis that $\sum a_k$ is \emph{absolutely} convergent matters for (a) and (b). Two conditionally convergent series can add up to anything: $\sum\frac{(-1)^k}k+\sum\frac{(-1)^{k+1}}k$ has every term $(-1)^k+(-1)^{k+1}=0$, so it converges absolutely, while $\sum\frac{(-1)^k}k+\sum\frac{(-1)^k}k=2\sum\frac{(-1)^k}k$ converges only conditionally (Theorem~\ref{10.3-thm:props}(1), and $\sum\frac2k$ diverges).
 %@ sumclass | all(Q((-1)**j,j)+Q((-1)**(j+1),j) == 0 for j in range(1,30)) and summation(2*(-1)**k/k,(k,1,oo)) == -2*log(2) | 2\sum\frac{(-1)^k}k$ converges only conditionally
 
 \begin{exmp}{Split a series}{split}
 Classify $\displaystyle\sum_{k=1}^\infty\frac{(-1)^k+k\,3^{-k}}{\sqrt k}$.
 
-\textbf{Solution.} Split each term: $\dfrac{(-1)^k+k\,3^{-k}}{\sqrt k}=\dfrac{(-1)^k}{\sqrt k}+\dfrac{\sqrt k}{3^k}$.
-%@ ex-split-a | all(abs(float(((-1)**j+j*Q(1,3**j))/sqrt(j)-((-1)**j/sqrt(j)+sqrt(j)/3**j)))<1e-12 for j in range(1,40)) and Q(1,3)*3 == 1 | \dfrac{(-1)^k}{\sqrt k}+\dfrac{\sqrt k}{3^k}$.
-The second series has positive terms and an exponential, so use the Ratio Test: $\dfrac{\sqrt{k+1}/3^{k+1}}{\sqrt k/3^k}=\dfrac13\sqrt{\dfrac{k+1}k}\to\dfrac13<1$, so it converges absolutely. The first series is alternating with $a_k=\frac1{\sqrt k}$ decreasing to $0$, so it converges (Alternating Series Test); its absolute values form the $p$-series with $p=\frac12$, which diverges, so it converges only conditionally. By Theorem~\ref{thm:sumclass}(b) the original series converges conditionally.
-%@ ex-split-b | limit(Q(1,3)*sqrt((k+1)/k),k,oo) == Q(1,3) | \dfrac13\sqrt{\dfrac{k+1}k}\to\dfrac13<1$
-(Applying the Ratio Test to the \emph{whole} series would give $\abs{a_{k+1}/a_k}$ with the sign pattern and the two parts tangled together; splitting is what makes each test clean.)
+\textbf{Solution.} \medskip\emph{Step 1: split each term.} Divide each of the two numerator terms by $\sqrt k$:
+\begin{align*}
+\frac{(-1)^k+k\,3^{-k}}{\sqrt k}&=\frac{(-1)^k}{\sqrt k}+\frac{k}{\sqrt k}\cdot3^{-k} &&\text{(split the fraction)}\\
+&=\frac{(-1)^k}{\sqrt k}+\frac{\sqrt k}{3^k} &&\text{(}\tfrac k{\sqrt k}=\sqrt k\text{)}
+\end{align*}
+%@ ex-split-a | all(abs(float(((-1)**j+j*Q(1,3**j))/sqrt(j)-((-1)**j/sqrt(j)+sqrt(j)/3**j)))<1e-12 for j in range(1,40)) and Q(1,3)*3 == 1 | &=\frac{(-1)^k}{\sqrt k}+\frac{\sqrt k}{3^k} &&\text{(}\tfrac k{\sqrt k}=\sqrt k\text{)}
+\medskip\emph{Step 2: the exponential part.} Let $c_k=\frac{\sqrt k}{3^k}>0$. It has an exponential, so use the Ratio Test:
+\begin{align*}
+\frac{c_{k+1}}{c_k}&=\frac{\sqrt{k+1}}{3^{k+1}}\cdot\frac{3^k}{\sqrt k} &&\text{(divide = multiply by the reciprocal)}\\
+&=\frac13\sqrt{\frac{k+1}k} &&\text{(}3^{k+1}=3\cdot3^k\text{)}\\
+&=\frac13\sqrt{1+\frac1k}\to\frac13\sqrt{1+0}=\frac13 &&\text{(continuity of }\sqrt{\ }\text{)}
+\end{align*}
+%@ ex-split-b | limit(Q(1,3)*sqrt((k+1)/k),k,oo) == Q(1,3) | &=\frac13\sqrt{1+\frac1k}\to\frac13\sqrt{1+0}=\frac13 &&\text{(continuity of }\sqrt{\ }\text{)}
+Since $r=\frac13<1$, $\sum c_k$ converges absolutely (Ratio Test, Case~1).
+
+\medskip\emph{Step 3: the alternating part.} Let $b_k=\frac1{\sqrt k}$. The terms $(-1)^kb_k$ alternate, $b_k$ is decreasing (because $\sqrt k$ is increasing) and $b_k\to0$, so $\sum\frac{(-1)^k}{\sqrt k}$ converges by the Alternating Series Test (the factor $-1$ from $(-1)^k=-(-1)^{k+1}$ does not matter, Theorem~\ref{10.3-thm:props}(1)). Its absolute values form the $p$-series with $p=\frac12\le1$, which diverges (Theorem~\ref{10.4-thm:pseries}). So this part converges conditionally.
+
+\medskip\emph{Step 4: put the parts together.} $\sum c_k$ converges absolutely and $\sum\frac{(-1)^k}{\sqrt k}$ converges conditionally, so by Theorem~\ref{thm:sumclass}(b) the original series converges conditionally.
+
+\medskip\emph{Why this split, and why not the other tests on the whole series.} \emph{Divergence Test:} $\abs{a_k}\le\frac1{\sqrt k}+\frac{\sqrt k}{3^k}\to0+0$ (the second term by Theorem~\ref{10.2-thm:growth}(b)), so $a_k\to0$: no verdict. \emph{Ratio Test:} write $a_k=\frac{(-1)^k}{\sqrt k}\left(1+(-1)^kk\,3^{-k}\right)$ with $k\,3^{-k}\to0$; then
+\begin{align*}
+\abs{\frac{a_{k+1}}{a_k}}&=\sqrt{\frac k{k+1}}\cdot\frac{\abs{1+(-1)^{k+1}(k+1)3^{-k-1}}}{\abs{1+(-1)^kk\,3^{-k}}} &&\text{(divide the two terms)}\\
+&\to1\cdot\frac{1+0}{1+0}=1 &&\text{(limit laws)}
+\end{align*}
+so $r=1$ (and the Root Test gives $1$ too, Theorem~\ref{10.7-thm:ratroot}): inconclusive. \emph{Integral and Comparison Tests:} the terms change sign, so $a_k>0$ fails. \emph{Alternating Series Test:} the factor $b_k'=\frac{1+(-1)^kk\,3^{-k}}{\sqrt k}$ in $a_k=(-1)^kb'_k$ has $b'_1=\frac23$ and $b'_2=\frac{11}{9\sqrt2}\approx0.864$, so $b'_1<b'_2$ and monotonicity fails at the start. Only the split gives two series each of a clean type.
+%@ ex-split-c | abs(float(Q(2,3))-0.6667)<1e-4 and abs(float(Q(11,9)/sqrt(2))-0.864)<1e-3 and Q(11,9)/sqrt(2) > Q(2,3) and limit(sqrt(k/(k+1))*(1-(k+1)/3**(k+1))/(1+k/3**k),k,oo) == 1 and limit(sqrt(k/(k+1))*(1+(k+1)/3**(k+1))/(1-k/3**k),k,oo) == 1 | $b'_1<b'_2$ and monotonicity fails at the start. Only the split gives two series each of a clean type.
+
+\medskip\emph{Conclusion and check.} The series converges conditionally. \emph{Check.} The exponential part has positive terms with ratios $\frac13\sqrt{1+\frac1k}\le0.35$ for $k\ge10$ (rate), so after ten terms the tail is below $\frac{c_{11}}{1-0.35}<2.9\cdot10^{-5}$ (bound, from a geometric majorant); the ten terms add to $0.59371$ (rounded down), so the sum of the exponential part lies in $(0.59371,\,0.59375)$ (sign: all terms positive; upper end rounded up). The alternating part has $s_{100}\approx-0.555$ and $s_{101}\approx-0.655$ on either side of its sum (Theorem~\ref{10.6-thm:ast}). The absolute values $\sum\abs{a_k}$ keep growing: $18.4$ after $100$ terms and $198.3$ after $10000$ terms, about $2\sqrt n$, the growth of $\sum\frac1{\sqrt k}$ (floats), while the partial sums of the series itself stay between $-0.1$ and $0.04$ (at $n=100,101$ and $10000,10001$ they are $0.0387,\,-0.0608,\,-0.0062,\,-0.0162$).
+%@ ex-split-d | abs(float(sum(sqrt(j)/Integer(3)**j for j in range(1,11)))-0.593718)<1e-6 and float(sum(sqrt(j)/Integer(3)**j for j in range(1,11)))>0.59371 and float(sum(sqrt(j)/Integer(3)**j for j in range(1,11)))+float(sqrt(11)/Integer(3)**11/(1-Q(35,100)))<0.59375 and Q(1,3)*sqrt(Q(11,10)) < Q(35,100) and abs(sum((-1)**j/j**0.5 for j in range(1,101))+0.555)<1e-3 and abs(sum((-1)**j/j**0.5 for j in range(1,102))+0.655)<1e-3 and abs(sum(((-1)**j+j*3.0**-j)/j**0.5 for j in range(1,10002))+0.0162)<5e-5 and abs(sum(abs((-1)**j+j*3.0**-j)/j**0.5 for j in range(1,10001))-198.3)<0.05 and Q(1,3)*sqrt(Integer(2)) == sqrt(2)/3 | the partial sums of the series itself stay between $-0.1$ and $0.04$ (at $n=100,101$ and $10000,10001$ they are $0.0387,\,-0.0608,\,-0.0062,\,-0.0162$).
 \end{exmp}
 
 \begin{exmp}{Special series in disguise}{special}
 Decide (a)~$\displaystyle\sum_{k=6}^\infty\frac1{\left(k^2-10k+25\right)^{3/4}}$; \quad (b)~$\displaystyle\sum_{k=1}^\infty\frac6{k(k+3)}$.
 
-\textbf{Solution.} (a) Factor first: $k^2-10k+25=(k-5)^2$, so for $k\ge6$ the term is $\frac1{(k-5)^{3/2}}$. With $j=k-5$ the series is $\sum_{j=1}^\infty\frac1{j^{3/2}}$, a $p$-series with $p=\frac32>1$: it converges (Theorem~\ref{10.4-thm:pseries}). No test was needed beyond recognising the series.
-%@ ex-spec-a | all(((j-5)**2)**Q(3,4) == (j-5)**Q(3,2) for j in range(6,30)) and Q(3,2) > 1 | $p=\frac32>1$: it converges
-(b) The partial fractions $\frac6{k(k+3)}=2\left(\frac1k-\frac1{k+3}\right)$ show a telescoping series with step $3$ (Theorem~\ref{10.3-thm:tele}): the partial sums leave $2\left(1+\frac12+\frac13\right)$ as $n\to\infty$, so the series converges, and its sum is $\frac{11}3$. Here the Integral and Comparison Tests would also prove convergence, but only telescoping gives the value.
-%@ ex-spec-b | all(Q(6,j*(j+3)) == 2*(Q(1,j)-Q(1,j+3)) for j in range(1,30)) and summation(6/(k*(k+3)),(k,1,oo)) == Q(11,3) | and its sum is $\frac{11}3$
+\textbf{Solution.} \medskip\emph{(a) Step 1: factor.} Since $k^2-10k+25=(k-5)^2$ and $k-5>0$ for $k\ge6$,
+\begin{align*}
+\left(k^2-10k+25\right)^{3/4}&=\left((k-5)^2\right)^{3/4} &&\text{(perfect square)}\\
+&=(k-5)^{3/2} &&\text{(}(u^2)^{3/4}=u^{3/2}\text{ for }u>0\text{)}
+\end{align*}
+so the term is $\frac1{(k-5)^{3/2}}$.
+%@ ex-spec-a1 | all(((j-5)**2)**Q(3,4) == (j-5)**Q(3,2) for j in range(6,30)) and (6-5)**Q(3,2) == 1 | so the term is $\frac1{(k-5)^{3/2}}$.
+\medskip\emph{(a) Step 2: shift the index.} With $j=k-5$ (so $k=6$ gives $j=1$) the series is $\sum_{j=1}^\infty\frac1{j^{3/2}}$, a $p$-series with $p=\frac32>1$. It converges (Theorem~\ref{10.4-thm:pseries}), and $2<S<3$ by the same theorem ($\frac1{p-1}=2$, $\frac p{p-1}=3$). The numerical value is $S\approx2.612$.
+%@ ex-spec-a | abs(float(zeta(Q(3,2)))-2.612)<1e-3 and Q(3,2) > 1 and Q(1,Q(3,2)-1) == 2 | $p=\frac32>1$. It converges (Theorem~\ref{10.4-thm:pseries}), and $2<S<3$ by the same theorem ($\frac1{p-1}=2$, $\frac p{p-1}=3$). The numerical value is $S\approx2.612$.
+\medskip\emph{(a) Why no test was needed, and why not the others.} \emph{Divergence Test:} $\frac1{(k-5)^{3/2}}\to0$, no verdict. \emph{Ratio Test:} the ratio is $\left(\frac{k-5}{k-4}\right)^{3/2}=\left(1-\frac1{k-4}\right)^{3/2}\to1$ (continuity of $u\mapsto u^{3/2}$ at $1$), so $r=1$, and the Root Test gives $1$ too (Theorem~\ref{10.7-thm:ratroot}): inconclusive. \emph{Integral Test:} it works ($f(x)=(x-5)^{-3/2}$ is positive and decreasing for $x>5$, and $\int_6^\infty(x-5)^{-3/2}dx=2$), but it re-derives the $p$-series theorem. Recognising the series is shorter.
+%@ ex-spec-a2 | limit(((k-5)/(k-4))**Q(3,2),k,oo) == 1 and integrate((x-5)**Q(-3,2),(x,6,oo)) == 2 | and $\int_6^\infty(x-5)^{-3/2}dx=2$), but it re-derives the $p$-series theorem. Recognising the series is shorter.
+\medskip\emph{(a) Conclusion.} The series converges (a $p$-series with $p=\frac32$); all terms are positive, so it converges absolutely.
+
+\medskip\emph{(b) Step 1: partial fractions.} Combine the right-hand side to see that the decomposition holds:
+\begin{align*}
+2\left(\frac1k-\frac1{k+3}\right)&=2\cdot\frac{(k+3)-k}{k(k+3)} &&\text{(common denominator)}\\
+&=\frac6{k(k+3)} &&\text{(}(k+3)-k=3\text{)}
+\end{align*}
+%@ ex-spec-b1 | all(Q(6,j*(j+3)) == 2*(Q(1,j)-Q(1,j+3)) for j in range(1,30)) and 2*(Q(1,1)-Q(1,4)) == Q(3,2) | &=\frac6{k(k+3)} &&\text{(}(k+3)-k=3\text{)}
+\medskip\emph{(b) Step 2: the partial sums.} The terms $b_k=\frac1k$ and $b_{k+3}=\frac1{k+3}$ differ by a shift of $3$, so the sum telescopes with step $3$ (the case $m=3$ of Theorem~\ref{10.3-thm:tele}, with $b_k=\frac1k\to L=0$). Writing out $s_n=2\sum_{k=1}^n\left(\frac1k-\frac1{k+3}\right)$, each $\frac1k$ with $4\le k\le n$ appears once with a plus sign and once with a minus sign, so
+\begin{align*}
+s_n&=2\sum_{k=1}^n\left(\frac1k-\frac1{k+3}\right) &&\text{(Step 1)}\\
+&=2\left(1+\frac12+\frac13\right)-2\left(\frac1{n+1}+\frac1{n+2}+\frac1{n+3}\right) &&\text{(those pairs cancel)}
+\end{align*}
+\medskip\emph{(b) Step 3: the limit.} The last bracket tends to $0$, so
+\[
+\sum_{k=1}^\infty\frac6{k(k+3)}=\lim_{n\to\infty}s_n=2\cdot\frac{11}6=\frac{11}3 .
+\]
+%@ ex-spec-b | all(sum(Q(6,j*(j+3)) for j in range(1,nn+1)) == 2*(1+Q(1,2)+Q(1,3))-2*(Q(1,nn+1)+Q(1,nn+2)+Q(1,nn+3)) for nn in range(1,25)) and summation(6/(k*(k+3)),(k,1,oo)) == Q(11,3) | \sum_{k=1}^\infty\frac6{k(k+3)}=\lim_{n\to\infty}s_n=2\cdot\frac{11}6=\frac{11}3 .
+\medskip\emph{(b) Why telescoping, and why not the others.} \emph{Divergence Test:} $a_k\to0$ (the degree of the denominator is $2$), no verdict. \emph{Ratio Test:} $\frac{a_{k+1}}{a_k}=\frac{k(k+3)}{(k+1)(k+4)}=\frac{1+3/k}{(1+1/k)(1+4/k)}\to\frac11=1$ (divide top and bottom by $k^2$): inconclusive (Theorem~\ref{thm:rational}). \emph{Integral Test:} $\int_1^\infty\frac{6\,dx}{x(x+3)}=4\ln2\approx2.77$ proves convergence, but it is \emph{not} the sum. \emph{Limit Comparison} with $\frac1{k^2}$: $k^2a_k=\frac{6k}{k+3}\to6$, so it also proves convergence, with no value. Only telescoping gives the sum.
+%@ ex-spec-b2 | limit((k+3)*k/((k+1)*(k+4)),k,oo) == 1 and limit(6*k/(k+3),k,oo) == 6 and abs(float(4*log(2))-2.7726)<1e-4 and simplify(expand_log(integrate(6/(x*(x+3)),(x,1,oo))-4*log(2),force=True)) == 0 | Only telescoping gives the sum.
+\medskip\emph{(b) Conclusion and check.} The series converges, with sum $\frac{11}3$. \emph{Check (rate, sign, bound).} The remainder is $\frac{11}3-s_n=2\left(\frac1{n+1}+\frac1{n+2}+\frac1{n+3}\right)$: it is positive (sign), it behaves like $\frac6n$ (rate), and it is below $\frac6{n+1}$ (bound, each of the three fractions is at most $\frac1{n+1}$). For $n=10$: $s_{10}=\frac{905}{286}\approx3.1643$, the remainder is $\approx0.5024$ (rounded up) and the bound is $\frac6{11}\approx0.5455$ (rounded up).
+%@ ex-spec-b3 | sum(Q(6,j*(j+3)) for j in range(1,11)) == Q(905,286) and abs(float(Q(905,286))-3.1643)<1e-4 and 2*(Q(1,11)+Q(1,12)+Q(1,13)) < Q(5024,10000) and 2*(Q(1,11)+Q(1,12)+Q(1,13)) < Q(6,11) and Q(11,3)-Q(905,286) == 2*(Q(1,11)+Q(1,12)+Q(1,13)) | the bound is $\frac6{11}\approx0.5455$ (rounded up).
 \end{exmp}
 
 % ---------------------------------------------------------------------
@@ -142,8 +239,25 @@ The Divergence Test needs only a limit, and when it applies it ends the problem.
 \begin{exmp}{Terms that do not tend to $0$}{divtest}
 Decide (a)~$\displaystyle\sum_{k=1}^\infty\left(1-\frac3k\right)^k$; \quad (b)~$\displaystyle\sum_{k=1}^\infty k\sin\frac1k$.
 
-\textbf{Solution.} (a) $\left(1-\frac3k\right)^k\to e^{-3}\approx0.0498\ne0$ (the limit $\left(1+\frac ak\right)^k\to e^a$ with $a=-3$). The terms are small but do not tend to $0$, so the series diverges. (b) With $t=\frac1k\to0$, $k\sin\frac1k=\frac{\sin t}t\to1\ne0$: the series diverges. In both cases the other tests would waste time; one limit settles it.
-%@ ex-div-a | limit((1-3/k)**k,k,oo) == exp(-3) and abs(float(exp(-3))-0.0498)<1e-4 and limit(k*sin(1/k),k,oo) == 1 | $k\sin\frac1k=\frac{\sin t}t\to1\ne0$
+\textbf{Solution.} \medskip\emph{(a) Step 1: the limit of the terms.} The limit $\left(1+\frac ak\right)^k\to e^a$ (Calculus I) with $a=-3$ gives
+\[
+\lim_{k\to\infty}\left(1-\frac3k\right)^k=e^{-3}\approx0.0498\ne0 .
+\]
+%@ ex-div-a | limit((1-3/k)**k,k,oo) == exp(-3) and abs(float(exp(-3))-0.0498)<1e-4 and (1-Q(3,4))**4 == Q(1,256) | \lim_{k\to\infty}\left(1-\frac3k\right)^k=e^{-3}\approx0.0498\ne0 .
+\medskip\emph{(a) Step 2: conclusion.} The terms do not tend to $0$, so the series diverges (Divergence Test). They are small but not tending to $0$: $a_1=-2$, $a_2=\frac14$, $a_3=0$, $a_4=\frac1{256}$, and then they \emph{increase} towards $0.0498$ (about $0.0476$ at $k=100$ and $0.0496$ at $k=1000$).
+%@ ex-div-a2 | (1-Q(3,1))**1 == -2 and (1-Q(3,2))**2 == Q(1,4) and (1-Q(3,3))**3 == 0 and abs(float((1-Q(3,100))**100)-0.0476)<5e-5 and abs(float((1-Q(3,1000))**1000)-0.0496)<5e-5 | they \emph{increase} towards $0.0498$ (about $0.0476$ at $k=100$ and $0.0496$ at $k=1000$).
+\medskip\emph{(a) Why this test, and why not the others.} \emph{Ratio Test:} $a_3=0$, so the hypothesis $a_k\ne0$ fails; on the tail $k\ge4$ (all terms positive) the ratio $\frac{(1-3/(k+1))^{k+1}}{(1-3/k)^k}\to\frac{e^{-3}}{e^{-3}}=1$ (quotient law): inconclusive, although the series diverges. \emph{Root Test:} $\abs{a_k}^{1/k}=\abs{1-\frac3k}\to1$ (the $k$th root undoes the $k$th power): $r=1$, inconclusive. \emph{Integral Test:} the terms are not decreasing. Indeed $g(x)=\left(1-\frac3x\right)^x$ is increasing for $x>3$: its logarithm $h(x)=x\ln\left(1-\frac3x\right)$ has $h'(x)=\ln\left(1-\frac3x\right)+\frac3{x-3}>0$, because $\ln w>1-\frac1w$ for $0<w<1$ (take $w=1-\frac3x$, so $1-\frac1w=-\frac3{x-3}$). The hypothesis ``decreasing'' fails. \emph{Comparison tests} could only prove convergence of a smaller series or divergence of a larger one, and the Divergence Test already settles it with a single limit.
+%@ ex-div-a3 | limit(((1-3/(k+1))**(k+1))/((1-3/k)**k),k,oo) == 1 and limit(1-3/k,k,oo) == 1 and simplify(diff(x*log(1-3/x),x)-(log(1-3/x)+3/(x-3))) == 0 and all(log(1-Q(3,j)) > -Q(3,j-3) for j in range(4,40)) and (1-Q(3,1000))**1000 > (1-Q(3,100))**100 and (1-Q(3,2))**2 == Q(1,4) | the Divergence Test already settles it with a single limit.
+
+\medskip\emph{(b) Step 1: the limit of the terms.} Put $t=\frac1k$; then $t\to0^+$ as $k\to\infty$ and
+\[
+k\sin\frac1k=\frac{\sin t}t\to1\ne0\qquad(\text{Calculus I: }\tfrac{\sin t}t\to1).
+\]
+%@ ex-div-b | limit(k*sin(1/k),k,oo) == 1 and limit(sin(t)/t,t,0) == 1 | k\sin\frac1k=\frac{\sin t}t\to1\ne0\qquad(\text{Calculus I: }\tfrac{\sin t}t\to1).
+\medskip\emph{(b) Step 2: conclusion.} The terms tend to $1$, not $0$, so the series diverges (Divergence Test). \emph{Check.} The terms increase to $1$: $a_1=\sin1\approx0.841$, $a_2=2\sin\frac12\approx0.959$, $a_{10}=10\sin\frac1{10}\approx0.998$ (rounded), so the partial sums grow at least like $0.84\,n$ (every term is at least $a_1$, because the terms increase, see below).
+%@ ex-div-b2 | abs(float(sin(1))-0.841)<1e-3 and abs(float(2*sin(Q(1,2)))-0.959)<1e-3 and abs(float(10*sin(Q(1,10)))-0.998)<1e-3 and sin(1) < 2*sin(Q(1,2)) and sin(1) == sin(Q(1,1)) | the partial sums grow at least like $0.84\,n$ (every term is at least $a_1$, because the terms increase, see below).
+\medskip\emph{(b) Why this test, and why not the others.} \emph{Ratio Test:} $\frac{a_{k+1}}{a_k}=\frac{(k+1)\sin\frac1{k+1}}{k\sin\frac1k}\to\frac11=1$ (each factor tends to $1$ by Step 1): $r=1$, inconclusive; the Root Test gives $1$ too (Theorem~\ref{10.7-thm:ratroot}). \emph{Integral Test:} the hypothesis ``decreasing'' fails. Indeed $f(x)=x\sin\frac1x=g\!\left(\frac1x\right)$ with $g(t)=\frac{\sin t}t$, and $g'(t)=\frac{t\cos t-\sin t}{t^2}<0$ on $\left(0,\frac\pi2\right)$ because $\tan t>t$ there; so $g$ is decreasing in $t$ and $f$ is \emph{increasing} in $x$. \emph{Comparison tests:} they would need a divergent smaller series with positive terms; the Divergence Test is shorter.
+%@ ex-div-b3 | limit((k+1)*sin(1/(k+1))/(k*sin(1/k)),k,oo) == 1 and simplify(diff(sin(t)/t,t)-(t*cos(t)-sin(t))/t**2) == 0 and all(tan(Q(j,10)) > Q(j,10) for j in range(1,15)) and sin(Q(1,10))/Q(1,10) < sin(Q(1,20))/Q(1,20) and limit(sin(t)/t,t,0) == 1 | the Divergence Test is shorter.
 \end{exmp}
 
 \begin{think}{Why first?}{whyfirst}
@@ -158,20 +272,107 @@ For these terms the Integral Test rarely helps and the Ratio or Root Test usuall
 \begin{exmp}{More than one test works}{intratio}
 Does $\displaystyle\sum_{k=1}^\infty k\,e^{-k^2}$ converge?
 
-\textbf{Solution.} \emph{Ratio Test:} $\dfrac{(k+1)e^{-(k+1)^2}}{k\,e^{-k^2}}=\left(1+\dfrac1k\right)e^{-2k-1}\to1\cdot0=0<1$, so the series converges absolutely. \emph{Integral Test:} $f(x)=xe^{-x^2}$ has $f'(x)=(1-2x^2)e^{-x^2}<0$ for $x\ge1$, so $f$ is positive and decreasing, and $\int_1^\infty xe^{-x^2}\,dx=\frac1{2e}$ is finite, so the series converges. The Ratio Test is shorter. Notice that the integral $\frac1{2e}\approx0.184$ is not the sum: the sum is about $0.405$ (Theorem~\ref{10.4-thm:inttest}(b) puts it between $\frac1{2e}$ and $\frac1e+\frac1{2e}\approx0.552$).
-%@ ex-ir | abs(float(sum(j*exp(-j**2) for j in range(1,12)))-0.405)<1e-3 and limit((1+1/k)*exp(-2*k-1),k,oo) == 0 and simplify(diff(x*exp(-x**2),x)-(1-2*x**2)*exp(-x**2)) == 0 and integrate(x*exp(-x**2),(x,1,oo)) == exp(-1)/2 | $\frac1{2e}\approx0.184$ is not the sum: the sum is about $0.405$
+\textbf{Solution.} \medskip\emph{Step 1: the Ratio Test.} The terms $a_k=k\,e^{-k^2}$ are positive, and since $(k+1)^2-k^2=2k+1$,
+\begin{align*}
+\frac{a_{k+1}}{a_k}&=\frac{(k+1)e^{-(k+1)^2}}{k\,e^{-k^2}} &&\text{(divide = multiply by the reciprocal)}\\
+&=\frac{k+1}k\,e^{-(k+1)^2+k^2} &&\text{(regroup; }e^ue^{-v}=e^{u-v}\text{)}\\
+&=\left(1+\frac1k\right)e^{-2k-1} &&\text{(}(k+1)^2-k^2=2k+1\text{)}
+\end{align*}
+\medskip\emph{Step 2: the limit.} Here $1+\frac1k\to1$ and $e^{-2k-1}\to0$, so by the product law
+\[
+r=\lim_{k\to\infty}\left(1+\frac1k\right)e^{-2k-1}=1\cdot0=0<1 .
+\]
+%@ ex-ir1 | all(abs(float((j+1)*exp(-(j+1)**2)/(j*exp(-j**2))-(1+Q(1,j))*exp(-2*j-1)))<1e-12 for j in range(1,15)) and limit((1+1/k)*exp(-2*k-1),k,oo) == 0 | r=\lim_{k\to\infty}\left(1+\frac1k\right)e^{-2k-1}=1\cdot0=0<1 .
+So $\sum k\,e^{-k^2}$ converges absolutely (Ratio Test, Case~1).
+
+\medskip\emph{Step 3: the Integral Test, as a second route.} Let $f(x)=x\,e^{-x^2}$, which is continuous and positive on $[1,\infty)$. By the product and chain rules,
+\begin{align*}
+f'(x)&=e^{-x^2}+x\cdot(-2x)e^{-x^2} &&\text{(product rule, chain rule)}\\
+&=(1-2x^2)\,e^{-x^2} &&\text{(factor out }e^{-x^2}\text{)}\\
+&<0\quad(x\ge1) &&\text{(}1-2x^2\le-1\text{, }e^{-x^2}>0\text{)}
+\end{align*}
+so $f$ is decreasing on $[1,\infty)$. With $u=x^2$, $du=2x\,dx$,
+\[
+\int_1^b x\,e^{-x^2}dx=\left[-\tfrac12e^{-x^2}\right]_1^b=\frac12\left(e^{-1}-e^{-b^2}\right)\to\frac1{2e}\quad(b\to\infty).
+\]
+%@ ex-ir2 | simplify(diff(x*exp(-x**2),x)-(1-2*x**2)*exp(-x**2)) == 0 and all((1-2*Q(j,1)**2)*exp(-Q(j,1)**2) < 0 for j in range(1,10)) and integrate(x*exp(-x**2),(x,1,oo)) == exp(-1)/2 | \int_1^b x\,e^{-x^2}dx=\left[-\tfrac12e^{-x^2}\right]_1^b=\frac12\left(e^{-1}-e^{-b^2}\right)\to\frac1{2e}\quad(b\to\infty).
+The integral is finite, so the series converges (Integral Test). Both routes agree.
+
+\medskip\emph{Why the Ratio Test first, and why not the others.} \emph{Ratio Test:} it needs one algebra line and a limit, with no antiderivative to find. \emph{Root Test:} also works, since $a_k^{1/k}=k^{1/k}e^{-k}\to1\cdot0=0$ (using $k^{1/k}\to1$, Theorem~\ref{10.7-thm:ratroot} and the ratio limit give the same $0$). \emph{Integral Test:} works (Step 3), but needs monotonicity and an antiderivative; its advantage is the bracket for the sum below. \emph{Divergence Test:} $ke^{-k^2}\to0$ (Theorem~\ref{10.2-thm:growth}(b) gives $\frac k{e^k}\to0$, and $e^{-k^2}\le e^{-k}$), no verdict. \emph{Comparison:} $k^2a_k=k^3e^{-k^2}\to0$, so a comparison with $\sum\frac1{k^2}$ works as well, but it needs a growth-rate argument first.
+%@ ex-ir3 | all(abs(float((j*exp(-j*j))**Q(1,j)-j**Q(1,j)*exp(-j)))<1e-12 for j in range(1,12)) and limit(k**3*exp(-k**2),k,oo) == 0 and limit(k**(1/k)*exp(-k),k,oo) == 0 and all(exp(-j*j) <= exp(-j) for j in range(1,12)) and limit(k/exp(k),k,oo) == 0 | but it needs a growth-rate argument first.
+
+\medskip\emph{Conclusion and check.} The series converges absolutely. The integral $\frac1{2e}\approx0.184$ is \emph{not} the sum. Theorem~\ref{10.4-thm:inttest}(b) gives $I<S<a_1+I$, that is $0.183<S<\frac1e+\frac1{2e}<0.552$ (bounds rounded outward). For a sharper bracket use the ratios (rate): $q_k=\left(1+\frac1k\right)e^{-2k-1}$ is decreasing, so $q_k\le q_4=\frac54e^{-9}<0.0002$ for $k\ge4$. The terms are positive (sign), and $s_3=e^{-1}+2e^{-4}+3e^{-9}\approx0.404881$, so the tail satisfies $0<R_3<\frac{a_4}{1-0.0002}<4.6\cdot10^{-7}$ (bound, geometric majorant with ratio $0.0002$, $a_4=4e^{-16}$). Hence $0.40488<S<0.40489$, so the sum is about $0.405$.
+%@ ex-ir4 | abs(float(exp(-1)/2)-0.1839)<1e-4 and float(exp(-1)/2) > 0.183 and float(exp(-1)+exp(-1)/2) < 0.552 and Q(5,4)*exp(-9) < Q(2,10000) and float(sum(j*exp(-j*j) for j in range(1,4))) > 0.40488 and float(4*exp(-16)/(1-Q(2,10000))) < 4.6e-7 and float(sum(j*exp(-j*j) for j in range(1,4)))+4.6e-7 < 0.40489 and abs(float(sum(j*exp(-j*j) for j in range(1,12)))-0.405)<1e-3 and Q(5,4)*Q(4,1) == 5 | $0.40488<S<0.40489$, so the sum is about $0.405$.
 \end{exmp}
 
 \begin{exmp}{A factorial against a power}{factpow}
 Does $\displaystyle\sum_{k=1}^\infty\frac{k^k}{(k!)^2}$ converge?
 
-\textbf{Solution.} Factorials: use the Ratio Test. Since $(k+1)!=(k+1)\,k!$,
+\textbf{Solution.} \medskip\emph{Step 1: the ratio.} Factorials: use the Ratio Test. The terms $a_k=\frac{k^k}{(k!)^2}$ are positive. Since $(k+1)!=(k+1)\,k!$,
+\begin{align*}
+\frac{a_{k+1}}{a_k}&=\frac{(k+1)^{k+1}}{\left((k+1)!\right)^2}\cdot\frac{(k!)^2}{k^k} &&\text{(divide = multiply by the reciprocal)}\\
+&=\frac{(k+1)^{k+1}}{(k+1)^2\,(k!)^2}\cdot\frac{(k!)^2}{k^k} &&\text{(}(k+1)!=(k+1)\,k!\text{)}\\
+&=\frac{(k+1)^{k+1}}{(k+1)^2\,k^k} &&\text{(cancel }(k!)^2\text{)}\\
+&=\frac{(k+1)^k}{(k+1)\,k^k} &&\text{(cancel one factor }k+1\text{)}\\
+&=\frac{\left(1+\frac1k\right)^k}{k+1} &&\text{(}\tfrac{(k+1)^k}{k^k}=\left(1+\tfrac1k\right)^k\text{)}
+\end{align*}
+\medskip\emph{Step 2: the limit.} Since $\left(1+\frac1k\right)^k\to e$ (Calculus I) and $\frac1{k+1}\to0$, the product law gives
 \[
-\frac{a_{k+1}}{a_k}=\frac{(k+1)^{k+1}}{\left((k+1)!\right)^2}\cdot\frac{(k!)^2}{k^k}=\frac{(k+1)^{k+1}}{(k+1)^2\,k^k}=\frac{\left(1+\frac1k\right)^k}{k+1}\to e\cdot0=0 .
+r=\lim_{k\to\infty}\frac{\left(1+\frac1k\right)^k}{k+1}=e\cdot0=0 .
 \]
-%@ ex-fp | all(Q((j+1)**(j+1),factorial(j+1)**2)/Q(j**j,factorial(j)**2) == Q(j+1,j)**j/(j+1) for j in range(1,15)) and limit((1+1/k)**k/(k+1),k,oo) == 0 | \frac{\left(1+\frac1k\right)^k}{k+1}\to e\cdot0=0
-So $r=0<1$ and the series converges absolutely. (The terms are $1,1,\frac34,\frac49,\dots$: the first few do not shrink, which is why only the limit matters.)
+%@ ex-fp | all(Q((j+1)**(j+1),factorial(j+1)**2)/Q(j**j,factorial(j)**2) == Q(j+1,j)**j/(j+1) for j in range(1,15)) and limit((1+1/k)**k/(k+1),k,oo) == 0 | r=\lim_{k\to\infty}\frac{\left(1+\frac1k\right)^k}{k+1}=e\cdot0=0 .
+\medskip\emph{Step 3: conclusion.} Since $r=0<1$, the series converges absolutely (Ratio Test, Case~1). \emph{Check (rate, sign).} The terms are positive (sign). The ratios are $q_1=1$, $q_2=\frac34$, $q_3=\frac{16}{27}\approx0.593$, and they keep decreasing to $0$ (rate), so the terms are $1,\ 1,\ \frac34,\ \frac49,\dots$: the first ratio is exactly $1$ (the first two terms are equal) and all later ratios are below $1$. This is why only the limit matters, not the first few terms. The partial sums approach about $3.548$ (numerically).
+%@ ex-fp2 | [Q(j**j,factorial(j)**2) for j in range(1,5)] == [1,1,Q(3,4),Q(4,9)] and [Q(j+1,j)**j/(j+1) for j in range(1,4)] == [1,Q(3,4),Q(16,27)] and abs(float(Q(16,27))-0.593)<1e-3 and abs(float(sum(Integer(j)**j/factorial(j)**2 for j in range(1,40)))-3.548)<1e-3 and Q(1,2)*2 == 1 | The partial sums approach about $3.548$ (numerically).
+\medskip\emph{Why the Ratio Test, and why not the others.} \emph{Root Test:} $a_k^{1/k}=\frac k{(k!)^{2/k}}$, and $(k!)^{1/k}$ has no simple form, so the limit cannot be read off. \emph{Integral Test:} $k!$ is not given by an elementary function $f(x)$, so there is no antiderivative to find. \emph{Divergence Test:} it asks for $\lim\frac{k^k}{(k!)^2}$, which is again not visible from the formula, and even if it were $0$ it would give no verdict. \emph{Comparison tests:} they need a simple series that is known to be larger, and none is in sight. With factorials the ratio does the work: $(k+1)!/k!=k+1$ cancels the whole factorial.
 \end{exmp}
+
+The next figure collects the limits $r$ found in this section, one series per row. Every series to the left of the dashed line $r=1$ is absolutely convergent by the Ratio or Root Test; the series on the line $r=1$ are the ones for which these tests say nothing, and they are the ones settled by comparison (Sections~10.4 and 10.5). A series with $r>1$, such as $\sum\frac{k!}{10^k}$ with $r=\infty$ (Knowledge Check~\ref{kc:firstkc}), would lie to the right of the line.
+
+\begin{center}
+\begin{tikzpicture}[x=5.4cm,y=0.62cm]
+  \path[fill=green!10] (0,0.4) rectangle (1,8.6);
+  \path[fill=red!8] (1,0.4) rectangle (1.3,8.6);
+  \draw[->] (0,0.4) -- (1.32,0.4) node[right,font=\scriptsize] {$r$};
+  \draw[dashed] (1,0.4) -- (1,8.6);
+  \node[below,font=\scriptsize] at (0,0.4) {$0$};
+  \node[below,font=\scriptsize] at (0.5,0.4) {$1/2$};
+  \node[below,font=\scriptsize] at (1,0.4) {$1$};
+  \node[above,font=\scriptsize] at (0.5,8.6) {absolutely convergent};
+  \node[above,font=\scriptsize] at (1.15,8.6) {silent};
+  \node[left,font=\scriptsize] at (-0.03,8) {$\sum k\exp(-k^2)$};
+  \node[left,font=\scriptsize] at (-0.03,7) {$\sum k^k/(k!)^2$};
+  \node[left,font=\scriptsize] at (-0.03,6) {$\sum\sqrt k/3^k$};
+  \node[left,font=\scriptsize] at (-0.03,5) {$\sum(1-1/k)$ to the power $k^2$};
+  \node[left,font=\scriptsize] at (-0.03,4) {$\sum(k/(2k+1))^k$};
+  \node[left,font=\scriptsize] at (-0.03,3) {$\sum(3^k+k)/(5^k-2)$};
+  \node[left,font=\scriptsize] at (-0.03,2) {$\sum1/(k^2+1)$ (rational)};
+  \node[left,font=\scriptsize] at (-0.03,1) {$\sum1/(k^2\ln k)$};
+  \fill[blue!70!black] (0,8) circle (1.7pt);
+%@ g-r1 | limit((1+1/k)*exp(-2*k-1),k,oo) == 0 | \fill[blue!70!black] (0,8) circle (1.7pt);
+  \fill[blue!70!black] (0,7) circle (1.7pt);
+%@ g-r2 | limit((1+1/k)**k/(k+1),k,oo) == 0 | \fill[blue!70!black] (0,7) circle (1.7pt);
+  \fill[blue!70!black] (0.3333,6) circle (1.7pt);
+%@ g-r3 | limit(Q(1,3)*sqrt((k+1)/k),k,oo) == Q(1,3) and abs(float(Q(1,3))-0.3333)<5e-5 and Q(1,3)*3 == 1 | \fill[blue!70!black] (0.3333,6) circle (1.7pt);
+  \fill[blue!70!black] (0.3679,5) circle (1.7pt);
+%@ g-r4 | abs(float(exp(-1))-0.3679)<5e-5 and limit((1-1/k)**k,k,oo) == exp(-1) | \fill[blue!70!black] (0.3679,5) circle (1.7pt);
+  \fill[blue!70!black] (0.5,4) circle (1.7pt);
+%@ g-r5 | limit(k/(2*k+1),k,oo) == Q(1,2) | \fill[blue!70!black] (0.5,4) circle (1.7pt);
+  \fill[blue!70!black] (0.6,3) circle (1.7pt);
+%@ g-r6 | all(Q(3**(j+1)+j+1,5**(j+1)-2)/Q(3**j+j,5**j-2) == (3+Q(j+1,3**j))/(5-Q(2,5**j))*(1-Q(2,5**j))/(1+Q(j,3**j)) for j in range(1,15)) and limit((3+(k+1)/3**k)/(5-2/5**k)*(1-2/5**k)/(1+k/3**k),k,oo) == Q(3,5) | \fill[blue!70!black] (0.6,3) circle (1.7pt);
+  \fill[red!70!black] (1,2) circle (1.7pt);
+%@ g-r7 | limit(((k+1)**2+1)**(-1)*(k**2+1),k,oo) == 1 | \fill[red!70!black] (1,2) circle (1.7pt);
+  \fill[red!70!black] (1,1) circle (1.7pt);
+%@ g-r8 | limit(k**2*log(k)/((k+1)**2*log(k+1)),k,oo) == 1 | \fill[red!70!black] (1,1) circle (1.7pt);
+  \node[above right,font=\scriptsize,text=blue!70!black] at (0.02,8) {$r=0$};
+  \node[above right,font=\scriptsize,text=blue!70!black] at (0.02,7) {$r=0$};
+  \node[above right,font=\scriptsize,text=blue!70!black] at (0.36,6) {$r=1/3$};
+  \node[above right,font=\scriptsize,text=blue!70!black] at (0.40,5) {$r=1/e$};
+  \node[above right,font=\scriptsize,text=blue!70!black] at (0.52,4) {$r=1/2$};
+  \node[above right,font=\scriptsize,text=blue!70!black] at (0.62,3) {$r=3/5$};
+  \node[above left,font=\scriptsize,text=red!70!black] at (0.98,2) {$r=1$};
+  \node[above left,font=\scriptsize,text=red!70!black] at (0.98,1) {$r=1$};
+\end{tikzpicture}
+\end{center}
 
 % ---------------------------------------------------------------------
 \subsection*{Step 3, continued: rational and algebraic terms}
@@ -186,25 +387,40 @@ Let $a_k>0$ and $b_k>0$ with $\dfrac{a_k}{b_k}\to L$, where $0<L<\infty$.
 \end{enumerate}
 \end{thm}
 \begin{proof}
-Let $0<\varepsilon<L$. Choose $K$ with $\abs{\frac{a_k}{b_k}-L}<\varepsilon$ for $k>K$, that is,
-\[
-(L-\varepsilon)\,b_k<a_k<(L+\varepsilon)\,b_k\qquad(k>K).
-\]
-(a) The series $\sum(L\pm\varepsilon)b_k$ converge (Theorem~\ref{10.3-thm:props}(1)). The Comparison Test (Theorem~\ref{10.5-thm:comp}) applied to $a_k<(L+\varepsilon)b_k$ shows that $\sum a_k$ converges, and part (3) of that theorem, applied to both inequalities, gives for every $n\ge K$
-\[
-(L-\varepsilon)R_n(b)\le R_n(a)\le(L+\varepsilon)R_n(b).
-\]
-Since $R_n(b)>0$, dividing gives $L-\varepsilon\le\frac{R_n(a)}{R_n(b)}\le L+\varepsilon$ for all $n\ge K$. As $\varepsilon$ was arbitrary, $\frac{R_n(a)}{R_n(b)}\to L$.
+\emph{Hypotheses.} $a_k>0$, $b_k>0$ for all $k$, and $\frac{a_k}{b_k}\to L\in(0,\infty)$.
 
-(b) The terms $b_k$ are positive, so $s_n(b)\to\infty$ (Theorem~\ref{10.3-thm:posterms}(b)). Put $A=s_K(a)$ and $B=s_K(b)$. For $n>K$, adding the inequalities for $k=K+1,\dots,n$ gives
-\[
-(L-\varepsilon)\left(s_n(b)-B\right)\le s_n(a)-A\le(L+\varepsilon)\left(s_n(b)-B\right).
-\]
-Since $A\ge0$ we get $s_n(a)\ge(L-\varepsilon)\left(s_n(b)-B\right)\to\infty$, so $\sum a_k$ diverges. Dividing the two inequalities by $s_n(b)$,
-\[
-(L-\varepsilon)\left(1-\tfrac B{s_n(b)}\right)\le\frac{s_n(a)}{s_n(b)}\le(L+\varepsilon)\left(1-\tfrac B{s_n(b)}\right)+\frac A{s_n(b)}.
-\]
-As $n\to\infty$, $\frac B{s_n(b)}\to0$ and $\frac A{s_n(b)}\to0$, so the left side tends to $L-\varepsilon$ and the right side to $L+\varepsilon$. Hence $L-2\varepsilon<\frac{s_n(a)}{s_n(b)}<L+2\varepsilon$ for all large $n$, and the ratio tends to $L$.
+\medskip\emph{Step 1: a two-sided bound on the terms.} Let $0<\varepsilon<L$. By the definition of the limit there is $K$ with $\abs{\frac{a_k}{b_k}-L}<\varepsilon$ for all $k>K$. Multiplying by $b_k>0$,
+\begin{align*}
+(L-\varepsilon)\,b_k<a_k<(L+\varepsilon)\,b_k\qquad(k>K) &&\text{(}L-\varepsilon>0\text{)}
+\end{align*}
+\medskip\emph{(a), Step 2: $\sum a_k$ converges.} Since $\sum b_k$ converges, $\sum(L\pm\varepsilon)b_k$ converge (Theorem~\ref{10.3-thm:props}(1)). The Comparison Test (Theorem~\ref{10.5-thm:comp}(1)) applied to $0<a_k<(L+\varepsilon)b_k$ for $k>K$ shows that $\sum a_k$ converges.
+
+\medskip\emph{(a), Step 3: the remainders.} Let $N=K+1$, so the inequalities of Step 1 hold for all $k\ge N$. For $n\ge N$ (that is, $n>K$), Theorem~\ref{10.5-thm:comp}(3) applied to both inequalities gives
+\begin{align*}
+(L-\varepsilon)R_n(b)\le R_n(a)\le(L+\varepsilon)R_n(b) &&\text{(remainders compared)}
+\end{align*}
+and for $n=K$ the same holds by Theorem~\ref{10.5-thm:comp}(1) applied to the sums that start at $N$. So the display holds for every $n\ge K$.
+
+\medskip\emph{(a), Step 4: the quotient.} Every term $b_k$ is positive, so $R_n(b)>0$. Dividing by $R_n(b)$,
+\begin{align*}
+L-\varepsilon\le\frac{R_n(a)}{R_n(b)}\le L+\varepsilon\qquad(n\ge K) &&\text{(divide by }R_n(b)>0\text{)}
+\end{align*}
+As $\varepsilon\in(0,L)$ was arbitrary, $\frac{R_n(a)}{R_n(b)}\to L$.
+
+\medskip\emph{(b), Step 2: $s_n(b)\to\infty$.} The terms $b_k$ are positive and $\sum b_k$ diverges, so $s_n(b)\to\infty$ (Theorem~\ref{10.3-thm:posterms}(b)).
+
+\medskip\emph{(b), Step 3: add the inequalities.} Put $A=s_K(a)\ge0$ and $B=s_K(b)$. For $n>K$, adding the inequalities of Step 1 for $k=K+1,\dots,n$ gives
+\begin{align*}
+(L-\varepsilon)\left(s_n(b)-B\right)\le s_n(a)-A\le(L+\varepsilon)\left(s_n(b)-B\right) &&\text{(sum over }k=K+1,\dots,n\text{)}
+\end{align*}
+\medskip\emph{(b), Step 4: $\sum a_k$ diverges.} Since $A\ge0$, $s_n(a)\ge(L-\varepsilon)\left(s_n(b)-B\right)$, and the right side tends to $\infty$ because $L-\varepsilon>0$ and $s_n(b)\to\infty$. So $s_n(a)\to\infty$ and $\sum a_k$ diverges.
+
+\medskip\emph{(b), Step 5: the quotient.} Divide the inequalities of Step 3 by $s_n(b)>0$ and use $A\ge0$ on the left:
+\begin{align*}
+(L-\varepsilon)\left(1-\frac B{s_n(b)}\right)\le\frac{s_n(a)}{s_n(b)}\le(L+\varepsilon)\left(1-\frac B{s_n(b)}\right)+\frac A{s_n(b)} &&\text{(divide by }s_n(b)\text{)}
+\end{align*}
+As $n\to\infty$, $\frac B{s_n(b)}\to0$ and $\frac A{s_n(b)}\to0$ (since $s_n(b)\to\infty$), so the left side tends to $L-\varepsilon$ and the right side to $L+\varepsilon$. Hence $L-2\varepsilon<\frac{s_n(a)}{s_n(b)}<L+2\varepsilon$ for all large $n$, and $\frac{s_n(a)}{s_n(b)}\to L$.
+%@ equiv | all(Q(9,10)*Q(1,j**2) < Q(1,j**2+1) and Q(1,j**2+1) < Q(11,10)*Q(1,j**2) for j in range(4,80)) and Q(1,3**2+1) == Q(1,10) | and $\frac{s_n(a)}{s_n(b)}\to L$.
 \end{proof}
 
 \begin{think}{The tails agree, the sums do not}{tails}
@@ -214,15 +430,42 @@ Take $a_k=\frac1{k^2+1}$ and $b_k=\frac1{k^2}$, so $L=1$. Theorem~\ref{thm:equiv
 \begin{exmp}{Limit Comparison with roots, and a remainder}{lctroot}
 (a) Does $\displaystyle\sum_{k=1}^\infty\frac{2k+\sqrt k}{k^{5/2}+7k}$ converge? (b) For $a_k=\dfrac{2k+1}{k^3+4}$, estimate the error after $n=50$ terms.
 
-\textbf{Solution.} (a) The leading terms are $\frac{2k}{k^{5/2}}=\frac2{k^{3/2}}$, so compare with $b_k=\frac1{k^{3/2}}$ (a convergent $p$-series, $p=\frac32$):
-\[
-\frac{a_k}{b_k}=\frac{(2k+\sqrt k)\,k^{3/2}}{k^{5/2}+7k}=\frac{2k^{5/2}+k^2}{k^{5/2}+7k}=\frac{2+k^{-1/2}}{1+7k^{-3/2}}\to2 .
-\]
-%@ ex-lct-a | limit(((2*(k+1)+sqrt(k+1))/((k+1)**Q(5,2)+7*(k+1)))/((2*k+sqrt(k))/(k**Q(5,2)+7*k)),k,oo) == 1 and limit((2*k+sqrt(k))*k**Q(3,2)/(k**Q(5,2)+7*k),k,oo) == 2 | {k^{5/2}+7k}=\frac{2k^{5/2}+k^2}{k^{5/2}+7k}=\frac{2+k^{-1/2}}{1+7k^{-3/2}}\to2
-Since $0<L=2<\infty$ and $\sum b_k$ converges, the series converges (Limit Comparison Test). The Ratio Test returns $r=1$ here as well (the terms behave like a power of $k$), and the Integral Test needs an antiderivative of an ugly function.
+\textbf{Solution.} \medskip\emph{(a) Step 1: choose the comparison series.} The leading terms are $\frac{2k}{k^{5/2}}=\frac2{k^{3/2}}$, so compare with $b_k=\frac1{k^{3/2}}$ (a convergent $p$-series, $p=\frac32>1$). Both series have positive terms.
 
-(b) Compare with $b_k=\frac1{k^2}$: $k^2a_k=\frac{2k^3+k^2}{k^3+4}\to2=L$. By Theorem~\ref{thm:equiv}(a), $R_n(a)\approx2R_n(b)$, and $R_n(b)\approx\frac1n$ for large $n$ (Theorem~\ref{10.4-thm:estimate} gives $\frac1{n+1}<R_n(b)<\frac1n$). So the error after $50$ terms is about $2\cdot\frac1{50}=0.04$. The true value is $R_{50}(a)=0.03980$, and the ratio $R_{50}(a)/R_{50}(b)=2.0099$ is already close to $2$.
-%@ ex-lct-b | abs(float(Sum((2*k+1)/(k**3+4),(k,51,oo)).evalf(12))-0.039798)<1e-6 and abs(float(Sum((2*k+1)/(k**3+4),(k,51,oo)).evalf(12)/Sum(1/k**2,(k,51,oo)).evalf(12))-2.0099)<1e-4 and Q(1,51) < Sum(1/k**2,(k,51,oo)).evalf(12) and limit((2*k**3+k**2)/(k**3+4),k,oo) == 2 | $R_{50}(a)/R_{50}(b)=2.0099$ is already close to $2$
+\medskip\emph{(a) Step 2: the limit of the quotient.}
+\begin{align*}
+\frac{a_k}{b_k}&=\frac{(2k+\sqrt k)\,k^{3/2}}{k^{5/2}+7k} &&\text{(divide = multiply by the reciprocal)}\\
+&=\frac{2k^{5/2}+k^2}{k^{5/2}+7k} &&\text{(}k\cdot k^{3/2}=k^{5/2}\text{, }\sqrt k\cdot k^{3/2}=k^2\text{)}\\
+&=\frac{2+k^{-1/2}}{1+7k^{-3/2}} &&\text{(divide top and bottom by }k^{5/2}\text{)}\\
+&\to\frac{2+0}{1+0}=2 &&\text{(limit laws; }k^{-1/2},k^{-3/2}\to0\text{)}
+\end{align*}
+%@ ex-lct-a | limit((2*k+sqrt(k))*k**Q(3,2)/(k**Q(5,2)+7*k),k,oo) == 2 and limit((2+k**Q(-1,2))/(1+7*k**Q(-3,2)),k,oo) == 2 | &\to\frac{2+0}{1+0}=2 &&\text{(limit laws; }k^{-1/2},k^{-3/2}\to0\text{)}
+\medskip\emph{(a) Step 3: conclusion.} Since $0<L=2<\infty$ and $\sum b_k$ converges, the series converges (Limit Comparison Test, case $0<L<\infty$). The terms are positive, so it converges absolutely.
+
+\medskip\emph{(a) Why this test, and why not the others.} \emph{Divergence Test:} $a_k=\frac{2+k^{-1/2}}{1+7k^{-3/2}}\cdot k^{-3/2}\to2\cdot0=0$, no verdict. \emph{Ratio Test:} with $g(k)=\frac{2+k^{-1/2}}{1+7k^{-3/2}}\to2$ we have $a_k=k^{-3/2}g(k)$ and
+\begin{align*}
+\frac{a_{k+1}}{a_k}&=\left(\frac k{k+1}\right)^{3/2}\cdot\frac{g(k+1)}{g(k)} &&\text{(divide the terms)}\\
+&\to1^{3/2}\cdot\frac22=1 &&\text{(}g(k),g(k+1)\to2\text{)}
+\end{align*}
+so $r=1$ (and the Root Test gives $1$, Theorem~\ref{10.7-thm:ratroot}): inconclusive. \emph{Integral Test:} with $u=\sqrt x$, $dx=2u\,du$, the integrand becomes $\frac{2(2u+1)}{u^3+7}\,du$, a rational function whose denominator has the irrational real root $-\sqrt[3]7$: elementary but ugly. \emph{Direct Comparison} needs an inequality $a_k\le\frac C{k^{3/2}}$ with an explicit $C$; the limit already gives it. So the Limit Comparison Test is the shortest route.
+%@ ex-lct-a2 | limit(((2*(k+1)+sqrt(k+1))/((k+1)**Q(5,2)+7*(k+1)))/((2*k+sqrt(k))/(k**Q(5,2)+7*k)),k,oo) == 1 and all(abs(float((2*j**2+j)/(j**5+7*j**2)*2*j-2*(2*j+1)/(j**3+7)))<1e-12 for j in range(1,20)) and limit(((k/(k+1))**Q(3,2))*((2+(k+1)**Q(-1,2))/(1+7*(k+1)**Q(-3,2)))/((2+k**Q(-1,2))/(1+7*k**Q(-3,2))),k,oo) == 1 | So the Limit Comparison Test is the shortest route.
+
+\medskip\emph{(b) Step 1: compare with $b_k=\frac1{k^2}$.} $k^2a_k=\frac{2k^3+k^2}{k^3+4}=\frac{2+k^{-1}}{1+4k^{-3}}\to2=L$ (divide top and bottom by $k^3$). So $\sum a_k$ converges (Limit Comparison Test), and by Theorem~\ref{thm:equiv}(a) $R_n(a)\approx2R_n(b)$ for large $n$.
+
+\medskip\emph{(b) Step 2: explicit bounds for $n=50$.} The theorem is asymptotic, so we also prove bounds with explicit constants. For every $k$, $a_k=\frac{2k+1}{k^3+4}<\frac{2k+1}{k^3}=\frac2{k^2}+\frac1{k^3}$ (the denominator is smaller). For $k\ge3$,
+\begin{align*}
+a_k>\frac2{k^2}&\iff(2k+1)k^2>2\left(k^3+4\right) &&\text{(cross-multiply, positive terms)}\\
+&\iff k^2>8 &&\text{(expand; cancel }2k^3\text{)}
+\end{align*}
+and $k^2\ge9>8$. By the Integral Test estimate (Theorem~\ref{10.4-thm:estimate}) for $f(x)=x^{-2}$ and $f(x)=x^{-3}$,
+\begin{align*}
+\frac1{51}=\int_{51}^\infty\frac{dx}{x^2}<R_{50}(b)&<\int_{50}^\infty\frac{dx}{x^2}=\frac1{50} &&\text{(remainder of }\textstyle\sum k^{-2}\text{)}\\
+\sum_{k>50}\frac1{k^3}&<\int_{50}^\infty\frac{dx}{x^3}=\frac1{5000} &&\text{(remainder of }\textstyle\sum k^{-3}\text{)}
+\end{align*}
+Therefore $R_{50}(a)>2R_{50}(b)>\frac2{51}>0.0392$ and $R_{50}(a)<2R_{50}(b)+\frac1{5000}<\frac2{50}+0.0002=0.0402$.
+%@ ex-lct-b1 | all((2*j+1)*j**2 > 2*(j**3+4) and Q(2*j+1,j**3+4) > Q(2,j**2) and Q(2*j+1,j**3+4) < Q(2,j**2)+Q(1,j**3) for j in range(3,200)) and Q(2,51) > Q(392,10000) and Q(2,50)+Q(1,5000) == Q(402,10000) | $R_{50}(a)>2R_{50}(b)>\frac2{51}>0.0392$ and $R_{50}(a)<2R_{50}(b)+\frac1{5000}<\frac2{50}+0.0002=0.0402$.
+\medskip\emph{(b) Step 3: conclusion and check (rate, sign, bound).} The remainder is positive (sign), the terms behave like $\frac2{k^2}$ (rate), and $0.0392<R_{50}(a)<0.0402$ (bound, rounded outward), so the error after $50$ terms is about $2\cdot\frac1{50}=0.04$. The true value is $R_{50}(a)=0.03980$, inside the bracket, and the ratio $R_{50}(a)/R_{50}(b)=2.0099$ is already close to $L=2$ (floats).
+%@ ex-lct-b | abs(sum((2*j+1)/(j**3+4.0) for j in range(51,200001))+2.0/200000.5-0.039798)<1e-6 and abs((sum((2*j+1)/(j**3+4.0) for j in range(51,200001))+2.0/200000.5)/(sum(1.0/j**2 for j in range(51,200001))+1.0/200000.5)-2.0099)<1e-4 and limit((2*k**3+k**2)/(k**3+4),k,oo) == 2 | $R_{50}(a)/R_{50}(b)=2.0099$ is already close to $L=2$ (floats).
 \end{exmp}
 
 Now the Ratio and Root Tests. Section~10.7 asserted that they are useless for rational terms; here is the proof.
@@ -235,16 +478,53 @@ Let $p$ and $q$ be nonzero polynomials and $a_k=\dfrac{p(k)}{q(k)}$ (defined and
 So for a series with rational terms both tests return $r=1$ and are inconclusive.
 \end{thm}
 \begin{proof}
-\emph{Step 1: $\frac{p(k+1)}{p(k)}\to1$.} Let $p$ have degree $m$ and leading coefficient $c\ne0$, so $p(k)=ck^m+c_{m-1}k^{m-1}+\cdots+c_0$. Dividing by $k^m$ gives $\frac{p(k)}{k^m}=c+\frac{c_{m-1}}k+\cdots+\frac{c_0}{k^m}\to c$ by the limit laws, and in the same way $\frac{p(k+1)}{(k+1)^m}\to c$. Therefore
-\[
-\frac{p(k+1)}{p(k)}=\frac{p(k+1)}{(k+1)^m}\cdot\frac{k^m}{p(k)}\cdot\left(1+\frac1k\right)^m\to c\cdot\frac1c\cdot1=1 .
-\]
-\emph{Step 2: the ratio.} The same holds for $q$, so $\frac{a_{k+1}}{a_k}=\frac{p(k+1)/p(k)}{q(k+1)/q(k)}\to\frac11=1$.
+\emph{Hypotheses.} $p$ and $q$ are nonzero polynomials. A nonzero polynomial has finitely many zeros, so there is $K$ with $p(k)\ne0$ and $q(k)\ne0$ for all $k\ge K$; then $a_k\ne0$ for $k\ge K$.
 
-\emph{Step 3: the root.} A nonzero polynomial has finitely many zeros, so $a_k\ne0$ for all $k\ge K$, and Theorem~\ref{10.7-thm:ratroot} applied to the sequence $\{a_k\}_{k\ge K}$ shows $\abs{a_k}^{1/k}\to1$ (the first $K-1$ terms do not affect a limit, Theorem~\ref{app-thm:tail}).
+\medskip\emph{Step 1: $\frac{p(k+1)}{p(k)}\to1$.} Let $p$ have degree $m$ and leading coefficient $c\ne0$, so $p(k)=ck^m+c_{m-1}k^{m-1}+\cdots+c_0$. Dividing by $k^m$ and using the limit laws,
+\begin{align*}
+\frac{p(k)}{k^m}&=c+\frac{c_{m-1}}k+\cdots+\frac{c_0}{k^m} &&\text{(divide each term by }k^m\text{)}\\
+&\to c &&\text{(each }\tfrac1{k^j}\to0\text{)}
+\end{align*}
+and in the same way $\frac{p(k+1)}{(k+1)^m}\to c$ (the sequence $\{p(k+1)/(k+1)^m\}$ is the previous one shifted by one index, Theorem~\ref{app-thm:tail}(a)). Therefore
+\begin{align*}
+\frac{p(k+1)}{p(k)}&=\frac{p(k+1)}{(k+1)^m}\cdot\frac{k^m}{p(k)}\cdot\left(1+\frac1k\right)^m &&\text{(insert }\tfrac{(k+1)^m}{k^m}\cdot\tfrac{k^m}{(k+1)^m}\text{)}\\
+&\to c\cdot\frac1c\cdot1=1 &&\text{(product and quotient laws, }c\ne0\text{)}
+\end{align*}
+\medskip\emph{Step 2: the ratio.} The same holds for $q$. By the quotient law,
+\begin{align*}
+\abs{\frac{a_{k+1}}{a_k}}&=\abs{\frac{p(k+1)/p(k)}{q(k+1)/q(k)}} &&\text{(regroup)}\\
+&\to\frac11=1 &&\text{(Step 1 for }p\text{ and for }q\text{)}
+\end{align*}
+\medskip\emph{Step 3: the root.} For $k\ge K$ we have $a_k\ne0$, so Theorem~\ref{10.7-thm:ratroot} applied to the sequence $\{a_k\}_{k\ge K}$ shows $\abs{a_k}^{1/k}\to1$ (the first $K-1$ terms do not affect a limit, Theorem~\ref{app-thm:tail}(a)).
+%@ rational | limit((2*(k+1)+1)*(k**3+4)/((2*k+1)*((k+1)**3+4)),k,oo) == 1 and limit(log((2*k+1)/(k**3+4))/k,k,oo) == 0 and all(abs(float(Q(2*j+3,2*j+1)*Q(j**3+4,(j+1)**3+4)-Q((2*(j+1)+1)*(j**3+4),(2*j+1)*((j+1)**3+4))))<1e-12 for j in range(1,20)) and limit(log(k)/k,k,oo) == 0 | (the first $K-1$ terms do not affect a limit, Theorem~\ref{app-thm:tail}(a)).
 \end{proof}
 
-The same happens for a power $k^p$ (the ratio is $\left(1+\frac1k\right)^p\to1$, Theorem~\ref{10.2-thm:contfn}) and for terms such as $\frac1{k\ln k}$. The tests live in the world of exponentials and factorials.
+The figure shows the theorem at work for $a_k=\frac{2k+1}{k^3+4}$: the ratio $q_k=\abs{a_{k+1}/a_k}$ (blue) and the root $\rho_k=\abs{a_k}^{1/k}$ (red) both creep up towards the level $1$ from below, and neither is ever at or above it for $k\le40$. A series for which the test value is $0.95$ at $k=40$ and still rising tells you nothing about convergence, and that is the point.
+
+\begin{center}
+\begin{tikzpicture}[x=0.33cm,y=5cm]
+  \draw[->] (0,0) -- (42,0) node[right] {$k$};
+  \draw[->] (0,0) -- (0,1.12) node[above] {$q_k$, $\rho_k$};
+  \foreach \k in {10,20,30,40} \node[below,font=\scriptsize] at (\k,0) {$\k$};
+  \foreach \v in {0.5,1} \node[left,font=\scriptsize] at (0,\v) {$\v$};
+  \draw[dashed,gray] (0,1) -- (41,1);
+  \node[above,font=\scriptsize] at (36,1) {level $1$};
+  \foreach \k/\v in {2/0.5419, 4/0.6443, 6/0.7315, 8/0.7868, 10/0.8237, 12/0.8499, 14/0.8693, 16/0.8844, 18/0.8963, 20/0.906, 22/0.9141, 24/0.9209, 26/0.9267, 28/0.9317, 30/0.936, 32/0.9399, 34/0.9433, 36/0.9463, 38/0.9491, 40/0.9515} {\fill[blue!70!black] (\k,\v) circle (1.7pt);}
+%@ g-rat1 | all(abs(float(Q(2*i+3,2*i+1)*Q(i**3+4,(i+1)**3+4))-v)<5e-5 for i,v in [(2,0.5419),(4,0.6443),(6,0.7315),(8,0.7868),(10,0.8237),(12,0.8499),(14,0.8693),(16,0.8844),(18,0.8963),(20,0.906),(22,0.9141),(24,0.9209),(26,0.9267),(28,0.9317),(30,0.936),(32,0.9399),(34,0.9433),(36,0.9463),(38,0.9491),(40,0.9515)]) and Q(2*1+3,2*1+1)*Q(1**3+4,(1+1)**3+4) == Q(25,36) | 38/0.9491, 40/0.9515} {\fill[blue!70!black] (\k,\v) circle (1.7pt);}
+  \foreach \k/\v in {2/0.6455, 4/0.6032, 6/0.6241, 8/0.6527, 10/0.6793, 12/0.7025, 14/0.7225, 16/0.7398, 18/0.7549, 20/0.7682, 22/0.78, 24/0.7905, 26/0.7999, 28/0.8085, 30/0.8162, 32/0.8233, 34/0.8298, 36/0.8357, 38/0.8412, 40/0.8464} {\fill[red!70!black] (\k,\v) circle (1.7pt);}
+%@ g-rat2 | all(abs(float(Q(2*i+1,i**3+4)**Q(1,i))-v)<5e-5 for i,v in [(2,0.6455),(4,0.6032),(6,0.6241),(8,0.6527),(10,0.6793),(12,0.7025),(14,0.7225),(16,0.7398),(18,0.7549),(20,0.7682),(22,0.78),(24,0.7905),(26,0.7999),(28,0.8085),(30,0.8162),(32,0.8233),(34,0.8298),(36,0.8357),(38,0.8412),(40,0.8464)]) and Q(2*1+1,1**3+4) == Q(3,5) | 38/0.8412, 40/0.8464} {\fill[red!70!black] (\k,\v) circle (1.7pt);}
+  \node[right,font=\scriptsize,text=blue!70!black] at (22,0.6) {blue: ratio $q_k$};
+  \node[right,font=\scriptsize,text=red!70!black] at (22,0.5) {red: root $\rho_k$};
+\end{tikzpicture}
+\end{center}
+
+The same happens for a power $k^p$ (the ratio is $\left(1+\frac1k\right)^p\to1$, Theorem~\ref{10.2-thm:contfn}) and for terms such as $\frac1{k\ln k}$. For the logarithm, write $\ln(k+1)=\ln k+\ln\left(1+\frac1k\right)$. Then
+\begin{align*}
+\frac{\ln(k+1)}{\ln k}&=1+\frac{\ln\left(1+\frac1k\right)}{\ln k} &&\text{(split the numerator)}\\
+&\to1+\frac01=1 &&\text{(}\ln(1+\tfrac1k)\to\ln1=0\text{ and }\ln k\to\infty\text{)}
+\end{align*}
+%@ ln-lemma | limit(log(k+1)/log(k),k,oo) == 1 and limit(log(1+1/k)/log(k),k,oo) == 0 and limit((1+1/k)**Q(7,2),k,oo) == 1 and limit(k*log(k)/((k+1)*log(k+1)),k,oo) == 1 | &\to1+\frac01=1 &&\text{(}\ln(1+\tfrac1k)\to\ln1=0\text{ and }\ln k\to\infty\text{)}
+so for $a_k=\frac1{k\ln k}$ the ratio $\frac{k}{k+1}\cdot\frac{\ln k}{\ln(k+1)}\to1\cdot1=1$. The tests live in the world of exponentials and factorials.
 
 \begin{kc}{When the ratio is silent}{ratiokc}
 Compute $\lim\abs{a_{k+1}/a_k}$ for $a_k=\dfrac{3k+1}{k^2+2}$. What does the Ratio Test say, and which test settles $\sum a_k$?
@@ -262,21 +542,84 @@ A logarithm grows more slowly than every positive power (Theorem~\ref{10.2-thm:g
 \end{enumerate}
 \end{thm}
 \begin{proof}
-(a) \emph{If $p>1$:} let $s=\frac{1+p}2$, so $1<s<p$. Then $\frac{\ln k}{k^p}=\frac{\ln k}{k^{p-s}}\cdot\frac1{k^s}$, and $\frac{\ln k}{k^{p-s}}\to0$ by Theorem~\ref{10.2-thm:growth}(a) because $p-s>0$. So $\frac{\ln k}{k^{p-s}}\le1$ for large $k$, and $0<\frac{\ln k}{k^p}\le\frac1{k^s}$. The $p$-series with exponent $s>1$ converges, so $\sum\frac{\ln k}{k^p}$ converges by the Comparison Test. \emph{If $p\le1$:} for $k\ge3$, $\ln k>1$, so $\frac{\ln k}{k^p}>\frac1{k^p}$, and $\sum\frac1{k^p}$ diverges ($p\le1$). By the Comparison Test the series diverges.
+\emph{Hypotheses.} In (a), $p$ is a real number; in (b), $q$ is a real number. All terms are positive for $k\ge2$, since $\ln k>0$ there.
 
-(b) \emph{If $q\le0$:} the term is $\frac{(\ln k)^{-q}}k$, and for $k\ge3$, $(\ln k)^{-q}\ge1$ (because $\ln k>1$ and $-q\ge0$), so the term is at least $\frac1k$ and the series diverges by comparison with the harmonic series. \emph{If $q>0$:} $f(x)=\frac1{x(\ln x)^q}$ is continuous and positive on $[2,\infty)$ and decreasing, because $x(\ln x)^q$ is a product of positive increasing functions. By the Integral Test (Theorem~\ref{10.4-thm:inttest}) we study $\int_2^b f(x)\,dx$. The substitution $u=\ln x$, $du=\frac{dx}x$, gives
-\[
-\int_2^b\frac{dx}{x(\ln x)^q}=\int_{\ln2}^{\ln b}u^{-q}\,du=\begin{cases}\dfrac{(\ln b)^{1-q}-(\ln2)^{1-q}}{1-q}&q\ne1,\\[6pt]\ln\ln b-\ln\ln2&q=1.\end{cases}
-\]
-As $b\to\infty$, $\ln b\to\infty$. For $q>1$ the exponent $1-q$ is negative, $(\ln b)^{1-q}\to0$, and the integral tends to the finite number $\frac{(\ln2)^{1-q}}{q-1}$. For $0<q<1$ the exponent is positive and the integral tends to $\infty$; for $q=1$, $\ln\ln b\to\infty$. So the integral, and with it the series, converges if and only if $q>1$.
+\medskip\emph{(a), Case $p>1$, Step 1: an exponent between $1$ and $p$.} Put $s=\frac{1+p}2$. Then
+\begin{align*}
+s-1&=\frac{p-1}2>0 &&\text{(}p>1\text{)}\\
+p-s&=\frac{p-1}2>0 &&\text{(}p>1\text{)}
+\end{align*}
+so $1<s<p$.
+
+\medskip\emph{(a), Case $p>1$, Step 2: peel off a convergent $p$-series.} Write $\frac{\ln k}{k^p}=\frac{\ln k}{k^{p-s}}\cdot\frac1{k^s}$. Since $p-s>0$, $\frac{\ln k}{k^{p-s}}\to0$ (Theorem~\ref{10.2-thm:growth}(a) with $q=1$). By the definition of the limit with $\varepsilon=1$ there is $K$ with $\frac{\ln k}{k^{p-s}}<1$ for $k\ge K$, so
+\begin{align*}
+0<\frac{\ln k}{k^p}<\frac1{k^s}\qquad(k\ge K) &&\text{(multiply by }\tfrac1{k^s}>0\text{)}
+\end{align*}
+\medskip\emph{(a), Case $p>1$, Step 3: comparison.} The $p$-series with exponent $s>1$ converges (Theorem~\ref{10.4-thm:pseries}), so $\sum\frac{\ln k}{k^p}$ converges by the Comparison Test (Theorem~\ref{10.5-thm:comp}(1)).
+
+\medskip\emph{(a), Case $p\le1$.} For $k\ge3$ we have $\ln k\ge\ln3>\ln e=1$ (because $3>e$ and $\ln$ is increasing), so
+\begin{align*}
+\frac{\ln k}{k^p}>\frac1{k^p}>0\qquad(k\ge3) &&\text{(}\ln k>1\text{)}
+\end{align*}
+and $\sum\frac1{k^p}$ diverges ($p\le1$, Theorem~\ref{10.4-thm:pseries}). By the Comparison Test (Theorem~\ref{10.5-thm:comp}(2)) $\sum\frac{\ln k}{k^p}$ diverges.
+%@ logs-a | all(log(j)/sqrt(j) < 1 for j in range(2,400)) and log(3) > 1 and Q(1+2,2) == Q(3,2) | $\sum\frac{\ln k}{k^p}$ diverges.
+
+\medskip\emph{(b), Case $q\le0$.} The term is $\frac{(\ln k)^{-q}}k$ with $-q\ge0$. For $k\ge3$, $\ln k>1$, so $(\ln k)^{-q}\ge1$, and the term is at least $\frac1k$. The harmonic series diverges (Theorem~\ref{10.4-thm:harm}), so the series diverges by the Comparison Test.
+
+\medskip\emph{(b), Case $q>0$, Step 1: the hypotheses of the Integral Test.} Let $f(x)=\frac1{x(\ln x)^q}$ on $[2,\infty)$. It is continuous and positive. The functions $x$ and $(\ln x)^q$ are positive and increasing on $[2,\infty)$ (because $\ln x$ is positive and increasing there and $q>0$), so their product is increasing and $f$ is decreasing. By the Integral Test (Theorem~\ref{10.4-thm:inttest}) the series and $\int_2^\infty f(x)\,dx$ converge or diverge together.
+
+\medskip\emph{(b), Case $q>0$, Step 2: the integral.} With $u=\ln x$, $du=\frac{dx}x$ (the limits $x=2$, $x=b$ become $u=\ln2$, $u=\ln b$),
+\begin{align*}
+\int_2^b\frac{dx}{x(\ln x)^q}&=\int_{\ln2}^{\ln b}u^{-q}\,du &&\text{(substitution)}\\
+&=\begin{cases}\dfrac{(\ln b)^{1-q}-(\ln2)^{1-q}}{1-q}&q\ne1,\\[6pt]\ln\ln b-\ln\ln2&q=1.\end{cases} &&\text{(power rule; }\textstyle\int\frac{du}u=\ln u\text{)}
+\end{align*}
+\medskip\emph{(b), Case $q>0$, Step 3: the limit $b\to\infty$.} As $b\to\infty$, $\ln b\to\infty$. For $q>1$ the exponent $1-q$ is negative, $(\ln b)^{1-q}\to0$, and the integral tends to the finite number $\frac{(\ln2)^{1-q}}{q-1}$. For $0<q<1$ the exponent $1-q$ is positive, $(\ln b)^{1-q}\to\infty$ and the integral tends to $\infty$; for $q=1$, $\ln\ln b\to\infty$. So the integral, and with it the series, converges if and only if $q>1$.
+%@ logs | integrate(1/(x*log(x)**2),(x,2,oo)) == 1/log(2) and limit(log(k)/k**Q(1,10),k,oo) == 0 and all(2*sqrt(log(10**j))-2*sqrt(log(2)) > sqrt(j) for j in range(2,40)) and log(2)**(1-2)/(2-1) == 1/log(2) | the integral tends to the finite number $\frac{(\ln2)^{1-q}}{q-1}$
 \end{proof}
-%@ logs | integrate(1/(x*log(x)**2),(x,2,oo)) == 1/log(2) and limit(log(k)/k**Q(1,10),k,oo) == 0 | the integral tends to the finite number $\frac{(\ln2)^{1-q}}{q-1}$
 
 \begin{exmp}{Three tests fail, a comparison works}{threefail}
 Does $\displaystyle\sum_{k=2}^\infty\frac1{k^2\ln k}$ converge?
 
-\textbf{Solution.} \emph{Divergence Test:} $a_k\to0$, no verdict. \emph{Ratio Test:} $\frac{a_{k+1}}{a_k}=\frac{k^2}{(k+1)^2}\cdot\frac{\ln k}{\ln(k+1)}\to1\cdot1=1$, no verdict. \emph{Integral Test:} $\int\frac{dx}{x^2\ln x}$ has no elementary antiderivative, so it is not practical. \emph{Comparison:} for $k\ge3$, $\ln k\ge\ln3>1$, so $0<\frac1{k^2\ln k}<\frac1{k^2}$, and $\sum\frac1{k^2}$ converges. The series converges. The lesson: the logarithm in the denominator only helps convergence, so a comparison with the $p$-series without the logarithm is enough here.
-%@ ex-three | log(3) > 1 and all(1/(j**2*log(j)) < Q(1,j**2) for j in range(3,60)) and limit(k**2*log(k)/((k+1)**2*log(k+1)),k,oo) == 1 | for $k\ge3$, $\ln k\ge\ln3>1$, so $0<\frac1{k^2\ln k}<\frac1{k^2}$
+\textbf{Solution.} \medskip\emph{Step 1: look at the terms.} The terms $a_k=\frac1{k^2\ln k}$ are positive for $k\ge2$. A logarithm in the denominator makes the term smaller than $\frac1{k^2}$ as soon as $\ln k>1$; that suggests Comparison with $\sum\frac1{k^2}$.
+
+\medskip\emph{Step 2: the comparison.} The inequality $\ln k>1$ holds exactly when $k>e\approx2.718$, so for integers $k\ge3$ (figure below; at $k=2$ it fails, $\ln2\approx0.693$). For $k\ge3$,
+\begin{align*}
+\ln k\ge\ln3>1 &&\text{(}\ln\text{ is increasing, }3>e\text{)}\\
+0<\frac1{k^2\ln k}<\frac1{k^2} &&\text{(divide }1<\ln k\text{ into }1\text{ and multiply by }\tfrac1{k^2}\text{)}
+\end{align*}
+and $\sum\frac1{k^2}$ converges ($p$-series, $p=2>1$, Theorem~\ref{10.4-thm:pseries}). By the Comparison Test (Theorem~\ref{10.5-thm:comp}(1)) the series $\sum_{k\ge3}a_k$ converges, and adding the single term $a_2$ does not change that (Theorem~\ref{10.3-thm:props}(5)).
+%@ ex-three1 | log(3) > 1 and all(1/(j**2*log(j)) < Q(1,j**2) for j in range(3,60)) and 1/(2**2*log(2)) > Q(1,2**2) and log(2) < 1 and Q(1,2**2)*4 == 1 | and adding the single term $a_2$ does not change that (Theorem~\ref{10.3-thm:props}(5)).
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1.8cm]
+  \draw[->] (0,0) -- (13,0) node[right] {$k$};
+  \draw[->] (0,0) -- (0,2.8) node[above] {$\ln k$};
+  \foreach \k in {2,4,...,12} \node[below,font=\scriptsize] at (\k,0) {$\k$};
+  \foreach \v in {1,2} \node[left,font=\scriptsize] at (0,\v) {$\v$};
+  \draw[dashed,gray] (0,1) -- (12.5,1);
+  \draw[domain=1:12.4,samples=60,smooth] plot (\x,{ln(\x)});
+  \foreach \k/\v in {3/1.0986, 4/1.3863, 5/1.6094, 6/1.7918, 7/1.9459, 8/2.0794, 9/2.1972, 10/2.3026, 11/2.3979, 12/2.4849} {\fill[blue!70!black] (\k,\v) circle (1.7pt);}
+%@ g-ln1 | all(abs(float(log(i))-v)<5e-5 for i,v in [(3,1.0986),(4,1.3863),(5,1.6094),(6,1.7918),(7,1.9459),(8,2.0794),(9,2.1972),(10,2.3026),(11,2.3979),(12,2.4849)]) and log(E) == 1 | 11/2.3979, 12/2.4849} {\fill[blue!70!black] (\k,\v) circle (1.7pt);}
+  \fill[red!70!black] (2,0.6931) circle (2.4pt);
+%@ g-ln2 | abs(float(log(2))-0.6931)<5e-5 and log(2) < 1 and simplify(expand_log(log(4)-2*log(2),force=True)) == 0 | \fill[red!70!black] (2,0.6931) circle (2.4pt);
+  \fill[red!70!black] (2.7183,1) circle (2.4pt);
+%@ g-ln3 | abs(float(E)-2.7183)<5e-5 and log(E) == 1 | \fill[red!70!black] (2.7183,1) circle (2.4pt);
+  \node[below right,font=\scriptsize,text=red!70!black] at (1.9,0.62) {$\ln2<1$};
+  \node[above left,font=\scriptsize,text=red!70!black] at (2.9,1.1) {$k=e$};
+  \node[above,font=\scriptsize] at (9,1) {level $1$: $\ln k>1$ for $k\ge3$};
+\end{tikzpicture}
+\end{center}
+
+\medskip\emph{Why this test, and why not the others.} \emph{Divergence Test:} for $k\ge3$, $0<a_k<\frac1{k^2}\to0$ (Step 2), so $a_k\to0$: no verdict. \emph{Ratio Test:}
+\begin{align*}
+\frac{a_{k+1}}{a_k}&=\frac{k^2}{(k+1)^2}\cdot\frac{\ln k}{\ln(k+1)} &&\text{(divide = multiply by the reciprocal)}\\
+&\to1\cdot1=1 &&\text{(}\tfrac{k^2}{(k+1)^2}\to1\text{; }\tfrac{\ln k}{\ln(k+1)}\to1\text{ by the logarithm limit above)}
+\end{align*}
+so $r=1$ (and the Root Test gives $1$, Theorem~\ref{10.7-thm:ratroot}): inconclusive. \emph{Integral Test:} $f(x)=\frac1{x^2\ln x}$ satisfies the hypotheses, but with $x=e^u$ the integral becomes $\int\frac{e^{-u}}u\,du$, the exponential integral, which is not an elementary function (a fact quoted from outside the course); so the improper integral cannot be evaluated by elementary methods, and the test is not practical. \emph{Limit Comparison} with $\frac1{k^2}$ would give $k^2a_k=\frac1{\ln k}\to0$, which proves convergence too, since $\sum\frac1{k^2}$ converges, but the direct inequality is shorter.
+%@ ex-three2 | limit(k**2*log(k)/((k+1)**2*log(k+1)),k,oo) == 1 and limit(1/log(k),k,oo) == 0 and limit(k**2/(k+1)**2,k,oo) == 1 | but the direct inequality is shorter.
+
+\medskip\emph{Conclusion and check.} The series converges, and it converges absolutely since its terms are positive. The lesson: the logarithm in the denominator only helps convergence, so a comparison with the $p$-series without the logarithm is enough here. \emph{Check (rate, sign, bound).} The terms are positive (sign) and smaller than $\frac1{k^2}$ from $k=3$ (bound); the tail after $n\ge3$ terms is below $\sum_{k>n}\frac1{k^2}<\frac1n$ (Theorem~\ref{10.4-thm:estimate}), a rate like $\frac1n$. For $n=10$ the tail is below $0.1$; the true tail is $\approx0.0303$ (floats).
+%@ ex-three3 | abs(sum(1.0/(j**2*float(log(j))) for j in range(11,3001))-0.0303)<1e-3 and Q(1,10) == Q(10,100) | the true tail is $\approx0.0303$ (floats).
 \end{exmp}
 
 % ---------------------------------------------------------------------
@@ -288,30 +631,68 @@ The Alternating Series Test (Theorem~\ref{10.6-thm:ast}) needs three things: alt
 Let $a_k=\dfrac1{\sqrt k+(-1)^k}$ for $k\ge2$. Then $a_k>0$ and $a_k\to0$, the series $\sum_{k=2}^\infty(-1)^ka_k$ alternates in sign, and yet $\sum_{k=2}^\infty\dfrac{(-1)^k}{\sqrt k+(-1)^k}$ diverges. The sequence $\{a_k\}$ is not monotone.
 \end{thm}
 \begin{proof}
-\emph{Positive, tending to $0$.} For $k\ge2$, $\sqrt k\ge\sqrt2>1$, so $\sqrt k+(-1)^k\ge\sqrt k-1>0$ and $a_k>0$. Since $\sqrt k-1\to\infty$, $0<a_k\le\frac1{\sqrt k-1}\to0$.
+\emph{Hypotheses.} $a_k=\frac1{\sqrt k+(-1)^k}$ for integers $k\ge2$.
 
-\emph{Not monotone.} $a_2=\frac1{\sqrt2+1}\approx0.414$ and $a_3=\frac1{\sqrt3-1}\approx1.366$, so $a_3>a_2$. (The same happens at every step from an even index to the next odd index.)
-%@ astmono-d | abs(float(1/(sqrt(2)+1))-0.414)<1e-3 and abs(float(1/(sqrt(3)-1))-1.366)<1e-3 and 1/(sqrt(3)-1) > 1/(sqrt(2)+1) | $a_3=\frac1{\sqrt3-1}\approx1.366$, so $a_3>a_2$
+\medskip\emph{Step 1: positive, tending to $0$.} For $k\ge2$, $\sqrt k\ge\sqrt2>1$, so
+\begin{align*}
+\sqrt k+(-1)^k&\ge\sqrt k-1>0 &&\text{(}(-1)^k\ge-1\text{)}
+\end{align*}
+and $a_k>0$. Since $\sqrt k-1\to\infty$, $0<a_k\le\frac1{\sqrt k-1}\to0$, so $a_k\to0$ (squeeze).
 
-\emph{Divergence.} Multiply the numerator and the denominator by $\sqrt k-(-1)^k$. Since
+\medskip\emph{Step 2: not monotone.} For $j\ge1$ compare $a_{2j}=\frac1{\sqrt{2j}+1}$ and $a_{2j+1}=\frac1{\sqrt{2j+1}-1}$. We have $\left(\sqrt{2j}+1\right)^2=2j+2\sqrt{2j}+1>2j+1$, so $\sqrt{2j}+1>\sqrt{2j+1}>\sqrt{2j+1}-1>0$, and taking reciprocals reverses the inequality:
+\begin{align*}
+a_{2j}=\frac1{\sqrt{2j}+1}<\frac1{\sqrt{2j+1}-1}=a_{2j+1} &&\text{(larger denominator, smaller fraction)}
+\end{align*}
+So $a_{2j}<a_{2j+1}$ at every step from an even index to the next odd index. For $j=1$: $a_2=\frac1{\sqrt2+1}\approx0.414$ and $a_3=\frac1{\sqrt3-1}\approx1.366$.
+%@ astmono-d | abs(float(1/(sqrt(2)+1))-0.414)<1e-3 and abs(float(1/(sqrt(3)-1))-1.366)<1e-3 and all(1/(sqrt(2*j)+1) < 1/(sqrt(2*j+1)-1) and (sqrt(2*j)+1)**2 > 2*j+1 for j in range(1,100)) and simplify(1/(sqrt(2)+1)-sqrt(2)+1) == 0 | $a_3=\frac1{\sqrt3-1}\approx1.366$.
+
+\medskip\emph{Step 3: rewrite the terms.} Multiply the numerator and the denominator by $\sqrt k-(-1)^k$. Since
+\begin{align*}
+\left(\sqrt k+(-1)^k\right)\left(\sqrt k-(-1)^k\right)&=k-\left((-1)^k\right)^2 &&\text{(difference of squares)}\\
+&=k-1 &&\text{(}\left((-1)^k\right)^2=1\text{)}
+\end{align*}
+and $(-1)^k\cdot(-1)^k=1$, we get
 \[
-\left(\sqrt k+(-1)^k\right)\left(\sqrt k-(-1)^k\right)=k-1\qquad\text{and}\qquad\left((-1)^k\right)^2=1,
+\frac{(-1)^k}{\sqrt k+(-1)^k}=\frac{(-1)^k\left(\sqrt k-(-1)^k\right)}{k-1}=\underbrace{\frac{(-1)^k\sqrt k}{k-1}}_{u_k}-\underbrace{\frac1{k-1}}_{v_k}\qquad(k\ge2).
 \]
-we get
-\[
-\frac{(-1)^k}{\sqrt k+(-1)^k}=\frac{(-1)^k\sqrt k-1}{k-1}=\underbrace{\frac{(-1)^k\sqrt k}{k-1}}_{u_k}-\underbrace{\frac1{k-1}}_{v_k}\qquad(k\ge2).
-\]
-%@ astmono-a | all(abs(float((-1)**j/(sqrt(j)+(-1)**j)-((-1)**j*sqrt(j)/(j-1)-Q(1,j-1))))<1e-12 for j in range(2,60)) and sqrt(2) > 1 | \frac{(-1)^k\sqrt k-1}{k-1}=\underbrace{\frac{(-1)^k\sqrt k}{k-1}}_{u_k}-\underbrace{\frac1{k-1}}_{v_k}\qquad(k\ge2).
-The series $\sum v_k=\sum_{k\ge2}\frac1{k-1}$ is the harmonic series, which diverges. The series $\sum u_k$ alternates with $c_k=\frac{\sqrt k}{k-1}$, and $c_k=\frac1{\sqrt k}\cdot\frac k{k-1}\to0\cdot1=0$. Moreover $f(x)=\frac{\sqrt x}{x-1}$ has
-\[
-f'(x)=\frac{\frac{x-1}{2\sqrt x}-\sqrt x}{(x-1)^2}=-\frac{x+1}{2\sqrt x\,(x-1)^2}<0\qquad(x>1),
-\]
-%@ astmono-b | limit(sqrt(k)/(k-1),k,oo) == 0 and simplify(diff(sqrt(x)/(x-1),x)+(x+1)/(2*sqrt(x)*(x-1)**2)) == 0 | f'(x)=\frac{\frac{x-1}{2\sqrt x}-\sqrt x}{(x-1)^2}=-\frac{x+1}{2\sqrt x\,(x-1)^2}<0\qquad(x>1),
-so $\{c_k\}$ is decreasing, and $\sum u_k$ converges by the Alternating Series Test. Now $\sum u_k$ converges and $\sum v_k$ diverges, so $\sum(u_k-v_k)$ diverges (Theorem~\ref{10.3-thm:props}(2) and (4)).
+%@ astmono-a | all(abs(float((-1)**j/(sqrt(j)+(-1)**j)-((-1)**j*sqrt(j)/(j-1)-Q(1,j-1))))<1e-12 for j in range(2,60)) and sqrt(2) > 1 and Q(1,2-1) == 1 | \underbrace{\frac{(-1)^k\sqrt k}{k-1}}_{u_k}-\underbrace{\frac1{k-1}}_{v_k}\qquad(k\ge2).
+\medskip\emph{Step 4: $\sum v_k$ diverges.} With $j=k-1$, $\sum_{k\ge2}v_k=\sum_{j\ge1}\frac1j$ is the harmonic series, which diverges (Theorem~\ref{10.4-thm:harm}).
+
+\medskip\emph{Step 5: $\sum u_k$ converges.} The series alternates with $c_k=\frac{\sqrt k}{k-1}$, and $c_k=\frac1{\sqrt k}\cdot\frac k{k-1}\to0\cdot1=0$. Moreover $f(x)=\frac{\sqrt x}{x-1}$ has, by the quotient rule,
+\begin{align*}
+f'(x)&=\frac{\frac{x-1}{2\sqrt x}-\sqrt x}{(x-1)^2} &&\text{(quotient rule)}\\
+&=-\frac{x+1}{2\sqrt x\,(x-1)^2} &&\text{(}\tfrac{x-1}{2\sqrt x}-\sqrt x=\tfrac{x-1-2x}{2\sqrt x}\text{)}\\
+&<0\quad(x>1) &&\text{(numerator and denominator positive)}
+\end{align*}
+%@ astmono-b | limit(sqrt(k)/(k-1),k,oo) == 0 and simplify(diff(sqrt(x)/(x-1),x)+(x+1)/(2*sqrt(x)*(x-1)**2)) == 0 | &=-\frac{x+1}{2\sqrt x\,(x-1)^2} &&\text{(}\tfrac{x-1}{2\sqrt x}-\sqrt x=\tfrac{x-1-2x}{2\sqrt x}\text{)}
+so $\{c_k\}$ is decreasing for $k\ge2$. With $j=k-1$ we have $(-1)^k=(-1)^{j+1}$, so $\sum_{k\ge2}u_k=\sum_{j\ge1}(-1)^{j+1}c_{j+1}$ and $\{c_{j+1}\}$ is nonincreasing with limit $0$: the series converges by the Alternating Series Test (Theorem~\ref{10.6-thm:ast}).
+
+\medskip\emph{Step 6: conclusion.} $\sum u_k$ converges and $\sum(-v_k)$ diverges (Theorem~\ref{10.3-thm:props}(2) with $c=-1$), so $\sum(u_k-v_k)$ diverges (Theorem~\ref{10.3-thm:props}(4)). That is the series $\sum\frac{(-1)^k}{\sqrt k+(-1)^k}$.
+%@ astmono-e | all(sqrt(j+1)/j < sqrt(j)/(j-1) for j in range(2,100)) and harmonic(2**6) >= 1+Q(6,2) and Q(1,2)*2 == 1 | That is the series $\sum\frac{(-1)^k}{\sqrt k+(-1)^k}$.
 \end{proof}
 
-The divergence is slow: the partial sums behave like $-\ln n$ (the second series is the harmonic series, with a minus sign), and $s_{10000}\approx-8.87$.
-%@ astmono-c | abs(sum((-1)**j/(float(j)**0.5+(-1)**j) for j in range(2,10001))+8.8676)<1e-3 and abs(float(log(10000))-9.2103)<1e-3 | $s_{10000}\approx-8.87$
+The divergence is slow, and it is of the size of $-\ln n$. Write $s_n=U_n-H_{n-1}$, where $U_n=\sum_{k=2}^nu_k$ and $H_{n-1}=\sum_{k=2}^nv_k=\sum_{j=1}^{n-1}\frac1j$ is the harmonic partial sum. By Step 5, $\{U_n\}$ converges, so it is bounded: $\abs{U_n}\le M$ for some $M$. By the Integral Test bounds (Theorem~\ref{10.4-thm:inttest}(c) with $f(x)=\frac1x$ and $N=1$), for $n\ge3$,
+\begin{align*}
+\ln n<H_{n-1}<1+\ln(n-1)<1+\ln n &&\text{(lower bound; upper bound; }\ln\text{ increasing)}
+\end{align*}
+so $0<H_{n-1}-\ln n<1$ and $\abs{s_n+\ln n}=\abs{U_n-(H_{n-1}-\ln n)}<M+1$: the partial sums differ from $-\ln n$ by a bounded amount. Numerically $s_{10000}\approx-8.87$, while $-\ln10000\approx-9.21$; the difference $0.34$ is $U_n-(H_{n-1}-\ln n)\approx0.92-0.58$.
+%@ astmono-c | abs(sum((-1)**j/(j**0.5+(-1)**j) for j in range(2,10001))+8.8676)<1e-3 and abs(float(log(10000))-9.2103)<1e-3 and abs(sum((-1)**j*j**0.5/(j-1) for j in range(2,10001))-0.92)<1e-2 and abs(sum(1.0/j for j in range(1,10000))-float(log(10000))-0.58)<1e-2 and harmonic(2) == Q(3,2) | the difference $0.34$ is $U_n-(H_{n-1}-\ln n)\approx0.92-0.58$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.33cm,y=1.1cm]
+  \draw[->] (0,0) -- (42,0) node[right] {$n$};
+  \draw[->] (0,-3.6) -- (0,0.9) node[above] {$s_n$};
+  \foreach \k in {10,20,30,40} \node[above,font=\scriptsize] at (\k,0) {$\k$};
+  \foreach \v in {1,2,3} \node[left,font=\scriptsize] at (0,-\v) {$-\v$};
+  \draw[red!70!black,dashed,domain=2:40,samples=50,smooth] plot (\x,{-ln(\x)});
+  \foreach \k/\v in {2/0.4142, 3/-0.9518, 4/-0.6185, 5/-1.4275, 6/-1.1376, 7/-1.7452, 8/-1.484, 9/-1.984, 10/-1.7438, 11/-2.1754, 12/-1.9514, 13/-2.3352, 14/-2.1243, 15/-2.4724, 16/-2.2724, 17/-2.5926, 18/-2.4018, 19/-2.6996, 20/-2.5168, 21/-2.7959, 22/-2.6202, 23/-2.8837, 24/-2.7141, 25/-2.9641, 26/-2.8002, 27/-3.0385, 28/-2.8795, 29/-3.1076, 30/-2.9532, 31/-3.1721, 32/-3.0219, 33/-3.2327, 34/-3.0863, 35/-3.2897, 36/-3.1468, 37/-3.3436, 38/-3.204, 39/-3.3947, 40/-3.2581} {\fill[blue!70!black] (\k,\v) circle (1.7pt);}
+%@ g-ps1 | all(abs(float(sum((-1)**j/(j**0.5+(-1)**j) for j in range(2,i+1)))-v)<5e-5 for i,v in [(2,0.4142),(3,-0.9518),(4,-0.6185),(5,-1.4275),(6,-1.1376),(7,-1.7452),(8,-1.484),(9,-1.984),(10,-1.7438),(11,-2.1754),(12,-1.9514),(13,-2.3352),(14,-2.1243),(15,-2.4724),(16,-2.2724),(17,-2.5926),(18,-2.4018),(19,-2.6996),(20,-2.5168),(21,-2.7959),(22,-2.6202),(23,-2.8837),(24,-2.7141),(25,-2.9641),(26,-2.8002),(27,-3.0385),(28,-2.8795),(29,-3.1076),(30,-2.9532),(31,-3.1721),(32,-3.0219),(33,-3.2327),(34,-3.0863),(35,-3.2897),(36,-3.1468),(37,-3.3436),(38,-3.204),(39,-3.3947),(40,-3.2581)]) and simplify(1/(sqrt(2)+1)-sqrt(2)+1) == 0 | 39/-3.3947, 40/-3.2581} {\fill[blue!70!black] (\k,\v) circle (1.7pt);}
+  \node[right,font=\scriptsize,text=red!70!black] at (22,-1.3) {dashed: $-\ln n$};
+  \node[right,font=\scriptsize,text=blue!70!black] at (22,-0.8) {dots: partial sums $s_n$};
+\end{tikzpicture}
+\end{center}
+
+The partial sums (blue) zigzag, because the series alternates, but their trend is downward without bound, parallel to the dashed curve $-\ln n$. Compare this with a series that passes the test.
 
 \begin{think}{Where is monotonicity used?}{monouse}
 In the proof of the Alternating Series Test (Theorem~\ref{10.6-thm:ast}) the hypothesis $a_1\ge a_2\ge\cdots$ is used in two places. Find them, and say which step of the proof breaks for $a_k=\frac1{\sqrt k+(-1)^k}$.
@@ -320,15 +701,72 @@ In the proof of the Alternating Series Test (Theorem~\ref{10.6-thm:ast}) the hyp
 \begin{exmp}{Absolute or conditional?}{condlog}
 Classify $\displaystyle\sum_{k=3}^\infty(-1)^k\frac{\ln k}k$.
 
-\textbf{Solution.} \emph{Absolute values first.} $\frac{\ln k}k\ge\frac1k$ for $k\ge3$ (because $\ln k>1$), and $\sum\frac1k$ diverges, so $\sum\abs{a_k}$ diverges by the Comparison Test (this is Theorem~\ref{thm:logs}(a) with $p=1$). The series is not absolutely convergent. \emph{The series itself.} The terms alternate, $\frac{\ln k}k\to0$ (Theorem~\ref{10.2-thm:growth}(a)), and $f(x)=\frac{\ln x}x$ has $f'(x)=\frac{1-\ln x}{x^2}<0$ for $x>e$, so the terms decrease from $k=3$ on (the test only needs this eventually). The Alternating Series Test shows that the series converges. It converges conditionally.
-%@ ex-cond | all(log(j)/j > Q(1,j) and log(j+1)/(j+1) < log(j)/j for j in range(3,80)) and simplify(diff(log(x)/x,x)-(1-log(x))/x**2) == 0 and limit(log(k)/k,k,oo) == 0 | so the terms decrease from $k=3$ on
+\textbf{Solution.} \medskip\emph{Step 1: absolute values.} Here $\abs{a_k}=\frac{\ln k}k$. For $k\ge3$, $\ln k>1$, so
+\begin{align*}
+\frac{\ln k}k>\frac1k>0\qquad(k\ge3) &&\text{(}\ln k>1\text{, divide by }k\text{)}
+\end{align*}
+and $\sum\frac1k$ diverges (Theorem~\ref{10.4-thm:harm}), so $\sum\abs{a_k}$ diverges by the Comparison Test (this is Theorem~\ref{thm:logs}(a) with $p=1$). The series is not absolutely convergent.
+
+\medskip\emph{Step 2: the Alternating Series Test, hypothesis by hypothesis.} Let $b_k=\frac{\ln k}k$ for $k\ge3$. \emph{Signs:} the terms are $(-1)^kb_k$ with $b_k>0$, so they alternate. \emph{Limit:} $b_k\to0$ (Theorem~\ref{10.2-thm:growth}(a) with $p=q=1$). \emph{Monotone:} $f(x)=\frac{\ln x}x$ has
+\begin{align*}
+f'(x)&=\frac{\frac1x\cdot x-\ln x\cdot1}{x^2} &&\text{(quotient rule)}\\
+&=\frac{1-\ln x}{x^2} &&\text{(simplify)}\\
+&<0\quad(x>e) &&\text{(}\ln x>1\text{)}
+\end{align*}
+so $b_k$ is decreasing for $k\ge3$, since $3>e$.
+%@ ex-cond | all(log(j)/j > Q(1,j) and log(j+1)/(j+1) < log(j)/j for j in range(3,80)) and simplify(diff(log(x)/x,x)-(1-log(x))/x**2) == 0 and limit(log(k)/k,k,oo) == 0 | &=\frac{1-\ln x}{x^2} &&\text{(simplify)}
+\medskip\emph{Step 3: fit the theorem as stated.} Theorem~\ref{10.6-thm:ast} is written for $\sum_{j\ge1}(-1)^{j+1}c_j$ with $c_1\ge c_2\ge\cdots$. Put $j=k-2$, so $k=j+2$ and $c_j=b_{j+2}=\frac{\ln(j+2)}{j+2}$, which is nonincreasing with limit $0$ (Step 2). Since $(-1)^k=(-1)^{j+2}=(-1)^j=-(-1)^{j+1}$,
+\begin{align*}
+\sum_{k=3}^\infty(-1)^k\frac{\ln k}k&=-\sum_{j=1}^\infty(-1)^{j+1}c_j &&\text{(reindex; }(-1)^k=-(-1)^{j+1}\text{)}
+\end{align*}
+and the series on the right converges by the Alternating Series Test, so the left side converges (Theorem~\ref{10.3-thm:props}(1)). The series converges, but not absolutely: it converges \emph{conditionally}.
+
+\medskip\emph{Why this order, and why not the others.} \emph{Divergence Test:} $\frac{\ln k}k\to0$, no verdict. \emph{Ratio Test:} $\frac{\ln(k+1)/(k+1)}{\ln k/k}=\frac k{k+1}\cdot\frac{\ln(k+1)}{\ln k}\to1\cdot1=1$ (logarithm limit above): inconclusive, and the Ratio Test could in any case only prove absolute convergence. \emph{Integral Test} on $\sum\abs{a_k}$: $\int_3^b\frac{\ln x}x\,dx=\frac{(\ln b)^2-(\ln3)^2}2\to\infty$, which agrees with Step 1 but needs no more than the comparison. The Alternating Series Test is the only one that can show convergence of the series itself.
+
+\medskip\emph{Conclusion and check.} The series converges conditionally. \emph{Check (rate, sign, bound).} The terms alternate in sign and decrease in size (Step 2), so by Theorem~\ref{10.6-thm:ast} the sum lies between any two consecutive partial sums: $s_{2001}<S<s_{2000}$ (the terms start with a negative one, so the partial sums that end on a negative term lie below $S$). The numbers are $s_{2001}\approx-0.18860$ and $s_{2000}\approx-0.18480$, so $-0.1887<S<-0.1848$ (bounds rounded outward; the gap is the omitted term $\frac{\ln2001}{2001}\approx0.0038$) and $S\approx-0.187$. The figure shows the zigzag.
+%@ ex-cond2 | float(sum((-1)**j*float(log(j))/j for j in range(3,2002))) > -0.1887 and float(sum((-1)**j*float(log(j))/j for j in range(3,2001))) < -0.1848 and abs(float(log(2001)/2001)-0.0038)<5e-5 and integrate(log(x)/x,(x,3,oo)) == oo and integrate(log(x)/x,x) == log(x)**2/2 | $S\approx-0.187$. The figure shows the zigzag.
+
+\begin{center}
+\begin{tikzpicture}[x=0.4cm,y=8cm]
+  \draw[->] (0,0.05) -- (31.5,0.05) node[right] {$n$};
+  \draw[->] (0,-0.42) -- (0,0.12) node[above] {$s_n$};
+  \foreach \k in {5,10,15,20,25,30} \node[above,font=\scriptsize] at (\k,0.05) {$\k$};
+  \foreach \v in {-0.1,-0.2,-0.3,-0.4} \node[left,font=\scriptsize] at (0,\v) {$\v$};
+  \draw[dashed,gray] (0,-0.1867) -- (31,-0.1867);
+%@ g-ps3 | float(sum((-1)**j*float(log(j))/j for j in range(3,2002))) < -0.1867 and float(sum((-1)**j*float(log(j))/j for j in range(3,2001))) > -0.1867 and Q(-1867,10000)*10000 == -1867 | \draw[dashed,gray] (0,-0.1867) -- (31,-0.1867);
+  \foreach \k/\v in {3/-0.3662, 4/-0.0196, 5/-0.3415, 6/-0.0429, 7/-0.3209, 8/-0.0609, 9/-0.3051, 10/-0.0748, 11/-0.2928, 12/-0.0857, 13/-0.283, 14/-0.0945, 15/-0.2751, 16/-0.1018, 17/-0.2685, 18/-0.1079, 19/-0.2628, 20/-0.1131, 21/-0.258, 22/-0.1175, 23/-0.2539, 24/-0.1214, 25/-0.2502, 26/-0.1249, 27/-0.247, 28/-0.1279, 29/-0.2441, 30/-0.1307} {\fill[blue!70!black] (\k,\v) circle (1.7pt);}
+%@ g-ps2 | all(abs(float(sum((-1)**j*float(log(j))/j for j in range(3,i+1)))-v)<5e-5 for i,v in [(3,-0.3662),(4,-0.0196),(5,-0.3415),(6,-0.0429),(7,-0.3209),(8,-0.0609),(9,-0.3051),(10,-0.0748),(11,-0.2928),(12,-0.0857),(13,-0.283),(14,-0.0945),(15,-0.2751),(16,-0.1018),(17,-0.2685),(18,-0.1079),(19,-0.2628),(20,-0.1131),(21,-0.258),(22,-0.1175),(23,-0.2539),(24,-0.1214),(25,-0.2502),(26,-0.1249),(27,-0.247),(28,-0.1279),(29,-0.2441),(30,-0.1307)]) and simplify(diff(log(x)/x,x)-(1-log(x))/x**2) == 0 | 29/-0.2441, 30/-0.1307} {\fill[blue!70!black] (\k,\v) circle (1.7pt);}
+  \node[right,font=\scriptsize] at (21,-0.34) {dashed: the sum $S\approx-0.187$};
+\end{tikzpicture}
+\end{center}
 \end{exmp}
 
 \begin{exmp}{Two wrong tests}{wrongtwo}
 Each argument below is wrong. Find the error and give the right conclusion. (a)~``For $\sum\frac{k^2+3}{k^3+k+1}$ the ratio of successive terms tends to $1$, so the Ratio Test shows that the series diverges.'' (b)~``The terms of $\sum_{k\ge2}\frac{(-1)^k}{\sqrt k+(-1)^k}$ alternate in sign and tend to $0$, so the series converges by the Alternating Series Test.''
 
-\textbf{Solution.} (a) $r=1$ is inconclusive, and by Theorem~\ref{thm:rational} it will always be $1$ here. The correct tool for a rational term is the Limit Comparison Test with the harmonic series: $k\,a_k=\frac{k^3+3k}{k^3+k+1}\to1$, so the series \emph{diverges}, but because of the comparison, not because $r=1$. (b) The Alternating Series Test needs $a_k=\frac1{\sqrt k+(-1)^k}$ to be nonincreasing, and it is not ($a_3>a_2$). By Theorem~\ref{thm:astmono} this series diverges.
-%@ ex-wrong | limit((k**2+3)*(k**3+k+1)**(-1)*k,k,oo) == 1 and limit(((k+1)**2+3)*(k**3+k+1)/(((k+1)**3+(k+1)+1)*(k**2+3)),k,oo) == 1 | $k\,a_k=\frac{k^3+3k}{k^3+k+1}\to1$
+\textbf{Solution.} \medskip\emph{(a) Step 1: the claim about the ratio is right.} For the rational term $a_k=\frac{k^2+3}{k^3+k+1}$, dividing top and bottom by the highest powers,
+\begin{align*}
+\frac{a_{k+1}}{a_k}&=\frac{(k+1)^2+3}{(k+1)^3+(k+1)+1}\cdot\frac{k^3+k+1}{k^2+3} &&\text{(divide = multiply by the reciprocal)}\\
+&=\frac{\left(1+\frac1k\right)^2+\frac3{k^2}}{\left(1+\frac1k\right)^3+\frac1{k^2}\left(1+\frac1k\right)+\frac1{k^3}}\cdot\frac{1+\frac1{k^2}+\frac1{k^3}}{1+\frac3{k^2}} &&\text{(divide by }k^2,k^3,k^3,k^2\text{)}\\
+&\to\frac{1+0}{1+0+0}\cdot\frac{1+0+0}{1+0}=1 &&\text{(limit laws)}
+\end{align*}
+%@ ex-wrong1 | all(abs(float(Q((j+1)**2+3,(j+1)**3+(j+1)+1)*Q(j**3+j+1,j**2+3)-((1+Q(1,j))**2+Q(3,j**2))/((1+Q(1,j))**3+Q(1,j**2)*(1+Q(1,j))+Q(1,j**3))*(1+Q(1,j**2)+Q(1,j**3))/(1+Q(3,j**2))))<1e-12 for j in range(1,20)) and limit(((k+1)**2+3)*(k**3+k+1)/(((k+1)**3+(k+1)+1)*(k**2+3)),k,oo) == 1 | \to\frac{1+0}{1+0+0}\cdot\frac{1+0+0}{1+0}=1 &&\text{(limit laws)}
+\medskip\emph{(a) Step 2: the error, and the right tool.} The error is the conclusion. $r=1$ is inconclusive, and by Theorem~\ref{thm:rational} it will always be $1$ for rational terms. The correct tool is the Limit Comparison Test with the harmonic series, since the leading terms are $\frac{k^2}{k^3}=\frac1k$:
+\begin{align*}
+k\,a_k&=\frac{k^3+3k}{k^3+k+1} &&\text{(multiply out)}\\
+&=\frac{1+3k^{-2}}{1+k^{-2}+k^{-3}}\to\frac{1+0}{1+0+0}=1 &&\text{(divide by }k^3\text{; limit laws)}
+\end{align*}
+%@ ex-wrong | all(abs(float(Q(j**3+3*j,j**3+j+1)-(1+Q(3,j**2))/(1+Q(1,j**2)+Q(1,j**3))))<1e-12 for j in range(1,20)) and limit((k**2+3)*(k**3+k+1)**(-1)*k,k,oo) == 1 | &=\frac{1+3k^{-2}}{1+k^{-2}+k^{-3}}\to\frac{1+0}{1+0+0}=1 &&\text{(divide by }k^3\text{; limit laws)}
+Since $0<L=1<\infty$ and $\sum\frac1k$ diverges, the series \emph{diverges}, but because of the comparison, not because $r=1$.
+
+\medskip\emph{(b) The error.} The Alternating Series Test needs $a_k=\frac1{\sqrt k+(-1)^k}$ to be nonincreasing, and it is not: $a_3\approx1.366>a_2\approx0.414$ (Step 2 of the proof of Theorem~\ref{thm:astmono}). \emph{The right conclusion.} By Theorem~\ref{thm:astmono} this series diverges.
+
+\medskip\emph{(b) Why the other tests do not rescue it.} \emph{Divergence Test:} $a_k\to0$ (Theorem~\ref{thm:astmono}, Step~1), no verdict. \emph{Ratio Test:} divide numerator and denominator of $\frac{a_{k+1}}{a_k}=\frac{\sqrt k+(-1)^k}{\sqrt{k+1}+(-1)^{k+1}}$ by $\sqrt k$. Since $\abs{(-1)^k}=1$,
+\begin{align*}
+\frac{1-\frac1{\sqrt k}}{\sqrt{1+\frac1k}+\frac1{\sqrt k}}\le\frac{a_{k+1}}{a_k}\le\frac{1+\frac1{\sqrt k}}{\sqrt{1+\frac1k}-\frac1{\sqrt k}} &&\text{(replace each }(-1)^j\text{ by }\mp1\text{)}
+\end{align*}
+and both bounds tend to $\frac{1-0}{1+0}=\frac{1+0}1=1$, so $r=1$ by the squeeze theorem: inconclusive. \emph{Absolute convergence:} $\abs{a_k}=\frac1{\sqrt k+(-1)^k}\ge\frac1{\sqrt k+1}$ and $\frac{\sqrt k}{\sqrt k+1}\to1$, so $\sum\frac1{\sqrt k+1}$ diverges by Limit Comparison with $\sum\frac1{\sqrt k}$ ($p=\frac12$), and then so does $\sum\abs{a_k}$ (Comparison Test). The series is not absolutely convergent. The split of Theorem~\ref{thm:astmono} is what decides it.
+%@ ex-wrong2 | abs(float(1/(sqrt(3)-1))-1.366)<1e-3 and abs(float(1/(sqrt(2)+1))-0.414)<1e-3 and limit((1-1/sqrt(k))/(sqrt(1+1/k)+1/sqrt(k)),k,oo) == 1 and limit((1+1/sqrt(k))/(sqrt(1+1/k)-1/sqrt(k)),k,oo) == 1 and all(1/(sqrt(j)+(-1)**j) >= 1/(sqrt(j)+1) for j in range(2,100)) and limit(sqrt(k)/(sqrt(k)+1),k,oo) == 1 | The split of Theorem~\ref{thm:astmono} is what decides it.
 \end{exmp}
 
 \begin{kc}{Classify}{classkc}
@@ -342,7 +780,7 @@ A \emph{power series} is a series $\sum c_kx^k$ whose terms contain a variable. 
 % =====================================================================
 \subsection*{Example bank}
 
-\textbf{What's in this bank.} Twenty further worked examples, grouped by problem type and ordered from easiest to hardest within each group. Every solution says why that test was chosen.
+\textbf{What's in this bank.} Twenty further worked examples, grouped by problem type and ordered from easiest to hardest within each group. Every solution says why that test was chosen, and shows, with a limit or an inequality, why the other tests fail or are inconclusive.
 \begin{enumerate}[nosep]
   \item \emph{Divergence, special series and the Integral Test} (Examples~\ref{ex:b1}--\ref{ex:b3}).
   \item \emph{Comparison and Limit Comparison} (Examples~\ref{ex:b4}--\ref{ex:b6}): a bounded numerator, exponentials, roots.
@@ -358,26 +796,64 @@ A \emph{power series} is a series $\sum c_kx^k$ whose terms contain a variable. 
 \begin{exmp}{A difference of square roots}{b1}
 Does $\displaystyle\sum_{k=1}^\infty\left(\sqrt{k^2+k}-k\right)$ converge?
 
-\textbf{Solution.} The term has the form ``large minus large'', so the sign of the difference is not obvious and the Divergence Test is the first thing to try. Multiply by the conjugate: $\sqrt{k^2+k}-k=\dfrac{k}{\sqrt{k^2+k}+k}=\dfrac1{\sqrt{1+1/k}+1}\to\dfrac12$. The limit is not $0$, so the series diverges. (The terms are positive and tend to $\frac12$: the partial sums grow like $\frac n2$.)
-%@ b1 | all(abs(float(sqrt(j**2+j)-j-1/(sqrt(1+Q(1,j))+1)))<1e-12 for j in range(1,40)) and limit(sqrt(k**2+k)-k,k,oo) == Q(1,2) | \dfrac1{\sqrt{1+1/k}+1}\to\dfrac12
+\textbf{Solution.} \medskip\emph{Step 1: why the Divergence Test first.} The term has the form ``large minus large'', so the sign and size of the difference are not obvious. Compute $\lim a_k$ first.
+
+\medskip\emph{Step 2: rationalise.} Multiply and divide by the conjugate $\sqrt{k^2+k}+k>0$:
+\begin{align*}
+\sqrt{k^2+k}-k&=\frac{\left(k^2+k\right)-k^2}{\sqrt{k^2+k}+k} &&\text{(difference of squares)}\\
+&=\frac k{\sqrt{k^2+k}+k} &&\text{(simplify the numerator)}\\
+&=\frac1{\sqrt{1+\frac1k}+1} &&\text{(divide top and bottom by }k>0\text{)}\\
+&\to\frac1{\sqrt{1+0}+1}=\frac12 &&\text{(continuity of }\sqrt{\ }\text{)}
+\end{align*}
+%@ b1 | all(abs(float(sqrt(j**2+j)-j-1/(sqrt(1+Q(1,j))+1)))<1e-12 for j in range(1,40)) and limit(sqrt(k**2+k)-k,k,oo) == Q(1,2) | &\to\frac1{\sqrt{1+0}+1}=\frac12 &&\text{(continuity of }\sqrt{\ }\text{)}
+\medskip\emph{Step 3: conclusion.} The limit is $\frac12\ne0$, so the series diverges (Divergence Test). \emph{Check.} The terms increase to $\frac12$ (the denominator $\sqrt{1+\frac1k}+1$ decreases), so every term is at least $a_1=\sqrt2-1\approx0.414$ and the partial sums satisfy $s_n\ge0.414\,n$; indeed $s_{100}\approx49.4\ge41.4$.
+%@ b1b | all(sqrt(j**2+j)-j >= sqrt(2)-1 for j in range(1,200)) and abs(sum((j*j+j)**0.5-j for j in range(1,101))-49.4243)<1e-3 and abs(float(sqrt(2)-1)-0.4142)<5e-5 and 100*(sqrt(2)-1) < 41.43 and Q(1,2)*2 == 1 | and the partial sums satisfy $s_n\ge0.414\,n$; indeed $s_{100}\approx49.4\ge41.4$.
+\medskip\emph{Why not the others.} \emph{Ratio Test:} $\frac{a_{k+1}}{a_k}=\frac{\sqrt{1+\frac1k}+1}{\sqrt{1+\frac1{k+1}}+1}\to\frac22=1$: inconclusive. \emph{Root Test:} $\frac13<a_k<1$ for $k\ge2$ gives $a_k^{1/k}\to1$ (squeeze: $\left(\frac13\right)^{1/k}\to1$), so $r=1$: inconclusive. \emph{Integral and Comparison Tests:} they could confirm divergence, but they need more work than the single limit above.
+%@ b1c | limit((sqrt(1+1/k)+1)/(sqrt(1+1/(k+1))+1),k,oo) == 1 and limit((Q(1,3))**(1/k),k,oo) == 1 and all(Q(1,3) < sqrt(j**2+j)-j and sqrt(j**2+j)-j < 1 for j in range(2,100)) and limit(1/(sqrt(1+1/k)+1),k,oo) == Q(1,2) | they need more work than the single limit above.
 \end{exmp}
 
 \begin{exmp}{A perfect square under a root}{b2}
 Does $\displaystyle\sum_{k=4}^\infty\frac1{\sqrt{k^2-6k+9}}$ converge?
 
-\textbf{Solution.} Before choosing a test, look at the expression: $k^2-6k+9=(k-3)^2$, so for $k\ge4$ the term is $\frac1{k-3}$ (the root of a square is the absolute value, and $k-3>0$). With $j=k-3$ the series is $\sum_{j=1}^\infty\frac1j$, the harmonic series, which diverges.
-%@ b2 | all(harmonic(2**m) >= 1+Q(m,2) for m in range(0,10)) and all(sqrt(j**2-6*j+9) == j-3 for j in range(4,40)) | the series is $\sum_{j=1}^\infty\frac1j$, the harmonic series, which diverges
+\textbf{Solution.} \medskip\emph{Step 1: look at the expression before choosing a test.} Since $k^2-6k+9=(k-3)^2$,
+\begin{align*}
+\sqrt{k^2-6k+9}&=\sqrt{(k-3)^2} &&\text{(perfect square)}\\
+&=\abs{k-3}=k-3 &&\text{(}\sqrt{u^2}=\abs u\text{; }k-3>0\text{ for }k\ge4\text{)}
+\end{align*}
+so the term is $\frac1{k-3}$.
+%@ b2a | all(sqrt(j**2-6*j+9) == j-3 for j in range(4,40)) and 4-3 == 1 | so the term is $\frac1{k-3}$.
+\medskip\emph{Step 2: shift the index.} With $j=k-3$ (so $k=4$ gives $j=1$) the series is $\sum_{j=1}^\infty\frac1j$, the harmonic series, which diverges (Theorem~\ref{10.4-thm:harm}). The root of a square is the absolute value, not $k-3$ for \emph{every} $k$; the restriction $k\ge4$ is what makes $k-3$ correct.
+%@ b2 | all(harmonic(2**m) >= 1+Q(m,2) for m in range(0,10)) and harmonic(2**9) >= 1+Q(9,2) and Q(1,2)*2 == 1 | the series is $\sum_{j=1}^\infty\frac1j$, the harmonic series, which diverges
+\medskip\emph{Why not the others.} \emph{Divergence Test:} $\frac1{k-3}\to0$, no verdict. \emph{Ratio Test:} $\frac{a_{k+1}}{a_k}=\frac{k-3}{k-2}=\frac{1-3/k}{1-2/k}\to1$ (divide by $k$): inconclusive (Theorem~\ref{thm:rational}). \emph{Limit Comparison} with $\frac1k$ gives $k\,a_k=\frac k{k-3}\to1$ and also proves divergence, but recognising the harmonic series is shorter. \emph{Integral Test:} $\int_4^b\frac{dx}{x-3}=\ln(b-3)\to\infty$ also works; again longer.
+%@ b2c | limit((1-3/k)/(1-2/k),k,oo) == 1 and limit(k/(k-3),k,oo) == 1 and limit(log(x-3),x,oo) == oo and log(4-3) == 0 | again longer.
+\medskip\emph{Conclusion and check.} The series diverges. The partial sums are $s_n=H_{n-3}$, for instance $s_{100}=H_{97}\approx5.157$, and $H_{2^m}\ge1+\frac m2$ is unbounded.
+%@ b2d | sum(Q(1,j-3) for j in range(4,101)) == harmonic(97) and abs(float(harmonic(97))-5.157)<1e-3 and harmonic(2**4) >= 1+Q(4,2) and harmonic(2) == Q(3,2) | for instance $s_{100}=H_{97}\approx5.157$, and $H_{2^m}\ge1+\frac m2$ is unbounded.
 \end{exmp}
 
 \begin{exmp}{An Integral Test that is immediate}{b3}
 Does $\displaystyle\sum_{k=1}^\infty\frac{k}{(k^2+4)^{3/2}}$ converge?
 
-\textbf{Solution.} The numerator is half the derivative of $k^2+4$, so the antiderivative is immediate and the Integral Test is natural. (The Limit Comparison Test with $\sum\frac1{k^2}$ would work too.) Let $f(x)=x(x^2+4)^{-3/2}$. Then $f'(x)=\dfrac{4-2x^2}{(x^2+4)^{5/2}}<0$ for $x>\sqrt2$, so $f$ is positive and decreasing on $[2,\infty)$, and
+\textbf{Solution.} \medskip\emph{Step 1: why the Integral Test.} The numerator $k$ is half the derivative of $k^2+4$, so the antiderivative is immediate (substitution $u=x^2+4$). Let $f(x)=x(x^2+4)^{-3/2}$, continuous and positive for $x>0$.
+
+\medskip\emph{Step 2: $f$ is eventually decreasing.} By the product and chain rules,
+\begin{align*}
+f'(x)&=(x^2+4)^{-3/2}+x\cdot\left(-\tfrac32\right)(x^2+4)^{-5/2}\cdot2x &&\text{(product rule, chain rule)}\\
+&=\frac{(x^2+4)-3x^2}{(x^2+4)^{5/2}} &&\text{(common denominator)}\\
+&=\frac{4-2x^2}{(x^2+4)^{5/2}}<0\quad(x>\sqrt2) &&\text{(}4-2x^2<0\text{ iff }x^2>2\text{)}
+\end{align*}
+so $f$ is decreasing on $[2,\infty)$ (as $2>\sqrt2$), and we apply the Integral Test from $N=2$.
+%@ b3a | simplify(diff(x*(x**2+4)**Q(-3,2),x)-(4-2*x**2)*(x**2+4)**Q(-5,2)) == 0 and Q(4,1)-2*2**2 < 0 and 4-2*Q(3,2)**2 < 0 and 4-2*Q(1,1)**2 == 2 | &=\frac{4-2x^2}{(x^2+4)^{5/2}}<0\quad(x>\sqrt2) &&\text{(}4-2x^2<0\text{ iff }x^2>2\text{)}
+\medskip\emph{Step 3: the integral.} With $u=x^2+4$, $du=2x\,dx$,
 \[
-\int_2^\infty\frac{x\,dx}{(x^2+4)^{3/2}}=\left[-\frac1{\sqrt{x^2+4}}\right]_2^\infty=\frac1{\sqrt8}=\frac{\sqrt2}4\approx0.354 .
+\int_2^b\frac{x\,dx}{(x^2+4)^{3/2}}=\left[-\frac1{\sqrt{x^2+4}}\right]_2^b=\frac1{\sqrt8}-\frac1{\sqrt{b^2+4}}\to\frac1{\sqrt8}=\frac{\sqrt2}4\approx0.354 .
 \]
-%@ b3a | simplify(diff(x*(x**2+4)**Q(-3,2),x)-(4-2*x**2)*(x**2+4)**Q(-5,2)) == 0 and abs(float(sqrt(2)/4)-0.354)<1e-3 and integrate(x*(x**2+4)**Q(-3,2),(x,2,oo)) == sqrt(2)/4 | \frac1{\sqrt8}=\frac{\sqrt2}4\approx0.354
-The integral is finite, so the series converges (the first term $k=1$ does not affect convergence). The value $0.354$ is not the sum.
+%@ b3b | abs(float(sqrt(2)/4)-0.3536)<5e-5 and integrate(x*(x**2+4)**Q(-3,2),(x,2,oo)) == sqrt(2)/4 | \to\frac1{\sqrt8}=\frac{\sqrt2}4\approx0.354 .
+\medskip\emph{Step 4: conclusion.} The integral is finite, so the series converges (Theorem~\ref{10.4-thm:inttest}(a); the term $k=1$ does not affect convergence). The value $0.354$ is not the sum.
+
+\medskip\emph{Why not the others.} \emph{Divergence Test:} $a_k=\frac k{(k^2+4)^{3/2}}<\frac k{k^3}=\frac1{k^2}\to0$, no verdict. \emph{Ratio Test:} $\frac{a_{k+1}}{a_k}=\frac{k+1}k\left(\frac{k^2+4}{(k+1)^2+4}\right)^{3/2}=\left(1+\frac1k\right)\left(\frac{1+4/k^2}{(1+1/k)^2+4/k^2}\right)^{3/2}\to1\cdot1=1$: inconclusive. \emph{Limit Comparison} with $\frac1{k^2}$: $k^2a_k=\frac{k^3}{(k^2+4)^{3/2}}=\left(1+\frac4{k^2}\right)^{-3/2}\to1$, so it also works (the Integral Test gives a bracket for the sum, the comparison does not).
+%@ b3c | limit((1+1/k)*((1+4/k**2)/((1+1/k)**2+4/k**2))**Q(3,2),k,oo) == 1 and all(abs(float(Q(j**3,1)/(j**2+4)**Q(3,2)-(1+Q(4,j**2))**Q(-3,2)))<1e-12 for j in range(1,20)) and limit(k**3/(k**2+4)**Q(3,2),k,oo) == 1 | so it also works (the Integral Test gives a bracket for the sum, the comparison does not).
+\medskip\emph{Check (rate, sign, bound).} The terms are positive (sign) and decreasing from $k=2$ (rate: $a_k\sim\frac1{k^2}$). Theorem~\ref{10.4-thm:inttest}(b) from $N=2$ gives $I<\sum_{k\ge2}a_k<a_2+I$. Adding $a_1=5^{-3/2}\approx0.08944$ and using $a_2=\frac2{8^{3/2}}\approx0.08839$ we get $\frac{\sqrt2}4+a_1<S<\frac{\sqrt2}4+a_1+a_2$, that is $0.442<S<0.532$ (bounds rounded outward). The numerical value is $S\approx0.489$.
+%@ b3d | abs(sum(j/(j*j+4.0)**1.5 for j in range(1,100001))+1.0/100000.5-0.48910)<3e-5 and float(Q(1,5)**Q(3,2)+sqrt(2)/4) > 0.442 and float(Q(1,5)**Q(3,2)+2/Integer(8)**Q(3,2)+sqrt(2)/4) < 0.532 and abs(float(Q(1,5)**Q(3,2))-0.08944)<5e-6 and Q(2,8)*4 == 1 | The numerical value is $S\approx0.489$.
 \end{exmp}
 
 \subsection*{Group 2: Comparison and Limit Comparison}
@@ -385,26 +861,63 @@ The integral is finite, so the series converges (the first term $k=1$ does not a
 \begin{exmp}{A bounded numerator}{b4}
 Does $\displaystyle\sum_{k=1}^\infty\frac{2+\sin k}{k^2+k}$ converge?
 
-\textbf{Solution.} The signs are all positive (the numerator is between $1$ and $3$), so $\sin k$ does not make the series alternating, and a Ratio Test would be hopeless because $\sin(k+1)/\sin k$ misbehaves. Bound the bounded factor: $1\le2+\sin k\le3$ gives $0<\frac{2+\sin k}{k^2+k}\le\frac3{k^2+k}<\frac3{k^2}$. The series $\sum\frac3{k^2}$ converges, so the series converges by the Comparison Test.
-%@ b4 | all(0 < (2+sin(j))/(j**2+j) and (2+sin(j))/(j**2+j) < Q(3,j**2) for j in range(1,120)) and summation(3/k**2,(k,1,oo)) == pi**2/2 | $0<\frac{2+\sin k}{k^2+k}\le\frac3{k^2+k}<\frac3{k^2}$
+\textbf{Solution.} \medskip\emph{Step 1: look at the signs.} Since $-1\le\sin k\le1$, the numerator satisfies $1\le2+\sin k\le3$, so every term is positive. The factor $\sin k$ does \emph{not} make the series alternating, and it has no monotone pattern, so we bound it.
+
+\medskip\emph{Step 2: the bound.} For $k\ge1$,
+\begin{align*}
+0<\frac{2+\sin k}{k^2+k}&\le\frac3{k^2+k} &&\text{(numerator}\le3\text{)}\\
+&<\frac3{k^2} &&\text{(larger denominator }k^2+k>k^2\text{)}
+\end{align*}
+and $\sum\frac3{k^2}$ converges (Theorem~\ref{10.3-thm:props}(1) and the $p$-series with $p=2$). By the Comparison Test (Theorem~\ref{10.5-thm:comp}(1)) the series converges, and it converges absolutely because its terms are positive.
+%@ b4 | all(0 < (2+sin(j))/(j**2+j) and (2+sin(j))/(j**2+j) < Q(3,j**2) for j in range(1,120)) and summation(3/k**2,(k,1,oo)) == pi**2/2 | it converges absolutely because its terms are positive.
+\medskip\emph{Why not the others.} \emph{Divergence Test:} $0<a_k<\frac3{k^2}\to0$ (squeeze), no verdict. \emph{Alternating Series Test:} there is no sign pattern to use. \emph{Root Test:} $a_k^{1/k}=(2+\sin k)^{1/k}\left(\frac1{k^2+k}\right)^{1/k}$; since $1\le2+\sin k\le3$ we get $1\le(2+\sin k)^{1/k}\le3^{1/k}\to1$ (squeeze), and $\left(\frac1{k^2+k}\right)^{1/k}\to1$ (Theorem~\ref{thm:rational}), so $r=1$: inconclusive. \emph{Ratio Test:} $\frac{a_{k+1}}{a_k}=g_k\cdot h_k$ with $g_k=\frac{2+\sin(k+1)}{2+\sin k}$ and $h_k=\frac{k^2+k}{(k+1)^2+k+1}\to1$, and $g_k$ has no limit. Suppose $g_k\to\rho$. Because $1\le2+\sin k\le3$ for all $k$, $\rho=1$: if $\rho>1$, then $g_k\ge\theta=\frac{1+\rho}2>1$ for $k\ge K$ and $2+\sin k\ge\theta^{k-K}(2+\sin K)\to\infty$, contradicting $2+\sin k\le3$; if $\rho<1$ the same argument gives $2+\sin k\to0$, contradicting $2+\sin k\ge1$. Then $\sin(k+1)-\sin k=(g_k-1)(2+\sin k)\to0$, and $\sin(k+1)-\sin k=2\sin\frac12\cos\left(k+\frac12\right)$, so $\cos\left(k+\frac12\right)\to0$ and $\cos\left(k+\frac32\right)\to0$. But $\cos\left(k+\frac32\right)=\cos\left(k+\frac12\right)\cos1-\sin\left(k+\frac12\right)\sin1$, so $\sin\left(k+\frac12\right)\to0$ as well, contradicting $\sin^2+\cos^2=1$. So the Ratio Test does not apply, and the old remark that ``$\sin(k+1)/\sin k$ misbehaves'' is replaced by the correct quotient $g_k$.
+%@ b4b | all(abs(float(sin(j+1)-sin(j)-2*sin(Q(1,2))*cos(j+Q(1,2))))<1e-12 and abs(float(cos(j+Q(3,2))-(cos(j+Q(1,2))*cos(1)-sin(j+Q(1,2))*sin(1))))<1e-12 for j in range(1,30)) and limit(3**(1/k),k,oo) == 1 and limit((k**2+k)/((k+1)**2+k+1),k,oo) == 1 and simplify(expand_trig(sin(2*Q(1,2)))-2*sin(Q(1,2))*cos(Q(1,2))) == 0 | So the Ratio Test does not apply, and the old remark that ``$\sin(k+1)/\sin k$ misbehaves'' is replaced by the correct quotient $g_k$.
+\medskip\emph{Conclusion and check.} The series converges absolutely. \emph{Check (sign, bound).} The terms are positive, $\sum\frac1{k^2+k}=1$ (telescoping, Theorem~\ref{10.3-thm:tele}) and $\sum\frac3{k^2+k}=3$, so $1<S<3$ (strict, since $1<2+\sin1<3$). The sharper majorant $\frac3{k^2+k}$ gives the bound $3$, while $\frac3{k^2}$ would give $\frac{\pi^2}2\approx4.94$. The numerical value is $S\approx2.527$.
+%@ b4c | abs(sum((2+float(sin(j)))/(j*j+j) for j in range(1,1001))-2.5272)<3e-3 and summation(1/(k**2+k),(k,1,oo)) == 1 and 1 < 2+sin(1) and 2+sin(1) < 3 and abs(float(pi**2/2)-4.935)<1e-3 and summation(3/(k**2+k),(k,1,oo)) == 3 | The numerical value is $S\approx2.527$.
 \end{exmp}
 
 \begin{exmp}{Exponentials with a small correction}{b5}
 Does $\displaystyle\sum_{k=1}^\infty\frac{3^k+k}{5^k-2}$ converge?
 
-\textbf{Solution.} The dominant terms are $\frac{3^k}{5^k}=\left(\frac35\right)^k$, a convergent geometric series, so use the Limit Comparison Test with $b_k=\left(\frac35\right)^k$:
-\[
-\frac{a_k}{b_k}=\frac{\left(3^k+k\right)5^k}{3^k\left(5^k-2\right)}=\frac{1+k\,3^{-k}}{1-2\cdot5^{-k}}\to\frac{1+0}{1-0}=1,
-\]
-because $k\,3^{-k}\to0$ (Theorem~\ref{10.2-thm:growth}(b)). Since $0<L=1<\infty$ and $\sum b_k$ converges, the series converges. (The Ratio Test also works and gives $r=\frac35$.)
-%@ b5 | all(Q((3**j+j)*5**j,3**j*(5**j-2)) == (1+Q(j,3**j))/(1-Q(2,5**j)) for j in range(1,20)) and limit((1+k/3**k)/(1-2/5**k),k,oo) == 1 | \to\frac{1+0}{1-0}=1,
+\textbf{Solution.} \medskip\emph{Step 1: choose the comparison series.} The dominant terms are $\frac{3^k}{5^k}=\left(\frac35\right)^k$, a convergent geometric series ($\abs r=\frac35<1$). All terms are positive ($5^k-2\ge3$), so use the Limit Comparison Test with $b_k=\left(\frac35\right)^k$.
+
+\medskip\emph{Step 2: the limit of the quotient.}
+\begin{align*}
+\frac{a_k}{b_k}&=\frac{\left(3^k+k\right)5^k}{3^k\left(5^k-2\right)} &&\text{(divide by }b_k=3^k/5^k\text{)}\\
+&=\frac{1+k\,3^{-k}}{1-2\cdot5^{-k}} &&\text{(divide top and bottom by }3^k\text{ and }5^k\text{)}\\
+&\to\frac{1+0}{1-0}=1 &&\text{(}k\,3^{-k}\to0\text{, }5^{-k}\to0\text{)}
+\end{align*}
+Here $k\,3^{-k}\to0$ by Theorem~\ref{10.2-thm:growth}(b).
+%@ b5 | all(Q((3**j+j)*5**j,3**j*(5**j-2)) == (1+Q(j,3**j))/(1-Q(2,5**j)) for j in range(1,20)) and limit((1+k/3**k)/(1-2/5**k),k,oo) == 1 | &\to\frac{1+0}{1-0}=1 &&\text{(}k\,3^{-k}\to0\text{, }5^{-k}\to0\text{)}
+\medskip\emph{Step 3: conclusion.} Since $0<L=1<\infty$ and $\sum b_k$ converges, the series converges (Limit Comparison Test); it converges absolutely, as its terms are positive. \emph{Check.} The quotients $\frac{a_k}{b_k}$ for $k=1,\dots,5$ are $2.222,\ 1.329,\ 1.129,\ 1.053,\ 1.021$ (to three decimals), decreasing to $1$.
+%@ b5b | [round(float((1+Q(j,3**j))/(1-Q(2,5**j))),3) for j in range(1,6)] == [2.222,1.329,1.129,1.053,1.021] and Q(20,9) == (1+Q(1,3))/(1-Q(2,5)) | decreasing to $1$.
+\medskip\emph{Why this test, and why not the others.} \emph{Ratio Test:} it also works. With $a_k=\frac{3^k+k}{5^k-2}$,
+\begin{align*}
+\frac{a_{k+1}}{a_k}&=\frac{3^{k+1}+k+1}{5^{k+1}-2}\cdot\frac{5^k-2}{3^k+k} &&\text{(divide = multiply by the reciprocal)}\\
+&=\frac{3+\frac{k+1}{3^k}}{5-\frac2{5^k}}\cdot\frac{1-\frac2{5^k}}{1+\frac k{3^k}} &&\text{(divide by }3^k\text{ and }5^k\text{ in each factor)}\\
+&\to\frac35\cdot\frac11=\frac35 &&\text{(limit laws)}
+\end{align*}
+so $r=\frac35<1$; but the algebra is longer than the Limit Comparison Test, which only compares the dominant terms. \emph{Root Test:} $a_k^{1/k}=\frac35\cdot\frac{(1+k3^{-k})^{1/k}}{(1-2\cdot5^{-k})^{1/k}}\to\frac35$ would need the extra facts that both brackets tend to $1$ (Theorem~\ref{10.7-thm:ratroot} supplies this from the ratio). \emph{Divergence Test:} $a_k=\frac{a_k}{b_k}\cdot b_k\to1\cdot0=0$ (Step 2), no verdict. \emph{Integral Test:} no antiderivative of $\frac{3^x+x}{5^x-2}$ is in sight with the methods of this course.
+%@ b5c | limit((3+(k+1)/3**k)/(5-2/5**k)*(1-2/5**k)/(1+k/3**k),k,oo) == Q(3,5) | is in sight with the methods of this course.
 \end{exmp}
 
 \begin{exmp}{A cube root, and a divergent comparison}{b6}
 Does $\displaystyle\sum_{k=1}^\infty\frac{\sqrt[3]{k^2+1}}{k+2}$ converge?
 
-\textbf{Solution.} For large $k$ the term is about $\frac{k^{2/3}}k=\frac1{k^{1/3}}$, a divergent $p$-series ($p=\frac13\le1$). Let $b_k=\frac1{k^{1/3}}$. Then $\frac{a_k}{b_k}=\dfrac{(k^2+1)^{1/3}\,k^{1/3}}{k+2}=\dfrac{(k^3+k)^{1/3}}{k+2}=\dfrac{\left(1+k^{-2}\right)^{1/3}}{1+2/k}\to1$. With $0<L=1<\infty$ and $\sum b_k$ divergent, the series diverges by the Limit Comparison Test. (Check the Divergence Test first: $a_k\to0$, so it decides nothing.)
-%@ b6 | all(abs(float((j**2+1)**Q(1,3)*j**Q(1,3)-(j**3+j)**Q(1,3)))<1e-9 for j in range(1,30)) and limit((k**3+k)**Q(1,3)/(k+2),k,oo) == 1 | \dfrac{(k^3+k)^{1/3}}{k+2}=\dfrac{\left(1+k^{-2}\right)^{1/3}}{1+2/k}\to1
+\textbf{Solution.} \medskip\emph{Step 1: choose the comparison series.} For large $k$ the term is about $\frac{k^{2/3}}k=\frac1{k^{1/3}}$, a divergent $p$-series ($p=\frac13\le1$). Let $b_k=\frac1{k^{1/3}}$. The terms are positive.
+
+\medskip\emph{Step 2: the limit of the quotient.}
+\begin{align*}
+\frac{a_k}{b_k}&=\frac{(k^2+1)^{1/3}\,k^{1/3}}{k+2} &&\text{(divide = multiply by the reciprocal)}\\
+&=\frac{(k^3+k)^{1/3}}{k+2} &&\text{(}(k^2+1)^{1/3}k^{1/3}=(k^3+k)^{1/3}\text{)}\\
+&=\frac{k\left(1+k^{-2}\right)^{1/3}}{k\left(1+\frac2k\right)} &&\text{(factor }k^3\text{ out of the root, }k\text{ out of the sum)}\\
+&=\frac{\left(1+k^{-2}\right)^{1/3}}{1+\frac2k}\to\frac{1}{1}=1 &&\text{(continuity of }u\mapsto u^{1/3}\text{)}
+\end{align*}
+%@ b6 | all(abs(float((j**2+1)**Q(1,3)*j**Q(1,3)-(j**3+j)**Q(1,3)))<1e-9 for j in range(1,30)) and limit((k**3+k)**Q(1,3)/(k+2),k,oo) == 1 | =\frac{\left(1+k^{-2}\right)^{1/3}}{1+\frac2k}\to\frac{1}{1}=1 &&\text{(continuity of }u\mapsto u^{1/3}\text{)}
+\medskip\emph{Step 3: conclusion.} With $0<L=1<\infty$ and $\sum b_k$ divergent, the series diverges by the Limit Comparison Test. \emph{Check (a direct inequality).} For $k\ge1$, $(k^2+1)^{1/3}\ge k^{2/3}$ and $k+2\le3k$, so $a_k\ge\frac{k^{2/3}}{3k}=\frac1{3k^{1/3}}$ and the Comparison Test with the divergent series $\sum\frac1{3k^{1/3}}$ gives the same conclusion. Numerically $s_{1000}\approx145.0\ge\frac13\sum_{k\le1000}k^{-1/3}\approx49.69$ (floats).
+%@ b6b | all(Q(1,3)*j**Q(-1,3) <= (j**2+1)**Q(1,3)/(j+2) for j in range(1,100)) and abs(sum((j*j+1.0)**(1/3)/(j+2) for j in range(1,1001))-144.99)<1e-2 and abs(sum(j**(-1/3)/3 for j in range(1,1001))-49.69)<1e-2 and Q(1,3)*3 == 1 | $s_{1000}\approx145.0\ge\frac13\sum_{k\le1000}k^{-1/3}\approx49.69$ (floats).
+\medskip\emph{Why this test, and why not the others.} \emph{Divergence Test:} $a_k\le\frac{(k^2+1)^{1/3}}{k}\to0$ (it behaves like $k^{-1/3}$), so no verdict. \emph{Ratio Test:} $\frac{a_{k+1}}{a_k}=\left(\frac{(k+1)^2+1}{k^2+1}\right)^{1/3}\cdot\frac{k+2}{k+3}\to1\cdot1=1$ (divide by $k^2$ and by $k$): inconclusive (and the Root Test gives $1$ too). \emph{Integral Test:} it works in principle, but monotonicity of $\frac{(x^2+1)^{1/3}}{x+2}$ needs a derivative computation that Limit Comparison avoids. The Limit Comparison Test needs only the leading behaviour.
+%@ b6c | limit((((k+1)**2+1)/(k**2+1))**Q(1,3)*(k+2)/(k+3),k,oo) == 1 and limit((k**2+1)**Q(1,3)/k,k,oo) == 0 | The Limit Comparison Test needs only the leading behaviour.
 \end{exmp}
 
 \subsection*{Group 3: Ratio and Root Tests}
@@ -412,26 +925,53 @@ Does $\displaystyle\sum_{k=1}^\infty\frac{\sqrt[3]{k^2+1}}{k+2}$ converge?
 \begin{exmp}{A polynomial against two factorials}{b7}
 Does $\displaystyle\sum_{k=1}^\infty\frac{k^3\,(k+1)!}{(2k)!}$ converge?
 
-\textbf{Solution.} Factorials with different arguments: use the Ratio Test. With $(k+2)!=(k+2)(k+1)!$ and $(2k+2)!=(2k+2)(2k+1)(2k)!$,
+\textbf{Solution.} \medskip\emph{Step 1: why the Ratio Test.} Factorials with different arguments: the ratio makes them cancel. The terms $a_k=\frac{k^3(k+1)!}{(2k)!}$ are positive. With $(k+2)!=(k+2)(k+1)!$ and $(2k+2)!=(2k+2)(2k+1)(2k)!$,
+\begin{align*}
+\frac{a_{k+1}}{a_k}&=\frac{(k+1)^3}{k^3}\cdot\frac{(k+2)!}{(k+1)!}\cdot\frac{(2k)!}{(2k+2)!} &&\text{(regroup the three kinds of factor)}\\
+&=\left(1+\frac1k\right)^3\cdot(k+2)\cdot\frac1{(2k+2)(2k+1)} &&\text{(the factorial rules above)}\\
+&=\left(1+\frac1k\right)^3\frac{k+2}{(2k+2)(2k+1)} &&\text{(combine)}
+\end{align*}
+\medskip\emph{Step 2: the limit.} Dividing top and bottom of $\frac{k+2}{(2k+2)(2k+1)}$ by $k^2$ gives $\frac{k^{-1}+2k^{-2}}{(2+2k^{-1})(2+k^{-1})}\to\frac04=0$, so by the product law
 \[
-\frac{a_{k+1}}{a_k}=\frac{(k+1)^3}{k^3}\cdot\frac{(k+2)!}{(k+1)!}\cdot\frac{(2k)!}{(2k+2)!}=\left(1+\frac1k\right)^3\frac{k+2}{(2k+2)(2k+1)}\to1\cdot0=0 .
+r=\lim_{k\to\infty}\left(1+\frac1k\right)^3\frac{k+2}{(2k+2)(2k+1)}=1\cdot0=0 .
 \]
-%@ b7 | all(Q((j+1)**3*factorial(j+2),factorial(2*j+2))/Q(j**3*factorial(j+1),factorial(2*j)) == Q((j+1)**3*(j+2),j**3*(2*j+2)*(2*j+1)) for j in range(1,20)) and limit((1+1/k)**3*(k+2)/((2*k+2)*(2*k+1)),k,oo) == 0 | \left(1+\frac1k\right)^3\frac{k+2}{(2k+2)(2k+1)}\to1\cdot0=0
-So $r=0<1$ and the series converges absolutely. The factorial of $2k$ dominates everything else.
+%@ b7 | all(Q((j+1)**3*factorial(j+2),factorial(2*j+2))/Q(j**3*factorial(j+1),factorial(2*j)) == Q((j+1)**3*(j+2),j**3*(2*j+2)*(2*j+1)) for j in range(1,20)) and limit((1+1/k)**3*(k+2)/((2*k+2)*(2*k+1)),k,oo) == 0 | r=\lim_{k\to\infty}\left(1+\frac1k\right)^3\frac{k+2}{(2k+2)(2k+1)}=1\cdot0=0 .
+\medskip\emph{Step 3: conclusion.} Since $r=0<1$ the series converges absolutely (Ratio Test, Case~1). The factorial of $2k$ dominates everything else. \emph{Check (rate, sign).} The terms are positive; the ratios are $q_1=2$, $q_2=0.45$, $q_3\approx0.21$ and decrease to $0$ (rate), matching the terms $1,\ 2,\ 0.9,\ 0.190,\ 0.0248$; the terms grow once and then collapse. The sum is about $4.118$.
+%@ b7b | [Q(j**3*factorial(j+1),factorial(2*j)) for j in range(1,4)] == [1,2,Q(9,10)] and [Q((j+1)**3*(j+2),j**3*(2*j+2)*(2*j+1)) for j in range(1,3)] == [2,Q(9,20)] and abs(float(sum(Q(j**3*factorial(j+1),factorial(2*j)) for j in range(1,40)))-4.118)<1e-3 and Q(64,27)*Q(5,56) == Q(40,189) | The sum is about $4.118$.
+\medskip\emph{Why this test, and why not the others.} \emph{Root Test:} $a_k^{1/k}$ contains $\left((2k)!\right)^{1/k}$, which has no simple form. \emph{Integral Test:} $(2k)!$ is not an elementary function of $k$. \emph{Divergence Test:} the limit $\lim a_k$ is not visible from the formula (it is $0$, which the Ratio Test proves), and a limit $0$ would decide nothing. \emph{Comparison:} no simple larger series is available. The ratio cancels the factorials, so it is the only test that needs no new idea.
 \end{exmp}
 
 \begin{exmp}{An exponent of $k^2$}{b8}
 Does $\displaystyle\sum_{k=2}^\infty\left(1-\frac1k\right)^{k^2}$ converge?
 
-\textbf{Solution.} The whole expression is raised to a power that grows with $k$: use the Root Test. $a_k^{1/k}=\left(1-\frac1k\right)^k\to e^{-1}\approx0.368<1$ (the limit $\left(1+\frac ak\right)^k\to e^a$ with $a=-1$). The series converges absolutely. (The Ratio Test would involve $\left(1-\frac1{k+1}\right)^{(k+1)^2}$ against $\left(1-\frac1k\right)^{k^2}$: possible, but much messier.)
-%@ b8 | abs(float(exp(-1))-0.368)<1e-3 and all(((1-Q(1,j))**(j*j))**Q(1,j) == (1-Q(1,j))**j for j in range(2,12)) and limit((1-1/k)**k,k,oo) == exp(-1) | \left(1-\frac1k\right)^k\to e^{-1}\approx0.368<1
+\textbf{Solution.} \medskip\emph{Step 1: why the Root Test.} The whole expression is raised to a power that grows with $k$. The terms $a_k=\left(1-\frac1k\right)^{k^2}$ are positive for $k\ge2$, and the $k$th root removes one factor $k$ from the exponent:
+\begin{align*}
+a_k^{1/k}&=\left(\left(1-\frac1k\right)^{k^2}\right)^{1/k} &&\text{(definition)}\\
+&=\left(1-\frac1k\right)^{k^2/k} &&\text{(}(u^m)^{1/k}=u^{m/k}\text{)}\\
+&=\left(1-\frac1k\right)^k\to e^{-1} &&\text{(Calculus I: }\left(1+\tfrac ak\right)^k\to e^a\text{, }a=-1\text{)}
+\end{align*}
+%@ b8 | abs(float(exp(-1))-0.368)<1e-3 and all(((1-Q(1,j))**(j*j))**Q(1,j) == (1-Q(1,j))**j for j in range(2,12)) and limit((1-1/k)**k,k,oo) == exp(-1) | \left(1-\frac1k\right)^k\to e^{-1} &&\text{(Calculus I: }\left(1+\tfrac ak\right)^k\to e^a\text{, }a=-1\text{)}
+\medskip\emph{Step 2: conclusion.} $r=e^{-1}\approx0.368<1$ (rounded up), so the series converges absolutely (Root Test, Case~1). \emph{Check (rate, sign, bound).} The terms are positive (sign). The root $\left(1-\frac1k\right)^k$ is below $e^{-1}$ for every $k$, because $\ln\left(1-\frac1k\right)<-\frac1k$; so $a_k<e^{-k}$ (rate) and the tail satisfies $\sum_{k>n}a_k<\sum_{k>n}e^{-k}=\frac{e^{-n}}{e-1}$ (bound, geometric series). For $n=5$: $s_5=\sum_{k=2}^5a_k\approx0.1023$ (rounded down) and the tail is below $0.0040$ (rounded up), so $0.1023<S<0.1063$; the numerical value is $S\approx0.1046$.
+%@ b8b | all(log(1-Q(1,j)) < -Q(1,j) for j in range(2,50)) and float(sum((1-Q(1,j))**(j*j) for j in range(2,6))) > 0.1023 and float(exp(-5)/(exp(1)-1)) < 0.0040 and float(sum((1-Q(1,j))**(j*j) for j in range(2,6))+exp(-5)/(exp(1)-1)) < 0.1063 and abs(sum((1-1.0/j)**(j*j) for j in range(2,200))-0.1046)<1e-3 and simplify(exp(-6)/(1-exp(-1))-exp(-5)/(exp(1)-1)) == 0 | the numerical value is $S\approx0.1046$.
+\medskip\emph{Why this test, and why not the others.} \emph{Ratio Test:} the ratio $\frac{(1-\frac1{k+1})^{(k+1)^2}}{(1-\frac1k)^{k^2}}$ needs both exponents $(k+1)^2$ and $k^2$ handled, which is possible but messy. \emph{Divergence Test:} $a_k<e^{-k}\to0$, no verdict. \emph{Integral Test:} $f(x)=\left(1-\frac1x\right)^{x^2}$ has no elementary antiderivative. A direct comparison with $e^{-k}$ works (see the check), but the Root Test finds the geometric rate for itself.
 \end{exmp}
 
 \begin{exmp}{Logarithms inside a $k$th power}{b9}
 Does $\displaystyle\sum_{k=2}^\infty\left(\frac{\ln k}{\sqrt k}\right)^k$ converge?
 
-\textbf{Solution.} A $k$th power again: use the Root Test. $a_k^{1/k}=\dfrac{\ln k}{\sqrt k}\to0<1$ by Theorem~\ref{10.2-thm:growth}(a) (with $p=\frac12$, $q=1$). The series converges absolutely. In fact $\frac{\ln x}{\sqrt x}$ has derivative $\frac{2-\ln x}{2x^{3/2}}$, so its largest value is $\frac2e\approx0.736$ at $x=e^2$, and every root $a_k^{1/k}$ is below $0.74$: the terms are dominated by a geometric series from the very start.
-%@ b9 | all(log(j)/sqrt(j) < 1 for j in range(2,300)) and abs(float(2/E)-0.736)<1e-3 and limit(log(k)/sqrt(k),k,oo) == 0 and simplify(diff(log(x)/sqrt(x),x)-(2-log(x))/(2*x**Q(3,2))) == 0 | so its largest value is $\frac2e\approx0.736$ at $x=e^2$
+\textbf{Solution.} \medskip\emph{Step 1: why the Root Test.} A $k$th power again. The terms are positive for $k\ge2$, and
+\begin{align*}
+a_k^{1/k}&=\left(\left(\frac{\ln k}{\sqrt k}\right)^k\right)^{1/k} &&\text{(definition)}\\
+&=\frac{\ln k}{\sqrt k}\to0 &&\text{(growth rates, }p=\tfrac12\text{, }q=1\text{)}
+\end{align*}
+\medskip\emph{Step 2: conclusion.} The limit is Theorem~\ref{10.2-thm:growth}(a). $r=0<1$, so the series converges absolutely (Root Test, Case~1). \emph{Check (rate, sign, bound).} The function $g(x)=\frac{\ln x}{\sqrt x}$ has
+\begin{align*}
+g'(x)&=\frac1x\cdot x^{-1/2}-\frac12\ln x\cdot x^{-3/2} &&\text{(product rule)}\\
+&=\frac{2-\ln x}{2x^{3/2}} &&\text{(common denominator)}
+\end{align*}
+so its largest value is $g(e^2)=\frac2e\approx0.736$ (rounded up). Every root $a_k^{1/k}=g(k)$ is therefore below $0.736$ (rate), the terms are positive (sign), and $a_k<0.736^k$ is dominated by a geometric series from the very start: $S<\sum_{k\ge2}0.736^k=\frac{0.736^2}{1-0.736}<2.06$ (bound, rounded up). The numerical value is $S\approx1.455$.
+%@ b9 | all(log(j)/sqrt(j) < 1 for j in range(2,300)) and abs(float(2/E)-0.736)<1e-3 and float(2/E) < 0.736 and limit(log(k)/sqrt(k),k,oo) == 0 and float(Q(736,1000)**2/(1-Q(736,1000))) < 2.06 and abs(sum((float(log(j))/j**0.5)**j for j in range(2,120))-1.4547)<1e-3 and simplify(diff(log(x)/sqrt(x),x)-(2-log(x))/(2*x**Q(3,2))) == 0 | so its largest value is $g(e^2)=\frac2e\approx0.736$ (rounded up).
+\medskip\emph{Why this test, and why not the others.} \emph{Ratio Test:} $\frac{(\ln(k+1)/\sqrt{k+1})^{k+1}}{(\ln k/\sqrt k)^k}$ has two different $k$th powers, and no simplification is available. \emph{Divergence Test:} $a_k<0.736^k\to0$, no verdict. \emph{Integral Test:} $x$ appears in the base and in the exponent, so there is no antiderivative. \emph{Comparison:} it works with the geometric majorant $0.736^k$ (above), but that bound is found from the root.
 \end{exmp}
 
 \subsection*{Group 4: The first test fails}
@@ -439,22 +979,65 @@ Does $\displaystyle\sum_{k=2}^\infty\left(\frac{\ln k}{\sqrt k}\right)^k$ conver
 \begin{exmp}{A square root of a logarithm}{b10}
 Does $\displaystyle\sum_{k=2}^\infty\frac1{k\sqrt{\ln k}}$ converge?
 
-\textbf{Solution.} \emph{First attempt:} the terms tend to $0$ (Divergence Test: no verdict), and the ratio tends to $1$ (Ratio Test: no verdict). \emph{Second attempt:} the logarithm suggests the Integral Test. $f(x)=\frac1{x\sqrt{\ln x}}$ is positive and decreasing on $[2,\infty)$, and $\frac d{dx}\left(2\sqrt{\ln x}\right)=\frac1{x\sqrt{\ln x}}$, so $\int_2^bf\,dx=2\sqrt{\ln b}-2\sqrt{\ln2}\to\infty$ as $b\to\infty$. The series diverges. (This is Theorem~\ref{thm:logs}(b) with $q=\frac12\le1$.)
-%@ b10 | all(2*sqrt(log(10**j))-2*sqrt(log(2)) > sqrt(j) for j in range(2,80)) and simplify(diff(2*sqrt(log(x)),x)-1/(x*sqrt(log(x)))) == 0 | so $\int_2^bf\,dx=2\sqrt{\ln b}-2\sqrt{\ln2}\to\infty$ as $b\to\infty$
+\textbf{Solution.} \medskip\emph{Step 1: the first attempts fail.} The terms $a_k=\frac1{k\sqrt{\ln k}}$ are positive for $k\ge2$. \emph{Divergence Test:} $\sqrt{\ln k}\ge\sqrt{\ln2}>0.83$, so $0<a_k<\frac{1.21}k\to0$: no verdict. \emph{Ratio Test:}
+\begin{align*}
+\frac{a_{k+1}}{a_k}&=\frac k{k+1}\cdot\sqrt{\frac{\ln k}{\ln(k+1)}} &&\text{(divide the terms)}\\
+&\to1\cdot\sqrt1=1 &&\text{(}\tfrac{\ln k}{\ln(k+1)}\to1\text{, logarithm limit above)}
+\end{align*}
+so $r=1$: inconclusive.
+%@ b10a | limit(k/(k+1)*sqrt(log(k)/log(k+1)),k,oo) == 1 and sqrt(log(2)) > Q(83,100) and Q(100,83) < Q(121,100) | so $r=1$: inconclusive.
+\medskip\emph{Step 2: the logarithm suggests the Integral Test.} Let $f(x)=\frac1{x\sqrt{\ln x}}$ on $[2,\infty)$. It is continuous and positive, and decreasing because $x\sqrt{\ln x}$ is a product of positive increasing functions. By the chain rule $\frac d{dx}\left(2\sqrt{\ln x}\right)=2\cdot\frac1{2\sqrt{\ln x}}\cdot\frac1x=\frac1{x\sqrt{\ln x}}$, so
+\[
+\int_2^bf(x)\,dx=2\sqrt{\ln b}-2\sqrt{\ln2}\to\infty\quad(b\to\infty).
+\]
+%@ b10 | all(2*sqrt(log(10**j))-2*sqrt(log(2)) > sqrt(j) for j in range(2,80)) and simplify(diff(2*sqrt(log(x)),x)-1/(x*sqrt(log(x)))) == 0 and limit(2*sqrt(log(x)),x,oo) == oo and 2*Q(1,2)*1 == 1 | \int_2^bf(x)\,dx=2\sqrt{\ln b}-2\sqrt{\ln2}\to\infty\quad(b\to\infty).
+\medskip\emph{Step 3: conclusion.} The integral diverges, so the series diverges (Integral Test). This is Theorem~\ref{thm:logs}(b) with $q=\frac12\le1$. \emph{Check (rate, sign, bound).} The terms are positive (sign). The partial sums grow like $2\sqrt{\ln n}$, extremely slowly (rate): Theorem~\ref{10.4-thm:inttest}(c) gives $s_n>2\sqrt{\ln(n+1)}-2\sqrt{\ln2}$, which is above $3.59$ for $n=1000$ (bound, rounded down), and indeed $s_{1000}\approx3.93$.
+%@ b10b | float(2*sqrt(log(1001))-2*sqrt(log(2))) > 3.59 and abs(float(2*sqrt(log(1001))-2*sqrt(log(2)))-3.5918)<1e-3 and abs(sum(1/(j*float(log(j))**0.5) for j in range(2,1001))-3.9326)<1e-3 and Q(1,2)*2 == 1 | and indeed $s_{1000}\approx3.93$.
+\medskip\emph{Why not a comparison.} Compare with the harmonic series: for $k\ge3$, $\ln k>1$, so $\sqrt{\ln k}>1$ and $a_k<\frac1k$. The inequality points the \emph{wrong way}: a series smaller than a divergent one can do anything. (Comparison with the divergent series $\sum\frac1{k\ln k}$, Theorem~\ref{thm:logs}(b) with $q=1$, does work: for $k\ge3$, $\sqrt{\ln k}<\ln k$, so $a_k>\frac1{k\ln k}$.)
+%@ b10c | all(1/(j*sqrt(log(j))) < Q(1,j) and 1/(j*sqrt(log(j))) > 1/(j*log(j)) for j in range(3,200)) and log(3) > 1 and 1/(3*sqrt(log(3))) < Q(1,3) and Q(1,3)*3 == 1 | does work: for $k\ge3$, $\sqrt{\ln k}<\ln k$, so $a_k>\frac1{k\ln k}$.)
 \end{exmp}
 
 \begin{exmp}{Alternating signs, but not an Alternating Series Test}{b11}
 Does $\displaystyle\sum_{k=1}^\infty(-1)^k\,\frac{2+(-1)^k}{k}$ converge?
 
-\textbf{Solution.} The terms $(-1)^ka_k$ with $a_k=\frac{2+(-1)^k}k$ alternate and tend to $0$, so the Alternating Series Test looks tempting. But $a_1=1<a_2=\frac32$: the sequence is not decreasing, so the test does not apply (Theorem~\ref{thm:astmono} shows what can go wrong). \emph{Split instead:} $(-1)^k\frac{2+(-1)^k}k=\frac{2(-1)^k}k+\frac1k$. The series $\sum\frac{2(-1)^k}k$ converges (alternating harmonic series times $2$), and $\sum\frac1k$ diverges, so the sum diverges (Theorem~\ref{10.3-thm:props}(4)).
-%@ b11 | all(Q((-1)**j*(2+(-1)**j),j) == Q(2*(-1)**j+1,j) for j in range(1,30)) and Q(2+(-1)**2,2) > Q(2+(-1)**1,1) | so the test does not apply
+\textbf{Solution.} \medskip\emph{Step 1: why the Alternating Series Test looks tempting, and fails.} The terms are $(-1)^ka_k$ with $a_k=\frac{2+(-1)^k}k>0$, and $a_k\le\frac3k\to0$, so the signs alternate and the terms tend to $0$. But $a_k$ is not nonincreasing: $a_1=1<a_2=\frac32$, and at every even index $a_{2m}=\frac3{2m}>\frac1{2m-1}=a_{2m-1}$, because $3(2m-1)>2m$ iff $4m>3$. The hypothesis fails (Theorem~\ref{thm:astmono} shows what can go wrong).
+%@ b11 | all(Q((-1)**j*(2+(-1)**j),j) == Q(2*(-1)**j+1,j) for j in range(1,30)) and all(Q(3,2*j) > Q(1,2*j-1) for j in range(1,50)) and Q(2+(-1)**2,2) > Q(2+(-1)**1,1) and 3*(2*1-1) > 2*1 and Q(3,2)*2 == 3 | and at every even index $a_{2m}=\frac3{2m}>\frac1{2m-1}=a_{2m-1}$, because $3(2m-1)>2m$ iff $4m>3$.
+\medskip\emph{Step 2: split instead.} Since $(-1)^k\cdot(-1)^k=1$,
+\begin{align*}
+(-1)^k\frac{2+(-1)^k}k&=\frac{2(-1)^k+(-1)^k(-1)^k}k &&\text{(distribute }(-1)^k\text{)}\\
+&=\frac{2(-1)^k}k+\frac1k &&\text{(}(-1)^{2k}=1\text{)}
+\end{align*}
+The series $\sum\frac{2(-1)^k}k=2\sum\frac{(-1)^k}k$ converges (alternating harmonic series times $2$, Theorem~\ref{10.3-thm:props}(1)), and $\sum\frac1k$ diverges (Theorem~\ref{10.4-thm:harm}).
+
+\medskip\emph{Step 3: conclusion.} A convergent series plus a divergent series diverges (Theorem~\ref{10.3-thm:props}(4)), so the series diverges. \emph{Check.} The partial sums grow slowly like $\ln n$: $s_{1000}\approx6.10$ (floats), consistent with $2(-\ln2)+H_{1000}\approx-1.39+7.49=6.10$.
+%@ b11b | abs(sum((-1)**j*(2+(-1)**j)/j for j in range(1,1001))-6.10)<5e-3 and abs(float(-2*log(2))+1.3863)<1e-4 and abs(sum(1.0/j for j in range(1,1001))-7.4855)<1e-3 and Q(1,2)*2 == 1 | $s_{1000}\approx6.10$ (floats), consistent with $2(-\ln2)+H_{1000}\approx-1.39+7.49=6.10$.
+\medskip\emph{Why not the others.} \emph{Divergence Test:} $\abs{a_k}\le\frac3k\to0$, no verdict. \emph{Ratio Test:} $\abs{\frac{a_{k+1}}{a_k}}=\frac k{k+1}\cdot\frac{2+(-1)^{k+1}}{2+(-1)^k}$, and the second factor is $\frac13$ for even $k$ and $3$ for odd $k$, so the ratio is near $\frac13$ and near $3$ alternately and has no limit: the test does not apply. \emph{Root Test:} $\frac1k\le\abs{a_k}\le\frac3k$ gives $\left(\frac1k\right)^{1/k}\le\abs{a_k}^{1/k}\le\left(\frac3k\right)^{1/k}$, both bounds tend to $1$ (since $k^{1/k}\to1$ and $3^{1/k}\to1$), so $r=1$: inconclusive. \emph{Integral and Comparison Tests:} the terms change sign. Only the split works.
+%@ b11c | all(Q(2+(-1)**(j+1),1)/Q(2+(-1)**j,1) == (Q(1,3) if j%2==0 else 3) for j in range(1,40)) and limit(3**(1/k),k,oo) == 1 and limit(k**(1/k),k,oo) == 1 and limit((3/k)**(1/k),k,oo) == 1 | Only the split works.
 \end{exmp}
 
 \begin{exmp}{A comparison from an inequality}{b12}
 Does $\displaystyle\sum_{k=1}^\infty\ln\left(1+\frac1{k^2}\right)$ converge?
 
-\textbf{Solution.} The terms tend to $0$ (no verdict) and the ratio tends to $1$ (no verdict). Use the inequality $\ln(1+t)\le t$ for $t\ge0$: the function $g(t)=t-\ln(1+t)$ has $g(0)=0$ and $g'(t)=\frac t{1+t}\ge0$, so $g(t)\ge0$. With $t=\frac1{k^2}$, $0<\ln\left(1+\frac1{k^2}\right)\le\frac1{k^2}$, and $\sum\frac1{k^2}$ converges, so the series converges by the Comparison Test. (The Limit Comparison Test also works: $\frac{\ln(1+t)}t\to1$ as $t\to0$.)
-%@ b12 | all(log(1+Q(1,j**2)) < Q(1,j**2) for j in range(1,60)) and limit(log(1+1/k**2)*k**2,k,oo) == 1 and simplify(diff(x-log(1+x),x)-x/(1+x)) == 0 | has $g(0)=0$ and $g'(t)=\frac t{1+t}\ge0$, so $g(t)\ge0$
+\textbf{Solution.} \medskip\emph{Step 1: the first tests are silent.} The terms $a_k=\ln\left(1+\frac1{k^2}\right)$ are positive. \emph{Divergence Test:} $a_k\to\ln1=0$ (continuity of $\ln$ at $1$): no verdict. \emph{Ratio Test:} with $t_k=\frac1{k^2}$ and $\frac{\ln(1+t)}t\to1$ as $t\to0$ (Calculus I),
+\begin{align*}
+\frac{a_{k+1}}{a_k}&=\frac{\ln(1+t_{k+1})}{t_{k+1}}\cdot\frac{t_k}{\ln(1+t_k)}\cdot\frac{t_{k+1}}{t_k} &&\text{(insert }\tfrac{t_{k+1}}{t_{k+1}}\text{ and }\tfrac{t_k}{t_k}\text{)}\\
+&\to1\cdot1\cdot1=1 &&\text{(}\tfrac{t_{k+1}}{t_k}=\tfrac{k^2}{(k+1)^2}\to1\text{)}
+\end{align*}
+so $r=1$: inconclusive.
+%@ b12a | limit(log(1+1/k**2)*k**2,k,oo) == 1 and limit(log(1+1/(k+1)**2)/log(1+1/k**2),k,oo) == 1 and limit(k**2/(k+1)**2,k,oo) == 1 | so $r=1$: inconclusive.
+\medskip\emph{Step 2: an inequality.} For $t\ge0$ let $g(t)=t-\ln(1+t)$. Then $g(0)=0$ and
+\begin{align*}
+g'(t)&=1-\frac1{1+t} &&\text{(derivative of }\ln(1+t)\text{)}\\
+&=\frac t{1+t}\ge0 &&\text{(common denominator; }t\ge0\text{)}
+\end{align*}
+so $g$ is nondecreasing and $g(t)\ge g(0)=0$, that is, $\ln(1+t)\le t$.
+%@ b12 | all(log(1+Q(1,j**2)) < Q(1,j**2) for j in range(1,60)) and simplify(diff(x-log(1+x),x)-x/(1+x)) == 0 and (0-log(1+0)) == 0 | that is, $\ln(1+t)\le t$.
+\medskip\emph{Step 3: comparison.} With $t=\frac1{k^2}$: $0<\ln\left(1+\frac1{k^2}\right)\le\frac1{k^2}$, and $\sum\frac1{k^2}$ converges, so the series converges by the Comparison Test; it converges absolutely, as its terms are positive. (Limit Comparison with $\sum\frac1{k^2}$ also works: $k^2a_k=\frac{\ln(1+t)}t\to1$.)
+
+\medskip\emph{Why not the others.} \emph{Integral Test:} $f(x)=\ln\left(1+\frac1{x^2}\right)$ is positive and decreasing, and $\int f\,dx=x\ln\left(1+\frac1{x^2}\right)+2\arctan x$ is elementary, but it needs integration by parts; the inequality of Step 2 is shorter.
+%@ b12b | simplify(diff(x*log(1+x**-2)+2*atan(x),x)-log(1+x**-2)) == 0 and limit(log(1+t)/t,t,0) == 1 | the inequality of Step 2 is shorter.
+\medskip\emph{Conclusion and check (rate, sign, bound).} The series converges. The terms are positive (sign) and about $\frac1{k^2}$ (rate). The remainder after $n$ terms satisfies $0<R_n<\sum_{k>n}\frac1{k^2}<\frac1n$ (Theorem~\ref{10.4-thm:estimate}). For $n=1000$: $s_{1000}\approx1.3008$ (rounded down), so $1.3008<S<1.3019$ (rounded outward); the numerical value is $S\approx1.3018$.
+%@ b12c | (lambda s: s > 1.3008 and s+0.001 < 1.3019 and abs(s+0.001-1.3018)<2e-4)(float(sum(log(1+1.0/j**2) for j in range(1,1001)))) and Q(1,1000)*1000 == 1 | the numerical value is $S\approx1.3018$.
 \end{exmp}
 
 \subsection*{Group 5: Absolute, conditional or divergent}
@@ -462,22 +1045,69 @@ Does $\displaystyle\sum_{k=1}^\infty\ln\left(1+\frac1{k^2}\right)$ converge?
 \begin{exmp}{A $k$th power with alternating signs}{b13}
 Classify $\displaystyle\sum_{k=1}^\infty(-1)^k\left(\frac k{2k+1}\right)^k$.
 
-\textbf{Solution.} The absolute values are a $k$th power: $\abs{a_k}^{1/k}=\frac k{2k+1}\to\frac12<1$. By the Root Test $\sum\abs{a_k}$ converges, so the series converges \emph{absolutely}. No Alternating Series Test is needed.
-%@ b13 | limit(k/(2*k+1),k,oo) == Q(1,2) | \abs{a_k}^{1/k}=\frac k{2k+1}\to\frac12<1
+\textbf{Solution.} \medskip\emph{Step 1: why the Root Test on the absolute values.} The absolute values are a whole $k$th power. Since $\abs{(-1)^k}=1$,
+\begin{align*}
+\abs{a_k}^{1/k}&=\frac k{2k+1} &&\text{(the }k\text{th root undoes the }k\text{th power)}\\
+&=\frac1{2+\frac1k}\to\frac1{2+0}=\frac12 &&\text{(divide top and bottom by }k\text{)}
+\end{align*}
+%@ b13 | limit(k/(2*k+1),k,oo) == Q(1,2) and all(Q(j,2*j+1) == 1/(2+Q(1,j)) for j in range(1,30)) | &=\frac1{2+\frac1k}\to\frac1{2+0}=\frac12 &&\text{(divide top and bottom by }k\text{)}
+\medskip\emph{Step 2: conclusion.} $r=\frac12<1$, so $\sum\abs{a_k}$ converges by the Root Test, and the series converges \emph{absolutely}. No Alternating Series Test is needed. \emph{Check (rate, sign, bound).} The root $\frac k{2k+1}$ is below $\frac12$ for every $k$ ($2k<2k+1$), so $\abs{a_k}<2^{-k}$ (rate) and $\sum_{k>n}\abs{a_k}<2^{-n}$ (bound). For $n=5$: $s_5\approx-0.2324$ and the omitted tail is below $2^{-5}=0.0313$ (rounded up); the alternating-series bound gives the sharper $\abs{S-s_5}<\abs{a_6}\approx0.0097$ (rounded up), and the numerical value is $S\approx-0.2260$ (the signs of the terms are $-,+,-,\dots$, the sign of the sum is negative).
+%@ b13b | all(Q(j,2*j+1) < Q(1,2) for j in range(1,60)) and abs(float(sum((-1)**j*Q(j,2*j+1)**j for j in range(1,6)))+0.2324)<1e-4 and abs(float(Q(6,13)**6)-0.0097)<5e-5 and abs(sum((-1)**j*(j/(2*j+1.0))**j for j in range(1,100))+0.2260)<5e-5 and Q(1,2)**5 == Q(1,32) | the signs of the terms are $-,+,-,\dots$, the sign of the sum is negative).
+\medskip\emph{Why not the others.} \emph{Divergence Test:} $\abs{a_k}<2^{-k}\to0$, no verdict. \emph{Ratio Test:} it also works but is longer: $\frac{\abs{a_{k+1}}}{\abs{a_k}}=\frac{(k+1)^{k+1}(2k+1)^k}{(2k+3)^{k+1}k^k}$ needs limits of the form $\left(1+\frac1k\right)^k$ and $\left(1+\frac1{2k+1}\right)^{-k}$. \emph{Alternating Series Test:} it would prove only convergence, not absolute convergence. The Root Test removes the $k$th power in one line.
 \end{exmp}
 
 \begin{exmp}{Conditional convergence by telescoping}{b14}
 Classify $\displaystyle\sum_{k=1}^\infty(-1)^k\left(\sqrt{k+1}-\sqrt k\right)$.
 
-\textbf{Solution.} Write $a_k=\sqrt{k+1}-\sqrt k=\frac1{\sqrt{k+1}+\sqrt k}$. The denominator increases, so $a_k$ decreases, and $a_k\to0$: the Alternating Series Test shows that the series converges. \emph{Absolute values:} $\sum a_k$ telescopes, with partial sums $\sqrt{n+1}-1\to\infty$, so $\sum\abs{a_k}$ diverges. (Equivalently, $\sqrt k\,a_k\to\frac12$ and $\sum\frac1{\sqrt k}$ diverges.) The series converges conditionally.
-%@ b14 | all(abs(float(sum(sqrt(j+1)-sqrt(j) for j in range(1,m+1))-(sqrt(m+1)-1)))<1e-9 for m in (3,10,25)) and limit(sqrt(k)*(sqrt(k+1)-sqrt(k)),k,oo) == Q(1,2) | $\sqrt k\,a_k\to\frac12$ and $\sum\frac1{\sqrt k}$ diverges
+\textbf{Solution.} \medskip\emph{Step 1: rewrite the terms.} Let $a_k=\sqrt{k+1}-\sqrt k>0$. Multiply and divide by the conjugate:
+\begin{align*}
+a_k&=\frac{\left(k+1\right)-k}{\sqrt{k+1}+\sqrt k} &&\text{(difference of squares)}\\
+&=\frac1{\sqrt{k+1}+\sqrt k} &&\text{(}(k+1)-k=1\text{)}
+\end{align*}
+\medskip\emph{Step 2: the Alternating Series Test.} The denominator $\sqrt{k+1}+\sqrt k$ increases with $k$, so $a_k$ decreases; and $a_k\le\frac1{2\sqrt k}\to0$. The terms are $(-1)^ka_k=-(-1)^{k+1}a_k$, so by the Alternating Series Test (and Theorem~\ref{10.3-thm:props}(1) for the factor $-1$) the series converges.
+
+\medskip\emph{Step 3: the absolute values.} $\sum a_k=\sum\left(\sqrt{k+1}-\sqrt k\right)$ telescopes (Theorem~\ref{10.3-thm:tele} with $b_k=-\sqrt k$): the partial sums are $s_n=\sqrt{n+1}-1\to\infty$. So $\sum\abs{a_k}$ diverges, and the series is not absolutely convergent.
+%@ b14 | all(abs(float(sum(sqrt(j+1)-sqrt(j) for j in range(1,m+1))-(sqrt(m+1)-1)))<1e-9 for m in (3,10,25)) and all(1/(sqrt(j+2)+sqrt(j+1)) < 1/(sqrt(j+1)+sqrt(j)) for j in range(1,100)) and limit(sqrt(k)*(sqrt(k+1)-sqrt(k)),k,oo) == Q(1,2) | So $\sum\abs{a_k}$ diverges
+\medskip\emph{Step 4: conclusion.} The series converges conditionally. (Equivalently, $\sqrt k\,a_k\to\frac12$ and $\sum\frac1{\sqrt k}$ diverges, so Limit Comparison gives the same divergence of $\sum a_k$.) \emph{Check (rate, sign, bound).} The terms alternate and decrease in size (sign, rate), so the sum lies between consecutive partial sums (Theorem~\ref{10.6-thm:ast}): $s_{1000}\approx-0.2319$ and $s_{1001}\approx-0.2477$, so $-0.2477<S<-0.2318$ (bounds rounded outward) and $S\approx-0.240$.
+%@ b14b | abs(sum((-1)**j*((j+1)**0.5-j**0.5) for j in range(1,1001))+0.2319)<1e-4 and abs(sum((-1)**j*((j+1)**0.5-j**0.5) for j in range(1,1002))+0.2477)<1e-4 and sum((-1)**j*((j+1)**0.5-j**0.5) for j in range(1,1001)) < -0.2318 and sum((-1)**j*((j+1)**0.5-j**0.5) for j in range(1,1002)) > -0.2477 and Q(1,2)*2 == 1 | and $S\approx-0.240$.
+\medskip\emph{Why this order, and why not the others.} The terms are a difference of square roots, so the conjugate (Step 1) and telescoping (Step 3) are natural. \emph{Divergence Test:} $a_k\to0$, no verdict. \emph{Ratio Test:} $\frac{a_{k+1}}{a_k}=\frac{\sqrt{k+1}+\sqrt k}{\sqrt{k+2}+\sqrt{k+1}}=\frac{\sqrt{1+\frac1k}+1}{\sqrt{1+\frac2k}+\sqrt{1+\frac1k}}\to\frac22=1$ (divide by $\sqrt k$): inconclusive, and the Root Test gives $1$. \emph{Integral Test} on $\sum a_k$: $a_k=f(k)$ with $f$ decreasing and $\int_1^b\left(\sqrt{x+1}-\sqrt x\right)dx=\frac23\left((b+1)^{3/2}-b^{3/2}\right)-\frac23(2^{3/2}-1)$ is unbounded, which is no easier than telescoping.
+%@ b14c | limit((sqrt(1+1/k)+1)/(sqrt(1+2/k)+sqrt(1+1/k)),k,oo) == 1 and limit(Q(2,3)*((k+1)**Q(3,2)-k**Q(3,2)),k,oo) == oo and simplify(diff(Q(2,3)*((x+1)**Q(3,2)-x**Q(3,2)),x)-(sqrt(x+1)-sqrt(x))) == 0 | which is no easier than telescoping.
 \end{exmp}
 
 \begin{exmp}{A parameter decides the class}{b15}
 For each $p>0$ classify $\displaystyle\sum_{k=1}^\infty(-1)^k\frac k{k^p+1}$.
 
-\textbf{Solution.} Let $a_k=\frac k{k^p+1}$. \emph{Case $p\le1$:} $a_k\to\infty$ if $p<1$ and $a_k=\frac k{k+1}\to1$ if $p=1$, so the terms do not tend to $0$ and the series diverges. \emph{Case $p>1$:} $a_k\to0$, and $f(x)=\frac x{x^p+1}$ has $f'(x)=\frac{1-(p-1)x^p}{(x^p+1)^2}<0$ once $x^p>\frac1{p-1}$, so $a_k$ is eventually decreasing and the Alternating Series Test shows convergence. For absolute convergence compare $a_k$ with $k^{1-p}=\frac1{k^{p-1}}$: $\frac{a_k}{k^{1-p}}=\frac{k^p}{k^p+1}\to1$, so $\sum a_k$ converges if and only if $p-1>1$. So: \emph{absolutely convergent for $p>2$, conditionally convergent for $1<p\le2$, divergent for $0<p\le1$.} (For $p=\frac32$ the terms behave like $\frac1{\sqrt k}$; for $p=3$ like $\frac1{k^2}$.)
-%@ b15 | simplify(diff(x/(x**Symbol('p',positive=True)+1),x)-(1-(Symbol('p',positive=True)-1)*x**Symbol('p',positive=True))/(x**Symbol('p',positive=True)+1)**2) == 0 and limit(k/(k+1),k,oo) == 1 | $\frac{a_k}{k^{1-p}}=\frac{k^p}{k^p+1}\to1$, so $\sum a_k$ converges if and only if $p-1>1$
+\textbf{Solution.} Let $a_k=\frac k{k^p+1}>0$. The Divergence Test comes first, and the answer depends on $p$.
+
+\medskip\emph{Step 1: Case $0<p<1$.} Since $k^p\ge1$, $k^p+1\le2k^p$, so $a_k\ge\frac k{2k^p}=\frac12k^{1-p}\to\infty$ (the exponent $1-p$ is positive). The terms do not tend to $0$: the series diverges (Divergence Test).
+
+\medskip\emph{Step 2: Case $p=1$.} $a_k=\frac k{k+1}=\frac1{1+\frac1k}\to1\ne0$: the series diverges (Divergence Test).
+
+\medskip\emph{Step 3: Case $p>1$, the terms tend to $0$.} $0<a_k<\frac k{k^p}=k^{1-p}\to0$ because $1-p<0$.
+
+\medskip\emph{Step 4: Case $p>1$, the terms are eventually decreasing.} Let $f(x)=\frac x{x^p+1}$. By the quotient rule,
+\begin{align*}
+f'(x)&=\frac{(x^p+1)-x\cdot px^{p-1}}{(x^p+1)^2} &&\text{(quotient rule)}\\
+&=\frac{1-(p-1)x^p}{(x^p+1)^2} &&\text{(}x\cdot x^{p-1}=x^p\text{)}
+\end{align*}
+Since $p-1>0$ and the denominator is positive, $f'(x)<0$ exactly when $x^p>\frac1{p-1}$. So $a_k$ is eventually decreasing, and the Alternating Series Test (applied to the tail, Theorem~\ref{10.3-thm:props}(5)) shows convergence.
+%@ b15 | simplify(diff(x/(x**Symbol('p',positive=True)+1),x)-(1-(Symbol('p',positive=True)-1)*x**Symbol('p',positive=True))/(x**Symbol('p',positive=True)+1)**2) == 0 and all(Q(j,1)/(Integer(j)**Q(1,2)+1) >= j**Q(1,2)/2 for j in range(1,100)) and all(Q(j,1)/(Integer(j)**Q(3,2)+1) < j**Q(-1,2) and Q(j,j**3+1) < Q(1,j**2) for j in range(1,100)) and limit(k/(k+1),k,oo) == 1 | Since $p-1>0$ and the denominator is positive, $f'(x)<0$ exactly when $x^p>\frac1{p-1}$. So $a_k$ is eventually decreasing, and the Alternating Series Test (applied to the tail, Theorem~\ref{10.3-thm:props}(5)) shows convergence.
+\medskip\emph{Step 5: Case $p>1$, absolute convergence.} Compare $a_k$ with $k^{1-p}=\frac1{k^{p-1}}$:
+\begin{align*}
+\frac{a_k}{k^{1-p}}&=\frac{k^p}{k^p+1} &&\text{(}k\cdot k^{p-1}=k^p\text{)}\\
+&=\frac1{1+k^{-p}}\to1 &&\text{(divide by }k^p\text{; }k^{-p}\to0\text{)}
+\end{align*}
+so $\sum a_k$ and the $p$-series $\sum\frac1{k^{p-1}}$ converge or diverge together (Limit Comparison Test), and the latter converges exactly when $p-1>1$.
+%@ b15b | Q(3,2)-1 < 1 and 3-1 > 1 and limit(k**Q(3,2)/(k**Q(3,2)+1),k,oo) == 1 and limit(k**3/(k**3+1),k,oo) == 1 | and the latter converges exactly when $p-1>1$.
+\medskip\emph{Step 6: conclusion.} \emph{Absolutely convergent for $p>2$, conditionally convergent for $1<p\le2$, divergent for $0<p\le1$.} For $p=\frac32$ the terms behave like $\frac1{\sqrt k}$ (conditional); for $p=3$ like $\frac1{k^2}$ (absolute). \emph{Check.} At $k=100$ the quotient $\frac{a_k}{k^{1-p}}=\frac{k^p}{k^p+1}$ is $\frac{1000}{1001}\approx0.999$ for $p=\frac32$ and $\frac{10^6}{10^6+1}\approx1.000$ for $p=3$.
+%@ b15c | Q(100**Q(3,2),100**Q(3,2)+1) == Q(1000,1001) and Q(100**3,100**3+1) == Q(10**6,10**6+1) and abs(float(Q(1000,1001))-0.999)<1e-3 and abs(float(Q(10**6,10**6+1))-1.000)<1e-5 and Q(1000,1001)+Q(1,1001) == 1 | $\frac{10^6}{10^6+1}\approx1.000$ for $p=3$.
+\medskip\emph{Why not the others.} \emph{Ratio and Root Tests:} for every $p>1$,
+\begin{align*}
+\frac{a_{k+1}}{a_k}&=\left(1+\frac1k\right)\cdot\frac{1+k^{-p}}{\left(1+\frac1k\right)^p+k^{-p}} &&\text{(divide by }k\text{ and }k^p\text{)}\\
+&\to1\cdot\frac{1+0}{1+0}=1 &&\text{(}k^{-p}\to0\text{)}
+\end{align*}
+so $r=1$ whatever $p$ is, and the Root Test gives $1$ as well (Theorem~\ref{10.7-thm:ratroot}): both are silent. \emph{Integral Test:} it applies to $\sum a_k$ for $p>1$ and gives the absolute convergence for $p>2$ only when an antiderivative is available, which it is not for general $p$. The Limit Comparison Test with a $p$-series settles it for every $p$.
+%@ b15d | all(Q(j+1,(j+1)**3+1)/Q(j,j**3+1) == (1+Q(1,j))*(1+Q(1,j**3))/((1+Q(1,j))**3+Q(1,j**3)) for j in range(1,20)) and limit((1+1/k)*(1+k**Q(-3,2))/((1+1/k)**Q(3,2)+k**Q(-3,2)),k,oo) == 1 and limit((1+1/k)*(1+k**(-3))/((1+1/k)**3+k**(-3)),k,oo) == 1 | The Limit Comparison Test with a $p$-series settles it for every $p$.
 \end{exmp}
 
 \subsection*{Group 6: Wrong tests}
@@ -485,22 +1115,64 @@ For each $p>0$ classify $\displaystyle\sum_{k=1}^\infty(-1)^k\frac k{k^p+1}$.
 \begin{exmp}{A limit of $0$ with a divergent comparison}{b16}
 A student compares $\sum\frac{\ln k}{k^2}$ with $\sum\frac1k$: ``$\frac{a_k}{b_k}=\frac{\ln k}k\to0$, so the series behaves like the harmonic series and diverges.'' Find the error and decide the series.
 
-\textbf{Solution.} The case $L=0$ of the Limit Comparison Test proves \emph{convergence} when $\sum b_k$ converges; it says nothing when $\sum b_k$ diverges, and $\sum\frac1k$ diverges. The student chose a comparison series that is too large. Choose a convergent one: with $b_k=\frac1{k^{3/2}}$, $\frac{a_k}{b_k}=\frac{\ln k}{\sqrt k}\to0$ and $\sum\frac1{k^{3/2}}$ converges, so $\sum\frac{\ln k}{k^2}$ converges. (This is also Theorem~\ref{thm:logs}(a) with $p=2$.)
-%@ b16 | limit(log(k)/k**2/(1/k),k,oo) == 0 and limit(log(k)/k**2*k**Q(3,2),k,oo) == 0 | $\frac{a_k}{b_k}=\frac{\ln k}{\sqrt k}\to0$ and $\sum\frac1{k^{3/2}}$ converges
+\textbf{Solution.} \medskip\emph{Step 1: what the case $L=0$ says.} By Theorem~\ref{10.5-thm:lct}(2), if $L=0$ and $\sum b_k$ \emph{converges}, then $\sum a_k$ converges. It says nothing when $\sum b_k$ diverges, and $\sum\frac1k$ diverges. The student also misreads $L=0$: it means $a_k$ is \emph{much smaller} than $b_k$, not that the two series ``behave alike'' (that is $0<L<\infty$). Both outcomes occur with $b_k=\frac1k$ and $L=0$: $a_k=\frac1{k^2}$ gives a convergent series, and $a_k=\frac1{k\ln k}$ ($\frac{a_k}{b_k}=\frac1{\ln k}\to0$) gives a divergent one (Theorem~\ref{thm:logs}(b), $q=1$).
+%@ b16a | limit(log(k)/k**2/(1/k),k,oo) == 0 and limit((1/(k*log(k)))/(1/k),k,oo) == 0 and limit((1/k**2)/(1/k),k,oo) == 0 and integrate(1/(x*log(x)),x) == log(log(x)) | gives a divergent one (Theorem~\ref{thm:logs}(b), $q=1$).
+\medskip\emph{Step 2: choose a convergent comparison series.} With $b_k=\frac1{k^{3/2}}$, a convergent $p$-series ($p=\frac32>1$),
+\begin{align*}
+\frac{a_k}{b_k}&=\frac{\ln k}{k^2}\cdot k^{3/2} &&\text{(divide = multiply by the reciprocal)}\\
+&=\frac{\ln k}{\sqrt k}\to0 &&\text{(}k^{3/2}/k^2=k^{-1/2}\text{; growth rates)}
+\end{align*}
+so $\sum\frac{\ln k}{k^2}$ converges (the limit is Theorem~\ref{10.2-thm:growth}(a); then Theorem~\ref{10.5-thm:lct}(2)). This is also Theorem~\ref{thm:logs}(a) with $p=2$.
+%@ b16 | limit(log(k)/k**2*k**Q(3,2),k,oo) == 0 and limit(log(k)/sqrt(k),k,oo) == 0 and Q(3,2) > 1 | &=\frac{\ln k}{\sqrt k}\to0 &&\text{(}k^{3/2}/k^2=k^{-1/2}\text{; growth rates)}
+\medskip\emph{Step 3: conclusion and check (rate, sign, bound).} The series converges absolutely (positive terms for $k\ge2$). A direct inequality also works: the largest value of $\frac{\ln x}{\sqrt x}$ is $\frac2e<1$ (Example~\ref{ex:b9}), so $\ln k\le\sqrt k$ and $0<\frac{\ln k}{k^2}\le\frac1{k^{3/2}}$ (sign, rate). The tail after $n=100$ terms is below $\sum_{k>100}k^{-3/2}<\int_{100}^\infty x^{-3/2}dx=\frac2{\sqrt{100}}=0.2$ (bound, Theorem~\ref{10.4-thm:estimate}); the true tail is about $0.055$ (floats).
+%@ b16b | all(log(j) <= sqrt(j) for j in range(1,300)) and abs(sum(float(log(j))/j**2 for j in range(101,4001))+1.0*(float(log(4000))+1)/4000.0-0.0550)<2e-3 and integrate(x**Q(-3,2),(x,100,oo)) == Q(1,5) | the true tail is about $0.055$ (floats).
+\medskip\emph{Why not the others.} \emph{Divergence Test:} $\frac{\ln k}{k^2}\to0$, no verdict. \emph{Ratio Test:} $\frac{\ln(k+1)}{\ln k}\cdot\frac{k^2}{(k+1)^2}\to1\cdot1=1$ (logarithm limit above): inconclusive. \emph{Integral Test:} it works. $f(x)=\frac{\ln x}{x^2}$ has $f'(x)=\frac{1-2\ln x}{x^3}<0$ for $x>\sqrt e\approx1.65$, and $\int_2^b\frac{\ln x}{x^2}dx=\left[-\frac{\ln x+1}x\right]_2^b\to\frac{1+\ln2}2\approx0.847$ (finite), but the comparison is shorter.
+%@ b16c | simplify(diff(-(log(x)+1)/x,x)-log(x)/x**2) == 0 and simplify(diff(log(x)/x**2,x)-(1-2*log(x))/x**3) == 0 and integrate(log(x)/x**2,(x,2,oo)) == (1+log(2))/2 and limit(log(k+1)/log(k)*k**2/(k+1)**2,k,oo) == 1 | but the comparison is shorter.
 \end{exmp}
 
 \begin{exmp}{The integral is not the sum}{b17}
 A student writes: ``$\sum_{k=1}^\infty\frac1{k^2+1}=\int_1^\infty\frac{dx}{x^2+1}=\frac\pi4$.'' Find the error and bracket the sum.
 
-\textbf{Solution.} The Integral Test says that the series and the integral converge or diverge \emph{together}; it does not say that they are equal. The function $\frac1{x^2+1}$ is positive and decreasing, and $\int_1^\infty\frac{dx}{x^2+1}=\frac\pi4\approx0.785$, so the series converges, and Theorem~\ref{10.4-thm:inttest}(b) gives $\frac\pi4<S<a_1+\frac\pi4=\frac12+\frac\pi4\approx1.285$. The actual sum is about $1.0767$ (it equals $\frac{\pi\coth\pi-1}2$, a closed form we do not need), between the two bounds and different from $\frac\pi4$.
-%@ b17 | abs(sum(1.0/(j*j+1) for j in range(1,20001))+1.0/20000-float((pi*coth(pi)-1)/2))<1e-8 and abs(float((pi*coth(pi)-1)/2)-1.0767)<1e-4 and abs(float(Q(1,2)+pi/4)-1.285)<1e-3 and integrate(1/(x**2+1),(x,1,oo)) == pi/4 | is about $1.0767$ (it equals $\frac{\pi\coth\pi-1}2$, a closed form we do not need), between the two bounds
+\textbf{Solution.} \medskip\emph{Step 1: the error.} The Integral Test says that the series and the integral converge or diverge \emph{together} (Theorem~\ref{10.4-thm:inttest}(a)); it does not say that they are equal. In fact part~(b) of that theorem says $I<S<a_1+I$ with strict inequalities, so $S\ne I$.
+
+\medskip\emph{Step 2: the hypotheses and the integral.} $f(x)=\frac1{x^2+1}$ is continuous, positive and decreasing on $[1,\infty)$, and
+\[
+\int_1^b\frac{dx}{x^2+1}=\arctan b-\arctan1\to\frac\pi2-\frac\pi4=\frac\pi4\approx0.785\quad(b\to\infty).
+\]
+%@ b17a | integrate(1/(x**2+1),(x,1,oo)) == pi/4 and abs(float(pi/4)-0.7854)<5e-5 and atan(1) == pi/4 | \int_1^b\frac{dx}{x^2+1}=\arctan b-\arctan1\to\frac\pi2-\frac\pi4=\frac\pi4\approx0.785\quad(b\to\infty).
+\medskip\emph{Step 3: the first bracket.} The series converges, and with $a_1=\frac12$, $\frac\pi4<S<\frac12+\frac\pi4$, that is $0.785<S<1.286$ (bounds rounded outward; the upper value is $1.2854$, which must be rounded \emph{up}, not to $1.285$).
+
+\medskip\emph{Step 4: a sharper bracket.} Theorem~\ref{10.4-thm:estimate} with $n=10$ gives $s_{10}+\int_{11}^\infty f\,dx<S<s_{10}+\int_{10}^\infty f\,dx$, where $\int_n^\infty\frac{dx}{x^2+1}=\frac\pi2-\arctan n$. Here $s_{10}\approx0.98179$, $\frac\pi2-\arctan11\approx0.09066$ and $\frac\pi2-\arctan10\approx0.09967$, so $1.0724<S<1.0815$ (rounded outward). The actual sum is about $1.0767$ (it equals $\frac{\pi\coth\pi-1}2$, a closed form quoted without proof and not needed here), between the two brackets and different from $\frac\pi4$.
+%@ b17 | abs(sum(1.0/(j*j+1) for j in range(1,20001))+1.0/20000-float((pi*coth(pi)-1)/2))<1e-8 and abs(float((pi*coth(pi)-1)/2)-1.0767)<1e-4 and abs(float(Q(1,2)+pi/4)-1.2854)<5e-5 and float(Q(1,2)+pi/4) > 1.285 and float(sum(Q(1,j**2+1) for j in range(1,11))+pi/2-atan(11)) > 1.0724 and float(sum(Q(1,j**2+1) for j in range(1,11))+pi/2-atan(10)) < 1.0815 and integrate(1/(x**2+1),(x,1,oo)) == pi/4 | and different from $\frac\pi4$.
+\medskip\emph{Why the Integral Test, and why not the others.} \emph{Divergence Test:} $\frac1{k^2+1}\to0$, no verdict. \emph{Ratio Test:} $\frac{k^2+1}{(k+1)^2+1}\to1$ (Theorem~\ref{thm:rational}): inconclusive. \emph{Comparison} with $\sum\frac1{k^2}$ also proves convergence ($\frac1{k^2+1}<\frac1{k^2}$) but gives only the bound $S<\frac{\pi^2}6\approx1.645$; the Integral Test with the estimate theorem gives the tight brackets above.
+%@ b17b | limit(((k)**2+1)/((k+1)**2+1),k,oo) == 1 and abs(float(pi**2/6)-1.645)<1e-3 and sum(Q(1,j**2+1) for j in range(1,4)) < sum(Q(1,j**2) for j in range(1,4)) and summation(1/k**2,(k,1,oo)) == pi**2/6 | gives only the bound $S<\frac{\pi^2}6\approx1.645$; the Integral Test with the estimate theorem gives the tight brackets above.
 \end{exmp}
 
 \begin{exmp}{Terms tend to $0$: two opposite answers}{b18}
 Show that $\sum\sin\frac1k$ diverges and $\sum\left(1-\cos\frac1k\right)$ converges, although both have terms tending to $0$.
 
-\textbf{Solution.} For both series the Divergence Test is inconclusive, which shows once more that $a_k\to0$ does not decide anything. Both terms are positive for $k\ge1$ (as $0<\frac1k\le1<\frac\pi2$). Use the Limit Comparison Test. With $t=\frac1k$: $k\sin\frac1k=\frac{\sin t}t\to1$ and $\sum\frac1k$ diverges, so $\sum\sin\frac1k$ diverges. And $k^2\left(1-\cos\frac1k\right)=\frac{1-\cos t}{t^2}\to\frac12$, so by comparison with $\sum\frac1{k^2}$ the second series converges.
-%@ b18 | all(sin(Q(1,j)) > 0 and 1-cos(Q(1,j)) > 0 for j in range(1,50)) and limit(k*sin(1/k),k,oo) == 1 and limit(k**2*(1-cos(1/k)),k,oo) == Q(1,2) | $k^2\left(1-\cos\frac1k\right)=\frac{1-\cos t}{t^2}\to\frac12$
+\textbf{Solution.} \medskip\emph{Step 1: the Divergence Test is silent for both.} $\sin\frac1k\to\sin0=0$ and $1-\cos\frac1k\to1-\cos0=0$ (continuity), so $a_k\to0$ in both cases. This shows once more that $a_k\to0$ does not decide anything.
+
+\medskip\emph{Step 2: positivity.} For $k\ge1$, $0<\frac1k\le1<\frac\pi2$, so $\sin\frac1k>0$ and $1-\cos\frac1k>0$. The Limit Comparison Test applies.
+
+\medskip\emph{Step 3: $\sum\sin\frac1k$ diverges.} With $t=\frac1k\to0^+$ and $\frac{\sin t}t\to1$ (Calculus I),
+\begin{align*}
+k\sin\frac1k&=\frac{\sin t}t &&\text{(}k=\tfrac1t\text{)}\\
+&\to1 &&\text{(Calculus I)}
+\end{align*}
+Since $0<L=1<\infty$ and $\sum\frac1k$ diverges, $\sum\sin\frac1k$ diverges.
+
+\medskip\emph{Step 4: $\sum\left(1-\cos\frac1k\right)$ converges.} With $t=\frac1k$ and $\frac{1-\cos t}{t^2}\to\frac12$ (Calculus I),
+\begin{align*}
+k^2\left(1-\cos\frac1k\right)&=\frac{1-\cos t}{t^2} &&\text{(}k^2=\tfrac1{t^2}\text{)}\\
+&\to\frac12 &&\text{(Calculus I)}
+\end{align*}
+Since $0<L=\frac12<\infty$ and $\sum\frac1{k^2}$ converges, the second series converges.
+%@ b18 | all(sin(Q(1,j)) > 0 and 1-cos(Q(1,j)) > 0 for j in range(1,50)) and limit(k*sin(1/k),k,oo) == 1 and limit(k**2*(1-cos(1/k)),k,oo) == Q(1,2) | the second series converges.
+\medskip\emph{Step 5: a check by inequalities.} Using $1-\cos t=2\sin^2\frac t2$ and $\sin u\le u$ for $u\ge0$, $0<1-\cos\frac1k\le2\left(\frac1{2k}\right)^2=\frac1{2k^2}$ (bound, so the tail after $n$ terms is below $\frac1{2n}$ by Theorem~\ref{10.4-thm:estimate}). And $\sin u\ge\frac2\pi u$ on $\left[0,\frac\pi2\right]$ gives $\sin\frac1k\ge\frac2{\pi k}$, a multiple of the harmonic series. Numerically $\sum_{k\le1000}\sin\frac1k\approx7.29$ and $\sum_{k=1}^\infty\left(1-\cos\frac1k\right)\approx0.779$.
+%@ b18b | all(1-cos(Q(1,j)) <= Q(1,2*j**2) and sin(Q(1,j)) >= 2*Q(1,j)/pi for j in range(1,100)) and abs(sum(sin(1.0/j) for j in range(1,1001))-7.2936)<1e-3 and abs(sum(1-cos(1.0/j) for j in range(1,3001))+1.0/(2*3000.0**2)*3000-0.7788)<2e-3 and simplify(expand_trig(1-cos(2*t))-2*sin(t)**2) == 0 | and $\sum_{k=1}^\infty\left(1-\cos\frac1k\right)\approx0.779$.
+\medskip\emph{Why the Limit Comparison Test, and why not the others.} \emph{Ratio Test:} for both series the ratio of successive terms tends to $1$: $\frac{\sin\frac1{k+1}}{\sin\frac1k}=\frac{(k+1)\sin\frac1{k+1}}{k\sin\frac1k}\cdot\frac k{k+1}\to\frac11\cdot1=1$, and the same for $1-\cos$ (the quotient of $\frac{1-\cos t}{t^2}$ at $t=\frac1{k+1}$ and $t=\frac1k$ tends to $\frac{1/2}{1/2}$, times $\frac{k^2}{(k+1)^2}\to1$). \emph{Root Test:} then also $1$ (Theorem~\ref{10.7-thm:ratroot}). \emph{Integral Test:} no antiderivative of $\sin\frac1x$ or of $1-\cos\frac1x$ can be written down with the methods of this course. Only the leading behaviour $\sin t\approx t$, $1-\cos t\approx\frac{t^2}2$ decides.
+%@ b18c | limit((k+1)*sin(1/(k+1))/(k*sin(1/k))*k/(k+1),k,oo) == 1 and limit(((1-cos(1/(k+1)))*(k+1)**2)/((1-cos(1/k))*k**2)*k**2/(k+1)**2,k,oo) == 1 | Only the leading behaviour $\sin t\approx t$, $1-\cos t\approx\frac{t^2}2$ decides.
 \end{exmp}
 
 \subsection*{Group 7: Proofs}
@@ -511,9 +1183,20 @@ Prove: if $a_k\ge0$ and $\sum a_k$ converges, then $\sum a_k^2$ converges. Is th
 \textbf{Plan.} Use that $a_k\to0$ to get $a_k\le1$, hence $a_k^2\le a_k$, and compare.
 
 \begin{proof}
-Since $\sum a_k$ converges, $a_k\to0$ (Theorem~\ref{10.4-thm:divtest}), so there is $K$ with $0\le a_k\le1$ for $k\ge K$. For these $k$, multiplying $a_k\le1$ by $a_k\ge0$ gives $0\le a_k^2\le a_k$. The series $\sum a_k$ converges, so $\sum_{k\ge K}a_k^2$ converges by the Comparison Test, and then so does $\sum a_k^2$ (Theorem~\ref{10.3-thm:props}(5)).
+\emph{Hypotheses.} $a_k\ge0$ for all $k$ and $\sum a_k$ converges.
+
+\medskip\emph{Step 1: the terms tend to $0$.} Since $\sum a_k$ converges, $a_k\to0$ (Theorem~\ref{10.4-thm:divtest}).
+
+\medskip\emph{Step 2: the terms are eventually at most $1$.} By the definition of the limit with $\varepsilon=1$ there is $K$ with $\abs{a_k}<1$, so $0\le a_k<1$ for all $k\ge K$.
+
+\medskip\emph{Step 3: $a_k^2\le a_k$ for $k\ge K$.} Multiply the inequality $a_k\le1$ by $a_k\ge0$ (a nonnegative factor keeps the inequality):
+\begin{align*}
+a_k^2=a_k\cdot a_k&\le a_k\cdot1 &&\text{(}a_k\le1\text{, }a_k\ge0\text{)}\\
+&=a_k &&\text{(multiply by }1\text{)}
+\end{align*}
+\medskip\emph{Step 4: comparison.} $\sum_{k\ge K}a_k$ converges (Theorem~\ref{10.3-thm:props}(5)), and $0\le a_k^2\le a_k$ for $k\ge K$, so $\sum_{k\ge K}a_k^2$ converges by the Comparison Test (Theorem~\ref{10.5-thm:comp}(1)). Adding the finitely many terms $a_1^2,\dots,a_{K-1}^2$ does not change convergence (Theorem~\ref{10.3-thm:props}(5)), so $\sum a_k^2$ converges.
+%@ b19 | all(Q(1,j**2)**2 <= Q(1,j**2) and Q(1,j)**2 == Q(1,j**2) for j in range(1,30)) and Q(1,2)**2 <= Q(1,2) and summation(1/k**4,(k,1,oo)) == pi**4/90 | $\sum_{k\ge K}a_k^2$ converges by the Comparison Test (Theorem~\ref{10.5-thm:comp}(1)). Adding the finitely many terms $a_1^2,\dots,a_{K-1}^2$ does not change convergence (Theorem~\ref{10.3-thm:props}(5)), so $\sum a_k^2$ converges.
 \end{proof}
-%@ b19 | all(Q(1,j)**2 == Q(1,j**2) for j in range(1,30)) and Q(1,2)**2 <= Q(1,2) | a_k^2$ converges by the Comparison Test
 The converse is false: $a_k=\frac1k$ has $\sum a_k^2=\sum\frac1{k^2}$ convergent, but $\sum a_k$ is the harmonic series. A common mistake is to say ``$a_k^2\le a_k$'' for all $k$ without noting that this needs $a_k\le1$: for $a_k=2$ it is false. That is why the proof first uses $a_k\to0$.
 \end{exmp}
 
@@ -523,28 +1206,48 @@ Prove: if $a_k\ge0$, then $\sum a_k$ converges if and only if $\sum\frac{a_k}{1+
 \textbf{Plan.} One direction is a direct comparison. For the other, show that convergence of $\sum\frac{a_k}{1+a_k}$ forces $a_k$ to be small, so that $1+a_k\le2$.
 
 \begin{proof}
-Let $c_k=\frac{a_k}{1+a_k}$. Since $a_k\ge0$ we have $0\le c_k\le a_k$. ($\Rightarrow$ direction, from $\sum a_k$ to $\sum c_k$): if $\sum a_k$ converges, then $\sum c_k$ converges by the Comparison Test. ($\Leftarrow$): suppose $\sum c_k$ converges. Then $c_k\to0$, so $c_k<\frac12$ for $k\ge K$. Solving $c_k=\frac{a_k}{1+a_k}$ for $a_k$ gives $a_k=\frac{c_k}{1-c_k}$, and for $k\ge K$ we have $1-c_k>\frac12$, so $a_k<2c_k$. The series $\sum2c_k$ converges, so $\sum a_k$ converges by the Comparison Test.
+\emph{Hypotheses.} $a_k\ge0$ for all $k$. Put $c_k=\frac{a_k}{1+a_k}$.
+
+\medskip\emph{Step 1: $0\le c_k\le a_k$.} Since $a_k\ge0$, $1+a_k\ge1>0$, so $c_k\ge0$ and
+\begin{align*}
+c_k=\frac{a_k}{1+a_k}&\le\frac{a_k}1 &&\text{(}1+a_k\ge1\text{, so the fraction is no larger)}
+\end{align*}
+\medskip\emph{Step 2: ($\Rightarrow$) from $\sum a_k$ to $\sum c_k$.} If $\sum a_k$ converges, then $\sum c_k$ converges by the Comparison Test and Step 1.
+
+\medskip\emph{Step 3: ($\Leftarrow$) the $c_k$ are eventually small.} Suppose $\sum c_k$ converges. Then $c_k\to0$ (Theorem~\ref{10.4-thm:divtest}), so there is $K$ with $c_k<\frac12$ for $k\ge K$.
+
+\medskip\emph{Step 4: solve for $a_k$.} From $c_k(1+a_k)=a_k$ we get $c_k=a_k(1-c_k)$, and $1-c_k>0$ (since $c_k<\frac12$ for $k\ge K$), so
+\begin{align*}
+a_k=\frac{c_k}{1-c_k}<\frac{c_k}{1/2}=2c_k\qquad(k\ge K) &&\text{(}1-c_k>\tfrac12\text{)}
+\end{align*}
+\medskip\emph{Step 5: comparison.} The series $\sum2c_k$ converges (Theorem~\ref{10.3-thm:props}(1)), so $\sum_{k\ge K}a_k$ converges by the Comparison Test and Step 4, and then $\sum a_k$ converges (Theorem~\ref{10.3-thm:props}(5)).
+%@ b20 | all(Q(Q(1,j),1+Q(1,j)) == Q(1,j+1) and Q(Q(1,j+1),1-Q(1,j+1)) == Q(1,j) and Q(1,j) <= 2*Q(1,j+1) for j in range(1,30)) and Q(Q(1,2),1-Q(1,2)) == 1 | The series $\sum2c_k$ converges (Theorem~\ref{10.3-thm:props}(1)), so $\sum_{k\ge K}a_k$ converges by the Comparison Test and Step 4, and then $\sum a_k$ converges (Theorem~\ref{10.3-thm:props}(5)).
 \end{proof}
-%@ b20 | all(Q(Q(1,j),1+Q(1,j)) == Q(1,j+1) and Q(Q(1,j+1),1-Q(1,j+1)) == Q(1,j) for j in range(1,30)) | $a_k=\frac{c_k}{1-c_k}$, and for $k\ge K$ we have $1-c_k>\frac12$, so $a_k<2c_k$
-A common mistake is to stop after the first direction. Comparison in one direction only gives ``converges if $\sum a_k$ converges''; the other direction needs a reason why the fraction does not shrink the terms too much, and that reason is $a_k\to0$. Example: for $a_k=\frac1k$, $c_k=\frac1{k+1}$, and both series diverge.
+A common mistake is to stop after the first direction. Comparison in one direction only gives ``converges if $\sum a_k$ converges''; the other direction needs a reason why the fraction does not shrink the terms too much, and that reason is $a_k\to0$ (in fact $c_k\to0$). Example: for $a_k=\frac1k$, $c_k=\frac1{k+1}$, and both series diverge.
 \end{exmp}
 
 % =====================================================================
 \subsection*{Answers and discussion}
 
 \begin{description}
-  \item[Knowledge Check \ref{kc:firstkc}.] (a) The Divergence Test: $\frac{2k^2+1}{5k^2-3}\to\frac25\ne0$, so the series diverges. (b) The factorial suggests the Ratio Test: $\frac{a_{k+1}}{a_k}=\frac{k+1}{10}\to\infty>1$, so it diverges (the terms eventually grow, so the Divergence Test also works). (c) The Integral Test: $\frac1{x(\ln x)^2}$ has the antiderivative $-\frac1{\ln x}$ (Theorem~\ref{thm:logs}(b) with $q=2$), so the series converges.
-%@ ans-firstkc | all(Q(factorial(j+1),10**(j+1))/Q(factorial(j),10**j) == Q(j+1,10) for j in range(1,20)) and integrate(1/(x*log(x)**2),(x,2,oo)) == 1/log(2) and limit((2*k**2+1)/(5*k**2-3),k,oo) == Q(2,5) | $\frac{2k^2+1}{5k^2-3}\to\frac25\ne0$
-  \item[Knowledge Check \ref{kc:ratiokc}.] The ratio is $\frac{(3k+4)(k^2+2)}{(3k+1)\left((k+1)^2+2\right)}\to1$, so the Ratio Test is inconclusive (as it is for every rational term, Theorem~\ref{thm:rational}). Limit Comparison with $\sum\frac1k$: $k\,a_k=\frac{3k^2+k}{k^2+2}\to3$, and the harmonic series diverges, so $\sum a_k$ diverges.
-%@ ans-ratiokc | limit((3*k+4)*(k**2+2)/((3*k+1)*((k+1)**2+2)),k,oo) == 1 and limit(k*(3*k+1)/(k**2+2),k,oo) == 3 | $k\,a_k=\frac{3k^2+k}{k^2+2}\to3$
-  \item[Knowledge Check \ref{kc:classkc}.] (a) The terms $\frac1{k+4}$ decrease to $0$, so the series converges (Alternating Series Test); $\sum\frac1{k+4}$ diverges (Limit Comparison with $\sum\frac1k$), so the convergence is conditional. (b) $\frac1{k^2+4}<\frac1{k^2}$, so $\sum\abs{a_k}$ converges by comparison: absolutely convergent. (c) $\abs{a_k}=\frac{k+4}k\to1\ne0$: divergent (Divergence Test).
-%@ ans-classkc | limit(k/(k+4),k,oo) == 1 and limit((k+4)/k,k,oo) == 1 | $\abs{a_k}=\frac{k+4}k\to1\ne0$
-  \item[Pause and think \ref{think:whyfirst}.] For $a_k=\frac{k+1}k$ the ratio $\frac{a_{k+1}}{a_k}=\frac{k(k+2)}{(k+1)^2}\to1$: the Ratio Test is inconclusive and you have learned nothing. The Divergence Test finishes at once, since $a_k\to1\ne0$. It is the cheapest test because it asks for one limit and no idea. When $a_k\to0$ it tells you nothing: both $\sum\frac1k$ and $\sum\frac1{k^2}$ have terms tending to $0$, and one diverges and one converges.
-%@ ans-whyfirst | limit((k+1)/k,k,oo) == 1 and limit(((k+2)/(k+1))/((k+1)/k),k,oo) == 1 | $\frac{a_{k+1}}{a_k}=\frac{k(k+2)}{(k+1)^2}\to1$
-  \item[Pause and think \ref{think:tails}.] No. $\sum\frac1{k^2}=\frac{\pi^2}6\approx1.645$, while $\sum\frac1{k^2+1}\approx1.077$ (the first terms are $1$ against $\frac12$, $\frac14$ against $\frac15$, and so on). Theorem~\ref{thm:equiv} says only that the \emph{tails} become proportional with factor $L$, so $R_n(a)\approx R_n(b)$ for large $n$. The sums $\sum_{k\ge1}$ also contain the first terms, where $a_k$ and $b_k$ are not close. In general $\sum a_k\ne L\sum b_k$.
-%@ ans-tails | abs(float((pi*coth(pi)-1)/2)-1.0767)<1e-4 and abs(float(pi**2/6)-1.645)<1e-3 and summation(1/k**2,(k,1,oo)) == pi**2/6 | $\sum\frac1{k^2}=\frac{\pi^2}6\approx1.645$
-  \item[Pause and think \ref{think:monouse}.] The proof uses $a_{2m-1}\ge a_{2m}$ to show that the even partial sums $s_{2m}=s_{2m-2}+(a_{2m-1}-a_{2m})$ are nondecreasing, and $a_{k}\ge a_{k+1}$ again to show that $s_{2m}\le a_1$ (every bracket $a_{2j}-a_{2j+1}$ is $\ge0$). For $\sum_{k\ge2}(-1)^ka_k$ with $a_k=\frac1{\sqrt k+(-1)^k}$ the pairs are $a_{2j}-a_{2j+1}$, and these are \emph{negative} because $a_{2j}=\frac1{\sqrt{2j}+1}<\frac1{\sqrt{2j+1}-1}=a_{2j+1}$. So the partial sums do not form a monotone bounded sequence, and the Monotone Convergence Theorem cannot be used; in fact they tend to $-\infty$ (Theorem~\ref{thm:astmono}).
-%@ ans-monouse | all(1/(sqrt(2*j)+1) < 1/(sqrt(2*j+1)-1) for j in range(1,100)) | $a_{2j}=\frac1{\sqrt{2j}+1}<\frac1{\sqrt{2j+1}-1}=a_{2j+1}$
+  \item[Knowledge Check \ref{kc:firstkc}.] (a) \emph{Divergence Test.} The terms are rational with equal degrees, so divide top and bottom by $k^2$: $\frac{2k^2+1}{5k^2-3}=\frac{2+k^{-2}}{5-3k^{-2}}\to\frac25\ne0$, so the series diverges. The Ratio Test would give $r=1$ (Theorem~\ref{thm:rational}). (b) \emph{Ratio Test.} The factorial suggests it: $\frac{a_{k+1}}{a_k}=\frac{(k+1)!}{10^{k+1}}\cdot\frac{10^k}{k!}=\frac{k+1}{10}\to\infty>1$, so the series diverges (the terms eventually grow, so the Divergence Test would also work, but it needs the ratio anyway to see the limit). (c) \emph{Integral Test.} $f(x)=\frac1{x(\ln x)^2}$ is positive and decreasing on $[2,\infty)$ and has the antiderivative $-\frac1{\ln x}$ (substitution $u=\ln x$; Theorem~\ref{thm:logs}(b) with $q=2$), so $\int_2^\infty f\,dx=\frac1{\ln2}$ is finite and the series converges. The Ratio Test would give $r=1$ here.
+%@ ans-firstkc | all(Q(factorial(j+1),10**(j+1))/Q(factorial(j),10**j) == Q(j+1,10) for j in range(1,20)) and integrate(1/(x*log(x)**2),(x,2,oo)) == 1/log(2) and limit((2*k**2+1)/(5*k**2-3),k,oo) == Q(2,5) | $\frac{2k^2+1}{5k^2-3}=\frac{2+k^{-2}}{5-3k^{-2}}\to\frac25\ne0$, so the series diverges.
+  \item[Knowledge Check \ref{kc:ratiokc}.] Divide numerator and denominator by $k^3$:
+  \begin{align*}
+  \frac{a_{k+1}}{a_k}&=\frac{(3k+4)(k^2+2)}{(3k+1)\left((k+1)^2+2\right)} &&\text{(divide the terms)}\\
+  &=\frac{\left(3+\frac4k\right)\left(1+\frac2{k^2}\right)}{\left(3+\frac1k\right)\left(\left(1+\frac1k\right)^2+\frac2{k^2}\right)} &&\text{(divide by }k\text{ and }k^2\text{ in each factor)}\\
+  &\to\frac{3\cdot1}{3\cdot1}=1 &&\text{(limit laws)}
+  \end{align*}
+  so the Ratio Test is inconclusive (as it is for every rational term, Theorem~\ref{thm:rational}). Limit Comparison with $\sum\frac1k$: $k\,a_k=\frac{3k^2+k}{k^2+2}=\frac{3+\frac1k}{1+\frac2{k^2}}\to3$, and the harmonic series diverges, so $\sum a_k$ diverges.
+%@ ans-ratiokc | limit((3*k+4)*(k**2+2)/((3*k+1)*((k+1)**2+2)),k,oo) == 1 and all(Q((3*j+4)*(j**2+2),(3*j+1)*((j+1)**2+2)) == (3+Q(4,j))*(1+Q(2,j**2))/((3+Q(1,j))*((1+Q(1,j))**2+Q(2,j**2))) for j in range(1,20)) and limit(k*(3*k+1)/(k**2+2),k,oo) == 3 | $k\,a_k=\frac{3k^2+k}{k^2+2}=\frac{3+\frac1k}{1+\frac2{k^2}}\to3$
+  \item[Knowledge Check \ref{kc:classkc}.] (a) The terms $\frac1{k+4}$ decrease to $0$, so the series converges (Alternating Series Test). The absolute values $\frac1{k+4}$ give a divergent series: $\frac k{k+4}=\frac1{1+4/k}\to1$ (Limit Comparison with $\sum\frac1k$). Conditionally convergent. (b) $0<\frac1{k^2+4}<\frac1{k^2}$, so $\sum\abs{a_k}$ converges by comparison with the $p$-series $p=2$: absolutely convergent. (c) $\abs{a_k}=\frac{k+4}k=1+\frac4k\to1\ne0$, so $a_k$ does not tend to $0$ (if $a_k\to0$ then $\abs{a_k}\to0$, Theorem~\ref{app-thm:tail}(b)): divergent (Divergence Test).
+%@ ans-classkc | limit(k/(k+4),k,oo) == 1 and limit((k+4)/k,k,oo) == 1 and all(Q(1,j**2+4) < Q(1,j**2) for j in range(1,50)) | $\abs{a_k}=\frac{k+4}k=1+\frac4k\to1\ne0$
+  \item[Pause and think \ref{think:whyfirst}.] For $a_k=\frac{k+1}k$ the ratio $\frac{a_{k+1}}{a_k}=\frac{k+2}{k+1}\cdot\frac k{k+1}=\frac{k(k+2)}{(k+1)^2}=\frac{k^2+2k}{k^2+2k+1}\to1$: the Ratio Test is inconclusive and you have learned nothing. The Divergence Test finishes at once, since $a_k=1+\frac1k\to1\ne0$. It is the cheapest test because it asks for one limit and no idea. When $a_k\to0$ it tells you nothing: both $\sum\frac1k$ and $\sum\frac1{k^2}$ have terms tending to $0$, and one diverges and one converges.
+%@ ans-whyfirst | limit((k+1)/k,k,oo) == 1 and limit(((k+2)/(k+1))/((k+1)/k),k,oo) == 1 and all(Q((j+2),(j+1))/Q(j+1,j) == Q(j*(j+2),(j+1)**2) for j in range(1,30)) | $\frac{a_{k+1}}{a_k}=\frac{k+2}{k+1}\cdot\frac k{k+1}=\frac{k(k+2)}{(k+1)^2}=\frac{k^2+2k}{k^2+2k+1}\to1$
+  \item[Pause and think \ref{think:tails}.] No. $\sum\frac1{k^2}=\frac{\pi^2}6\approx1.645$, while $\sum\frac1{k^2+1}\approx1.077$ (the first terms are $1$ against $\frac12$, $\frac14$ against $\frac15$, and so on). Theorem~\ref{thm:equiv} says only that the \emph{tails} become proportional with factor $L$, so $R_n(a)\approx R_n(b)$ for large $n$: for $n=50$ the quotient is $R_{50}(a)/R_{50}(b)\approx0.9999$. The sums $\sum_{k\ge1}$ also contain the first terms, where $a_k$ and $b_k$ are not close. In general $\sum a_k\ne L\sum b_k$.
+%@ ans-tails | abs(float((pi*coth(pi)-1)/2)-1.0767)<1e-4 and abs(sum(1.0/(j*j+1) for j in range(51,200001))/sum(1.0/j**2 for j in range(51,200001))-0.9999)<1e-4 and abs(float(pi**2/6)-1.645)<1e-3 and summation(1/k**2,(k,1,oo)) == pi**2/6 | $\sum\frac1{k^2}=\frac{\pi^2}6\approx1.645$
+  \item[Pause and think \ref{think:monouse}.] The proof of Theorem~\ref{10.6-thm:ast} uses monotonicity in two places that matter for convergence. First, $a_{2m-1}\ge a_{2m}$ shows that the even partial sums $s_{2m}=s_{2m-2}+(a_{2m-1}-a_{2m})$ are nondecreasing (Step~2). Second, $a_k\ge a_{k+1}$ shows that every bracket in $s_{2m}=a_1-(a_2-a_3)-\cdots-a_{2m}$ is $\ge0$, so $s_{2m}\le a_1$ (Step~3): the even sums are bounded above. (The same hypothesis is also used in Step~1, for $a_k\ge0$, and in Step~7, for the error bracket.) For $\sum_{k\ge2}(-1)^ka_k$ with $a_k=\frac1{\sqrt k+(-1)^k}$ put $j=k-1$: the series is $\sum_{j\ge1}(-1)^{j+1}b_j$ with $b_j=a_{j+1}$, and the pairs of Step~2 are $b_{2m-1}-b_{2m}=a_{2m}-a_{2m+1}$. These are \emph{negative}, because $a_{2m}=\frac1{\sqrt{2m}+1}<\frac1{\sqrt{2m+1}-1}=a_{2m+1}$ (Theorem~\ref{thm:astmono}, Step~2). So Step~2 breaks: the even partial sums are decreasing instead of nondecreasing, and they are not bounded below (they tend to $-\infty$ by Theorem~\ref{thm:astmono}), so the Monotone Convergence Theorem gives nothing.
+%@ ans-monouse | all(1/(sqrt(2*j)+1) < 1/(sqrt(2*j+1)-1) for j in range(1,100)) and all(sum((-1)**i/(i**0.5+(-1)**i) for i in range(2,2*mm+2)) < sum((-1)**i/(i**0.5+(-1)**i) for i in range(2,2*mm)) for mm in range(1,40)) and Q(3,2)-Q(1,2) == 1 | $a_{2m}=\frac1{\sqrt{2m}+1}<\frac1{\sqrt{2m+1}-1}=a_{2m+1}$ (Theorem~\ref{thm:astmono}, Step~2). So Step~2 breaks: the even partial sums are decreasing instead of nondecreasing, and they are not bounded below (they tend to $-\infty$ by Theorem~\ref{thm:astmono}), so the Monotone Convergence Theorem gives nothing.
 \end{description}
 
 \end{document}
