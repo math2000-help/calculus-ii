@@ -2,12 +2,14 @@
 \usepackage[notes]{calc}
 \calcmodule{11}{2}{Properties of Power Series}
 \calcxdoc{11.1}
+\calcxdoc{10.1}
 \calcxdoc{10.2}
 \calcxdoc{10.3}
 \calcxdoc{10.4}
 \calcxdoc{10.5}
 \calcxdoc{10.6}
 \calcxdoc{10.7}
+\calcxdoc{10.8}
 \calcxapp
 
 \begin{document}
@@ -25,6 +27,8 @@ A Taylor polynomial stops at some degree. What if it never stops? A polynomial w
   \item build new power series from a known one by sums, powers of $x$, substitution, differentiation and integration, find where they converge, and use them to evaluate numerical series.
 \end{itemize}
 
+\textbf{How to read the worked solutions.} Every example in this section follows the same plan, and the plan is the method itself. (i)~A line headed \emph{Why this method} says why the Ratio Test or the Root Test fits the series, why a substitution, a differentiation or an integration is used, and which center is natural. (ii)~Every radius is found by writing the limit of the test, with all its algebra (factorials cancelled, powers combined, the highest power of $k$ divided out), and the limit is then turned into an inequality for $x$: the \emph{open interval}. (iii)~Each endpoint is then treated \emph{separately}: the endpoint is substituted, the resulting numerical series is named, the test used is named together with its hypotheses, and the verdict is stated. (iv)~The interval is written with brackets, round for an endpoint that diverges and square for one that converges. (v)~A \emph{check} tests one point inside the interval and one point outside it (a numerical value, a second test, or a graph). (vi)~Whenever a series is differentiated or integrated, the solution says that the radius does not change and that the endpoints must be tested again, and then tests them. Every error estimate gets a \emph{rate, sign and bound} line, and bounds are rounded \emph{outward}: an upper bound is rounded up and a lower bound down. Cited by number: the tests and theorems of Sections~10.1 to 10.8 and Section~11.1. Quoted without proof, and marked where they occur: the existence of the radius and term-by-term differentiation and integration, whose complete proofs are in Appendix~F.
+
 % ---------------------------------------------------------------------
 \subsection*{From polynomials to power series}
 
@@ -33,12 +37,48 @@ A \emph{power series centered at $a$} is a series
 \[
 \sum_{k=0}^\infty c_k(x-a)^k=c_0+c_1(x-a)+c_2(x-a)^2+\cdots,
 \]
-where $a$ and the \emph{coefficients} $c_k$ are real numbers and $x$ is a variable (with $(x-a)^0=1$ even for $x=a$). For each fixed $x$ it is an ordinary series of Chapter 10. It defines a function $f(x)=\sum c_k(x-a)^k$ on the set of $x$ where it converges, its \emph{convergence set}.
+where $a$ and the \emph{coefficients} $c_k$ are real numbers and $x$ is a variable (with $(x-a)^0=1$ even for $x=a$). For each fixed $x$ it is an ordinary series of Chapter 10 (Definition~\ref{10.1-def:series}). It defines a function $f(x)=\sum c_k(x-a)^k$ on the set of $x$ where it converges, its \emph{convergence set}.
 \end{defn}
 
-At $x=a$ every term except $c_0$ is $0$, so the convergence set always contains $a$. The partial sums $c_0+c_1(x-a)+\cdots+c_n(x-a)^n$ are polynomials in $x-a$, and when $c_k=\frac{f^{(k)}(a)}{k!}$ they are exactly the Taylor polynomials of the previous section.
+\medskip\textbf{Three things to see at once.} First, at $x=a$ every term except $c_0$ contains the factor $(x-a)^k=0$ ($k\ge1$), so the series reduces to $c_0$ and the convergence set always contains $a$. Second, the partial sums
+\[
+S_n(x)=c_0+c_1(x-a)+\cdots+c_n(x-a)^n
+\]
+are polynomials in $x-a$ of degree at most $n$, so a power series is a ``polynomial of infinite degree'': its partial sums are the polynomials of Chapter 10 evaluated one more term at a time. Third, when $c_k=\frac{f^{(k)}(a)}{k!}$ the partial sums are exactly the Taylor polynomials $p_n$ of Section~11.1 (Definition~\ref{11.1-def:taylor}).
 
-The first example is the geometric series $\sum_{k=0}^\infty x^k$, a power series with $a=0$ and every $c_k=1$. By Theorem~\ref{10.3-thm:geoseries} it converges to $\frac1{1-x}$ exactly when $\abs x<1$. Its partial sums $1+x+\cdots+x^n$ are the Taylor polynomials $p_n$ of $\frac1{1-x}$ in Example~\ref{11.1-ex:geom}, whose remainder $R_n(x)=\frac{x^{n+1}}{1-x}$ (Definition~\ref{11.1-def:remainder}) tends to $0$ exactly when $\abs x<1$. So the series \emph{converges} at $x$ when the polynomials settle down, and it converges \emph{to $f(x)$} when the remainder tends to $0$.
+\medskip\textbf{The first example: the geometric series.} The series $\sum_{k=0}^\infty x^k$ is a power series with $a=0$ and every $c_k=1$. By Theorem~\ref{10.3-thm:geoseries} its partial sums are
+\begin{align*}
+S_n(x)&=1+x+\cdots+x^n=\frac{1-x^{n+1}}{1-x} &&\text{(finite geometric sum, $x\ne1$)}\\
+\frac1{1-x}-S_n(x)&=\frac{x^{n+1}}{1-x} &&\text{(common denominator)}
+\end{align*}
+The right side of the second line is the remainder $R_n(x)$ of Definition~\ref{11.1-def:remainder}, and $S_n$ is the Taylor polynomial $p_n$ of $\frac1{1-x}$ in Example~\ref{11.1-ex:geom}. For fixed $x$ with $\abs x<1$ we have $x^{n+1}\to0$, so $R_n(x)\to0$ and $S_n(x)\to\frac1{1-x}$. For $\abs x\ge1$ the terms $x^k$ do not tend to $0$, so the series diverges by the Divergence Test (Theorem~\ref{10.4-thm:divtest}). Hence the series \emph{converges} at $x$ when the polynomials settle down, and it converges \emph{to $f(x)$} when the remainder tends to $0$; here both happen exactly for $\abs x<1$.
+%@ geo-rem | simplify((1-x**5)/(1-x) - sum(x**j for j in range(5))) == 0 and simplify(1/(1-x) - (1-x**5)/(1-x) - x**5/(1-x)) == 0 | \frac1{1-x}-S_n(x)&=\frac{x^{n+1}}{1-x}
+
+\begin{center}
+\begin{tikzpicture}[x=2.3cm,y=0.8cm]
+  \clip (-1.95,-1.3) rectangle (2.1,6.0);
+  \draw[->] (-1.65,0) -- (1.85,0) node[right] {$x$};
+  \draw[->] (0,-1) -- (0,5.4) node[above] {$y$};
+  \foreach \t/\l in {-1/-1,1/1} {\draw (\t,0.1) -- (\t,-0.1) node[below] {$\l$};}
+  \draw[dashed,gray] (-1,0.3) -- (-1,5.9);
+  \draw[dashed,gray] (1,0.3) -- (1,5.9);
+  \draw[very thick,domain=-1.6:0.8,samples=80,variable=\x] plot ({\x},{1/(1-\x)});
+  \draw[blue!70!black,thick,domain=-1.6:1.6,samples=80,variable=\x] plot ({\x},{1+\x+\x*\x+\x*\x*\x});
+  \draw[red!70!black,thick,domain=-1.6:1.6,samples=120,variable=\x] plot ({\x},{1+\x+\x*\x+\x*\x*\x+\x*\x*\x*\x+\x*\x*\x*\x*\x+\x*\x*\x*\x*\x*\x});
+  \fill (0.5,2) circle (1.7pt);
+%@ g-geo1 | 1/(1-Q(1,2)) == 2 and sum(Q(1,2)**j for j in range(7)) == Q(127,64) | \fill (0.5,2) circle (1.7pt);
+  \node[anchor=south east] at (0.47,2.12) {$(\frac12,2)$};
+  \fill (-1,0.5) circle (1.7pt);
+%@ g-geo2 | Integer(1)/(1-(-1)) == Q(1,2) and [sum((-1)**j for j in range(n0)) for n0 in range(1,7)] == [1,0,1,0,1,0] | \fill (-1,0.5) circle (1.7pt);
+  \draw[thin] (-1,0.5) -- (-1.08,0.85);
+  \node[anchor=east] at (-1.08,0.85) {$(-1,\frac12)$};
+  \node[anchor=east,black] at (0.72,4.9) {$f$};
+  \node[anchor=east,blue!70!black] at (-1.42,-1.0) {$S_3$};
+  \node[anchor=west,red!70!black] at (-1.75,2.8) {$S_6$};
+\end{tikzpicture}
+\end{center}
+
+The figure shows $f(x)=\frac1{1-x}$ (black) and the partial sums $S_3$ (blue) and $S_6$ (red) of $\sum x^k$. Between the dashed lines $x=\pm1$ the polynomials hug the graph of $f$, and $S_6$ is closer than $S_3$; at $x=\frac12$ we have $f=2$ and $S_6=\frac{127}{64}=1.984375$. Outside the dashed lines the polynomials leave the graph at once (to the right of $x=1$ they shoot upward, and $f$ itself is not even defined at $x=1$). At $x=-1$ the polynomials take the values $1,0,1,0,\dots$ and never settle, while $f(-1)=\frac12$.
 
 \begin{think}{Which points converge?}{partial}
 In Example~\ref{11.1-ex:geom} the polynomials $p_n(x)$ approached $f(x)=\frac1{1-x}$ at $x=\frac12$ but not at $x=-1$ or $x=2$. Which of the three numbers lie in the convergence set of $\sum x^k$? What happens to the remainder at the other two?
@@ -60,19 +100,38 @@ A power series $\sum_{k=0}^\infty c_k(x-a)^k$ converges in exactly one of three 
 \end{enumerate}
 \end{thm}
 %%@omitted conv  (the proof is Theorem F.2 in Appendix F)
-\emph{The proof is in Appendix~F} (Theorems~\ref{app-thm:abel} and~\ref{app-thm:radius}); it needs the least upper bound property of Appendix~A, because $R$ is a least upper bound. The idea: if the series converges at $x_0$, its terms $c_k(x_0-a)^k$ tend to $0$, so they are bounded, and then $\abs{c_k(x-a)^k}$ is below a geometric series for every $x$ closer to $a$ than $x_0$.
+\textbf{The proof is not given in the notes.} It needs the least upper bound property of the real numbers (Appendix~A), which lies beyond this course, because $R$ is defined as a least upper bound. The complete proof is in Appendix~F (Theorems~\ref{app-thm:abel} and~\ref{app-thm:radius}). Here is its outline in three named steps.
+\begin{enumerate}[nosep]
+  \item \emph{Step 1: one convergent point controls all nearer points.} Suppose the series converges at $x_0$. Then its terms $c_k(x_0-a)^k$ tend to $0$ (Divergence Test, Theorem~\ref{10.4-thm:divtest}), so they are bounded: $\abs{c_k}\,s^k\le B$ for all $k$, where $s=\abs{x_0-a}$.
+  \item \emph{Step 2: comparison with a geometric series.} If $\abs{x-a}<s$, put $t=\abs{x-a}/s<1$. Then $\abs{c_k(x-a)^k}=\abs{c_k}s^kt^k\le Bt^k$, and $\sum Bt^k$ converges (Theorem~\ref{10.3-thm:geoseries}), so $\sum\abs{c_k(x-a)^k}$ converges by the Comparison Test (Theorem~\ref{10.5-thm:comp}).
+  \item \emph{Step 3: the radius.} Let $S$ be the set of distances $\abs{x-a}$ at which the series converges. If $S$ is unbounded, case~1 follows from Step~2; if $S=\{0\}$, we are in case~3; otherwise $R=\sup S$ exists (least upper bound property), and Step~2 gives convergence for $\abs{x-a}<R$, while $\abs{x-a}>R$ lies outside $S$.
+\end{enumerate}
 
 \begin{defn}{Radius and interval of convergence}{radius}
 In Theorem~\ref{thm:conv} the number $R$ is the \emph{radius of convergence}: $R=\infty$ in case 1, $R=0$ in case 3. The set of $x$ where the series converges is its \emph{interval of convergence}. It contains $(a-R,a+R)$ and possibly one or both endpoints $a\pm R$ (and is $\R$ if $R=\infty$ and $\{a\}$ if $R=0$).
 \end{defn}
 
-The theorem says \emph{nothing} about the endpoints. For example, $(2,6)$, $[2,6)$, $(2,6]$ and $[2,6]$ all have center $4$ and radius $2$.
+\medskip\textbf{Two consequences, used constantly.} Let the radius be $R$.
+\begin{enumerate}[nosep]
+  \item \emph{Convergence at $x_0$ forces $R\ge\abs{x_0-a}$.} If we had $R<\abs{x_0-a}$, then $x_0$ would lie in the region $\abs{x-a}>R$ where the series diverges (Theorem~\ref{thm:conv}, case~2), a contradiction.
+  \item \emph{Divergence at $x_1$ forces $R\le\abs{x_1-a}$.} If we had $R>\abs{x_1-a}$, then $x_1$ would lie in $\abs{x-a}<R$ where the series converges, a contradiction.
+\end{enumerate}
+
+\medskip The theorem says \emph{nothing} about the endpoints. All four possibilities occur, even with the same center and radius. Take center $4$ and radius $2$, so the open interval is $(2,6)$, and consider
+\begin{align*}
+&\sum_{k=0}^\infty\frac{(x-4)^k}{2^k}: && \text{at both $x=2$ and $x=6$ the terms are $(\mp1)^k$, so interval }(2,6),\\
+&\sum_{k=1}^\infty\frac{(x-4)^k}{k\,2^k}: && \text{at $6$ it is $\sum\frac1k$ (diverges), at $2$ it is $\sum\frac{(-1)^k}k$ (converges): }[2,6),\\
+&\sum_{k=1}^\infty\frac{(-1)^k(x-4)^k}{k\,2^k}: && \text{the roles of the endpoints are exchanged: }(2,6],\\
+&\sum_{k=1}^\infty\frac{(x-4)^k}{k^2\,2^k}: && \text{at both endpoints the terms are $\pm\frac1{k^2}$: }[2,6].
+\end{align*}
+Each of these has $\abs{c_{k+1}/c_k}\to\frac12$ (for the first, the quotient is exactly $\frac12$), hence $R=2$ by Theorem~\ref{thm:radiusrule} below.
+%@ four-radii | limit(Q(1,2),k,oo) == Q(1,2) and limit(k/(2*(k+1)),k,oo) == Q(1,2) and limit(k**2/(2*(k+1)**2),k,oo) == Q(1,2) and 1/Q(1,2) == 2 | (for the first, the quotient is exactly $\frac12$)
 
 \begin{kc}{What the theorem tells us}{interval}
 A power series $\sum c_k(x-4)^k$ converges at $x=7$ and diverges at $x=-1$. What can you say about $R$? For each of $x=2$, $8$, $10$, $-2$, decide whether the series converges, diverges, or this cannot be decided.
 \end{kc}
 
-How do we find $R$? Theorem~\ref{thm:conv} is about absolute convergence, and the Ratio and Root Tests (Theorems~\ref{10.7-thm:ratio} and~\ref{10.7-thm:root}) are exactly tests for absolute convergence.
+\medskip\textbf{Why the Ratio and Root Tests.} How do we find $R$? Theorem~\ref{thm:conv} is about \emph{absolute} convergence inside the interval, and the Ratio and Root Tests (Theorems~\ref{10.7-thm:ratio} and~\ref{10.7-thm:root}) are exactly tests for absolute convergence: they give convergence when their limit is below $1$ and divergence when it is above $1$. That is the shape of the statement ``converges for $\abs{x-a}<R$, diverges for $\abs{x-a}>R$''. So the two tests find the radius, and only the endpoints, where the limit equals $1$ and the tests say nothing, need other tests.
 
 \begin{thm}{Radius from the Ratio or Root Test}{radiusrule}
 Let $\sum c_k(x-a)^k$ be a power series, and let $L$ be a number $\ge0$ or $\infty$.
@@ -83,58 +142,189 @@ Let $\sum c_k(x-a)^k$ be a power series, and let $L$ be a number $\ge0$ or $\inf
 Here $1/0=\infty$ and $1/\infty=0$.
 \end{thm}
 \begin{proof}
-Fix $x\ne a$ and put $a_k=c_k(x-a)^k$. In case~1 all $a_k\ne0$ and $\abs{a_{k+1}/a_k}=\abs{c_{k+1}/c_k}\,\abs{x-a}\to L\abs{x-a}$; in case~2, $\abs{a_k}^{1/k}=\abs{c_k}^{1/k}\abs{x-a}\to L\abs{x-a}$. By the Ratio Test (case~1) or the Root Test (case~2), the series converges absolutely if $L\abs{x-a}<1$ and diverges if $L\abs{x-a}>1$ (including $L=\infty$). If $L=0$ then $L\abs{x-a}=0<1$ for every $x$, so the series converges for all $x$: $R=\infty$. If $0<L<\infty$ it converges absolutely for $\abs{x-a}<\frac1L$ and diverges for $\abs{x-a}>\frac1L$, so $R=\frac1L$. If $L=\infty$ it diverges for every $x\ne a$, so $R=0$.
+\emph{Hypotheses.} Part~1: $c_k\ne0$ for all $k$ and $\abs{c_{k+1}/c_k}\to L$. Part~2: $\abs{c_k}^{1/k}\to L$. In both parts $L\in[0,\infty]$.
+
+\medskip\emph{Step 1: the terms for a fixed $x$.} Fix $x\ne a$ (at $x=a$ the series converges trivially) and put $a_k=c_k(x-a)^k$. In part~1 every $a_k\ne0$ and
+\begin{align*}
+\abs{\frac{a_{k+1}}{a_k}}&=\abs{\frac{c_{k+1}}{c_k}}\,\abs{x-a} &&\text{(cancel $\lvert x-a\rvert^k$, which is $\ne0$)}\\
+&\longrightarrow L\,\abs{x-a} &&\text{(limit law, hypothesis of part 1)}
+\end{align*}
+In part~2,
+\begin{align*}
+\abs{a_k}^{1/k}&=\abs{c_k}^{1/k}\,\abs{x-a} &&\text{($(\lvert x-a\rvert^k)^{1/k}=\lvert x-a\rvert$)}\\
+&\longrightarrow L\,\abs{x-a} &&\text{(limit law, hypothesis of part 2)}
+\end{align*}
+(If $L=\infty$ both quantities tend to $\infty$, since $\abs{x-a}>0$.) The limit laws used are those of Theorem~\ref{10.2-thm:laws}.
+
+\medskip\emph{Step 2: apply the test.} By the Ratio Test (Theorem~\ref{10.7-thm:ratio}) in part~1, or the Root Test (Theorem~\ref{10.7-thm:root}) in part~2, with the limit $r=L\abs{x-a}$: the series converges absolutely if $L\abs{x-a}<1$ and diverges if $L\abs{x-a}>1$ (this includes $L=\infty$).
+
+\medskip\emph{Step 3: the three cases for $L$.}
+\begin{itemize}[nosep]
+  \item \emph{$L=0$.} Then $L\abs{x-a}=0<1$ for every $x$, so the series converges absolutely for all $x$: case~1 of Theorem~\ref{thm:conv}, $R=\infty=1/0$.
+  \item \emph{$0<L<\infty$.} Then $L\abs{x-a}<1\iff\abs{x-a}<\frac1L$ and $L\abs{x-a}>1\iff\abs{x-a}>\frac1L$. So the series converges absolutely for $\abs{x-a}<\frac1L$ and diverges for $\abs{x-a}>\frac1L$. The number $R$ of Theorem~\ref{thm:conv} is determined by these two properties (Theorem~\ref{app-thm:radius}: two different numbers cannot both have them), so $R=\frac1L$.
+  \item \emph{$L=\infty$.} Then $L\abs{x-a}>1$ for every $x\ne a$, so the series diverges for every $x\ne a$: case~3, $R=0=1/\infty$.
+\end{itemize}
+%@ rr-ex | limit(k/(2*(k+1)),k,oo) == Q(1,2) and 1/Q(1,2) == 2 and limit(3*(k+1)/(k+2),k,oo) == 3 and 1/Integer(3) == Q(1,3) | $R=0=1/\infty$
 \end{proof}
 
+\medskip\textbf{Which test to use.} The Root Test is the more powerful of the two: if $\abs{c_{k+1}/c_k}\to L$ then also $\abs{c_k}^{1/k}\to L$ (Theorem~\ref{10.7-thm:ratroot}), so the root version of the rule works whenever the ratio version does, and sometimes when it does not. In practice, use the Ratio Test when the coefficients contain factorials or products of consecutive factors (the quotient $c_{k+1}/c_k$ then collapses), and the Root Test when they contain $k$-th powers (the root removes the power).
+
 \begin{warn}[Gaps in the exponents]
-If some $c_k=0$ (a series such as $\sum x^{2k}/4^k$ has no odd powers), the quotient $c_{k+1}/c_k$ is undefined or $0$ and $\abs{c_k}^{1/k}$ may have no limit, so Theorem~\ref{thm:radiusrule} does not apply directly. Apply the Ratio or Root Test to the \emph{terms} $a_k$ of the series for fixed $x$ instead (Example~\ref{ex:gaps}).
+If some $c_k=0$ (a series such as $\sum x^{2k}/4^k$ has no odd powers), the quotient $c_{k+1}/c_k$ is undefined or $0$ and $\abs{c_k}^{1/k}$ may have no limit, so Theorem~\ref{thm:radiusrule} does not apply directly. For $\sum x^{2k}/4^k$ written as $\sum c_jx^j$ we have $c_j=2^{-j}$ for even $j$ and $c_j=0$ for odd $j$: the quotient $c_2/c_1$ has a zero denominator, and $\abs{c_j}^{1/j}$ equals $\frac12$ for even $j$ and $0$ for odd $j$, so it has no limit. Apply the Ratio or Root Test to the \emph{terms} $a_k$ of the series for fixed $x$ instead (Example~\ref{ex:gaps}).
 \end{warn}
 
 \begin{proc}{Radius and interval of convergence}{interval}
 \begin{enumerate}[nosep]
-  \item \emph{Interior.} Apply the Ratio Test (factorials, products of consecutive terms) or the Root Test ($k$-th powers) to the terms. The test gives $r=\abs{x-a}/R$; solve $r<1$ for the open interval $(a-R,a+R)$. For $\abs{x-a}>R$, $r>1$ and the series diverges.
-  \item \emph{Endpoints.} At $x=a\pm R$ both tests give $r=1$ and say nothing. Substitute each endpoint and test the resulting numerical series with the tests of Chapter 10: the Divergence Test (Theorem~\ref{10.4-thm:divtest}), $p$-series and the Integral Test (Theorems~\ref{10.4-thm:pseries}, \ref{10.4-thm:inttest}), comparison (Theorems~\ref{10.5-thm:comp}, \ref{10.5-thm:lct}), the Alternating Series Test (Theorem~\ref{10.6-thm:ast}).
+  \item \emph{Interior.} Apply the Ratio Test (factorials, products of consecutive terms) or the Root Test ($k$-th powers) to the terms. Write the limit with all its algebra. The test gives $r=\abs{x-a}/R$; solve $r<1$ for the open interval $(a-R,a+R)$. For $\abs{x-a}>R$, $r>1$ and the series diverges.
+  \item \emph{Endpoints, one at a time.} At $x=a\pm R$ both tests give $r=1$ and say nothing. Substitute each endpoint and test the resulting numerical series with the tests of Chapter 10, choosing the test as in Procedure~\ref{10.8-proc:choose}: the Divergence Test (Theorem~\ref{10.4-thm:divtest}), $p$-series and the Integral Test (Theorems~\ref{10.4-thm:pseries}, \ref{10.4-thm:inttest}), comparison (Theorems~\ref{10.5-thm:comp}, \ref{10.5-thm:lct}), the Alternating Series Test (Theorem~\ref{10.6-thm:ast}). State the hypotheses of the test and the verdict for each endpoint.
   \item \emph{Conclude} with the interval, including exactly the endpoints that converge.
+  \item \emph{Check.} Test one point inside the interval (the series should converge; compare a partial sum with a known value) and one point outside (the terms should not tend to $0$).
 \end{enumerate}
 \end{proc}
 
 \begin{exmp}{Factorials: radius $\infty$ and radius $0$}{fact}
 Find the radius and interval of convergence of (a)~$\displaystyle\sum_{k=0}^\infty\frac{3^kx^k}{k!}$ and (b)~$\displaystyle\sum_{k=0}^\infty\frac{k!\,(x+1)^k}{10^k}$.
 
-\textbf{Solution.} (a) The center is $0$ and $c_k=\frac{3^k}{k!}\ne0$. Then
-\[
-\abs{\frac{c_{k+1}}{c_k}}=\frac{3^{k+1}\,k!}{(k+1)!\,3^k}=\frac3{k+1}\to0 ,
-\]
-%@ ex1a | simplify(gammasimp((3**(k+1)/factorial(k+1))/(3**k/factorial(k))) - 3/(k+1)) == 0 and limit(3/(k+1),k,oo) == 0 | \frac3{k+1}\to0
-so $L=0$ and $R=\infty$ (Theorem~\ref{thm:radiusrule}): the interval is $(-\infty,\infty)$. (b) The center is $-1$ and $c_k=\frac{k!}{10^k}$:
-\[
-\abs{\frac{c_{k+1}}{c_k}}=\frac{(k+1)!\,10^k}{10^{k+1}\,k!}=\frac{k+1}{10}\to\infty ,
-\]
-%@ ex1b | simplify(gammasimp((factorial(k+1)/10**(k+1))/(factorial(k)/10**k)) - (k+1)/10) == 0 and limit((k+1)/10,k,oo) == oo and Q(1,1)/10 == Q(1,10) | \frac{k+1}{10}\to\infty
-so $L=\infty$ and $R=0$. The series converges only at the center $x=-1$, where it equals $c_0=1$. In (a) the factorial in the denominator wins against any power; in (b) it is in the numerator and wins the other way.
+\textbf{Why this method.} Both coefficient sequences contain a factorial, and the quotient $c_{k+1}/c_k$ of consecutive factorials collapses to a single factor ($(k+1)!=(k+1)\,k!$). So the Ratio Test in the form of Theorem~\ref{thm:radiusrule}(1) is the natural tool. The centers are read off the powers: $x=x-0$ in~(a) and $x+1=x-(-1)$ in~(b).
+
+\medskip\textbf{Solution (a).} The center is $0$, and $c_k=\frac{3^k}{k!}\ne0$ for every $k$ (hypothesis of Theorem~\ref{thm:radiusrule}(1)). Then
+\begin{align*}
+\abs{\frac{c_{k+1}}{c_k}}&=\frac{3^{k+1}}{(k+1)!}\cdot\frac{k!}{3^k} &&\text{(quotient of consecutive coefficients)}\\
+&=\frac{3^{k+1}}{3^k}\cdot\frac{k!}{(k+1)\,k!} &&\text{(since $(k+1)!=(k+1)\,k!$)}\\
+&=\frac3{k+1} &&\text{(cancel $3^k$ and $k!$)}\\
+&\longrightarrow0 &&\text{(as $k\to\infty$)}
+\end{align*}
+%@ ex1a | simplify(gammasimp((3**(k+1)/factorial(k+1))/(3**k/factorial(k))) - 3/(k+1)) == 0 and limit(3/(k+1),k,oo) == 0 | &=\frac3{k+1} &&\text{(cancel $3^k$ and $k!$)}
+So $L=0$ and $R=\infty$ (Theorem~\ref{thm:radiusrule}): the series converges absolutely for every $x$, and the interval is $(-\infty,\infty)$. There are no endpoints to test.
+
+\medskip\emph{Check.} Take $x=1$: the series is $\sum\frac{3^k}{k!}$, with terms $1,\ 3,\ 4.5,\ 4.5,\ 3.375,\ 2.025,\dots$ The partial sum through $k=15$ is $20.08553$, and $e^3=20.08554$ (the series is that of $e^{3x}$, a fact that belongs to the section on Taylor series; here it is only a numerical comparison). Take a large $x$, say $x=10$: the terms are $\frac{30^k}{k!}$ with ratio $\frac{30}{k+1}$, which is below $1$ from $k=30$ on, so the terms eventually decrease to $0$ although they first grow enormously (the largest term is about $7.8\times10^{11}$).
+%@ ex1a-chk | abs(float(sum(Q(3**j,factorial(j)) for j in range(16)))-20.08553)<1e-5 and abs(float(exp(3))-20.08554)<1e-5 and abs(30.0**30/float(factorial(30))-7.76e11)<1e10 and Q(30,31) < 1 and RND(sum(Q(3**j,factorial(j)) for j in range(16)),5) == Q(2008553,10**5) | (the largest term is about $7.8\times10^{11}$)
+
+\medskip\textbf{Solution (b).} The center is $-1$ and $c_k=\frac{k!}{10^k}\ne0$. Then
+\begin{align*}
+\abs{\frac{c_{k+1}}{c_k}}&=\frac{(k+1)!}{10^{k+1}}\cdot\frac{10^k}{k!} &&\text{(quotient of consecutive coefficients)}\\
+&=\frac{(k+1)\,k!}{k!}\cdot\frac{10^k}{10\cdot10^k} &&\text{(split off $(k+1)!$ and $10^{k+1}$)}\\
+&=\frac{k+1}{10} &&\text{(cancel $k!$ and $10^k$)}\\
+&\longrightarrow\infty &&\text{(as $k\to\infty$)}
+\end{align*}
+%@ ex1b | simplify(gammasimp((factorial(k+1)/10**(k+1))/(factorial(k)/10**k)) - (k+1)/10) == 0 and limit((k+1)/10,k,oo) == oo and Q(1,1)/10 == Q(1,10) | &=\frac{k+1}{10} &&\text{(cancel $k!$ and $10^k$)}
+So $L=\infty$ and $R=0$ (Theorem~\ref{thm:radiusrule}): the series converges only at the center $x=-1$, where it equals $c_0=1$ (all other terms contain $(x+1)^k=0$). The interval is $\{-1\}$.
+
+\medskip\emph{Check.} Take a point very close to the center, $x=-0.9$, so $(x+1)^k/10^k=(0.01)^k$ and $a_k=k!\,(0.01)^k$. The ratio $\frac{a_{k+1}}{a_k}=\frac{k+1}{100}$ is below $1$ for $k\le98$ and above $1$ for $k\ge100$. So the terms decrease until $k=99$ (where $a_{99}=a_{100}\approx9.3\times10^{-43}$, already tiny), and then increase without bound: $a_k\not\to0$ and the series diverges by the Divergence Test (Theorem~\ref{10.4-thm:divtest}), although $x=-0.9$ is within $0.1$ of the center.
+
+%@ ex1b-chk | Q(99+1,100) == 1 and Q(98+1,100) < 1 and abs(float(factorial(99)*Q(1,100)**99)-9.33e-43)<1e-44 and factorial(99)*Q(1,100)**99 == factorial(100)*Q(1,100)**100 | where $a_{99}=a_{100}\approx9.3\times10^{-43}$
+
+\medskip\emph{Conclusion.} In~(a) the factorial in the denominator beats any exponential (this is the sequence fact $\frac{b^n}{n!}\to0$ of Theorem~\ref{10.2-thm:growth}(c)) and the series converges everywhere; in~(b) it is in the numerator and wins the other way, so the series converges only at its center.
 \end{exmp}
 
 \begin{exmp}{The Root Test, and endpoints that diverge}{root}
 Find the radius and interval of convergence of $\displaystyle\sum_{k=1}^\infty\left(\frac k{3k+1}\right)^k(x+2)^k$.
 
-\textbf{Solution.} The $k$-th power suggests the Root Test. With $a_k$ the $k$-th term, $\abs{a_k}^{1/k}=\frac k{3k+1}\abs{x+2}\to\frac{\abs{x+2}}3$.
-%@ ex2a | limit(k/(3*k+1),k,oo) == Q(1,3) | \to\frac{\abs{x+2}}3
-So the series converges absolutely when $\abs{x+2}<3$, that is $-5<x<1$, and diverges when $\abs{x+2}>3$: $R=3$. At the endpoints the Root Test gives $r=1$, so we substitute. At $x=1$ the terms are $\left(\frac{3k}{3k+1}\right)^k=\left(1+\frac1{3k}\right)^{-k}\to e^{-1/3}\approx0.7165\ne0$ (because $\left(1+\frac1{3k}\right)^{3k}\to e$); at $x=-5$ the terms are $(-1)^k$ times these, so they do not tend to $0$ either. Both endpoints diverge by the Divergence Test (Theorem~\ref{10.4-thm:divtest}), and the interval is $(-5,1)$.
-%@ ex2b | limit((3*k/(3*k+1))**k,k,oo) == exp(-Q(1,3)) and abs(float(exp(-Q(1,3)))-0.7165)<1e-4 and -2-3 == -5 | e^{-1/3}\approx0.7165\ne0
+\textbf{Why this method.} The whole coefficient is raised to the power $k$, so the $k$-th root removes the power at once, while the quotient of consecutive terms would contain the awkward factor $\left(\frac{k+1}{3k+4}\right)^{k+1}\big/\left(\frac k{3k+1}\right)^k$. The Root Test is the natural choice. The center is $-2$, because the series is in powers of $x+2=x-(-2)$.
+
+\medskip\textbf{Step 1: the limit.} Let $a_k$ be the $k$-th term. All $a_k$ are defined, and for $k\ge1$
+\begin{align*}
+\abs{a_k}^{1/k}&=\frac k{3k+1}\,\abs{x+2} &&\text{(the $k$-th root undoes the power $k$)}\\
+&=\frac1{3+\frac1k}\,\abs{x+2} &&\text{(divide numerator and denominator by $k$)}\\
+&\longrightarrow\frac{\abs{x+2}}3 &&\text{(since $\tfrac1k\to0$)}
+\end{align*}
+%@ ex2a | limit(k/(3*k+1),k,oo) == Q(1,3) and simplify(k/(3*k+1) - 1/(3+1/k)) == 0 | &\longrightarrow\frac{\abs{x+2}}3 &&\text{(since $\tfrac1k\to0$)}
+
+\medskip\textbf{Step 2: the open interval.} By the Root Test (Theorem~\ref{10.7-thm:root}) the series converges absolutely when $\frac{\abs{x+2}}3<1$ and diverges when $\frac{\abs{x+2}}3>1$. Now
+\[
+\frac{\abs{x+2}}3<1\iff\abs{x+2}<3\iff-3<x+2<3\iff-5<x<1,
+\]
+so $R=3$ and the open interval is $(-5,1)$. At the two endpoints $\abs{x+2}=3$, the root limit is $1$ and the test says nothing.
+
+\medskip\textbf{Step 3: the endpoint $x=1$.} Here $x+2=3$ and
+\begin{align*}
+a_k&=\left(\frac{3k}{3k+1}\right)^k &&\text{(substitute $x+2=3$)}\\
+&=\left(1+\frac1{3k}\right)^{-k} &&\text{($\tfrac{3k}{3k+1}=1/(1+\tfrac1{3k})$)}\\
+&=\left[\left(1+\frac1{3k}\right)^{3k}\right]^{-1/3} &&\text{(write $-k=3k\cdot(-\tfrac13)$)}\\
+&\longrightarrow e^{-1/3}\approx0.7165 &&\text{($(1+\tfrac1m)^m\to e$ with $m=3k$)}
+\end{align*}
+%@ ex2b | limit((3*k/(3*k+1))**k,k,oo) == exp(-Q(1,3)) and abs(float(exp(-Q(1,3)))-0.7165)<1e-4 and simplify((3*k/(3*k+1))**k - (1+1/(3*k))**(-k)) == 0 | e^{-1/3}\approx0.7165
+The limit of $a_k$ is $e^{-1/3}\ne0$, so $\sum a_k$ \emph{diverges} by the Divergence Test (Theorem~\ref{10.4-thm:divtest}); its hypothesis is only that $a_k\not\to0$.
+
+\medskip\textbf{Step 4: the endpoint $x=-5$.} Here $x+2=-3$, so $a_k=(-1)^k\left(\frac{3k}{3k+1}\right)^k$, and $\abs{a_k}\to e^{-1/3}\ne0$ by Step~3. If $a_k\to0$ then $\abs{a_k}\to0$; so $a_k\not\to0$, and the series diverges by the Divergence Test.
+
+\medskip\textbf{Conclusion.} Both endpoints diverge, so the interval of convergence is $(-5,1)$, with $R=3$.
+
+\medskip\emph{Check.} Inside, $x=0$: $\abs{x+2}=2$, the root limit is $\frac23<1$, and the terms are $a_k=\left(\frac{2k}{3k+1}\right)^k$: $a_1=0.5$, $a_2=0.327$, and $a_{10}=0.0125$, falling roughly like $\left(\frac23\right)^k$. Outside, $x=2$: $\abs{x+2}=4$, the root limit is $\frac43>1$, and $a_{10}=\left(\frac{40}{31}\right)^{10}=12.8$ is large: the terms grow, so the series diverges (Divergence Test).
+%@ ex2c | Q(2,4) == Q(1,2) and RND(Q(4,7)**2,3) == Q(327,1000) and RND(Q(20,31)**10,4) == Q(125,10**4) and RND(Q(40,31)**10,1) == Q(128,10) | $a_{10}=\left(\frac{40}{31}\right)^{10}=12.8$ is large
 \end{exmp}
 
 \begin{exmp}{One endpoint converges conditionally}{ast}
 Find the interval of convergence of $\displaystyle\sum_{k=1}^\infty\frac{(x-3)^k}{k\,2^k}$.
 
-\textbf{Solution.} The center is $3$ and $c_k=\frac1{k2^k}$, so $\abs{\frac{c_{k+1}}{c_k}}=\frac k{2(k+1)}\to\frac12$. Hence $R=2$ and the series converges absolutely on $(1,5)$. At $x=5$ the series is $\sum\frac1k$, the harmonic series (Theorem~\ref{10.4-thm:harm}): divergent. At $x=1$ it is $\sum\frac{(-1)^k}k$, which converges by the Alternating Series Test (Theorem~\ref{10.6-thm:ast}) (the terms $\frac1k$ decrease to $0$), but not absolutely. The interval of convergence is $[1,5)$.
-%@ ex3 | limit(k/(2*(k+1)),k,oo) == Q(1,2) and 1/Q(1,2) == 2 and 3-2 == 1 | $[1,5)$
+\textbf{Why this method.} The coefficients $c_k=\frac1{k2^k}$ contain a product of a power and a polynomial factor, no factorial and no $k$-th power of a $k$-dependent base, so the quotient $c_{k+1}/c_k$ is simple and the Ratio Test (Theorem~\ref{thm:radiusrule}(1)) fits. The center is $3$ because the powers are of $x-3$.
+
+\medskip\textbf{Step 1: the limit.} Here $c_k=\frac1{k2^k}\ne0$ and
+\begin{align*}
+\abs{\frac{c_{k+1}}{c_k}}&=\frac{1}{(k+1)2^{k+1}}\cdot\frac{k\,2^k}{1} &&\text{(quotient of consecutive coefficients)}\\
+&=\frac k{k+1}\cdot\frac12 &&\text{(cancel $2^k$; $2^{k+1}=2\cdot2^k$)}\\
+&=\frac12\cdot\frac1{1+\frac1k} &&\text{(divide by $k$)}\\
+&\longrightarrow\frac12 &&\text{(since $\tfrac1k\to0$)}
+\end{align*}
+%@ ex3 | limit(k/(2*(k+1)),k,oo) == Q(1,2) and 1/Q(1,2) == 2 and 3-2 == 1 and 3+2 == 5 | &\longrightarrow\frac12 &&\text{(since $\tfrac1k\to0$)}
+So $L=\frac12$, $R=\frac1L=2$, and the series converges absolutely when $\abs{x-3}<2$, that is on $(1,5)$, and diverges for $\abs{x-3}>2$.
+
+\medskip\textbf{Step 2: the endpoint $x=5$.} Here $x-3=2$ and $a_k=\frac{2^k}{k2^k}=\frac1k$. The series is the harmonic series, which diverges (Theorem~\ref{10.4-thm:harm}).
+
+\medskip\textbf{Step 3: the endpoint $x=1$.} Here $x-3=-2$ and $a_k=\frac{(-2)^k}{k2^k}=\frac{(-1)^k}k$. Put $b_k=\frac1k$. The hypotheses of the Alternating Series Test (Theorem~\ref{10.6-thm:ast}) hold: the signs alternate; $b_k>0$; $b_{k+1}=\frac1{k+1}<\frac1k=b_k$ so the $b_k$ decrease; and $b_k\to0$. So the series converges. It does not converge absolutely, because $\sum\abs{a_k}=\sum\frac1k$ diverges. So the convergence at $x=1$ is \emph{conditional}.
+
+\medskip\textbf{Conclusion.} $x=1$ converges and $x=5$ diverges, so the interval of convergence is $[1,5)$, with $R=2$.
+
+\medskip\emph{Check.} Inside, $x=4$: $\abs{x-3}=1<2$ and the series is $\sum\frac1{k2^k}$, whose sum of the first ten terms is $0.69306$; it is the series $-\ln(1-t)$ at $t=\frac12$, so we expect $\ln2=0.69315$ (a fact for the section on Taylor series; here a numerical comparison). Outside, $x=6$: $\abs{x-3}=3>2$ and $a_{10}=\frac{3^{10}}{10\cdot2^{10}}=\frac{1.5^{10}}{10}=5.77$, so the terms do not tend to $0$. At the endpoint $x=1$ the Alternating Series Test also gives the location of the sum (Theorem~\ref{10.6-thm:remainder}): it lies between $s_3=-\frac56$ and $s_4=-\frac7{12}$ (the negative of the standard alternating series, so Theorem~\ref{10.6-thm:remainder} applies to $-S$), that is in $[-0.8334,\,-0.5833]$ (lower end rounded down, upper end up), and the partial sums $-1,\,-0.5,\,-0.833,\,-0.583,\,-0.783,\,-0.617$ zigzag toward it.
+%@ ex3c | abs(float(sum(Q(1,j*2**j) for j in range(1,11)))-0.69306)<1e-5 and abs(float(log(2))-0.69315)<1e-5 and RND(Q(3,2)**10/10,2) == Q(577,100) | $a_{10}=\frac{3^{10}}{10\cdot2^{10}}=\frac{1.5^{10}}{10}=5.77$
+%@ ex3d | floor(-Q(5,6)*10**4)/Integer(10**4) == Q(-8334,10**4) and ceiling(-Q(7,12)*10**4)/Integer(10**4) == Q(-5833,10**4) and [RND(sum(Q((-1)**j,j) for j in range(1,n0+1)),3) for n0 in range(1,7)] == [-1,Q(-1,2),Q(-833,1000),Q(-583,1000),Q(-783,1000),Q(-617,1000)] | -0.617$ zigzag toward it
+
+\begin{center}
+\begin{tikzpicture}[x=0.8cm,y=1.6cm]
+  \draw[->] (-1.3,0) -- (7.5,0) node[right] {$x$};
+  \draw[->] (-1,-0.1) -- (-1,2.2) node[above] {$r$};
+  \fill[blue!12] (1,1) -- (3,0) -- (5,1) -- cycle;
+  \draw[dashed,gray] (-1,1) -- (7.2,1);
+  \draw[very thick] (-1,2) -- (3,0) -- (7,2);
+  \foreach \t in {1,3,5} {\draw (\t,0.03) -- (\t,-0.03) node[below] {$\t$};}
+  \draw (-1.05,1) -- (-0.95,1) node[right,xshift=1pt] {$1$};
+  \fill (1,1) circle (2pt);
+%@ g-r1 | abs(1-3)/Integer(2) == 1 | \fill (1,1) circle (2pt);
+  \filldraw[fill=white] (5,1) circle (2pt);
+%@ g-r2 | abs(5-3)/Integer(2) == 1 | \filldraw[fill=white] (5,1) circle (2pt);
+  \node[anchor=south,text=black] at (3,1.07) {$r<1$ on $(1,5)$};
+  \node[text=black] at (3,0.72) {converges};
+  \node[anchor=west,text=black] at (5.35,0.45) {diverges};
+  \node[anchor=east,text=black] at (0.4,0.45) {diverges};
+\end{tikzpicture}
+\end{center}
+
+The figure plots the Ratio Test limit $r(x)=\frac{\abs{x-3}}2$ of this example against the level $1$. The shaded triangle is where $r<1$: the open interval $(1,5)$. At the two points where $r=1$ (the dots) the Ratio Test is silent; the filled dot at $x=1$ marks the endpoint that converges (conditionally) and the open dot at $x=5$ the endpoint that diverges.
 \end{exmp}
 
 \begin{exmp}{Both endpoints converge}{both}
 Find the interval of convergence of $\displaystyle\sum_{k=1}^\infty\frac{(x+1)^k}{k^2\,2^k}$.
 
-\textbf{Solution.} Center $-1$, $c_k=\frac1{k^22^k}$, $\abs{\frac{c_{k+1}}{c_k}}=\frac{k^2}{2(k+1)^2}\to\frac12$, so $R=2$ and the open interval is $(-3,1)$. At $x=1$ the series is $\sum\frac1{k^2}$, a convergent $p$-series (Theorem~\ref{10.4-thm:pseries}). At $x=-3$ it is $\sum\frac{(-1)^k}{k^2}$, which converges absolutely, because $\sum\frac1{k^2}$ converges. So the interval is $[-3,1]$.
-%@ ex4 | limit(k**2/(2*(k+1)**2),k,oo) == Q(1,2) and -1-2 == -3 | $[-3,1]$
+\textbf{Why this method.} The coefficients $c_k=\frac1{k^22^k}$ are a polynomial factor times a power, so the quotient $c_{k+1}/c_k$ is a simple rational expression and the Ratio Test fits (a root would need $k^{2/k}\to1$ as an extra fact). The center is $-1$.
+
+\medskip\textbf{Step 1: the limit.}
+\begin{align*}
+\abs{\frac{c_{k+1}}{c_k}}&=\frac{k^2\,2^k}{(k+1)^2\,2^{k+1}} &&\text{(quotient of consecutive coefficients)}\\
+&=\frac12\left(\frac k{k+1}\right)^2 &&\text{(cancel $2^k$)}\\
+&=\frac12\left(\frac1{1+\frac1k}\right)^2 &&\text{(divide by $k$)}\\
+&\longrightarrow\frac12 &&\text{(since $\tfrac1k\to0$)}
+\end{align*}
+%@ ex4 | limit(k**2/(2*(k+1)**2),k,oo) == Q(1,2) and simplify(k**2/(2*(k+1)**2) - Q(1,2)*(1/(1+1/k))**2) == 0 and -1-2 == -3 | &\longrightarrow\frac12 &&\text{(since $\tfrac1k\to0$)}
+So $R=2$, the series converges absolutely when $\abs{x+1}<2$, that is on $(-3,1)$, and diverges for $\abs{x+1}>2$.
+
+\medskip\textbf{Step 2: the endpoint $x=1$.} Here $x+1=2$ and $a_k=\frac{2^k}{k^22^k}=\frac1{k^2}$: a $p$-series with $p=2>1$, which converges (Theorem~\ref{10.4-thm:pseries}).
+
+\medskip\textbf{Step 3: the endpoint $x=-3$.} Here $x+1=-2$ and $a_k=\frac{(-2)^k}{k^22^k}=\frac{(-1)^k}{k^2}$. The series of absolute values $\sum\frac1{k^2}$ converges (Step~2), so the series converges absolutely, and therefore converges (Theorem~\ref{10.6-thm:absconv}).
+
+\medskip\textbf{Conclusion.} Both endpoints converge, so the interval of convergence is $[-3,1]$, with $R=2$.
+
+\medskip\emph{Check.} Inside, $x=0$: $\abs{x+1}=1<2$ and the series is $\sum\frac1{k^22^k}$; its first ten terms add to $0.58223$, and the next term is $\frac1{121\cdot2^{11}}\approx4.0\times10^{-6}$, so the tail is far smaller than the sum and the series settles near $0.5822$. Outside, $x=2$: $\abs{x+1}=3>2$ and $a_{20}=\frac{3^{20}}{400\cdot2^{20}}=\frac{1.5^{20}}{400}=8.3$, so the terms grow and the series diverges (Divergence Test).
+%@ ex4b | abs(float(sum(Q(1,j**2*2**j) for j in range(1,11)))-0.58223)<1e-5 and abs(float(Q(1,121*2**11))-4.0e-6)<1e-7 and RND(Q(3,2)**20/400,1) == Q(83,10) | =\frac{1.5^{20}}{400}=8.3
 \end{exmp}
 
 \begin{think}{Why the Ratio Test cannot settle the endpoints}{endpt}
@@ -144,14 +334,77 @@ In Examples~\ref{ex:ast} and~\ref{ex:both} the Ratio Test gave $r=\frac{\abs{x-3
 \begin{exmp}{A series with gaps}{gaps}
 Find the interval of convergence of $\displaystyle\sum_{k=0}^\infty\frac{x^{2k+1}}{4^k(2k+1)}$.
 
-\textbf{Solution.} Only odd powers of $x$ occur, so we cannot use $c_{k+1}/c_k$ (Warning above). Apply the Ratio Test to the terms $a_k=\frac{x^{2k+1}}{4^k(2k+1)}$:
+\textbf{Why this method.} Only odd powers of $x$ occur. Written as $\sum c_jx^j$, the coefficient $c_j$ is $0$ for every even $j$, so $c_{j+1}/c_j$ is undefined (Warning above) and Theorem~\ref{thm:radiusrule} does not apply directly. We apply the Ratio Test to the \emph{terms} $a_k$ for a fixed $x$, which are all nonzero when $x\ne0$. The center is $0$.
+
+\medskip\textbf{Step 1: the limit.} Fix $x\ne0$ and let $a_k=\frac{x^{2k+1}}{4^k(2k+1)}\ne0$. Then
+\begin{align*}
+\abs{\frac{a_{k+1}}{a_k}}&=\frac{\abs x^{2k+3}}{4^{k+1}(2k+3)}\cdot\frac{4^k(2k+1)}{\abs x^{2k+1}} &&\text{(quotient of consecutive terms)}\\
+&=\frac{\abs x^2}{4}\cdot\frac{2k+1}{2k+3} &&\text{($x^{2k+3}/x^{2k+1}=x^2$; $4^k/4^{k+1}=\frac14$)}\\
+&=\frac{x^2}4\cdot\frac{2+\frac1k}{2+\frac3k} &&\text{(divide by $k$)}\\
+&\longrightarrow\frac{x^2}4 &&\text{(the last factor tends to $\tfrac22=1$)}
+\end{align*}
+%@ ex5a | limit((2*k+1)/(2*k+3),k,oo) == 1 and solveset(x**2/4 < 1, x, S.Reals) == Interval.open(-2,2) and Q(1,4)*4 == 1 | &\longrightarrow\frac{x^2}4 &&\text{(the last factor tends to $\tfrac22=1$)}
+\textbf{Step 2: the open interval.} By the Ratio Test (Theorem~\ref{10.7-thm:ratio}) the series converges absolutely when $\frac{x^2}4<1$, that is $x^2<4$, that is $\abs x<2$, and diverges when $\abs x>2$: $R=2$. (At $x=0$ the series converges trivially.)
+
+\medskip\textbf{Step 3: the endpoint $x=2$.} Here $a_k=\frac{2^{2k+1}}{4^k(2k+1)}=\frac{2\cdot4^k}{4^k(2k+1)}=\frac2{2k+1}$. Compare with $b_k=\frac1k$, the harmonic series, which diverges: both sequences are positive and
 \[
-\abs{\frac{a_{k+1}}{a_k}}=\frac{x^2}4\cdot\frac{2k+1}{2k+3}\to\frac{x^2}4 .
+\frac{a_k}{b_k}=\frac{2k}{2k+1}=\frac2{2+\frac1k}\longrightarrow1\in(0,\infty).
 \]
-%@ ex5a | limit((2*k+1)/(2*k+3),k,oo) == 1 and solveset(x**2/4 < 1, x, S.Reals) == Interval.open(-2,2) and Q(1,4)*4 == 1 | \to\frac{x^2}4
-The series converges absolutely when $\frac{x^2}4<1$, that is $\abs x<2$, and diverges when $\abs x>2$: $R=2$. At $x=2$ the terms are $\frac{2^{2k+1}}{4^k(2k+1)}=\frac2{2k+1}$; since $\frac{2/(2k+1)}{1/k}\to1$, the Limit Comparison Test (Theorem~\ref{10.5-thm:lct}) with the harmonic series shows divergence. At $x=-2$ every term changes sign, so the series is $-1$ times the divergent one. The interval is $(-2,2)$.
-%@ ex5b | simplify(2**(2*k+1)/(4**k*(2*k+1)) - 2/(2*k+1)) == 0 and limit((2/(2*k+1))/(1/k),k,oo) == 1 | \frac{2^{2k+1}}{4^k(2k+1)}=\frac2{2k+1}
+By the Limit Comparison Test (Theorem~\ref{10.5-thm:lct}(1)) the series $\sum a_k$ diverges.
+%@ ex5b | simplify(2**(2*k+1)/(4**k*(2*k+1)) - 2/(2*k+1)) == 0 and limit((2/(2*k+1))/(1/k),k,oo) == 1 | \frac{a_k}{b_k}=\frac{2k}{2k+1}=\frac2{2+\frac1k}\longrightarrow1\in(0,\infty).
+
+\medskip\textbf{Step 4: the endpoint $x=-2$.} Every power is odd, so $(-2)^{2k+1}=-2^{2k+1}$ and each term is the negative of the term at $x=2$. The series is $-1$ times a divergent series, so it diverges (if it converged, so would $-1$ times it, by the constant multiple rule, Theorem~\ref{10.3-thm:props}).
+
+\medskip\textbf{Conclusion.} Both endpoints diverge, so the interval of convergence is $(-2,2)$, with $R=2$.
+
+\medskip\emph{Check.} Inside, $x=1$: the ratio limit is $\frac14<1$, and the first five terms $1,\ \frac1{12},\ \frac1{80},\ \frac1{448},\ \frac1{2304}$ add to $1.09850$ and are falling quickly. Outside, $x=3$: the ratio limit is $\frac94>1$, and $a_5=\frac{3^{11}}{4^5\cdot11}=15.7$, so the terms grow and the series diverges (Divergence Test).
+%@ ex5c | abs(float(sum(Q(1,4**j*(2*j+1)) for j in range(5)))-1.09850)<1e-5 and [4**j*(2*j+1) for j in range(5)] == [1,12,80,448,2304] and RND(Q(3**11,4**5*11),1) == Q(157,10) | $a_5=\frac{3^{11}}{4^5\cdot11}=15.7$
 \end{exmp}
+
+\medskip\textbf{The five intervals side by side.} The figure collects the results of Examples~\ref{ex:fact}, \ref{ex:root}, \ref{ex:ast}, \ref{ex:both} and~\ref{ex:gaps}. A filled dot is an endpoint that converges, an open dot one that diverges, and a red tick the center. The radius is the half-length of each interval; the endpoints must be decided one at a time, by the tests of Chapter 10.
+
+\begin{center}
+\begin{tikzpicture}[x=0.62cm,y=0.8cm]
+  \draw[->] (-5.9,0) -- (5.9,0) node[right] {$x$};
+  \foreach \t in {-4,-2,0,2,4} {\draw (\t,0.08) -- (\t,-0.08) node[below] {$\t$};}
+  \draw[very thick,<->] (-5.6,6) -- (5.6,6);
+  \draw[red!70!black] (0,5.85) -- (0,6.15);
+  \node[anchor=west] at (6.2,6) {$(-\infty,\infty)$};
+  \node[anchor=east] at (-6.2,6) {(a) factorial};
+  \draw[very thick] (-5,5) -- (1,5);
+  \filldraw[fill=white] (-5,5) circle (2pt);
+  \filldraw[fill=white] (1,5) circle (2pt);
+%@ g-iv1 | (-2-3, -2+3) == (-5,1) | \draw[very thick] (-5,5) -- (1,5);
+  \draw[red!70!black] (-2,4.85) -- (-2,5.15);
+  \node[anchor=west] at (6.2,5) {$(-5,1)$};
+  \node[anchor=east] at (-6.2,5) {root};
+  \draw[very thick] (1,4) -- (5,4);
+  \fill (1,4) circle (2pt);
+  \filldraw[fill=white] (5,4) circle (2pt);
+%@ g-iv2 | (3-2, 3+2) == (1,5) | \draw[very thick] (1,4) -- (5,4);
+  \draw[red!70!black] (3,3.85) -- (3,4.15);
+  \node[anchor=west] at (6.2,4) {$[1,5)$};
+  \node[anchor=east] at (-6.2,4) {conditional};
+  \draw[very thick] (-3,3) -- (1,3);
+  \fill (-3,3) circle (2pt);
+  \fill (1,3) circle (2pt);
+%@ g-iv3 | (-1-2, -1+2) == (-3,1) | \draw[very thick] (-3,3) -- (1,3);
+  \draw[red!70!black] (-1,2.85) -- (-1,3.15);
+  \node[anchor=west] at (6.2,3) {$[-3,1]$};
+  \node[anchor=east] at (-6.2,3) {both};
+  \draw[very thick] (-2,2) -- (2,2);
+  \filldraw[fill=white] (-2,2) circle (2pt);
+  \filldraw[fill=white] (2,2) circle (2pt);
+%@ g-iv4 | (0-2, 0+2) == (-2,2) | \draw[very thick] (-2,2) -- (2,2);
+  \draw[red!70!black] (0,1.85) -- (0,2.15);
+  \node[anchor=west] at (6.2,2) {$(-2,2)$};
+  \node[anchor=east] at (-6.2,2) {gaps};
+  \fill (-1,1) circle (2pt);
+%@ g-iv5 | sum(factorial(j)*Integer(-1+1)**j/Integer(10)**j for j in range(1,8)) == 0 | \fill (-1,1) circle (2pt);
+  \node[anchor=west] at (6.2,1) {$\{-1\}$};
+  \node[anchor=east] at (-6.2,1) {(b) factorial};
+\end{tikzpicture}
+\end{center}
 
 % ---------------------------------------------------------------------
 \subsection*{Combining power series}
@@ -165,33 +418,121 @@ Let $\sum c_k(x-a)^k$ and $\sum d_k(x-a)^k$ converge to $f(x)$ and $g(x)$ for al
 \end{enumerate}
 \end{thm}
 \begin{proof}
-(1)~The partial sums of the new series are the sum or difference of the partial sums of the two series, so they converge to $f\pm g$ at every $x$ in $I$ (Theorem~\ref{10.3-thm:props}). Suppose the radii are $R_1<R_2$. Choose $x$ with $R_1<\abs{x-a}<R_2$: the series $\sum c_k(x-a)^k$ diverges and $\sum d_k(x-a)^k$ converges. If $\sum(c_k+d_k)(x-a)^k$ converged, then so would $\sum c_k(x-a)^k$, the difference of two convergent series. So the new series diverges for $\abs{x-a}>R_1$ and converges for $\abs{x-a}<R_1$: its radius is $R_1$. (When the radii are equal, the combined radius is at least that number and can be larger: take $d_k=-c_k$.)
+\emph{Hypotheses.} The two series converge to $f$ and $g$ on $I$. Let $R_1$ and $R_2$ be their radii.
 
-(2)~$\sum_{k=0}^nc_k(x-a)^{k+m}=(x-a)^m\sum_{k=0}^nc_k(x-a)^k$ for every $n$. For $x\ne a$ the factor $(x-a)^m\ne0$, so the left side converges if and only if the sum on the right does, and the limit is $(x-a)^mf(x)$.
+\medskip\emph{Part 1, Step 1: the sum converges to $f\pm g$.} Let $x\in I$ and let $S_n$, $T_n$ be the $n$th partial sums of the two series at $x$. The $n$th partial sum of the combined series is $S_n\pm T_n$, because finitely many terms can be regrouped. Since $S_n\to f(x)$ and $T_n\to g(x)$, the limit law for sums and differences (Theorem~\ref{10.3-thm:props}) gives $S_n\pm T_n\to f(x)\pm g(x)$.
 
-(3)~For a given $x$, $\sum c_k\,u(x)^k$ is the series $\sum c_kt^k$ at the single point $t=u(x)$. It converges to $F(t)$ exactly when $t\in J$.
+\medskip\emph{Part 1, Step 2: different radii.} Suppose $R_1<R_2$ (the case $R_2<R_1$ is the same with the series exchanged); $R_2=\infty$ is allowed. Let $R'$ be the radius of the combined series.
+\begin{itemize}[nosep]
+  \item \emph{$R'\ge R_1$.} If $\abs{x-a}<R_1$ both series converge, so the combined series converges by Step~1; hence it cannot diverge at such an $x$, and $R'\ge R_1$.
+  \item \emph{$R'\le R_1$.} Choose any $x_1$ with $R_1<\abs{x_1-a}<R_2$. There $\sum c_k(x_1-a)^k$ diverges (it lies beyond $R_1$) and $\sum d_k(x_1-a)^k$ converges (it lies inside $R_2$). If $\sum(c_k+d_k)(x_1-a)^k$ converged, then $\sum c_k(x_1-a)^k=\sum(c_k+d_k)(x_1-a)^k-\sum d_k(x_1-a)^k$ would converge as a difference of two convergent series, a contradiction. So the combined series diverges at $x_1$, and $R'\le\abs{x_1-a}$ (consequence~2 after Definition~\ref{def:radius}). As $\abs{x_1-a}$ can be taken as close to $R_1$ as we like, $R'\le R_1$.
+\end{itemize}
+Hence $R'=R_1=\min(R_1,R_2)$. (When the radii are equal, the combined radius is at least that number and can be larger: take $d_k=-c_k$.)
+
+\medskip\emph{Part 2.} For every $n$ and every $x$,
+\begin{align*}
+\sum_{k=0}^nc_k(x-a)^{k+m}&=(x-a)^m\sum_{k=0}^nc_k(x-a)^k &&\text{(factor out $(x-a)^m$, finite sum)}
+\end{align*}
+For $x\ne a$ the factor $(x-a)^m\ne0$, so the left side has a limit as $n\to\infty$ if and only if the sum on the right does, and then the limit is $(x-a)^mf(x)$. So the two series converge at the same points $x\ne a$; both converge at $x=a$. The two convergence sets are the same, so the radii are the same.
+
+\medskip\emph{Part 3.} For a given $x$, $\sum c_k\,u(x)^k$ is the series $\sum c_kt^k$ at the single point $t=u(x)$. It converges, to $F(t)=F(u(x))$, exactly when $t\in J$, that is, exactly when $u(x)\in J$.
+%@ comb-pf | summation(Q(1,2)**k+Q(1,3)**k,(k,0,oo)) == Q(7,2) and expand(sum(x**j for j in range(4))*x**2 - sum(x**(j+2) for j in range(4))) == 0 and (1/Q(1,9))**Q(1,2) == 3 | $u(x)\in J$.
 \end{proof}
 
-For $\sum c_kx^k$ with radius $R$, part~3 with $u(x)=bx^m$ gives radius $(R/\abs b)^{1/m}$ and part~2 gives radius $R$.
+\medskip\textbf{Radius after a substitution $u=bx^m$.} If $\sum c_kt^k$ has radius $R$, part~3 with $u(x)=bx^m$ ($b\ne0$) converges exactly when $\abs{bx^m}<R$ and diverges when $\abs{bx^m}>R$. Since $\abs{bx^m}<R\iff\abs x^m<\frac R{\abs b}\iff\abs x<\left(\frac R{\abs b}\right)^{1/m}$ (for $m\ge1$ the map $s\mapsto s^m$ is increasing on $s\ge0$), the new radius is $\left(R/\abs b\right)^{1/m}$. Part~2 leaves the radius at $R$. An endpoint $x$ of the new interval corresponds to $u(x)=\pm R$, an endpoint of the old one, so the endpoint tests are the old ones with $t=\pm R$ (which sign occurs depends on the signs of $b$, $x$ and $m$).
 
 \begin{exmp}{Building series from $\frac1{1-x}$}{comb}
 Use $\frac1{1-x}=\sum_{k=0}^\infty x^k$ $(\abs x<1)$ to find power series, centered at $0$, and the interval of convergence for (a)~$\dfrac{6x^3}{1-x}$, (b)~$\dfrac1{1-5x}$, (c)~$\dfrac1{9+x^2}$.
 
-\textbf{Solution.} (a) By Theorem~\ref{thm:comb}(2) with $m=3$ and the constant factor $6$: $\frac{6x^3}{1-x}=\sum_{k=0}^\infty6x^{k+3}$, same interval $\abs x<1$. (b) Substitute $u=5x$: $\sum(5x)^k$ converges exactly when $\abs{5x}<1$, so the interval is $\abs x<\frac15$. (c) Write $\frac1{9+x^2}=\frac19\cdot\frac1{1-(-x^2/9)}$ and substitute $u=-\frac{x^2}9$:
+\textbf{Why this method.} Each target has the form (constant or power of $x$)$\,\times\,\frac1{1-u}$, and $\frac1{1-u}=\sum u^k$ is the sum of a geometric series with ratio $u$ (Theorem~\ref{10.3-thm:geoseries}) exactly when $\abs u<1$. So we rewrite each function in that form and use Theorem~\ref{thm:comb}: part~2 for a power of $x$, part~3 for the substitution $u$. The center is $0$ because $u$ is a multiple of a power of $x$.
+
+\medskip\textbf{Solution (a).} Part~2 with $m=3$ (and the constant factor $6$, which multiplies every term, Theorem~\ref{10.3-thm:props}):
 \[
-\frac1{9+x^2}=\frac19\sum_{k=0}^\infty\left(-\frac{x^2}9\right)^k=\sum_{k=0}^\infty\frac{(-1)^kx^{2k}}{9^{k+1}},\qquad\abs{\tfrac{x^2}9}<1\iff\abs x<3 .
+\frac{6x^3}{1-x}=6x^3\sum_{k=0}^\infty x^k=\sum_{k=0}^\infty6x^{k+3}=6x^3+6x^4+6x^5+\cdots,\qquad\abs x<1 .
 \]
-%@ ex6 | Tay(6*x**3/(1-x),0,7) == sum(6*x**j for j in range(3,8)) and Tay(1/(1-5*x),0,5) == sum((5*x)**j for j in range(6)) and solveset(Abs(5*x) < 1, x, S.Reals) == Interval.open(-Q(1,5),Q(1,5)) and Tay(1/(9+x**2),0,6) == sum((-1)**j*x**(2*j)/Integer(9)**(j+1) for j in range(4)) and solveset(Abs(x**2/9) < 1, x, S.Reals) == Interval.open(-3,3) | \abs{\tfrac{x^2}9}<1\iff\abs x<3
+The radius is unchanged ($R=1$). Endpoints: at $x=\pm1$ the terms are $6(\pm1)^{k+3}$, of absolute value $6\ne0$, so they do not tend to $0$ and both endpoints diverge (Divergence Test, Theorem~\ref{10.4-thm:divtest}). The interval is $(-1,1)$.
+%@ ex6a | Tay(6*x**3/(1-x),0,7) == sum(6*x**j for j in range(3,8)) and solveset(Abs(x) < 1, x, S.Reals) == Interval.open(-1,1) | The interval is $(-1,1)$.
+
+\medskip\emph{Check.} At $x=\frac12$ (inside): $\frac{6/8}{1/2}=\frac32$, and $\sum6\left(\frac12\right)^{k+3}=\frac68\cdot2=\frac32$. At $x=2$ (outside) the terms $6\cdot2^{k+3}$ grow.
+%@ ex6a2 | Q(6,8)/(1-Q(1,2)) == Q(3,2) and Q(6,8)*2 == Q(3,2) | $\sum6\left(\frac12\right)^{k+3}=\frac68\cdot2=\frac32$
+
+\medskip\textbf{Solution (b).} Put $u=5x$ (part~3 with $b=5$, $m=1$): $\frac1{1-5x}=\sum(5x)^k=\sum5^kx^k$, convergent exactly when $\abs{5x}<1$, that is $\abs x<\frac15$. The radius is $\left(\frac11\big/5\right)^{1/1}=\frac15$. Endpoints: at $x=\pm\frac15$ we have $u=\pm1$ and the terms $(\pm1)^k$ do not tend to $0$, so both diverge. The interval is $\left(-\frac15,\frac15\right)$.
+
+\medskip\emph{Check.} At $x=0.1$ (inside) $u=0.5$ and $\sum0.5^k=2=\frac1{1-0.5}$. At $x=0.3$ (outside) $u=1.5$ and the terms $1.5^k\to\infty$.
+%@ ex6b | Tay(1/(1-5*x),0,5) == sum((5*x)**j for j in range(6)) and solveset(Abs(5*x) < 1, x, S.Reals) == Interval.open(-Q(1,5),Q(1,5)) and 1/(1-5*Q(1,10)) == 2 | $\sum0.5^k=2=\frac1{1-0.5}$
+
+\medskip\textbf{Solution (c).} Factor $9$ out of the denominator so that the denominator has the form $1-u$:
+\begin{align*}
+\frac1{9+x^2}&=\frac1{9\left(1+\frac{x^2}9\right)} &&\text{(factor out $9$)}\\
+&=\frac19\cdot\frac1{1-\left(-\frac{x^2}9\right)} &&\text{($1+t=1-(-t)$)}\\
+&=\frac19\sum_{k=0}^\infty\left(-\frac{x^2}9\right)^k &&\text{(substitute $u=-\frac{x^2}9$)}\\
+&=\sum_{k=0}^\infty\frac{(-1)^kx^{2k}}{9^{k+1}} &&\text{($\tfrac19\cdot9^{-k}=9^{-(k+1)}$)}
+\end{align*}
+The series converges exactly when $\abs u=\frac{x^2}9<1$, that is $x^2<9$, that is $\abs x<3$. Endpoints: at $x=\pm3$, $u=-1$ and the terms are $\frac19(-1)^k$, of absolute value $\frac19\ne0$, so both endpoints diverge. The interval is $(-3,3)$, with $R=\left(1\big/\tfrac19\right)^{1/2}=3$ by the radius formula for $u=bx^m$ with $b=\frac19$ and $m=2$ (equivalently, $\abs u=1$ when $\abs x=3$).
+\[
+\frac1{9+x^2}=\frac19-\frac{x^2}{81}+\frac{x^4}{729}-\cdots,\qquad\abs x<3 .
+\]
+%@ ex6c | Tay(1/(9+x**2),0,6) == sum((-1)**j*x**(2*j)/Integer(9)**(j+1) for j in range(4)) and solveset(Abs(x**2/9) < 1, x, S.Reals) == Interval.open(-3,3) and Tay(1/(9+x**2),0,4) == Q(1,9)-x**2/81+x**4/729 | \frac19-\frac{x^2}{81}+\frac{x^4}{729}-\cdots,\qquad\abs x<3 .
+
+\medskip\emph{Check.} At $x=1$ (inside): $\sum\frac{(-1)^k}{9^{k+1}}=\frac{1/9}{1+1/9}=\frac1{10}=\frac1{9+1^2}$. At $x=4$ (outside): $\abs u=\frac{16}9>1$, the terms $\left(-\frac{16}9\right)^k/9$ grow, and the series diverges.
+%@ ex6d | Integer(1)/(9+1) == Q(1,10) and Q(16,9) > 1 and Q(1,9)/(1+Q(1,9)) == Q(1,10) | $\sum\frac{(-1)^k}{9^{k+1}}=\frac{1/9}{1+1/9}=\frac1{10}=\frac1{9+1^2}$
 \end{exmp}
 
 \begin{exmp}{One function, two centers}{centers}
 Find power series for $f(x)=\dfrac1{3-x}$ centered at $0$ and at $1$, with their intervals of convergence. Compare them at $x=-2.5$.
 
-\textbf{Solution.} At $0$: $\frac1{3-x}=\frac13\cdot\frac1{1-x/3}=\sum_{k=0}^\infty\frac{x^k}{3^{k+1}}$ for $\abs{x/3}<1$, that is $\abs x<3$. At $1$: write $3-x=2-(x-1)$, so $\frac1{3-x}=\frac12\cdot\frac1{1-(x-1)/2}=\sum_{k=0}^\infty\frac{(x-1)^k}{2^{k+1}}$ for $\abs{x-1}<2$. Each radius is the distance from the center to $x=3$, where $f$ is not defined. At $x=-2.5$, $f=\frac2{11}$. The center-$0$ series converges there ($\abs{-2.5}<3$): its sum is $\frac13\cdot\frac1{1+5/6}=\frac2{11}$. The center-$1$ series diverges there ($\abs{-3.5}>2$): its terms do not tend to $0$. Same function, but each series represents it only where it converges.
-%@ ex7 | Tay(1/(3-x),0,5) == sum(x**j/Integer(3)**(j+1) for j in range(6)) and Tay(1/(3-x),1,5) == sum((x-1)**j/Integer(2)**(j+1) for j in range(6)) and 1/(3-Q(-5,2)) == Q(2,11) and Q(1,3)/(1-Q(-5,2)/3) == Q(2,11) | its sum is $\frac13\cdot\frac1{1+5/6}=\frac2{11}$
+\textbf{Why this method.} Again the target is a multiple of $\frac1{1-u}$, so we use the geometric series with $u$ proportional to $x-a$, once for each center: $3-x=3-(x-0)$ and $3-x=2-(x-1)$. Pulling out the constant ($3$ or $2$) leaves $1-u$ with $u=\frac{x-a}{\text{constant}}$.
+
+\medskip\textbf{Center $0$.}
+\begin{align*}
+\frac1{3-x}&=\frac13\cdot\frac1{1-\frac x3} &&\text{(factor out $3$)}\\
+&=\frac13\sum_{k=0}^\infty\left(\frac x3\right)^k &&\text{(geometric series, $u=\frac x3$)}\\
+&=\sum_{k=0}^\infty\frac{x^k}{3^{k+1}} &&\text{($\tfrac13\cdot3^{-k}=3^{-(k+1)}$)}
+\end{align*}
+It converges exactly when $\abs{x/3}<1$, that is $\abs x<3$. At $x=\pm3$, $u=\pm1$ and the terms $\frac13(\pm1)^k$ do not tend to $0$: both endpoints diverge. The interval is $(-3,3)$.
+
+\medskip\textbf{Center $1$.}
+\begin{align*}
+\frac1{3-x}&=\frac1{2-(x-1)} &&\text{($3-x=2-(x-1)$)}\\
+&=\frac12\cdot\frac1{1-\frac{x-1}2} &&\text{(factor out $2$)}\\
+&=\sum_{k=0}^\infty\frac{(x-1)^k}{2^{k+1}} &&\text{(geometric series, $u=\frac{x-1}2$)}
+\end{align*}
+It converges exactly when $\abs{x-1}<2$, that is on $(-1,3)$. At $x=-1$ and $x=3$, $u=\mp1$ and the terms $\frac12(\mp1)^k$ do not tend to $0$: both endpoints diverge. The interval is $(-1,3)$.
+
+\medskip\textbf{Comparison.} Each radius is the distance from the center to $x=3$, the one point where $f$ is not defined ($3$ for center $0$, $2$ for center $1$). At $x=-2.5$, $f=\frac1{5.5}=\frac2{11}$. The center-$0$ series converges there, because $\abs{-2.5}=2.5<3$, and its sum is
+\[
+\frac13\cdot\frac1{1-\left(-\frac56\right)}=\frac13\cdot\frac6{11}=\frac2{11}.
+\]
+The center-$1$ series diverges there, because $\abs{-2.5-1}=3.5>2$: its terms $\frac{(-3.5)^k}{2^{k+1}}$ do not tend to $0$ (for $k=5$ the absolute value is $\frac{3.5^5}{2^6}=8.2$ and they keep growing, since the ratio of consecutive terms has absolute value $1.75>1$). Same function, but each series represents it only where it converges. The center must be chosen near the point where the function is wanted: $x=-2.5$ is inside the first interval and outside the second, while $x=2$ is inside both.
+%@ ex7 | Tay(1/(3-x),0,5) == sum(x**j/Integer(3)**(j+1) for j in range(6)) and Tay(1/(3-x),1,5) == sum((x-1)**j/Integer(2)**(j+1) for j in range(6)) and 1/(3-Q(-5,2)) == Q(2,11) and RND(Q(35,10)**5/2**6,1) == Q(82,10) and Q(1,3)/(1-Q(-5,2)/3) == Q(2,11) | the ratio of consecutive terms has absolute value $1.75>1$).
 \end{exmp}
 
-\emph{Products.} Multiplying two power series ``as if they were polynomials'' gives the coefficient $\sum_{j=0}^nc_jd_{n-j}$ of $x^n$; for $\frac1{1-x}\cdot\frac1{1-x}$ it is $n+1$, as in Example~\ref{ex:diff} below. That this series converges to $f(x)g(x)$ inside both intervals is true; the proof (it uses rearrangement, compare Theorem~\ref{app-thm:rearrabs}) is not given here.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.9cm]
+  \draw[->] (-3.8,0) -- (4.2,0) node[right] {$x$};
+  \foreach \t in {-3,-2,-1,0,1,2,3} {\draw (\t,0.08) -- (\t,-0.08) node[below] {$\t$};}
+  \draw[dashed,gray] (3,0) -- (3,2.7);
+  \node[anchor=south,text=black] at (3,2.7) {pole at $3$};
+  \draw[very thick] (-3,2) -- (3,2);
+  \filldraw[fill=white] (-3,2) circle (2pt);
+  \filldraw[fill=white] (3,2) circle (2pt);
+%@ g-c1 | (0-3, 0+3) == (-3,3) | \draw[very thick] (-3,2) -- (3,2);
+  \draw[very thick] (-1,1) -- (3,1);
+  \filldraw[fill=white] (-1,1) circle (2pt);
+  \filldraw[fill=white] (3,1) circle (2pt);
+%@ g-c2 | (1-2, 1+2) == (-1,3) | \draw[very thick] (-1,1) -- (3,1);
+  \fill[red!70!black] (-2.5,0) circle (2pt);
+%@ g-c3 | abs(Q(-5,2)-0) < 3 and abs(Q(-5,2)-1) > 2 and abs(Q(-5,2)-1) == Q(7,2) | \fill[red!70!black] (-2.5,0) circle (2pt);
+  \node[anchor=south,red!70!black] at (-2.5,0.12) {$-2.5$};
+  \node[anchor=west] at (3.3,2) {center $0$};
+  \node[anchor=west] at (3.3,1) {center $1$};
+\end{tikzpicture}
+\end{center}
+
+The two intervals of convergence for $\frac1{3-x}$: center $0$ (radius $3$) and center $1$ (radius $2$). Both end at the pole $x=3$. The red dot $x=-2.5$ lies inside the first interval and outside the second.
+
+\medskip\textbf{Products.} Multiplying two power series ``as if they were polynomials'' gives the coefficient $\sum_{j=0}^nc_jd_{n-j}$ of $(x-a)^n$. For $\frac1{1-x}\cdot\frac1{1-x}$ the coefficient of $x^n$ is $\sum_{j=0}^n1\cdot1=n+1$ (there are $n+1$ pairs $(j,n-j)$), which agrees with the series for $\frac1{(1-x)^2}$ found in Example~\ref{ex:diff} below. That this product series converges to $f(x)g(x)$ at every $x$ inside both intervals is true, but its proof is not given here: it needs the rearrangement of a double series (compare Theorem~\ref{app-thm:rearrabs}) and is proved in full in Appendix~H (Theorems~\ref{app-thm:cauchy} and~\ref{app-thm:psprod}). Nothing in this section depends on it.
+%@ prod-chk | [sum(1*1 for j in range(n0+1)) for n0 in range(6)] == [1,2,3,4,5,6] and Tay(1/(1-x)**2,0,5) == sum((j+1)*x**j for j in range(6)) and Tay((1/(1-x))**2,0,3).coeff(x,3) == 4 | is $\sum_{j=0}^n1\cdot1=n+1$ (there are $n+1$ pairs $(j,n-j)$)
 
 % ---------------------------------------------------------------------
 \subsection*{Differentiating and integrating power series}
@@ -207,38 +548,112 @@ Let $\sum c_k(x-a)^k$ have radius of convergence $R>0$ and let $f(x)=\sum_{k=0}^
 \end{enumerate}
 \end{thm}
 %%@omitted diffint  (sketched here; the complete proof is Theorems F.4 and F.5 in Appendix F)
-\textbf{The proof is not given in the notes.} It takes more room than a lecture allows. Here is a sketch; the complete argument, which needs nothing beyond the Mean Value Theorem, is in Appendix~F (Theorems~\ref{app-thm:radderiv}, \ref{app-thm:termdiff} and~\ref{app-thm:termint}).
+\textbf{The proof is not given in the notes.} It takes more room than a lecture allows: it estimates an infinite sum of difference quotients and uses the Mean Value Theorem twice. The complete argument, which needs nothing beyond the Mean Value Theorem and the tests of Chapter 10, is in Appendix~F (Theorems~\ref{app-thm:radderiv}, \ref{app-thm:termdiff} and~\ref{app-thm:termint}; Theorem~\ref{app-thm:allderiv} repeats the differentiation). Here is the argument in four named steps, so that each claim of the theorem has its reason.
 \begin{enumerate}[nosep]
-  \item \emph{The new series converge.} Fix $x$ with $\abs{x-a}<R$ and $s$ with $\abs{x-a}<s<R$. The terms $c_ks^k$ tend to $0$, so $\abs{c_k}s^k\le B$, and $k\abs{c_k}\abs{x-a}^{k-1}\le\frac Bs\,k\,t^{k-1}$ with $t=\frac{\abs{x-a}}s<1$; $\sum kt^{k-1}$ converges (Ratio Test). The integrated series is handled the same way.
-  \item \emph{It converges to $f'$.} With $u=x-a$ and $v=u+h$, two uses of the Mean Value Theorem give $\left|\frac{v^k-u^k}h-ku^{k-1}\right|\le k(k-1)\rho^{k-2}\abs h$ when $\abs u,\abs v\le\rho<R$. Summing against $\abs{c_k}$, the difference quotient of $f$ differs from the differentiated series by at most $C\abs h\to0$.
-  \item \emph{Integration.} The integrated series has the original as its differentiated series, so by step~2 it is an antiderivative of $f$.
+  \item \emph{Step 1: the new series converge, so their radii are at least $R$.} Fix $x$ with $\abs{x-a}<R$ and choose $s$ with $\abs{x-a}<s<R$. The series converges at the point at distance $s$, so its terms tend to $0$ (Theorem~\ref{10.4-thm:divtest}) and are bounded: $\abs{c_k}s^k\le B$ for all $k$. With $t=\frac{\abs{x-a}}s<1$,
+  \[
+  k\abs{c_k}\abs{x-a}^{k-1}\le\frac Bs\,k\,t^{k-1},
+  \]
+  and $\sum kt^{k-1}$ converges (for $0<t<1$ the Ratio Test gives $\frac{(k+1)t}k\to t<1$; for $t=0$ only one term is nonzero). By the Comparison Test (Theorem~\ref{10.5-thm:comp}) the differentiated series converges absolutely. For the integrated series, $\frac{\abs{c_k}\abs{x-a}^{k+1}}{k+1}\le\abs{x-a}\,\abs{c_k}\abs{x-a}^k$, and $\sum\abs{c_k}\abs{x-a}^k$ converges because $\abs{x-a}<R$ (absolute convergence, Theorem~\ref{thm:conv}).
+  \item \emph{Step 2: the radii are at most $R$.} If the differentiated series converges absolutely at a point $u$ (measured from $a$), then $\abs{c_k}\abs u^k\le\abs u\cdot k\abs{c_k}\abs u^{k-1}$ for $k\ge1$ shows that $\sum\abs{c_k}\abs u^k$ converges, so the original series converges at $u$ and $\abs u\le R$. For the integrated series use that \emph{its} differentiated series is the original one (because $k\cdot\frac{c_{k-1}}k=c_{k-1}$): the same argument gives $R_{\text{int}}\le R$. Together with Step~1, both new series have radius exactly $R$: this is part~3, first sentence.
+  \item \emph{Step 3: the differentiated series sums to $f'$.} Put $u=x-a$ and $v=u+h$ with $\abs u,\abs v\le\rho<R$. Two uses of the Mean Value Theorem give $\left|\frac{v^k-u^k}h-ku^{k-1}\right|\le k(k-1)\rho^{k-2}\abs h$. Summing against $\abs{c_k}$, the difference quotient of $f$ differs from the differentiated series by at most $E\abs h$, where $E=\sum k(k-1)\abs{c_k}\rho^{k-2}$ converges by the same argument as in Step~1 (with $k(k-1)t^{k-2}$ in place of $kt^{k-1}$). So the difference tends to $0$ as $h\to0$: part~1.
+  \item \emph{Step 4: integration.} The integrated series $G$ has radius $R$ (Step~2), and by Step~3 applied to $G$ its derivative is $\sum(k+1)\frac{c_k}{k+1}(x-a)^k=f$. Two antiderivatives of $f$ on an interval differ by a constant, so $\int f=G+C$: part~2.
 \end{enumerate}
 
-The theorem claims nothing at the endpoints, not even that a new series converging there converges to $f'$ or to the integral.
+\medskip\textbf{What part 3 does and does not say.} The radius does not change, but \emph{the endpoints may}. For $f(x)=\sum_{k=1}^\infty\frac{x^k}{k^2}$ (interval $[-1,1]$) the derivative series $\sum_{k=1}^\infty\frac{x^{k-1}}k$ has the interval $[-1,1)$: differentiation \emph{lost} the endpoint $1$. For $\sum_{k=0}^\infty x^k$ (interval $(-1,1)$) the integrated series $\sum_{k=1}^\infty\frac{x^k}k$ has the interval $[-1,1)$: integration \emph{gained} the endpoint $-1$ (Example~\ref{ex:int} and Pause and think~\ref{think:endchange} show both). So \emph{every time a series is differentiated or integrated, the endpoints must be tested again}, one at a time. The theorem itself claims nothing at the endpoints, not even that a new series converging there converges to $f'$ or to the integral.
 
 \begin{exmp}{Differentiating a geometric series to sum numerical series}{diff}
 Starting from $\frac1{1-x}=\sum_{k=0}^\infty x^k$ $(\abs x<1)$: (a)~find a series for $\frac1{(1-x)^2}$; (b)~find $\sum_{k=1}^\infty\frac k{3^k}$; (c)~find $\sum_{k=1}^\infty\frac{k^2}{2^k}$.
 
-\textbf{Solution.} (a) Differentiate term by term (Theorem~\ref{thm:diffint}), $\frac d{dx}\frac1{1-x}=\frac1{(1-x)^2}$:
+\textbf{Why this method.} $\frac1{(1-x)^2}$ is the derivative of $\frac1{1-x}$, so differentiating the geometric series term by term gives its series (Theorem~\ref{thm:diffint}(1)). A numerical series with a factor $k$ or $k^2$ in the numerator and $c^k$ in the denominator is a power series evaluated at $x=\frac1c$ with the factor $k$ coming from a derivative. The center is $0$.
+
+\medskip\textbf{Solution (a).} Differentiate both sides on $\abs x<1$. The left side: $\frac d{dx}(1-x)^{-1}=(1-x)^{-2}$ (chain rule). The right side, term by term: $\frac d{dx}x^k=kx^{k-1}$, and the term $k=0$ is a constant with derivative $0$. So
+\begin{align*}
+\frac1{(1-x)^2}&=\sum_{k=1}^\infty kx^{k-1} &&\text{(differentiate term by term)}\\
+&=\sum_{j=0}^\infty(j+1)x^j &&\text{(re-index: $j=k-1$)}\\
+&=1+2x+3x^2+\cdots &&\text{(first terms)}
+\end{align*}
+%@ ex8a | simplify(diff(1/(1-x),x)-1/(1-x)**2) == 0 and Tay(1/(1-x)**2,0,5) == sum((j+1)*x**j for j in range(6)) and Tay(1/(1-x)**2,0,2) == 1+2*x+3*x**2 | &=1+2x+3x^2+\cdots &&\text{(first terms)}
+The radius is still $1$ (Theorem~\ref{thm:diffint}(3)). \emph{Endpoints, re-tested:} at $x=\pm1$ the terms are $(j+1)(\pm1)^j$, of absolute value $j+1\to\infty$, so they do not tend to $0$ and both endpoints diverge (Divergence Test). The interval is $(-1,1)$.
+
+\medskip\emph{Check.} At $x=\frac12$ (inside): $\frac1{(1/2)^2}=4$, and $\sum(j+1)2^{-j}=1+1+\frac34+\frac12+\cdots$ has the partial sum through $j=30$ within $10^{-7}$ of $4$. At $x=1.2$ (outside) the terms $21\cdot1.2^{20}\approx805$ at $j=20$ are large and grow.
+%@ ex8a2 | 1/(1-Q(1,2))**2 == 4 and abs(float(sum((j+1)*Q(1,2)**j for j in range(31)))-4)<1e-7 and RND(21*Q(6,5)**20,0) == 805 | the terms $21\cdot1.2^{20}\approx805$ at $j=20$ are large and grow
+
+\medskip\textbf{Solution (b).} Multiply the series in~(a) by $x$ (Theorem~\ref{thm:comb}(2), $m=1$; same radius): $\sum_{k=1}^\infty kx^k=\frac x{(1-x)^2}$ for $\abs x<1$ (the series starts at $k=1$ because the term $k=0$ is $0$). The point $x=\frac13$ lies inside $\abs x<1$, so
 \[
-\frac1{(1-x)^2}=\sum_{k=1}^\infty kx^{k-1}=\sum_{k=0}^\infty(k+1)x^k=1+2x+3x^2+\cdots,\qquad\abs x<1 .
+\sum_{k=1}^\infty\frac k{3^k}=\frac{1/3}{(1-1/3)^2}=\frac{1/3}{4/9}=\frac34 .
 \]
-%@ ex8a | simplify(diff(1/(1-x),x)-1/(1-x)**2) == 0 and Tay(1/(1-x)**2,0,5) == sum((j+1)*x**j for j in range(6)) and Tay(1/(1-x)**2,0,2) == 1+2*x+3*x**2 | =1+2x+3x^2+\cdots
-The radius is still $1$; at $x=\pm1$ the terms $(k+1)(\pm1)^k$ do not tend to $0$. (b) Multiply by $x$ (Theorem~\ref{thm:comb}(2)): $\sum_{k=1}^\infty kx^k=\frac x{(1-x)^2}$ for $\abs x<1$. At $x=\frac13$: $\sum\frac k{3^k}=\frac{1/3}{(2/3)^2}=\frac34$. (c) Differentiate (a) again, $\frac2{(1-x)^3}=\sum_{k=2}^\infty k(k-1)x^{k-2}$, and multiply by $x^2$: $\sum_{k=2}^\infty k(k-1)x^k=\frac{2x^2}{(1-x)^3}$. At $x=\frac12$ this is $\frac{2/4}{1/8}=4$, and (b) at $x=\frac12$ gives $\sum\frac k{2^k}=\frac{1/2}{1/4}=2$. Since $k^2=k(k-1)+k$, $\sum\frac{k^2}{2^k}=4+2=6$.
-%@ ex8b | summation(k/3**k,(k,1,oo)) == Q(3,4) and Q(1,3)/(1-Q(1,3))**2 == Q(3,4) and summation(k*(k-1)/2**k,(k,1,oo)) == 4 and Q(2,4)/Q(1,8) == 4 and summation(k/2**k,(k,1,oo)) == 2 and abs(float(sum(Q(j**2,2**j) for j in range(1,80)))-6)<1e-9 and summation(k**2/2**k,(k,1,oo)) == 6 | $\sum\frac{k^2}{2^k}=4+2=6$
+\medskip\emph{Check.} The first ten terms $\frac13+\frac29+\frac3{27}+\cdots$ add to $0.74990$, and $\frac34=0.75$ (the missing tail is $\frac{23}{4\cdot3^{10}}\approx9.7\times10^{-5}$); the ratio test limit $\frac13<1$ shows the tail is small.
+%@ ex8b | summation(k/3**k,(k,1,oo)) == Q(3,4) and abs(float(sum(Q(j,3**j) for j in range(1,11)))-0.74990)<1e-5 and Q(3,4)-sum(Q(j,3**j) for j in range(1,11)) == Q(23,4*3**10) and Q(1,3)/(1-Q(1,3))**2 == Q(3,4) | and $\frac34=0.75$ (the missing tail is $\frac{23}{4\cdot3^{10}}\approx9.7\times10^{-5}$)
+
+\medskip\textbf{Solution (c).} Differentiate (a) again: $\frac d{dx}(1-x)^{-2}=2(1-x)^{-3}$ and $\frac d{dx}\sum_{k=1}^\infty kx^{k-1}=\sum_{k=2}^\infty k(k-1)x^{k-2}$ (the term $k=1$ is constant). Multiply by $x^2$ (Theorem~\ref{thm:comb}(2), $m=2$): $\sum_{k=2}^\infty k(k-1)x^k=\frac{2x^2}{(1-x)^3}$ for $\abs x<1$; the radius is still $1$. At $x=\frac12$:
+\begin{align*}
+\sum_{k=1}^\infty\frac{k(k-1)}{2^k}&=\frac{2\cdot\frac14}{\left(\frac12\right)^3}=\frac{1/2}{1/8}=4 &&\text{(the $k=1$ term is $0$)}\\
+\sum_{k=1}^\infty\frac k{2^k}&=\frac{1/2}{(1/2)^2}=2 &&\text{(part (b) at $x=\frac12$)}\\
+\sum_{k=1}^\infty\frac{k^2}{2^k}&=\sum\frac{k(k-1)}{2^k}+\sum\frac k{2^k}=4+2=6 &&\text{($k^2=k(k-1)+k$)}
+\end{align*}
+%@ ex8c | abs(float(sum(Q(j0*(j0-1),2**j0) for j0 in range(1,120)))-4)<1e-12 and abs(float(sum(Q(j0,2**j0) for j0 in range(1,120)))-2)<1e-12 and abs(float(sum(Q(j0**2,2**j0) for j0 in range(1,120)))-6)<1e-12 and Q(2,4)/Q(1,8) == 4 and Q(1,2)/Q(1,4) == 2 and 4+2 == 6 | \sum_{k=1}^\infty\frac{k^2}{2^k}&=\sum\frac{k(k-1)}{2^k}+\sum\frac k{2^k}=4+2=6
+The splitting of one convergent series into two is allowed because both series converge (Theorem~\ref{10.3-thm:props}). \emph{Check.} The partial sum of the first $80$ terms of $\sum\frac{k^2}{2^k}$ is $6.000000$ to six places, and $x=\frac12$ is inside the interval $(-1,1)$.
 \end{exmp}
 
 \begin{exmp}{Integrating a geometric series: a logarithm}{int}
 Find a power series for $\ln(1+2x)$ centered at $0$ and its interval of convergence. Use it to estimate $\ln1.2$.
 
-\textbf{Solution.} $\frac d{dx}\ln(1+2x)=\frac2{1+2x}=2\sum_{k=0}^\infty(-2x)^k$ for $\abs{2x}<1$ (substitution $u=-2x$). Integrate term by term (Theorem~\ref{thm:diffint}); at $x=0$ both sides are $0$, so the constant is $C=0$:
+\textbf{Why this method.} The derivative of $\ln(1+2x)$ is the rational function $\frac2{1+2x}$, which is of the form constant$\times\frac1{1-u}$ with $u=-2x$. So we expand the derivative by the geometric series (substitution) and integrate term by term (Theorem~\ref{thm:diffint}(2)), fixing the constant at $x=0$, the center.
+
+\medskip\textbf{Step 1: the derivative.} $\frac d{dx}\ln(1+2x)=\frac2{1+2x}=\frac2{1-(-2x)}=2\sum_{k=0}^\infty(-2x)^k$, valid for $\abs{-2x}<1$, that is $\abs x<\frac12$ (substitution $u=-2x$, Theorem~\ref{thm:comb}(3), radius $\frac12$).
+
+\medskip\textbf{Step 2: integrate.} Integrate term by term on $\abs x<\frac12$ (Theorem~\ref{thm:diffint}(2)), using $\int2(-2)^kx^k\,dx=\frac{2(-2)^kx^{k+1}}{k+1}$:
+\begin{align*}
+\ln(1+2x)&=C+\sum_{k=0}^\infty\frac{2(-2)^k\,x^{k+1}}{k+1} &&\text{(term-by-term integration)}\\
+&=\sum_{j=1}^\infty\frac{2(-2)^{j-1}x^j}{j} &&\text{(constant: $0=\ln1=C$ at $x=0$; $j=k+1$)}\\
+&=\sum_{j=1}^\infty\frac{(-1)^{j+1}(2x)^j}j &&\text{($2(-2)^{j-1}=(-1)^{j+1}2^j$)}\\
+&=2x-2x^2+\tfrac83x^3-\cdots &&\text{($j=1,2,3$: $2x$, $\frac{-4x^2}2$, $\frac{8x^3}3$)}
+\end{align*}
+%@ ex9a | Tay(log(1+2*x),0,5) == sum(Integer(-1)**(j+1)*(2*x)**j/j for j in range(1,6)) and Tay(log(1+2*x),0,3) == 2*x-2*x**2+Q(8,3)*x**3 and Tay(2/(1+2*x),0,4) == sum(2*(-2*x)**j for j in range(5)) | &=2x-2x^2+\tfrac83x^3-\cdots &&\text{($j=1,2,3$: $2x$, $\frac{-4x^2}2$, $\frac{8x^3}3$)}
+
+\medskip\textbf{Step 3: radius and endpoints, re-tested.} The radius is unchanged, $R=\frac12$ (Theorem~\ref{thm:diffint}(3)). Test the endpoints in the \emph{new} series (the derivative series diverges at both, but that does not decide anything for the integrated series).
+\begin{itemize}[nosep]
+  \item $x=\frac12$: $2x=1$ and the series is $\sum_{j\ge1}\frac{(-1)^{j+1}}j$. The Alternating Series Test (Theorem~\ref{10.6-thm:ast}) applies: $\frac1j>0$, $\frac1{j+1}<\frac1j$, $\frac1j\to0$. It converges (conditionally).
+  \item $x=-\frac12$: $2x=-1$, so $(-1)^{j+1}(-1)^j=-1$ and the series is $-\sum\frac1j$, which diverges (harmonic series, Theorem~\ref{10.4-thm:harm}).
+\end{itemize}
+The interval of convergence is $\left(-\frac12,\frac12\right]$: integration \emph{gained} the endpoint $\frac12$. The theorem guarantees equality with $\ln(1+2x)$ only for $\abs x<\frac12$ (whether the series equals $\ln2$ at $x=\frac12$ is a question for the section on Taylor series).
+%@ ex9b | (-1)**(3)*(-1)**4 == -1 and Q(2,2) == 1 and limit(1/(k+1)/(1/k),k,oo) == 1 and 2*Q(1,2) == 1 | so $(-1)^{j+1}(-1)^j=-1$ and the series is
+
+\medskip\textbf{Step 4: estimate $\ln1.2$.} $1+2x=1.2$ gives $x=0.1$, inside $\abs x<\frac12$, so the series equals $\ln1.2$:
 \[
-\ln(1+2x)=\sum_{k=0}^\infty\frac{2(-2)^kx^{k+1}}{k+1}=\sum_{k=1}^\infty\frac{(-1)^{k+1}(2x)^k}k=2x-2x^2+\tfrac83x^3-\cdots,\qquad\abs x<\tfrac12 .
+\ln1.2=\sum_{j=1}^\infty\frac{(-1)^{j+1}(0.2)^j}j=0.2-0.02+0.002667-0.0004+0.000064-\cdots
 \]
-%@ ex9a | Tay(log(1+2*x),0,5) == sum(Integer(-1)**(j+1)*(2*x)**j/j for j in range(1,6)) and Tay(log(1+2*x),0,3) == 2*x-2*x**2+Q(8,3)*x**3 and Tay(2/(1+2*x),0,4) == sum(2*(-2*x)**j for j in range(5)) | =2x-2x^2+\tfrac83x^3-\cdots
-The radius is $\frac12$. Endpoints: at $x=\frac12$ the series is $\sum\frac{(-1)^{k+1}}k$, the alternating harmonic series, which converges; at $x=-\frac12$ it is $-\sum\frac1k$, which diverges. The interval is $(-\frac12,\frac12]$. The theorem guarantees equality with $\ln(1+2x)$ only for $\abs x<\frac12$ (whether the series equals $\ln2$ at $x=\frac12$ is a question for the section on Taylor series). To estimate $\ln1.2$ put $x=0.1$: the series is $0.2-0.02+0.002667-0.0004+\cdots$, alternating with decreasing terms, so by Theorem~\ref{10.6-thm:remainder} the error after four terms is at most the next term $\frac{0.2^5}5=0.000064$. The four terms sum to $0.182267$, and $\ln1.2=0.182322$ (actual error $5.5\times10^{-5}$).
-%@ ex9b | sum(Integer(-1)**(j+1)*Q(1,5)**j/j for j in range(1,5)) == Q(1367,7500) and abs(float(Q(1367,7500))-0.182267)<1e-6 and abs(float(log(Q(6,5)))-0.182322)<1e-6 and abs(float(log(Q(6,5))-Q(1367,7500))-5.5e-5)<1e-6 and Q(1,5)**5/5 == Q(1,15625) | $\ln1.2=0.182322$
+\medskip\emph{Hypotheses of the Alternating Series Test at $x=0.1$:} $b_j=\frac{0.2^j}j>0$; $\frac{b_{j+1}}{b_j}=\frac{0.2\,j}{j+1}<0.2<1$, so $b_j$ decreases; $b_j\to0$. So Theorem~\ref{10.6-thm:remainder} applies: the sum lies between consecutive partial sums, the error after four terms has the sign of the first neglected term $+b_5$ (so $s_4$ is too small) and size at most $b_5=\frac{0.2^5}5=0.000064$. \emph{Rate:} each new term is less than $0.2$ times the previous one, so the bound falls by a factor of at least $5$ per term. The four terms sum to
+\[
+s_4=0.2-0.02+\tfrac{0.008}3-0.0004=\tfrac{1367}{7500}=0.182266\ldots,
+\]
+so $0.182266\le\ln1.2\le0.182266\ldots+0.000064=0.182331$ (lower end rounded down, upper end up). The calculator value $\ln1.2=0.182322$ lies inside (the actual error is $5.5\times10^{-5}$, positive and below $6.4\times10^{-5}$: sign and bound agree).
+%@ ex9c | sum(Integer(-1)**(j+1)*Q(1,5)**j/j for j in range(1,5)) == Q(1367,7500) and floor(Q(1367,7500)*10**6)/Integer(10**6) == Q(182266,10**6) and ceiling((Q(1367,7500)+Q(1,15625))*10**6)/Integer(10**6) == Q(182331,10**6) and abs(float(log(Q(6,5)))-0.182322)<1e-6 and abs(float(log(Q(6,5))-Q(1367,7500))-5.5e-5)<1e-6 and Q(1,5)**5/5 == Q(1,15625) | so $0.182266\le\ln1.2\le0.182266\ldots+0.000064=0.182331$
 \end{exmp}
+
+\begin{center}
+\begin{tikzpicture}[x=5cm,y=1.3cm]
+  \clip (-0.62,-2.65) rectangle (0.84,1.35);
+  \draw[->] (-0.6,0) -- (0.68,0) node[right] {$x$};
+  \draw[->] (0,-2.6) -- (0,1.12) node[right] {$y$};
+  \foreach \t/\l in {-0.5/-\frac12,0.5/\frac12} {\draw (\t,0.04) -- (\t,-0.04) node[below] {$\l$};}
+  \draw[dashed,gray] (-0.5,-2.6) -- (-0.5,-0.3);
+  \draw[dashed,gray] (-0.5,0.1) -- (-0.5,1.1);
+  \draw[very thick,domain=-0.4975:0.6,samples=200,variable=\x] plot ({\x},{ln(1+2*\x)});
+  \draw[blue!70!black,thick,domain=-0.6:0.6,samples=60,variable=\x] plot ({\x},{2*\x-2*\x*\x});
+  \draw[red!70!black,thick,domain=-0.6:0.6,samples=80,variable=\x] plot ({\x},{2*\x-2*\x*\x+8*\x*\x*\x/3-4*\x*\x*\x*\x});
+  \fill (0.1,0.1823) circle (1.7pt);
+%@ g-ln1 | RND(log(Q(6,5)),4) == Q(1823,10**4) | \fill (0.1,0.1823) circle (1.7pt);
+  \draw[thin] (0.1,0.1823) -- (-0.02,0.5);
+  \node[anchor=south east] at (-0.02,0.5) {$(0.1,\,0.1823)$};
+  \draw[very thick] (0.15,-1.2) -- (0.3,-1.2) node[anchor=west,text=black] {$\ln(1+2x)$};
+  \draw[red!70!black,thick] (0.15,-1.65) -- (0.3,-1.65) node[anchor=west,text=black] {$S_4$};
+  \draw[blue!70!black,thick] (0.15,-2.1) -- (0.3,-2.1) node[anchor=west,text=black] {$S_2$};
+\end{tikzpicture}
+\end{center}
+
+The figure shows $\ln(1+2x)$ (black) and the partial sums $S_2=2x-2x^2$ (blue) and $S_4$ (red) of its series. Inside $\abs x<\frac12$ the polynomials follow the logarithm, with $S_4$ closer than $S_2$ near $x=0.1$ (the dot, $\ln1.2=0.1823$). Toward the dashed line $x=-\frac12$ the logarithm falls without bound while the polynomials stay finite, so they separate from it; to the right of $x=\frac12$ the series diverges.
 
 \begin{kc}{Differentiate and integrate}{diffint}
 Let $f(x)=\sum_{k=1}^\infty\frac{x^k}k$ for $\abs x<1$. Find $f'(x)$ as a power series and as a function, and use it to identify $f(x)$. What is $\sum_{k=1}^\infty\frac1{k\,3^k}$?
@@ -248,17 +663,58 @@ Let $f(x)=\sum_{k=1}^\infty\frac{x^k}k$ for $\abs x<1$. Find $f'(x)$ as a power 
 Consider $\sum_{k=1}^\infty\frac{x^k}{k^2}$, its derivative $\sum_{k=1}^\infty\frac{x^{k-1}}k$ and the derivative of that. Find the radius and the interval of convergence of each.
 \end{think}
 
+\begin{center}
+\begin{tikzpicture}[x=1.9cm,y=0.8cm]
+  \draw[->] (-1.6,0) -- (1.7,0) node[right] {$x$};
+  \foreach \t/\l in {-1/-1,0/0,1/1} {\draw (\t,0.08) -- (\t,-0.08) node[below] {$\l$};}
+  \draw[very thick] (-1,3) -- (1,3);
+  \fill (-1,3) circle (2pt);
+  \fill (1,3) circle (2pt);
+%@ g-e1 | limit(k**2/(k+1)**2,k,oo) == 1 | \draw[very thick] (-1,3) -- (1,3);
+  \draw[very thick] (-1,2) -- (1,2);
+  \fill (-1,2) circle (2pt);
+  \filldraw[fill=white] (1,2) circle (2pt);
+%@ g-e2 | limit(k/(k+1),k,oo) == 1 | \draw[very thick] (-1,2) -- (1,2);
+  \draw[very thick] (-1,1) -- (1,1);
+  \filldraw[fill=white] (-1,1) circle (2pt);
+  \filldraw[fill=white] (1,1) circle (2pt);
+%@ g-e3 | limit((k-1)/k,k,oo) == 1 | \draw[very thick] (-1,1) -- (1,1);
+  \node[anchor=west] at (1.75,3) {function $[-1,1]$};
+  \node[anchor=west] at (1.75,2) {derivative $[-1,1)$};
+  \node[anchor=west] at (1.75,1) {second derivative $(-1,1)$};
+\end{tikzpicture}
+\end{center}
+
+The three series of Pause and think~\ref{think:endchange} all have radius $1$ (each interval is centered at $0$ with half-length $1$), but the endpoint behavior changes with each differentiation: both endpoints converge, then only $-1$, then neither.
+
 \begin{exmp}{Series that are not power series}{notps}
 Find where each series converges, and its sum: (a)~$\sum_{k=0}^\infty e^{-kx}$, (b)~$\sum_{k=0}^\infty\left(\frac{x^2-1}3\right)^k$.
 
-\textbf{Solution.} (a) A geometric series with ratio $e^{-x}$. It converges exactly when $e^{-x}<1$, that is $x>0$, to $\frac1{1-e^{-x}}$ (at $x=\ln2$: $\sum2^{-k}=2$). This is not a power series (no $(x-a)^k$), and its convergence set $(0,\infty)$ is not symmetric about any center. (b) It is $\sum u^k$ with $u=\frac{x^2-1}3$ (substitution, Theorem~\ref{thm:comb}(3)), so it converges exactly when $\abs u<1$, that is $-2<x^2<4$, so $\abs x<2$, with sum $\frac1{1-u}=\frac3{4-x^2}$. Here the convergence set is an interval around $0$, but the series is a power series in $x^2-1$, not in $x$.
-%@ ex10 | summation(Q(1,2)**k,(k,0,oo)) == 2 and 1/(1-exp(-log(2))) == 2 and solveset(Abs((x**2-1)/3) < 1, x, S.Reals) == Interval.open(-2,2) and simplify(1/(1-(x**2-1)/3)-3/(4-x**2)) == 0 | at $x=\ln2$: $\sum2^{-k}=2$
+\textbf{Why this method.} Both are geometric series, $\sum u^k$, in which the ratio $u$ depends on $x$: $u=e^{-x}$ in~(a), $u=\frac{x^2-1}3$ in~(b). Theorem~\ref{10.3-thm:geoseries} gives convergence exactly when $\abs u<1$, with sum $\frac1{1-u}$. We do not need the Ratio Test or the radius theorem, because these series are \emph{not} power series in $x-a$.
+
+\medskip\textbf{Solution (a).} The ratio is $u=e^{-x}>0$ for every $x$, so $\abs u<1\iff e^{-x}<1\iff-x<0\iff x>0$ (the exponential is increasing). The sum is $\frac1{1-e^{-x}}$. At the boundary $x=0$ the terms are $1$ and the series diverges; for $x<0$, $u>1$ and the terms grow. The convergence set is $(0,\infty)$. This is not a power series (there is no $(x-a)^k$), and its convergence set is not symmetric about any center.
+
+\medskip\emph{Check.} At $x=\ln2$: $u=e^{-\ln2}=\frac12$ and the sum is $\frac1{1-1/2}=2$ ($\sum2^{-k}=1+\frac12+\frac14+\cdots=2$). At $x=-1$ (outside): $u=e$ and the terms $e^k\to\infty$.
+%@ ex10a | summation(Q(1,2)**k,(k,0,oo)) == 2 and 1/(1-exp(-log(2))) == 2 and exp(1) > 1 and abs(float(sum(Q(1,2)**j for j in range(60)))-2)<1e-12 and 1/(1-Q(1,2)) == 2 | $\frac1{1-1/2}=2$
+
+\medskip\textbf{Solution (b).} The ratio is $u=\frac{x^2-1}3$. Then
+\begin{align*}
+\abs u<1&\iff-3<x^2-1<3 &&\text{(multiply by $3$)}\\
+&\iff-2<x^2<4 &&\text{(add $1$)}\\
+&\iff x^2<4 &&\text{($x^2\ge0>-2$ always)}\\
+&\iff\abs x<2 &&\text{(take square roots)}
+\end{align*}
+%@ ex10b | solveset(Abs((x**2-1)/3) < 1, x, S.Reals) == Interval.open(-2,2) | &\iff\abs x<2 &&\text{(take square roots)}
+so the series converges exactly for $\abs x<2$, with sum $\frac1{1-u}=\frac1{1-\frac{x^2-1}3}=\frac3{4-x^2}$. At the boundary $x=\pm2$, $u=1$ and the terms are $1$: divergence. Here the convergence set is an interval around $0$, but the series is a power series in $x^2-1$ (in the variable $t=x^2$ it has center $1$), not in $x$.
+
+\medskip\emph{Check.} At $x=1$ (inside): $u=0$, the series is $1+0+0+\cdots=1$, and $\frac3{4-1}=1$. At $x=0$: $u=-\frac13$, the sum is $\frac1{1+1/3}=\frac34=\frac3{4-0}$. At $x=3$ (outside): $u=\frac83>1$, the terms grow.
+%@ ex10c | simplify(1/(1-(x**2-1)/3)-3/(4-x**2)) == 0 and Q(3,4-1) == 1 and Q(8,3) > 1 and 1/(1+Q(1,3)) == Q(3,4) | $\frac1{1+1/3}=\frac34=\frac3{4-0}$
 \end{exmp}
 
 % =====================================================================
 \subsection*{Example bank}
 
-\textbf{What's in this bank.} Fourteen further worked examples, grouped by problem type and ordered from easiest to hardest within each group.
+\textbf{What's in this bank.} Fourteen further worked examples, grouped by problem type and ordered from easiest to hardest within each group. Every solution follows the plan under ``How to read the worked solutions'': why the method fits, the limit with its algebra, the open interval, each endpoint on its own with the test and its hypotheses, the interval with brackets, and a check inside and outside.
 \begin{enumerate}[nosep]
   \item \emph{Radius and interval by the Ratio Test} (Examples~\ref{ex:b1}--\ref{ex:b2}): a polynomial factor; factorials with a quotient.
   \item \emph{Radius and interval by the Root Test} (Examples~\ref{ex:b3}--\ref{ex:b4}): a rational base; the base $(1+\frac1k)^k$.
@@ -274,20 +730,55 @@ Find where each series converges, and its sum: (a)~$\sum_{k=0}^\infty e^{-kx}$, 
 \begin{exmp}{A polynomial factor}{b1}
 Find the interval of convergence of $\displaystyle\sum_{k=1}^\infty\frac{k\,(x-3)^k}{4^k}$.
 
-\textbf{Solution.} The center is $3$ and $c_k=\frac k{4^k}\ne0$. Then $\abs{\frac{c_{k+1}}{c_k}}=\frac{k+1}{4k}\to\frac14$, so $R=4$ and the series converges absolutely on $(-1,7)$. At $x=7$ the terms are $k\cdot1^k=k$, and at $x=-1$ they are $k(-1)^k$. In both cases $\abs{a_k}=k\not\to0$, so the Divergence Test shows divergence. The interval is $(-1,7)$.
-%@ bank-1 | limit((k+1)/(4*k),k,oo) == Q(1,4) and 3-4 == -1 and 3+4 == 7 | The interval is $(-1,7)$
+\textbf{Why this method.} The coefficient $c_k=\frac k{4^k}$ is a power of a constant times a polynomial in $k$, so the quotient $c_{k+1}/c_k$ is simple: Ratio Test. The center is $3$.
+
+\medskip\textbf{Step 1: the limit.} $c_k\ne0$ and
+\begin{align*}
+\abs{\frac{c_{k+1}}{c_k}}&=\frac{k+1}{4^{k+1}}\cdot\frac{4^k}k &&\text{(quotient of consecutive coefficients)}\\
+&=\frac{k+1}{4k} &&\text{(cancel $4^k$; $4^{k+1}=4\cdot4^k$)}\\
+&=\frac14\left(1+\frac1k\right)\longrightarrow\frac14 &&\text{(since $\tfrac1k\to0$)}
+\end{align*}
+%@ bank-1 | limit((k+1)/(4*k),k,oo) == Q(1,4) and 3-4 == -1 and 3+4 == 7 | &=\frac14\left(1+\frac1k\right)\longrightarrow\frac14 &&\text{(since $\tfrac1k\to0$)}
+So $R=4$, and the series converges absolutely on $\abs{x-3}<4$, that is on $(-1,7)$.
+
+\medskip\textbf{Step 2: the endpoint $x=7$.} Here $x-3=4$ and $a_k=\frac{k\cdot4^k}{4^k}=k$. The terms tend to $\infty$, not to $0$, so the series diverges (Divergence Test).
+
+\medskip\textbf{Step 3: the endpoint $x=-1$.} Here $x-3=-4$ and $a_k=k(-1)^k$, with $\abs{a_k}=k\to\infty$. So $a_k\not\to0$, and the series diverges (Divergence Test).
+
+\medskip\textbf{Conclusion.} Both endpoints diverge: the interval of convergence is $(-1,7)$, with $R=4$.
+
+\medskip\emph{Check.} Inside, $x=4$: the series is $\sum\frac k{4^k}$, which equals $\frac{1/4}{(1-1/4)^2}=\frac49=0.4444$ by Example~\ref{ex:diff}(b) (the first $24$ terms agree to $10^{-13}$). Outside, $x=8$: $\abs{x-3}=5>4$, and $a_{10}=10\left(\frac54\right)^{10}=93.1$, growing.
+%@ bank-1b | Q(1,4)/(1-Q(1,4))**2 == Q(4,9) and abs(float(sum(Q(j,4**j) for j in range(1,25)))-4/9)<1e-12 and RND(10*Q(5,4)**10,1) == Q(931,10) | and $a_{10}=10\left(\frac54\right)^{10}=93.1$, growing
 \end{exmp}
 
 \begin{exmp}{Factorials in a quotient}{b2}
 Find the interval of convergence of $\displaystyle\sum_{k=1}^\infty\frac{(k!)^2}{(2k)!}\,x^k$.
 
-\textbf{Solution.} Here $c_k=\frac{(k!)^2}{(2k)!}$ and, cancelling factorials ($(k+1)!=(k+1)k!$ and $(2k+2)!=(2k+2)(2k+1)(2k)!$),
-\[
-\frac{c_{k+1}}{c_k}=\frac{(k+1)^2}{(2k+2)(2k+1)}=\frac{k+1}{2(2k+1)}\to\frac14 ,
-\]
-%@ bank-2a | simplify(gammasimp(factorial(k+1)**2*factorial(2*k)/(factorial(2*k+2)*factorial(k)**2)) - (k+1)/(2*(2*k+1))) == 0 and limit((k+1)/(2*(2*k+1)),k,oo) == Q(1,4) | \frac{k+1}{2(2k+1)}\to\frac14
-so $R=4$. At $x=\pm4$ the Ratio Test is inconclusive ($r=1$), so look at $t_k=4^kc_k=\abs{a_k}$ directly: $\frac{t_{k+1}}{t_k}=4\cdot\frac{k+1}{2(2k+1)}=\frac{2k+2}{2k+1}>1$. The numbers $t_k$ are \emph{increasing}, starting at $t_1=\frac{4\cdot1}2=2$, so they cannot tend to $0$. Both endpoints diverge by the Divergence Test, and the interval is $(-4,4)$.
-%@ bank-2b | simplify(gammasimp(4*factorial(k+1)**2*factorial(2*k)/(factorial(2*k+2)*factorial(k)**2)) - (2*k+2)/(2*k+1)) == 0 and 4*factorial(1)**2/factorial(2) == 2 | \frac{2k+2}{2k+1}>1
+\textbf{Why this method.} Factorials: the quotient of consecutive coefficients cancels most of them, using $(k+1)!=(k+1)\,k!$ and $(2k+2)!=(2k+2)(2k+1)(2k)!$. Ratio Test. The center is $0$.
+
+\medskip\textbf{Step 1: the limit.} $c_k=\frac{(k!)^2}{(2k)!}\ne0$ and
+\begin{align*}
+\frac{c_{k+1}}{c_k}&=\frac{((k+1)!)^2}{(2k+2)!}\cdot\frac{(2k)!}{(k!)^2} &&\text{(quotient of consecutive coefficients)}\\
+&=\frac{(k+1)^2\,(k!)^2}{(2k+2)(2k+1)(2k)!}\cdot\frac{(2k)!}{(k!)^2} &&\text{(expand both factorials)}\\
+&=\frac{(k+1)^2}{(2k+2)(2k+1)} &&\text{(cancel $(k!)^2$ and $(2k)!$)}\\
+&=\frac{k+1}{2(2k+1)} &&\text{($2k+2=2(k+1)$; cancel $k+1$)}\\
+&=\frac14\cdot\frac{1+\frac1k}{1+\frac1{2k}}\longrightarrow\frac14 &&\text{(divide by $k$; $\tfrac1k\to0$)}
+\end{align*}
+%@ bank-2a | simplify(gammasimp(factorial(k+1)**2*factorial(2*k)/(factorial(2*k+2)*factorial(k)**2)) - (k+1)/(2*(2*k+1))) == 0 and limit((k+1)/(2*(2*k+1)),k,oo) == Q(1,4) | &=\frac14\cdot\frac{1+\frac1k}{1+\frac1{2k}}\longrightarrow\frac14 &&\text{(divide by $k$; $\tfrac1k\to0$)}
+So $R=4$ and the open interval is $(-4,4)$.
+
+\medskip\textbf{Step 2: both endpoints at once.} At $x=\pm4$ the Ratio Test gives $r=1$ and is inconclusive, so look at the terms directly. Put $t_k=\abs{a_k}=4^kc_k$ (the same at $x=4$ and $x=-4$). Then
+\begin{align*}
+\frac{t_{k+1}}{t_k}&=4\cdot\frac{c_{k+1}}{c_k} &&\text{($t_k=4^kc_k$)}\\
+&=\frac{4(k+1)}{2(2k+1)}=\frac{2k+2}{2k+1}>1 &&\text{(from Step 1; numerator exceeds denominator)}
+\end{align*}
+%@ bank-2b | simplify(gammasimp(4*factorial(k+1)**2*factorial(2*k)/(factorial(2*k+2)*factorial(k)**2)) - (2*k+2)/(2*k+1)) == 0 and 4*factorial(1)**2/factorial(2) == 2 | &=\frac{4(k+1)}{2(2k+1)}=\frac{2k+2}{2k+1}>1
+so $t_k$ is \emph{increasing}, starting at $t_1=\frac{4\cdot1}2=2$. Hence $t_k\ge2$ for every $k$, so $a_k\not\to0$ at both endpoints, and both diverge (Divergence Test).
+
+\medskip\textbf{Conclusion.} The interval of convergence is $(-4,4)$, with $R=4$.
+
+\medskip\emph{Check.} Inside, $x=1$: the terms are $\frac12,\ \frac16,\ \frac1{20},\dots$ with ratio tending to $\frac14$, and the first ten terms add to $0.73640$. Outside, $x=5$: $a_{10}=\frac{5^{10}(10!)^2}{20!}=52.9$, and the terms keep growing since the ratio tends to $\frac54>1$.
+%@ bank-2c | [Q(1,2),Q(1,6),Q(1,20)] == [factorial(k0)**2/factorial(2*k0) for k0 in (1,2,3)] and abs(float(sum(Q(factorial(j)**2,factorial(2*j)) for j in range(1,11)))-0.73640)<1e-5 and RND(Q(5**10*factorial(10)**2,factorial(20)),1) == Q(529,10) | $a_{10}=\frac{5^{10}(10!)^2}{20!}=52.9$
 \end{exmp}
 
 \subsection*{Group 2: Radius and interval by the Root Test}
@@ -295,19 +786,56 @@ so $R=4$. At $x=\pm4$ the Ratio Test is inconclusive ($r=1$), so look at $t_k=4^
 \begin{exmp}{A rational base}{b3}
 Find the interval of convergence of $\displaystyle\sum_{k=1}^\infty\left(\frac{2k+3}{5k+1}\right)^k(x-1)^k$.
 
-\textbf{Solution.} The $k$-th root of the term is $\frac{2k+3}{5k+1}\abs{x-1}\to\frac25\abs{x-1}$. This is $<1$ for $\abs{x-1}<\frac52$, so $R=\frac52$ and the open interval is $\left(-\frac32,\frac72\right)$. At an endpoint $\abs{x-1}=\frac52$ and $\abs{a_k}=\left(\frac52\cdot\frac{2k+3}{5k+1}\right)^k=\left(\frac{10k+15}{10k+2}\right)^k=\left(1+\frac{13}{10k+2}\right)^k$. Since $\left(1+\frac{13}m\right)^m\to e^{13}$ with $m=10k+2$, and the exponent $\frac k{10k+2}\to\frac1{10}$, we get $\abs{a_k}\to e^{13/10}\ne0$. Divergence at both endpoints, interval $\left(-\frac32,\frac72\right)$.
-%@ bank-3 | limit((2*k+3)/(5*k+1),k,oo) == Q(2,5) and limit(((10*k+15)/(10*k+2))**k,k,oo) == exp(Q(13,10)) and 1-Q(5,2) == Q(-3,2) and 1+Q(5,2) == Q(7,2) | Divergence at both endpoints, interval $\left(-\frac32,\frac72\right)$
+\textbf{Why this method.} The whole coefficient is raised to the power $k$: Root Test. The center is $1$.
+
+\medskip\textbf{Step 1: the limit.} For the $k$-th term $a_k$,
+\begin{align*}
+\abs{a_k}^{1/k}&=\frac{2k+3}{5k+1}\,\abs{x-1} &&\text{(the $k$-th root undoes the power)}\\
+&=\frac{2+\frac3k}{5+\frac1k}\,\abs{x-1} &&\text{(divide numerator and denominator by $k$)}\\
+&\longrightarrow\frac25\abs{x-1} &&\text{($\tfrac3k\to0$ and $\tfrac1k\to0$)}
+\end{align*}
+%@ bank-3a | limit((2*k+3)/(5*k+1),k,oo) == Q(2,5) and simplify((2*k+3)/(5*k+1)-(2+3/k)/(5+1/k)) == 0 and 1-Q(5,2) == Q(-3,2) and 1+Q(5,2) == Q(7,2) | &\longrightarrow\frac25\abs{x-1} &&\text{($\tfrac3k\to0$ and $\tfrac1k\to0$)}
+The limit is $<1$ when $\abs{x-1}<\frac52$ and $>1$ when $\abs{x-1}>\frac52$. So $R=\frac52$ and the open interval is $\left(-\frac32,\frac72\right)$.
+
+\medskip\textbf{Step 2: both endpoints.} At an endpoint $\abs{x-1}=\frac52$, so
+\begin{align*}
+\abs{a_k}&=\left(\frac52\cdot\frac{2k+3}{5k+1}\right)^k &&\text{(substitute $\abs{x-1}=\frac52$)}\\
+&=\left(\frac{10k+15}{10k+2}\right)^k &&\text{(multiply out: $\tfrac52(2k+3)=\tfrac{10k+15}2$)}\\
+&=\left(1+\frac{13}{10k+2}\right)^k &&\text{($10k+15=(10k+2)+13$)}\\
+&=\left[\left(1+\frac{13}m\right)^m\right]^{k/m},\quad m=10k+2 &&\text{(write $k=m\cdot\tfrac km$)}
+\end{align*}
+Since $\left(1+\frac{13}m\right)^m\to e^{13}$ as $m\to\infty$ and $\frac km=\frac k{10k+2}\to\frac1{10}$, we get $\abs{a_k}\to\left(e^{13}\right)^{1/10}=e^{1.3}\approx3.669\ne0$. At $x=\frac72$ the terms are $a_k$ and at $x=-\frac32$ they are $(-1)^ka_k$; in both cases the terms do not tend to $0$, so both endpoints diverge (Divergence Test).
+%@ bank-3b | limit(((10*k+15)/(10*k+2))**k,k,oo) == exp(Q(13,10)) and simplify((Q(5,2)*(2*k+3)/(5*k+1))**k-(1+13/(10*k+2))**k) == 0 and RND(exp(Q(13,10)),3) == Q(3669,1000) | \abs{a_k}\to\left(e^{13}\right)^{1/10}=e^{1.3}\approx3.669\ne0$
+
+\medskip\textbf{Conclusion.} The interval of convergence is $\left(-\frac32,\frac72\right)$, with $R=\frac52$.
+
+\medskip\emph{Check.} Inside, $x=2$: $\abs{x-1}=1$, the root limit is $\frac25$, and $a_{10}=\left(\frac{23}{51}\right)^{10}=0.00035$. Outside, $x=4$: $\abs{x-1}=3$, the root limit is $\frac65>1$, and $a_{10}=\left(\frac{69}{51}\right)^{10}=20.5$.
+%@ bank-3c | RND(Q(23,51)**10,5) == Q(35,10**5) and RND(Q(69,51)**10,1) == Q(205,10) and 2*Q(3,1)/5 == Q(6,5) | and $a_{10}=\left(\frac{69}{51}\right)^{10}=20.5$
 \end{exmp}
 
 \begin{exmp}{The base $\left(1+\frac1k\right)^k$}{b4}
 Find the radius and interval of convergence of $\displaystyle\sum_{k=1}^\infty\left(1+\frac1k\right)^{k^2}x^k$.
 
-\textbf{Solution.} $\abs{a_k}^{1/k}=\left(1+\frac1k\right)^k\abs x\to e\abs x$ (the definition of $e$), so $R=\frac1e$. The endpoints need care, since $\abs{a_k}=\left(\frac{(1+1/k)^k}e\right)^k$ is a number close to $1$ raised to the power $k$. Taking logarithms, $\ln\abs{a_k}=k\left(k\ln\left(1+\tfrac1k\right)-1\right)$. Taylor's Theorem (Theorem~\ref{11.1-thm:taylor}) for $\ln(1+u)$ with $n=2$ gives $\ln(1+u)=u-\frac{u^2}2+\frac{u^3}{3(1+c)^3}$ for some $c$ between $0$ and $u$. With $u=\frac1k$: $k\ln(1+\frac1k)-1=-\frac1{2k}+\frac1{3k^2(1+c)^3}$ and
+\textbf{Why this method.} The coefficient is $\left(1+\frac1k\right)^{k^2}=\left[\left(1+\frac1k\right)^k\right]^k$, a $k$-th power: Root Test, with the definition $\left(1+\frac1k\right)^k\to e$. The center is $0$.
+
+\medskip\textbf{Step 1: the limit.} With $a_k$ the $k$-th term, $\abs{a_k}^{1/k}=\left(1+\frac1k\right)^k\abs x\to e\abs x$. The series converges absolutely for $e\abs x<1$ and diverges for $e\abs x>1$: $R=\frac1e\approx0.3679$ and the open interval is $\left(-\frac1e,\frac1e\right)$.
+
+\medskip\textbf{Step 2: the endpoints need care.} At $\abs x=\frac1e$,
 \[
-\ln\abs{a_k}=-\frac12+\frac1{3k(1+c)^3}\longrightarrow-\frac12 ,
+\abs{a_k}=\left(1+\frac1k\right)^{k^2}e^{-k}=\left(\frac{(1+1/k)^k}e\right)^k,
 \]
-%@ bank-4 | Tay(log(1+x),0,2) == x-x**2/2 and limit((1+1/k)**k,k,oo) == E and limit(k*(k*log(1+1/k)-1),k,oo) == -Q(1,2) and limit(exp(k*(k*log(1+1/k)-1)),k,oo) == exp(-Q(1,2)) | \longrightarrow-\frac12
-because $0<\frac1{3k(1+c)^3}<\frac1{3k}$. So $\abs{a_k}\to e^{-1/2}\ne0$ at $x=\pm\frac1e$, and both endpoints diverge. The interval is $\left(-\frac1e,\frac1e\right)$.
+a number close to $1$ raised to the power $k$, so we take logarithms: $\ln\abs{a_k}=k^2\ln\left(1+\frac1k\right)-k=k\left(k\ln\left(1+\tfrac1k\right)-1\right)$. Taylor's Theorem (Theorem~\ref{11.1-thm:taylor}) for $\ln(1+u)$ with $n=2$ gives $\ln(1+u)=u-\frac{u^2}2+\frac{u^3}{3(1+c)^3}$ for some $c$ between $0$ and $u$ (the third derivative of $\ln(1+u)$ is $\frac2{(1+u)^3}$, and $\frac{2}{3!}=\frac13$). With $u=\frac1k$ (so $0<c<\frac1k$):
+\begin{align*}
+k\ln\left(1+\frac1k\right)-1&=-\frac1{2k}+\frac1{3k^2(1+c)^3} &&\text{(multiply Taylor's formula by $k$)}\\
+\ln\abs{a_k}&=-\frac12+\frac1{3k(1+c)^3} &&\text{(multiply by $k$ again)}
+\end{align*}
+%@ bank-4 | Tay(log(1+x),0,2) == x-x**2/2 and limit((1+1/k)**k,k,oo) == E and limit(k*(k*log(1+1/k)-1),k,oo) == -Q(1,2) and limit(exp(k*(k*log(1+1/k)-1)),k,oo) == exp(-Q(1,2)) | \ln\abs{a_k}&=-\frac12+\frac1{3k(1+c)^3} &&\text{(multiply by $k$ again)}
+Because $0<\frac1{3k(1+c)^3}<\frac1{3k}\to0$ (as $c>0$ gives $(1+c)^3>1$), the squeeze gives $\ln\abs{a_k}\to-\frac12$, hence $\abs{a_k}\to e^{-1/2}\approx0.6065\ne0$ at $x=\pm\frac1e$. Both endpoints diverge (Divergence Test).
+
+\medskip\textbf{Conclusion.} The interval of convergence is $\left(-\frac1e,\frac1e\right)$, with $R=\frac1e$.
+
+\medskip\emph{Check.} Inside, $x=0.2$: the root limit is $0.2e=0.544<1$, and $a_5=1.2^{25}\cdot0.2^5=0.0305$. Outside, $x=0.4$: the root limit is $0.4e=1.087>1$, and $a_{50}=1.02^{2500}\cdot0.4^{50}=40.1$: the terms eventually grow.
+%@ bank-4c | RND(exp(1)*Q(1,5),3) == Q(544,1000) and RND(Q(6,5)**25*Q(1,5)**5,4) == Q(305,10**4) and RND(exp(1)*Q(2,5),3) == Q(1087,1000) and RND(exp(2500*log(Q(51,50))+50*log(Q(2,5))),1) == Q(401,10) | and $a_{50}=1.02^{2500}\cdot0.4^{50}=40.1$
 \end{exmp}
 
 \subsection*{Group 3: Endpoints}
@@ -315,15 +843,54 @@ because $0<\frac1{3k(1+c)^3}<\frac1{3k}$. So $\abs{a_k}\to e^{-1/2}\ne0$ at $x=\
 \begin{exmp}{An interval open on the left}{b5}
 Find the interval of convergence of $\displaystyle\sum_{k=1}^\infty\frac{(-1)^k(x-4)^k}{k\,3^k}$.
 
-\textbf{Solution.} $\abs{\frac{c_{k+1}}{c_k}}=\frac k{3(k+1)}\to\frac13$, so $R=3$ and the open interval is $(1,7)$. At $x=7$: $\frac{(-1)^k3^k}{k3^k}=\frac{(-1)^k}k$, which converges (Alternating Series Test). At $x=1$: $(-1)^k(-3)^k=3^k$, so the series is $\sum\frac1k$, divergent. The interval is $(1,7]$: the sign $(-1)^k$ in the coefficients moves the convergent endpoint to the right.
-%@ bank-5 | limit(k/(3*(k+1)),k,oo) == Q(1,3) and 4-3 == 1 and 4+3 == 7 | The interval is $(1,7]$
+\textbf{Why this method.} The coefficient $c_k=\frac{(-1)^k}{k3^k}$ is a polynomial factor times a power, so the Ratio Test fits; the sign $(-1)^k$ disappears in absolute values but will decide which endpoint converges. The center is $4$.
+
+\medskip\textbf{Step 1: the limit.}
+\begin{align*}
+\abs{\frac{c_{k+1}}{c_k}}&=\frac{k\,3^k}{(k+1)\,3^{k+1}} &&\text{(absolute values; the signs drop out)}\\
+&=\frac13\cdot\frac1{1+\frac1k}\longrightarrow\frac13 &&\text{(cancel $3^k$; divide by $k$)}
+\end{align*}
+%@ bank-5 | limit(k/(3*(k+1)),k,oo) == Q(1,3) and 4-3 == 1 and 4+3 == 7 | &=\frac13\cdot\frac1{1+\frac1k}\longrightarrow\frac13 &&\text{(cancel $3^k$; divide by $k$)}
+So $R=3$ and the open interval is $(1,7)$.
+
+\medskip\textbf{Step 2: the endpoint $x=7$.} Here $x-4=3$ and $a_k=\frac{(-1)^k3^k}{k3^k}=\frac{(-1)^k}k$. With $b_k=\frac1k$: the signs alternate, $b_k>0$, $b_{k+1}<b_k$, $b_k\to0$. By the Alternating Series Test (Theorem~\ref{10.6-thm:ast}) the series converges.
+
+\medskip\textbf{Step 3: the endpoint $x=1$.} Here $x-4=-3$ and $(-1)^k(-3)^k=\left((-1)(-3)\right)^k=3^k$, so $a_k=\frac{3^k}{k3^k}=\frac1k$: the harmonic series, which diverges (Theorem~\ref{10.4-thm:harm}).
+
+\medskip\textbf{Conclusion.} The interval of convergence is $(1,7]$: the sign $(-1)^k$ in the coefficients moves the convergent endpoint to the right (compare Example~\ref{ex:ast}, where the signs were absent and the convergent endpoint was on the left).
+
+\medskip\emph{Check.} Inside, $x=5$: $\sum\frac{(-1)^k}{k3^k}$; the first eight terms add to $-0.28768$, which agrees with $-\ln\frac43=-0.28768$ (a fact for the section on Taylor series; here a numerical comparison), and the terms decrease quickly. Outside, $x=8$: $\abs{x-4}=4>3$ and $\abs{a_{10}}=\frac{(4/3)^{10}}{10}=1.78$, growing.
+%@ bank-5b | abs(float(sum(Q((-1)**j,j*3**j) for j in range(1,9)))+0.28768)<1e-5 and abs(float(-log(Q(4,3)))+0.28768)<1e-5 and RND(Q(4,3)**10/10,2) == Q(178,100) | and $\abs{a_{10}}=\frac{(4/3)^{10}}{10}=1.78$, growing
 \end{exmp}
 
 \begin{exmp}{An endpoint decided by the Integral Test}{b6}
 Find the interval of convergence of $\displaystyle\sum_{k=2}^\infty\frac{(x+1)^k}{2^k\,k\ln k}$.
 
-\textbf{Solution.} $\abs{\frac{c_{k+1}}{c_k}}=\frac12\cdot\frac{k\ln k}{(k+1)\ln(k+1)}\to\frac12$, so $R=2$ and the open interval is $(-3,1)$. At $x=1$ the series is $\sum_{k\ge2}\frac1{k\ln k}$. The function $\frac1{x\ln x}$ is positive and decreasing for $x\ge2$ and $\int_2^\infty\frac{dx}{x\ln x}=\lim_{b\to\infty}\left[\ln\ln x\right]_2^b=\infty$, so the series diverges by the Integral Test (Theorem~\ref{10.4-thm:inttest}). At $x=-3$ the series is $\sum\frac{(-1)^k}{k\ln k}$: the terms $\frac1{k\ln k}$ decrease to $0$, so it converges by the Alternating Series Test. The interval is $[-3,1)$.
-%@ bank-6 | limit(k*log(k)/((k+1)*log(k+1)),k,oo) == 1 and simplify(diff(log(log(x)),x)-1/(x*log(x))) == 0 and integrate(1/(x*log(x)),(x,2,oo)) == oo and -1-2 == -3 | The interval is $[-3,1)$
+\textbf{Why this method.} The coefficient $c_k=\frac1{2^kk\ln k}$ is a power of $2$ divided by a slowly growing factor, so the ratio of consecutive coefficients tends to $\frac12$: Ratio Test. The center is $-1$. The endpoint series $\sum\frac1{k\ln k}$ is not a $p$-series, but $\frac1{x\ln x}$ has an elementary antiderivative: Integral Test.
+
+\medskip\textbf{Step 1: the limit.}
+\begin{align*}
+\abs{\frac{c_{k+1}}{c_k}}&=\frac12\cdot\frac{k\ln k}{(k+1)\ln(k+1)} &&\text{(cancel $2^k$; $2^{k+1}=2\cdot2^k$)}\\
+&=\frac12\cdot\frac k{k+1}\cdot\frac{\ln k}{\ln(k+1)} &&\text{(separate the two quotients)}\\
+&\longrightarrow\frac12\cdot1\cdot1 &&\text{(see the next line)}
+\end{align*}
+%@ bank-6a | limit(k*log(k)/((k+1)*log(k+1)),k,oo) == 1 and limit(k/(k+1),k,oo) == 1 and limit(log(k)/log(k+1),k,oo) == 1 | &\longrightarrow\frac12\cdot1\cdot1 &&\text{(see the next line)}
+Here $\frac k{k+1}\to1$, and $\frac{\ln(k+1)}{\ln k}=1+\frac{\ln\left(1+\frac1k\right)}{\ln k}\to1$ because $\ln\left(1+\frac1k\right)\to0$ while $\ln k\to\infty$. So $R=2$ and the open interval is $(-3,1)$.
+
+\medskip\textbf{Step 2: the endpoint $x=1$.} Here $x+1=2$ and $a_k=\frac1{k\ln k}$ for $k\ge2$. Let $f(x)=\frac1{x\ln x}$. Hypotheses of the Integral Test (Theorem~\ref{10.4-thm:inttest}): $f$ is continuous and positive on $[2,\infty)$ (for $x\ge2$, $x>0$ and $\ln x>\ln2>0$), and decreasing there (the denominator $x\ln x$ is a product of two positive increasing functions, hence increasing). Then
+\begin{align*}
+\int_2^b\frac{dx}{x\ln x}&=\Big[\ln\abs{\ln x}\Big]_2^b &&\text{(substitution $u=\ln x$, $du=\frac{dx}x$)}\\
+&=\ln\ln b-\ln\ln2\longrightarrow\infty &&\text{($\ln\ln b\to\infty$ as $b\to\infty$)}
+\end{align*}
+%@ bank-6b | simplify(diff(log(log(x)),x)-1/(x*log(x))) == 0 and integrate(1/(x*log(x)),(x,2,oo)) == oo and 1-2 == -1 and -1-2 == -3 | &=\ln\ln b-\ln\ln2\longrightarrow\infty
+so the integral diverges and the series diverges.
+
+\medskip\textbf{Step 3: the endpoint $x=-3$.} Here $x+1=-2$ and $a_k=\frac{(-1)^k}{k\ln k}$. With $b_k=\frac1{k\ln k}>0$: $b_k$ decreases (Step~2: $x\ln x$ increases) and $b_k\to0$. The Alternating Series Test (Theorem~\ref{10.6-thm:ast}) shows convergence.
+
+\medskip\textbf{Conclusion.} The interval of convergence is $[-3,1)$, with $R=2$.
+
+\medskip\emph{Check.} Inside, $x=0$: $\sum\frac1{2^kk\ln k}$ has first terms $0.180,\ 0.038,\ \dots$ and the first $58$ terms add to $0.23585$; the ratio tends to $\frac12$. Outside, $x=2$: $\abs{x+1}=3>2$ and $a_{20}=\frac{1.5^{20}}{20\ln20}=55.5$, growing.
+%@ bank-6c | abs(1/(4*2*log(2).evalf(30))-0.1803)<1e-3 and abs(1/(8*3*log(3).evalf(30))-0.038)<1e-3 and abs(sum(1.0/(2.0**j*j*float(log(j))) for j in range(2,60))-0.23585)<1e-5 and RND(Q(3,2)**20/(20*log(20)),1) == Q(555,10) | and $a_{20}=\frac{1.5^{20}}{20\ln20}=55.5$, growing
 \end{exmp}
 
 \subsection*{Group 4: Combining and substituting}
@@ -331,42 +898,129 @@ Find the interval of convergence of $\displaystyle\sum_{k=2}^\infty\frac{(x+1)^k
 \begin{exmp}{Shifting and scaling}{b7}
 Find power series centered at $0$, with the interval of convergence, for (a)~$\dfrac{x^2}{1+3x}$ and (b)~$\dfrac4{2-x}$.
 
-\textbf{Solution.} (a) $\frac1{1+3x}=\sum(-3x)^k$ for $\abs{3x}<1$ (substitution $u=-3x$), and multiplying by $x^2$ does not change the interval: $\frac{x^2}{1+3x}=\sum_{k=0}^\infty(-3)^kx^{k+2}$, $\abs x<\frac13$. (b) $\frac4{2-x}=2\cdot\frac1{1-x/2}=2\sum\left(\frac x2\right)^k=\sum_{k=0}^\infty\frac{x^k}{2^{k-1}}$, valid for $\abs{x/2}<1$, that is $\abs x<2$.
-%@ bank-7 | Tay(x**2/(1+3*x),0,6) == sum((-3)**j*x**(j+2) for j in range(5)) and solveset(Abs(3*x) < 1, x, S.Reals) == Interval.open(-Q(1,3),Q(1,3)) and Tay(4/(2-x),0,5) == sum(x**j*Q(2)**(1-j) for j in range(6)) and solveset(Abs(x/2) < 1, x, S.Reals) == Interval.open(-2,2) | $\abs x<2$
+\textbf{Why this method.} Both are constant or power of $x$ times $\frac1{1-u}$ with $u$ proportional to $x$, so the geometric series with the substitution $u=bx$ (Theorem~\ref{thm:comb}(3)) and multiplication by a power or constant (part~2) apply. The center is $0$.
+
+\medskip\textbf{Solution (a).}
+\begin{align*}
+\frac1{1+3x}&=\frac1{1-(-3x)} &&\text{($1+t=1-(-t)$)}\\
+&=\sum_{k=0}^\infty(-3x)^k &&\text{(geometric series, $u=-3x$)}
+\end{align*}
+valid for $\abs{-3x}<1$, that is $\abs x<\frac13$ (radius $\frac11\big/3=\frac13$). Multiply by $x^2$ (part~2, same radius): $\frac{x^2}{1+3x}=\sum_{k=0}^\infty(-3)^kx^{k+2}$. Endpoints: at $x=\pm\frac13$ the terms have absolute value $3^k\cdot3^{-(k+2)}=\frac19\not\to0$, so both diverge (Divergence Test). The interval is $\left(-\frac13,\frac13\right)$.
+%@ bank-7a | Tay(x**2/(1+3*x),0,6) == sum((-3)**j*x**(j+2) for j in range(5)) and solveset(Abs(3*x) < 1, x, S.Reals) == Interval.open(-Q(1,3),Q(1,3)) and Q(3**5,3**7) == Q(1,9) | The interval is $\left(-\frac13,\frac13\right)$.
+\medskip\emph{Check.} At $x=0.1$: $\frac{0.01}{1.3}=0.0076923$, and $0.01-0.003+0.0009-\cdots=\frac{0.01}{1+0.3}$. At $x=0.5$ (outside) the terms $(-3)^k0.5^{k+2}=0.25(-1.5)^k$ grow.
+%@ bank-7b | RND(Q(1,100)/Q(13,10),7) == Q(76923,10**7) and Q(1,100)/(1+Q(3,10)) == Q(1,100)/Q(13,10) and Q(3)**3*Q(1,2)**5 == Q(27,32) | At $x=0.5$ (outside) the terms $(-3)^k0.5^{k+2}=0.25(-1.5)^k$ grow.
+
+\medskip\textbf{Solution (b).}
+\begin{align*}
+\frac4{2-x}&=\frac4{2\left(1-\frac x2\right)} &&\text{(factor out $2$)}\\
+&=2\cdot\frac1{1-\frac x2}=2\sum_{k=0}^\infty\left(\frac x2\right)^k &&\text{(geometric series, $u=\frac x2$)}\\
+&=\sum_{k=0}^\infty\frac{x^k}{2^{k-1}} &&\text{($2\cdot2^{-k}=2^{1-k}$)}
+\end{align*}
+valid for $\abs{x/2}<1$, that is $\abs x<2$. Endpoints: at $x=\pm2$ the terms are $2(\pm1)^k$, of absolute value $2\ne0$, so both diverge. The interval is $(-2,2)$.
+\medskip\emph{Check.} At $x=1$: $\frac4{2-1}=4$ and $\sum\frac1{2^{k-1}}=2+1+\frac12+\cdots=4$. At $x=3$ (outside) the terms $2\left(\frac32\right)^k$ grow.
+%@ bank-7c | Tay(4/(2-x),0,5) == sum(x**j*Q(2)**(1-j) for j in range(6)) and solveset(Abs(x/2) < 1, x, S.Reals) == Interval.open(-2,2) and summation(Q(2)**(1-k),(k,0,oo)) == 4 | At $x=3$ (outside) the terms $2\left(\frac32\right)^k$ grow.
 \end{exmp}
 
 \begin{exmp}{Partial fractions}{b8}
 Find the power series of $f(x)=\dfrac1{(1-x)(1+2x)}$ centered at $0$ and its interval of convergence.
 
-\textbf{Solution.} Partial fractions: $\frac1{(1-x)(1+2x)}=\frac13\left(\frac1{1-x}+\frac2{1+2x}\right)$ (check: $\frac1{1-x}+\frac2{1+2x}=\frac{(1+2x)+2(1-x)}{(1-x)(1+2x)}=\frac3{(1-x)(1+2x)}$). The two series are $\sum x^k$ (radius $1$) and $2\sum(-2x)^k$ (radius $\frac12$). By Theorem~\ref{thm:comb}(1), since the radii differ the sum has the smaller radius, $\frac12$, and
+\textbf{Why this method.} A product of two linear factors in the denominator is not of the form $\frac1{1-u}$, but partial fractions (the technique from the chapter on integration techniques) split it into two terms that are. Then each is a geometric series and Theorem~\ref{thm:comb}(1) adds them.
+
+\medskip\textbf{Step 1: partial fractions.} Write $\frac1{(1-x)(1+2x)}=\frac A{1-x}+\frac B{1+2x}$. Multiplying by $(1-x)(1+2x)$ gives $1=A(1+2x)+B(1-x)$. At $x=1$ this is $1=3A$, so $A=\frac13$; at $x=-\frac12$ it is $1=\frac32B$, so $B=\frac23$. Hence
 \[
-f(x)=\sum_{k=0}^\infty\frac{1+2(-2)^k}3\,x^k=1-x+3x^2-5x^3+11x^4-\cdots,\qquad\abs x<\tfrac12 .
+\frac1{(1-x)(1+2x)}=\frac13\left(\frac1{1-x}+\frac2{1+2x}\right).
 \]
-%@ bank-8 | simplify(1/(1-x)+2/(1+2*x)-3/((1-x)*(1+2*x))) == 0 and Tay(1/((1-x)*(1+2*x)),0,5) == sum((1+2*(-2)**j)*x**j/3 for j in range(6)) and Tay(1/((1-x)*(1+2*x)),0,4) == 1-x+3*x**2-5*x**3+11*x**4 | =1-x+3x^2-5x^3+11x^4-\cdots
+\medskip\emph{Check.} $\frac1{1-x}+\frac2{1+2x}=\frac{(1+2x)+2(1-x)}{(1-x)(1+2x)}=\frac3{(1-x)(1+2x)}$.
+%@ bank-8a | simplify(1/(1-x)+2/(1+2*x)-3/((1-x)*(1+2*x))) == 0 and simplify(Q(1,3)*(1/(1-x)+2/(1+2*x))-1/((1-x)*(1+2*x))) == 0 | $\frac1{1-x}+\frac2{1+2x}=\frac{(1+2x)+2(1-x)}{(1-x)(1+2x)}=\frac3{(1-x)(1+2x)}$
+
+\medskip\textbf{Step 2: the two series and the combination.} $\frac1{1-x}=\sum x^k$ has radius $1$, and $\frac2{1+2x}=2\sum(-2x)^k$ has radius $\frac12$ (substitution $u=-2x$). The radii differ, so by Theorem~\ref{thm:comb}(1) the sum has the smaller radius, $R=\frac12$, and
+\[
+f(x)=\frac13\sum_{k=0}^\infty\left(1+2(-2)^k\right)x^k=\sum_{k=0}^\infty\frac{1+2(-2)^k}3\,x^k=1-x+3x^2-5x^3+11x^4-\cdots,\qquad\abs x<\tfrac12 .
+\]
+%@ bank-8b | Tay(1/((1-x)*(1+2*x)),0,5) == sum((1+2*(-2)**j)*x**j/3 for j in range(6)) and Tay(1/((1-x)*(1+2*x)),0,4) == 1-x+3*x**2-5*x**3+11*x**4 | =1-x+3x^2-5x^3+11x^4-\cdots
+\medskip\emph{Endpoints.} At $x=\pm\frac12$ the terms are $\frac{1+2(-2)^k}3(\pm\frac12)^k$; at $x=-\frac12$ the factor $(-2)^k(-\frac12)^k=1$ gives $\frac{2+(-\frac12)^k}3\to\frac23\ne0$, and at $x=\frac12$ the terms are $\frac{(1/2)^k+2(-1)^k}3$, which do not tend to $0$ (they oscillate near $\pm\frac23$). Both endpoints diverge (Divergence Test), so the interval is $\left(-\frac12,\frac12\right)$.
+
+\medskip\emph{Check.} Inside, $x=\frac14$: $f=\frac1{0.75\cdot1.5}=0.8889$, and the series (ratio $\frac12$) has first $40$ terms summing to $0.88889$. Outside, $x=0.75$: the series $\sum x^k$ converges ($0.75<1$) but $2\sum(-2x)^k$ diverges ($\abs{-1.5}>1$), so the sum diverges; indeed $a_{10}=\frac{1+2\cdot2^{10}}3\,0.75^{10}=38.5$. (The function itself is defined at $0.75$: its series just does not represent it there.)
+%@ bank-8c | RND(1/(Q(3,4)*Q(3,2)),4) == Q(8889,10**4) and abs(float(sum(Q(1+2*(-2)**j,3)*Q(1,4)**j for j in range(40)))-8/9)<1e-9 and RND(Q(1+2*2**10,3)*Q(3,4)**10,1) == Q(385,10) | $a_{10}=\frac{1+2\cdot2^{10}}3\,0.75^{10}=38.5$
 \end{exmp}
+
+\begin{center}
+\begin{tikzpicture}[x=4cm,y=0.8cm]
+  \draw[->] (-1.2,0) -- (1.3,0) node[right] {$x$};
+  \foreach \t/\l in {-1/-1,-0.5/-\frac12,0.5/\frac12,1/1} {\draw (\t,0.06) -- (\t,-0.06) node[below] {$\l$};}
+  \draw[very thick] (-1,3) -- (1,3);
+  \filldraw[fill=white] (-1,3) circle (2pt);
+  \filldraw[fill=white] (1,3) circle (2pt);
+%@ g-min1 | limit(Integer(1)**(k+1)/Integer(1)**k,k,oo) == 1 | \draw[very thick] (-1,3) -- (1,3);
+  \draw[very thick] (-0.5,2) -- (0.5,2);
+  \filldraw[fill=white] (-0.5,2) circle (2pt);
+  \filldraw[fill=white] (0.5,2) circle (2pt);
+%@ g-min2 | limit(2**(k+1)/2**k,k,oo) == 2 | \draw[very thick] (-0.5,2) -- (0.5,2);
+  \draw[very thick] (-0.5,1) -- (0.5,1);
+  \filldraw[fill=white] (-0.5,1) circle (2pt);
+  \filldraw[fill=white] (0.5,1) circle (2pt);
+%@ g-min3 | min(1,1/Q(2)) == Q(1,2) | \draw[very thick] (-0.5,1) -- (0.5,1);
+  \fill[red!70!black] (0.75,0) circle (2pt);
+%@ g-min4 | abs(Q(3,4)) < 1 and abs(-2*Q(3,4)) > 1 and 2*Q(3,4) == Q(3,2) | \fill[red!70!black] (0.75,0) circle (2pt);
+  \node[anchor=south,red!70!black] at (0.75,0.12) {$0.75$};
+  \node[anchor=west] at (1.35,3) {first series: $R=1$};
+  \node[anchor=west] at (1.35,2) {second series: $R=\frac12$};
+  \node[anchor=west] at (1.35,1) {sum: $R=\min=\frac12$};
+\end{tikzpicture}
+\end{center}
+
+The figure shows the radii in Example~\ref{ex:b8}: the series for $\frac1{1-x}$ converges on $(-1,1)$, the series for $\frac2{1+2x}$ on $(-\frac12,\frac12)$, and their sum on the smaller interval. The red dot $x=0.75$ lies in the first interval and outside the second, so the first series converges there, the second diverges, and the sum diverges.
 
 \subsection*{Group 5: Differentiating and integrating}
 
 \begin{exmp}{A derivative series}{b9}
 Find a power series for $\dfrac1{(3+x)^2}$ centered at $0$, and its radius.
 
-\textbf{Solution.} First $\frac1{3+x}=\frac13\cdot\frac1{1+x/3}=\sum_{k=0}^\infty\frac{(-1)^kx^k}{3^{k+1}}$ for $\abs x<3$. Since $\frac d{dx}\frac1{3+x}=-\frac1{(3+x)^2}$, differentiating term by term gives $-\frac1{(3+x)^2}=\sum_{k=1}^\infty\frac{(-1)^kk\,x^{k-1}}{3^{k+1}}$, so (change the sign and put $j=k-1$)
+\textbf{Why this method.} $\frac1{(3+x)^2}=-\frac d{dx}\frac1{3+x}$, and $\frac1{3+x}$ is a multiple of $\frac1{1-u}$, so we expand $\frac1{3+x}$ and differentiate (Theorem~\ref{thm:diffint}(1)). The center is $0$.
+
+\medskip\textbf{Step 1: the series for $\frac1{3+x}$.}
+\begin{align*}
+\frac1{3+x}&=\frac13\cdot\frac1{1+\frac x3}=\frac13\cdot\frac1{1-\left(-\frac x3\right)} &&\text{(factor out $3$)}\\
+&=\frac13\sum_{k=0}^\infty\left(-\frac x3\right)^k=\sum_{k=0}^\infty\frac{(-1)^kx^k}{3^{k+1}} &&\text{(geometric series, $u=-\frac x3$)}
+\end{align*}
+for $\abs{x/3}<1$, that is $\abs x<3$.
+
+\medskip\textbf{Step 2: differentiate.} Since $\frac d{dx}\frac1{3+x}=-\frac1{(3+x)^2}$, differentiating term by term gives $-\frac1{(3+x)^2}=\sum_{k=1}^\infty\frac{(-1)^kk\,x^{k-1}}{3^{k+1}}$. Change the sign and put $j=k-1$ (so $k=j+1$ and $-(-1)^{j+1}=(-1)^j$):
 \[
-\frac1{(3+x)^2}=\sum_{j=0}^\infty\frac{(-1)^j(j+1)\,x^j}{3^{j+2}},\qquad\abs x<3 .
+\frac1{(3+x)^2}=\sum_{j=0}^\infty\frac{(-1)^j(j+1)\,x^j}{3^{j+2}}=\frac19-\frac{2x}{27}+\frac{3x^2}{81}-\cdots,\qquad\abs x<3 .
 \]
 %@ bank-9 | Tay(1/(3+x),0,5) == sum((-1)**j*x**j/Integer(3)**(j+1) for j in range(6)) and simplify(diff(1/(3+x),x)+1/(3+x)**2) == 0 and Tay(1/(3+x)**2,0,5) == sum((-1)**j*(j+1)*x**j/Integer(3)**(j+2) for j in range(6)) | \frac{(-1)^j(j+1)\,x^j}{3^{j+2}}
-The radius stays $3$. (At $x=\pm3$ the terms have absolute value $\frac{j+1}9\not\to0$, so the new series diverges at both endpoints.)
+The radius stays $3$. \emph{Endpoints, re-tested:} at $x=\pm3$ the terms have absolute value $\frac{(j+1)3^j}{3^{j+2}}=\frac{j+1}9\to\infty$, so they do not tend to $0$ and the new series diverges at both. The interval is $(-3,3)$.
+
+\medskip\emph{Check.} Inside, $x=1$: $\frac1{16}=0.0625$, and $\sum\frac{(-1)^j(j+1)}{3^{j+2}}$ (ratio $\frac13$) sums to $0.0625$ (it equals $\frac19\cdot\frac1{(1+1/3)^2}$). Outside, $x=4$: the term $\frac{(j+1)(4/3)^j}9$ at $j=10$ is $21.7$ and grows.
+%@ bank-9b | abs(float(sum(Q((-1)**j*(j+1),3**(j+2)) for j in range(60)))-1/16)<1e-12 and Q(1,9)/(1+Q(1,3))**2 == Q(1,16) and RND(Q(11,9)*Q(4,3)**10,1) == Q(217,10) | at $j=10$ is $21.7$ and grows
 \end{exmp}
 
 \begin{exmp}{A definite integral with an error bound}{b10}
 Use a power series to estimate $\displaystyle\int_0^{1/2}\frac{dt}{1+t^4}$ with error below $10^{-6}$.
 
-\textbf{Solution.} $\frac1{1+t^4}=\sum_{k=0}^\infty(-1)^kt^{4k}$ for $\abs t<1$ (substitution $u=-t^4$). Integrating from $0$ to $x$ term by term (Theorem~\ref{thm:diffint}; the constant is $0$ because the integral from $0$ to $0$ is $0$), for $\abs x<1$:
+\textbf{Why this method.} The integrand has no elementary antiderivative that is convenient here, but $\frac1{1+t^4}=\frac1{1-(-t^4)}$ is a geometric series, and a power series can be integrated term by term inside its interval (Theorem~\ref{thm:diffint}(2)). The series alternates at $t=\frac12$, so the remainder is controlled by Theorem~\ref{10.6-thm:remainder}.
+
+\medskip\textbf{Step 1: the series.} $\frac1{1+t^4}=\sum_{k=0}^\infty(-1)^kt^{4k}$ for $\abs{t^4}<1$, that is $\abs t<1$ (substitution $u=-t^4$). Integrate from $0$ to $x$ term by term (Theorem~\ref{thm:diffint}; the constant is $0$ because the integral from $0$ to $0$ is $0$), for $\abs x<1$:
 \[
 \int_0^x\frac{dt}{1+t^4}=\sum_{k=0}^\infty\frac{(-1)^kx^{4k+1}}{4k+1}=x-\frac{x^5}5+\frac{x^9}9-\cdots .
 \]
-At $x=\frac12$ this is an alternating series with decreasing terms $\frac{(1/2)^{4k+1}}{4k+1}$: $\frac12,\ \frac1{160},\ \frac1{4608},\ \frac1{106496},\ \frac1{2228224},\dots$ By Theorem~\ref{10.6-thm:remainder} the error after four terms ($k=0,\dots,3$) is at most the next term $\frac1{2228224}\approx4.5\times10^{-7}<10^{-6}$. So the integral is $\frac12-\frac1{160}+\frac1{4608}-\frac1{106496}=0.493958$ to six places.
-%@ bank-10 | [Q(1,2)**(4*j+1)/(4*j+1) for j in range(5)] == [Q(1,2),Q(1,160),Q(1,4608),Q(1,106496),Q(1,2228224)] and abs(float(Q(1,2228224))-4.5e-7)<1e-8 and abs(float(Q(1,2)-Q(1,160)+Q(1,4608)-Q(1,106496))-0.493958)<1e-6 and abs(float(Integral(1/(1+x**4),(x,0,Q(1,2))).evalf(20))-0.4939580511)<1e-9 and Q(1,2)**17/17 == Q(1,2228224) | $\frac12-\frac1{160}+\frac1{4608}-\frac1{106496}=0.493958$
+The radius is unchanged ($1$). \emph{Endpoints, re-tested:} at $x=1$ the series is $\sum\frac{(-1)^k}{4k+1}$ and at $x=-1$ it is $-\sum\frac{(-1)^k}{4k+1}$; the Alternating Series Test applies ($\frac1{4k+1}$ positive, decreasing, tending to $0$), so both converge: the interval is $[-1,1]$ (integration gained both endpoints; the original series diverges there). We use only $x=\frac12$, which is inside $\abs x<1$.
+
+\medskip\textbf{Step 2: the terms at $x=\frac12$.} Put $b_k=\frac{(1/2)^{4k+1}}{4k+1}$. Then $\frac{b_{k+1}}{b_k}=\frac1{16}\cdot\frac{4k+1}{4k+5}<\frac1{16}$, so $b_k$ is positive, decreasing, tending to $0$ (the hypotheses of the Alternating Series Test), and each term is more than $16$ times smaller than the one before. The first five are $\frac12,\ \frac1{160},\ \frac1{4608},\ \frac1{106496},\ \frac1{2228224}$.
+%@ bank-10a | [Q(1,2)**(4*j+1)/(4*j+1) for j in range(5)] == [Q(1,2),Q(1,160),Q(1,4608),Q(1,106496),Q(1,2228224)] and Q(1,2)**17/17 == Q(1,2228224) | $\frac12,\ \frac1{160},\ \frac1{4608},\ \frac1{106496},\ \frac1{2228224}$
+
+\medskip\textbf{Step 3: the error.} By Theorem~\ref{10.6-thm:remainder} the error after four terms ($k=0,\dots,3$) has the sign of the first neglected term, which is $+b_4$ (so the four-term sum is too small), and is at most $b_4=\frac1{2228224}\approx4.5\times10^{-7}$ (rounded up), which is below $10^{-6}$. The four-term sum is
+\[
+\frac12-\frac1{160}+\frac1{4608}-\frac1{106496}=0.493957\ldots,
+\]
+so $0.493957\le\int_0^{1/2}\frac{dt}{1+t^4}\le0.493958\ldots+0.0000005=0.493959$ (lower end rounded down, upper end up). To six places the integral is $0.493958$.
+
+\medskip\textbf{Conclusion.} $\displaystyle\int_0^{1/2}\frac{dt}{1+t^4}\approx0.493958$, with error below $10^{-6}$.
+%@ bank-10b | abs(float(Q(1,2)-Q(1,160)+Q(1,4608)-Q(1,106496))-0.493958)<1e-6 and abs(float(Q(1,2228224))-4.5e-7)<1e-8 and abs(float(Integral(1/(1+x**4),(x,0,Q(1,2))).evalf(20))-0.4939580511)<1e-9 and floor((Q(1,2)-Q(1,160)+Q(1,4608)-Q(1,106496))*10**6) == 493957 and ceiling((Q(1,2)-Q(1,160)+Q(1,4608)-Q(1,106496)+Q(1,2228224))*10**6) == 493959 | \approx0.493958$, with error below $10^{-6}$.
+
+\medskip\emph{Check.} The exact value, by numerical integration, is $0.4939581$: inside the bracket, and the actual error $4.3\times10^{-7}$ (positive, as predicted) is below the bound $4.5\times10^{-7}$. A second check: a rectangle estimate with the integrand between $\frac1{1+1/16}=0.941$ and $1$ on an interval of length $\frac12$ gives a value between $0.47$ and $0.5$.
+%@ bank-10c | RND(Integral(1/(1+x**4),(x,0,Q(1,2))).evalf(20),7) == Q(4939581,10**7) and abs(float(Integral(1/(1+x**4),(x,0,Q(1,2))).evalf(20)-(Q(1,2)-Q(1,160)+Q(1,4608)-Q(1,106496)))-4.3e-7)<1e-8 and RND(1/(1+Q(1,16)),3) == Q(941,1000) and RND(Q(1,2)/(1+Q(1,16)),2) == Q(47,100) | A second check: a rectangle estimate
 \end{exmp}
 
 \subsection*{Group 6: From series to functions and numbers}
@@ -374,19 +1028,39 @@ At $x=\frac12$ this is an alternating series with decreasing terms $\frac{(1/2)^
 \begin{exmp}{A series in $2x-3$}{b11}
 Find the sum and the interval of convergence of $\displaystyle\sum_{k=0}^\infty(2x-3)^k$. Write it as a power series centered at $a=\frac32$.
 
-\textbf{Solution.} It is a geometric series with ratio $2x-3$, which converges exactly when $\abs{2x-3}<1$, that is $1<x<2$, to $\frac1{1-(2x-3)}=\frac1{4-2x}$. Since $(2x-3)^k=2^k\left(x-\frac32\right)^k$ it is a power series with center $\frac32$ and $c_k=2^k$, whose radius is $\frac1L=\frac12$ with $L=2$ (Theorem~\ref{thm:radiusrule}); this agrees with the interval $(1,2)$. At $x=1$ the terms are $(-1)^k$ and at $x=2$ they are $1$, so neither endpoint converges.
-%@ bank-11 | solveset(Abs(2*x-3) < 1, x, S.Reals) == Interval.open(1,2) and simplify(1/(1-(2*x-3))-1/(4-2*x)) == 0 and expand((2*x-3)**3-2**3*(x-Q(3,2))**3) == 0 and limit(2**(k+1)/2**k,k,oo) == 2 | \frac1{1-(2x-3)}=\frac1{4-2x}
+\textbf{Why this method.} It is a geometric series whose ratio $u=2x-3$ depends on $x$: Theorem~\ref{10.3-thm:geoseries} gives the convergence set and the sum directly, with no test needed. The natural center is where $u=0$, namely $x=\frac32$.
+
+\medskip\textbf{Step 1: convergence set and sum.} The series converges exactly when $\abs{2x-3}<1$:
+\[
+\abs{2x-3}<1\iff-1<2x-3<1\iff2<2x<4\iff1<x<2,
+\]
+and then its sum is $\frac1{1-(2x-3)}=\frac1{4-2x}$. At $x=1$ we have $u=-1$ and the terms $(-1)^k$ do not tend to $0$; at $x=2$ we have $u=1$ and the terms are $1$. Both endpoints diverge (Divergence Test), so the convergence set is $(1,2)$.
+
+\medskip\textbf{Step 2: as a power series centered at $\frac32$.} Since $2x-3=2\left(x-\frac32\right)$, $(2x-3)^k=2^k\left(x-\frac32\right)^k$. So the series is $\sum c_k\left(x-\frac32\right)^k$ with $c_k=2^k$. Then $\abs{c_{k+1}/c_k}=\frac{2^{k+1}}{2^k}=2\to2$, so $L=2$ and $R=\frac1L=\frac12$ (Theorem~\ref{thm:radiusrule}). This agrees with Step~1: the interval $\left(\frac32-\frac12,\frac32+\frac12\right)=(1,2)$.
+%@ bank-11 | solveset(Abs(2*x-3) < 1, x, S.Reals) == Interval.open(1,2) and simplify(1/(1-(2*x-3))-1/(4-2*x)) == 0 and expand((2*x-3)**3-2**3*(x-Q(3,2))**3) == 0 and limit(2**(k+1)/2**k,k,oo) == 2 | This agrees with Step~1: the interval $\left(\frac32-\frac12,\frac32+\frac12\right)=(1,2)$.
+
+\medskip\emph{Check.} Inside, $x=1.4$: $u=-0.2$ and $\sum(-0.2)^k=\frac1{1.2}=0.8333=\frac1{4-2.8}$. Outside, $x=2.5$: $u=2$ and the terms $2^k$ grow.
+%@ bank-11b | 1/(1-(2*Q(7,5)-3)) == Q(5,6) and 1/(4-2*Q(7,5)) == Q(5,6) and 2*Q(5,2)-3 == 2 | Outside, $x=2.5$: $u=2$ and the terms $2^k$ grow.
 \end{exmp}
 
 \begin{exmp}{The arctangent and a numerical series}{b12}
 Find a power series for $\tan^{-1}x$ and use it to sum $\displaystyle\sum_{k=0}^\infty\frac{(-1)^k}{(2k+1)3^k}$.
 
-\textbf{Solution.} $\frac d{dx}\tan^{-1}x=\frac1{1+x^2}=\sum_{k=0}^\infty(-1)^kx^{2k}$ for $\abs x<1$ (substitution $u=-x^2$). Integrate (the constant is $0$ since $\tan^{-1}0=0$): $\tan^{-1}x=\sum_{k=0}^\infty\frac{(-1)^kx^{2k+1}}{2k+1}$ for $\abs x<1$. Now take $x=\frac1{\sqrt3}$, which lies inside the interval: $x^{2k+1}=\frac1{\sqrt3\,3^k}$ and $\tan^{-1}\frac1{\sqrt3}=\frac\pi6$, so $\frac1{\sqrt3}\sum\frac{(-1)^k}{(2k+1)3^k}=\frac\pi6$ and
+\textbf{Why this method.} $\frac d{dx}\tan^{-1}x=\frac1{1+x^2}$ is a multiple of $\frac1{1-u}$ with $u=-x^2$, so we expand the derivative and integrate (Theorem~\ref{thm:diffint}(2)). The numerical series has $(2k+1)$ and $3^k$ in the denominator, which is the pattern $\frac{x^{2k+1}}{2k+1}$ at a value $x$ with $x^2=\frac13$. The center is $0$.
+
+\medskip\textbf{Step 1: the series.} $\frac1{1+x^2}=\frac1{1-(-x^2)}=\sum_{k=0}^\infty(-1)^kx^{2k}$ for $\abs{-x^2}<1$, that is $\abs x<1$ (substitution $u=-x^2$). Integrate term by term (the constant is $0$ because $\tan^{-1}0=0$):
 \[
-\sum_{k=0}^\infty\frac{(-1)^k}{(2k+1)\,3^k}=\frac{\pi\sqrt3}6\approx0.9069 .
+\tan^{-1}x=\sum_{k=0}^\infty\frac{(-1)^kx^{2k+1}}{2k+1}=x-\frac{x^3}3+\frac{x^5}5-\cdots,\qquad\abs x<1 .
 \]
-%@ bank-12a | Tay(atan(x),0,7) == sum(Integer(-1)**j*x**(2*j+1)/(2*j+1) for j in range(4)) and simplify(diff(atan(x),x)-1/(1+x**2)) == 0 and atan(1/sqrt(3)) == pi/6 and simplify(sqrt(3)*pi/6 - pi/(2*sqrt(3))) == 0 | \frac{\pi\sqrt3}6\approx0.9069
-Check: the alternating series $1-\frac19+\frac1{45}-\frac1{189}+\frac1{729}$ has sum $0.90719$, and the error is at most the next term $\frac1{2673}\approx3.7\times10^{-4}$; indeed $0.90719-0.90690=2.9\times10^{-4}$.
+The radius is unchanged ($1$). \emph{Endpoints, re-tested:} at $x=\pm1$ the series is $\pm\sum\frac{(-1)^k}{2k+1}$, which converges by the Alternating Series Test, so the interval of the new series is $[-1,1]$ (the derivative series diverges at both endpoints, so integration gained both). We use only points inside $\abs x<1$.
+
+\medskip\textbf{Step 2: the point $x=\frac1{\sqrt3}$.} It lies inside the interval ($\frac1{\sqrt3}\approx0.577<1$), $x^{2k+1}=x\cdot(x^2)^k=\frac1{\sqrt3}\cdot3^{-k}$, and $\tan^{-1}\frac1{\sqrt3}=\frac\pi6$ (because $\tan\frac\pi6=\frac1{\sqrt3}$ and $\frac\pi6\in\left(-\frac\pi2,\frac\pi2\right)$). So
+\begin{align*}
+\frac\pi6&=\frac1{\sqrt3}\sum_{k=0}^\infty\frac{(-1)^k}{(2k+1)3^k} &&\text{(series at $x=\frac1{\sqrt3}$)}\\
+\sum_{k=0}^\infty\frac{(-1)^k}{(2k+1)\,3^k}&=\frac{\sqrt3\,\pi}6\approx0.9069 &&\text{(multiply by $\sqrt3$)}
+\end{align*}
+%@ bank-12a | Tay(atan(x),0,7) == sum(Integer(-1)**j*x**(2*j+1)/(2*j+1) for j in range(4)) and simplify(diff(atan(x),x)-1/(1+x**2)) == 0 and atan(1/sqrt(3)) == pi/6 and simplify(sqrt(3)*pi/6 - pi/(2*sqrt(3))) == 0 | \frac{\sqrt3\,\pi}6\approx0.9069
+\medskip\emph{Check.} Alternating series (Theorem~\ref{10.6-thm:remainder}) with terms $\frac1{(2k+1)3^k}$ decreasing to $0$: the first five terms $1-\frac19+\frac1{45}-\frac1{189}+\frac1{729}$ sum to $0.90719$, and the error is at most the next term $\frac1{2673}\approx3.7\times10^{-4}$ (rounded up), with the sign of that term, which is negative here; indeed $0.90690-0.90719=-2.9\times10^{-4}$ (the five-term sum is too large), within the bound.
 %@ bank-12b | abs(float(sum(Integer(-1)**j/((2*j+1)*3**j) for j in range(5)))-0.90719)<1e-5 and abs(float(sqrt(3)*pi/6)-0.90690)<1e-5 and Q(1,11*243) == Q(1,2673) and abs(float(Q(1,2673))-3.7e-4)<1e-5 and abs(float(sum(Integer(-1)**j/((2*j+1)*3**j) for j in range(5))-sqrt(3)*pi/6)-2.9e-4)<1e-5 and 11*243 == 2673 | the error is at most the next term $\frac1{2673}\approx3.7\times10^{-4}$
 \end{exmp}
 
@@ -395,13 +1069,19 @@ Check: the alternating series $1-\frac19+\frac1{45}-\frac1{189}+\frac1{729}$ has
 \begin{exmp}{Bounded coefficients}{b13}
 Prove: if $\abs{c_k}\le M$ for all $k$, then the radius of convergence of $\sum c_k(x-a)^k$ is at least $1$.
 
-\textbf{Plan.} Compare with a geometric series at every point with $\abs{x-a}<1$, then use Theorem~\ref{thm:conv}.
+\textbf{Plan.} Compare with a geometric series at every point with $\abs{x-a}<1$, then use the consequences of Theorem~\ref{thm:conv}.
 
 \begin{proof}
-Let $\abs{x-a}<1$. Then $\abs{c_k(x-a)^k}\le M\abs{x-a}^k$, and $\sum M\abs{x-a}^k$ is a geometric series with ratio $\abs{x-a}<1$, which converges (Theorem~\ref{10.3-thm:geoseries}). By the Comparison Test (Theorem~\ref{10.5-thm:comp}) $\sum\abs{c_k(x-a)^k}$ converges, so the power series converges (absolutely) at every $x$ with $\abs{x-a}<1$. If $R$ were less than $1$, the series would diverge at points with $R<\abs{x-a}<1$ (Theorem~\ref{thm:conv}), a contradiction. Hence $R\ge1$.
+\emph{Hypothesis.} $\abs{c_k}\le M$ for every $k$, where $M\ge0$ is a constant.
+
+\medskip\emph{Step 1: a bound on the terms.} Let $\abs{x-a}<1$. Then $\abs{c_k(x-a)^k}=\abs{c_k}\abs{x-a}^k\le M\abs{x-a}^k$ for every $k$.
+
+\medskip\emph{Step 2: comparison.} $\sum M\abs{x-a}^k$ is a geometric series with ratio $\abs{x-a}<1$, so it converges (Theorem~\ref{10.3-thm:geoseries}). By the Comparison Test (Theorem~\ref{10.5-thm:comp}), $\sum\abs{c_k(x-a)^k}$ converges, and so the series converges (Theorem~\ref{10.6-thm:absconv}), at every $x$ with $\abs{x-a}<1$.
+
+\medskip\emph{Step 3: the radius.} Let $0<t<1$. By Step~2 the series converges at $x_0=a+t$, so $R\ge\abs{x_0-a}=t$ (consequence~1 after Definition~\ref{def:radius}). Since this holds for every $t<1$, $R\ge1$.
+%@ bank-13 | simplify(gammasimp(factorial(k)/factorial(k+1))-1/(k+1)) == 0 and limit(1/(k+1),k,oo) == 0 and limit(Integer(1)**(k+1)/Integer(1)**k,k,oo) == 1 | so $R\ge\abs{x_0-a}=t$
 \end{proof}
-%@ bank-13 | limit(abs(1/factorial(k+1))/abs(1/factorial(k)),k,oo) == 0 and limit(Integer(1)/Integer(1),k,oo) == 1 | $R\ge1$
-A common mistake is to conclude $R=1$. The bound is attained for $c_k=1$ ($R=1$), but $c_k=\frac1{k!}$ is also bounded by $1$ and has $R=\infty$ (its coefficient ratio $\frac1{k+1}\to0$).
+A common mistake is to conclude $R=1$. The bound is attained for $c_k=1$ ($R=1$, ratio $1$), but $c_k=\frac1{k!}$ is also bounded by $1$ and has $R=\infty$ (its coefficient ratio $\frac1{k+1}\to0$).
 \end{exmp}
 
 \begin{exmp}{A power series determines its coefficients}{b14}
@@ -410,13 +1090,18 @@ Prove: if $\sum c_kx^k=\sum d_kx^k$ for all $x$ with $\abs x<r$ ($r>0$, both ser
 \textbf{Plan.} Subtract (Theorem~\ref{thm:comb}(1)) to get a series equal to $0$, then differentiate $j$ times (Theorem~\ref{thm:diffint}) and evaluate at $0$.
 
 \begin{proof}
-Let $e_k=c_k-d_k$. By Theorem~\ref{thm:comb}(1), $h(x)=\sum e_kx^k$ converges to $f(x)-g(x)=0$ for $\abs x<r$, so $h\equiv0$ on $(-r,r)$ and the radius of $\sum e_kx^k$ is at least $r$. By Theorem~\ref{thm:diffint}, applied $j$ times (the differentiated series has the same radius each time; see Theorem~\ref{app-thm:allderiv}), for $\abs x<r$
+\emph{Hypotheses.} Both series converge, with equal sums $f(x)=g(x)$, for every $x$ with $\abs x<r$.
+
+\medskip\emph{Step 1: the difference series.} Let $e_k=c_k-d_k$. By Theorem~\ref{thm:comb}(1), $h(x)=\sum e_kx^k$ converges to $f(x)-g(x)=0$ for $\abs x<r$. So $h\equiv0$ on $(-r,r)$, and the radius of $\sum e_kx^k$ is at least $r$ (it converges at every point with $\abs x<r$; consequence~1 after Definition~\ref{def:radius}).
+
+\medskip\emph{Step 2: differentiate $j$ times.} Because the radius is at least $r>0$, Theorem~\ref{thm:diffint} applies, and applied $j$ times (the differentiated series has the same radius each time; see Theorem~\ref{app-thm:allderiv}) it gives, for $\abs x<r$,
 \[
 h^{(j)}(x)=\sum_{k=j}^\infty k(k-1)\cdots(k-j+1)\,e_kx^{k-j}.
 \]
-At $x=0$ every term with $k>j$ contains the factor $x^{k-j}=0$, and the term $k=j$ is $j!\,e_j$. So $h^{(j)}(0)=j!\,e_j$. But $h\equiv0$ on $(-r,r)$, so $h^{(j)}(0)=0$, and $e_j=0$ for every $j$.
+
+\medskip\emph{Step 3: evaluate at $0$.} At $x=0$ every term with $k>j$ contains the factor $x^{k-j}=0$, and the term $k=j$ is $j(j-1)\cdots1\cdot e_j=j!\,e_j$. So $h^{(j)}(0)=j!\,e_j$. But $h\equiv0$ on $(-r,r)$, so $h^{(j)}(0)=0$. Hence $j!\,e_j=0$, and since $j!\ne0$, $e_j=0$ for every $j\ge0$. That is $c_j=d_j$.
+%@ bank-14 | all(diff(1/(1-x)**2,x,j).subs(x,0) == factorial(j)*(j+1) for j in range(0,9)) and all(Tay(1/(1-x)**2,0,8).coeff(x,j) == j+1 for j in range(0,9)) and factorial(3)*4 == 24 | So $h^{(j)}(0)=j!\,e_j$.
 \end{proof}
-%@ bank-14 | all(diff(1/(1-x)**2,x,j).subs(x,0) == factorial(j)*(j+1) for j in range(0,9)) and all(Tay(1/(1-x)**2,0,8).coeff(x,j) == j+1 for j in range(0,9)) and factorial(3)*4 == 24 | $h^{(j)}(0)=j!\,e_j$
 A common mistake is to put $x=0$ only, which gives $c_0=d_0$ and nothing more; the other coefficients are reached by differentiating first. The theorem is why ``the power series of a function about a given center'' makes sense: there is at most one.
 \end{exmp}
 
@@ -424,18 +1109,71 @@ A common mistake is to put $x=0$ only, which gives $c_0=d_0$ and nothing more; t
 \subsection*{Answers and discussion}
 
 \begin{description}
-  \item[Knowledge Check \ref{kc:coef}.] $(3x-6)^k=3^k(x-2)^k$, so $a=2$ and $c_k=\frac{3^k}{k+1}$. (Then $\abs{c_{k+1}/c_k}=\frac{3(k+1)}{k+2}\to3$, so $R=\frac13$, in agreement with $\abs{3x-6}<1\iff\abs{x-2}<\frac13$.)
-%@ ans-coef | expand((3*x-6)**4-3**4*(x-2)**4) == 0 and limit(3*(k+1)/(k+2),k,oo) == 3 and solveset(Abs(3*x-6) < 1, x, S.Reals) == Interval.open(Q(5,3),Q(7,3)) | $R=\frac13$
-  \item[Knowledge Check \ref{kc:interval}.] The center is $4$. Convergence at $x=7$ (distance $3$) forces $R\ge3$; divergence at $x=-1$ (distance $5$) forces $R\le5$. So $3\le R\le5$. At $x=2$ (distance $2<3\le R$) the series converges. At $x=8$ (distance $4$) it cannot be decided: $R$ could be $3.5$ (diverges) or $4.5$ (converges). At $x=10$ and $x=-2$ (distance $6>5\ge R$) it diverges.
-%@ ans-interval | abs(7-4) == 3 and abs(-1-4) == 5 and abs(2-4) == 2 and abs(8-4) == 4 and abs(10-4) == 6 and abs(-2-4) == 6 | $x=10$ and $x=-2$ (distance $6>5\ge R$)
-  \item[Knowledge Check \ref{kc:diffint}.] $f'(x)=\sum_{k=1}^\infty x^{k-1}=\sum_{j=0}^\infty x^j=\frac1{1-x}$ for $\abs x<1$. An antiderivative of $\frac1{1-x}$ is $-\ln(1-x)$, so $f(x)=-\ln(1-x)+C$, and $f(0)=0$ gives $C=0$: $f(x)=-\ln(1-x)$ for $\abs x<1$. At $x=\frac13$: $\sum\frac1{k3^k}=-\ln\frac23=\ln\frac32\approx0.405465$ (the partial sum of six terms is $0.40537$).
-%@ ans-diffint | simplify(diff(-log(1-x),x)-1/(1-x)) == 0 and Tay(-log(1-x),0,5) == sum(x**j/j for j in range(1,6)) and abs(float(-log(Q(2,3)))-0.405465)<1e-6 and abs(float(sum(Q(1,j*3**j) for j in range(1,7)))-0.40537)<1e-5 and simplify(log(Q(3,2))+log(Q(2,3))) == 0 | \ln\frac32\approx0.405465
-  \item[Pause and think \ref{think:partial}.] Only $x=\frac12$ lies in $\abs x<1$. At $x=-1$ the partial sums are $1,0,1,0,\dots$ and at $x=2$ they are $2^{n+1}-1\to\infty$: both diverge. The remainder $R_n(x)=\frac{x^{n+1}}{1-x}$ tends to $0$ if and only if $\abs x<1$: at $x=-1$ it has absolute value $\frac12$ for every $n$, and at $x=2$ it is $-2^{n+1}$. Since $p_n(x)=f(x)-R_n(x)$, convergence \emph{to} $f(x)$ means $R_n(x)\to0$.
-%@ ans-partial | [Tay(1/(1-x),0,j).subs(x,-1) for j in range(6)] == [1,0,1,0,1,0] and all(Tay(1/(1-x),0,j).subs(x,2) == 2**(j+1)-1 for j in range(8)) and all(abs((x**(j+1)/(1-x)).subs(x,-1)) == Q(1,2) for j in range(8)) and all((x**(j+1)/(1-x)).subs(x,2) == -2**(j+1) for j in range(8)) | at $x=2$ it is $-2^{n+1}$
-  \item[Pause and think \ref{think:endpt}.] At an endpoint $\abs{x-a}=R$, so $r=\frac{\abs{x-a}}R=1$ (here $\frac22=1$). The Ratio Test (Theorem~\ref{10.7-thm:ratio}) is inconclusive when $r=1$: both $\sum\frac1k$ and $\sum\frac1{k^2}$ have $\abs{a_{k+1}/a_k}\to1$ and one diverges while the other converges. So endpoints need other tests (harmonic series, $p$-series, Alternating Series Test).
-%@ ans-endpt | limit(k/(k+1),k,oo) == 1 and limit(k**2/(k+1)**2,k,oo) == 1 and Q(2,2) == 1 | $\frac22=1$
-  \item[Pause and think \ref{think:endchange}.] $\sum\frac{x^k}{k^2}$: $\abs{c_{k+1}/c_k}=\frac{k^2}{(k+1)^2}\to1$, $R=1$, and at $x=\pm1$ it converges ($p$-series with $p=2$, absolutely): interval $[-1,1]$. Derivative $\sum\frac{x^{k-1}}k$: $R=1$; at $x=1$ it is the harmonic series (diverges), at $x=-1$ it is $\sum\frac{(-1)^{k-1}}k$ (converges): interval $[-1,1)$. Second derivative $\sum_{k\ge2}\frac{(k-1)x^{k-2}}k$: $R=1$, and at $x=\pm1$ the terms have absolute value $\frac{k-1}k\to1\ne0$: interval $(-1,1)$. The radius is unchanged, but each differentiation can lose an endpoint (and each integration gain one).
-%@ ans-endchange | limit(k**2/(k+1)**2,k,oo) == 1 and limit((k-1)/k,k,oo) == 1 and Q(2,2) == 1 | $\frac{k-1}k\to1\ne0$
+  \item[Knowledge Check \ref{kc:coef}.] \emph{The form.} Factor $3$ out of $3x-6$: $3x-6=3(x-2)$, so $(3x-6)^k=3^k(x-2)^k$ (power of a product). Hence the series is $\sum_{k=0}^\infty\frac{3^k}{k+1}(x-2)^k$, with center $a=2$ and $c_k=\frac{3^k}{k+1}$.
+
+  \emph{The radius.} $c_k\ne0$ and
+  \begin{align*}
+  \abs{\frac{c_{k+1}}{c_k}}&=\frac{3^{k+1}}{k+2}\cdot\frac{k+1}{3^k} &&\text{(quotient of consecutive coefficients)}\\
+  &=3\cdot\frac{k+1}{k+2}=3\cdot\frac{1+\frac1k}{1+\frac2k}\longrightarrow3 &&\text{(divide by $k$)}
+  \end{align*}
+  so $R=\frac13$ (Theorem~\ref{thm:radiusrule}), in agreement with $\abs{3x-6}<1\iff3\abs{x-2}<1\iff\abs{x-2}<\frac13$, that is $x\in\left(\frac53,\frac73\right)$. Endpoints: at $x=\frac73$, $3x-6=1$ and the series is $\sum\frac1{k+1}$ (harmonic, diverges); at $x=\frac53$, $3x-6=-1$ and it is $\sum\frac{(-1)^k}{k+1}$ (converges by the Alternating Series Test). The interval is $\left[\frac53,\frac73\right)$. Check: at $x=3$ (outside) the terms $\frac{3^k}{k+1}$ give $\frac{243}6=40.5$ at $k=5$ and keep growing.
+%@ ans-coef | expand((3*x-6)**4-3**4*(x-2)**4) == 0 and limit(3*(k+1)/(k+2),k,oo) == 3 and solveset(Abs(3*x-6) < 1, x, S.Reals) == Interval.open(Q(5,3),Q(7,3)) and Q(3**5,6) == Q(81,2) | at $x=3$ (outside) the terms $\frac{3^k}{k+1}$ give $\frac{243}6=40.5$ at $k=5$
+
+  \item[Knowledge Check \ref{kc:interval}.] The center is $4$.
+
+  \emph{Bounds on $R$.} The series converges at $x=7$, at distance $\abs{7-4}=3$ from the center: by consequence~1 after Definition~\ref{def:radius}, $R\ge3$. It diverges at $x=-1$, at distance $\abs{-1-4}=5$: by consequence~2, $R\le5$. So $3\le R\le5$.
+
+  \emph{The four points.}
+  \begin{itemize}[nosep]
+    \item $x=2$: distance $\abs{2-4}=2<3\le R$, so $x$ lies inside $\abs{x-4}<R$ and the series converges (absolutely).
+    \item $x=8$: distance $\abs{8-4}=4$, and $3\le R\le5$ allows $R<4$ or $R>4$ (or $R=4$, where the theorem is silent). Both occur: $\sum\frac{(x-4)^k}{3.5^k}$ has $R=3.5$ (converges at $7$, diverges at $-1$, and diverges at $8$) and $\sum\frac{(x-4)^k}{4.5^k}$ has $R=4.5$ (converges at $7$, diverges at $-1$, and converges at $8$). So it cannot be decided.
+    \item $x=10$ and $x=-2$: distance $6>5\ge R$, so these points lie in $\abs{x-4}>R$ and the series diverges.
+  \end{itemize}
+%@ ans-interval | abs(7-4) == 3 and abs(-1-4) == 5 and abs(2-4) == 2 and abs(8-4) == 4 and abs(10-4) == 6 and abs(-2-4) == 6 and abs(8-4) < Q(9,2) and abs(8-4) > Q(7,2) and abs(7-4) < Q(7,2) and abs(-1-4) > Q(9,2) and Q(9,2)-Q(7,2) == 1 | distance $6>5\ge R$, so these points lie in $\abs{x-4}>R$ and the series diverges.
+
+  \item[Knowledge Check \ref{kc:diffint}.] \emph{The radius of $f$.} $c_k=\frac1k$, so $\abs{c_{k+1}/c_k}=\frac k{k+1}\to1$ and $R=1$, as the problem says.
+
+  \emph{The derivative as a series.} By Theorem~\ref{thm:diffint}(1), for $\abs x<1$,
+  \[
+  f'(x)=\sum_{k=1}^\infty\frac{k\,x^{k-1}}k=\sum_{k=1}^\infty x^{k-1}=\sum_{j=0}^\infty x^j=\frac1{1-x}
+  \]
+  ($j=k-1$; then the geometric series, ratio $x$, $\abs x<1$). The radius is still $1$. Endpoints of the derivative series: at $x=\pm1$ the terms $(\pm1)^j$ do not tend to $0$, so it diverges at both: its interval is $(-1,1)$.
+
+  \emph{Identify $f$.} An antiderivative of $\frac1{1-x}$ is $-\ln(1-x)$ (chain rule: $\frac d{dx}\left(-\ln(1-x)\right)=-\frac{-1}{1-x}=\frac1{1-x}$). Two functions with the same derivative on an interval differ by a constant, so $f(x)=-\ln(1-x)+C$. At $x=0$: $f(0)=0$ and $-\ln1=0$, so $C=0$ and
+  \[
+  f(x)=-\ln(1-x)\qquad(\abs x<1).
+  \]
+  \emph{Endpoints of $f$, re-tested.} At $x=-1$: $\sum\frac{(-1)^k}k$ converges (Alternating Series Test); at $x=1$: $\sum\frac1k$ diverges. So the interval of $f$'s series is $[-1,1)$; integration (from the derivative series) gained the endpoint $-1$.
+
+  \emph{The number.} $x=\frac13$ lies inside $\abs x<1$, so $\sum\frac1{k3^k}=f\left(\frac13\right)=-\ln\frac23=\ln\frac32\approx0.405465$. \emph{Check with rate and bound.} The first six terms add to $0.40537$. The terms satisfy $\frac1{k3^k}\le\frac1{7\cdot3^7}\left(\frac13\right)^{k-7}$ for $k\ge7$, so the tail is at most $\frac1{7\cdot3^7}\cdot\frac1{1-1/3}=\frac3{2\cdot7\cdot3^7}=9.8\times10^{-5}$ (rounded up); the actual difference $0.405465-0.405373=9.2\times10^{-5}$ is positive (all terms are positive) and below the bound.
+%@ ans-diffint | simplify(diff(-log(1-x),x)-1/(1-x)) == 0 and Tay(-log(1-x),0,5) == sum(x**j/j for j in range(1,6)) and abs(float(-log(Q(2,3)))-0.405465)<1e-6 and abs(float(sum(Q(1,j*3**j) for j in range(1,7)))-0.40537)<1e-5 and ceiling(Q(3,2)/(7*3**7)*10**6) == 98 and simplify(log(Q(3,2))+log(Q(2,3))) == 0 | so the tail is at most $\frac1{7\cdot3^7}\cdot\frac1{1-1/3}=\frac3{2\cdot7\cdot3^7}=9.8\times10^{-5}$
+
+  \item[Pause and think \ref{think:partial}.] Only $x=\frac12$ lies in the convergence set, because the geometric series converges exactly for $\abs x<1$.
+
+  \emph{At $x=-1$.} The partial sums $S_n(-1)=\frac{1-(-1)^{n+1}}2$ are $1,0,1,0,\dots$ (the terms $(-1)^k$ do not tend to $0$, so the series diverges by the Divergence Test). The remainder is $R_n(-1)=\frac{(-1)^{n+1}}{1-(-1)}=\frac{(-1)^{n+1}}2$, of absolute value $\frac12$ for every $n$: it does not tend to $0$, and $p_n(-1)=f(-1)-R_n(-1)$ alternates between $\frac12\mp\frac12$.
+
+  \emph{At $x=2$.} The partial sums are $S_n(2)=2^{n+1}-1\to\infty$ (the terms $2^k$ do not tend to $0$). The remainder is $R_n(2)=\frac{2^{n+1}}{1-2}=-2^{n+1}$, which does not tend to $0$ (in size it tends to $\infty$).
+
+  \emph{At $x=\frac12$.} $R_n\left(\frac12\right)=\frac{(1/2)^{n+1}}{1/2}=\left(\frac12\right)^n\to0$ and $S_n\left(\frac12\right)\to2=f\left(\frac12\right)$.
+
+  \emph{The general statement.} Since $p_n(x)=f(x)-R_n(x)$, the polynomials converge \emph{to} $f(x)$ if and only if $R_n(x)\to0$, and $R_n(x)=\frac{x^{n+1}}{1-x}\to0$ if and only if $\abs x<1$ (the factor $x^{n+1}$ tends to $0$ for $\abs x<1$, and has absolute value $\ge1$ for $\abs x\ge1$).
+%@ ans-partial | [Tay(1/(1-x),0,j).subs(x,-1) for j in range(6)] == [1,0,1,0,1,0] and all(Tay(1/(1-x),0,j).subs(x,2) == 2**(j+1)-1 for j in range(8)) and all(abs((x**(j+1)/(1-x)).subs(x,-1)) == Q(1,2) for j in range(8)) and all((x**(j+1)/(1-x)).subs(x,2) == -2**(j+1) for j in range(8)) and all((x**(j+1)/(1-x)).subs(x,Q(1,2)) == Q(1,2)**j for j in range(8)) | and has absolute value $\ge1$ for $\abs x\ge1$).
+
+  \item[Pause and think \ref{think:endpt}.] \emph{The values of $r$.} At an endpoint $\abs{x-a}=R$, so $r=\frac{\abs{x-a}}R=1$. In Example~\ref{ex:ast}, $r=\frac{\abs{x-3}}2$ and the endpoints are $x=1$ and $x=5$: $r=\frac22=1$ at both. In Example~\ref{ex:both}, $r=\frac{\abs{x+1}}2$ and the endpoints are $x=-3$ and $x=1$: $r=\frac22=1$ at both.
+
+  \emph{No contradiction.} The Ratio Test (Theorem~\ref{10.7-thm:ratio}) says nothing when $r=1$: its third case is ``inconclusive''. The two endpoint series show that both outcomes occur with $r=1$: for $\sum\frac1k$ we have $\abs{a_{k+1}/a_k}=\frac k{k+1}\to1$ and the series diverges; for $\sum\frac1{k^2}$ we have $\frac{k^2}{(k+1)^2}\to1$ and the series converges. A test that gives the same number for a convergent and a divergent series cannot decide either one. (This does not contradict the test: it asserts something only for $r<1$ and $r>1$.) So the endpoints need other tests (harmonic series, $p$-series, Alternating Series Test).
+%@ ans-endpt | limit(k/(k+1),k,oo) == 1 and limit(k**2/(k+1)**2,k,oo) == 1 and Q(2,2) == 1 | and the series converges. A test that gives the same number
+
+  \item[Pause and think \ref{think:endchange}.] Each of the three series is handled with the Ratio Test for the radius and then at both endpoints, one at a time.
+
+  \emph{The function $\sum_{k=1}^\infty\frac{x^k}{k^2}$.} $\abs{c_{k+1}/c_k}=\frac{k^2}{(k+1)^2}\to1$, so $R=1$ and the open interval is $(-1,1)$. At $x=1$: $\sum\frac1{k^2}$, a $p$-series with $p=2>1$, converges. At $x=-1$: $\sum\frac{(-1)^k}{k^2}$ converges absolutely. Interval $[-1,1]$.
+
+  \emph{Its derivative $\sum_{k=1}^\infty\frac{x^{k-1}}k=\sum_{j=0}^\infty\frac{x^j}{j+1}$.} $\abs{c_{j+1}/c_j}=\frac{j+1}{j+2}\to1$, so $R=1$ (unchanged). At $x=1$: $\sum\frac1{j+1}$, the harmonic series, diverges. At $x=-1$: $\sum\frac{(-1)^j}{j+1}$ converges by the Alternating Series Test ($\frac1{j+1}$ positive, decreasing, tending to $0$). Interval $[-1,1)$: one endpoint lost.
+
+  \emph{The second derivative $\sum_{k=2}^\infty\frac{(k-1)x^{k-2}}k$.} Its coefficients (of $x^{k-2}$) are $\frac{k-1}k$, with quotient $\frac{k/(k+1)}{(k-1)/k}=\frac{k^2}{(k+1)(k-1)}\to1$, so $R=1$ again. At $x=\pm1$ the terms have absolute value $\frac{k-1}k=1-\frac1k\to1\ne0$, so both endpoints diverge (Divergence Test). Interval $(-1,1)$: the other endpoint lost.
+
+  \emph{Conclusion and check.} The radius is $1$ every time, but the endpoint behavior changes with every differentiation (and, read backward, every integration can gain an endpoint). Checks outside, at $x=1.5$: the terms $\frac{1.5^k}{k^2}$ reach $\frac{1.5^{20}}{400}=8.3$ at $k=20$, the terms $\frac{1.5^j}{j+1}$ reach $5.2$ at $j=10$, and the terms $\frac{9}{10}\,1.5^8$ of the last series (at $k=10$) equal $23.1$: all grow. Inside, at $x=\frac12$, all three converge by the Ratio Test since $r=\frac12<1$.
+%@ ans-endchange | limit(k**2/(k+1)**2,k,oo) == 1 and limit((k-1)/k,k,oo) == 1 and limit(k**2/((k+1)*(k-1)),k,oo) == 1 and RND(Q(3,2)**20/400,1) == Q(83,10) and RND(Q(3,2)**10/11,1) == Q(52,10) and RND(Q(9,10)*Q(3,2)**8,1) == Q(231,10) | equal $23.1$: all grow
 \end{description}
 
 \end{document}
