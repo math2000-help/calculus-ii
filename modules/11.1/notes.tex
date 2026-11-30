@@ -1,8 +1,11 @@
 \documentclass[11pt]{article}
 \usepackage[notes]{calc}
 \calcmodule{11}{1}{Approximating Functions with Polynomials}
+\calcxdoc{10.4}
 \calcxdoc{10.3}
 \calcxdoc{10.2}
+\calcxdoc{10.1}
+\calcxapp
 
 \begin{document}
 
@@ -20,6 +23,8 @@ How does a calculator find $\sqrt{4.2}$, $\ln1.2$ or $\sin0.3$? A computer can o
   \item explain, with an example, why a Taylor polynomial need not improve as the order grows.
 \end{itemize}
 
+\textbf{How to read the worked solutions.} Every example in this section follows the same plan, and the plan is the method itself. (i)~A line headed \emph{Why this method} says why the degree, the center and the form of the remainder fit the problem. (ii)~Every derivative is written on its own line with the rule used, then every value $f^{(k)}(a)$, then every coefficient $\frac{f^{(k)}(a)}{k!}$, so that a reader can rebuild the polynomial on a blank page. (iii)~The Taylor polynomial comes first, then the remainder in the Lagrange form (Theorem~\ref{thm:taylor}), with the bound $M$ on $f^{(n+1)}$ stated and justified (usually: the function $\lvert f^{(n+1)}\rvert$ is monotone on the interval, so its largest value is at an end). (iv)~A conclusion sentence says what was shown, followed by a quick check. Every error estimate gets a \emph{rate, sign and bound} check: the \emph{sign} of $R_n(x)$ is the sign of $f^{(n+1)}(c)$ times $(x-a)^{n+1}$, so it says whether $p_n$ is too small or too large; the \emph{rate} says how fast the bound falls as $n$ grows or $x$ moves toward $a$; the \emph{bound} is compared with the true error. Bounds are rounded \emph{outward}: an upper bound is rounded up, a lower bound down. Decimal values of the true function ($e^{1/2}$, $\sqrt{4.2}$ and so on) come from a calculator and are used only to compare with the error, never inside a bound. Quoted without proof, and marked where they occur: Rolle's Theorem and the Mean Value Theorem (Calculus I; see the note after Theorem~\ref{thm:taylor}) and the binomial theorem.
+
 % ---------------------------------------------------------------------
 \subsection*{From tangent lines to polynomials}
 
@@ -29,7 +34,13 @@ You already know the first step from Calculus I (linear approximation): near $a$
 \[
 p_1(x)=f(a)+f'(a)(x-a)
 \]
-is a good approximation to $f$. It \emph{matches $f$ in value and slope at $a$}: $p_1(a)=f(a)$ and $p_1'(a)=f'(a)$. If $f$ bends a lot near $a$ the tangent line soon leaves the graph. To follow the bending we add a quadratic term, $p_2(x)=p_1(x)+c_2(x-a)^2$, and choose $c_2$ so that $p_2$ also matches the second derivative. Since $p_2(a)=f(a)$ and $p_2'(a)=f'(a)$ whatever $c_2$ is, and $p_2''(x)=2c_2$, the new condition $p_2''(a)=f''(a)$ gives $c_2=\frac12f''(a)$. Hence
+is a good approximation to $f$. It \emph{matches $f$ in value and slope at $a$}: $p_1(a)=f(a)$ and $p_1'(a)=f'(a)$. If $f$ bends a lot near $a$ the tangent line soon leaves the graph. To follow the bending we add a quadratic term, $p_2(x)=p_1(x)+c_2(x-a)^2$, and choose $c_2$ so that $p_2$ also matches the second derivative. We compute the three conditions:
+\begin{align*}
+p_2(a)&=f(a)+f'(a)\cdot0+c_2\cdot0=f(a) &&\text{(terms with $x-a$ vanish)}\\
+p_2'(x)&=f'(a)+2c_2(x-a),\quad p_2'(a)=f'(a) &&\text{(power rule; same reason)}\\
+p_2''(x)&=2c_2,\quad\text{so}\quad p_2''(a)=2c_2 &&\text{(derivative of a linear term)}
+\end{align*}
+The first two conditions hold whatever $c_2$ is. The third, $p_2''(a)=f''(a)$, forces $2c_2=f''(a)$, that is $c_2=\frac12f''(a)$. Hence
 \[
 p_2(x)=f(a)+f'(a)(x-a)+\frac{f''(a)}2(x-a)^2 .
 \]
@@ -37,24 +48,87 @@ p_2(x)=f(a)+f'(a)(x-a)+\frac{f''(a)}2(x-a)^2 .
 \begin{exmp}{Linear and quadratic approximation}{linquad}
 Find the linear and the quadratic approximation to $f(x)=x^{-1/2}$ at $a=4$, and use them to estimate $\dfrac1{\sqrt{4.2}}$.
 
-\textbf{Solution.} The derivatives are $f'(x)=-\frac12x^{-3/2}$ and $f''(x)=\frac34x^{-5/2}$. At $a=4$:
-\[
-f(4)=\tfrac12,\qquad f'(4)=-\tfrac12\cdot\tfrac18=-\tfrac1{16},\qquad f''(4)=\tfrac34\cdot\tfrac1{32}=\tfrac3{128}.
-\]
-%@ ex1a | [diff(x**Q(-1,2),x,j).subs(x,4) for j in range(3)] == [Q(1,2),Q(-1,16),Q(3,128)] and Q(3,4)*Q(1,32) == Q(3,128) | \tfrac3{128}
+\textbf{Solution.} \medskip\emph{Why this method.} The point $x=4.2$ is close to $a=4$, and $f(4)=4^{-1/2}=\frac12$ is exact, so a short polynomial at $a=4$ is accurate (the center). Degrees $1$ and $2$ need only two derivatives, and the second shows how much the bending matters (the degree). The errors then have the Lagrange form with $f''$ and $f'''$ (the remainder).
+
+\medskip\emph{Step 1: the derivatives.}
+\begin{align*}
+f(x)&=x^{-1/2} &&\text{(given)}\\
+f'(x)&=-\tfrac12x^{-3/2} &&\text{(power rule)}\\
+f''(x)&=\tfrac34x^{-5/2} &&\text{(power rule again)}\\
+f'''(x)&=-\tfrac{15}8x^{-7/2} &&\text{(needed for the error of }p_2\text{)}
+\end{align*}
+\medskip\emph{Step 2: the values at $a=4$.} Since $4^{-1/2}=\frac12$, $4^{-3/2}=\frac18$, $4^{-5/2}=\frac1{32}$ and $4^{-7/2}=\frac1{128}$:
+\begin{align*}
+f(4)&=\tfrac12 &&\text{(}4^{-1/2}=\tfrac12\text{)}\\
+f'(4)&=-\tfrac12\cdot\tfrac18=-\tfrac1{16} &&\text{(}4^{-3/2}=\tfrac18\text{)}\\
+f''(4)&=\tfrac34\cdot\tfrac1{32}=\tfrac3{128} &&\text{(}4^{-5/2}=\tfrac1{32}\text{)}\\
+f'''(4)&=-\tfrac{15}8\cdot\tfrac1{128}=-\tfrac{15}{1024} &&\text{(}4^{-7/2}=\tfrac1{128}\text{)}
+\end{align*}
+%@ ex1a | [diff(x**Q(-1,2),x,j).subs(x,4) for j in range(4)] == [Q(1,2),Q(-1,16),Q(3,128),Q(-15,1024)] and Q(3,4)*Q(1,32) == Q(3,128) | f'''(4)&=-\tfrac{15}8\cdot\tfrac1{128}=-\tfrac{15}{1024}
+\medskip\emph{Step 3: the coefficients $\frac{f^{(k)}(4)}{k!}$.}
+\begin{align*}
+c_0&=\tfrac12 &&\text{(}0!=1\text{)}\\
+c_1&=-\tfrac1{16} &&\text{(}1!=1\text{)}\\
+c_2&=\tfrac3{128}\div2=\tfrac3{256} &&\text{(}2!=2\text{)}
+\end{align*}
 Therefore
 \[
 p_1(x)=\tfrac12-\tfrac1{16}(x-4),\qquad p_2(x)=\tfrac12-\tfrac1{16}(x-4)+\tfrac3{256}(x-4)^2 .
 \]
 %@ ex1b | Tay(x**Q(-1,2),4,1) == Q(1,2)-Q(1,16)*(x-4) and Tay(x**Q(-1,2),4,2) == Q(1,2)-Q(1,16)*(x-4)+Q(3,256)*(x-4)**2 and Q(3,128)/2 == Q(3,256) | \tfrac3{256}(x-4)^2
-At $x=4.2$ we have $x-4=0.2$, so $p_1(4.2)=0.5-0.0125=0.4875$ and $p_2(4.2)=0.4875+\frac3{256}(0.04)=0.48796875$. The true value is $1/\sqrt{4.2}=0.4879500\ldots$, so the errors are about $4.5\times10^{-4}$ for $p_1$ and $1.9\times10^{-5}$ for $p_2$. The quadratic term removed about $96\%$ of the error.
-%@ ex1c | Tay(x**Q(-1,2),4,1).subs(x,Q(21,5)) == Q(39,80) and Tay(x**Q(-1,2),4,2).subs(x,Q(21,5)) == Q(3123,6400) and abs(float(Q(21,5)**Q(-1,2)-Q(39,80))-4.5e-4)<1e-5 and abs(float(Q(21,5)**Q(-1,2)-Q(3123,6400))+1.87e-5)<1e-7 and abs((4.5e-4-1.87e-5)/4.5e-4-0.96)<0.005 and Q(39,80)+Q(3,256)*Q(4,100) == Q(3123,6400) | $p_2(4.2)=0.4875+\frac3{256}(0.04)=0.48796875$
+\medskip\emph{Step 4: evaluate at $x=4.2$.} Here $x-4=0.2$, so
+\begin{align*}
+p_1(4.2)&=0.5-\tfrac1{16}(0.2)=0.5-0.0125=0.4875 &&\text{(linear term)}\\
+p_2(4.2)&=0.4875+\tfrac3{256}(0.04)=0.4875+0.00046875 &&\text{(quadratic term)}\\
+&=0.48796875 &&\text{(add)}
+\end{align*}
+%@ ex1c | Tay(x**Q(-1,2),4,1).subs(x,Q(21,5)) == Q(39,80) and Tay(x**Q(-1,2),4,2).subs(x,Q(21,5)) == Q(3123,6400) and Q(3,256)*Q(4,100) == Q(3,6400) and Q(39,80)+Q(3,256)*Q(4,100) == Q(3123,6400) | &=0.48796875 &&\text{(add)}
+\medskip\emph{Step 5: the remainders (Lagrange form).} By Taylor's Theorem (Theorem~\ref{thm:taylor}, proved later in this section and used here ahead of time) there is $c$ between $4$ and $4.2$ with $R_1(4.2)=\frac{f''(c)}{2!}(0.2)^2$ and $R_2(4.2)=\frac{f'''(c)}{3!}(0.2)^3$. \emph{Sign:} $f''(c)=\frac34c^{-5/2}>0$, so $R_1>0$ ($p_1$ is too small); $f'''(c)<0$, so $R_2<0$ ($p_2$ is too large). \emph{Bound on $f''$:} the exponent $-\frac52$ is negative, so $f''$ is decreasing on $[4,4.2]$ and its largest value is $f''(4)$: $M_2=\frac3{128}$. \emph{Bound on $f'''$:} $\lvert f'''(c)\rvert=\frac{15}8c^{-7/2}$ is decreasing for the same reason, so $M_3=\frac{15}{1024}$. Then
+\begin{align*}
+\lvert R_1(4.2)\rvert&\le\frac{3/128}{2}(0.2)^2=\frac3{6400} &&\text{(estimate with }n=1\text{)}\\
+&\approx4.6875\times10^{-4}\le4.69\times10^{-4} &&\text{(round up)}\\
+\lvert R_2(4.2)\rvert&\le\frac{15/1024}{6}(0.2)^3=\frac1{51200} &&\text{(estimate with }n=2\text{)}\\
+&\approx1.953\times10^{-5}\le1.96\times10^{-5} &&\text{(round up)}
+\end{align*}
+%@ ex1d | Q(3,128)/2*Q(1,25) == Q(3,6400) and Q(3,6400) < Q(469,10**6) and Q(15,1024)/6*Q(1,125) == Q(1,51200) and Q(1,51200) < Q(196,10**7) and diff(x**Q(-1,2),x,3).subs(x,4) == Q(-15,1024) and Q(15,1024)/6*Q(8,1000) == Q(1,51200) | &\approx1.953\times10^{-5}\le1.96\times10^{-5}
+These are the estimates of Theorem~\ref{thm:estimate} with $n=1$ and $n=2$.
+
+\medskip\emph{Conclusion and check.} Since $R_1>0$ and $R_2<0$, the signs and bounds give
+\begin{align*}
+0.4875&<\tfrac1{\sqrt{4.2}}\le0.4875+0.000469=0.487969 &&\text{(from }p_1\text{ and }R_1>0\text{)}\\
+0.48796875-0.0000196&\le\tfrac1{\sqrt{4.2}}<0.48796875 &&\text{(from }p_2\text{ and }R_2<0\text{)}
+\end{align*}
+so $\frac1{\sqrt{4.2}}$ lies between $0.487949$ and $0.487969$ (lower end rounded down, upper end up). The calculator value is $0.4879500$, inside both intervals. The actual errors are $R_1(4.2)=4.50\times10^{-4}$ (positive, below $4.69\times10^{-4}$) and $R_2(4.2)=-1.87\times10^{-5}$ (negative, below $1.96\times10^{-5}$ in size), so signs and bounds agree. The quadratic term removed $\frac{4.50\times10^{-4}-1.87\times10^{-5}}{4.50\times10^{-4}}\approx96\%$ of the error. The figure shows why: near $x=4$ the three graphs are indistinguishable, and farther away the tangent line falls below $f$ while the parabola follows it longer.
+%@ ex1e | RND(Q(21,5)**Q(-1,2),7) == Q(4879500,10**7) and RND(Q(21,5)**Q(-1,2)-Q(39,80),6) == Q(450,10**6) and RND(Q(21,5)**Q(-1,2)-Q(3123,6400),7) == -Q(187,10**7) and Q(39,80)+Q(469,10**6) == Q(487969,10**6) and Q(3123,6400)-Q(196,10**7) > Q(487949,10**6) and RND((Q(450,10**6)-Q(187,10**7))/Q(450,10**6),2) == Q(96,100) | quadratic term removed
+
 \end{exmp}
+
+\begin{center}
+\begin{tikzpicture}[x=0.9cm,y=5cm]
+  \draw[->] (1,0) -- (9.4,0) node[right] {$x$};
+  \draw[->] (1,0) -- (1,0.95) node[above] {$y$};
+  \foreach \t in {2,4,6,8} {\draw (\t,0.01) -- (\t,-0.01) node[below] {$\t$};}
+  \draw (1.05,0.5) -- (0.95,0.5) node[left] {$\frac12$};
+  \draw[very thick,domain=1.4:8.4,samples=80,variable=\x] plot ({\x},{1/sqrt(\x)});
+  \draw[blue!70!black,thick,domain=1.4:8.4,samples=40,variable=\x] plot ({\x},{0.5-(\x-4)/16});
+  \draw[red!70!black,thick,domain=1.4:8.4,samples=80,variable=\x] plot ({\x},{0.5-(\x-4)/16+3*(\x-4)*(\x-4)/256});
+  \draw[dashed] (4.2,0) -- (4.2,0.488);
+  \fill[blue!70!black] (4,0.5) circle (1.7pt);
+%@ g-lq1 | (4)**Q(-1,2) == Q(1,2) | \fill[blue!70!black] (4,0.5) circle (1.7pt);
+  \node[below left] at (4,0.5) {$(4,\frac12)$};
+  \node[anchor=west,red!70!black] at (8.45,0.452) {$p_2$};
+  \node[anchor=west] at (8.45,0.345) {$f$};
+  \node[anchor=west,blue!70!black] at (8.45,0.225) {$p_1$};
+  \node[above right] at (4.2,0) {$4.2$};
+\end{tikzpicture}
+\end{center}
+
+The figure shows $f(x)=x^{-1/2}$ (black), its tangent line $p_1$ (blue) and its quadratic approximation $p_2$ (red) at the center $a=4$. The dashed line marks $x=4.2$. Both polynomials touch the graph at $(4,\frac12)$; $p_2$ stays close to the curve on both sides, while the tangent line drifts away.
 
 % ---------------------------------------------------------------------
 \subsection*{Taylor polynomials}
 
-Continue in the same way. Having $p_{n-1}$, add one term $c_n(x-a)^n$ and choose $c_n$ so that the $n$-th derivative matches. The $n$-th derivative of $c_n(x-a)^n$ is the constant $n!\,c_n$, and the lower derivatives of the new term vanish at $a$, so earlier matches are not disturbed. This gives $c_n=f^{(n)}(a)/n!$.
+Continue in the same way. Having $p_{n-1}$, add one term $c_n(x-a)^n$ and choose $c_n$ so that the $n$-th derivative matches. Differentiating $k$ times gives $\frac{d^k}{dx^k}(x-a)^n=n(n-1)\cdots(n-k+1)(x-a)^{n-k}$. For $k<n$ this contains the factor $(x-a)^{n-k}$ with $n-k\ge1$, so it is $0$ at $x=a$: the lower derivatives of the new term vanish at $a$, so earlier matches are not disturbed. For $k=n$ it is the constant $n!$, so the $n$-th derivative of $c_n(x-a)^n$ is $n!\,c_n$. Matching $f^{(n)}(a)$ gives $c_n=f^{(n)}(a)/n!$.
 
 \begin{defn}{Taylor polynomial}{taylor}
 Let $f$ have derivatives up to order $n$ at $a$. The \emph{Taylor polynomial of order $n$ of $f$ centered at $a$} is
@@ -70,7 +144,26 @@ Because the new term is added on top of the old ones, $p_n(x)=p_{n-1}(x)+\frac{f
 Let $f$ have derivatives up to order $n$ at $a$. Then $p_n^{(k)}(a)=f^{(k)}(a)$ for $k=0,1,\dots,n$. Moreover, $p_n$ is the \emph{only} polynomial of degree at most $n$ with this property.
 \end{thm}
 \begin{proof}
-Every polynomial $p$ of degree at most $n$ can be written in powers of $x-a$, $p(x)=\sum_{j=0}^nc_j(x-a)^j$ (expand each power $x^i=\left((x-a)+a\right)^i$ with the binomial theorem and collect terms). Differentiating $k$ times gives $p^{(k)}(x)=\sum_{j=k}^nc_j\,j(j-1)\cdots(j-k+1)(x-a)^{j-k}$. At $x=a$ every term with $j>k$ contains the factor $(x-a)^{j-k}=0$, and the term $j=k$ is $c_k\,k!$. So $p^{(k)}(a)=k!\,c_k$ for $k=0,\dots,n$. Hence $p^{(k)}(a)=f^{(k)}(a)$ for all $k\le n$ holds if and only if $c_k=f^{(k)}(a)/k!$ for all $k\le n$, which says exactly that $p=p_n$. This proves both statements: $p_n$ has the property, and any polynomial of degree at most $n$ with the property equals $p_n$.
+\emph{Hypotheses.} $f$ has derivatives up to order $n$ at $a$, so the numbers $f^{(k)}(a)$, $k\le n$, exist and $p_n$ is defined.
+
+\medskip\emph{Step 1: write a polynomial in powers of $x-a$.} Let $p$ be any polynomial of degree at most $n$. Each power $x^i=\left((x-a)+a\right)^i$ expands by the binomial theorem into powers $(x-a)^j$ with $j\le i\le n$, and collecting terms gives
+\[
+p(x)=\sum_{j=0}^nc_j(x-a)^j
+\]
+for some real numbers $c_0,\dots,c_n$ (the coefficients of $p$ in powers of $x-a$).
+
+\medskip\emph{Step 2: differentiate $k$ times.} For $0\le k\le n$ the term $c_j(x-a)^j$ with $j<k$ has degree below $k$, so its $k$-th derivative is $0$; the term with $j\ge k$ has $k$-th derivative $c_j\,j(j-1)\cdots(j-k+1)(x-a)^{j-k}$. Hence
+\[
+p^{(k)}(x)=\sum_{j=k}^nc_j\,j(j-1)\cdots(j-k+1)(x-a)^{j-k}.
+\]
+\medskip\emph{Step 3: evaluate at $x=a$.} Every term with $j>k$ contains the factor $(x-a)^{j-k}$ with $j-k\ge1$, which is $0$ at $x=a$. The term $j=k$ is $c_k\,k(k-1)\cdots1=c_k\,k!$. So
+\[
+p^{(k)}(a)=k!\,c_k\qquad(k=0,1,\dots,n).
+\]
+\medskip\emph{Step 4: existence.} For $p=p_n$ the coefficients in powers of $x-a$ are $c_k=f^{(k)}(a)/k!$ by definition, so Step 3 gives $p_n^{(k)}(a)=k!\cdot\frac{f^{(k)}(a)}{k!}=f^{(k)}(a)$ for $k\le n$. This is the first statement.
+
+\medskip\emph{Step 5: uniqueness.} Let $p$ have degree at most $n$ and satisfy $p^{(k)}(a)=f^{(k)}(a)$ for $k\le n$. By Step 3, $k!\,c_k=f^{(k)}(a)$, so $c_k=f^{(k)}(a)/k!$ for every $k\le n$. These are the coefficients of $p_n$, so $p=p_n$. This is the second statement.
+%@ pf-coef | [diff((x-a)**j,x,3).subs(x,a) for j in range(6)] == [0,0,0,6,0,0] and [diff(Tay(exp(x),0,4),x,j).subs(x,0) for j in range(5)] == [1,1,1,1,1] and factorial(3) == 6 | These are the coefficients of $p_n$, so $p=p_n$.
 \end{proof}
 
 \begin{kc}{Matching conditions}{match}
@@ -80,12 +173,21 @@ A function has $f(1)=2$, $f'(1)=-3$, $f''(1)=4$ and $f'''(1)=-6$. Write the Tayl
 \begin{exmp}{Taylor polynomials of $e^x$}{expoly}
 Find the Taylor polynomials of $f(x)=e^x$ centered at $0$, and use $p_0,\dots,p_4$ to approximate $e^{1/2}$ and $e^{-1}$.
 
-\textbf{Solution.} Every derivative of $e^x$ is $e^x$, and $e^0=1$, so $f^{(k)}(0)=1$ and $c_k=\frac1{k!}$ for all $k$. Hence
+\textbf{Solution.} \medskip\emph{Why this method.} The center $a=0$ is the one point where $e^x$ is known exactly ($e^0=1$), and the derivative pattern is as simple as possible (every derivative is $e^x$), so the coefficients can be written for every $n$ at once. The remainder has the form $\frac{e^c}{(n+1)!}x^{n+1}$.
+
+\medskip\emph{Step 1: the derivatives.} Since $\frac d{dx}e^x=e^x$, applying this $k$ times gives $f^{(k)}(x)=e^x$ for every $k\ge0$.
+
+\medskip\emph{Step 2: values and coefficients at $a=0$.}
+\begin{align*}
+f^{(k)}(0)&=e^0=1 &&\text{(for every }k\text{)}\\
+c_k&=\frac{f^{(k)}(0)}{k!}=\frac1{k!} &&\text{(definition of }c_k\text{)}
+\end{align*}
+Hence
 \[
 p_n(x)=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots+\frac{x^n}{n!}=\sum_{k=0}^n\frac{x^k}{k!}.
 \]
 %@ ex2a | all(diff(exp(x),x,j).subs(x,0) == 1 for j in range(0,10)) and Tay(exp(x),0,4) == 1+x+x**2/2+x**3/6+x**4/24 and sum(x**j/factorial(j) for j in range(5)) == 1+x+x**2/2+x**3/6+x**4/24 | \sum_{k=0}^n\frac{x^k}{k!}
-Evaluating (the true values are $e^{1/2}=1.6487213$ and $e^{-1}=0.3678794$):
+\medskip\emph{Step 3: evaluate.} The true values are $e^{1/2}=1.6487213$ and $e^{-1}=0.3678794$ (calculator). The error column is $\lvert f(x)-p_n(x)\rvert$.
 \begin{center}
 \begin{tabular}{@{}cllll@{}}\toprule
 $n$ & $p_n(\frac12)$ & error & $p_n(-1)$ & error\\\midrule
@@ -96,24 +198,89 @@ $n$ & $p_n(\frac12)$ & error & $p_n(-1)$ & error\\\midrule
 4 & $1.648438$ & $0.000284$ & $0.375$ & $0.00712$\\\bottomrule
 \end{tabular}
 \end{center}
-%@ ex2b | [Tay(exp(x),0,n).subs(x,Q(1,2)) for n in range(5)] == [1,Q(3,2),Q(13,8),Q(79,48),Q(211,128)] and [Tay(exp(x),0,n).subs(x,-1) for n in range(5)] == [1,0,Q(1,2),Q(1,3),Q(3,8)] and abs(float(exp(Q(1,2))-Q(211,128))-2.84e-4)<1e-6 and abs(float(exp(-1)-Q(3,8))+7.12e-3)<1e-5 and abs(float(Q(79,48))-1.645833)<1e-6 and abs(float(exp(Q(1,2)))-1.6487213)<1e-7 and abs(float(exp(-1))-0.3678794)<1e-7 and Q(211,128) == Q(1,1)+Q(1,2)+Q(1,8)+Q(1,48)+Q(1,384) | $0.375$ & $0.00712$
-The errors shrink as $n$ grows, and they are smaller at $x=\frac12$ than at $x=-1$ because $\frac12$ is closer to the center $0$. Both effects, order and distance from the center, are made precise by the remainder later in this section.
+%@ ex2b | [Tay(exp(x),0,n).subs(x,Q(1,2)) for n in range(5)] == [1,Q(3,2),Q(13,8),Q(79,48),Q(211,128)] and [Tay(exp(x),0,n).subs(x,-1) for n in range(5)] == [1,0,Q(1,2),Q(1,3),Q(3,8)] and [RND(abs(exp(Q(1,2))-Tay(exp(x),0,n).subs(x,Q(1,2))),6) for n in range(5)] == [Q(648721,10**6),Q(148721,10**6),Q(23721,10**6),Q(2888,10**6),Q(284,10**6)] and [RND(abs(exp(-1)-Tay(exp(x),0,n).subs(x,-1)),6) for n in range(5)] == [Q(632121,10**6),Q(367879,10**6),Q(132121,10**6),Q(34546,10**6),Q(7121,10**6)] and RND(Q(211,128),6) == Q(1648438,10**6) and Q(211,128) == Q(1,1)+Q(1,2)+Q(1,8)+Q(1,48)+Q(1,384) | $0.375$ & $0.00712$
+\medskip\emph{Step 4: remainder, with sign, rate and bound.} By Theorem~\ref{thm:taylor}, $R_n(x)=\frac{e^c}{(n+1)!}x^{n+1}$ for some $c$ between $0$ and $x$, and $e^c>0$. \emph{Sign:} at $x=\frac12$ we have $x^{n+1}>0$, so $R_n(\frac12)>0$ and every $p_n(\frac12)$ is below $e^{1/2}$, as the table shows. At $x=-1$ the sign is $(-1)^{n+1}$, so the errors alternate in sign: $p_0$ is too large, $p_1$ too small, $p_2$ too large, and so on, as the values $1,0,0.5,0.333,0.375$ around $0.3679$ show. \emph{Rate:} at $x=\frac12$ the errors fall by the factors $0.229,\ 0.160,\ 0.122,\ 0.098$, smaller each time, close to $\frac{x}{n+2}=0.25,\ 0.17,\ 0.125,\ 0.10$, which shrinks as $n$ grows. \emph{Bound for $n=4$:} for $x=\frac12$, $c\in(0,\frac12)$ gives $e^c<e^{1/2}<1.65$, so $\lvert R_4(\frac12)\rvert\le1.65\cdot\frac{(1/2)^5}{5!}=\frac{1.65}{3840}\le4.30\times10^{-4}$, and the true error $2.84\times10^{-4}$ is below it. For $x=-1$, $c\in(-1,0)$ gives $e^c<1$, so $\lvert R_4(-1)\rvert\le\frac1{120}\le8.34\times10^{-3}$, and the true error $7.12\times10^{-3}$ is below it.
+%@ ex2c | [RND(abs(exp(Q(1,2))-Tay(exp(x),0,n+1).subs(x,Q(1,2)))/abs(exp(Q(1,2))-Tay(exp(x),0,n).subs(x,Q(1,2))),3) for n in range(4)] == [Q(229,1000),Q(160,1000),Q(122,1000),Q(98,1000)] and exp(Q(1,2)) < Q(165,100) and Q(165,100)/3840 < Q(430,10**6) and Q(1,120) < Q(834,10**5) and abs(exp(-1)-Tay(exp(x),0,4).subs(x,-1)) < Q(1,120) and Q(1,2)**5/factorial(5) == Q(1,3840) | \le8.34\times10^{-3}$, and the true error $7.12\times10^{-3}$ is below it.
+\medskip\emph{Conclusion and check.} The Taylor polynomials of $e^x$ at $0$ are $p_n(x)=\sum_{k=0}^n\frac{x^k}{k!}$, and they approximate $e^{1/2}$ and $e^{-1}$ with errors that shrink as $n$ grows and are smaller at $x=\frac12$ than at $x=-1$, because $\frac12$ is closer to the center $0$. Both effects, order and distance from the center, are made precise by the remainder. Check: $p_4(\frac12)=\frac{211}{128}=1+\frac12+\frac18+\frac1{48}+\frac1{384}$.
 \end{exmp}
+
+\begin{center}
+\begin{tikzpicture}[x=1.3cm,y=0.5cm]
+  \draw[->] (-2.7,0) -- (2.9,0) node[right] {$x$};
+  \draw[->] (0,-0.9) -- (0,7.4) node[above] {$y$};
+  \foreach \t in {-2,-1,1,2} {\draw (\t,0.1) -- (\t,-0.1) node[below] {$\t$};}
+  \foreach \t in {2,4,6} {\draw (0.05,\t) -- (-0.05,\t) node[left] {$\t$};}
+  \clip (-2.7,-0.9) rectangle (2.9,7.4);
+  \draw[very thick,domain=-2.6:2.0,samples=60,variable=\x] plot ({\x},{exp(\x)});
+  \draw[gray,thick,domain=-2.6:2.8,samples=2,variable=\x] plot ({\x},{1});
+  \draw[blue!70!black,thick,domain=-2.6:2.8,samples=2,variable=\x] plot ({\x},{1+\x});
+  \draw[green!40!black,thick,domain=-2.6:2.8,samples=40,variable=\x] plot ({\x},{1+\x+\x*\x/2});
+  \draw[red!70!black,thick,domain=-2.6:2.0,samples=60,variable=\x] plot ({\x},{1+\x+\x*\x/2+\x*\x*\x/6+\x*\x*\x*\x/24});
+  \fill (0,1) circle (1.7pt);
+%@ g-ex1 | Tay(exp(x),0,4).subs(x,0) == 1 | \fill (0,1) circle (1.7pt);
+  \fill (1,2.718) circle (1.7pt);
+%@ g-ex2 | RND(exp(1),3) == Q(2718,1000) | \fill (1,2.718) circle (1.7pt);
+  \node[anchor=north west] at (0.06,0.9) {$(0,1)$};
+  \node at (0.55,3.5) {$e^x$};
+  \node[gray] at (2.5,1.4) {$p_0$};
+  \node[blue!70!black] at (2.55,4.1) {$p_1$};
+  \node[green!40!black] at (-2.45,2.6) {$p_2$};
+  \node[red!70!black,anchor=west] at (2.05,6.9) {$p_4$};
+\end{tikzpicture}
+\end{center}
+
+The figure shows $e^x$ (black) with $p_0$, $p_1$, $p_2$ and $p_4$. Each polynomial touches the curve at $(0,1)$ and, as the order grows, stays close to it over a longer interval: $p_4$ is hard to tell from $e^x$ on $[-1,1]$, while $p_1$ already leaves it near $x=\pm1$. All the polynomials meet the curve at the center; none is exact away from it.
 
 \begin{exmp}{Sine and cosine: only odd or even powers}{sincos}
 (a) Find the Taylor polynomial $p_7$ of $f(x)=\sin x$ centered at $0$. (b) Find $p_4$ for $g(x)=\cos3x$ centered at $0$.
 
-\textbf{Solution.} (a) The derivatives of $\sin x$ cycle: $\sin x,\ \cos x,\ -\sin x,\ -\cos x,\ \sin x,\dots$ At $0$ these are $0,1,0,-1,0,1,0,-1,\dots$ So $f^{(k)}(0)=0$ for even $k$, the odd ones alternate $1,-1,1,-1$, and
+\textbf{Solution.} \medskip\emph{Why this method.} Both functions are known exactly at the center $0$ ($\sin0=0$, $\cos0=1$), and their derivatives repeat, so a high degree costs no more work than a low one. The remainder has $\lvert\sin\rvert$ or $\lvert\cos\rvert\le1$ in it, which gives a bound that does not depend on $n$.
+
+\medskip\emph{(a), Step 1: the derivatives of $\sin x$.}
+\begin{align*}
+f(x)&=\sin x &&\text{(given)}\\
+f'(x)&=\cos x &&\text{(known derivative)}\\
+f''(x)&=-\sin x &&\text{(derivative of cosine)}\\
+f'''(x)&=-\cos x &&\text{(derivative of }-\sin x\text{)}\\
+f^{(4)}(x)&=\sin x &&\text{(derivative of }-\cos x\text{)}
+\end{align*}
+Since $f^{(4)}=f$, the list repeats with period $4$: $f^{(k+4)}=f^{(k)}$.
+
+\medskip\emph{(a), Step 2: values and coefficients at $a=0$.} Using $\sin0=0$ and $\cos0=1$:
+\begin{align*}
+f^{(k)}(0)\ (k=0,\dots,7)&=0,\ 1,\ 0,\ -1,\ 0,\ 1,\ 0,\ -1 &&\text{(period 4)}\\
+c_1&=\tfrac1{1!}=1,\quad c_3=\tfrac{-1}{3!}=-\tfrac16 &&\text{(odd }k\text{)}\\
+c_5&=\tfrac1{5!}=\tfrac1{120},\quad c_7=\tfrac{-1}{7!}=-\tfrac1{5040} &&\text{(}7!=5040\text{)}\\
+c_0&=c_2=c_4=c_6=0 &&\text{(even }k\text{: value }0\text{)}
+\end{align*}
+Therefore
 \[
 p_7(x)=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\frac{x^7}{7!}=x-\frac{x^3}6+\frac{x^5}{120}-\frac{x^7}{5040}.
 \]
-%@ ex3a | [diff(sin(x),x,j).subs(x,0) for j in range(8)] == [0,1,0,-1,0,1,0,-1] and Tay(sin(x),0,7) == x-x**3/6+x**5/120-x**7/5040 and factorial(7) == 5040 | -\frac{x^7}{5040}
-(b) By the chain rule $g'(x)=-3\sin3x$, $g''(x)=-9\cos3x$, $g'''(x)=27\sin3x$, $g^{(4)}(x)=81\cos3x$. At $0$: $g(0)=1$, $g'(0)=0$, $g''(0)=-9$, $g'''(0)=0$, $g^{(4)}(0)=81$. So
+%@ ex3a | [diff(sin(x),x,j).subs(x,0) for j in range(8)] == [0,1,0,-1,0,1,0,-1] and diff(sin(x),x,4) == sin(x) and Tay(sin(x),0,7) == x-x**3/6+x**5/120-x**7/5040 and factorial(7) == 5040 | -\frac{x^7}{5040}
+\medskip\emph{(a), Step 3: remainder and check.} Because $f^{(8)}(0)=\sin0=0$, the coefficient of $x^8$ is $0$ and $p_8=p_7$, so $p_7$ can be estimated with $n=8$. By Theorem~\ref{thm:taylor}, $R_8(x)=\frac{f^{(9)}(c)}{9!}x^9=\frac{\cos c}{9!}x^9$, and $\lvert\cos c\rvert\le1$ for every $c$, so $M=1$ and $\lvert R_8(x)\rvert\le\frac{\lvert x\rvert^9}{9!}$. At $x=1$: $p_7(1)=1-\frac16+\frac1{120}-\frac1{5040}=\frac{4241}{5040}=0.841468$, and $\lvert R_8(1)\rvert\le\frac1{362880}\le2.76\times10^{-6}$. \emph{Sign:} $\cos c>0$ for $0<c<1<\frac\pi2$, so $R_8(1)>0$ and $p_7(1)$ is slightly too small. The calculator value is $\sin1=0.8414710$, and the true error is $2.73\times10^{-6}$: positive and inside the bound.
+%@ ex3a2 | Tay(sin(x),0,7).subs(x,1) == Q(4241,5040) and RND(Q(4241,5040),6) == Q(841468,10**6) and RND(sin(1),7) == Q(8414710,10**7) and Q(1,362880) < Q(276,10**8) and RND(sin(1)-Q(4241,5040),8) == Q(273,10**8) and factorial(9) == 362880 | positive and inside the bound
+\medskip\emph{(b), Step 1: the derivatives of $g(x)=\cos3x$.} Each derivative of a trigonometric function of $3x$ brings a factor $3$ (chain rule).
+\begin{align*}
+g'(x)&=-3\sin3x &&\text{(chain rule)}\\
+g''(x)&=-9\cos3x &&\text{(chain rule)}\\
+g'''(x)&=27\sin3x &&\text{(chain rule)}\\
+g^{(4)}(x)&=81\cos3x &&\text{(chain rule)}\\
+g^{(5)}(x)&=-243\sin3x,\quad g^{(6)}(x)=-729\cos3x &&\text{(for the remainder)}
+\end{align*}
+\medskip\emph{(b), Step 2: values and coefficients at $0$.} With $\sin0=0$ and $\cos0=1$:
+\begin{align*}
+g(0)&=1,\ g'(0)=0,\ g''(0)=-9,\ g'''(0)=0,\ g^{(4)}(0)=81 &&\text{(evaluate)}\\
+c_2&=\tfrac{-9}{2!}=-\tfrac92,\quad c_4=\tfrac{81}{4!}=\tfrac{81}{24}=\tfrac{27}8 &&\text{(divide by }k!\text{)}
+\end{align*}
+So
 \[
 p_4(x)=1-\frac{9}{2!}x^2+\frac{81}{4!}x^4=1-\frac92x^2+\frac{27}8x^4 .
 \]
 %@ ex3b | [diff(cos(3*x),x,j).subs(x,0) for j in range(5)] == [1,0,-9,0,81] and Tay(cos(3*x),0,4) == 1-Q(9,2)*x**2+Q(27,8)*x**4 and Q(81,24) == Q(27,8) | 1-\frac92x^2+\frac{27}8x^4
-In both parts half of the coefficients vanish, and the reason is general.
+\medskip\emph{(b), Step 3: remainder and check.} Since $g^{(5)}(0)=-243\sin0=0$, also $p_5=p_4$, and we use $n=5$: $R_5(x)=\frac{g^{(6)}(c)}{6!}x^6=\frac{-729\cos3c}{720}x^6$ with $\lvert g^{(6)}\rvert\le729=M$. At $x=0.1$: $p_4(0.1)=1-0.045+0.0003375=0.9553375$ and $\lvert R_5(0.1)\rvert\le\frac{729\cdot10^{-6}}{720}=1.0125\times10^{-6}\le1.013\times10^{-6}$. \emph{Sign:} for $0<c<0.1$ we have $0<3c<0.3<\frac\pi2$, so $\cos3c>0$ and $R_5(0.1)<0$: $p_4(0.1)$ is slightly too large. The calculator gives $\cos0.3=0.9553365$, so the true error is $-1.01\times10^{-6}$: negative, and just inside the bound.
+%@ ex3b2 | Tay(cos(3*x),0,4).subs(x,Q(1,10)) == Q(76427,80000) and RND(Q(76427,80000),7) == Q(9553375,10**7) and Q(729,10**6)/720 == Q(81,80000000) and Q(81,80000000) < Q(1013,10**9) and RND(cos(Q(3,10)),7) == Q(9553365,10**7) and RND(cos(Q(3,10))-Q(76427,80000),8) == -Q(101,10**8) and Q(1,1)-Q(45,1000)+Q(3375,10**7) == Q(9553375,10**7) | so the true error is $-1.01\times10^{-6}$: negative, and just inside the bound.
+\medskip\emph{Conclusion.} $p_7(x)=x-\frac{x^3}6+\frac{x^5}{120}-\frac{x^7}{5040}$ and $p_4(x)=1-\frac92x^2+\frac{27}8x^4$. In both parts half of the coefficients vanish, and the reason is general (Theorem~\ref{thm:parity} below).
 \end{exmp}
 
 \begin{center}
@@ -126,51 +293,91 @@ In both parts half of the coefficients vanish, and the reason is general.
   \draw[blue!70!black,thick,domain=-4.2:4.2,samples=60,variable=\x] plot ({\x},{\x});
   \draw[red!70!black,thick,domain=-3.0:3.0,samples=80,variable=\x] plot ({\x},{\x-\x*\x*\x/6});
   \draw[green!40!black,thick,domain=-3.3:3.3,samples=80,variable=\x] plot ({\x},{\x-\x*\x*\x/6+\x*\x*\x*\x*\x/120});
-  \node[blue!70!black] at (1.9,1.45) {$p_1$};
-  \node[red!70!black] at (3.15,-1.45) {$p_3$};
+  \fill (0,0) circle (1.7pt);
+%@ g-sin1 | Tay(sin(x),0,5).subs(x,0) == 0 | \fill (0,0) circle (1.7pt);
+  \fill (1.5708,1) circle (1.7pt);
+%@ g-sin2 | RND(sin(pi/2),0) == 1 and RND(pi/2,4) == Q(15708,10**4) | \fill (1.5708,1) circle (1.7pt);
+  \node[blue!70!black] at (-0.85,-1.2) {$p_1$};
+  \node[red!70!black] at (2.5,-1.3) {$p_3$};
   \node[green!40!black] at (-3.5,-0.95) {$p_5$};
-  \node at (0.9,1.25) {$\sin x$};
+  \node at (0.45,1.3) {$\sin x$};
+  \node[below right] at (0,0) {$0$};
+  \node[above right] at (1.5708,1) {$\frac\pi2$};
 \end{tikzpicture}
 \end{center}
 
-The figure shows $\sin x$ together with $p_1$, $p_3$ and $p_5$. Each higher polynomial hugs the sine curve over a longer interval around the center $0$, and each leaves the curve sooner or later.
+The figure shows $\sin x$ together with $p_1$, $p_3$ and $p_5$. Each higher polynomial hugs the sine curve over a longer interval around the center $0$, and each leaves the curve sooner or later. (The dot at $\left(\frac\pi2,1\right)$ is the top of the sine curve.)
 
 \begin{thm}{Even and odd functions}{parity}
-Let $f$ have derivatives up to order $n$ on an interval around $0$. If $f$ is even ($f(-x)=f(x)$), then $f^{(k)}(0)=0$ for every odd $k$, and $p_n$ contains only even powers of $x$. If $f$ is odd ($f(-x)=-f(x)$), then $f^{(k)}(0)=0$ for every even $k$, and $p_n$ contains only odd powers.
+Let $f$ have derivatives up to order $n$ on an interval $(-r,r)$ around $0$. If $f$ is even ($f(-x)=f(x)$), then $f^{(k)}(0)=0$ for every odd $k\le n$, and $p_n$ contains only even powers of $x$. If $f$ is odd ($f(-x)=-f(x)$), then $f^{(k)}(0)=0$ for every even $k\le n$, and $p_n$ contains only odd powers.
 \end{thm}
 \begin{proof}
-Suppose $f(-x)=\varepsilon f(x)$ with $\varepsilon=1$ (even) or $\varepsilon=-1$ (odd). Differentiate $k$ times with the chain rule; each differentiation of $f^{(j)}(-x)$ brings a factor $-1$, so $(-1)^kf^{(k)}(-x)=\varepsilon f^{(k)}(x)$. Put $x=0$: $(-1)^kf^{(k)}(0)=\varepsilon f^{(k)}(0)$. If $f$ is even and $k$ is odd this reads $-f^{(k)}(0)=f^{(k)}(0)$, so $f^{(k)}(0)=0$. If $f$ is odd and $k$ is even it reads $f^{(k)}(0)=-f^{(k)}(0)$, so again $f^{(k)}(0)=0$. The coefficient $c_k=f^{(k)}(0)/k!$ of $x^k$ in $p_n$ is therefore $0$ in those cases.
+\emph{Hypotheses.} $f(-x)=\varepsilon f(x)$ for all $x$ in $(-r,r)$, where $\varepsilon=1$ (even) or $\varepsilon=-1$ (odd), and $f^{(k)}$ exists on $(-r,r)$ for $k\le n$.
+
+\medskip\emph{Step 1: a formula for every derivative, by induction on $k$.} We claim that for $k=0,1,\dots,n$ and all $x$ in $(-r,r)$,
+\[
+(-1)^kf^{(k)}(-x)=\varepsilon f^{(k)}(x).
+\]
+\emph{Base case $k=0$:} this is the hypothesis. \emph{Inductive step:} suppose the claim holds for some $k<n$. Differentiate both sides with respect to $x$. On the left, the chain rule gives $\frac d{dx}f^{(k)}(-x)=-f^{(k+1)}(-x)$, so the left side becomes $(-1)^{k+1}f^{(k+1)}(-x)$; on the right we get $\varepsilon f^{(k+1)}(x)$. This is the claim for $k+1$ (the derivative $f^{(k+1)}$ exists because $k+1\le n$).
+
+\medskip\emph{Step 2: put $x=0$.} Since $-0=0$, Step 1 reads $(-1)^kf^{(k)}(0)=\varepsilon f^{(k)}(0)$.
+
+\medskip\emph{Step 3: the two cases.} If $f$ is even ($\varepsilon=1$) and $k$ is odd, Step 2 reads $-f^{(k)}(0)=f^{(k)}(0)$, so $2f^{(k)}(0)=0$ and $f^{(k)}(0)=0$. If $f$ is odd ($\varepsilon=-1$) and $k$ is even, it reads $f^{(k)}(0)=-f^{(k)}(0)$, so again $f^{(k)}(0)=0$.
+
+\medskip\emph{Step 4: the polynomial.} The coefficient $c_k=f^{(k)}(0)/k!$ of $x^k$ in $p_n$ is $0$ in exactly these cases, so only even powers remain for an even function and only odd powers for an odd function.
+%@ pf-parity | [diff(cos(x),x,j).subs(x,0) for j in range(1,8,2)] == [0,0,0,0] and [diff(sin(x),x,j).subs(x,0) for j in range(0,8,2)] == [0,0,0,0] and Tay(cos(x),0,5) == 1-x**2/2+x**4/24 | so only even powers remain for an even function and only odd powers for an odd function.
 \end{proof}
 
-So $\sin x$ (odd) has only odd powers, and $\cos3x$ (even) only even ones. A useful consequence: for an even function $p_{2m+1}=p_{2m}$, and for an odd function $p_{2m}=p_{2m-1}$, so the next derivative that matters is one order higher than it looks.
+So $\sin x$ (odd) has only odd powers, and $\cos3x$ (even) only even ones. A useful consequence: for an even function $p_{2m+1}=p_{2m}$, and for an odd function $p_{2m}=p_{2m-1}$ (whenever the order $n$ is large enough for these coefficients to exist), so the next derivative that matters is one order higher than it looks.
 
 \begin{exmp}{A center other than $0$: a fourth root}{center}
 Approximate $\sqrt[4]{85}$ with Taylor polynomials of $f(x)=x^{1/4}$ of orders $0,1,2,3$.
 
-\textbf{Solution.} A Taylor polynomial is accurate near its center, and we must be able to compute $f$ and its derivatives at the center exactly. Here $81=3^4$ is close to $85$, so take $a=81$. Then
-\[
-f(81)=3,\quad f'(81)=\tfrac14\cdot81^{-3/4}=\tfrac1{108},\quad f''(81)=-\tfrac3{16}\cdot81^{-7/4}=-\tfrac1{11664},
-\]
-\[
-f'''(81)=\tfrac{21}{64}\cdot81^{-11/4}=\tfrac7{3779136}.
-\]
-%@ ex4a | [diff(x**Q(1,4),x,j).subs(x,81) for j in range(4)] == [3,Q(1,108),Q(-1,11664),Q(7,3779136)] and 81**Q(3,4) == 27 and Q(3,16)*Q(1,2187) == Q(1,11664) | f'''(81)=\tfrac{21}{64}\cdot81^{-11/4}=\tfrac7{3779136}
-With $h=x-81$, the coefficients are $c_1=\frac1{108}$, $c_2=-\frac1{23328}$, $c_3=\frac7{22674816}$, and
+\textbf{Solution.} \medskip\emph{Why this method.} A Taylor polynomial is accurate near its center, and we must be able to compute $f$ and its derivatives at the center exactly. Here $81=3^4$ is close to $85$, so $a=81$ gives $f(81)=3$ exactly and every power $81^{-j/4}$ is a power of $3$ (the center). Orders $0$ to $3$ are enough to watch the error shrink (the degree). Each derivative of $x^{1/4}$ has a negative exponent from the second on, so each $\lvert f^{(n+1)}\rvert$ is decreasing and its largest value on $[81,85]$ is at the left end (the remainder).
+
+\medskip\emph{Step 1: the derivatives.}
+\begin{align*}
+f(x)&=x^{1/4} &&\text{(given)}\\
+f'(x)&=\tfrac14x^{-3/4} &&\text{(power rule)}\\
+f''(x)&=\tfrac14\cdot\left(-\tfrac34\right)x^{-7/4}=-\tfrac3{16}x^{-7/4} &&\text{(power rule)}\\
+f'''(x)&=-\tfrac3{16}\cdot\left(-\tfrac74\right)x^{-11/4}=\tfrac{21}{64}x^{-11/4} &&\text{(power rule)}\\
+f^{(4)}(x)&=\tfrac{21}{64}\cdot\left(-\tfrac{11}4\right)x^{-15/4}=-\tfrac{231}{256}x^{-15/4} &&\text{(for the error of }p_3\text{)}
+\end{align*}
+\medskip\emph{Step 2: the values at $a=81$.} Since $81=3^4$: $81^{1/4}=3$, $81^{-3/4}=3^{-3}=\frac1{27}$, $81^{-7/4}=3^{-7}=\frac1{2187}$, $81^{-11/4}=3^{-11}=\frac1{177147}$.
+\begin{align*}
+f(81)&=3 &&\text{(}81^{1/4}=3\text{)}\\
+f'(81)&=\tfrac14\cdot\tfrac1{27}=\tfrac1{108} &&\text{(}81^{-3/4}=\tfrac1{27}\text{)}\\
+f''(81)&=-\tfrac3{16}\cdot\tfrac1{2187}=-\tfrac1{11664} &&\text{(}2187=3\cdot729\text{)}\\
+f'''(81)&=\tfrac{21}{64}\cdot\tfrac1{177147}=\tfrac7{3779136} &&\text{(}21=3\cdot7,\ 177147=3\cdot59049\text{)}
+\end{align*}
+%@ ex4a | [diff(x**Q(1,4),x,j).subs(x,81) for j in range(4)] == [3,Q(1,108),Q(-1,11664),Q(7,3779136)] and 81**Q(3,4) == 27 and Q(3,16)*Q(1,2187) == Q(1,11664) | f'''(81)&=\tfrac{21}{64}\cdot\tfrac1{177147}=\tfrac7{3779136}
+\medskip\emph{Step 3: the coefficients $\frac{f^{(k)}(81)}{k!}$.} With $h=x-81$:
+\begin{align*}
+c_1&=\tfrac1{108} &&\text{(}1!=1\text{)}\\
+c_2&=-\tfrac1{11664}\div2=-\tfrac1{23328} &&\text{(}2!=2\text{)}\\
+c_3&=\tfrac7{3779136}\div6=\tfrac7{22674816} &&\text{(}3!=6\text{)}
+\end{align*}
+and
 \[
 p_3(x)=3+\frac{h}{108}-\frac{h^2}{23328}+\frac{7h^3}{22674816}.
 \]
 %@ ex4b | Tay(x**Q(1,4),81,3) == 3+(x-81)/108-(x-81)**2/23328+Q(7,22674816)*(x-81)**3 and 2*11664 == 23328 and 6*3779136 == 22674816 | \frac{7h^3}{22674816}
-At $x=85$ we have $h=4$, and each polynomial adds one more small correction. The true value is $\sqrt[4]{85}=3.0363703$.
+\medskip\emph{Step 4: evaluate at $x=85$.} Here $h=4$. The terms are $\frac4{108}=\frac1{27}=0.037037$, $-\frac{16}{23328}=-\frac1{1458}=-0.000686$ and $\frac{7\cdot64}{22674816}=\frac7{354294}=0.0000198$, so $p_0=3$, $p_1=\frac{82}{27}$, $p_2=\frac{4427}{1458}$ and $p_3=3.036370924$. The true value is $\sqrt[4]{85}=3.0363703$.
+
+\medskip\emph{Step 5: remainders, with sign, rate and bound.} By Theorem~\ref{thm:taylor}, $R_n(85)=\frac{f^{(n+1)}(c)}{(n+1)!}4^{n+1}$ with $c\in(81,85)$. The sign of $R_n$ is the sign of $f^{(n+1)}$, which alternates ($f'>0$, $f''<0$, $f'''>0$, $f^{(4)}<0$), so $p_0$ is too small, $p_1$ too large, $p_2$ too small, $p_3$ too large. Each $\lvert f^{(n+1)}(x)\rvert$ is a positive constant times $x^{-(\text{positive})}$, hence decreasing, so $M=\lvert f^{(n+1)}(81)\rvert$ and the bound is $\lvert c_{n+1}\rvert4^{n+1}$, the size of the next term. The fourth coefficient is $c_4=-\frac{231}{256}\cdot81^{-15/4}\cdot\frac1{24}$ and $\lvert c_4\rvert4^4=\frac{77}{114791256}$.
 \begin{center}
-\begin{tabular}{@{}clll@{}}\toprule
-$n$ & 0 & 1 & 2\\\midrule
-$p_n(85)$ & $3$ & $3.037037$ & $3.036351$\\
-error & $0.0364$ & $0.000667$ & $0.0000191$\\\bottomrule
+\begin{tabular}{@{}cllll@{}}\toprule
+$n$ & $p_n(85)$ & true error $f-p_n$ & bound & sign of $R_n$\\\midrule
+0 & $3$ & $+3.64\times10^{-2}$ & $3.71\times10^{-2}$ & $+$\\
+1 & $3.037037$ & $-6.67\times10^{-4}$ & $6.86\times10^{-4}$ & $-$\\
+2 & $3.036351$ & $+1.91\times10^{-5}$ & $1.98\times10^{-5}$ & $+$\\
+3 & $3.036371$ & $-6.47\times10^{-7}$ & $6.71\times10^{-7}$ & $-$\\\bottomrule
 \end{tabular}
 \end{center}
-%@ ex4c | [Tay(x**Q(1,4),81,n).subs(x,85) for n in range(3)] == [3,Q(82,27),Q(4427,1458)] and abs(float(Tay(x**Q(1,4),81,2).subs(x,85))-3.036351)<1e-6 and abs(float(85**Q(1,4)-Tay(x**Q(1,4),81,2).subs(x,85))-1.91e-5)<1e-7 and abs(float(85**Q(1,4))-3.0363703)<1e-7 and Q(82,27)-Q(16,23328) == Q(4427,1458) | $p_n(85)$ & $3$ & $3.037037$ & $3.036351$\\
-The next polynomial gives $p_3(85)=3.036370924$, with error $6.5\times10^{-7}$. Each new term gains about a factor $30$ in accuracy, because $h=4$ is small compared with the center $81$.
-%@ ex4d | abs(float(Tay(x**Q(1,4),81,3).subs(x,85))-3.036370924)<1e-9 and abs(float(85**Q(1,4)-Tay(x**Q(1,4),81,3).subs(x,85))+6.47e-7)<1e-9 and abs(6.67e-4/1.91e-5-30)<6 and abs(1.91e-5/6.47e-7-30)<2 and Q(448,22674816) == Q(7,354294) | $p_3(85)=3.036370924$
+%@ ex4c | [Tay(x**Q(1,4),81,n).subs(x,85) for n in range(3)] == [3,Q(82,27),Q(4427,1458)] and [RND(85**Q(1,4)-Tay(x**Q(1,4),81,n).subs(x,85),9) for n in range(4)] == [Q(36370277,10**9),-Q(666760,10**9),Q(19111,10**9),-Q(647,10**9)] and Q(82,27)-Q(16,23328) == Q(4427,1458) | $3$ & $+3.64\times10^{-2}$ & $3.71\times10^{-2}$ & $+$\\
+The bounds are the sizes of the next terms, $\frac1{27}$, $\frac1{1458}$, $\frac7{354294}$ and $\frac{77}{114791256}$, rounded up to three digits ($0.037037\to0.0371$, $6.8587\times10^{-4}\to6.86\times10^{-4}$, $1.9758\times10^{-5}\to1.98\times10^{-5}$, $6.7078\times10^{-7}\to6.71\times10^{-7}$); the true errors are rounded to three digits. Every true error is below its bound and has the predicted sign. \emph{Rate:} the bounds are multiplied by $\frac h{81}\cdot\frac{j-1/4}{j+1}=0.0185,\ 0.0288,\ 0.0340$ for $j=1,2,3$ (from $\frac{f^{(j+1)}}{f^{(j)}}=\frac{1/4-j}{x}$), so each new term divides the bound by about $54$, $35$ and $29$, and the true errors fall by about $55$, $35$ and $30$. The factor is small because $h=4$ is small compared with the center $81$.
+%@ ex4d | RND(Tay(x**Q(1,4),81,3).subs(x,85),9) == Q(3036370924,10**9) and [RND(Q(4,81)*(j-Q(1,4))/(j+1),4) for j in range(1,4)] == [Q(185,10**4),Q(288,10**4),Q(34,10**3)] and [Q(1,27) < Q(371,10**4), Q(1,1458) < Q(686,10**6), Q(7,354294) < Q(198,10**7), Q(77,114791256) < Q(671,10**9)] == [True,True,True,True] and Q(448,22674816) == Q(7,354294) | the true errors are rounded to three digits.
+\medskip\emph{Conclusion.} $\sqrt[4]{85}\approx p_3(85)=3.036371$ with $-6.71\times10^{-7}\le R_3(85)<0$ (the sign is negative), so $3.036370\le\sqrt[4]{85}<3.036371$ after rounding the lower end down and the upper end up.
 \end{exmp}
 
 \begin{kc}{Choosing a center}{center}
@@ -181,18 +388,42 @@ Choose a center $a$ for approximating each number with Taylor polynomials, and s
 If $f$ is a polynomial of degree at most $d$, then for every center $a$ and every $n\ge d$ the Taylor polynomial $p_n$ equals $f$.
 \end{thm}
 \begin{proof}
-$f$ is itself a polynomial of degree at most $d\le n$, and trivially $f^{(k)}(a)=f^{(k)}(a)$ for $k=0,\dots,n$. By the uniqueness in Theorem~\ref{thm:coef}, $f=p_n$.
+\emph{Hypotheses.} $f$ is a polynomial of degree at most $d$; $a$ is any real number; $n\ge d$.
+
+\medskip\emph{Step 1: $f$ is a competitor.} Since $d\le n$, $f$ is a polynomial of degree at most $n$.
+
+\medskip\emph{Step 2: $f$ has the matching property.} Trivially $f^{(k)}(a)=f^{(k)}(a)$ for $k=0,\dots,n$ (all derivatives of a polynomial exist everywhere).
+
+\medskip\emph{Step 3: apply uniqueness.} By the uniqueness statement of Theorem~\ref{thm:coef}, the only polynomial of degree at most $n$ with these derivatives at $a$ is $p_n$. Hence $f=p_n$.
+%@ pf-polyself | all(expand(Tay(x**3-2*x**2+5*x-4,a0,n0)-(x**3-2*x**2+5*x-4)) == 0 for a0 in (0,2,5) for n0 in (3,4,5)) and expand(Tay(x**3-2*x**2+5*x-4,2,2)-(x**3-2*x**2+5*x-4)) != 0 and expand(Tay(x**3-2*x**2+5*x-4,2,3)-(x**3-2*x**2+5*x-4)) == 0 | Hence $f=p_n$.
 \end{proof}
 
 \begin{exmp}{Rewriting a polynomial about a new center}{polyshift}
 Write $g(x)=x^3-2x^2+5x-4$ in powers of $x-2$.
 
-\textbf{Solution.} $g'(x)=3x^2-4x+5$, $g''(x)=6x-4$, $g'''(x)=6$, and $g^{(4)}=0$. At $a=2$ the values are $g(2)=6$, $g'(2)=9$, $g''(2)=8$, $g'''(2)=6$. So $p_3(x)=6+9(x-2)+\frac82(x-2)^2+\frac66(x-2)^3$, and by Theorem~\ref{thm:polyself}
+\textbf{Solution.} \medskip\emph{Why this method.} The polynomial has degree $3$ and we want the center $a=2$, so Theorem~\ref{thm:polyself} says that the Taylor polynomial $p_3$ at $2$ is the answer, with no remainder (the degree is $3$, so $g^{(4)}=0$ and $R_3=0$ exactly).
+
+\medskip\emph{Step 1: the derivatives.}
+\begin{align*}
+g'(x)&=3x^2-4x+5 &&\text{(power rule)}\\
+g''(x)&=6x-4 &&\text{(power rule)}\\
+g'''(x)&=6 &&\text{(power rule)}\\
+g^{(4)}(x)&=0 &&\text{(derivative of a constant)}
+\end{align*}
+\medskip\emph{Step 2: values and coefficients at $a=2$.}
+\begin{align*}
+g(2)&=8-8+10-4=6 &&\text{(substitute)}\\
+g'(2)&=12-8+5=9 &&\text{(substitute)}\\
+g''(2)&=12-4=8 &&\text{(substitute)}\\
+g'''(2)&=6 &&\text{(constant)}\\
+c_0,c_1,c_2,c_3&=6,\ 9,\ \tfrac82=4,\ \tfrac66=1 &&\text{(divide by }k!\text{)}
+\end{align*}
+By Theorem~\ref{thm:polyself},
 \[
 x^3-2x^2+5x-4=6+9(x-2)+4(x-2)^2+(x-2)^3 .
 \]
 %@ ex5a | [diff(x**3-2*x**2+5*x-4,x,j).subs(x,2) for j in range(4)] == [6,9,8,6] and expand(6+9*(x-2)+4*(x-2)**2+(x-2)**3) == x**3-2*x**2+5*x-4 and Q(8,2) == 4 | 6+9(x-2)+4(x-2)^2+(x-2)^3
-(Expanding the right side returns the original polynomial.) There is nothing left over, so the approximation is exact for every $x$. For example, $g(2.1)=6+0.9+0.04+0.001=6.941$.
+\medskip\emph{Conclusion and check.} The identity holds for every $x$, because $R_3=0$. Check by expanding: $(x-2)^3=x^3-6x^2+12x-8$, $4(x-2)^2=4x^2-16x+16$, $9(x-2)=9x-18$, and the sum with $6$ is $x^3-2x^2+5x-4$. For example, $g(2.1)=6+0.9+0.04+0.001=6.941$.
 %@ ex5b | Q(21,10)**3-2*Q(21,10)**2+5*Q(21,10)-4 == Q(6941,1000) and 6+Q(9,10)+Q(4,100)+Q(1,1000) == Q(6941,1000) | $g(2.1)=6+0.9+0.04+0.001=6.941$
 \end{exmp}
 
@@ -214,22 +445,47 @@ R_n(x)=\frac{f^{(n+1)}(c)}{(n+1)!}(x-a)^{n+1}.
 \]
 \end{thm}
 \begin{proof}
-Fix $x\ne a$ in $I$ and define the number $K$ by $R_n(x)=K(x-a)^{n+1}$, that is, $K=R_n(x)/(x-a)^{n+1}$. We must show $K=f^{(n+1)}(c)/(n+1)!$ for some $c$ between $a$ and $x$. For $t$ in $I$ let
+\emph{Hypotheses.} $f$ has derivatives $f',\dots,f^{(n+1)}$ on $I$, all continuous; $x\in I$ and $x\ne a$. (The proof uses only that $f^{(n+1)}$ exists; continuity is more than needed.) The number $x$ may be larger or smaller than $a$; ``between $a$ and $x$'' means in the interval with these two end points, which lies in $I$.
+
+\medskip\emph{Step 1: define $K$.} Since $x\ne a$ we may define the number $K$ by $R_n(x)=K(x-a)^{n+1}$, that is, $K=R_n(x)/(x-a)^{n+1}$. We must show that $K=f^{(n+1)}(c)/(n+1)!$ for some $c$ between $a$ and $x$.
+
+\medskip\emph{Step 2: the auxiliary function.} For $t$ in $I$ let
 \[
 g(t)=f(t)-p_n(t)-K(t-a)^{n+1}.
 \]
-Then $g$ has $n+1$ derivatives on $I$. \emph{Zeros of $g$.} For $k=0,1,\dots,n$ we have $f^{(k)}(a)=p_n^{(k)}(a)$ (Theorem~\ref{thm:coef}), and the $k$-th derivative of $(t-a)^{n+1}$ is a constant times $(t-a)^{n+1-k}$, which is $0$ at $t=a$ because $n+1-k\ge1$. Hence $g^{(k)}(a)=0$ for $k=0,1,\dots,n$. Also $g(x)=f(x)-p_n(x)-R_n(x)=0$ by the choice of $K$.
+Here $f$ has $n+1$ derivatives on $I$, and $p_n$ and $K(t-a)^{n+1}$ are polynomials, so $g$ has $n+1$ derivatives on $I$ (so $g,g',\dots,g^{(n)}$ are continuous and differentiable).
 
-\emph{Applying Rolle's Theorem $n+1$ times.} Since $g(a)=g(x)=0$, Rolle's Theorem gives $c_1$ strictly between $a$ and $x$ with $g'(c_1)=0$. Now $g'(a)=0$ and $g'(c_1)=0$, so Rolle's Theorem applied to $g'$ on the interval between $a$ and $c_1$ gives $c_2$ strictly between $a$ and $c_1$ with $g''(c_2)=0$. Continue: if $g^{(k-1)}(a)=0$ and $g^{(k-1)}(c_{k-1})=0$ (with $k-1\le n$), Rolle's Theorem gives $c_k$ strictly between $a$ and $c_{k-1}$ with $g^{(k)}(c_k)=0$. After $n+1$ steps we have $c=c_{n+1}$ with $g^{(n+1)}(c)=0$, and $c$ lies between $a$ and $x$ because each $c_k$ lies between $a$ and the previous one.
+\medskip\emph{Step 3: $g$ and its first $n$ derivatives vanish at $a$.} Let $0\le k\le n$. The $k$-th derivative of $(t-a)^{n+1}$ is $\frac{(n+1)!}{(n+1-k)!}(t-a)^{n+1-k}$, and $n+1-k\ge1$, so it is $0$ at $t=a$. By Theorem~\ref{thm:coef}, $p_n^{(k)}(a)=f^{(k)}(a)$. Hence
+\begin{align*}
+g^{(k)}(a)&=f^{(k)}(a)-p_n^{(k)}(a)-K\cdot0 &&\text{(the last term vanishes at }a\text{)}\\
+&=0 &&\text{(Theorem on matching derivatives)}
+\end{align*}
+for $k=0,1,\dots,n$.
 
-\emph{Reading off $K$.} The polynomial $p_n$ has degree at most $n$, so $p_n^{(n+1)}=0$, and $\frac{d^{n+1}}{dt^{n+1}}(t-a)^{n+1}=(n+1)!$. Therefore $g^{(n+1)}(t)=f^{(n+1)}(t)-K\,(n+1)!$. Putting $t=c$ gives $0=f^{(n+1)}(c)-K(n+1)!$, that is $K=f^{(n+1)}(c)/(n+1)!$, and $R_n(x)=K(x-a)^{n+1}$ is the formula claimed.
+\medskip\emph{Step 4: $g$ vanishes at $x$.} $g(x)=f(x)-p_n(x)-K(x-a)^{n+1}=R_n(x)-R_n(x)=0$ by the choice of $K$.
+
+\medskip\emph{Step 5: apply Rolle's Theorem $n+1$ times.} Put $c_0=x$. We show by induction on $k=1,\dots,n+1$ that there is $c_k$ strictly between $a$ and $c_{k-1}$ with $g^{(k)}(c_k)=0$. Suppose $c_{k-1}$ has been found with $g^{(k-1)}(c_{k-1})=0$ (for $k=1$ this is Step 4 with $c_0=x$). Since $k-1\le n$, Step 3 gives $g^{(k-1)}(a)=0$. The function $g^{(k-1)}$ is differentiable on $I$ (it has the derivative $g^{(k)}$, because $k\le n+1$), hence continuous on the closed interval between $a$ and $c_{k-1}$ and differentiable inside it, and it takes the value $0$ at both end points. Rolle's Theorem gives $c_k$ strictly between $a$ and $c_{k-1}$ with $g^{(k)}(c_k)=0$. After $n+1$ steps, $c=c_{n+1}$ satisfies $g^{(n+1)}(c)=0$, and $c$ lies between $a$ and $x$ because each $c_k$ lies between $a$ and the previous point.
+
+\medskip\emph{Step 6: read off $K$.} The polynomial $p_n$ has degree at most $n$, so $p_n^{(n+1)}=0$, and $\frac{d^{n+1}}{dt^{n+1}}(t-a)^{n+1}=(n+1)!$. Therefore
+\begin{align*}
+g^{(n+1)}(t)&=f^{(n+1)}(t)-0-K\,(n+1)! &&\text{(differentiate }n+1\text{ times)}\\
+0=g^{(n+1)}(c)&=f^{(n+1)}(c)-K\,(n+1)! &&\text{(Step 5)}\\
+K&=\frac{f^{(n+1)}(c)}{(n+1)!} &&\text{(solve for }K\text{)}
+\end{align*}
+and $R_n(x)=K(x-a)^{n+1}$ is the formula claimed.
+%@ pf-taylor | all(expand(diff((x-a)**5,x,k0)-factorial(5)/factorial(5-k0)*(x-a)**(5-k0)) == 0 for k0 in range(0,5)) and Tay(exp(x),0,1).subs(x,1) == 2 and diff((x-a)**5,x,5) == factorial(5) | and $R_n(x)=K(x-a)^{n+1}$ is the formula claimed.
 \end{proof}
 
-For $n=0$ this is the Mean Value Theorem: $f(x)=f(a)+f'(c)(x-a)$. The remainder has the shape of the \emph{next} term of the Taylor polynomial, $\frac{f^{(n+1)}(a)}{(n+1)!}(x-a)^{n+1}$, with the derivative evaluated at an unknown point $c$ instead of at $a$.
+\emph{What is quoted.} Rolle's Theorem is quoted from Calculus I without proof. Its proof uses the Extreme Value Theorem (a continuous function on a closed interval has a largest and a smallest value), which rests on the completeness of the real numbers; Section~A of the appendix starts from that axiom (Definition~\ref{app-def:sup}), but the Extreme Value Theorem itself is not proved there. The Mean Value Theorem is the case $n=0$ below.
+
+For $n=0$ the theorem is the Mean Value Theorem: $f(x)=f(a)+f'(c)(x-a)$. The remainder has the shape of the \emph{next} term of the Taylor polynomial, $\frac{f^{(n+1)}(a)}{(n+1)!}(x-a)^{n+1}$, with the derivative evaluated at an unknown point $c$ instead of at $a$.
 
 \begin{warn}[The point c is unknown]
 The theorem says that \emph{some} $c$ between $a$ and $x$ works; it does not say which. The number $c$ depends on $x$ and on $n$, and in general it cannot be found. We never use its value. We use only the fact that it lies between $a$ and $x$, which lets us bound $f^{(n+1)}(c)$.
 \end{warn}
+
+A check shows what ``cannot be found'' means. Take $f=e^x$, $a=0$, $x=1$ and $n=1$. Then $p_1(1)=2$, so $R_1(1)=e-2=0.71828$, and the theorem says $0.71828=\frac{e^c}{2}\cdot1^2$ for some $c\in(0,1)$. Solving, $e^c=2(e-2)=1.43656$ and $c=0.3623$, which lies in $(0,1)$ as promised. Here we could solve for $c$ only because we already knew $e$; to \emph{estimate} $e$ we would not know $c$.
+%@ ex-c | RND(E-2,5) == Q(71828,10**5) and RND(2*(E-2),5) == Q(143656,10**5) and log(2*(E-2)) > 0 and log(2*(E-2)) < 1 and RND(log(2*(E-2)),4) == Q(3623,10**4) | and $c=0.3623$, which lies in $(0,1)$ as promised.
 
 \begin{think}{The tangent line and the sign of $f''$}{sign}
 Take $n=1$. Theorem~\ref{thm:taylor} says $f(x)=f(a)+f'(a)(x-a)+\frac{f''(c)}2(x-a)^2$. What does this say about the graph of $f$ relative to its tangent line at $a$ when $f''>0$ on the interval? Use it to compare $e^x$ with $1+x$.
@@ -242,7 +498,12 @@ Suppose $\abs{f^{(n+1)}(c)}\le M$ for all $c$ between $a$ and $x$ (inclusive). T
 \]
 \end{thm}
 \begin{proof}
-If $x=a$ then $R_n(a)=0$ and the bound is $0$. Otherwise, by Theorem~\ref{thm:taylor} there is $c$ between $a$ and $x$ with $\abs{R_n(x)}=\frac{\abs{f^{(n+1)}(c)}}{(n+1)!}\abs{x-a}^{n+1}$. Since $c$ lies between $a$ and $x$, $\abs{f^{(n+1)}(c)}\le M$, and replacing it by $M$ can only make the right side larger.
+\emph{Hypotheses.} The hypotheses of Theorem~\ref{thm:taylor} hold on an interval containing $a$ and $x$, and $\abs{f^{(n+1)}(c)}\le M$ for every $c$ between $a$ and $x$, endpoints included.
+
+\medskip\emph{Case $x=a$.} Then $R_n(a)=f(a)-p_n(a)=0$ and the right side is $0$, so the inequality holds.
+
+\medskip\emph{Case $x\ne a$.} By Theorem~\ref{thm:taylor} there is $c$ strictly between $a$ and $x$ with $R_n(x)=\frac{f^{(n+1)}(c)}{(n+1)!}(x-a)^{n+1}$. Taking absolute values, $\abs{R_n(x)}=\frac{\abs{f^{(n+1)}(c)}}{(n+1)!}\abs{x-a}^{n+1}$. Since $c$ lies between $a$ and $x$, $\abs{f^{(n+1)}(c)}\le M$, and replacing it by $M$ can only make the right side larger (the other factors are positive). This is the claim.
+%@ pf-estimate | abs(sin(Q(3,10))-(Q(3,10)-Q(3,10)**3/6)) < Q(3,10)**4/24 and Q(3,10)**4/24 == Q(27,80000) | This is the claim.
 \end{proof}
 
 \begin{proc}{Bounding an error}{bound}
@@ -254,30 +515,97 @@ If $x=a$ then $R_n(a)=0$ and the bound is $0$. Otherwise, by Theorem~\ref{thm:ta
 \end{enumerate}
 \end{proc}
 
+Two remarks on Step 3. If $\abs{f^{(n+1)}}$ is monotone on the interval, its largest value is at an end, so only the two end values need to be compared. And the sign of $R_n(x)$ is the sign of $f^{(n+1)}(c)\,(x-a)^{n+1}$; whenever $f^{(n+1)}$ has one sign on the interval, the sign of the error is known, and the true value lies on a known side of $p_n(x)$.
+
 \begin{exmp}{Error of a sine approximation}{sinerr}
 Bound the error in approximating $\sin0.3$ by the Taylor polynomials of $\sin x$ centered at $0$ of orders $3$ and $4$.
 
-\textbf{Solution.} Every derivative of $\sin x$ is $\pm\sin x$ or $\pm\cos x$, so $\abs{f^{(n+1)}(c)}\le1$ and we can take $M=1$ for every $n$ and every $c$. For $n=3$: $\abs{R_3(0.3)}\le\frac{0.3^4}{4!}=0.0003375$. Now $p_3(x)=x-\frac{x^3}6$ and $p_4=p_3$, because the coefficient of $x^4$ is $0$ (Theorem~\ref{thm:parity}). So the same number can be bounded using $n=4$, which gives the sharper bound
-\[
-\abs{R_4(0.3)}\le\frac{0.3^5}{5!}=0.00002025 .
-\]
-%@ ex7a | Q(3,10)**4/factorial(4) == Q(27,80000) and abs(float(Q(3,10)**4/factorial(4))-0.0003375)<1e-9 and Tay(sin(x),0,4) == Tay(sin(x),0,3) and Q(3,10)**5/factorial(5) == Q(81,4000000) | \frac{0.3^5}{5!}=0.00002025
-With $p_3(0.3)=0.3-0.0045=0.2955$ we conclude $\sin0.3=0.2955\pm0.00003$. (The true value is $0.2955202\ldots$; the actual error is $2.02\times10^{-5}$, almost exactly the bound.)
-%@ ex7b | Tay(sin(x),0,3).subs(x,Q(3,10)) == Q(591,2000) and abs(float(sin(Q(3,10))-Q(591,2000))-2.0207e-5)<1e-8 and Q(591,2000) == Q(3,10)-Q(45,10000) | $p_3(0.3)=0.3-0.0045=0.2955$
+\textbf{Solution.} \medskip\emph{Why this method.} The center $0$ is the nearest point where sine and all its derivatives are known, and $0.3$ is close to it (the center). Every derivative of $\sin x$ is $\pm\sin x$ or $\pm\cos x$, so one bound $M=1$ serves every order (the remainder form).
+
+\medskip\emph{Step 1: the polynomial.} From the list of derivatives of $\sin x$ at $0$ in Example~\ref{ex:sincos}, $p_3(x)=x-\frac{x^3}6$, and the coefficient of $x^4$ is $0$ (Theorem~\ref{thm:parity}, $\sin x$ is odd), so $p_4=p_3$.
+\begin{align*}
+p_3(0.3)&=0.3-\tfrac{(0.3)^3}{6} &&\text{(substitute)}\\
+&=0.3-\tfrac{0.027}6=0.3-0.0045 &&\text{(}0.3^3=0.027\text{)}\\
+&=0.2955 &&\text{(subtract)}
+\end{align*}
+\medskip\emph{Step 2: the bound on the derivative.} For every $c$: $\lvert f^{(4)}(c)\rvert=\lvert\sin c\rvert\le1$ and $\lvert f^{(5)}(c)\rvert=\lvert\cos c\rvert\le1$, so $M=1$ for $n=3$ and for $n=4$.
+
+\medskip\emph{Step 3: the remainders.} Theorem~\ref{thm:estimate} gives
+\begin{align*}
+\lvert R_3(0.3)\rvert&\le\frac{1\cdot0.3^4}{4!}=\frac{0.0081}{24}=0.0003375 &&\text{(}n=3\text{)}\\
+\lvert R_4(0.3)\rvert&\le\frac{1\cdot0.3^5}{5!}=\frac{0.00243}{120}=0.00002025 &&\text{(}n=4\text{, sharper)}
+\end{align*}
+%@ ex7a | Q(3,10)**4/factorial(4) == Q(27,80000) and abs(float(Q(3,10)**4/factorial(4))-0.0003375)<1e-9 and Tay(sin(x),0,4) == Tay(sin(x),0,3) and Q(3,10)**5/factorial(5) == Q(81,4000000) | =\frac{0.00243}{120}=0.00002025
+Both bounds hold for the same number $p_3(0.3)=p_4(0.3)$, so the smaller one is the better statement. \emph{Sign:} $R_4(0.3)=\frac{\cos c}{5!}0.3^5>0$ for $0<c<0.3<\frac\pi2$, so $p_4(0.3)$ is too small. \emph{Rate:} the bound for $n=4$ is $\frac{0.3}{5}=0.06$ times the bound for $n=3$.
+
+\medskip\emph{Conclusion and check.} By the sign and the bound, $0.2955<\sin0.3\le0.2955+0.00002025=0.29552025$, so $\sin0.3$ lies between $0.2955$ and $0.2955203$ (upper end rounded up), and in particular $\sin0.3=0.2955\pm0.00003$. Check: the calculator value is $0.2955202$, the true error is $2.02\times10^{-5}$, positive and almost exactly the bound.
+%@ ex7b | Tay(sin(x),0,3).subs(x,Q(3,10)) == Q(591,2000) and RND(sin(Q(3,10)),7) == Q(2955202,10**7) and RND(sin(Q(3,10))-Q(591,2000),7) == Q(202,10**7) and Q(591,2000)+Q(81,4000000) == Q(1182081,4000000) and Q(1182081,4000000) < Q(2955203,10**7) and Q(591,2000) > 0 and Q(591,2000) == Q(3,10)-Q(45,10000) | positive and almost exactly the bound.
 \end{exmp}
+
+\begin{center}
+\begin{tikzpicture}[x=3.2cm,y=5cm]
+  \draw[->] (0,0) -- (2.85,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,1.2) node[above] {$y$};
+  \foreach \t in {1,2} {\draw (\t,0.01) -- (\t,-0.01) node[below] {$\t$};}
+  \foreach \t in {0.5,1} {\draw (0.02,\t) -- (-0.02,\t) node[left] {$\t$};}
+  \clip (0,-0.1) rectangle (2.85,1.1);
+  \draw[very thick,domain=0:2.5,samples=60,variable=\x] plot ({\x},{abs(sin(\x r)-\x+\x*\x*\x/6)});
+  \draw[blue!70!black,thick,domain=0:2.5,samples=60,variable=\x] plot ({\x},{\x*\x*\x*\x/24});
+  \draw[red!70!black,thick,domain=0:2.5,samples=60,variable=\x] plot ({\x},{\x*\x*\x*\x*\x/120});
+  \draw[dashed] (2.2,0) -- (2.2,0.3832);
+  \fill (2.2,0.3832) circle (1.7pt);
+%@ g-err1 | RND(sin(Q(11,5))-(Q(11,5)-Q(11,5)**3/6),4) == Q(3832,10**4) | \fill (2.2,0.3832) circle (1.7pt);
+  \fill (2.2,0.4295) circle (1.7pt);
+%@ g-err2 | RND(Q(11,5)**5/factorial(5),4) == Q(4295,10**4) | \fill (2.2,0.4295) circle (1.7pt);
+  \fill (2.2,0.9761) circle (1.7pt);
+%@ g-err3 | RND(Q(11,5)**4/factorial(4),4) == Q(9761,10**4) | \fill (2.2,0.9761) circle (1.7pt);
+  \node[anchor=east,blue!70!black] at (1.9,0.97) {$\frac{\lvert x\rvert^4}{4!}$};
+  \node[anchor=west,red!70!black] at (2.55,0.9) {$\frac{\lvert x\rvert^5}{5!}$};
+  \node[anchor=west] at (2.55,0.7) {$\lvert R_3\rvert$};
+  \node[below] at (2.2,-0.03) {$2.2$};
+\end{tikzpicture}
+\end{center}
+
+The figure shows, for $\sin x$ and $p_3(x)=x-\frac{x^3}6$, the error $\lvert R_3(x)\rvert=\lvert\sin x-p_3(x)\rvert$ (black) under the two Lagrange bounds $\frac{\lvert x\rvert^4}{4!}$ (blue, $n=3$) and $\frac{\lvert x\rvert^5}{5!}$ (red, $n=4$). The error is below both bounds. At $x=2.2$ (the three dots, $0.3832<0.4295<0.9761$) the sharper bound is about $12\%$ above the error and the bound for $n=3$ is $2.5$ times the error. Near the center $x=0$ all three curves are tiny, and the error stays below both bounds there too.
 
 \begin{exmp}{A bound that needs a monotonicity argument}{cuberoot}
 Approximate $\sqrt[3]9$ with the Taylor polynomial $p_2$ of $f(x)=x^{1/3}$ centered at $8$, and bound the error.
 
-\textbf{Solution.} $f(8)=2$, $f'(x)=\frac13x^{-2/3}$ gives $f'(8)=\frac1{12}$, and $f''(x)=-\frac29x^{-5/3}$ gives $f''(8)=-\frac1{144}$. So $p_2(9)=2+\frac1{12}-\frac1{144}\cdot\frac12=2+\frac{23}{288}=\frac{599}{288}\approx2.079861$.
-%@ ex8a | [diff(x**Q(1,3),x,j).subs(x,8) for j in range(3)] == [2,Q(1,12),Q(-1,144)] and Tay(x**Q(1,3),8,2).subs(x,9) == Q(599,288) and abs(float(Q(599,288))-2.079861)<1e-6 and 2+Q(1,12)-Q(1,288) == Q(599,288) | \frac{599}{288}\approx2.079861
-For the error use $n=2$, $f'''(x)=\frac{10}{27}x^{-8/3}$. On $[8,9]$ this positive function is decreasing, so its largest value is at $c=8$: $M=\frac{10}{27}\cdot8^{-8/3}=\frac{10}{27\cdot256}=\frac5{3456}$. Then
+\textbf{Solution.} \medskip\emph{Why this method.} $8=2^3$ is the perfect cube nearest to $9$, so $f(8)=2$ and all powers $8^{-j/3}$ are powers of $2$ (the center). Degree $2$ gives an error of order $(9-8)^3=1$ times a small coefficient (the degree). The derivative $f'''$ is not bounded by a constant, as the sine was, so we need to know where $\lvert f'''\rvert$ is largest on $[8,9]$: a monotonicity argument (the remainder).
+
+\medskip\emph{Step 1: the derivatives.}
+\begin{align*}
+f(x)&=x^{1/3} &&\text{(given)}\\
+f'(x)&=\tfrac13x^{-2/3} &&\text{(power rule)}\\
+f''(x)&=\tfrac13\cdot\left(-\tfrac23\right)x^{-5/3}=-\tfrac29x^{-5/3} &&\text{(power rule)}\\
+f'''(x)&=-\tfrac29\cdot\left(-\tfrac53\right)x^{-8/3}=\tfrac{10}{27}x^{-8/3} &&\text{(power rule)}
+\end{align*}
+\medskip\emph{Step 2: values and coefficients at $a=8$.} With $8^{1/3}=2$, $8^{-2/3}=\frac14$, $8^{-5/3}=\frac1{32}$, $8^{-8/3}=\frac1{256}$:
+\begin{align*}
+f(8)&=2 &&\text{(}8^{1/3}=2\text{)}\\
+f'(8)&=\tfrac13\cdot\tfrac14=\tfrac1{12} &&\text{(}8^{-2/3}=\tfrac14\text{)}\\
+f''(8)&=-\tfrac29\cdot\tfrac1{32}=-\tfrac1{144} &&\text{(}8^{-5/3}=\tfrac1{32}\text{)}\\
+f'''(8)&=\tfrac{10}{27}\cdot\tfrac1{256}=\tfrac5{3456} &&\text{(}8^{-8/3}=\tfrac1{256}\text{)}\\
+c_2&=-\tfrac1{144}\div2=-\tfrac1{288} &&\text{(divide by }2!\text{)}
+\end{align*}
+%@ ex8a | [diff(x**Q(1,3),x,j).subs(x,8) for j in range(4)] == [2,Q(1,12),Q(-1,144),Q(5,3456)] and simplify(diff(x**Q(1,3),x,3)-Q(10,27)*x**Q(-8,3)) == 0 and Q(10,27)*Q(1,256) == Q(5,3456) | &=-\tfrac1{144}\div2=-\tfrac1{288}
+So $p_2(x)=2+\frac{x-8}{12}-\frac{(x-8)^2}{288}$, and at $x=9$:
 \[
-\abs{R_2(9)}\le\frac M{3!}\cdot1^3=\frac5{20736}\approx2.41\times10^{-4}.
+p_2(9)=2+\frac1{12}-\frac1{288}=\frac{576+24-1}{288}=\frac{599}{288}\approx2.079861 .
 \]
-%@ ex8b | simplify(diff(x**Q(1,3),x,3)-Q(10,27)*x**Q(-8,3)) == 0 and Q(10,27)*Q(1,256) == Q(5,3456) and abs(float(Q(5,20736))-2.41e-4)<1e-6 and Q(5,3456)/6 == Q(5,20736) | \frac5{20736}\approx2.41\times10^{-4}
-The true error is $\sqrt[3]9-p_2(9)=2.0800838-2.0798611=2.2\times10^{-4}$, within the bound, as it must be.
-%@ ex8c | abs(float(9**Q(1,3)-Q(599,288))-2.227e-4)<1e-6 and 9**Q(1,3)-Q(599,288) < Q(5,20736) | $\sqrt[3]9-p_2(9)=2.0800838-2.0798611=2.2\times10^{-4}$
+%@ ex8b | Tay(x**Q(1,3),8,2) == 2+(x-8)/12-(x-8)**2/288 and Tay(x**Q(1,3),8,2).subs(x,9) == Q(599,288) and RND(Q(599,288),6) == Q(2079861,10**6) and 2+Q(1,12)-Q(1,288) == Q(599,288) | \frac{599}{288}\approx2.079861
+\medskip\emph{Step 3: the remainder.} By Theorem~\ref{thm:taylor}, $R_2(9)=\frac{f'''(c)}{3!}(9-8)^3$ for some $c\in(8,9)$. \emph{Sign:} $f'''(c)=\frac{10}{27}c^{-8/3}>0$, so $R_2(9)>0$: $p_2(9)$ is too small. \emph{Bound on $f'''$:} the exponent $-\frac83$ is negative, so $x^{-8/3}$ is decreasing on $[8,9]$ and its largest value is at $c=8$: $M=f'''(8)=\frac5{3456}$. Then, by Theorem~\ref{thm:estimate},
+\begin{align*}
+\lvert R_2(9)\rvert&\le\frac{M}{3!}\cdot1^3=\frac{5}{3456\cdot6} &&\text{(estimate with }n=2\text{)}\\
+&=\frac5{20736}\approx2.4113\times10^{-4}\le2.42\times10^{-4} &&\text{(round up)}
+\end{align*}
+%@ ex8c | Q(5,3456)/6 == Q(5,20736) and Q(5,20736) < Q(242,10**6) and RND(Q(5,20736),8) == Q(24113,10**8) and 3456*6 == 20736 | \approx2.4113\times10^{-4}\le2.42\times10^{-4}
+\medskip\emph{Conclusion and check.} By the sign and the bound, $p_2(9)<\sqrt[3]9\le p_2(9)+\frac5{20736}$, that is
+\[
+2.0798611<\sqrt[3]9\le2.0801023
+\]
+(lower end rounded down, upper end up). The calculator value is $\sqrt[3]9=2.0800838$, inside the interval. The true error is $2.0800838-2.0798611=2.23\times10^{-4}$, positive (sign) and below $2.42\times10^{-4}$ (bound), about $92\%$ of the bound.
+%@ ex8d | RND(9**Q(1,3),7) == Q(20800838,10**7) and RND(Q(599,288),7) == Q(20798611,10**7) and Q(599,288)+Q(5,20736) < Q(20801023,10**7) and Q(599,288)+Q(5,20736) > Q(20801022,10**7) and RND(9**Q(1,3)-Q(599,288),6) == Q(223,10**6) and 9**Q(1,3)-Q(599,288) < Q(5,20736) and RND((9**Q(1,3)-Q(599,288))/Q(5,20736),2) == Q(92,100) | about $92\%$ of the bound.
 \end{exmp}
 
 \begin{think}{Two ways to shrink a bound}{shrink}
@@ -291,8 +619,18 @@ Write the Lagrange form of $R_4(x)$ for $f(x)=e^x$ centered at $0$, and use $M=2
 \begin{exmp}{How many terms are enough?}{howmany}
 How large must $n$ be so that $p_n(x)$ approximates $e^x$ with error less than $10^{-4}$ for every $x$ in $[0,1]$?
 
-\textbf{Solution.} For $0\le c\le1$ we have $e^c\le e<3$, so $\abs{f^{(n+1)}(c)}\le M=3$ and, for $0\le x\le1$, $\abs{x-0}^{n+1}\le1$. Hence $\abs{R_n(x)}\le\frac3{(n+1)!}$ on the whole interval. We need $\frac3{(n+1)!}<10^{-4}$, that is $(n+1)!>30000$. Since $7!=5040$ and $8!=40320$, the smallest suitable $n$ is $n=7$, with bound $\frac3{8!}\approx7.4\times10^{-5}$. (For $n=6$ the bound is $\frac3{7!}\approx6\times10^{-4}$, which is not small enough.) So $p_7(x)=\sum_{k=0}^7\frac{x^k}{k!}$ is accurate to within $10^{-4}$ on $[0,1]$. For instance $p_7(1)=\frac{685}{252}=2.718254$, and $e=2.718282$.
-%@ ex9 | [factorial(j) for j in (7,8)] == [5040,40320] and Q(3,5040) > Q(1,10000) and Q(3,40320) < Q(1,10000) and abs(float(Q(3,40320))-7.4e-5)<1e-6 and abs(float(E-sum(Q(1,factorial(j)) for j in range(8)))-2.786e-5)<1e-8 and sum(Q(1,factorial(j)) for j in range(8)) == Q(685,252) | $p_7(1)=\frac{685}{252}=2.718254$
+\textbf{Solution.} \medskip\emph{Why this method.} The question asks for a guarantee for \emph{every} $x$ in an interval, and for \emph{some} $n$, so we need a bound on $\lvert R_n(x)\rvert$ that does not depend on $x$ and that we can solve for $n$. For $e^x$ at the center $0$ the remainder is $\frac{e^c}{(n+1)!}x^{n+1}$, and $x\in[0,1]$ makes $\lvert x\rvert^{n+1}\le1$.
+
+\medskip\emph{Step 1: the bound $M$.} For $0\le c\le1$ the function $e^c$ is increasing (its derivative $e^c$ is positive), so $e^c\le e^1=e$. We use $e<3$, and we prove it from Theorem~\ref{thm:taylor} with $n=3$, $x=1$, $a=0$: $p_3(1)=1+1+\frac12+\frac16=\frac83$, so $e=\frac83+\frac{e^c}{24}$ for some $c\in(0,1)$, and $e^c<e$ gives $e<\frac83+\frac e{24}$. Hence $\frac{23}{24}e<\frac83$, so $e<\frac{64}{23}=2.78\ldots<3$. Therefore $\lvert f^{(n+1)}(c)\rvert=e^c\le M=3$.
+%@ ex9a | Tay(exp(x),0,3).subs(x,1) == Q(8,3) and Q(8,3)*Q(24,23) == Q(64,23) and Q(64,23) < 3 and Q(23,24)*Q(64,23) == Q(8,3) | so $e<\frac{64}{23}=2.78\ldots<3$.
+\medskip\emph{Step 2: the bound on the remainder.} For $0\le x\le1$ we have $\lvert x-0\rvert^{n+1}\le1$, so Theorem~\ref{thm:estimate} gives
+\[
+\lvert R_n(x)\rvert\le\frac{3\cdot1}{(n+1)!}=\frac3{(n+1)!}\qquad\text{for all }x\in[0,1].
+\]
+\medskip\emph{Step 3: solve for $n$.} We need $\frac3{(n+1)!}<10^{-4}$, that is $(n+1)!>30000$. Now $7!=5040<30000$ and $8!=40320>30000$, and the factorial is increasing, so the smallest suitable $n$ with this bound is $n+1=8$, $n=7$, with bound $\frac3{8!}=\frac1{13440}\approx7.44\times10^{-5}\le7.5\times10^{-5}$. For $n=6$ the bound is $\frac3{7!}=\frac1{1680}\approx5.95\times10^{-4}$, which is not below $10^{-4}$. \emph{Rate:} each increase of $n$ divides the bound by $n+2$.
+%@ ex9b | [factorial(j) for j in (7,8)] == [5040,40320] and Q(3,5040) == Q(1,1680) and Q(1,1680) > Q(1,10000) and Q(3,40320) == Q(1,13440) and Q(1,13440) < Q(75,10**6) and RND(Q(1,13440),7) == Q(744,10**7) and RND(Q(1,1680),6) == Q(595,10**6) and Q(3,40320) < Q(1,10000) and Q(3,40320) == Q(1,13440) | which is not below $10^{-4}$.
+\medskip\emph{Conclusion and check.} $p_7(x)=\sum_{k=0}^7\frac{x^k}{k!}$ is accurate to within $10^{-4}$ on $[0,1]$. For instance $p_7(1)=\frac{685}{252}=2.718254$ and $e=2.718282$, an error of $2.79\times10^{-5}$ (positive, since $R_7>0$), below $7.5\times10^{-5}$. The bound for $n=6$ cannot prove that $p_6$ works, and in fact $p_6$ does not: $p_6(1)=\frac{1957}{720}=2.718056$ and $e-p_6(1)=2.26\times10^{-4}>10^{-4}$. Since $R_n(1)=\sum_{k>n}\frac1{k!}$ only decreases as $n$ grows, no $n\le6$ works at $x=1$. So $n=7$ is the smallest order that works on all of $[0,1]$, not just the smallest the bound can show.
+%@ ex9c | sum(Q(1,factorial(j)) for j in range(8)) == Q(685,252) and RND(Q(685,252),6) == Q(2718254,10**6) and RND(E,6) == Q(2718282,10**6) and RND(E-Q(685,252),7) == Q(279,10**7) and sum(Q(1,factorial(j)) for j in range(7)) == Q(1957,720) and RND(E-Q(1957,720),6) == Q(226,10**6) and E-Q(1957,720) > Q(1,10000) and RND(E-Q(1957,720),6) == Q(226,10**6) | not just the smallest the bound can show.
 \end{exmp}
 
 % ---------------------------------------------------------------------
@@ -303,15 +641,32 @@ For a fixed $x$, does $p_n(x)\to f(x)$ as $n\to\infty$? Two examples show that b
 \begin{exmp}{The geometric function $1/(1-x)$}{geom}
 Find $p_n$ and $R_n$ for $f(x)=\frac1{1-x}$ centered at $0$, and compare $p_n(x)$ with $f(x)$ at $x=\frac12$, $x=-1$ and $x=2$.
 
-\textbf{Solution.} $f^{(k)}(x)=\frac{k!}{(1-x)^{k+1}}$, so $f^{(k)}(0)=k!$ and $c_k=1$ for all $k$:
+\textbf{Solution.} \medskip\emph{Why this method.} The derivatives of $\frac1{1-x}$ have a closed form for every order, so $p_n$ and the coefficients are found for all $n$ at once. The polynomial turns out to be a finite geometric sum, so the remainder can be computed \emph{exactly}, with no unknown point $c$ and no bound $M$ (the remainder form).
+
+\medskip\emph{Step 1: the derivatives, by induction.} We claim $f^{(k)}(x)=\frac{k!}{(1-x)^{k+1}}$ for $x\ne1$ and every $k\ge0$. \emph{Base case:} $k=0$ gives $\frac{0!}{(1-x)^1}=f(x)$. \emph{Inductive step:} if the claim holds for $k$, then
+\begin{align*}
+f^{(k+1)}(x)&=\frac d{dx}\left[k!\,(1-x)^{-(k+1)}\right] &&\text{(induction hypothesis)}\\
+&=k!\,(k+1)\,(1-x)^{-(k+2)} &&\text{(chain rule: factor }-1\text{ twice)}\\
+&=\frac{(k+1)!}{(1-x)^{k+2}} &&\text{(}k!\,(k+1)=(k+1)!\text{)}
+\end{align*}
+which is the claim for $k+1$.
+
+\medskip\emph{Step 2: values and coefficients at $0$.} $f^{(k)}(0)=k!/1=k!$ and $c_k=\frac{k!}{k!}=1$ for all $k$, so
 \[
 p_n(x)=1+x+x^2+\cdots+x^n=\frac{1-x^{n+1}}{1-x}\quad(x\ne1).
 \]
-This is the partial sum of the geometric series with first term $1$ and ratio $x$ (Theorem~\ref{10.3-thm:geoseries}). The remainder is exact, with no unknown point:
-\[
-R_n(x)=\frac1{1-x}-\frac{1-x^{n+1}}{1-x}=\frac{x^{n+1}}{1-x}.
-\]
-%@ ex6a | [diff(1/(1-x),x,j).subs(x,0) for j in range(6)] == [factorial(j) for j in range(6)] and simplify(1/(1-x)-(1-x**5)/(1-x)-x**5/(1-x)) == 0 and Tay(1/(1-x),0,4) == 1+x+x**2+x**3+x**4 and simplify(diff(1/(1-x),x,4)-factorial(4)/(1-x)**5) == 0 | R_n(x)=\frac1{1-x}-\frac{1-x^{n+1}}{1-x}=\frac{x^{n+1}}{1-x}
+The last equality is the finite geometric sum (Theorem~\ref{10.1-thm:geosum}, with $n+1$ terms and ratio $x$); it is the partial sum of the geometric series with first term $1$ and ratio $x$ (Theorem~\ref{10.3-thm:geoseries}).
+%@ ex6a | [diff(1/(1-x),x,j).subs(x,0) for j in range(6)] == [factorial(j) for j in range(6)] and simplify(diff(1/(1-x),x,4)-factorial(4)/(1-x)**5) == 0 and Tay(1/(1-x),0,4) == 1+x+x**2+x**3+x**4 and simplify(Tay(1/(1-x),0,5)-(1-x**6)/(1-x)) == 0 | =\frac{1-x^{n+1}}{1-x}\quad(x\ne1).
+\medskip\emph{Step 3: the exact remainder.}
+\begin{align*}
+R_n(x)&=f(x)-p_n(x) &&\text{(definition)}\\
+&=\frac1{1-x}-\frac{1-x^{n+1}}{1-x} &&\text{(Step 2)}\\
+&=\frac{x^{n+1}}{1-x} &&\text{(subtract)}
+\end{align*}
+%@ ex6b | simplify(1/(1-x)-(1-x**5)/(1-x)-x**5/(1-x)) == 0 and simplify((1/(1-x)-Tay(1/(1-x),0,4))-x**5/(1-x)) == 0 and Q(1,1)-Q(1,2)**Q(1,4) < Q(1,2) and RND(Q(1,1)-Q(1,2)**Q(1,4),3) == Q(159,1000) | &=\frac{x^{n+1}}{1-x} &&\text{(subtract)}
+\emph{Check against the Lagrange form.} Theorem~\ref{thm:taylor} gives $R_n(x)=\frac{x^{n+1}}{(1-c)^{n+2}}$, which agrees with the exact formula when $(1-c)^{n+2}=1-x$, that is $c=1-(1-x)^{1/(n+2)}$. For $x=\frac12$ and $n=2$ this is $c=1-2^{-1/4}=0.159$, between $0$ and $\frac12$ as the theorem requires.
+
+\medskip\emph{Step 4: the table.}
 \begin{center}
 \begin{tabular}{@{}cccc@{}}\toprule
 $n$ & $p_n(\frac12)$ & $p_n(-1)$ & $p_n(2)$\\\midrule
@@ -324,10 +679,38 @@ $n$ & $p_n(\frac12)$ & $p_n(-1)$ & $p_n(2)$\\\midrule
 $f(x)$ & $2$ & $\frac12$ & $-1$\\\bottomrule
 \end{tabular}
 \end{center}
-%@ ex6b | [Tay(1/(1-x),0,n).subs(x,Q(1,2)) for n in range(6)] == [1,Q(3,2),Q(7,4),Q(15,8),Q(31,16),Q(63,32)] and [Tay(1/(1-x),0,n).subs(x,-1) for n in range(6)] == [1,0,1,0,1,0] and [Tay(1/(1-x),0,n).subs(x,2) for n in range(6)] == [1,3,7,15,31,63] and (1/(1-x)).subs(x,2) == -1 | $f(x)$ & $2$ & $\frac12$ & $-1$\\\bottomrule
-\emph{At $x=\frac12$:} $R_n(\frac12)=\frac{(1/2)^{n+1}}{1/2}=\left(\frac12\right)^n\to0$, so $p_n(\frac12)\to2=f(\frac12)$. \emph{At $x=-1$:} $R_n(-1)=\frac{(-1)^{n+1}}2$ has absolute value $\frac12$ for every $n$; the polynomials alternate between $1$ and $0$ and never approach $f(-1)=\frac12$. \emph{At $x=2$:} $p_n(2)=2^{n+1}-1$ grows without bound, while $f(2)=-1$. So $p_n(x)\to f(x)$ holds for $x=\frac12$ and fails for $x=-1$ and $x=2$. It is the geometric series fact (Theorem~\ref{10.3-thm:geoseries}): $x^{n+1}\to0$ exactly when $\abs x<1$, and then $R_n(x)\to0$.
-%@ ex6c | all((1/(1-x)-Tay(1/(1-x),0,n)).subs(x,Q(1,2)) == Q(1,2)**n for n in range(8)) and all(abs((1/(1-x)-Tay(1/(1-x),0,n)).subs(x,-1)) == Q(1,2) for n in range(8)) and all(Tay(1/(1-x),0,n).subs(x,2) == 2**(n+1)-1 for n in range(8)) and 2**(5+1)-1 == 63 | $p_n(2)=2^{n+1}-1$
+%@ ex6c | [Tay(1/(1-x),0,n).subs(x,Q(1,2)) for n in range(6)] == [1,Q(3,2),Q(7,4),Q(15,8),Q(31,16),Q(63,32)] and [Tay(1/(1-x),0,n).subs(x,-1) for n in range(6)] == [1,0,1,0,1,0] and [Tay(1/(1-x),0,n).subs(x,2) for n in range(6)] == [1,3,7,15,31,63] and (1/(1-x)).subs(x,2) == -1 | $f(x)$ & $2$ & $\frac12$ & $-1$\\\bottomrule
+\medskip\emph{Step 5: the three points.} \emph{At $x=\frac12$:} $R_n(\frac12)=\frac{(1/2)^{n+1}}{1/2}=\left(\frac12\right)^n$, positive (so $p_n(\frac12)$ is below $2$) and tending to $0$ (rate: it is halved at each step), so $p_n(\frac12)\to2=f(\frac12)$. \emph{At $x=-1$:} $R_n(-1)=\frac{(-1)^{n+1}}2$ has absolute value $\frac12$ for every $n$ and alternating sign; the polynomials alternate between $1$ and $0$ and never approach $f(-1)=\frac12$. \emph{At $x=2$:} $p_n(2)=2^{n+1}-1$ grows without bound, while $f(2)=-1$. So $p_n(x)\to f(x)$ holds for $x=\frac12$ and fails for $x=-1$ and $x=2$.
+%@ ex6d | all((1/(1-x)-Tay(1/(1-x),0,n)).subs(x,Q(1,2)) == Q(1,2)**n for n in range(8)) and all(abs((1/(1-x)-Tay(1/(1-x),0,n)).subs(x,-1)) == Q(1,2) for n in range(8)) and all(Tay(1/(1-x),0,n).subs(x,2) == 2**(n+1)-1 for n in range(8)) and 2**(5+1)-1 == 63 | So $p_n(x)\to f(x)$ holds for $x=\frac12$ and fails for $x=-1$ and $x=2$.
+\medskip\emph{Conclusion.} The values of $x$ for which $p_n(x)\to f(x)$ are exactly those with $\abs x<1$: the remainder $\frac{x^{n+1}}{1-x}$ tends to $0$ if and only if $x^{n+1}\to0$, which happens if and only if $\abs x<1$ (Theorem~\ref{10.2-thm:geom}). For $x=-1$ and $x=2$ the series $\sum x^k$ also diverges by the Divergence Test (Theorem~\ref{10.4-thm:divtest}), since its terms $(-1)^k$ and $2^k$ do not tend to $0$. Check: at $x=\frac12$ the sum of the geometric series is $\frac1{1-1/2}=2$ (Theorem~\ref{10.3-thm:geoseries}).
 \end{exmp}
+
+\begin{center}
+\begin{tikzpicture}[x=2.6cm,y=0.85cm]
+  \draw[->] (-1.85,0) -- (1.3,0) node[right] {$x$};
+  \draw[->] (0,-1.1) -- (0,6.3) node[above] {$y$};
+  \foreach \t in {-1,1} {\draw (\t,0.1) -- (\t,-0.1) node[below] {$\t$};}
+  \foreach \t in {1,2,3,4,5} {\draw (0.03,\t) -- (-0.03,\t) node[left] {$\t$};}
+  \draw[dashed] (1,-1.1) -- (1,5.7);
+  \node[above] at (1,5.7) {$x=1$};
+  \clip (-1.85,-1.1) rectangle (1.3,5.7);
+  \draw[very thick,domain=-1.8:0.8,samples=60,variable=\x] plot ({\x},{1/(1-\x)});
+  \draw[blue!70!black,thick,domain=-1.8:1.1,samples=40,variable=\x] plot ({\x},{1+\x+\x*\x});
+  \draw[green!40!black,thick,domain=-1.8:1.1,samples=80,variable=\x] plot ({\x},{1+\x*(1+\x*(1+\x*(1+\x*(1+\x*(1+\x)))))});
+  \fill (0.5,2) circle (1.7pt);
+%@ g-geo1 | 1/(1-Q(1,2)) == 2 | \fill (0.5,2) circle (1.7pt);
+  \fill (-1,0.5) circle (1.7pt);
+%@ g-geo2 | 1/(1-Integer(-1)) == Q(1,2) | \fill (-1,0.5) circle (1.7pt);
+  \node[anchor=south east] at (0.45,2.15) {$(\frac12,2)$};
+  \draw[gray] (-1.2,-0.55) -- (-1.04,0.4);
+  \node[anchor=north west] at (-1.8,-0.5) {$(-1,\frac12)$};
+  \node at (0.58,4.6) {$f$};
+  \node[blue!70!black] at (-1.7,1.55) {$p_2$};
+  \node[green!40!black] at (-1.15,4.3) {$p_6$};
+\end{tikzpicture}
+\end{center}
+
+The figure shows $f(x)=\frac1{1-x}$ (black) with $p_2$ (blue) and $p_6$ (green). To the right of the dashed line $x=1$ the function is undefined. For $\abs x<1$ the polynomials fit better as the order grows, but for $x<-1$ the higher polynomial $p_6$ is \emph{worse}: moving away from the center beyond $\abs x=1$ makes the polynomial grow while $f$ falls toward $0$. At $x=-1$ both $p_2$ and $p_6$ equal $1$, while $p_n(-1)$ alternates between $1$ and $0$ and $f(-1)=\frac12$ lies between.
 
 \begin{think}{Why does Taylor's Theorem not forbid this?}{nogood}
 In Example~\ref{ex:geom}, the polynomials $p_n(2)$ get worse as $n$ grows, although Taylor's Theorem seems to give $R_n(2)=\frac{f^{(n+1)}(c)}{(n+1)!}2^{n+1}$. Which hypothesis of the theorem fails at $x=2$? And at $x=-1$, where the hypotheses hold, why does the estimate not force $\abs{R_n(-1)}\to0$?
@@ -336,19 +719,31 @@ In Example~\ref{ex:geom}, the polynomials $p_n(2)$ get worse as $n$ grows, altho
 \begin{exmp}{When the remainder does go to zero: $e^x$}{expconv}
 Show that for every fixed $x$, $R_n(x)\to0$ as $n\to\infty$ for $f(x)=e^x$ centered at $0$.
 
-\textbf{Solution.} Fix $x$. All derivatives of $e^x$ equal $e^x$, and for $c$ between $0$ and $x$, $e^c\le e^{\abs x}$. So $M=e^{\abs x}$ is valid for every $n$, and Theorem~\ref{thm:estimate} gives
+\textbf{Solution.} \medskip\emph{Why this method.} The geometric example showed that $R_n(x)\to0$ can fail, so we need an argument that works for \emph{every} $x$. For $e^x$ the bound $M$ on $f^{(n+1)}=e^x$ does not depend on $n$, so the factorial $(n+1)!$ in the denominator of the Lagrange remainder wins, by the growth rate $\frac{b^m}{m!}\to0$ (the remainder form and the estimate).
+
+\medskip\emph{Step 1: the bound $M$ does not depend on $n$.} Fix $x$. For $c$ between $0$ and $x$ we have $c\le\lvert x\rvert$, and $e^c$ is increasing (its derivative is positive), so $e^c\le e^{\lvert x\rvert}$. Since $f^{(n+1)}(c)=e^c$ for every $n$, the number $M=e^{\lvert x\rvert}$ is valid for every $n$.
+
+\medskip\emph{Step 2: the estimate.} Theorem~\ref{thm:estimate} gives
 \[
-\abs{R_n(x)}\le e^{\abs x}\,\frac{\abs x^{\,n+1}}{(n+1)!}.
+0\le\abs{R_n(x)}\le e^{\abs x}\,\frac{\abs x^{\,n+1}}{(n+1)!}.
 \]
-Let $b=\abs x+1>1$. Then $\abs x^{\,n+1}<b^{n+1}$, and $\frac{b^m}{m!}\to0$ as $m\to\infty$ (Theorem~\ref{10.2-thm:growth}(c)); in particular this holds for $m=n+1$. By the Squeeze Theorem (Theorem~\ref{10.2-thm:squeeze}), $\abs{R_n(x)}\to0$, that is, $p_n(x)\to e^x$. For $x=3$ the bound is $e^3\frac{3^{11}}{11!}\approx0.089$ already for $n=10$, and indeed $p_{10}(3)=20.0797$ while $e^3=20.0855$, a difference of $0.0059$.
-%@ ex10 | abs(float(exp(3)*Integer(3)**11/factorial(11))-0.0891)<1e-4 and abs(float(sum(Q(3**j,factorial(j)) for j in range(11)))-20.0797)<1e-4 and abs(float(exp(3))-20.0855)<1e-4 and abs(float(exp(3)-sum(Q(3**j,factorial(j)) for j in range(11)))-0.0059)<1e-4 and 3**11 == 177147 | $p_{10}(3)=20.0797$
-So for \emph{every} real $x$ the values $p_n(x)$ approach $e^x$. In the language of series, $e^x=\sum_{k=0}^\infty\frac{x^k}{k!}$: a function equal to a ``polynomial of infinite degree''. That is the idea behind Taylor series, developed in the sections that follow. By contrast, Example~\ref{ex:geom} shows that such an equality can hold only for some $x$.
+\medskip\emph{Step 3: the right side tends to $0$.} Let $b=\abs x+1>1$. Then $\abs x^{\,n+1}<b^{n+1}$, so $\abs{R_n(x)}\le e^{\abs x}\,\frac{b^{n+1}}{(n+1)!}$. By Theorem~\ref{10.2-thm:growth}(c), $\frac{b^m}{m!}\to0$ as $m\to\infty$, and in particular along $m=n+1$. The factor $e^{\abs x}$ is a constant. By the Squeeze Theorem (Theorem~\ref{10.2-thm:squeeze}), $\abs{R_n(x)}\to0$, that is, $p_n(x)\to e^x$.
+
+\medskip\emph{Step 4: numbers for $x=3$, $n=10$.} Here $M=e^3$ and the bound is
+\begin{align*}
+\lvert R_{10}(3)\rvert&\le e^3\,\frac{3^{11}}{11!}=e^3\cdot\frac{177147}{39916800} &&\text{(estimate with }n=10\text{)}\\
+&\approx20.0855\cdot0.0044379=0.08914\le0.0892 &&\text{(round up)}
+\end{align*}
+%@ ex10a | 3**11 == 177147 and factorial(11) == 39916800 and RND(Q(177147,39916800),7) == Q(44379,10**7) and RND(E**3*Integer(3)**11/factorial(11),5) == Q(8914,10**5) and E**3*Integer(3)**11/factorial(11) < Q(892,10**4) and RND(E**3,4) == Q(200855,10**4) | &\approx20.0855\cdot0.0044379=0.08914\le0.0892 &&\text{(round up)}
+The actual values are $p_{10}(3)=20.0797$ and $e^3=20.0855$ (calculator), so the true error is $0.0059$. \emph{Sign:} $R_{10}(3)=\frac{e^c}{11!}3^{11}>0$, so $p_{10}(3)$ is below $e^3$, as found. \emph{Bound:} $0.0059<0.0892$. The bound is about $15$ times too large because $M=e^3$ is a crude choice: the true error corresponds to $e^c=1.32$, that is $c=0.28$.
+%@ ex10 | RND(sum(Q(3**j,factorial(j)) for j in range(11)),4) == Q(200797,10**4) and RND(E**3-sum(Q(3**j,factorial(j)) for j in range(11)),4) == Q(59,10**4) and E**3-sum(Q(3**j,factorial(j)) for j in range(11)) < Q(892,10**4) and RND((E**3-sum(Q(3**j,factorial(j)) for j in range(11)))/Q(177147,39916800),2) == Q(132,100) and RND(log((E**3-sum(Q(3**j,factorial(j)) for j in range(11)))/Q(177147,39916800)),2) == Q(28,100) | that is $c=0.28$.
+\medskip\emph{Conclusion.} For \emph{every} real $x$ the values $p_n(x)$ approach $e^x$. In the language of series, $e^x=\sum_{k=0}^\infty\frac{x^k}{k!}$: a function equal to a ``polynomial of infinite degree''. That is the idea behind Taylor series, developed in the sections that follow. By contrast, Example~\ref{ex:geom} shows that such an equality can hold only for some $x$.
 \end{exmp}
 
 % =====================================================================
 \subsection*{Example bank}
 
-\textbf{What's in this bank.} Fourteen further worked examples, grouped by problem type and ordered from easiest to hardest within each group.
+\textbf{What's in this bank.} Fourteen further worked examples, grouped by problem type and ordered from easiest to hardest within each group. Every solution follows the plan described under ``How to read the worked solutions'': why the method fits, every derivative, value and coefficient, the polynomial, the remainder with its bound, a conclusion and a check.
 \begin{enumerate}[nosep]
   \item \emph{Linear and quadratic approximation} (Examples~\ref{ex:b1}--\ref{ex:b2}): a square root at a perfect square; a tangent at $\frac\pi4$.
   \item \emph{Building Taylor polynomials} (Examples~\ref{ex:b3}--\ref{ex:b4}): a product with the exponential; the sine at $\frac\pi6$.
@@ -364,19 +759,73 @@ So for \emph{every} real $x$ the values $p_n(x)$ approach $e^x$. In the language
 \begin{exmp}{A square root at a perfect square}{b1}
 Find the linear and quadratic approximations to $f(x)=\sqrt x$ at $a=9$ and use them to estimate $\sqrt{9.4}$.
 
-\textbf{Solution.} $f(9)=3$; $f'(x)=\frac1{2\sqrt x}$ gives $f'(9)=\frac16$; $f''(x)=-\frac14x^{-3/2}$ gives $f''(9)=-\frac1{108}$, so $c_2=-\frac1{216}$. Hence $p_1(x)=3+\frac{x-9}6$ and $p_2(x)=3+\frac{x-9}6-\frac{(x-9)^2}{216}$. With $x-9=0.4$: $p_1(9.4)=3.066667$ and $p_2(9.4)=3.066667-\frac{0.16}{216}=3.065926$. The true value is $\sqrt{9.4}=3.065942$; the errors are $7.2\times10^{-4}$ and $1.6\times10^{-5}$.
-%@ bank-1 | [diff(sqrt(x),x,j).subs(x,9) for j in range(3)] == [3,Q(1,6),Q(-1,108)] and Tay(sqrt(x),9,2) == 3+(x-9)/6-(x-9)**2/216 and abs(float(Tay(sqrt(x),9,2).subs(x,Q(47,5)))-3.065926)<1e-6 and abs(float(sqrt(Q(47,5))-Tay(sqrt(x),9,1).subs(x,Q(47,5)))+7.2e-4)<1e-5 and abs(float(sqrt(Q(47,5))-Tay(sqrt(x),9,2).subs(x,Q(47,5)))-1.6e-5)<1e-6 and Q(1,108)/2 == Q(1,216) | $p_2(9.4)=3.066667-\frac{0.16}{216}=3.065926$
+\textbf{Solution.} \medskip\emph{Why this method.} $9=3^2$ is a perfect square close to $9.4$, so $f(9)=3$ and all derivatives at $9$ are rational. Orders $1$ and $2$ are what the question asks for; the errors have the Lagrange form with $f''$ and $f'''$.
+
+\medskip\emph{Step 1: the derivatives.}
+\begin{align*}
+f(x)&=x^{1/2} &&\text{(given)}\\
+f'(x)&=\tfrac12x^{-1/2} &&\text{(power rule)}\\
+f''(x)&=-\tfrac14x^{-3/2} &&\text{(power rule)}\\
+f'''(x)&=\tfrac38x^{-5/2} &&\text{(power rule; for the error)}
+\end{align*}
+\medskip\emph{Step 2: values and coefficients at $a=9$.} Since $9^{1/2}=3$, $9^{-1/2}=\frac13$, $9^{-3/2}=\frac1{27}$, $9^{-5/2}=\frac1{243}$:
+\begin{align*}
+f(9)&=3,\quad f'(9)=\tfrac12\cdot\tfrac13=\tfrac16 &&\text{(substitute)}\\
+f''(9)&=-\tfrac14\cdot\tfrac1{27}=-\tfrac1{108} &&\text{(}9^{-3/2}=\tfrac1{27}\text{)}\\
+f'''(9)&=\tfrac38\cdot\tfrac1{243}=\tfrac1{648} &&\text{(}9^{-5/2}=\tfrac1{243}\text{)}\\
+c_2&=-\tfrac1{108}\div2=-\tfrac1{216} &&\text{(divide by }2!\text{)}
+\end{align*}
+%@ bank-1a | [diff(sqrt(x),x,j).subs(x,9) for j in range(4)] == [3,Q(1,6),Q(-1,108),Q(1,648)] and Tay(sqrt(x),9,2) == 3+(x-9)/6-(x-9)**2/216 and Q(3,8)*Q(1,243) == Q(1,648) and Q(1,108)/2 == Q(1,216) | &=-\tfrac1{108}\div2=-\tfrac1{216}
+Hence $p_1(x)=3+\frac{x-9}6$ and $p_2(x)=3+\frac{x-9}6-\frac{(x-9)^2}{216}$. With $x-9=0.4$:
+\begin{align*}
+p_1(9.4)&=3+\tfrac{0.4}6=3.066667 &&\text{(linear term)}\\
+p_2(9.4)&=3.066667-\tfrac{0.16}{216}=3.065926 &&\text{(}\tfrac{0.16}{216}=0.000741\text{)}
+\end{align*}
+\medskip\emph{Step 3: the remainders.} $R_1(9.4)=\frac{f''(c)}{2}(0.4)^2$ and $R_2(9.4)=\frac{f'''(c)}{6}(0.4)^3$ with $c\in(9,9.4)$. \emph{Sign:} $f''<0$, so $R_1<0$ ($p_1$ too large); $f'''>0$, so $R_2>0$ ($p_2$ too small). \emph{Bounds on the derivatives:} both $\lvert f''\rvert=\frac14x^{-3/2}$ and $f'''=\frac38x^{-5/2}$ have negative exponents, so they decrease and their largest values on $[9,9.4]$ are at $9$: $M_2=\frac1{108}$, $M_3=\frac1{648}$. Then
+\begin{align*}
+\lvert R_1(9.4)\rvert&\le\frac{1/108}2(0.4)^2=\frac1{1350}\approx7.41\times10^{-4} &&\text{(round up)}\\
+\lvert R_2(9.4)\rvert&\le\frac{1/648}6(0.4)^3=\frac1{60750}\approx1.65\times10^{-5} &&\text{(round up)}
+\end{align*}
+%@ bank-1b | Tay(sqrt(x),9,1).subs(x,Q(47,5)) == Q(46,15) and Tay(sqrt(x),9,2).subs(x,Q(47,5)) == Q(4139,1350) and RND(Q(4139,1350),6) == Q(3065926,10**6) and Q(1,108)/2*Q(16,100) == Q(1,1350) and Q(1,1350) < Q(741,10**6) and Q(1,648)/6*Q(64,1000) == Q(1,60750) and Q(1,60750) < Q(165,10**7) and Q(1,108)/2*Q(4,10)**2 == Q(1,1350) | \approx1.65\times10^{-5} &&\text{(round up)}
+\medskip\emph{Conclusion and check.} With the signs, $p_2(9.4)<\sqrt{9.4}\le p_2(9.4)+\frac1{60750}$, so $3.065925<\sqrt{9.4}\le3.065943$ (ends rounded outward). The calculator value is $\sqrt{9.4}=3.065942$. The true errors are $R_1=-7.25\times10^{-4}$ (negative, size below $7.41\times10^{-4}$) and $R_2=1.60\times10^{-5}$ (positive, below $1.65\times10^{-5}$).
+%@ bank-1c | RND(sqrt(Q(47,5)),6) == Q(3065942,10**6) and RND(sqrt(Q(47,5))-Q(46,15),7) == -Q(7247,10**7) and Q(4139,1350)+Q(1,60750) < Q(3065943,10**6) and Q(4139,1350) > Q(3065925,10**6) and Q(4139,1350)+Q(1,60750) > sqrt(Q(47,5)) and RND(sqrt(Q(47,5))-Q(4139,1350),7) == Q(160,10**7) | below $1.65\times10^{-5}$).
 \end{exmp}
 
 \begin{exmp}{A tangent at $\frac\pi4$}{b2}
 Find the quadratic approximation to $f(x)=\tan x$ at $a=\frac\pi4$ and estimate $\tan0.8$.
 
-\textbf{Solution.} $f'(x)=\sec^2x$ and $f''(x)=2\sec^2x\tan x$. At $\frac\pi4$, $\tan=1$ and $\sec^2=2$, so $f=1$, $f'=2$, $f''=4$ and
+\textbf{Solution.} \medskip\emph{Why this method.} At $\frac\pi4$ the tangent is exactly $1$ and the secant squared is exactly $2$, so every derivative there is an integer; $0.8$ is close to $\frac\pi4=0.785398$.
+
+\medskip\emph{Step 1: the derivatives.}
+\begin{align*}
+f'(x)&=\sec^2x &&\text{(known derivative)}\\
+f''(x)&=2\sec x\cdot\sec x\tan x=2\sec^2x\tan x &&\text{(chain rule)}\\
+f'''(x)&=4\sec^2x\tan^2x+2\sec^4x &&\text{(product rule; for the error)}
+\end{align*}
+\medskip\emph{Step 2: values and coefficients at $\frac\pi4$.} Here $\tan\frac\pi4=1$ and $\sec^2\frac\pi4=1+\tan^2\frac\pi4=2$.
+\begin{align*}
+f\left(\tfrac\pi4\right)&=1 &&\text{(}\tan\tfrac\pi4=1\text{)}\\
+f'\left(\tfrac\pi4\right)&=2 &&\text{(}\sec^2\tfrac\pi4=2\text{)}\\
+f''\left(\tfrac\pi4\right)&=2\cdot2\cdot1=4,\quad c_2=\tfrac42=2 &&\text{(divide by }2!\text{)}\\
+f'''\left(\tfrac\pi4\right)&=4\cdot2\cdot1+2\cdot4=16 &&\text{(}\sec^4=4\text{)}
+\end{align*}
+%@ bank-2a | [simplify(diff(tan(x),x,j).subs(x,pi/4)) for j in range(4)] == [1,2,4,16] and simplify(diff(tan(x),x,3)-(4*sec(x)**2*tan(x)**2+2*sec(x)**4)) == 0 and Q(4,2) == 2 | f'''\left(\tfrac\pi4\right)&=4\cdot2\cdot1+2\cdot4=16
+Therefore
 \[
 p_2(x)=1+2\left(x-\tfrac\pi4\right)+2\left(x-\tfrac\pi4\right)^2 .
 \]
-Here $0.8-\frac\pi4=0.014602$ (a small number, since $\frac\pi4=0.785398$), so $p_2(0.8)=1+0.029204+0.000426=1.029630$, and the true value is $\tan0.8=1.029639$.
-%@ bank-2 | [simplify(diff(tan(x),x,j).subs(x,pi/4)) for j in range(3)] == [1,2,4] and simplify(Tay(tan(x),pi/4,2)-(1+2*(x-pi/4)+2*(x-pi/4)**2)) == 0 and abs(float(1+2*(Q(4,5)-pi/4)+2*(Q(4,5)-pi/4)**2)-1.029630)<1e-6 and abs(float(tan(Q(4,5)))-1.029639)<1e-6 and abs(float(Q(4,5)-pi/4)-0.014602)<1e-6 and Q(4,2) == 2 | $p_2(0.8)=1+0.029204+0.000426=1.029630$
+\medskip\emph{Step 3: evaluate at $0.8$.} Here $h=0.8-\frac\pi4=0.014602$, so $2h=0.029204$, $2h^2=0.000426$ and
+\[
+p_2(0.8)=1+0.029204+0.000426=1.029630 .
+\]
+%@ bank-2b | simplify(Tay(tan(x),pi/4,2)-(1+2*(x-pi/4)+2*(x-pi/4)**2)) == 0 and RND(Q(4,5)-pi/4,6) == Q(14602,10**6) and RND(2*(Q(4,5)-pi/4),6) == Q(29204,10**6) and RND(2*(Q(4,5)-pi/4)**2,6) == Q(426,10**6) and RND(1+2*(Q(4,5)-pi/4)+2*(Q(4,5)-pi/4)**2,6) == Q(1029630,10**6) | p_2(0.8)=1+0.029204+0.000426=1.029630 .
+\medskip\emph{Step 4: the remainder.} $R_2(0.8)=\frac{f'''(c)}{3!}h^3$ with $c\in(\frac\pi4,0.8)$. \emph{Sign:} $f'''=\sec^2c\,(4\tan^2c+2\sec^2c)>0$, so $R_2>0$ ($p_2$ too small). \emph{Bound:} on $(\frac\pi4,0.8)\subset(0,\frac\pi2)$ both $\tan$ and $\sec^2$ are positive and increasing, so $f'''$ is increasing and its largest value is at the right end: $M=f'''(0.8)=17.22\ldots\le17.3$ (with $\tan0.8=1.0296$ and $\sec^20.8=2.0601$). With $h^3=3.114\times10^{-6}$,
+\[
+\lvert R_2(0.8)\rvert\le\frac{17.3}{6}h^3=8.98\times10^{-6}\le9.0\times10^{-6}.
+\]
+%@ bank-2c | RND(diff(tan(x),x,3).subs(x,Q(4,5)),4) == Q(172248,10**4) and diff(tan(x),x,3).subs(x,Q(4,5)) < Q(173,10) and RND(Q(173,10)/6*(Q(4,5)-pi/4)**3,8) == Q(898,10**8) and Q(173,10)/6*(Q(4,5)-pi/4)**3 < Q(9,10**6) and RND((Q(4,5)-pi/4)**3,9) == Q(3113,10**9) | \lvert R_2(0.8)\rvert\le\frac{17.3}{6}h^3=8.98\times10^{-6}\le9.0\times10^{-6}.
+\medskip\emph{Conclusion and check.} $1.029630<\tan0.8\le1.029640$ (ends rounded outward). The calculator value $\tan0.8=1.029639$ lies inside, and the true error $8.5\times10^{-6}$ is positive and below $9.0\times10^{-6}$.
+%@ bank-2d | RND(tan(Q(4,5)),6) == Q(1029639,10**6) and RND(tan(Q(4,5))-(1+2*(Q(4,5)-pi/4)+2*(Q(4,5)-pi/4)**2),7) == Q(85,10**7) and tan(Q(4,5))-(1+2*(Q(4,5)-pi/4)+2*(Q(4,5)-pi/4)**2) < Q(9,10**6) and 1+2*(Q(4,5)-pi/4)+2*(Q(4,5)-pi/4)**2+Q(9,10**6) < Q(1029640,10**6) and RND(tan(Q(4,5))-(1+2*(Q(4,5)-pi/4)+2*(Q(4,5)-pi/4)**2),6) == Q(8,10**6) | is positive and below $9.0\times10^{-6}$.
 \end{exmp}
 
 \subsection*{Group 2: Building Taylor polynomials}
@@ -384,21 +833,53 @@ Here $0.8-\frac\pi4=0.014602$ (a small number, since $\frac\pi4=0.785398$), so $
 \begin{exmp}{A product with an exponential}{b3}
 Find the Taylor polynomial $p_4$ of $f(x)=xe^{2x}$ centered at $0$.
 
-\textbf{Solution.} By the product rule, $f'(x)=e^{2x}+2xe^{2x}$, $f''(x)=4e^{2x}+4xe^{2x}$, and in general $f^{(k)}(x)=(k\,2^{k-1}+2^kx)e^{2x}$, so $f^{(k)}(0)=k\,2^{k-1}$: the values are $1,4,12,32$ for $k=1,2,3,4$, and $f(0)=0$. Then $c_k=\frac{k\,2^{k-1}}{k!}=\frac{2^{k-1}}{(k-1)!}$, giving $c_1=1$, $c_2=2$, $c_3=2$, $c_4=\frac43$:
+\textbf{Solution.} \medskip\emph{Why this method.} The center $0$ keeps every exponential equal to $1$, and the derivatives of $xe^{2x}$ follow a pattern in $k$ that we can prove by induction, so all coefficients come from one formula.
+
+\medskip\emph{Step 1: the derivatives.} By the product rule, $f'(x)=e^{2x}+2xe^{2x}=(1+2x)e^{2x}$. We claim $f^{(k)}(x)=(k\,2^{k-1}+2^kx)e^{2x}$ for $k\ge1$. \emph{Base case:} $k=1$ gives $(1+2x)e^{2x}$. \emph{Inductive step:} if it holds for $k$, then
+\begin{align*}
+f^{(k+1)}(x)&=2^ke^{2x}+2\left(k\,2^{k-1}+2^kx\right)e^{2x} &&\text{(product rule, chain rule)}\\
+&=\left((k+1)2^k+2^{k+1}x\right)e^{2x} &&\text{(}2^k+k\,2^k=(k+1)2^k\text{)}
+\end{align*}
+which is the claim for $k+1$.
+
+\medskip\emph{Step 2: values and coefficients at $0$.} $f(0)=0$ and $f^{(k)}(0)=k\,2^{k-1}$ (since $e^0=1$ and the term with $x$ vanishes):
+\begin{align*}
+f^{(k)}(0)\ (k=1,2,3,4)&=1,\ 4,\ 12,\ 32 &&\text{(}k\,2^{k-1}\text{)}\\
+c_k&=\frac{k\,2^{k-1}}{k!}=\frac{2^{k-1}}{(k-1)!} &&\text{(cancel }k\text{)}\\
+c_1,c_2,c_3,c_4&=1,\ 2,\ \tfrac42=2,\ \tfrac86=\tfrac43 &&\text{(evaluate)}
+\end{align*}
+Hence
 \[
 p_4(x)=x+2x^2+2x^3+\tfrac43x^4 .
 \]
-%@ bank-3 | all(diff(x*exp(2*x),x,j).subs(x,0) == j*2**(j-1) for j in range(1,12)) and [diff(x*exp(2*x),x,j).subs(x,0) for j in range(5)] == [0,1,4,12,32] and Tay(x*exp(2*x),0,4) == x+2*x**2+2*x**3+Q(4,3)*x**4 and Q(32,24) == Q(4,3) | p_4(x)=x+2x^2+2x^3+\tfrac43x^4
+%@ bank-3a | all(diff(x*exp(2*x),x,j).subs(x,0) == j*2**(j-1) for j in range(1,12)) and [diff(x*exp(2*x),x,j).subs(x,0) for j in range(5)] == [0,1,4,12,32] and Tay(x*exp(2*x),0,4) == x+2*x**2+2*x**3+Q(4,3)*x**4 and Q(32,24) == Q(4,3) | p_4(x)=x+2x^2+2x^3+\tfrac43x^4
+\medskip\emph{Step 3: remainder and check at $x=0.1$.} $R_4(0.1)=\frac{f^{(5)}(c)}{5!}(0.1)^5$ with $f^{(5)}(c)=(80+32c)e^{2c}$ (Step 1, $k=5$). For $c\in(0,0.1)$ this is positive and increasing, so $R_4>0$ ($p_4$ too small) and $M=f^{(5)}(0.1)=83.2\,e^{0.2}=101.6\ldots\le101.7$. Then $\lvert R_4(0.1)\rvert\le\frac{101.7}{120}10^{-5}=8.475\times10^{-6}\le8.48\times10^{-6}$. Check: $p_4(0.1)=0.1+0.02+0.002+0.000133=0.122133$ and $f(0.1)=0.1\,e^{0.2}=0.122140$, so the true error is $6.9\times10^{-6}$, positive and below the bound.
+%@ bank-3b | RND(diff(x*exp(2*x),x,5).subs(x,Q(1,10)),4) == Q(1016207,10**4) and diff(x*exp(2*x),x,5).subs(x,Q(1,10)) < Q(1017,10) and RND(Q(1017,10)/120*Q(1,10)**5,9) == Q(8475,10**9) and Q(1017,10)/120*Q(1,10)**5 < Q(848,10**8) and RND(Tay(x*exp(2*x),0,4).subs(x,Q(1,10)),6) == Q(122133,10**6) and RND(Q(1,10)*exp(Q(1,5)),6) == Q(122140,10**6) and RND(Q(1,10)*exp(Q(1,5))-Tay(x*exp(2*x),0,4).subs(x,Q(1,10)),7) == Q(69,10**7) | so the true error is $6.9\times10^{-6}$, positive and below the bound.
 \end{exmp}
 
 \begin{exmp}{The sine centered at $\frac\pi6$}{b4}
 Find the Taylor polynomial $p_4$ of $f(x)=\sin x$ centered at $a=\frac\pi6$.
 
-\textbf{Solution.} The derivatives cycle through $\sin,\cos,-\sin,-\cos$, and at $\frac\pi6$ we have $\sin=\frac12$, $\cos=\frac{\sqrt3}2$. So $f^{(k)}(\frac\pi6)$ for $k=0,\dots,4$ is $\frac12,\ \frac{\sqrt3}2,\ -\frac12,\ -\frac{\sqrt3}2,\ \frac12$, and dividing by $k!$ gives the coefficients $\frac12,\frac{\sqrt3}2,-\frac14,-\frac{\sqrt3}{12},\frac1{48}$:
+\textbf{Solution.} \medskip\emph{Why this method.} The sine and cosine of $\frac\pi6$ are exactly $\frac12$ and $\frac{\sqrt3}2$, so a center other than $0$ still gives exact coefficients. The derivatives repeat with period $4$, so the remainder is bounded by $M=1$ for every order.
+
+\medskip\emph{Step 1: the derivatives.}
+\begin{align*}
+f(x)&=\sin x,\quad f'(x)=\cos x &&\text{(known derivatives)}\\
+f''(x)&=-\sin x,\quad f'''(x)=-\cos x &&\text{(derivative of cosine, of }-\sin x\text{)}\\
+f^{(4)}(x)&=\sin x &&\text{(derivative of }-\cos x\text{)}
+\end{align*}
+\medskip\emph{Step 2: values and coefficients at $a=\frac\pi6$.} With $\sin\frac\pi6=\frac12$ and $\cos\frac\pi6=\frac{\sqrt3}2$:
+\begin{align*}
+f^{(k)}\left(\tfrac\pi6\right)\ (k=0,\dots,4)&=\tfrac12,\ \tfrac{\sqrt3}2,\ -\tfrac12,\ -\tfrac{\sqrt3}2,\ \tfrac12 &&\text{(substitute)}\\
+c_k=\frac{f^{(k)}(\pi/6)}{k!}&=\tfrac12,\ \tfrac{\sqrt3}2,\ -\tfrac14,\ -\tfrac{\sqrt3}{12},\ \tfrac1{48} &&\text{(divide by }0!,1!,2,6,24\text{)}
+\end{align*}
+Hence
 \[
 p_4(x)=\frac12+\frac{\sqrt3}2\left(x-\tfrac\pi6\right)-\frac14\left(x-\tfrac\pi6\right)^2-\frac{\sqrt3}{12}\left(x-\tfrac\pi6\right)^3+\frac1{48}\left(x-\tfrac\pi6\right)^4 .
 \]
-%@ bank-4 | [simplify(diff(sin(x),x,j).subs(x,pi/6)) for j in range(5)] == [Q(1,2),sqrt(3)/2,-Q(1,2),-sqrt(3)/2,Q(1,2)] and simplify(Tay(sin(x),pi/6,4)-(Q(1,2)+sqrt(3)/2*(x-pi/6)-Q(1,4)*(x-pi/6)**2-sqrt(3)/12*(x-pi/6)**3+Q(1,48)*(x-pi/6)**4)) == 0 and Q(1,2)/24 == Q(1,48) | +\frac1{48}\left(x-\tfrac\pi6\right)^4
+%@ bank-4a | [simplify(diff(sin(x),x,j).subs(x,pi/6)) for j in range(5)] == [Q(1,2),sqrt(3)/2,-Q(1,2),-sqrt(3)/2,Q(1,2)] and simplify(Tay(sin(x),pi/6,4)-(Q(1,2)+sqrt(3)/2*(x-pi/6)-Q(1,4)*(x-pi/6)**2-sqrt(3)/12*(x-pi/6)**3+Q(1,48)*(x-pi/6)**4)) == 0 and Q(1,2)/24 == Q(1,48) | +\frac1{48}\left(x-\tfrac\pi6\right)^4
+\medskip\emph{Step 3: remainder and check at $x=0.5$.} $R_4(x)=\frac{\cos c}{5!}(x-\frac\pi6)^5$ and $\lvert\cos c\rvert\le1$, so $\lvert R_4(x)\rvert\le\frac{\lvert x-\pi/6\rvert^5}{120}$. At $x=0.5$: $h=0.5-\frac\pi6=-0.0235988$, and $\lvert R_4(0.5)\rvert\le\frac{(0.0235988)^5}{120}=6.10\times10^{-11}$ (rounded up). \emph{Sign:} $\cos c>0$ and $h^5<0$, so $R_4(0.5)<0$. Check: $p_4(0.5)=0.479425538657$ and $\sin0.5=0.479425538604$, so the true error is $-5.29\times10^{-11}$: negative and inside the bound. (The error is tiny because $h$ is tiny: the fifth power of $0.0236$.)
+%@ bank-4b | RND(Q(1,2)-pi/6,7) == -Q(235988,10**7) and RND(abs(Q(1,2)-pi/6)**5/120,12) == Q(61,10**12) and abs(Q(1,2)-pi/6)**5/120 < Q(61,10**12) and RND(Tay(sin(x),pi/6,4).subs(x,Q(1,2)),12) == Q(479425538657,10**12) and RND(sin(Q(1,2)),12) == Q(479425538604,10**12) and RND(sin(Q(1,2))-Tay(sin(x),pi/6,4).subs(x,Q(1,2)),13) == -Q(529,10**13) | negative and inside the bound. (The error is tiny because $h$ is tiny: the fifth power of $0.0236$.)
 \end{exmp}
 
 \subsection*{Group 3: Approximating numbers}
@@ -406,20 +887,56 @@ p_4(x)=\frac12+\frac{\sqrt3}2\left(x-\tfrac\pi6\right)-\frac14\left(x-\tfrac\pi6
 \begin{exmp}{A logarithm}{b5}
 Use the Taylor polynomial $p_3$ of $\ln(1+x)$ centered at $0$ to approximate $\ln1.2$.
 
-\textbf{Solution.} $f'(x)=\frac1{1+x}$, $f''(x)=-\frac1{(1+x)^2}$, $f'''(x)=\frac2{(1+x)^3}$, so $f(0)=0$, $f'(0)=1$, $f''(0)=-1$, $f'''(0)=2$ and $p_3(x)=x-\frac{x^2}2+\frac{x^3}3$. Since $\ln1.2=\ln(1+0.2)$ we put $x=0.2$: $p_3(0.2)=0.2-0.02+0.002667=0.182667$. The true value is $0.182322$, so the error is $3.5\times10^{-4}$.
-%@ bank-5 | [diff(log(1+x),x,j).subs(x,0) for j in range(4)] == [0,1,-1,2] and Tay(log(1+x),0,3) == x-x**2/2+x**3/3 and Tay(log(1+x),0,3).subs(x,Q(1,5)) == Q(137,750) and abs(float(log(Q(6,5))-Q(137,750))+3.45e-4)<1e-6 and abs(float(Q(137,750))-0.182667)<1e-6 and Q(1,5)-Q(1,50)+Q(1,375) == Q(137,750) | $p_3(0.2)=0.2-0.02+0.002667=0.182667$
+\textbf{Solution.} \medskip\emph{Why this method.} We cannot evaluate $\ln1.2$ by arithmetic, but $\ln1.2=\ln(1+0.2)$ is the function $\ln(1+x)$ at $x=0.2$, and the center $0$ gives $\ln1=0$ exactly; $0.2$ is small. Degree $3$ is a modest choice whose error we can bound with $f^{(4)}$.
+
+\medskip\emph{Step 1: the derivatives.}
+\begin{align*}
+f(x)&=\ln(1+x) &&\text{(given)}\\
+f'(x)&=\frac1{1+x} &&\text{(chain rule)}\\
+f''(x)&=-\frac1{(1+x)^2} &&\text{(power rule)}\\
+f'''(x)&=\frac2{(1+x)^3},\quad f^{(4)}(x)=-\frac6{(1+x)^4} &&\text{(power rule)}
+\end{align*}
+\medskip\emph{Step 2: values and coefficients at $0$.} $f(0)=\ln1=0$, $f'(0)=1$, $f''(0)=-1$, $f'''(0)=2$, so $c_0=0$, $c_1=1$, $c_2=-\frac12$, $c_3=\frac26=\frac13$ and
+\[
+p_3(x)=x-\frac{x^2}2+\frac{x^3}3 .
+\]
+%@ bank-5a | [diff(log(1+x),x,j).subs(x,0) for j in range(4)] == [0,1,-1,2] and Tay(log(1+x),0,3) == x-x**2/2+x**3/3 and Q(2,6) == Q(1,3) | p_3(x)=x-\frac{x^2}2+\frac{x^3}3 .
+\medskip\emph{Step 3: evaluate at $x=0.2$.} $p_3(0.2)=0.2-\frac{0.04}2+\frac{0.008}3=0.2-0.02+0.002667=0.182667$.
+%@ bank-5b | Tay(log(1+x),0,3).subs(x,Q(1,5)) == Q(137,750) and RND(Q(137,750),6) == Q(182667,10**6) and Q(1,5)-Q(1,50)+Q(1,375) == Q(137,750) | $p_3(0.2)=0.2-\frac{0.04}2+\frac{0.008}3=0.2-0.02+0.002667=0.182667$.
+\medskip\emph{Step 4: the remainder.} $R_3(0.2)=\frac{f^{(4)}(c)}{4!}(0.2)^4=-\frac{1}{4(1+c)^4}(0.0016)$ with $c\in(0,0.2)$. \emph{Sign:} negative, so $p_3(0.2)$ is too large. \emph{Bound:} $\lvert f^{(4)}(c)\rvert=\frac6{(1+c)^4}$ is decreasing, so $M=f^{(4)}(0)$ in size, $M=6$, and $\lvert R_3(0.2)\rvert\le\frac{6\cdot0.0016}{24}=0.0004$. \emph{Rate/range:} since $(1+c)^{-4}$ lies between $1.2^{-4}=0.482$ and $1$, $R_3(0.2)$ lies between $-4.0\times10^{-4}$ and $-1.9\times10^{-4}$ (the lower magnitude rounded down).
+%@ bank-5c | Q(6,1)*Q(16,10000)/24 == Q(1,2500) and RND(Q(6,5)**-4,3) == Q(482,1000) and RND(Q(1,4)*Q(16,10000)/Q(6,5)**4,6) == Q(193,10**6) and Q(1,4)*Q(16,10000) == Q(1,2500) | and $-1.9\times10^{-4}$ (the lower magnitude rounded down).
+\medskip\emph{Conclusion and check.} $0.182267\le\ln1.2<0.182667$ (ends rounded outward). The calculator value is $\ln1.2=0.182322$, so the true error is $-3.45\times10^{-4}$: negative and inside the range $(-4.0\times10^{-4},-1.9\times10^{-4})$.
+%@ bank-5d | Q(137,750)-Q(1,2500) > Q(182266,10**6) and RND(log(Q(6,5)),6) == Q(182322,10**6) and RND(log(Q(6,5))-Q(137,750),6) == -Q(345,10**6) and log(Q(6,5)) > Q(137,750)-Q(1,2500) and log(Q(6,5)) < Q(137,750) and RND(log(Q(6,5))-Q(137,750),6) == -Q(345,10**6) | negative and inside the range $(-4.0\times10^{-4},-1.9\times10^{-4})$.
 \end{exmp}
 
 \begin{exmp}{A fifth root with a well-chosen center}{b6}
 Approximate $\sqrt[5]{30}$ using the Taylor polynomial $p_2$ of $f(x)=x^{1/5}$ at a suitable center.
 
-\textbf{Solution.} $32=2^5$ is the nearest perfect fifth power, so take $a=32$. Then $f(32)=2$, $f'(x)=\frac15x^{-4/5}$ gives $f'(32)=\frac1{5\cdot16}=\frac1{80}$, and $f''(x)=-\frac4{25}x^{-9/5}$ gives $f''(32)=-\frac4{25\cdot512}=-\frac1{3200}$. So $c_2=-\frac1{6400}$ and
+\textbf{Solution.} \medskip\emph{Why this method.} The center must be a number whose fifth root is exact and which is close to $30$: $32=2^5$ (the center). Then every power $32^{-j/5}$ is a power of $2$. Degree $2$ gives a usable error because $\lvert30-32\rvert=2$ is small (the degree).
+
+\medskip\emph{Step 1: the derivatives.}
+\begin{align*}
+f'(x)&=\tfrac15x^{-4/5} &&\text{(power rule)}\\
+f''(x)&=-\tfrac4{25}x^{-9/5} &&\text{(power rule)}\\
+f'''(x)&=\tfrac{36}{125}x^{-14/5} &&\text{(power rule; for the error)}
+\end{align*}
+\medskip\emph{Step 2: values and coefficients at $a=32$.} With $32^{1/5}=2$, $32^{-4/5}=2^{-4}=\frac1{16}$ and $32^{-9/5}=2^{-9}=\frac1{512}$:
+\begin{align*}
+f(32)&=2 &&\text{(}32^{1/5}=2\text{)}\\
+f'(32)&=\tfrac15\cdot\tfrac1{16}=\tfrac1{80} &&\text{(}32^{-4/5}=\tfrac1{16}\text{)}\\
+f''(32)&=-\tfrac4{25}\cdot\tfrac1{512}=-\tfrac1{3200} &&\text{(}32^{-9/5}=\tfrac1{512}\text{)}\\
+c_2&=-\tfrac1{3200}\div2=-\tfrac1{6400} &&\text{(divide by }2!\text{)}
+\end{align*}
+%@ bank-6a | [diff(x**Q(1,5),x,j).subs(x,32) for j in range(3)] == [2,Q(1,80),Q(-1,3200)] and Q(4,25)*Q(1,512) == Q(1,3200) and Q(1,3200)/2 == Q(1,6400) | &=-\tfrac1{3200}\div2=-\tfrac1{6400}
+So
 \[
 p_2(x)=2+\frac{x-32}{80}-\frac{(x-32)^2}{6400},\qquad p_2(30)=2-\frac2{80}-\frac4{6400}=1.974375 .
 \]
-%@ bank-6 | [diff(x**Q(1,5),x,j).subs(x,32) for j in range(3)] == [2,Q(1,80),Q(-1,3200)] and Tay(x**Q(1,5),32,2) == 2+(x-32)/80-(x-32)**2/6400 and Tay(x**Q(1,5),32,2).subs(x,30) == Q(3159,1600) and abs(float(Q(3159,1600))-1.974375)<1e-9 and 2-Q(2,80)-Q(4,6400) == Q(3159,1600) | p_2(30)=2-\frac2{80}-\frac4{6400}=1.974375
-The true value is $\sqrt[5]{30}=1.974350$, so the error is $2.5\times10^{-5}$. (Centering at $a=1$ instead would give no useful estimate here: $30$ is far from $1$.)
-%@ bank-6b | abs(float(30**Q(1,5))-1.974350)<1e-6 and abs(float(Q(3159,1600)-30**Q(1,5))-2.5e-5)<1e-6 and Q(3159,1600) == Q(1974375,1000000) | $\sqrt[5]{30}=1.974350$
+%@ bank-6b | Tay(x**Q(1,5),32,2) == 2+(x-32)/80-(x-32)**2/6400 and Tay(x**Q(1,5),32,2).subs(x,30) == Q(3159,1600) and RND(Q(3159,1600),6) == Q(1974375,10**6) and 2-Q(2,80)-Q(4,6400) == Q(3159,1600) | p_2(30)=2-\frac2{80}-\frac4{6400}=1.974375 .
+\medskip\emph{Step 3: the remainder.} $R_2(30)=\frac{f'''(c)}{3!}(30-32)^3=-\frac{8}{6}f'''(c)$ with $c\in(30,32)$. \emph{Sign:} $f'''>0$ and $(30-32)^3<0$, so $R_2<0$: $p_2(30)$ is too large. \emph{Bound:} $f'''=\frac{36}{125}x^{-14/5}$ is decreasing, so its largest value on $[30,32]$ is at $30$: $M=\frac{36}{125}\cdot30^{-14/5}=2.106\times10^{-5}$. Then $\lvert R_2(30)\rvert\le\frac86M=2.808\times10^{-5}\le2.81\times10^{-5}$.
+%@ bank-6c | RND(Q(36,125)*Integer(30)**Q(-14,5),8) == Q(2106,10**8) and Q(36,125)*Integer(30)**Q(-14,5) < Q(211,10**7) and RND(Q(36,125)*Integer(30)**Q(-14,5)*Q(8,6),8) == Q(2808,10**8) and Q(36,125)*Integer(30)**Q(-14,5)*Q(8,6) < Q(281,10**7) and Q(8,6) == Q(4,3) | \le\frac86M=2.808\times10^{-5}\le2.81\times10^{-5}$.
+\medskip\emph{Conclusion and check.} $1.974346\le\sqrt[5]{30}<1.974375$ (ends rounded outward). The calculator value is $\sqrt[5]{30}=1.974350$, and the true error is $-2.45\times10^{-5}$ (negative, below $2.81\times10^{-5}$ in size). A bad center shows why the choice matters: at $a=1$ we have $f(1)=1$, $f'(1)=\frac15$, $f''(1)=-\frac4{25}$, so $p_2(30)=1+\frac{29}5-\frac2{25}\cdot29^2=-60.48$, which is far from $1.97$ because $30$ is far from $1$.
+%@ bank-6d | Q(3159,1600)-Q(281,10**7) > Q(1974346,10**6) and Q(3159,1600)-Q(281,10**7) < Q(1974347,10**6) and RND(30**Q(1,5),6) == Q(1974350,10**6) and RND(30**Q(1,5)-Q(3159,1600),7) == -Q(245,10**7) and Tay(x**Q(1,5),1,2).subs(x,30) == Q(-1512,25) and 1+Q(29,5)-Q(2,25)*29**2 == Q(-1512,25) | which is far from $1.97$ because $30$ is far from $1$.
 \end{exmp}
 
 \subsection*{Group 4: The remainder for general $n$}
@@ -427,23 +944,46 @@ The true value is $\sqrt[5]{30}=1.974350$, so the error is $2.5\times10^{-5}$. (
 \begin{exmp}{The remainder of $e^{-2x}$}{b7}
 Find $R_n(x)$ for $f(x)=e^{-2x}$ centered at $0$ and bound $\abs{R_3(0.1)}$.
 
-\textbf{Solution.} $f^{(k)}(x)=(-2)^ke^{-2x}$, so $f^{(n+1)}(c)=(-2)^{n+1}e^{-2c}$ and
+\textbf{Solution.} \medskip\emph{Why this method.} The derivatives of $e^{-2x}$ follow a pattern in $n$ (each brings a factor $-2$), so the remainder can be written for every $n$, and $e^{-2c}$ is easy to bound because it is decreasing.
+
+\medskip\emph{Step 1: the derivatives, by induction.} We claim $f^{(k)}(x)=(-2)^ke^{-2x}$. \emph{Base case:} $k=0$ is $f$. \emph{Inductive step:} $\frac d{dx}\left[(-2)^ke^{-2x}\right]=(-2)^k\cdot(-2)e^{-2x}=(-2)^{k+1}e^{-2x}$ (chain rule), which is the claim for $k+1$.
+
+\medskip\emph{Step 2: the remainder for general $n$.} Since $f^{(n+1)}(c)=(-2)^{n+1}e^{-2c}$, Theorem~\ref{thm:taylor} gives
 \[
 R_n(x)=\frac{(-2)^{n+1}e^{-2c}}{(n+1)!}\,x^{n+1}\quad\text{for some }c\text{ between }0\text{ and }x.
 \]
-For $n=3$, $x=0.1$: $c\in(0,0.1)$ gives $e^{-2c}<1$, so $\abs{R_3(0.1)}<\frac{2^4(0.1)^4}{4!}=\frac{16\cdot10^{-4}}{24}=6.7\times10^{-5}$. Indeed $p_3(0.1)=1-0.2+0.02-0.001333=0.818667$ and $e^{-0.2}=0.818731$, an error of $6.4\times10^{-5}$.
-%@ bank-7 | all(simplify(diff(exp(-2*x),x,j)-(-2)**j*exp(-2*x)) == 0 for j in range(1,8)) and Q(16,10000)/24 == Q(1,15000) and abs(float(Q(1,15000))-6.7e-5)<1e-6 and abs(float(exp(Q(-1,5))-Tay(exp(-2*x),0,3).subs(x,Q(1,10)))-6.4e-5)<1e-6 and Tay(exp(-2*x),0,3).subs(x,Q(1,10)) == Q(307,375) | $p_3(0.1)=1-0.2+0.02-0.001333=0.818667$
+\medskip\emph{Step 3: the polynomial.} $f^{(k)}(0)=(-2)^k$ (as $e^0=1$), so $c_k=\frac{(-2)^k}{k!}$: $c_0=1$, $c_1=-2$, $c_2=\frac42=2$, $c_3=\frac{-8}{6}=-\frac43$, and $p_3(x)=1-2x+2x^2-\frac43x^3$. At $x=0.1$: $p_3(0.1)=1-0.2+0.02-0.001333=0.818667$.
+%@ bank-7a | all(simplify(diff(exp(-2*x),x,j)-(-2)**j*exp(-2*x)) == 0 for j in range(1,8)) and Tay(exp(-2*x),0,3) == 1-2*x+2*x**2-Q(4,3)*x**3 and RND(Tay(exp(-2*x),0,3).subs(x,Q(1,10)),6) == Q(818667,10**6) and Tay(exp(-2*x),0,3).subs(x,Q(1,10)) == Q(307,375) | $p_3(0.1)=1-0.2+0.02-0.001333=0.818667$.
+\medskip\emph{Step 4: the bound for $n=3$, $x=0.1$.} Here $f^{(4)}(c)=16e^{-2c}$ with $c\in(0,0.1)$. \emph{Sign:} positive, so $R_3(0.1)>0$ and $p_3(0.1)$ is too small. \emph{Bound:} $e^{-2c}$ is decreasing, so $e^{-2c}<e^0=1$ and $M=16$. Then
+\[
+\lvert R_3(0.1)\rvert\le\frac{16\cdot(0.1)^4}{4!}=\frac{16\cdot10^{-4}}{24}=6.667\times10^{-5}\le6.67\times10^{-5}.
+\]
+%@ bank-7b | Q(16,1)*Q(1,10)**4/24 == Q(1,15000) and RND(Q(1,15000),8) == Q(6667,10**8) and Q(1,15000) < Q(667,10**7) and 16*Q(1,10**4) == Q(16,10**4) | \frac{16\cdot10^{-4}}{24}=6.667\times10^{-5}\le6.67\times10^{-5}.
+\medskip\emph{Conclusion and check.} $0.818667<e^{-0.2}\le0.818667+0.0000667=0.818734$ (ends rounded outward). The calculator gives $e^{-0.2}=0.818731$, so the true error is $6.41\times10^{-5}$: positive and below the bound. \emph{Range:} since $e^{-2c}$ lies between $e^{-0.2}=0.8187$ and $1$, $R_3(0.1)$ lies between $5.4\times10^{-5}$ and $6.67\times10^{-5}$, and $6.41\times10^{-5}$ is in that range.
+%@ bank-7c | RND(exp(Q(-1,5)),6) == Q(818731,10**6) and RND(exp(Q(-1,5))-Tay(exp(-2*x),0,3).subs(x,Q(1,10)),7) == Q(641,10**7) and RND(exp(Q(-1,5))*Q(1,15000),7) == Q(546,10**7) and Q(307,375)+Q(667,10**7) < Q(818734,10**6) and RND(Q(307,375)+Q(1,15000),6) == Q(818733,10**6) | and $6.41\times10^{-5}$ is in that range.
 \end{exmp}
 
 \begin{exmp}{The remainder of $\ln x$ at $1$}{b8}
 Find $R_n(x)$ for $f(x)=\ln x$ centered at $1$, and bound $\abs{R_2(1.3)}$.
 
-\textbf{Solution.} $f'(x)=x^{-1}$, $f''(x)=-x^{-2}$, $f'''(x)=2x^{-3}$, and in general $f^{(k)}(x)=(-1)^{k-1}(k-1)!\,x^{-k}$. So $f^{(n+1)}(c)=(-1)^nn!\,c^{-(n+1)}$ and
+\textbf{Solution.} \medskip\emph{Why this method.} The center must be a point where $\ln$ is known exactly: $\ln1=0$. The derivatives of $\ln x$ follow a pattern, so $R_n$ is found for every $n$, and $\frac1{c^{n+1}}$ is bounded on $[1,1.3]$ by its value at the left end.
+
+\medskip\emph{Step 1: the derivatives, by induction.} We claim $f^{(k)}(x)=(-1)^{k-1}(k-1)!\,x^{-k}$ for $k\ge1$. \emph{Base case:} $f'(x)=x^{-1}$. \emph{Inductive step:} $\frac d{dx}\left[(-1)^{k-1}(k-1)!\,x^{-k}\right]=(-1)^{k-1}(k-1)!\,(-k)x^{-k-1}=(-1)^kk!\,x^{-(k+1)}$ (power rule), the claim for $k+1$. So $f'=x^{-1}$, $f''=-x^{-2}$, $f'''=2x^{-3}$.
+
+\medskip\emph{Step 2: the remainder for general $n$.} $f^{(n+1)}(c)=(-1)^nn!\,c^{-(n+1)}$, so
 \[
 R_n(x)=\frac{(-1)^nn!}{(n+1)!\,c^{n+1}}(x-1)^{n+1}=\frac{(-1)^n(x-1)^{n+1}}{(n+1)\,c^{n+1}},\quad c\text{ between }1\text{ and }x.
 \]
-For $n=2$ and $x=1.3$: $c\ge1$ gives $c^{-3}\le1$, so $\abs{R_2(1.3)}\le\frac{0.3^3}3=0.009$. Here $p_2(1.3)=0.3-\frac{0.09}2=0.255$ and $\ln1.3=0.262364$, an error of $7.4\times10^{-3}$, within the bound.
-%@ bank-8 | simplify(diff(log(x),x,3)-2/x**3) == 0 and all(simplify(diff(log(x),x,j)-(-1)**(j-1)*factorial(j-1)/x**j) == 0 for j in range(1,8)) and Q(3,10)**3/3 == Q(9,1000) and Tay(log(x),1,2).subs(x,Q(13,10)) == Q(51,200) and abs(float(log(Q(13,10))-Q(51,200))-7.364e-3)<1e-6 and abs(float(log(Q(13,10)))-0.262364)<1e-6 and Q(3,10)-Q(9,100)/2 == Q(51,200) | $\ln1.3=0.262364$
+\medskip\emph{Step 3: the polynomial for $n=2$.} $f(1)=\ln1=0$, $f'(1)=1$, $f''(1)=-1$, so $c_0=0$, $c_1=1$, $c_2=-\frac12$ and $p_2(x)=(x-1)-\frac{(x-1)^2}2$. At $x=1.3$: $p_2(1.3)=0.3-\frac{0.09}2=0.3-0.045=0.255$.
+%@ bank-8a | simplify(diff(log(x),x,3)-2/x**3) == 0 and all(simplify(diff(log(x),x,j)-(-1)**(j-1)*factorial(j-1)/x**j) == 0 for j in range(1,8)) and [diff(log(x),x,j).subs(x,1) for j in range(4)] == [0,1,-1,2] and Tay(log(x),1,2).subs(x,Q(13,10)) == Q(51,200) and Q(3,10)-Q(9,100)/2 == Q(51,200) | $p_2(1.3)=0.3-\frac{0.09}2=0.3-0.045=0.255$.
+\medskip\emph{Step 4: the bound.} For $n=2$, $x=1.3$, $R_2(1.3)=\frac{(1.3-1)^3}{3c^3}=\frac{0.009}{c^3}$ with $c\in(1,1.3)$. \emph{Sign:} positive, so $p_2(1.3)$ is too small. \emph{Bound:} $\lvert f'''(c)\rvert=2c^{-3}$ is decreasing, so $M=f'''(1)=2$ and
+\[
+\lvert R_2(1.3)\rvert\le\frac{2\cdot0.3^3}{3!}=\frac{0.054}6=0.009 .
+\]
+\emph{Range:} $c^{-3}$ lies between $1.3^{-3}=0.455$ and $1$, so $R_2(1.3)$ lies between $0.0040$ and $0.009$.
+%@ bank-8b | Q(2,1)*Q(3,10)**3/6 == Q(9,1000) and RND(Q(10,13)**3,3) == Q(455,1000) and RND(Q(9,1000)*Q(10,13)**3,4) == Q(41,10**4) and Q(3,10)**3/3 == Q(9,1000) | so $R_2(1.3)$ lies between $0.0040$ and $0.009$.
+\medskip\emph{Conclusion and check.} $0.255<\ln1.3\le0.264$. The calculator value is $\ln1.3=0.262364$, so the true error is $7.36\times10^{-3}$: positive, below $0.009$, and inside the range $(0.0040,0.009)$.
+%@ bank-8c | RND(log(Q(13,10)),6) == Q(262364,10**6) and RND(log(Q(13,10))-Q(51,200),5) == Q(736,10**5) and log(Q(13,10)) > Q(51,200) and log(Q(13,10)) < Q(51,200)+Q(9,1000) and Q(51,200)+Q(9,1000) == Q(264,1000) | inside the range $(0.0040,0.009)$.
 \end{exmp}
 
 \subsection*{Group 5: Error bounds}
@@ -451,24 +991,37 @@ For $n=2$ and $x=1.3$: $c\ge1$ gives $c^{-3}\le1$, so $\abs{R_2(1.3)}\le\frac{0.
 \begin{exmp}{A negative argument}{b9}
 Bound the error in approximating $e^{-0.4}$ by the Taylor polynomial $p_3$ of $e^x$ centered at $0$.
 
-\textbf{Solution.} Here $x=-0.4$, so $c$ lies between $-0.4$ and $0$ and $f^{(4)}(c)=e^c\le e^0=1$ (the exponential is increasing, so its largest value on the interval is at the right end). Take $M=1$:
+\textbf{Solution.} \medskip\emph{Why this method.} The argument is negative, so $c$ lies to the \emph{left} of $0$, and the bound $M$ for $e^c$ is its value at the \emph{right} end $c=0$, because $e^c$ is increasing. This is the point that is easy to get backwards.
+
+\medskip\emph{Step 1: the polynomial.} From Example~\ref{ex:expoly}, $p_3(x)=1+x+\frac{x^2}2+\frac{x^3}6$. At $x=-0.4$:
+\begin{align*}
+p_3(-0.4)&=1-0.4+\tfrac{0.16}2-\tfrac{0.064}6 &&\text{(substitute)}\\
+&=1-0.4+0.08-0.010667=0.669333 &&\text{(evaluate)}
+\end{align*}
+%@ bank-9a | Tay(exp(x),0,3).subs(x,Q(-2,5)) == Q(251,375) and RND(Q(251,375),6) == Q(669333,10**6) and RND(Q(4,375),6) == Q(10667,10**6) and Q(1,1)-Q(2,5)+Q(2,25)-Q(4,375) == Q(251,375) | &=1-0.4+0.08-0.010667=0.669333 &&\text{(evaluate)}
+\medskip\emph{Step 2: the remainder.} $R_3(-0.4)=\frac{e^c}{4!}(-0.4)^4$ with $c\in(-0.4,0)$. \emph{Sign:} $e^c>0$, so $R_3>0$ ($p_3$ too small). \emph{Bound:} $f^{(4)}(c)=e^c$ is increasing, so its largest value on $[-0.4,0]$ is $e^0=1$: $M=1$. Then
 \[
-\abs{R_3(-0.4)}\le\frac{1\cdot0.4^4}{4!}=\frac{0.0256}{24}=\frac2{1875}\approx1.07\times10^{-3}.
+\lvert R_3(-0.4)\rvert\le\frac{1\cdot0.4^4}{4!}=\frac{0.0256}{24}=\frac2{1875}\approx1.0667\times10^{-3}\le1.07\times10^{-3}.
 \]
-%@ bank-9a | abs(float(Q(2,1875))-1.0667e-3)<1e-6 and Q(2,5)**4/factorial(4) == Q(2,1875) | =\frac2{1875}\approx1.07\times10^{-3}
-Now $p_3(-0.4)=1-0.4+0.08-\frac{0.064}6=0.669333$ and $e^{-0.4}=0.670320$, so the true error is $9.9\times10^{-4}$, just inside the bound.
-%@ bank-9b | Tay(exp(x),0,3).subs(x,Q(-2,5)) == Q(251,375) and abs(float(Q(251,375))-0.669333)<1e-6 and abs(float(exp(Q(-2,5))-Q(251,375))-9.867e-4)<1e-7 and exp(Q(-2,5))-Q(251,375) < Q(2,1875) and Q(1,1)-Q(2,5)+Q(2,25)-Q(4,375) == Q(251,375) | $p_3(-0.4)=1-0.4+0.08-\frac{0.064}6=0.669333$
+%@ bank-9b | abs(float(Q(2,1875))-1.0667e-3)<1e-6 and Q(2,1875) < Q(107,10**5) and RND(Q(2,1875),7) == Q(10667,10**7) and Q(2,5)**4/factorial(4) == Q(2,1875) | \approx1.0667\times10^{-3}\le1.07\times10^{-3}.
+\medskip\emph{Conclusion and check.} $0.669333<e^{-0.4}\le0.669333+0.00107=0.670404$ (rounded outward). The calculator value is $e^{-0.4}=0.670320$, so the true error is $9.87\times10^{-4}$: positive and just inside the bound ($92.5\%$ of it). \emph{Range:} since $e^c>e^{-0.4}=0.670$, $R_3(-0.4)$ lies between $7.1\times10^{-4}$ and $1.07\times10^{-3}$.
+%@ bank-9c | RND(exp(Q(-2,5)),6) == Q(670320,10**6) and RND(exp(Q(-2,5))-Q(251,375),7) == Q(9867,10**7) and exp(Q(-2,5))-Q(251,375) < Q(2,1875) and exp(Q(-2,5))*Q(2,1875) > Q(71,10**5) and exp(Q(-2,5))*Q(2,1875) < Q(72,10**5) and RND((exp(Q(-2,5))-Q(251,375))/Q(2,1875),3) == Q(925,1000) | lies between $7.1\times10^{-4}$ and $1.07\times10^{-3}$.
 \end{exmp}
 
 \begin{exmp}{A square root, first order}{b10}
 Use the linear approximation of $\sqrt x$ at $9$ to estimate $\sqrt{10}$, and bound the error.
 
-\textbf{Solution.} $p_1(10)=3+\frac{10-9}6=\frac{19}6=3.166667$. For $n=1$ we need $f''(x)=-\frac14x^{-3/2}$, whose absolute value $\frac1{4x^{3/2}}$ is decreasing on $[9,10]$, so its largest value is at $x=9$: $M=\frac1{4\cdot27}=\frac1{108}$. Then
+\textbf{Solution.} \medskip\emph{Why this method.} $10$ is one unit from the center $9$, which is not very close, so we expect a visible error and want to see the bound honestly. Order $1$ needs $f''$ for the remainder.
+
+\medskip\emph{Step 1: the polynomial.} From Example~\ref{ex:b1}, $f(9)=3$, $f'(9)=\frac16$, so $p_1(x)=3+\frac{x-9}6$ and $p_1(10)=3+\frac16=\frac{19}6=3.166667$.
+
+\medskip\emph{Step 2: the remainder.} $R_1(10)=\frac{f''(c)}{2!}(10-9)^2$ with $c\in(9,10)$ and $f''(x)=-\frac14x^{-3/2}$. \emph{Sign:} $f''<0$, so $R_1<0$ ($p_1$ too large). \emph{Bound:} $\lvert f''(x)\rvert=\frac1{4x^{3/2}}$ is decreasing on $[9,10]$, so its largest value is at $x=9$: $M=\frac1{4\cdot27}=\frac1{108}$. Then
 \[
-\abs{R_1(10)}\le\frac{1/108}{2!}\cdot1^2=\frac1{216}\approx4.63\times10^{-3}.
+\lvert R_1(10)\rvert\le\frac{1/108}{2!}\cdot1^2=\frac1{216}\approx4.6296\times10^{-3}\le4.63\times10^{-3}.
 \]
-The true value is $\sqrt{10}=3.162278$, so the actual error is $4.39\times10^{-3}$, and the bound is sharp to within about $5\%$.
-%@ bank-10 | Tay(sqrt(x),9,1).subs(x,10) == Q(19,6) and Q(1,4)*Q(1,27) == Q(1,108) and abs(float(Q(1,216))-4.63e-3)<1e-5 and abs(float(Q(19,6)-sqrt(10))-4.389e-3)<1e-6 and Q(1,108)/2 == Q(1,216) | \approx4.63\times10^{-3}
+%@ bank-10a | Tay(sqrt(x),9,1).subs(x,10) == Q(19,6) and Q(1,4)*Q(1,27) == Q(1,108) and RND(Q(1,216),7) == Q(46296,10**7) and Q(1,216) < Q(463,10**5) and Q(1,108)/2 == Q(1,216) | \approx4.6296\times10^{-3}\le4.63\times10^{-3}.
+\medskip\emph{Conclusion and check.} Since $R_1<0$, $\frac{19}6-\frac1{216}\le\sqrt{10}<\frac{19}6$, that is $3.162037\le\sqrt{10}<3.166667$ (ends rounded outward, lower end $3.1620370\ldots$ rounded down). The calculator value is $\sqrt{10}=3.162278$, so the true error is $-4.39\times10^{-3}$: negative and inside the bound, which overestimates the error by about $5.5\%$.
+%@ bank-10b | RND(Q(19,6)-Q(1,216),6) == Q(3162037,10**6) and Q(19,6)-Q(1,216) > Q(3162037,10**6) and Q(19,6)-Q(1,216) < Q(3162038,10**6) and RND(sqrt(10),6) == Q(3162278,10**6) and RND(sqrt(10)-Q(19,6),5) == -Q(439,10**5) and RND((Q(1,216)-(Q(19,6)-sqrt(10)))/(Q(19,6)-sqrt(10)),3) == Q(55,1000) | which overestimates the error by about $5.5\%$.
 \end{exmp}
 
 \subsection*{Group 6: Accuracy on an interval and how many terms}
@@ -476,23 +1029,36 @@ The true value is $\sqrt{10}=3.162278$, so the actual error is $4.39\times10^{-3
 \begin{exmp}{Cosine on an interval}{b11}
 Find a bound on the error of $\cos x\approx1-\frac{x^2}2+\frac{x^4}{24}$ for all $x$ in $[-\frac12,\frac12]$.
 
-\textbf{Solution.} The polynomial is $p_4$ of $\cos x$ at $0$, and also $p_5$ because $\cos x$ is even (Theorem~\ref{thm:parity}). Use $n=5$: $\abs{f^{(6)}(c)}=\abs{\cos c}\le1$, so $M=1$ and
+\textbf{Solution.} \medskip\emph{Why this method.} We want a bound for a whole interval, so the bound must be a function of $\abs x$ that is largest at an end. Cosine is even, so the polynomial has no $x^5$ term and the sharper order $5$ is available at no cost.
+
+\medskip\emph{Step 1: identify the polynomial.} The derivatives of $\cos x$ at $0$ are $1,0,-1,0,1,0$ for $k=0,\dots,5$, so $c_0=1$, $c_2=-\frac12$, $c_4=\frac1{24}$ and $p_4(x)=1-\frac{x^2}2+\frac{x^4}{24}$. Since $f^{(5)}(0)=-\sin0=0$, also $p_5=p_4$.
+
+\medskip\emph{Step 2: the remainder with $n=5$.} $R_5(x)=\frac{f^{(6)}(c)}{6!}x^6=\frac{-\cos c}{720}x^6$ with $c$ between $0$ and $x$. \emph{Bound:} $\lvert\cos c\rvert\le1$, so $M=1$. \emph{Sign:} for $\lvert x\rvert\le\frac12$ we have $\lvert c\rvert<\frac\pi2$, so $\cos c>0$ and $R_5(x)\le0$: $p_4(x)\ge\cos x$ on the interval. Since $\lvert x\rvert^6$ increases with $\lvert x\rvert$, the largest bound is at $\lvert x\rvert=\frac12$:
 \[
-\abs{R_5(x)}\le\frac{\abs x^6}{6!}\le\frac{(1/2)^6}{720}=\frac1{46080}\approx2.2\times10^{-5}\quad\text{for }\abs x\le\tfrac12 .
+\lvert R_5(x)\rvert\le\frac{\lvert x\rvert^6}{6!}\le\frac{(1/2)^6}{720}=\frac1{46080}\approx2.170\times10^{-5}\le2.18\times10^{-5}\quad\text{for }\abs x\le\tfrac12 .
 \]
-%@ bank-11 | Tay(cos(x),0,4) == 1-x**2/2+x**4/24 and Tay(cos(x),0,5) == Tay(cos(x),0,4) and abs(float(Q(1,46080))-2.17e-5)<1e-7 and Q(1,2)**5/factorial(5) > 10*Q(1,46080) and abs(float(Q(1,3840))-2.6e-4)<1e-5 and Q(1,2)**6/factorial(6) == Q(1,46080) | \frac{(1/2)^6}{720}=\frac1{46080}
-The bound is largest at the endpoints $x=\pm\frac12$. Using $n=4$ instead would give $\frac{(1/2)^5}{120}=2.6\times10^{-4}$, more than ten times worse.
+%@ bank-11a | Tay(cos(x),0,4) == 1-x**2/2+x**4/24 and Tay(cos(x),0,5) == Tay(cos(x),0,4) and [diff(cos(x),x,j).subs(x,0) for j in range(6)] == [1,0,-1,0,1,0] and RND(Q(1,46080),8) == Q(2170,10**8) and Q(1,46080) < Q(218,10**7) and Q(1,2)**6/factorial(6) == Q(1,46080) | \approx2.170\times10^{-5}\le2.18\times10^{-5}\quad\text{for }\abs x\le\tfrac12 .
+\medskip\emph{Conclusion and check.} For all $x$ in $[-\frac12,\frac12]$, $0\le p_4(x)-\cos x\le2.18\times10^{-5}$. Using $n=4$ instead gives $\frac{(1/2)^5}{120}=\frac1{3840}\approx2.605\times10^{-4}\le2.61\times10^{-4}$, about $12$ times worse. Check at the end point $x=\frac12$: $p_4(\frac12)=0.8776042$ and $\cos\frac12=0.8775826$, so the actual error is $-2.16\times10^{-5}$, within $0.5\%$ of the bound, as expected since the bound is largest at the ends.
+%@ bank-11b | RND(Q(1,3840),7) == Q(2604,10**7) and Q(1,3840) < Q(261,10**6) and RND(Q(1,3840)/Q(1,46080),0) == 12 and RND(Tay(cos(x),0,4).subs(x,Q(1,2)),7) == Q(8776042,10**7) and RND(cos(Q(1,2)),7) == Q(8775826,10**7) and RND((Q(1,46080)+(cos(Q(1,2))-Tay(cos(x),0,4).subs(x,Q(1,2))))/Q(1,46080),3) == Q(4,1000) and RND(cos(Q(1,2))-Tay(cos(x),0,4).subs(x,Q(1,2)),7) == -Q(216,10**7) | within $0.5\%$ of the bound, as expected since the bound is largest at the ends.
 \end{exmp}
 
 \begin{exmp}{How many terms for $\ln(1+x)$}{b12}
 How many terms of the Taylor polynomial of $f(x)=\ln(1+x)$ centered at $0$ guarantee an error below $10^{-3}$ for every $x$ in $[0,\frac12]$?
 
-\textbf{Solution.} $f^{(n+1)}(c)=\frac{(-1)^nn!}{(1+c)^{n+1}}$, so for $c\ge0$, $\abs{f^{(n+1)}(c)}\le n!=M$. Then for $0\le x\le\frac12$
+\textbf{Solution.} \medskip\emph{Why this method.} As in Example~\ref{ex:howmany} we need a bound that does not depend on $x$ in the interval and that we can solve for $n$. For $\ln(1+x)$ the derivative $f^{(n+1)}$ is bounded by $n!$ for $x\ge0$, and the factorial cancels against $(n+1)!$.
+
+\medskip\emph{Step 1: the derivatives, by induction.} As in Example~\ref{ex:b8} (with $1+x$ in place of $x$), $f^{(k)}(x)=(-1)^{k-1}(k-1)!\,(1+x)^{-k}$ for $k\ge1$ (chain rule gives the same pattern, because $\frac d{dx}(1+x)=1$). So $f^{(n+1)}(c)=(-1)^nn!\,(1+c)^{-(n+1)}$.
+
+\medskip\emph{Step 2: the bound on $f^{(n+1)}$.} For $c\ge0$ we have $1+c\ge1$, so $(1+c)^{-(n+1)}\le1$ and $\lvert f^{(n+1)}(c)\rvert\le n!=M$.
+
+\medskip\emph{Step 3: the bound on the remainder.} For $0\le x\le\frac12$, Theorem~\ref{thm:estimate} gives
 \[
 \abs{R_n(x)}\le\frac{n!}{(n+1)!}x^{n+1}=\frac{x^{n+1}}{n+1}\le\frac{(1/2)^{n+1}}{n+1}.
 \]
-For $n=6$ the bound is $\frac1{896}\approx1.12\times10^{-3}$, not below $10^{-3}$. For $n=7$ it is $\frac1{2048}\approx4.9\times10^{-4}$, which is. So $n=7$ guarantees the accuracy: $p_7(x)=x-\frac{x^2}2+\frac{x^3}3-\cdots+\frac{x^7}7$, which has seven nonzero terms. (The bound for $n=6$ does not prove that $p_6$ fails; it only fails to prove that it succeeds.)
-%@ bank-12 | simplify(diff(log(1+x),x,4)+6/(1+x)**4) == 0 and Q(1,2)**7/7 == Q(1,896) and Q(1,2)**8/8 == Q(1,2048) and Q(1,896) > Q(1,1000) and abs(float(Q(1,2048))-4.88e-4)<1e-6 and Q(1,2)**8/8 == Q(1,2048) | $\frac1{2048}\approx4.9\times10^{-4}$
+\medskip\emph{Step 4: solve for $n$.} For $n=6$ the bound is $\frac1{128\cdot7}=\frac1{896}\approx1.116\times10^{-3}\le1.12\times10^{-3}$, not below $10^{-3}$. For $n=7$ it is $\frac1{256\cdot8}=\frac1{2048}\approx4.883\times10^{-4}\le4.89\times10^{-4}$, which is. \emph{Rate:} each step multiplies the bound by $\frac12\cdot\frac{n+1}{n+2}$, less than $\frac12$.
+%@ bank-12a | simplify(diff(log(1+x),x,4)+6/(1+x)**4) == 0 and Q(1,2)**7/7 == Q(1,896) and Q(1,896) > Q(1,1000) and RND(Q(1,896),6) == Q(1116,10**6) and Q(1,896) < Q(112,10**5) and Q(1,2)**8/8 == Q(1,2048) and Q(1,2048) < Q(489,10**6) and RND(Q(1,2048),7) == Q(4883,10**7) and 128*7 == 896 | which is.
+\medskip\emph{Conclusion.} $n=7$ guarantees the accuracy: $p_7(x)=x-\frac{x^2}2+\frac{x^3}3-\cdots+\frac{x^7}7$, which has seven nonzero terms. The bound for $n=6$ does not prove that $p_6$ fails; it only fails to prove that it succeeds. \emph{Check:} in fact $p_6$ also works. Indeed, $R_6'(x)=f'(x)-p_6'(x)=\frac1{1+x}-(1-x+x^2-x^3+x^4-x^5)=\frac{x^6}{1+x}\ge0$ (finite geometric sum with ratio $-x$), so $R_6$ increases from $R_6(0)=0$ and its largest value on $[0,\frac12]$ is at $x=\frac12$: $R_6(\frac12)=\ln1.5-\frac{259}{640}=0.4054651-0.4046875=7.78\times10^{-4}<10^{-3}$. The bound could not show this, since it is $1.12\times10^{-3}$ there. For $n=7$ the true error at $x=\frac12$ is $-3.38\times10^{-4}$, below $4.89\times10^{-4}$.
+%@ bank-12b | simplify(1/(1+x)-(1-x+x**2-x**3+x**4-x**5)-x**6/(1+x)) == 0 and Tay(log(1+x),0,6).subs(x,Q(1,2)) == Q(259,640) and RND(log(Q(3,2)),7) == Q(4054651,10**7) and RND(log(Q(3,2))-Q(259,640),7) == Q(7776,10**7) and log(Q(3,2))-Q(259,640) < Q(1,1000) and RND(log(Q(3,2))-Tay(log(1+x),0,7).subs(x,Q(1,2)),7) == -Q(3385,10**7) | below $4.89\times10^{-4}$.
 \end{exmp}
 
 \subsection*{Group 7: Proofs}
@@ -503,10 +1069,21 @@ Prove: if $g=\lambda f$ for a constant $\lambda$, then the Taylor polynomial of 
 \textbf{Plan.} Unwind the definition: write the coefficients of $g$ using $g^{(k)}=\lambda f^{(k)}$.
 
 \begin{proof}
-Differentiating a constant multiple gives $g^{(k)}(x)=\lambda f^{(k)}(x)$ for every $k$ (the Constant Multiple Rule, applied $k$ times). So the coefficient of $(x-a)^k$ in the Taylor polynomial of $g$ is $\frac{g^{(k)}(a)}{k!}=\lambda\frac{f^{(k)}(a)}{k!}$, and therefore $p_n^{g}(x)=\sum_{k=0}^n\lambda\frac{f^{(k)}(a)}{k!}(x-a)^k=\lambda\,p_n^{f}(x)$.
+\emph{Hypotheses.} $f$ has derivatives up to order $n$ at $a$; $\lambda$ is a constant; $g(x)=\lambda f(x)$.
+
+\medskip\emph{Step 1: derivatives of $g$.} By the Constant Multiple Rule, applied $k$ times, $g^{(k)}(x)=\lambda f^{(k)}(x)$ for $k=0,\dots,n$. In particular $g$ has derivatives up to order $n$ at $a$, so $p_n^g$ is defined.
+
+\medskip\emph{Step 2: coefficients.} The coefficient of $(x-a)^k$ in the Taylor polynomial of $g$ is $\frac{g^{(k)}(a)}{k!}=\lambda\frac{f^{(k)}(a)}{k!}$ (Step 1).
+
+\medskip\emph{Step 3: sum.}
+\begin{align*}
+p_n^{g}(x)&=\sum_{k=0}^n\frac{g^{(k)}(a)}{k!}(x-a)^k &&\text{(definition for }g\text{)}\\
+&=\sum_{k=0}^n\lambda\frac{f^{(k)}(a)}{k!}(x-a)^k &&\text{(Step 2)}\\
+&=\lambda\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k=\lambda\,p_n^{f}(x) &&\text{(factor out }\lambda\text{)}
+\end{align*}
+%@ bank-13 | simplify(Tay(5*exp(x),0,4)-5*Tay(exp(x),0,4)) == 0 and simplify(Tay(3*sin(x),0,5)-3*Tay(sin(x),0,5)) == 0 and 5*Q(1,24) == Q(5,24) | &=\lambda\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k=\lambda\,p_n^{f}(x) &&\text{(factor out }\lambda\text{)}
 \end{proof}
-%@ bank-13 | simplify(Tay(5*exp(x),0,4)-5*Tay(exp(x),0,4)) == 0 and simplify(Tay(3*sin(x),0,5)-3*Tay(sin(x),0,5)) == 0 and 5*Q(1,24) == Q(5,24) | the Constant Multiple Rule
-A common mistake is to forget the factor $\lambda$ in the coefficients, or to multiply the center. For instance the Taylor polynomial of $5e^x$ at $0$ has coefficients $\frac5{k!}$ (and $5e^x$ is not $e^{5x}$, whose coefficients are $\frac{5^k}{k!}$).
+A common mistake is to forget the factor $\lambda$ in the coefficients, or to multiply the center. For instance the Taylor polynomial of $5e^x$ at $0$ has coefficients $\frac5{k!}$, for example $\frac5{24}$ for $x^4$ (and $5e^x$ is not $e^{5x}$, whose coefficients are $\frac{5^k}{k!}$).
 \end{exmp}
 
 \begin{exmp}{The derivative of a Taylor polynomial}{b14}
@@ -515,9 +1092,19 @@ Prove: if $n\ge1$ and $p_n$ is the Taylor polynomial of $f$ of order $n$ at $a$,
 \textbf{Plan.} Differentiate $p_n$ term by term and compare coefficients, using the formula for coefficients (Theorem~\ref{thm:coef}).
 
 \begin{proof}
-We have $p_n(x)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k$, so $p_n'(x)=\sum_{k=1}^nk\,\frac{f^{(k)}(a)}{k!}(x-a)^{k-1}$ (the constant term disappears). Since $\frac k{k!}=\frac1{(k-1)!}$, putting $j=k-1$ this is $\sum_{j=0}^{n-1}\frac{f^{(j+1)}(a)}{j!}(x-a)^j$. For the function $f'$ we have $(f')^{(j)}=f^{(j+1)}$, so the Taylor polynomial of $f'$ of order $n-1$ is $\sum_{j=0}^{n-1}\frac{(f')^{(j)}(a)}{j!}(x-a)^j=\sum_{j=0}^{n-1}\frac{f^{(j+1)}(a)}{j!}(x-a)^j$, the same polynomial.
+\emph{Hypotheses.} $n\ge1$ and $f$ has derivatives up to order $n$ at $a$; so $f'$ has derivatives up to order $n-1$ at $a$, with $(f')^{(j)}=f^{(j+1)}$, and its Taylor polynomial of order $n-1$ is defined.
+
+\medskip\emph{Step 1: differentiate $p_n$.} The constant term $f(a)$ has derivative $0$, and $\frac d{dx}(x-a)^k=k(x-a)^{k-1}$, so
+\[
+p_n'(x)=\sum_{k=1}^n\frac{f^{(k)}(a)}{k!}\,k\,(x-a)^{k-1}.
+\]
+\medskip\emph{Step 2: simplify the coefficient.} Since $\frac k{k!}=\frac1{(k-1)!}$, and putting $j=k-1$ (so $j$ runs from $0$ to $n-1$), we get
+\[
+p_n'(x)=\sum_{j=0}^{n-1}\frac{f^{(j+1)}(a)}{j!}(x-a)^j .
+\]
+\medskip\emph{Step 3: compare.} The Taylor polynomial of $f'$ of order $n-1$ at $a$ is $\sum_{j=0}^{n-1}\frac{(f')^{(j)}(a)}{j!}(x-a)^j=\sum_{j=0}^{n-1}\frac{f^{(j+1)}(a)}{j!}(x-a)^j$, the same polynomial.
+%@ bank-14 | diff(Tay(sin(x),0,5),x) == Tay(cos(x),0,4) and Tay(sin(x),0,5) == x-x**3/6+x**5/120 and Tay(cos(x),0,4) == 1-x**2/2+x**4/24 and Q(5,120) == Q(1,24) | the same polynomial.
 \end{proof}
-%@ bank-14 | diff(Tay(sin(x),0,5),x) == Tay(cos(x),0,4) and Tay(sin(x),0,5) == x-x**3/6+x**5/120 and Tay(cos(x),0,4) == 1-x**2/2+x**4/24 and Q(5,120) == Q(1,24) | \frac k{k!}=\frac1{(k-1)!}
 For example, differentiating $p_5(x)=x-\frac{x^3}6+\frac{x^5}{120}$ for $\sin x$ gives $1-\frac{x^2}2+\frac{x^4}{24}$, which is $p_4$ for $\cos x=\frac d{dx}\sin x$. The reverse (integrating) needs one more idea, the constant of integration, and is not claimed.
 \end{exmp}
 
@@ -525,18 +1112,25 @@ For example, differentiating $p_5(x)=x-\frac{x^3}6+\frac{x^5}{120}$ for $\sin x$
 \subsection*{Answers and discussion}
 
 \begin{description}
-  \item[Knowledge Check \ref{kc:match}.] $c_k=\frac{f^{(k)}(1)}{k!}$ gives $c_0=2$, $c_1=-3$, $c_2=\frac42=2$, $c_3=\frac{-6}6=-1$, so $p_3(x)=2-3(x-1)+2(x-1)^2-(x-1)^3$. At $x=1.1$: $p_3(1.1)=2-0.3+0.02-0.001=1.719$.
-%@ ans-match | 2-3*Q(1,10)+2*Q(1,10)**2-Q(1,10)**3 == Q(1719,1000) and Q(4,2) == 2 and Q(-6,6) == -1 | $p_3(1.1)=2-0.3+0.02-0.001=1.719$
-  \item[Knowledge Check \ref{kc:center}.] Choose a center near the point where $f$ and its derivatives are easy to evaluate exactly. (a)~$a=49$, since $\sqrt{49}=7$. (b)~$a=64$, since $\sqrt[3]{64}=4$ (and $70$ is close to $64$; the center $27$ is too far). (c)~$a=1$, since $\ln1=0$ and $0.9$ is close to $1$. (The center must be a number where the function is defined with easy values; a center like $a=0$ is impossible for $\ln x$.)
-%@ ans-center | sqrt(49) == 7 and 64**Q(1,3) == 4 and log(1) == 0 and 7**2 == 49 | $a=49$, since $\sqrt{49}=7$
-  \item[Knowledge Check \ref{kc:remkc}.] $f^{(5)}(x)=e^x$, so $R_4(x)=\frac{e^c}{5!}x^5$ with $c$ between $0$ and $x$. With $M=2$ and $x=0.2$: $\abs{R_4(0.2)}\le\frac{2\cdot0.2^5}{120}=\frac1{187500}\approx5.3\times10^{-6}$.
-%@ ans-remkc | Q(2,1)*Q(1,5)**5/factorial(5) == Q(1,187500) and abs(float(exp(Q(1,5)))-1.2214)<1e-4 and factorial(5) == 120 | \approx5.3\times10^{-6}
-  \item[Pause and think \ref{think:sign}.] With $f''>0$ on the interval, $f''(c)>0$, so $R_1(x)=\frac{f''(c)}2(x-a)^2\ge0$: $f(x)\ge f(a)+f'(a)(x-a)$. The graph lies on or above its tangent line (the function is concave up, as a parabola opening upward lies above its tangents). For $f=e^x$ and $a=0$: $e^x=1+x+\frac{e^c}2x^2\ge1+x$ for every $x$. Check: $e^{0.5}=1.6487\ge1.5$.
-%@ ans-sign | exp(Q(1,2)) > Q(3,2) and abs(float(exp(Q(1,2)))-1.6487)<1e-4 and 1+Q(1,2) == Q(3,2) | $e^{0.5}=1.6487\ge1.5$
-  \item[Pause and think \ref{think:nogood}.] The theorem needs $f$ to have continuous derivatives on an open interval $I$ containing both $a=0$ and $x=2$. Such an interval contains the point $1$, where $f=\frac1{1-x}$ is not even defined. So the hypothesis fails, and the theorem says nothing about $x=2$. At $x=-1$ the hypotheses hold (take $I=(-2,1)$). The Lagrange form gives $R_n(-1)=\frac{(-1)^{n+1}}{(1-c)^{n+2}}$ for some $c\in(-1,0)$ (namely $c=1-2^{1/(n+2)}$, since we know $\abs{R_n(-1)}=\frac12$ exactly). The estimate gives only $\abs{R_n(-1)}\le M_n/(n+1)!$ where $M_n=\sup\abs{f^{(n+1)}}=\frac{(n+1)!}{(1-c)^{n+2}}$ (largest at $c=0$) $=(n+1)!$, so the bound is $1$ for every $n$: the factorial in the numerator of $M_n$ cancels the factorial in the denominator, and the bound never shrinks. So ``$M$ is bounded independently of $n$'' is the extra fact that makes the remainder go to $0$ for $e^x$ and sine, and it fails here.
-%@ ans-nogood | all(-1 < 1-2**Q(1,j+2) and 1-2**Q(1,j+2) < 0 for j in range(8)) and all(1/(1-(1-2**Q(1,j+2)))**(j+2) == Q(1,2) for j in range(8)) and (1/(1-x)).subs(x,-1) == Q(1,2) | $R_n(-1)=\frac{(-1)^{n+1}}{(1-c)^{n+2}}$
-  \item[Pause and think \ref{think:shrink}.] The factor $\abs{x-a}^{n+1}$ is smaller when the center is closer to $x$ (for $\abs{x-a}<1$ it decreases geometrically with $n$), and $M$ is a maximum over the interval between $a$ and $x$, which also gets shorter, so $M$ usually does not increase. Raising $n$ divides the bound by the larger factorial $(n+1)!$; this wins whenever $M$ does not grow with $n$, as for $e^x$, $\sin x$, $\cos x$ (where $M$ is bounded for all $n$). But for $f=\frac1{1-x}$ we have $f^{(n+1)}=\frac{(n+1)!}{(1-x)^{n+2}}$, whose size grows like $(n+1)!$ and cancels the factorial, so raising $n$ does not help (Example~\ref{ex:geom}).
-%@ ans-shrink | Q(1,2)**5 < Q(1,2)**2 and simplify(diff(1/(1-x),x,6)-factorial(6)/(1-x)**7) == 0 | $f^{(n+1)}=\frac{(n+1)!}{(1-x)^{n+2}}$
+  \item[Knowledge Check \ref{kc:match}.] \emph{Step 1: coefficients.} $c_k=\frac{f^{(k)}(1)}{k!}$ with center $a=1$:
+\begin{align*}
+c_0&=f(1)=2 &&\text{(}0!=1\text{)}\\
+c_1&=\tfrac{f'(1)}{1!}=-3 &&\text{(}1!=1\text{)}\\
+c_2&=\tfrac{f''(1)}{2!}=\tfrac42=2 &&\text{(}2!=2\text{)}\\
+c_3&=\tfrac{f'''(1)}{3!}=\tfrac{-6}6=-1 &&\text{(}3!=6\text{)}
+\end{align*}
+\emph{Step 2: the polynomial.} $p_3(x)=2-3(x-1)+2(x-1)^2-(x-1)^3$. \emph{Step 3: the estimate.} At $x=1.1$ we have $x-1=0.1$, so $p_3(1.1)=2-0.3+0.02-0.001=1.719$. \emph{Conclusion and check.} $f(1.1)\approx1.719$. The check is Theorem~\ref{thm:coef}: $p_3'(1)=-3$, $p_3''(1)=4$ and $p_3'''(1)=-6$, the given values. No error bound is possible, because $f^{(4)}$ is not given.
+%@ ans-match | Tay(2-3*(x-1)+2*(x-1)**2-(x-1)**3,1,3) == 2-3*(x-1)+2*(x-1)**2-(x-1)**3 and [diff(2-3*(x-1)+2*(x-1)**2-(x-1)**3,x,j).subs(x,1) for j in range(4)] == [2,-3,4,-6] and 2-3*Q(1,10)+2*Q(1,10)**2-Q(1,10)**3 == Q(1719,1000) | $p_3'(1)=-3$, $p_3''(1)=4$ and $p_3'''(1)=-6$, the given values.
+  \item[Knowledge Check \ref{kc:center}.] The center must be a number where $f$ and its derivatives are easy to evaluate exactly, and it should be close to the point. (a)~$a=49$, since $\sqrt{49}=7$ and $f'(49)=\frac1{14}$; then $h=1$, and $p_1(50)=7+\frac1{14}=7.0714$ (calculator $\sqrt{50}=7.0711$). The centers $a=25$ and $a=64$ are exact too but $25$ and $14$ away. (b)~$a=64$, since $\sqrt[3]{64}=4$ and $f'(64)=\frac13\cdot64^{-2/3}=\frac1{48}$; then $h=6$ and $p_1(70)=4+\frac6{48}=4.125$ (calculator $4.1213$). The center $27$ is exact but $43$ away. (c)~$a=1$, since $\ln1=0$, $f'(1)=1$ and $0.9$ is close to $1$: $p_2(0.9)=-0.1-\frac{0.01}2=-0.105$ (calculator $\ln0.9=-0.1054$). The center $a=0$ is impossible, because $\ln x$ is not defined there. Conclusion: a good center is exact, nearby, and inside the domain.
+%@ ans-center | sqrt(49) == 7 and 64**Q(1,3) == 4 and log(1) == 0 and RND(sqrt(50),4) == Q(70711,10**4) and RND(7+Q(1,14),4) == Q(70714,10**4) and RND(Integer(70)**Q(1,3),4) == Q(41213,10**4) and Tay(log(x),1,2).subs(x,Q(9,10)) == -Q(21,200) and RND(log(Q(9,10)),4) == -Q(1054,10**4) and 4+Q(6,48) == Q(33,8) | $p_2(0.9)=-0.1-\frac{0.01}2=-0.105$ (calculator $\ln0.9=-0.1054$).
+  \item[Knowledge Check \ref{kc:remkc}.] \emph{Step 1: the Lagrange form.} Every derivative of $e^x$ is $e^x$, so $f^{(5)}(x)=e^x$ and $R_4(x)=\frac{e^c}{5!}x^5=\frac{e^c}{120}x^5$ with $c$ between $0$ and $x$. \emph{Step 2: the bound $M$.} For $c\le0.2$ the increasing function $e^c$ satisfies $e^c\le e^{0.2}=1.2214<2$, so $M=2$ is valid (as given). \emph{Step 3: the estimate.} $\lvert R_4(0.2)\rvert\le\frac{2\cdot0.2^5}{120}=\frac{0.00064}{120}=\frac1{187500}\approx5.333\times10^{-6}\le5.34\times10^{-6}$. \emph{Check (sign and size).} $R_4(0.2)>0$, so $p_4(0.2)=\frac{18321}{15000}=1.2214$ is below $e^{0.2}=1.2214028$; the true error is $2.76\times10^{-6}$, below the bound, as it must be ($M=2$ is generous: $e^{0.2}=1.2214$).
+%@ ans-remkc | Q(2,1)*Q(1,5)**5/factorial(5) == Q(1,187500) and Q(1,187500) < Q(534,10**8) and RND(exp(Q(1,5)),4) == Q(12214,10**4) and exp(Q(1,5)) < 2 and Tay(exp(x),0,4).subs(x,Q(1,5)) == Q(18321,15000) and RND(exp(Q(1,5))-Q(18321,15000),8) == Q(276,10**8) | the true error is $2.76\times10^{-6}$, below the bound, as it must be
+  \item[Pause and think \ref{think:sign}.] \emph{Reasoning.} If $f''>0$ on the interval between $a$ and $x$, then $f''(c)>0$ for the point $c$ in the theorem, and $(x-a)^2\ge0$, so $R_1(x)=\frac{f''(c)}2(x-a)^2\ge0$ and $f(x)\ge f(a)+f'(a)(x-a)$. The graph lies on or above its tangent line at $a$ (with equality only at $x=a$): the function is concave up, as a parabola opening upward lies above its tangent lines. This holds on both sides of $a$, because $(x-a)^2$ does not depend on the side. If $f''<0$ the inequality reverses. \emph{Example.} $f=e^x$, $a=0$: $f''=e^x>0$ everywhere, so $e^x=1+x+\frac{e^c}2x^2\ge1+x$ for every real $x$. \emph{Check.} $e^{0.5}=1.6487\ge1.5$, and $e^{-1}=0.3679\ge0=1+(-1)$.
+%@ ans-sign | exp(Q(1,2)) > Q(3,2) and exp(-1) > 0 and RND(exp(Q(1,2)),4) == Q(16487,10**4) and 1+Q(1,2) == Q(3,2) | $e^{0.5}=1.6487\ge1.5$, and $e^{-1}=0.3679\ge0=1+(-1)$.
+  \item[Pause and think \ref{think:nogood}.] \emph{At $x=2$.} The theorem needs $f$ to have continuous derivatives on an open interval $I$ containing both $a=0$ and $x=2$. Every such interval contains the point $1$, where $f=\frac1{1-x}$ is not defined (so not continuous). The hypothesis ``on an open interval containing $a$ and $x$'' fails, so the theorem says nothing about $x=2$, and indeed $p_n(2)=2^{n+1}-1$ diverges. \emph{At $x=-1$.} The hypotheses hold (take $I=(-2,1)$), and the Lagrange form is true: $R_n(-1)=\frac{(-1)^{n+1}}{(1-c)^{n+2}}$ for some $c\in(-1,0)$, and since $\lvert R_n(-1)\rvert=\frac12$ exactly (Example~\ref{ex:geom}), $(1-c)^{n+2}=2$, so $c=1-2^{1/(n+2)}$ (for $n=2$, $c=-0.189$). The estimate, however, uses $M_n=\max\lvert f^{(n+1)}\rvert=\frac{(n+1)!}{(1-c)^{n+2}}$ on $[-1,0]$, which is largest at $c=0$ and equals $(n+1)!$. So $\frac{M_n\cdot1^{n+1}}{(n+1)!}=1$ for every $n$: the factorial in $M_n$ cancels the factorial in the denominator, and the bound never shrinks. \emph{Conclusion.} The remainder $\to0$ needs more than the theorem: it needs $M_n$ to grow more slowly than $(n+1)!/\lvert x-a\rvert^{n+1}$, which holds for $e^x$, $\sin x$ and $\cos x$ (where $M_n$ is bounded) and fails here.
+%@ ans-nogood | all(-1 < 1-2**Q(1,j+2) and 1-2**Q(1,j+2) < 0 for j in range(8)) and all(1/(1-(1-2**Q(1,j+2)))**(j+2) == Q(1,2) for j in range(8)) and RND(1-2**Q(1,4),3) == -Q(189,1000) and (1/(1-x)).subs(x,-1) == Q(1,2) | which holds for $e^x$, $\sin x$ and $\cos x$ (where $M_n$ is bounded) and fails here.
+  \item[Pause and think \ref{think:shrink}.] \emph{The center.} The factor $\lvert x-a\rvert^{n+1}$ is smaller when the center is closer to $x$ (for $\lvert x-a\rvert<1$ it decreases geometrically with $n$), and $M$ is a maximum over the interval between $a$ and $x$, which also gets shorter, so $M$ usually does not increase. Example: for $\sqrt{10}$ with $n=1$, the center $9$ gives the bound $\frac1{216}=4.63\times10^{-3}$ (Example~\ref{ex:b10}), while the center $4$ (also exact, $\sqrt4=2$, but $h=6$) gives $M=\lvert f''(4)\rvert=\frac1{32}$ and the bound $\frac{1/32}{2}\cdot36=\frac9{16}=0.5625$, about $120$ times larger. \emph{The order.} Raising $n$ divides the bound by the larger factorial $(n+1)!$; this wins whenever $M$ does not grow with $n$, as for $e^x$, $\sin x$, $\cos x$. But for $f=\frac1{1-x}$ we have $f^{(n+1)}=\frac{(n+1)!}{(1-x)^{n+2}}$, whose size grows like $(n+1)!$ and cancels the factorial, so raising $n$ does not help when $\lvert x\rvert\ge1$ (Example~\ref{ex:geom}); likewise for $\ln(1+x)$ at $x=2$ the bound $\frac{2^{n+1}}{n+1}$ is $2,\ \frac83,\ 4,\dots$, growing. \emph{Conclusion.} A closer center always helps the factor $\lvert x-a\rvert^{n+1}$; a higher order helps only when the derivatives stay small enough.
+%@ ans-shrink | Q(1,32)/2*36 == Q(9,16) and RND(Q(9,16)/Q(1,216),0) == 122 and Q(1,2)**5 < Q(1,2)**2 and simplify(diff(1/(1-x),x,6)-factorial(6)/(1-x)**7) == 0 and [Q(2,1)**(j+1)/(j+1) for j in range(1,4)] == [2,Q(8,3),4] | growing. \emph{Conclusion.} A closer center always helps the factor
 \end{description}
 
 \end{document}
