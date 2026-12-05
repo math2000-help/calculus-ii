@@ -22,6 +22,8 @@ Integrals of powers and products of the six trigonometric functions turn up ever
   \item check every answer by differentiating, and recognize answers that differ by a constant and the common errors.
 \end{itemize}
 
+\textbf{How to read the worked solutions.} Every solution begins with a line headed \emph{Why this method}, which names the \emph{case}: which power is odd or even, and what that allows. A substitution solution then shows the same moves in the same order: the factor that is \emph{saved} to become part of $du$, the identity that converts everything else, the new variable $u$ with $du$, the expansion of every power one line at a time, the integration term by term, and the return to $x$. When a power is lowered by a power-reducing identity, each application is shown separately. In a displayed calculation the reason for a line stands in the right-hand column, in parentheses. In a definite integral we first check that the integrand is continuous on the interval, then either change the limits or return to $x$, and evaluate each trigonometric value. A square root of a square always keeps its absolute value until the sign has been found. Each solution ends with a \emph{conclusion}, which gives the answer, the constant and an interval on which the answer holds, and a \emph{check}: differentiating the answer, computing it a second way, or comparing it with a bound or a number obtained independently. Decimal values are rounded to the nearest unit in the last digit shown.
+
 % ---------------------------------------------------------------------
 \subsection*{The identities we use, proved}
 
@@ -40,17 +42,90 @@ For all real numbers $x$, $A$ and $B$ (where the quantities are defined):
 \end{enumerate}
 \end{thm}
 \begin{proof}
-(1) The first identity is the one we assumed (it also follows from the angle-addition formula: with $B=A$, $\cos(A-A)=\cos0=1$ equals $\cos^2A+\sin^2A$). Where $\cos x\ne0$, divide it by $\cos^2x$: $\frac{\sin^2x}{\cos^2x}+1=\frac1{\cos^2x}$, which is $\tan^2x+1=\sec^2x$. Where $\sin x\ne0$, divide by $\sin^2x$: $1+\cot^2x=\csc^2x$.
 
-(2) Put $A=B=x$ in the formulas for $\sin(A+B)$ and $\cos(A+B)$: $\sin2x=\sin x\cos x+\cos x\sin x=2\sin x\cos x$ and $\cos2x=\cos x\cos x-\sin x\sin x=\cos^2x-\sin^2x$. Replacing $\sin^2x$ by $1-\cos^2x$ gives $\cos2x=2\cos^2x-1$, and replacing $\cos^2x$ by $1-\sin^2x$ gives $\cos2x=1-2\sin^2x$.
+\medskip\emph{Part (1), Step 1: the first identity.} It is the one we assumed. It also follows from the angle-addition formula for $\cos(A-B)$ with $B=A$:
+\begin{align*}
+\cos(A-A)&=\cos A\cos A+\sin A\sin A &&\text{(formula for $\cos(A-B)$)}\\
+1&=\cos^2A+\sin^2A &&\text{($\cos0=1$)}
+\end{align*}
 
-(3) Solve $\cos2x=2\cos^2x-1$ for $\cos^2x$ and $\cos2x=1-2\sin^2x$ for $\sin^2x$.
+\medskip\emph{Part (1), Step 2: the tangent form, where $\cos x\ne0$.}
+\begin{align*}
+\frac{\sin^2x}{\cos^2x}+\frac{\cos^2x}{\cos^2x}&=\frac1{\cos^2x} &&\text{(divide each term by $\cos^2x\ne0$)}\\
+\tan^2x+1&=\sec^2x &&\text{($\tan=\sin/\cos$, $\sec=1/\cos$)}
+\end{align*}
 
-(4) Add and subtract the formulas for $\sin(A+B)$ and $\sin(A-B)$: $\sin(A+B)+\sin(A-B)=2\sin A\cos B$, which is the first identity. Add and subtract the formulas for $\cos(A-B)=\cos A\cos B+\sin A\sin B$ and $\cos(A+B)=\cos A\cos B-\sin A\sin B$: the sum is $2\cos A\cos B$ and the difference $\cos(A-B)-\cos(A+B)$ is $2\sin A\sin B$. Divide by $2$.
+\medskip\emph{Part (1), Step 3: the cotangent form, where $\sin x\ne0$.}
+\begin{align*}
+\frac{\sin^2x}{\sin^2x}+\frac{\cos^2x}{\sin^2x}&=\frac1{\sin^2x} &&\text{(divide each term by $\sin^2x\ne0$)}\\
+1+\cot^2x&=\csc^2x &&\text{($\cot=\cos/\sin$, $\csc=1/\sin$)}
+\end{align*}
+
+\medskip\emph{Part (2), Step 1: the sine.} Put $A=B=x$ in the formula for $\sin(A+B)$:
+\begin{align*}
+\sin2x&=\sin x\cos x+\cos x\sin x &&\text{(angle addition)}\\
+&=2\sin x\cos x &&\text{(the two terms are equal)}
+\end{align*}
+
+\medskip\emph{Part (2), Step 2: the cosine, three forms.} Put $A=B=x$ in the formula for $\cos(A+B)$:
+\begin{align*}
+\cos2x&=\cos x\cos x-\sin x\sin x=\cos^2x-\sin^2x &&\text{(angle addition)}\\
+&=\cos^2x-\big(1-\cos^2x\big)=2\cos^2x-1 &&\text{(replace $\sin^2x$, part (1))}\\
+\cos2x&=\big(1-\sin^2x\big)-\sin^2x=1-2\sin^2x &&\text{(replace $\cos^2x$, part (1))}
+\end{align*}
+
+\medskip\emph{Part (3), Step 1: solve for $\cos^2x$.} Start from $\cos2x=2\cos^2x-1$:
+\[1+\cos2x=2\cos^2x,\qquad\text{so}\qquad\cos^2x=\frac{1+\cos2x}2 .\]
+
+\medskip\emph{Part (3), Step 2: solve for $\sin^2x$.} Start from $\cos2x=1-2\sin^2x$:
+\[2\sin^2x=1-\cos2x,\qquad\text{so}\qquad\sin^2x=\frac{1-\cos2x}2 .\]
+
+\medskip\emph{Part (4), Step 1: the two sine formulas.}
+\begin{align*}
+\sin(A+B)&=\sin A\cos B+\cos A\sin B\\
+\sin(A-B)&=\sin A\cos B-\cos A\sin B
+\end{align*}
+Add them: the terms $\pm\cos A\sin B$ cancel, so $\sin(A+B)+\sin(A-B)=2\sin A\cos B$. Divide by $2$; this is the first formula.
+
+\medskip\emph{Part (4), Step 2: the two cosine formulas.}
+\begin{align*}
+\cos(A-B)&=\cos A\cos B+\sin A\sin B\\
+\cos(A+B)&=\cos A\cos B-\sin A\sin B
+\end{align*}
+\emph{Adding} cancels $\pm\sin A\sin B$ and gives $\cos(A-B)+\cos(A+B)=2\cos A\cos B$. \emph{Subtracting the second from the first} cancels $\cos A\cos B$ and gives $\cos(A-B)-\cos(A+B)=2\sin A\sin B$. Divide each by $2$; these are the last two formulas.
+%@ t1-ident | simplify(sin(2*x)-2*sin(x)*cos(x)) == 0 and simplify(cos(2*x)-(2*cos(x)**2-1)) == 0 and simplify(cos(2*x)-(1-2*sin(x)**2)) == 0 and simplify(sin(x)**2-(1-cos(2*x))/2) == 0 and simplify(cos(x)**2-(1+cos(2*x))/2) == 0 and simplify(1+tan(x)**2-sec(x)**2) == 0 and simplify(1+cot(x)**2-csc(x)**2) == 0 and simplify(expand_trig(sin(a)*cos(b)-(sin(a-b)+sin(a+b))/2)) == 0 and simplify(expand_trig(sin(a)*sin(b)-(cos(a-b)-cos(a+b))/2)) == 0 and simplify(expand_trig(cos(a)*cos(b)-(cos(a-b)+cos(a+b))/2)) == 0 | 2$; these are the last two formulas.
 \end{proof}
-%@ t1-ident | simplify(sin(2*x)-2*sin(x)*cos(x)) == 0 and simplify(cos(2*x)-(2*cos(x)**2-1)) == 0 and simplify(cos(2*x)-(1-2*sin(x)**2)) == 0 and simplify(sin(x)**2-(1-cos(2*x))/2) == 0 and simplify(cos(x)**2-(1+cos(2*x))/2) == 0 and simplify(1+tan(x)**2-sec(x)**2) == 0 and simplify(1+cot(x)**2-csc(x)**2) == 0 and simplify(expand_trig(sin(a)*cos(b)-(sin(a-b)+sin(a+b))/2)) == 0 and simplify(expand_trig(sin(a)*sin(b)-(cos(a-b)-cos(a+b))/2)) == 0 and simplify(expand_trig(cos(a)*cos(b)-(cos(a-b)+cos(a+b))/2)) == 0 | \end{proof}
 
-The power-reducing identities lower an exponent at the price of doubling the angle, and the product-to-sum identities turn a product into a sum; both are exactly what an integral needs.
+The power-reducing identities lower an exponent at the price of doubling the angle, and the product-to-sum identities turn a product into a sum; both are exactly what an integral needs. The figure shows what the power-reducing identities say: $\cos^2x$ and $\sin^2x$ are each a cosine wave of half the height and half the period, centered on the level $\frac12$, one the mirror image of the other in that level.
+
+\begin{center}
+\begin{tikzpicture}[x=2.3cm,y=2.6cm]
+  \draw[->] (-0.1,0) -- (3.55,0) node[right] {$x$};
+  \draw[->] (0,-0.08) -- (0,1.3) node[above] {$y$};
+  \draw[dashed,gray] (0,0.5) -- (3.3,0.5);
+  \draw[very thick,blue!70!black,domain=0:3.1416,samples=80,variable=\t] plot ({\t},{cos(\t r)*cos(\t r)});
+  \draw[very thick,red!70!black,dashed,domain=0:3.1416,samples=80,variable=\t] plot ({\t},{sin(\t r)*sin(\t r)});
+  \fill (0.7854,0.5) circle (2pt);
+%@ f-id-x1 | cos(pi/4)**2 == sin(pi/4)**2 and RND(pi/4,4) == Q(7854,10000) and cos(pi/4)**2 == Q(1,2) | 854,0.5) circle (2pt);
+  \fill (2.3562,0.5) circle (2pt);
+%@ f-id-x2 | RND(3*pi/4,4) == Q(23562,10000) and sin(3*pi/4)**2 == Q(1,2) | 562,0.5) circle (2pt);
+  \fill (1.5708,1) circle (2pt) node[above,font=\small] {$(\pi/2,\,1)$};
+%@ f-id-top | RND(pi/2,4) == Q(15708,10000) and sin(pi/2)**2 == 1 | \small] {$(\pi/2,\,1)$};
+  \fill (1.5708,0) circle (2pt);
+%@ f-id-bot | cos(pi/2)**2 == 0 and RND(pi/2,4) == Q(15708,10000) | .5708,0) circle (2pt);
+  \node[below,font=\small] at (1.5708,-0.03) {$\pi/2$};
+  \node[below,font=\small] at (3.1416,-0.03) {$\pi$};
+  \node[above left,font=\small] at (0,0.5) {$1/2$};
+  \node[above left,font=\small] at (0,1) {$1$};
+  \node[right,font=\small,blue!70!black] at (3.2,1.0) {$y=\cos^2x$};
+  \node[right,font=\small,red!70!black] at (3.2,0.2) {$y=\sin^2x$};
+\end{tikzpicture}
+\end{center}
+\begin{center}\small $\cos^2x$ (solid) and $\sin^2x$ (dashed) on $[0,\pi]$. Each oscillates about the level $\frac12$ and their sum is $1$; they cross at $x=\frac\pi4$ and $x=\frac{3\pi}4$.\end{center}
+
+Because the wave part averages to zero over a full period, the area under either curve on $[0,\pi]$ is the area of the rectangle of height $\frac12$, namely $\frac\pi2$:
+\[\int_0^\pi\sin^2x\,dx=\int_0^\pi\frac{1-\cos2x}2\,dx=\Big[\frac x2-\frac{\sin2x}4\Big]_0^\pi=\frac\pi2 .\]
+%@ f-id-area | integrate(sin(t)**2,(t,0,pi)) == pi/2 and integrate(cos(t)**2,(t,0,pi)) == pi/2 | \Big]_0^\pi=\frac\pi2 .\]
 
 \begin{think}{Which sign?}{sign}
 The two power-reducing identities differ by one sign. Without looking at the theorem, decide which of $\frac{1\pm\cos2x}2$ equals $\sin^2x$ and which equals $\cos^2x$, by testing a single value of $x$ in each.
@@ -73,13 +148,56 @@ Let $m$ and $n$ be integers, on an interval where the integrand is defined.
 In (1) and (2) the right-hand side is a finite sum of powers of $u$ (expand $(1-u^2)^j$ by the binomial theorem), so each term is integrated by formula~(2) of Section~8.1, or gives $\ln\lvert u\rvert$ when the exponent is $-1$. After integrating, substitute back $u=\cos x$ or $u=\sin x$.
 \end{thm}
 \begin{proof}
-(1) Write $\sin^mx=\sin^{2j}x\sin x=\big(\sin^2x\big)^j\sin x=\big(1-\cos^2x\big)^j\sin x$ by Theorem~\ref{thm:ident}(1). Then $\sin^mx\cos^nx\,dx=\big(1-\cos^2x\big)^j\cos^nx\,(\sin x\,dx)$. Let $u=\cos x$, so $du=-\sin x\,dx$; by the substitution rule (Theorem~\ref{8.1-thm:subst}) the integral becomes $-\int(1-u^2)^ju^n\,du$.
 
-(2) Write $\cos^nx=\big(1-\sin^2x\big)^j\cos x$ and let $u=\sin x$, $du=\cos x\,dx$.
+\medskip\emph{Hypotheses.} (H1) $m$ and $n$ are integers. (H2) $I$ is an interval on which $\sin^mx\cos^nx$ is defined: if $m<0$ then $\sin x\ne0$ on $I$, and if $n<0$ then $\cos x\ne0$ on $I$.
 
-(3) Since $m$ and $n$ are even, $\sin^mx\cos^nx=\big(\sin^2x\big)^{m/2}\big(\cos^2x\big)^{n/2}=\left(\frac{1-\cos2x}2\right)^{m/2}\left(\frac{1+\cos2x}2\right)^{n/2}$ by Theorem~\ref{thm:ident}(3). Multiplying out, this is a polynomial in $\cos2x$ of degree $d=\frac{m+n}2$, say $\sum_{i=0}^dc_i\cos^i2x$. We show by strong induction on $d$ that every integral $\int\cos^i2x\,dx$ with $i\le d$ can be evaluated. If $i=0$ the integral is $x$. If $i$ is odd, $i=2l+1$, write $\cos^i2x=\big(1-\sin^22x\big)^l\cos2x$ and let $w=\sin2x$, $dw=2\cos2x\,dx$: the integral is $\frac12\int(1-w^2)^l\,dw$, a polynomial. If $i\ge2$ is even, let $w=2x$ and use Theorem~\ref{thm:ident}(3): $\int\cos^i2x\,dx=\frac12\int\cos^iw\,dw=\frac12\int\left(\frac{1+\cos2w}2\right)^{i/2}dw$, which is a polynomial in $\cos2w$ of degree $\frac i2\le\frac d2<d$ (because $d\ge1$ here), and the induction hypothesis applies to it.
+\medskip\emph{Case (1), $m=2j+1$: Step 1, save one factor $\sin x$.}
+\begin{align*}
+\sin^mx\cos^nx&=\sin^{2j}x\,\cos^nx\cdot\sin x &&\text{($2j+1=m$)}\\
+&=\big(\sin^2x\big)^j\cos^nx\cdot\sin x &&\text{(power of a power)}\\
+&=\big(1-\cos^2x\big)^j\cos^nx\cdot\sin x &&\text{(Pythagorean identity)}
+\end{align*}
+The last step uses Theorem~\ref{thm:ident}(1).
+
+\medskip\emph{Case (1): Step 2, substitute.} Let $u=\cos x$, so $du=-\sin x\,dx$, that is, $\sin x\,dx=-du$. The function $u$ has a continuous derivative on $I$, and $(1-u^2)^ju^n$ is continuous on the values $u=\cos x$ (if $n<0$ they are nonzero by (H2)). By the substitution rule (Theorem~\ref{8.1-thm:subst}),
+\[\int\big(1-\cos^2x\big)^j\cos^nx\,\sin x\,dx=-\int\big(1-u^2\big)^ju^n\,du .\]
+
+\medskip\emph{Case (2), $n=2j+1$: Step 1, save one factor $\cos x$.}
+\begin{align*}
+\sin^mx\cos^nx&=\sin^mx\,\big(\cos^2x\big)^j\cdot\cos x &&\text{($n=2j+1$)}\\
+&=\sin^mx\,\big(1-\sin^2x\big)^j\cdot\cos x &&\text{(Pythagorean identity)}
+\end{align*}
+
+\medskip\emph{Case (2): Step 2, substitute.} Let $u=\sin x$, so $du=\cos x\,dx$ (no minus sign). The substitution rule gives $\int u^m(1-u^2)^j\,du$.
+
+\medskip\emph{Cases (1) and (2): Step 3, the integral in $u$.} By the binomial theorem,
+\[\big(1-u^2\big)^j=\sum_{l=0}^j(-1)^l\binom jl u^{2l}.\]
+In case (1) the integrand in $u$ is therefore $\sum_l(-1)^l\binom jl u^{2l+n}$, and in case (2) it is $\sum_l(-1)^l\binom jl u^{2l+m}$. For a term $u^p$: if $p\ne-1$ its integral is $\frac{u^{p+1}}{p+1}$ (formula (2) of Section~8.1), and if $p=-1$ it is $\ln\lvert u\rvert$ (formula (10)). Adding the terms, with one constant $C$, and replacing $u$ by $\cos x$ or $\sin x$, gives the integral on $I$.
+%@ t2-binom | expand((1-x**2)**2) == 1-2*x**2+x**4 | 0)). Adding the terms, with one constant $C$, and replacing $u$ by $\cos x$ or $\sin x$, gives the integral on $I$.
+
+\medskip\emph{Case (3): Step 1, lower the even powers.} Let $m=2p$ and $n=2q$ with $p,q\ge0$ integers. Then, by Theorem~\ref{thm:ident}(3),
+\[\sin^mx\cos^nx=\big(\sin^2x\big)^{p}\big(\cos^2x\big)^{q}=\left(\frac{1-\cos2x}2\right)^{p}\left(\frac{1+\cos2x}2\right)^{q}.\]
+Multiplying out gives a polynomial in $\cos2x$ of degree $d=p+q=\frac{m+n}2$, say $\sum_{i=0}^dc_i\cos^i2x$. So the integral is $\sum_ic_i\int\cos^i2x\,dx$, as claimed.
+
+\medskip\emph{Case (3): Step 2, the statement to be proved by induction.} $P(d)$: for every integer $i$ with $0\le i\le d$, the integral $\int\cos^i2x\,dx$ can be evaluated by finitely many of the steps (2) and (3). We use strong induction on $d$.
+
+\medskip\emph{Base case $d=0$.} Only $i=0$ occurs, and $\int1\,dx=x+C$.
+
+\medskip\emph{Inductive step.} Let $d\ge1$ and assume $P(d')$ for all $d'<d$. Take $i$ with $0\le i\le d$. There are three cases.
+
+\emph{(a)} If $i=0$, the integral is $x+C$.
+
+\emph{(b)} If $i$ is odd, say $i=2l+1$, save one factor $\cos2x$ and put $w=\sin2x$, $dw=2\cos2x\,dx$:
+\[\int\cos^i2x\,dx=\int\big(1-\sin^22x\big)^l\cos2x\,dx=\frac12\int\big(1-w^2\big)^l\,dw ,\]
+a polynomial in $w$, which is integrated term by term.
+
+\emph{(c)} If $i\ge2$ is even, put $w=2x$, $dw=2\,dx$, and apply the power-reducing identity to $\cos^2w$:
+\[\int\cos^i2x\,dx=\frac12\int\cos^iw\,dw=\frac12\int\left(\frac{1+\cos2w}2\right)^{i/2}dw .\]
+The integrand is a polynomial in $\cos2w$ of degree $\frac i2\le\frac d2<d$ (because $d\ge1$). So it is a sum of constant multiples of $\int\cos^l2w\,dw$ with $l\le\frac i2<d$, and each of these can be evaluated by $P\big(\frac i2\big)$.
+
+\medskip This proves $P(d)$. By induction $P(d)$ holds for every $d\ge0$, which completes case (3).
+%@ t2-check | all(simplify(diff(-integrate((1-u0**2)**jj*u0**nn,u0).subs(u0,cos(x)),x)-sin(x)**(2*jj+1)*cos(x)**nn) == 0 for jj in range(0,2) for nn in (-3,-2,0,1,2) for u0 in [Symbol('u0')]) and ANT(sin(x)**2/2, sin(x)*cos(x), [Q(1,3)]) == 0 | which completes case (3).
 \end{proof}
-%@ t2-check | all(simplify(diff(-integrate((1-u0**2)**jj*u0**nn,u0).subs(u0,cos(x)),x)-sin(x)**(2*jj+1)*cos(x)**nn) == 0 for jj in range(0,2) for nn in range(-3,3) for u0 in [Symbol('u0')] if nn != -1) | \end{proof}
 
 \begin{proc}{Powers of sine and cosine}{sincos}
 \begin{enumerate}[nosep]
@@ -91,35 +209,162 @@ In (1) and (2) the right-hand side is a finite sum of powers of $u$ (expand $(1-
 \end{enumerate}
 \end{proc}
 
+\medskip\emph{Odd and even powers in a picture.} An odd power keeps the sign of the sine, so over a full period the regions above and below the axis cancel. An even power is never negative, so its areas only add. The two figures show $\sin^3x$ and $\sin^2x$ on $[0,2\pi]$:
+\begin{align*}
+\int_0^\pi\sin^3x\,dx&=\Big[-\cos x+\tfrac13\cos^3x\Big]_0^\pi=\tfrac43,&\int_\pi^{2\pi}\sin^3x\,dx&=-\tfrac43,\\
+\int_0^\pi\sin^2x\,dx&=\tfrac\pi2,&\int_\pi^{2\pi}\sin^2x\,dx&=\tfrac\pi2 .
+\end{align*}
+%@ f-odd-areas | integrate(sin(t)**3,(t,0,pi)) == Q(4,3) and integrate(sin(t)**3,(t,pi,2*pi)) == -Q(4,3) and integrate(sin(t)**2,(t,pi,2*pi)) == pi/2 | \sin^2x\,dx&=\tfrac\pi2 .
+
+\begin{center}
+\begin{tikzpicture}[x=0.95cm,y=1.4cm]
+  \draw[->] (-0.15,0) -- (6.75,0) node[right] {$x$};
+  \draw[->] (0,-1.25) -- (0,1.35) node[above] {$y$};
+  \fill[blue!18] (0,0) -- plot[domain=0:3.1416,samples=60,variable=\t] ({\t},{sin(\t r)*sin(\t r)*sin(\t r)}) -- cycle;
+  \fill[red!18] (3.1416,0) -- plot[domain=3.1416:6.2832,samples=60,variable=\t] ({\t},{sin(\t r)*sin(\t r)*sin(\t r)}) -- cycle;
+  \draw[very thick,blue!70!black,domain=0:6.2832,samples=120,variable=\t] plot ({\t},{sin(\t r)*sin(\t r)*sin(\t r)});
+  \fill (1.5708,1) circle (2pt) node[above,font=\small] {$(\pi/2,\,1)$};
+%@ f-odd-max | sin(pi/2)**3 == 1 and RND(pi/2,4) == Q(15708,10000) | \small] {$(\pi/2,\,1)$};
+  \fill (4.7124,-1) circle (2pt) node[below,font=\small] {$(3\pi/2,\,-1)$};
+%@ f-odd-min | sin(3*pi/2)**3 == -1 and RND(3*pi/2,4) == Q(47124,10000) | \small] {$(3\pi/2,\,-1)$};
+  \node[font=\small] at (1.5708,0.35) {$+4/3$};
+  \node[font=\small] at (4.7124,-0.35) {$-4/3$};
+  \node[below left,font=\small] at (3.1416,0) {$\pi$};
+  \node[above,font=\small] at (6.2832,0.05) {$2\pi$};
+  \node[right,font=\small] at (3.6,0.9) {$y=\sin^3x$};
+\end{tikzpicture}
+\end{center}
+\begin{center}\small An odd power: the two lobes of $\sin^3x$ have signed areas $+\frac43$ and $-\frac43$, so $\int_0^{2\pi}\sin^3x\,dx=0$.\end{center}
+
+\begin{center}
+\begin{tikzpicture}[x=0.95cm,y=1.4cm]
+  \draw[->] (-0.15,0) -- (6.75,0) node[right] {$x$};
+  \draw[->] (0,-0.2) -- (0,1.35) node[above] {$y$};
+  \fill[blue!18] (0,0) -- plot[domain=0:6.2832,samples=120,variable=\t] ({\t},{sin(\t r)*sin(\t r)}) -- cycle;
+  \draw[dashed,gray] (0,0.5) -- (6.2832,0.5);
+  \draw[very thick,blue!70!black,domain=0:6.2832,samples=120,variable=\t] plot ({\t},{sin(\t r)*sin(\t r)});
+  \fill (1.5708,1) circle (2pt) node[above,font=\small] {$(\pi/2,\,1)$};
+%@ f-even-p1 | sin(pi/2)**2 == 1 and RND(pi/2,4) == Q(15708,10000) | \small] {$(\pi/2,\,1)$};
+  \fill (4.7124,1) circle (2pt) node[above,font=\small] {$(3\pi/2,\,1)$};
+%@ f-even-p2 | sin(3*pi/2)**2 == 1 and RND(3*pi/2,4) == Q(47124,10000) | \small] {$(3\pi/2,\,1)$};
+  \node[font=\small] at (1.5708,0.25) {$+\pi/2$};
+  \node[font=\small] at (4.7124,0.25) {$+\pi/2$};
+  \node[below,font=\small] at (3.1416,0) {$\pi$};
+  \node[below,font=\small] at (6.2832,0) {$2\pi$};
+  \node[above left,font=\small] at (0,0.5) {$1/2$};
+  \node[right,font=\small] at (6.35,0.7) {$y=\sin^2x$};
+\end{tikzpicture}
+\end{center}
+\begin{center}\small An even power: $\sin^2x\ge0$, and the two halves each have area $\frac\pi2$, so $\int_0^{2\pi}\sin^2x\,dx=\pi$.\end{center}
+
 \begin{exmp}{A square of the sine of a multiple angle}{m1}
 Find $\int\sin^23x\,dx$, and compare with the reduction formula of Section~8.2.
 
-\textbf{Solution.} Both powers are even (the power of $\cos$ is $0$), so we use $\sin^2w=\frac{1-\cos2w}2$ with $w=3x$:
-\[\int\sin^23x\,dx=\int\frac{1-\cos6x}2\,dx=\frac x2-\frac12\cdot\frac{\sin6x}6+C=\frac x2-\frac{\sin6x}{12}+C .\]
-%@ m1a | simplify(diff(x/2-sin(6*x)/12,x)-sin(3*x)**2) == 0 | =\frac x2-\frac12\cdot\frac{\sin6x}6+C=\frac x2-\frac{\sin6x}{12}+C .\]
-Here $\int\cos6x\,dx=\frac{\sin6x}6$ is formula (3) of Section~8.1 with $a=6$.
+\textbf{Solution.} \emph{Why this method.} The power of the sine is $2$ and the power of the cosine is $0$: \emph{both even}, so there is no spare factor to save. This is case (3) of Theorem~\ref{thm:sincos}, and we use a power-reducing identity.
 
-\emph{Compare.} Theorem~\ref{8.2-thm:redtrig} with $n=2$ and $w=3x$ gives $\int\sin^2w\,dw=-\frac{\sin w\cos w}2+\frac w2$, so $\int\sin^23x\,dx=\frac13\left(-\frac{\sin3x\cos3x}2+\frac{3x}2\right)=\frac x2-\frac{\sin3x\cos3x}6$. This agrees with the first answer, because $\sin6x=2\sin3x\cos3x$ (Theorem~\ref{thm:ident}(2)) gives $\frac{\sin6x}{12}=\frac{\sin3x\cos3x}6$.
-%@ m1b | simplify(Q(1,3)*(-sin(3*x)*cos(3*x)/2+3*x/2)-(x/2-sin(3*x)*cos(3*x)/6)) == 0 and simplify(sin(6*x)/12-sin(3*x)*cos(3*x)/6) == 0 | gives $\frac{\sin6x}{12}=\frac{\sin3x\cos3x}6$.
-\emph{Check by an area.} Over one period of $\sin3x$ ($0\le x\le\frac{2\pi}3$) the average of $\sin^23x$ is $\frac12$, so $\int_0^{2\pi/3}\sin^23x\,dx$ should be $\frac12\cdot\frac{2\pi}3=\frac\pi3$. The antiderivative gives $\frac{\pi}3-\frac{\sin4\pi}{12}-0=\frac\pi3$.
-%@ m1c | simplify((x/2-sin(6*x)/12).subs(x,2*pi/3)-(x/2-sin(6*x)/12).subs(x,0)-pi/3) == 0 | The antiderivative gives $\frac{\pi}3-\frac{\sin4\pi}{12}-0=\frac\pi3$.
+\medskip\emph{Step 1: the identity.} In $\sin^2w=\frac{1-\cos2w}2$ put $w=3x$, so $2w=6x$:
+\[\sin^23x=\frac{1-\cos6x}2=\frac12-\frac12\cos6x .\]
+
+\medskip\emph{Step 2: the inner integral.} Let $u=6x$, $du=6\,dx$:
+\[\int\cos6x\,dx=\frac16\int\cos u\,du=\frac16\sin u=\frac{\sin6x}6 .\]
+This is formula (3) of Section~8.1 with $a=6$.
+
+\medskip\emph{Step 3: integrate term by term.}
+\begin{align*}
+\int\sin^23x\,dx&=\frac12\int1\,dx-\frac12\int\cos6x\,dx &&\text{(Step 1; linearity)}\\
+&=\frac x2-\frac12\cdot\frac{\sin6x}6+C &&\text{(Step 2)}\\
+&=\frac x2-\frac{\sin6x}{12}+C &&\text{(multiply)}
+\end{align*}
+%@ m1a | ANT(x/2-sin(6*x)/12, sin(3*x)**2, [Q(1,3),Q(7,5)]) == 0 | 2}+C &&\text{(multiply)}
+
+\medskip\emph{Conclusion.} For all real $x$, $\int\sin^23x\,dx=\frac x2-\frac{\sin6x}{12}+C$.
+
+\medskip\emph{Compare with Section~8.2.} Theorem~\ref{8.2-thm:redtrig} with $n=2$, in the variable $w$, reads
+\[\int\sin^2w\,dw=-\frac{\sin w\cos w}2+\frac12\int1\,dw=-\frac{\sin w\cos w}2+\frac w2 .\]
+With $w=3x$, $dw=3\,dx$, so $dx=\frac13\,dw$:
+\begin{align*}
+\int\sin^23x\,dx&=\frac13\left(-\frac{\sin3x\cos3x}2+\frac{3x}2\right)+C &&\text{(substitution)}\\
+&=\frac x2-\frac{\sin3x\cos3x}6+C &&\text{(multiply by $\tfrac13$)}
+\end{align*}
+%@ m1b | simplify(Q(1,3)*(-sin(3*x)*cos(3*x)/2+3*x/2)-(x/2-sin(3*x)*cos(3*x)/6)) == 0 | multiply by $\tfrac13$)}
+
+The two answers look different. The double-angle identity $\sin2w=2\sin w\cos w$ with $w=3x$ (Theorem~\ref{thm:ident}(2)) gives
+\[\frac{\sin6x}{12}=\frac{2\sin3x\cos3x}{12}=\frac{\sin3x\cos3x}6 ,\]
+so the two antiderivatives are the same function: they differ by the constant $0$.
+%@ m1d | simplify(sin(6*x)/12-sin(3*x)*cos(3*x)/6) == 0 | differ by the constant $0$.
+
+\medskip\emph{Check by differentiating.} $\frac{d}{dx}\left[\frac x2-\frac{\sin6x}{12}\right]=\frac12-\frac{6\cos6x}{12}=\frac{1-\cos6x}2=\sin^23x$.
+
+\emph{Check by an area.} Over $0\le x\le\frac{2\pi}3$, one period of $\sin3x$, the average value of $\sin^23x$ is $\frac12$. So $\int_0^{2\pi/3}\sin^23x\,dx$ should be $\frac12\cdot\frac{2\pi}3=\frac\pi3$. The integrand is continuous, and the antiderivative gives $\left(\frac\pi3-\frac{\sin4\pi}{12}\right)-\left(0-\frac{\sin0}{12}\right)=\frac\pi3$, since $\sin4\pi=\sin0=0$.
+%@ m1c | simplify((x/2-sin(6*x)/12).subs(x,2*pi/3)-(x/2-sin(6*x)/12).subs(x,0)) == pi/3 | since $\sin4\pi=\sin0=0$.
+
+\begin{center}
+\begin{tikzpicture}[x=4.2cm,y=2.2cm]
+  \draw[->] (-0.08,0) -- (2.35,0) node[right] {$x$};
+  \draw[->] (0,-0.1) -- (0,1.4) node[above] {$y$};
+  \fill[blue!15] (0,0) -- plot[domain=0:2.0944,samples=100,variable=\t] ({\t},{sin(3*\t r)*sin(3*\t r)}) -- (2.0944,0) -- cycle;
+  \draw[dashed,thick,gray] (0,0.5) -- (2.0944,0.5) -- (2.0944,0);
+  \draw[very thick,blue!70!black,domain=0:2.0944,samples=100,variable=\t] plot ({\t},{sin(3*\t r)*sin(3*\t r)});
+  \fill (0.5236,1) circle (2pt) node[above,font=\small] {$(\pi/6,\,1)$};
+%@ f-m1-p1 | sin(3*pi/6)**2 == 1 and RND(pi/6,4) == Q(5236,10000) | \small] {$(\pi/6,\,1)$};
+  \fill (1.5708,1) circle (2pt) node[above,font=\small] {$(\pi/2,\,1)$};
+%@ f-m1-p2 | sin(3*pi/2)**2 == 1 and RND(pi/2,4) == Q(15708,10000) | \small] {$(\pi/2,\,1)$};
+  \fill (1.0472,0) circle (2pt) node[below,font=\small] {$\pi/3$};
+%@ f-m1-z | sin(3*pi/3)**2 == 0 and RND(pi/3,4) == Q(10472,10000) | font=\small] {$\pi/3$};
+  \node[below,font=\small] at (2.0944,0) {$2\pi/3$};
+  \node[above left,font=\small] at (0,0.5) {$1/2$};
+  \node[right,font=\small] at (1.8,1.15) {$y=\sin^23x$};
+\end{tikzpicture}
+\end{center}
+\begin{center}\small The area under $\sin^23x$ on $\left[0,\frac{2\pi}3\right]$ equals the area $\frac\pi3$ of the dashed rectangle of height $\frac12$: the parts above the level $\frac12$ fill the gaps below it.\end{center}
 \end{exmp}
 
 \begin{exmp}{An odd power of sine, and the area under the curve}{m2}
 Evaluate $\displaystyle\int_0^{\pi/2}\sin^3x\cos^2x\,dx$. This is the area under $y=\sin^3x\cos^2x$ (Figure~1).
 
-\textbf{Solution.} The power of $\sin x$ is odd, $m=3=2\cdot1+1$ (so $j=1$) and $n=2$. Set aside one $\sin x$ and convert $\sin^2x=1-\cos^2x$ (Pythagorean identity):
-\[\sin^3x\cos^2x=\sin^2x\cos^2x\cdot\sin x=\big(1-\cos^2x\big)\cos^2x\sin x .\]
-Let $u=\cos x$, $du=-\sin x\,dx$. Then $\int\sin^3x\cos^2x\,dx=-\int\big(1-u^2\big)u^2\,du=-\int\big(u^2-u^4\big)du=-\frac{u^3}3+\frac{u^5}5+C$, so
-\[\int\sin^3x\cos^2x\,dx=-\frac{\cos^3x}3+\frac{\cos^5x}5+C .\]
-%@ m2a | simplify(diff(-cos(x)**3/3+cos(x)**5/5,x)-sin(x)**3*cos(x)**2) == 0 | =-\frac{\cos^3x}3+\frac{\cos^5x}5+C .\]
-\emph{Check by differentiating.} By the Chain Rule, $\frac{d}{dx}\left[-\frac{\cos^3x}3+\frac{\cos^5x}5\right]=\cos^2x\sin x-\cos^4x\sin x=\cos^2x\sin x\big(1-\cos^2x\big)=\sin^3x\cos^2x$.
+\textbf{Solution.} \emph{Why this method.} The power of $\sin x$ is odd, $m=3=2\cdot1+1$ (so $j=1$), and $n=2$ is even. This is case (1) of Theorem~\ref{thm:sincos}: save one factor $\sin x$ for $du$ and turn the remaining even power $\sin^2x$ into cosines.
 
-\emph{The definite integral.} At $x=\frac\pi2$ we have $\cos x=0$, so the antiderivative is $0$; at $x=0$ we have $\cos x=1$, so it is $-\frac13+\frac15=-\frac2{15}$. Hence
-\[\int_0^{\pi/2}\sin^3x\cos^2x\,dx=0-\left(-\frac2{15}\right)=\frac2{15}\approx0.1333 .\]
-%@ m2b | integrate(sin(x)**3*cos(x)**2,(x,0,pi/2)) == Q(2,15) and (-Q(1,3)+Q(1,5)) == -Q(2,15) | =0-\left(-\frac2{15}\right)=\frac2{15}\approx0.1333 .\]
-\emph{Plausibility.} The curve starts at $0$, rises to a maximum and returns to $0$. Its maximum is at $\tan^2x=\frac32$ (set the derivative $\sin^2x\cos x\left(3\cos^2x-2\sin^2x\right)$ equal to $0$), where $\sin^2x=\frac35$, $\cos^2x=\frac25$, and the height is $\frac25\left(\frac35\right)^{3/2}\approx0.1859$. The area is less than $0.1859\cdot\frac\pi2\approx0.292$, and $0.1333$ is a sensible fraction of it.
-%@ m2c | (lambda x0: simplify(diff(sin(t)**3*cos(t)**2,t).subs(t,x0)) == 0 and abs(float(x0)-0.88608) < 1e-5 and abs(float(sin(x0)**3*cos(x0)**2)-0.18590) < 1e-5 and simplify(sin(x0)**3*cos(x0)**2-Q(2,5)*Q(3,5)**Q(3,2)) == 0)(atan(sqrt(Q(3,2)))) | and $0.1333$ is a sensible fraction of it.
+\medskip\emph{Step 1: save and convert.}
+\begin{align*}
+\sin^3x\cos^2x&=\sin^2x\cos^2x\cdot\sin x &&\text{(save one $\sin x$)}\\
+&=\big(1-\cos^2x\big)\cos^2x\cdot\sin x &&\text{(Pythagorean: $\sin^2x=1-\cos^2x$)}
+\end{align*}
+
+\medskip\emph{Step 2: substitute.} Let $u=\cos x$, $du=-\sin x\,dx$, so $\sin x\,dx=-du$.
+\begin{align*}
+\int\sin^3x\cos^2x\,dx&=-\int\big(1-u^2\big)u^2\,du &&\text{(substitution)}\\
+&=-\int\big(u^2-u^4\big)\,du &&\text{(multiply out)}\\
+&=-\frac{u^3}3+\frac{u^5}5+C &&\text{(power rule, each term)}
+\end{align*}
+
+\medskip\emph{Step 3: back-substitute} $u=\cos x$:
+\[\int\sin^3x\cos^2x\,dx=-\frac{\cos^3x}3+\frac{\cos^5x}5+C .\]
+%@ m2a | ANT(-cos(x)**3/3+cos(x)**5/5, sin(x)**3*cos(x)**2, [Q(1,3),Q(7,5),Q(11,4)]) == 0 | +\frac{\cos^5x}5+C .\]
+
+\medskip\emph{Step 4: the definite integral.} The integrand is continuous on $\left[0,\frac\pi2\right]$, so we may use the antiderivative $F(x)=-\frac13\cos^3x+\frac15\cos^5x$. The values needed are $\cos\frac\pi2=0$ and $\cos0=1$:
+\begin{align*}
+F\left(\tfrac\pi2\right)&=-\tfrac13\cdot0+\tfrac15\cdot0=0 &&\text{($\cos\frac\pi2=0$)}\\
+F(0)&=-\tfrac13+\tfrac15=-\tfrac2{15} &&\text{($\cos0=1$; common denominator $15$)}
+\end{align*}
+Hence
+\[\int_0^{\pi/2}\sin^3x\cos^2x\,dx=F\left(\tfrac\pi2\right)-F(0)=0-\left(-\frac2{15}\right)=\frac2{15}\approx0.1333 .\]
+%@ m2b | integrate(sin(x)**3*cos(x)**2,(x,0,pi/2)) == Q(2,15) and RND(Q(2,15),4) == Q(1333,10000) | 2{15}\approx0.1333 .\]
+
+\medskip\emph{Conclusion.} The antiderivative of Step 3 holds for all real $x$, and the area under the curve in Figure~1 is $\frac2{15}$.
+
+\emph{Check by differentiating.} By the Chain Rule,
+\begin{align*}
+F'(x)&=\cos^2x\sin x-\cos^4x\sin x &&\text{($\tfrac{d}{dx}\cos x=-\sin x$)}\\
+&=\cos^2x\sin x\big(1-\cos^2x\big)=\sin^3x\cos^2x &&\text{(factor; Pythagorean identity)}
+\end{align*}
+
+\medskip\emph{Check by changing the limits.} With $u=\cos x$, $x=0$ gives $u=1$ and $x=\frac\pi2$ gives $u=0$, so the integral is $-\int_1^0(u^2-u^4)\,du=\int_0^1(u^2-u^4)\,du=\frac13-\frac15=\frac2{15}$.
+%@ m2e | integrate(t**2-t**4,(t,0,1)) == Q(2,15) | 3-\frac15=\frac2{15}$.
+
+\medskip\emph{Plausibility.} The curve starts at $0$, rises to a maximum and returns to $0$. For the maximum, differentiate:
+\[\frac{d}{dx}\big(\sin^3x\cos^2x\big)=3\sin^2x\cos^3x-2\sin^4x\cos x=\sin^2x\cos x\big(3\cos^2x-2\sin^2x\big).\]
+Inside $\left(0,\frac\pi2\right)$ the first factors are positive, so the derivative is $0$ exactly when $3\cos^2x=2\sin^2x$, that is $\tan^2x=\frac32$. Then $\cos^2x=\frac1{1+\tan^2x}=\frac25$ and $\sin^2x=1-\frac25=\frac35$, so the height there is $\frac25\left(\frac35\right)^{3/2}\approx0.1859$. The area is less than $0.1859\cdot\frac\pi2\approx0.292$, and $0.1333$ is a sensible fraction of it.
+%@ m2c | (lambda x0: simplify(diff(sin(t)**3*cos(t)**2,t).subs(t,x0)) == 0 and abs(float(x0)-0.88608) < 1e-5 and abs(float(sin(x0)**3*cos(x0)**2)-0.18590) < 1e-5 and abs(float(0.1859*pi/2)-0.292) < 1e-3 and simplify(sin(x0)**3*cos(x0)**2-Q(2,5)*Q(3,5)**Q(3,2)) == 0)(atan(sqrt(Q(3,2)))) and RND(Q(2,5)*Q(3,5)**Q(3,2),4) == Q(1859,10000) | 3$ is a sensible fraction of it.
 
 \begin{center}
 \begin{tikzpicture}[x=3.2cm,y=18cm]
@@ -127,13 +372,15 @@ Let $u=\cos x$, $du=-\sin x\,dx$. Then $\int\sin^3x\cos^2x\,dx=-\int\big(1-u^2\b
   \draw[->] (0,-0.01) -- (0,0.235) node[above] {$y$};
   \fill[blue!15] (0,0) -- plot[domain=0:1.5708,samples=60,variable=\t] ({\t},{sin(\t r)*sin(\t r)*sin(\t r)*cos(\t r)*cos(\t r)}) -- (1.5708,0) -- cycle;
   \draw[very thick,blue!70!black,domain=0:1.6,samples=80,variable=\t] plot ({\t},{sin(\t r)*sin(\t r)*sin(\t r)*cos(\t r)*cos(\t r)});
-  \fill (0.88608,0.18590) circle (1.6pt) node[above,font=\small] {$(0.886,\,0.186)$};
-%@ g1-peak | (lambda x0: simplify(diff(sin(t)**3*cos(t)**2,t).subs(t,x0)) == 0 and abs(float(x0)-0.88608) < 1e-5 and abs(float(sin(x0)**3*cos(x0)**2)-0.18590) < 1e-5 and simplify(sin(x0)**2-Q(3,5)) == 0)(atan(sqrt(Q(3,2)))) | \fill (0.88608,0.18590) circle (1.6pt) node[above,font=\small] {$(0.886,\,0.186)$};
-  \fill (1.5708,0) circle (1.6pt) node[below,font=\small] {$\frac\pi2$};
-%@ g1-end | sin(pi/2)**3*cos(pi/2)**2 == 0 and abs(float(pi/2)-1.5708) < 1e-4 | \fill (1.5708,0) circle (1.6pt) node[below,font=\small] {$\frac\pi2$};
-  \node[font=\small] at (1.0,0.06) {area $2/15$};
-%@ g1-area | abs(float(Q(2,15))-0.1333) < 1e-4 and integrate(sin(t)**3*cos(t)**2,(t,0,pi/2)) == Q(2,15) | \node[font=\small] at (1.0,0.06) {area $2/15$};
-  \node[font=\small,anchor=west] at (1.62,0.1) {$y=\sin^3x\cos^2x$};
+  \draw[dashed,gray] (0.88608,0) -- (0.88608,0.18590);
+  \fill (0.88608,0.18590) circle (2pt) node[above,font=\small] {$(0.886,\,0.186)$};
+%@ g1-peak | (lambda x0: abs(float(x0)-0.88608) < 1e-5 and simplify(sin(x0)**2-Q(3,5)) == 0 and RND(Q(2,5)*Q(3,5)**Q(3,2),4) == Q(1859,10000))(atan(sqrt(Q(3,2)))) and RND(Q(2,5)*Q(3,5)**Q(3,2),3) == Q(186,1000) | ] {$(0.886,\,0.186)$};
+  \fill (1.5708,0) circle (2pt) node[below,font=\small] {$\pi/2$};
+%@ g1-end | sin(pi/2)**3*cos(pi/2)**2 == 0 and RND(pi/2,4) == Q(15708,10000) | font=\small] {$\pi/2$};
+  \node[below,font=\small] at (0.88608,-0.003) {$0.886$};
+  \node[font=\small] at (1.17,0.045) {area $2/15$};
+%@ g1-area | integrate(sin(t)**3*cos(t)**2,(t,0,pi/2)) == Q(2,15) | ,0.045) {area $2/15$};
+  \node[font=\small,anchor=west] at (1.45,0.13) {$y=\sin^3x\cos^2x$};
 \end{tikzpicture}
 \end{center}
 \begin{center}\small Figure 1. The region under $y=\sin^3x\cos^2x$ on $\left[0,\frac\pi2\right]$. The maximum is at $\tan x=\sqrt{3/2}$, and the area is $\frac2{15}$.\end{center}
@@ -146,27 +393,114 @@ Evaluate $\int\sin^2x\cos^3x\,dx$. Say which factor you set aside, and check by 
 \begin{exmp}{Both powers even}{m3}
 Find $\int\sin^2x\cos^4x\,dx$.
 
-\textbf{Solution.} Both powers are even. Group $\sin^2x\cos^4x=\big(\sin x\cos x\big)^2\cos^2x$ and use $\sin x\cos x=\frac12\sin2x$ (double angle) and $\cos^2x=\frac{1+\cos2x}2$:
-\[\sin^2x\cos^4x=\frac{\sin^22x}4\cdot\frac{1+\cos2x}2=\frac18\sin^22x+\frac18\sin^22x\cos2x .\]
-For the first term use $\sin^22x=\frac{1-\cos4x}2$. For the second term the power of $\sin2x$ is $2$ but there is a factor $\cos2x$ to the first power: let $w=\sin2x$, $dw=2\cos2x\,dx$. Therefore
-\[\int\sin^2x\cos^4x\,dx=\frac1{16}\int(1-\cos4x)\,dx+\frac18\cdot\frac12\int w^2\,dw=\frac x{16}-\frac{\sin4x}{64}+\frac{\sin^32x}{48}+C .\]
-%@ m3a | simplify(diff(x/16-sin(4*x)/64+sin(2*x)**3/48,x)-sin(x)**2*cos(x)**4) == 0 and simplify(sin(x)**2*cos(x)**4-(sin(2*x)**2/8+sin(2*x)**2*cos(2*x)/8)) == 0 | =\frac x{16}-\frac{\sin4x}{64}+\frac{\sin^32x}{48}+C .\]
-(The coefficients: $\frac18\cdot\frac12\cdot\frac{w^3}3=\frac{w^3}{48}$ and $\frac1{16}\cdot\frac{\sin4x}4=\frac{\sin4x}{64}$.)
+\textbf{Solution.} \emph{Why this method.} The powers $2$ and $4$ are \emph{both even}, case (3) of Theorem~\ref{thm:sincos}. We can save work by pairing a sine with a cosine first, because $\sin x\cos x$ is half of $\sin2x$.
 
-\emph{Check by differentiating.} $\frac{d}{dx}\left[\frac x{16}-\frac{\sin4x}{64}+\frac{\sin^32x}{48}\right]=\frac1{16}-\frac{\cos4x}{16}+\frac{\sin^22x\cos2x}8$. Since $1-\cos4x=2\sin^22x$, the first two terms give $\frac{\sin^22x}8$, and the sum is $\frac{\sin^22x}8(1+\cos2x)=\frac{\sin^22x}8\cdot2\cos^2x=\frac{4\sin^2x\cos^2x\cdot\cos^2x}4=\sin^2x\cos^4x$.
-%@ m3b | simplify(diff(x/16-sin(4*x)/64+sin(2*x)**3/48,x)-(Q(1,16)-cos(4*x)/16+sin(2*x)**2*cos(2*x)/8)) == 0 and simplify(sin(2*x)**2*(1+cos(2*x))/8-sin(x)**2*cos(x)**4) == 0 | $\frac{\sin^22x}8(1+\cos2x)=\frac{\sin^22x}8\cdot2\cos^2x=\frac{4\sin^2x\cos^2x\cdot\cos^2x}4=\sin^2x\cos^4x$.
+\medskip\emph{Step 1: first round of identities.} The double-angle identity gives $\sin x\cos x=\frac12\sin2x$, and the power-reducing identity gives $\cos^2x=\frac{1+\cos2x}2$:
+\begin{align*}
+\sin^2x\cos^4x&=\big(\sin x\cos x\big)^2\cos^2x &&\text{(regroup the powers)}\\
+&=\left(\frac{\sin2x}2\right)^2\cdot\frac{1+\cos2x}2 &&\text{(the two identities)}\\
+&=\frac{\sin^22x}4\cdot\frac{1+\cos2x}2 &&\text{(square the fraction)}\\
+&=\frac18\sin^22x+\frac18\sin^22x\cos2x &&\text{(multiply out)}
+\end{align*}
+
+\medskip\emph{Step 2: first term, second round.} $\sin^22x$ is still an even power. Apply $\sin^2w=\frac{1-\cos2w}2$ with $w=2x$:
+\begin{align*}
+\frac18\sin^22x&=\frac18\cdot\frac{1-\cos4x}2=\frac1{16}-\frac1{16}\cos4x &&\text{(power-reducing)}\\
+\int\frac18\sin^22x\,dx&=\frac x{16}-\frac1{16}\cdot\frac{\sin4x}4=\frac x{16}-\frac{\sin4x}{64} &&\text{(formula (3), $a=4$)}
+\end{align*}
+
+\medskip\emph{Step 3: second term, an odd power.} Here $\cos2x$ appears to the first power, so save it. Let $w=\sin2x$, $dw=2\cos2x\,dx$, so $\cos2x\,dx=\frac12\,dw$:
+\begin{align*}
+\int\frac18\sin^22x\cos2x\,dx&=\frac18\cdot\frac12\int w^2\,dw &&\text{(substitution)}\\
+&=\frac1{16}\cdot\frac{w^3}3=\frac{w^3}{48} &&\text{(power rule)}\\
+&=\frac{\sin^32x}{48} &&\text{(back-substitute $w=\sin2x$)}
+\end{align*}
+
+\medskip\emph{Step 4: add.}
+\[\int\sin^2x\cos^4x\,dx=\frac x{16}-\frac{\sin4x}{64}+\frac{\sin^32x}{48}+C .\]
+%@ m3a | ANT(x/16-sin(4*x)/64+sin(2*x)**3/48, sin(x)**2*cos(x)**4, [Q(1,3),Q(7,5),Q(11,4)]) == 0 | \frac{\sin^32x}{48}+C .\]
+
+\medskip\emph{Conclusion.} The formula holds for all real $x$.
+
+\emph{Check by differentiating.}
+\begin{align*}
+\frac{d}{dx}\Big[\ldots\Big]&=\frac1{16}-\frac{4\cos4x}{64}+\frac{3\sin^22x\cdot2\cos2x}{48} &&\text{(Chain Rule)}\\
+&=\frac{1-\cos4x}{16}+\frac{\sin^22x\cos2x}8 &&\text{(simplify)}\\
+&=\frac{\sin^22x}8+\frac{\sin^22x\cos2x}8 &&\text{($1-\cos4x=2\sin^22x$)}\\
+&=\frac{\sin^22x}8\big(1+\cos2x\big)=\frac{4\sin^2x\cos^2x}8\cdot2\cos^2x &&\text{(double angle, twice)}
+\end{align*}
+and the last product is $\sin^2x\cos^4x$.
+%@ m3b | simplify(Q(1,16)-cos(4*x)/16+sin(2*x)**2*cos(2*x)/8-sin(x)**2*cos(x)**4) == 0 | product is $\sin^2x\cos^4x$.
+
+\medskip\emph{Check by a second method: expand everything.} With $c_2=\cos2x$ the identities give $\sin^2x\cos^4x=\frac{1-c_2}2\left(\frac{1+c_2}2\right)^2=\frac18\big(1+c_2-c_2^2-c_2^3\big)$. The three integrals are
+\begin{align*}
+\int\cos2x\,dx&=\tfrac12\sin2x &&\text{(formula (3))}\\
+\int\cos^22x\,dx&=\int\frac{1+\cos4x}2\,dx=\frac x2+\frac{\sin4x}8 &&\text{(second round)}\\
+\int\cos^32x\,dx&=\int\big(1-\sin^22x\big)\cos2x\,dx=\frac{\sin2x}2-\frac{\sin^32x}6 &&\text{($w=\sin2x$)}
+\end{align*}
+so $\frac18\left(x+\frac{\sin2x}2-\frac x2-\frac{\sin4x}8-\frac{\sin2x}2+\frac{\sin^32x}6\right)=\frac x{16}-\frac{\sin4x}{64}+\frac{\sin^32x}{48}$, the same function.
+%@ m3c | simplify(Q(1,8)*(x+sin(2*x)/2-x/2-sin(4*x)/8-sin(2*x)/2+sin(2*x)**3/6)-(x/16-sin(4*x)/64+sin(2*x)**3/48)) == 0 | 8}$, the same function.
 \end{exmp}
 
 \begin{exmp}{An even power under a root: the absolute value}{m4}
 Evaluate (a) $\displaystyle\int_0^{\pi}\big(1-\cos2x\big)^{3/2}\,dx$ and (b) $\displaystyle\int_0^{2\pi}\big(1-\cos2x\big)^{3/2}\,dx$.
 
-\textbf{Solution.} By the power-reducing identity, $1-\cos2x=2\sin^2x$. A power $\frac32$ of a square needs care: for $a\ge0$ we have $\big(a^2\big)^{3/2}=a^3$, but for a number $s$ of either sign $\big(s^2\big)^{3/2}=\lvert s\rvert^3$. Hence
-\[\big(1-\cos2x\big)^{3/2}=\big(2\sin^2x\big)^{3/2}=2\sqrt2\,\lvert\sin x\rvert^3 .\]
-(a) On $[0,\pi]$ we have $\sin x\ge0$, so $\lvert\sin x\rvert^3=\sin^3x$. By Theorem~\ref{thm:sincos}(1) (or Section~8.2, $n=3$), an antiderivative of $\sin^3x$ is $-\cos x+\frac{\cos^3x}3$, whose change over $[0,\pi]$ is $\left(1-\frac13\right)-\left(-1+\frac13\right)=\frac43$. So
-\[\int_0^\pi\big(1-\cos2x\big)^{3/2}dx=2\sqrt2\cdot\frac43=\frac{8\sqrt2}3\approx3.7712 .\]
-%@ m4a | integrate(sin(x)**3,(x,0,pi)) == Q(4,3) and abs(float(Integral((1-cos(2*x))**Q(3,2),(x,0,pi)).evalf())-3.7712) < 1e-3 and simplify(2*sqrt(2)*Q(4,3)-8*sqrt(2)/3) == 0 | =\frac{8\sqrt2}3\approx3.7712 .\]
-(b) On $[\pi,2\pi]$ we have $\sin x\le0$, so $\lvert\sin x\rvert^3=-\sin^3x$, and the integral over $[\pi,2\pi]$ is again $\frac{8\sqrt2}3$ (the graph is the same shape, by the symmetry $\lvert\sin(x+\pi)\rvert=\lvert\sin x\rvert$). The total is $\frac{16\sqrt2}3\approx7.5425$. If we had used $\sin^3x$ without the absolute value we would have found $\int_0^{2\pi}\sin^3x\,dx=0$, which is impossible for a positive integrand.
-%@ m4b | all(abs(float((1-cos(2*xv))**Q(3,2)-2*sqrt(2)*Abs(sin(xv))**3)) < 1e-9 for xv in [Q(7,2),Q(5,1),Q(11,2)]) and abs(float(16*sqrt(2)/3)-7.5425) < 1e-3 and integrate(sin(x)**3,(x,0,2*pi)) == 0 and simplify(16*sqrt(2)/3-2*(8*sqrt(2)/3)) == 0 | which is impossible for a positive integrand.
+\textbf{Solution.} \emph{Why this method.} The power-reducing identity turns $1-\cos2x$ into a perfect square, so the root can be taken. But a root of a square is an absolute value, and the sign has to be found on each part of the interval.
+
+\medskip\emph{Step 1: continuity.} $1-\cos2x\ge0$ for all $x$, so $(1-\cos2x)^{3/2}$ is defined and continuous on both intervals.
+
+\medskip\emph{Step 2: rewrite the integrand.} For $a\ge0$ we have $\big(a^2\big)^{3/2}=a^3$, but for a number $s$ of either sign $\big(s^2\big)^{3/2}=\lvert s\rvert^3$. Hence
+\begin{align*}
+\big(1-\cos2x\big)^{3/2}&=\big(2\sin^2x\big)^{3/2} &&\text{(power-reducing: $1-\cos2x=2\sin^2x$)}\\
+&=2^{3/2}\big(\sin^2x\big)^{3/2} &&\text{(power of a product)}\\
+&=2\sqrt2\,\lvert\sin x\rvert^3 &&\text{(root of a square)}
+\end{align*}
+
+\medskip\emph{Step 3: an antiderivative of $\sin^3x$.} The power is odd: save one $\sin x$, write $\sin^2x=1-\cos^2x$, and let $u=\cos x$, $du=-\sin x\,dx$:
+\[\int\sin^3x\,dx=-\int\big(1-u^2\big)\,du=-u+\frac{u^3}3+C=-\cos x+\frac{\cos^3x}3+C .\]
+Call this antiderivative (with $C=0$) $G(x)$. Its values are $G(0)=-1+\frac13=-\frac23$, $G(\pi)=1-\frac13=\frac23$ and $G(2\pi)=-\frac23$, because $\cos0=\cos2\pi=1$ and $\cos\pi=-1$.
+%@ m4g | (lambda G: G.subs(x,0) == -Q(2,3) and G.subs(x,pi) == Q(2,3) and G.subs(x,2*pi) == -Q(2,3))(-cos(x)+cos(x)**3/3) and ANT(-cos(x)+cos(x)**3/3, sin(x)**3, [Q(1,3),Q(7,5)]) == 0 | \pi=1$ and $\cos\pi=-1$.
+
+\medskip\emph{Part (a): the sign on $[0,\pi]$.} Here $\sin x\ge0$, so $\lvert\sin x\rvert^3=\sin^3x$ and
+\[\int_0^\pi\big(1-\cos2x\big)^{3/2}dx=2\sqrt2\,\big(G(\pi)-G(0)\big)=2\sqrt2\cdot\frac43=\frac{8\sqrt2}3\approx3.7712 .\]
+%@ m4a | integrate(sin(x)**3,(x,0,pi)) == Q(4,3) and abs(float(Integral((1-cos(2*x))**Q(3,2),(x,0,pi)).evalf())-3.7712) < 1e-3 and simplify(2*sqrt(2)*Q(4,3)-8*sqrt(2)/3) == 0 | \sqrt2}3\approx3.7712 .\]
+
+\medskip\emph{Part (b): split where the sign changes.} The sine changes sign at $x=\pi$. On $[\pi,2\pi]$ we have $\sin x\le0$, so $\lvert\sin x\rvert^3=-\sin^3x$.
+\begin{align*}
+\int_0^{2\pi}2\sqrt2\,\lvert\sin x\rvert^3dx&=2\sqrt2\left(\int_0^\pi\sin^3x\,dx-\int_\pi^{2\pi}\sin^3x\,dx\right) &&\text{(split at $\pi$)}\\
+&=2\sqrt2\Big(\big(G(\pi)-G(0)\big)-\big(G(2\pi)-G(\pi)\big)\Big) &&\text{(Fundamental Theorem)}\\
+&=2\sqrt2\left(\frac43-\left(-\frac43\right)\right)=\frac{16\sqrt2}3\approx7.5425 &&\text{(Step 3 values)}
+\end{align*}
+%@ m4b | all(abs(float((1-cos(2*xv))**Q(3,2)-2*sqrt(2)*Abs(sin(xv))**3)) < 1e-9 for xv in [Q(7,2),Q(5,1),Q(11,2)]) and abs(float(16*sqrt(2)/3)-7.5425) < 1e-3 and simplify(16*sqrt(2)/3-2*(8*sqrt(2)/3)) == 0 | \text{(Step 3 values)}
+
+\medskip\emph{Conclusion.} (a) $\frac{8\sqrt2}3$; (b) $\frac{16\sqrt2}3$.
+
+\emph{Check.} The identity $\lvert\sin(x+\pi)\rvert=\lvert\sin x\rvert$ says that the second hump is a copy of the first, so (b) must be twice (a), and it is. If we had used $\sin^3x$ without the absolute value we would have found $2\sqrt2\int_0^{2\pi}\sin^3x\,dx=2\sqrt2\,\big(G(2\pi)-G(0)\big)=0$, which is impossible for a nonnegative integrand that is not identically $0$.
+%@ m4c | integrate(sin(x)**3,(x,0,2*pi)) == 0 | is not identically $0$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=0.65cm]
+  \draw[->] (-0.15,0) -- (6.75,0) node[right] {$x$};
+  \draw[->] (0,-3.3) -- (0,3.5) node[above] {$y$};
+  \fill[blue!15] (0,0) -- plot[domain=0:3.1416,samples=60,variable=\t] ({\t},{2.82843*sin(\t r)*sin(\t r)*sin(\t r)}) -- cycle;
+  \fill[blue!15] (3.1416,0) -- plot[domain=3.1416:6.2832,samples=60,variable=\t] ({\t},{-2.82843*sin(\t r)*sin(\t r)*sin(\t r)}) -- cycle;
+  \draw[very thick,blue!70!black,domain=0:3.1416,samples=70,variable=\t] plot ({\t},{2.82843*sin(\t r)*sin(\t r)*sin(\t r)});
+  \draw[very thick,blue!70!black,domain=3.1416:6.2832,samples=70,variable=\t] plot ({\t},{-2.82843*sin(\t r)*sin(\t r)*sin(\t r)});
+  \draw[thick,dashed,red!70!black,domain=3.1416:6.2832,samples=70,variable=\t] plot ({\t},{2.82843*sin(\t r)*sin(\t r)*sin(\t r)});
+  \fill (1.5708,2.8284) circle (2pt) node[above,font=\small] {$(\pi/2,\,2.83)$};
+%@ f-m4-p1 | RND(2*sqrt(2),4) == Q(28284,10000) and RND(2*sqrt(2),2) == Q(283,100) and (1-cos(pi))**Q(3,2) == 2*sqrt(2) | \small] {$(\pi/2,\,2.83)$};
+  \fill (4.7124,2.8284) circle (2pt) node[above,font=\small] {$(3\pi/2,\,2.83)$};
+%@ f-m4-p2 | (1-cos(3*pi))**Q(3,2) == 2*sqrt(2) and RND(3*pi/2,4) == Q(47124,10000) | ] {$(3\pi/2,\,2.83)$};
+  \fill (4.7124,-2.8284) circle (2pt) node[below,font=\small] {$(3\pi/2,\,-2.83)$};
+%@ f-m4-p3 | RND(2*sqrt(2)*sin(3*pi/2)**3,4) == -Q(28284,10000) | ] {$(3\pi/2,\,-2.83)$};
+  \fill (3.1416,0) circle (2pt) node[below left,font=\small] {$\pi$};
+%@ f-m4-z | sin(pi) == 0 and RND(pi,4) == Q(31416,10000) | 2pt) node[below left,font=\small] {$\pi$};
+  \node[above,font=\small] at (6.2832,0.05) {$2\pi$};
+  \node[right,font=\small,blue!70!black] at (6.1,2.0) {$2\surd2\,\lvert\sin x\rvert^3$};
+  \node[right,font=\small,red!70!black] at (5.9,-2.0) {$2\surd2\,\sin^3x$};
+\end{tikzpicture}
+\end{center}
+\begin{center}\small The true integrand (solid) is nonnegative and consists of two equal humps. Dropping the absolute value replaces the second hump by the dashed curve below the axis, and the two areas then cancel.\end{center}
 \end{exmp}
 
 % ---------------------------------------------------------------------
@@ -182,39 +516,133 @@ Consequently every $\int\tan^nx\,dx$ reduces to $\int1\,dx=x$ or to $\int\tan x\
 \[\int\sec^3x\,dx=\frac12\sec x\tan x+\frac12\ln\lvert\sec x+\tan x\rvert+C .\]
 \end{thm}
 \begin{proof}
-\emph{Tangent.} By Theorem~\ref{thm:ident}(1),
-\[\tan^nx=\tan^{n-2}x\tan^2x=\tan^{n-2}x\big(\sec^2x-1\big)=\tan^{n-2}x\sec^2x-\tan^{n-2}x .\]
-In the first term let $u=\tan x$, $du=\sec^2x\,dx$; since $n\ge2$ the exponent $n-2\ge0$ is not $-1$, so $\int u^{n-2}\,du=\frac{u^{n-1}}{n-1}$. This gives the formula.
 
-\emph{Secant.} Write $\sec^nx=\sec^{n-2}x\cdot\sec^2x$ and use parts (Theorem~\ref{8.2-thm:parts}) with $u=\sec^{n-2}x$ and $dv=\sec^2x\,dx$. By the Chain Rule, $du=(n-2)\sec^{n-3}x\cdot\sec x\tan x\,dx=(n-2)\sec^{n-2}x\tan x\,dx$, and $v=\tan x$. Hence
-\[\int\sec^nx\,dx=\sec^{n-2}x\tan x-(n-2)\int\sec^{n-2}x\tan^2x\,dx .\]
-Replace $\tan^2x=\sec^2x-1$: the last integral is $\int\sec^nx\,dx-\int\sec^{n-2}x\,dx$. So
+\medskip\emph{Hypotheses.} (H1) $n\ge2$ is an integer. (H2) $I$ is an interval on which $\cos x\ne0$, so $\tan x$ and $\sec x$ have continuous derivatives on $I$, namely $\sec^2x$ and $\sec x\tan x$.
+
+\medskip\emph{Tangent, Step 1: split off $\tan^2x$.}
+\begin{align*}
+\tan^nx&=\tan^{n-2}x\,\tan^2x &&\text{(laws of exponents; $n-2\ge0$)}\\
+&=\tan^{n-2}x\,\big(\sec^2x-1\big) &&\text{(Pythagorean identity)}\\
+&=\tan^{n-2}x\sec^2x-\tan^{n-2}x &&\text{(multiply out)}
+\end{align*}
+The identity is Theorem~\ref{thm:ident}(1).
+
+\medskip\emph{Tangent, Step 2: substitute in the first term.} Let $u=\tan x$, $du=\sec^2x\,dx$. Since $n-2\ge0$, the exponent is never $-1$, and
+\[\int\tan^{n-2}x\sec^2x\,dx=\int u^{n-2}\,du=\frac{u^{n-1}}{n-1}+C=\frac{\tan^{n-1}x}{n-1}+C .\]
+
+\medskip\emph{Tangent, Step 3: assemble.} Integrating the last line of Step 1 and inserting Step 2 gives the first formula; the constant is absorbed into the remaining integral.
+
+\medskip\emph{Secant, Step 1: choose the parts.} Write $\sec^nx=\sec^{n-2}x\cdot\sec^2x$ and take
+\[\begin{array}{ll}u=\sec^{n-2}x&dv=\sec^2x\,dx\\[2pt]du=(n-2)\sec^{n-3}x\cdot\sec x\tan x\,dx&v=\tan x\end{array}\]
+Here $du$ is found by the Chain Rule, and it equals $(n-2)\sec^{n-2}x\tan x\,dx$. For $n=2$ the function $u$ is the constant $1$ and $du=0$, which the formula also gives. By (H2) $u'$ and $v'$ are continuous, so Theorem~\ref{8.2-thm:parts} applies.
+
+\medskip\emph{Secant, Step 2: integrate by parts.}
+\begin{align*}
+\int\sec^nx\,dx&=\sec^{n-2}x\tan x-\int\tan x\cdot(n-2)\sec^{n-2}x\tan x\,dx &&\text{($uv-\int v\,du$)}\\
+&=\sec^{n-2}x\tan x-(n-2)\int\sec^{n-2}x\tan^2x\,dx &&\text{(collect)}
+\end{align*}
+
+\medskip\emph{Secant, Step 3: return to secants.}
+\begin{align*}
+\int\sec^{n-2}x\tan^2x\,dx&=\int\sec^{n-2}x\big(\sec^2x-1\big)\,dx &&\text{(Pythagorean identity)}\\
+&=\int\sec^nx\,dx-\int\sec^{n-2}x\,dx &&\text{(multiply out; linearity)}
+\end{align*}
+Substituting into Step 2,
 \[\int\sec^nx\,dx=\sec^{n-2}x\tan x-(n-2)\int\sec^nx\,dx+(n-2)\int\sec^{n-2}x\,dx .\]
-The unknown integral appears on both sides. Add $(n-2)\int\sec^nx\,dx$ to both sides:
-\[(n-1)\int\sec^nx\,dx=\sec^{n-2}x\tan x+(n-2)\int\sec^{n-2}x\,dx .\]
-Divide by $n-1\ne0$.
 
-\emph{The consequences.} Applying the tangent formula repeatedly lowers the exponent by $2$ each time, ending at $\tan^0x=1$ (when $n$ is even) or $\tan^1x$ (when $n$ is odd). Applying the secant formula to odd $n$ ends at $\sec^1x$. For $n=3$: $\int\sec^3x\,dx=\frac{\sec x\tan x}2+\frac12\int\sec x\,dx$, and $\int\sec x\,dx=\ln\lvert\sec x+\tan x\rvert+C$.
+\medskip\emph{Secant, Step 4: solve for the unknown integral.} The integral $\int\sec^nx\,dx$ appears on both sides. It exists because $\sec^nx$ is continuous on $I$, and equalities of indefinite integrals are understood up to an added constant. Add $(n-2)\int\sec^nx\,dx$ to both sides:
+\begin{align*}
+\big(1+(n-2)\big)\int\sec^nx\,dx&=\sec^{n-2}x\tan x+(n-2)\int\sec^{n-2}x\,dx &&\text{(add)}\\
+(n-1)\int\sec^nx\,dx&=\sec^{n-2}x\tan x+(n-2)\int\sec^{n-2}x\,dx &&\text{(simplify)}
+\end{align*}
+Since $n\ge2$, $n-1\ne0$, and dividing by $n-1$ gives the second formula.
+
+\medskip\emph{The case $n=3$.} Here $n-2=1$ and $n-1=2$:
+\begin{align*}
+\int\sec^3x\,dx&=\frac{\sec x\tan x}2+\frac12\int\sec x\,dx &&\text{(the formula, $n=3$)}\\
+&=\frac12\sec x\tan x+\frac12\ln\lvert\sec x+\tan x\rvert+C &&\text{(formula (16) of Section 8.1)}
+\end{align*}
+
+\medskip\emph{The consequences, tangent: strong induction on $n$.} Claim: for every $n\ge0$ the integral $\int\tan^nx\,dx$ is obtained from the formula in finitely many steps ending at $\int1\,dx$ or $\int\tan x\,dx$. \emph{Base cases:} $n=0$ gives $\int1\,dx=x+C$, and $n=1$ gives $\int\tan x\,dx=\ln\lvert\sec x\rvert+C$. \emph{Step:} for $n\ge2$ the formula expresses $\int\tan^nx\,dx$ through $\int\tan^{n-2}x\,dx$, to which the claim applies. The parity of the exponent never changes, so even $n$ ends at $\tan^0x=1$ and odd $n$ at $\tan^1x$.
+
+\medskip\emph{The consequences, secant: induction on $l$, where $n=2l+1$.} \emph{Base case $l=0$:} $\int\sec x\,dx=\ln\lvert\sec x+\tan x\rvert+C$. \emph{Step:} for $l\ge1$ the formula expresses $\int\sec^{2l+1}x\,dx$ through $\int\sec^{2l-1}x\,dx=\int\sec^{2(l-1)+1}x\,dx$, which is the case $l-1$. (For even $n$ the same descent ends at $\int\sec^2x\,dx=\tan x+C$.)
+%@ t3-check | all(simplify(diff(tan(x)**(nn-1)/(nn-1),x)-tan(x)**(nn-2)-tan(x)**nn) == 0 and simplify(diff(sec(x)**(nn-2)*tan(x)/(nn-1),x)+Q(nn-2,nn-1)*sec(x)**(nn-2)-sec(x)**nn) == 0 for nn in range(2,9)) and ANT(sec(x)*tan(x)/2+log(sec(x)+tan(x))/2, sec(x)**3, [Q(1,3),Q(7,5)]) == 0 | \sec^2x\,dx=\tan x+C$.)
 \end{proof}
-%@ t3-check | all(simplify(diff(tan(x)**(nn-1)/(nn-1),x)-tan(x)**(nn-2)-tan(x)**nn) == 0 and simplify(diff(sec(x)**(nn-2)*tan(x)/(nn-1),x)+Q(nn-2,nn-1)*sec(x)**(nn-2)-sec(x)**nn) == 0 for nn in range(2,9)) and simplify(diff(sec(x)*tan(x)/2+log(sec(x)+tan(x))/2,x)-sec(x)**3) == 0 | and $\int\sec x\,dx=\ln\lvert\sec x+\tan x\rvert+C$.
 
 \begin{exmp}{Reduction formulas for $\tan^4x$ and $\sec^5x$}{m5}
 Find (a) $\int\tan^4x\,dx$ and (b) $\int\sec^5x\,dx$.
 
-\textbf{Solution.} (a) Apply Theorem~\ref{thm:redtan} with $n=4$, then $n=2$:
-\[\int\tan^4x\,dx=\frac{\tan^3x}3-\int\tan^2x\,dx,\qquad\int\tan^2x\,dx=\tan x-\int\tan^0x\,dx=\tan x-x .\]
-Substituting the second result into the first,
-\[\int\tan^4x\,dx=\frac{\tan^3x}3-\tan x+x+C .\]
-%@ m5a | simplify(diff(tan(x)**3/3-tan(x)+x,x)-tan(x)**4) == 0 and simplify(diff(tan(x)-x,x)-tan(x)**2) == 0 | \int\tan^4x\,dx=\frac{\tan^3x}3-\tan x+x+C .\]
-\emph{Check.} $\frac{d}{dx}\left[\frac{\tan^3x}3-\tan x+x\right]=\tan^2x\sec^2x-\sec^2x+1=\tan^2x\sec^2x-\tan^2x=\tan^2x\big(\sec^2x-1\big)=\tan^4x$.
+\textbf{Solution.} \emph{Why this method.} In (a) there is no secant at all, and in (b) there is an odd power of secant with no tangent; in neither is there a factor $\sec^2x$ or $\sec x\tan x$ to save together with a convertible remainder. Both are handled by Theorem~\ref{thm:redtan}. We work on an interval where $\cos x\ne0$, for example $\left(-\frac\pi2,\frac\pi2\right)$.
 
-(b) With $n=5$, then $n=3$:
+\medskip\emph{(a), Step 1: the formula with $n=4$.}
+\[\int\tan^4x\,dx=\frac{\tan^3x}3-\int\tan^2x\,dx .\]
+
+\medskip\emph{(a), Step 2: the formula with $n=2$.}
+\begin{align*}
+\int\tan^2x\,dx&=\frac{\tan x}1-\int\tan^0x\,dx &&\text{($n-1=1$)}\\
+&=\tan x-x &&\text{($\tan^0x=1$)}
+\end{align*}
+
+\medskip\emph{(a), Step 3: substitute back into Step 1.} Subtracting the whole result of Step 2,
+\[\int\tan^4x\,dx=\frac{\tan^3x}3-\big(\tan x-x\big)+C=\frac{\tan^3x}3-\tan x+x+C .\]
+%@ m5a | ANT(tan(x)**3/3-tan(x)+x, tan(x)**4, [Q(1,3),Q(7,5)]) == 0 and ANT(tan(x)-x, tan(x)**2, [Q(1,3),Q(7,5)]) == 0 | \tan^3x}3-\tan x+x+C .\]
+
+\medskip\emph{(a), conclusion.} The formula holds on every interval where $\cos x\ne0$.
+
+\emph{Check by differentiating.}
+\begin{align*}
+\frac{d}{dx}\left[\frac{\tan^3x}3-\tan x+x\right]&=\tan^2x\sec^2x-\sec^2x+1 &&\text{(Chain Rule)}\\
+&=\tan^2x\sec^2x-\tan^2x &&\text{($\sec^2x-1=\tan^2x$)}\\
+&=\tan^2x\big(\sec^2x-1\big)=\tan^4x &&\text{(factor; identity again)}
+\end{align*}
+
+\medskip\emph{Check by a second method.} Without the theorem: $\tan^4x=\tan^2x\big(\sec^2x-1\big)=\tan^2x\sec^2x-\sec^2x+1$. With $u=\tan x$, $du=\sec^2x\,dx$, the first term integrates to $\frac{u^3}3$, and the others to $-\tan x+x$. The result is the same.
+%@ m5d | NUM((tan(x)**4-(tan(x)**2*sec(x)**2-sec(x)**2+1)).subs(x,Q(1,3)),0) == 0 and NUM((tan(x)**4-(tan(x)**2*sec(x)**2-sec(x)**2+1)).subs(x,Q(7,5)),0) == 0 | 3$, and the others to $-\tan x+x$. The result is the same.
+
+\medskip A definite value: on $\left[0,\frac\pi4\right]$ the integrand is continuous, $\tan\frac\pi4=1$ and $\tan0=0$, so
+\[\int_0^{\pi/4}\tan^4x\,dx=\left(\frac13-1+\frac\pi4\right)-0=\frac\pi4-\frac23\approx0.1187 .\]
+%@ m5e | abs(float(Integral(tan(x)**4,(x,0,pi/4)).evalf(30)-(pi/4-Q(2,3)))) < 1e-20 and RND(pi/4-Q(2,3),4) == Q(1187,10000) | \frac23\approx0.1187 .\]
+
+\begin{center}
+\begin{tikzpicture}[x=2.1cm,y=0.85cm]
+  \draw[->] (-1.75,0) -- (1.95,0) node[right] {$x$};
+  \draw[->] (0,-0.25) -- (0,4.4) node[above] {$y$};
+  \draw[dashed,gray] (1.5708,-0.1) -- (1.5708,4.2);
+  \draw[dashed,gray] (-1.5708,-0.1) -- (-1.5708,4.2);
+  \fill[blue!25] (0,0) -- plot[domain=0:0.7854,samples=40,variable=\t] ({\t},{tan(\t r)*tan(\t r)*tan(\t r)*tan(\t r)}) -- (0.7854,0) -- cycle;
+  \draw[very thick,blue!70!black,domain=-0.962:0.962,samples=100,variable=\t] plot ({\t},{tan(\t r)*tan(\t r)*tan(\t r)*tan(\t r)});
+  \fill (0.7854,1) circle (2pt) node[right,font=\small] {$(\pi/4,\,1)$};
+%@ f-m5-p | tan(pi/4)**4 == 1 and RND(pi/4,4) == Q(7854,10000) | \small] {$(\pi/4,\,1)$};
+  \fill (0,0) circle (2pt);
+%@ f-m5-o | 7*tan(0)**4 == 0 | \fill (0,0) circle (2pt);
+  \node[below,font=\small] at (1.5708,-0.1) {$\pi/2$};
+  \node[below,font=\small] at (-1.5708,-0.1) {$-\pi/2$};
+  \node[below,font=\small] at (0.7854,-0.05) {$\pi/4$};
+  \node[right,font=\small] at (1.03,3.2) {$y=\tan^4x$};
+\end{tikzpicture}
+\end{center}
+\begin{center}\small $y=\tan^4x$ between its vertical asymptotes $x=\pm\frac\pi2$. The shaded area over $\left[0,\frac\pi4\right]$ is $\frac\pi4-\frac23\approx0.1187$.\end{center}
+
+\medskip\emph{(b), Step 1: the formula with $n=5$.} Here $n-2=3$ and $n-1=4$:
 \[\int\sec^5x\,dx=\frac{\sec^3x\tan x}4+\frac34\int\sec^3x\,dx .\]
-Now insert $\int\sec^3x\,dx=\frac{\sec x\tan x}2+\frac12\ln\lvert\sec x+\tan x\rvert$:
+
+\medskip\emph{(b), Step 2: insert the integral of $\sec^3x$} from Theorem~\ref{thm:redtan}:
 \[\int\sec^5x\,dx=\frac{\sec^3x\tan x}4+\frac34\left(\frac{\sec x\tan x}2+\frac12\ln\lvert\sec x+\tan x\rvert\right)+C .\]
-Multiplying out,
+
+\medskip\emph{(b), Step 3: multiply out.} Since $\frac34\cdot\frac12=\frac38$,
 \[\int\sec^5x\,dx=\frac{\sec^3x\tan x}4+\frac{3\sec x\tan x}8+\frac38\ln\lvert\sec x+\tan x\rvert+C .\]
-%@ m5b | simplify(diff(sec(x)**3*tan(x)/4+3*sec(x)*tan(x)/8+3*log(sec(x)+tan(x))/8,x)-sec(x)**5) == 0 and Q(3,4)*Q(1,2) == Q(3,8) | \int\sec^5x\,dx=\frac{\sec^3x\tan x}4+\frac{3\sec x\tan x}8+\frac38\ln\lvert\sec x+\tan x\rvert+C .\]
+%@ m5b | Q(3,4)*Q(1,2) == Q(3,8) and ANT(sec(x)**3*tan(x)/4+3*sec(x)*tan(x)/8+3*log(sec(x)+tan(x))/8, sec(x)**5, [Q(1,3),Q(7,5)]) == 0 | 8\ln\lvert\sec x+\tan x\rvert+C .\]
+
+\medskip\emph{(b), conclusion.} This holds on every interval where $\cos x\ne0$.
+
+\emph{Check by differentiating,} term by term, using $\tan^2x=\sec^2x-1$ each time:
+\begin{align*}
+\frac{d}{dx}\frac{\sec^3x\tan x}4&=\frac{3\sec^3x\tan^2x+\sec^5x}4=\sec^5x-\frac34\sec^3x\\
+\frac{d}{dx}\frac{3\sec x\tan x}8&=\frac{3\sec x\tan^2x+3\sec^3x}8=\frac34\sec^3x-\frac38\sec x\\
+\frac{d}{dx}\frac38\ln\lvert\sec x+\tan x\rvert&=\frac38\sec x
+\end{align*}
+Adding the three lines, the terms in $\sec^3x$ and $\sec x$ cancel and $\sec^5x$ remains.
+%@ m5f | ANT(sec(x)**3*tan(x)/4, sec(x)**5-Q(3,4)*sec(x)**3, [Q(1,3),Q(7,5)]) == 0 and ANT(3*sec(x)*tan(x)/8, Q(3,4)*sec(x)**3-Q(3,8)*sec(x), [Q(1,3),Q(7,5)]) == 0 | and $\sec^5x$ remains.
 \end{exmp}
 
 \begin{kc}{A reduction formula for the tangent}{kcred}
@@ -233,25 +661,48 @@ Let $m,n\ge0$ be integers, on an interval where the integrand is defined.
   \[\int\tan^mx\sec^nx\,dx=\int u^m\big(1+u^2\big)^j\,du .\]
   \item \emph{$m$ odd and $n\ge1$}, $m=2i+1$ with $i\ge0$. With $u=\sec x$,
   \[\int\tan^mx\sec^nx\,dx=\int\big(u^2-1\big)^iu^{n-1}\,du .\]
-  \item \emph{$m$ even and $n$ odd.} Writing $\tan^2x=\sec^2x-1$ turns the integrand into a sum of constant multiples of odd powers $\sec^{n+2l}x$, each of which is integrated by Theorem~\ref{thm:redtan}.
+  \item \emph{$m$ even and $n$ odd.} Writing $\tan^2x=\sec^2x-1$ turns the integrand into a sum of constant multiples of odd powers $\sec^{n+2l}x$, each of which is integrated by Theorem~\ref{thm:redtan} (the first power by Theorem~\ref{8.1-thm:trig4}).
   \item \emph{$n=0$.} $\int\tan^mx\,dx$ is given by Theorem~\ref{thm:redtan}.
 \end{enumerate}
 These four cases cover every pair $m,n\ge0$.
 \end{thm}
 \begin{proof}
-(1) Write $\sec^nx=\sec^{2j}x\sec^2x=\big(1+\tan^2x\big)^j\sec^2x$ (Theorem~\ref{thm:ident}(1)). Then
-\[\tan^mx\sec^nx\,dx=\tan^mx\big(1+\tan^2x\big)^j\,\big(\sec^2x\,dx\big);\]
-let $u=\tan x$, $du=\sec^2x\,dx$ and use Theorem~\ref{8.1-thm:subst}.
 
-(2) Write $\tan^mx\sec^nx=\tan^{2i}x\,\sec^{n-1}x\cdot\big(\sec x\tan x\big)=\big(\sec^2x-1\big)^i\sec^{n-1}x\cdot\big(\sec x\tan x\big)$; let $u=\sec x$, $du=\sec x\tan x\,dx$. This needs $n\ge1$ so that a factor $\sec x$ is available.
+\medskip\emph{Hypotheses.} (H1) $m,n\ge0$ are integers. (H2) $I$ is an interval on which $\cos x\ne0$ whenever $m+n>0$.
 
-(3) With $m=2i$ the integrand is $\big(\sec^2x-1\big)^i\sec^nx$. By the binomial theorem this is
-\[\sum_{l=0}^i(-1)^{i-l}\binom il\sec^{n+2l}x,\]
-and each exponent $n+2l$ is odd.
+\medskip\emph{Case (1): Step 1, save $\sec^2x$ and convert.} With $n=2j+2$,
+\begin{align*}
+\tan^mx\sec^nx&=\tan^mx\,\big(\sec^2x\big)^j\cdot\sec^2x &&\text{($n=2j+2$)}\\
+&=\tan^mx\,\big(1+\tan^2x\big)^j\cdot\sec^2x &&\text{($\sec^2x=1+\tan^2x$)}
+\end{align*}
 
-(4) is Theorem~\ref{thm:redtan}. Cases: if $n\ge2$ is even, (1) applies; if $n$ is odd and $m$ is odd, (2); if $n$ is odd and $m$ is even, (3); if $n=0$, (4); and $n=1$ with $m$ odd is in (2) (with $n-1=0$). Nothing else remains.
+\medskip\emph{Case (1): Step 2, substitute and integrate.} Let $u=\tan x$, $du=\sec^2x\,dx$. By the substitution rule (Theorem~\ref{8.1-thm:subst}) the integral is $\int u^m(1+u^2)^j\,du$. By the binomial theorem $(1+u^2)^j=\sum_{l=0}^j\binom jlu^{2l}$, so the integral is
+\[\sum_{l=0}^j\binom jl\frac{u^{m+2l+1}}{m+2l+1}+C ,\]
+where every exponent $m+2l$ is $\ge0$, so no logarithm occurs. Finally put $u=\tan x$.
+
+\medskip\emph{Case (2): Step 1, save $\sec x\tan x$ and convert.} With $m=2i+1$ and $n\ge1$,
+\begin{align*}
+\tan^mx\sec^nx&=\tan^{2i}x\,\sec^{n-1}x\cdot\big(\sec x\tan x\big) &&\text{(one factor of each)}\\
+&=\big(\sec^2x-1\big)^i\sec^{n-1}x\cdot\big(\sec x\tan x\big) &&\text{($\tan^2x=\sec^2x-1$)}
+\end{align*}
+The condition $n\ge1$ is needed so that a factor $\sec x$ is available.
+
+\medskip\emph{Case (2): Step 2, substitute and integrate.} Let $u=\sec x$, $du=\sec x\tan x\,dx$. The integral is $\int(u^2-1)^iu^{n-1}\,du$, and
+\[\big(u^2-1\big)^iu^{n-1}=\sum_{l=0}^i(-1)^{i-l}\binom ilu^{2l+n-1},\qquad\int=\sum_{l=0}^i(-1)^{i-l}\binom il\frac{u^{2l+n}}{2l+n}+C ,\]
+with $2l+n\ge1$. Finally put $u=\sec x$.
+
+\medskip\emph{Case (3): $m=2i$ even, $n$ odd.} Here no factor can be saved. Convert all tangents:
+\begin{align*}
+\tan^mx\sec^nx&=\big(\sec^2x-1\big)^i\sec^nx &&\text{($\tan^{2i}x=(\tan^2x)^i$)}\\
+&=\sum_{l=0}^i(-1)^{i-l}\binom il\sec^{n+2l}x &&\text{(binomial theorem)}
+\end{align*}
+Each exponent $n+2l$ is odd and at least $1$. By linearity the integral is the same combination of the integrals $\int\sec^{n+2l}x\,dx$: if $n+2l=1$ this is $\ln\lvert\sec x+\tan x\rvert$ (Theorem~\ref{8.1-thm:trig4}), and if $n+2l\ge3$ it is reduced to that case by Theorem~\ref{thm:redtan}.
+
+\medskip\emph{Case (4): $n=0$.} The integrand is $\tan^mx$. For $m=0$ the integral is $x$; for $m=1$ it is $\ln\lvert\sec x\rvert$; for $m\ge2$ use Theorem~\ref{thm:redtan}.
+
+\medskip\emph{The cases cover everything.} Take any pair $m,n\ge0$. If $n=0$, case (4) applies. If $n\ge2$ is even, case (1) applies, whatever $m$ is. If $n$ is odd (so $n\ge1$), then either $m$ is odd, and case (2) applies (for $n=1$ with the factor $u^{0}=1$), or $m$ is even, and case (3) applies. Nothing else remains.
+%@ t4-check | all(simplify(diff(integrate(u0**mm*(1+u0**2)**jj,u0).subs(u0,tan(x)),x)-tan(x)**mm*sec(x)**(2*jj+2)) == 0 and simplify(diff(integrate((u0**2-1)**jj*u0**(nn-1),u0).subs(u0,sec(x)),x)-tan(x)**(2*jj+1)*sec(x)**nn) == 0 for jj in range(0,2) for mm in range(0,3) for nn in range(1,4) for u0 in [Symbol('u0')]) and expand((x**2-1)**2-x**4+2*x**2) == 1 | 3) applies. Nothing else remains.
 \end{proof}
-%@ t4-check | all(simplify(diff(integrate(u0**mm*(1+u0**2)**jj,u0).subs(u0,tan(x)),x)-tan(x)**mm*sec(x)**(2*jj+2)) == 0 and simplify(diff(integrate((u0**2-1)**jj*u0**(nn-1),u0).subs(u0,sec(x)),x)-tan(x)**(2*jj+1)*sec(x)**nn) == 0 for jj in range(0,2) for mm in range(0,3) for nn in range(1,4) for u0 in [Symbol('u0')]) | Nothing else remains.
 
 \begin{proc}{Powers of tangent and secant}{tansec}
 \begin{enumerate}[nosep]
@@ -266,20 +717,55 @@ and each exponent $n+2l$ is odd.
 \begin{exmp}{The two substitution cases}{m6}
 Find (a) $\int\tan^2x\sec^4x\,dx$ and (b) $\int\tan^5x\sec^3x\,dx$.
 
-\textbf{Solution.} (a) The power of secant is $4$, which is even, so set aside $\sec^2x$ and write the rest as $\sec^2x=1+\tan^2x$:
-\[\tan^2x\sec^4x=\tan^2x\big(1+\tan^2x\big)\sec^2x .\]
-Let $u=\tan x$, $du=\sec^2x\,dx$:
-\[\int\tan^2x\sec^4x\,dx=\int u^2\big(1+u^2\big)du=\frac{u^3}3+\frac{u^5}5+C=\frac{\tan^3x}3+\frac{\tan^5x}5+C .\]
-%@ m6a | simplify(diff(tan(x)**3/3+tan(x)**5/5,x)-tan(x)**2*sec(x)**4) == 0 | =\frac{\tan^3x}3+\frac{\tan^5x}5+C .\]
-\emph{Check.} The derivative is $\tan^2x\sec^2x+\tan^4x\sec^2x=\tan^2x\sec^2x\big(1+\tan^2x\big)=\tan^2x\sec^4x$.
+\textbf{Solution.} We work on an interval where $\cos x\ne0$.
 
-(b) The power of tangent is $5$, which is odd, and the power of secant is $3\ge1$. Set aside $\sec x\tan x$: $\tan^5x\sec^3x=\tan^4x\sec^2x\cdot\sec x\tan x=\big(\sec^2x-1\big)^2\sec^2x\cdot\sec x\tan x$. Let $u=\sec x$, $du=\sec x\tan x\,dx$:
-\[\int\tan^5x\sec^3x\,dx=\int\big(u^2-1\big)^2u^2\,du=\int\big(u^6-2u^4+u^2\big)du=\frac{u^7}7-\frac{2u^5}5+\frac{u^3}3+C .\]
-Substituting back,
+\medskip\emph{(a) Why this method.} The power of secant is $4$, which is \emph{even}: case (1) of Theorem~\ref{thm:tansec}. Save $\sec^2x=\frac{d}{dx}\tan x$ and convert the other $\sec^2x$. (The tangent power $2$ is even, so $u=\sec x$ is not available.)
+
+\medskip\emph{(a), Step 1: save and convert.}
+\[\tan^2x\sec^4x=\tan^2x\cdot\sec^2x\cdot\sec^2x=\tan^2x\big(1+\tan^2x\big)\cdot\sec^2x .\]
+
+\medskip\emph{(a), Step 2: substitute $u=\tan x$, $du=\sec^2x\,dx$.}
+\begin{align*}
+\int\tan^2x\sec^4x\,dx&=\int u^2\big(1+u^2\big)\,du &&\text{(substitution)}\\
+&=\int\big(u^2+u^4\big)\,du &&\text{(multiply out)}\\
+&=\frac{u^3}3+\frac{u^5}5+C &&\text{(power rule)}
+\end{align*}
+
+\medskip\emph{(a), Step 3: back-substitute.}
+\[\int\tan^2x\sec^4x\,dx=\frac{\tan^3x}3+\frac{\tan^5x}5+C .\]
+%@ m6a | ANT(tan(x)**3/3+tan(x)**5/5, tan(x)**2*sec(x)**4, [Q(1,3),Q(7,5)]) == 0 | +\frac{\tan^5x}5+C .\]
+
+\medskip\emph{(a), conclusion and check.} The formula holds on every interval where $\cos x\ne0$. Its derivative is
+\[\tan^2x\sec^2x+\tan^4x\sec^2x=\tan^2x\sec^2x\big(1+\tan^2x\big)=\tan^2x\sec^4x .\]
+
+\medskip\emph{(b) Why this method.} The power of secant is $3$, odd, so we cannot take $u=\tan x$. The power of tangent is $5$, \emph{odd}, and there is at least one secant: case (2). Save $\sec x\tan x=\frac{d}{dx}\sec x$ and convert $\tan^4x$.
+
+\medskip\emph{(b), Step 1: save and convert.}
+\begin{align*}
+\tan^5x\sec^3x&=\tan^4x\,\sec^2x\cdot\sec x\tan x &&\text{(save $\sec x\tan x$)}\\
+&=\big(\tan^2x\big)^2\sec^2x\cdot\sec x\tan x &&\text{(even power left)}\\
+&=\big(\sec^2x-1\big)^2\sec^2x\cdot\sec x\tan x &&\text{(Pythagorean identity)}
+\end{align*}
+
+\medskip\emph{(b), Step 2: substitute $u=\sec x$, $du=\sec x\tan x\,dx$, and expand.}
+\begin{align*}
+\int\tan^5x\sec^3x\,dx&=\int\big(u^2-1\big)^2u^2\,du &&\text{(substitution)}\\
+&=\int\big(u^4-2u^2+1\big)u^2\,du &&\text{(square the binomial)}\\
+&=\int\big(u^6-2u^4+u^2\big)\,du &&\text{(multiply by $u^2$)}\\
+&=\frac{u^7}7-\frac{2u^5}5+\frac{u^3}3+C &&\text{(power rule)}
+\end{align*}
+
+\medskip\emph{(b), Step 3: back-substitute.}
 \[\int\tan^5x\sec^3x\,dx=\frac{\sec^7x}7-\frac{2\sec^5x}5+\frac{\sec^3x}3+C .\]
-%@ m6b | simplify(diff(sec(x)**7/7-2*sec(x)**5/5+sec(x)**3/3,x)-tan(x)**5*sec(x)**3) == 0 and expand((x**2-1)**2*x**2-(x**6-2*x**4+x**2)) == 0 | \int\tan^5x\sec^3x\,dx=\frac{\sec^7x}7-\frac{2\sec^5x}5+\frac{\sec^3x}3+C .\]
-\emph{Check.} The derivative of $\frac{\sec^7x}7$ is $\sec^6x\cdot\sec x\tan x=\sec^7x\tan x$; of $-\frac{2\sec^5x}5$ it is $-2\sec^5x\tan x$; of $\frac{\sec^3x}3$ it is $\sec^3x\tan x$. The sum is $\sec^3x\tan x\big(\sec^4x-2\sec^2x+1\big)=\sec^3x\tan x\big(\sec^2x-1\big)^2=\sec^3x\tan x\cdot\tan^4x=\tan^5x\sec^3x$.
-%@ m6c | simplify(sec(x)**3*tan(x)*(sec(x)**2-1)**2-tan(x)**5*sec(x)**3) == 0 and simplify(sec(x)**7*tan(x)-2*sec(x)**5*tan(x)+sec(x)**3*tan(x)-tan(x)**5*sec(x)**3) == 0 | $\sec^3x\tan x\big(\sec^4x-2\sec^2x+1\big)=\sec^3x\tan x\big(\sec^2x-1\big)^2=\sec^3x\tan x\cdot\tan^4x=\tan^5x\sec^3x$.
+%@ m6b | expand((x**2-1)**2*x**2-(x**6-2*x**4+x**2)) == 0 and ANT(sec(x)**7/7-2*sec(x)**5/5+sec(x)**3/3, tan(x)**5*sec(x)**3, [Q(1,3),Q(7,5)]) == 0 | +\frac{\sec^3x}3+C .\]
+
+\medskip\emph{(b), conclusion and check.} The formula holds on every interval where $\cos x\ne0$. Differentiating term by term gives $\sec^6x\cdot\sec x\tan x$, $-2\sec^4x\cdot\sec x\tan x$ and $\sec^2x\cdot\sec x\tan x$. Their sum is
+\begin{align*}
+&\sec^3x\tan x\big(\sec^4x-2\sec^2x+1\big) &&\text{(factor $\sec^3x\tan x$)}\\
+&\quad=\sec^3x\tan x\big(\sec^2x-1\big)^2 &&\text{(perfect square)}\\
+&\quad=\sec^3x\tan x\cdot\tan^4x=\tan^5x\sec^3x &&\text{(Pythagorean identity)}
+\end{align*}
+%@ m6c | simplify(sec(x)**3*tan(x)*(sec(x)**2-1)**2-tan(x)**5*sec(x)**3) == 0 | 3x &&\text{(Pythagorean identity)}
 \end{exmp}
 
 \begin{think}{Why does the third case need more?}{whyparts}
@@ -289,16 +775,58 @@ In $\int\tan^2x\sec x\,dx$ the tangent power is even and the secant power is odd
 \begin{exmp}{An even power of tangent with an odd power of secant}{m7}
 Find $\int\tan^2x\sec^3x\,dx$, and evaluate $\int_0^{\pi/4}\tan^2x\sec^3x\,dx$.
 
-\textbf{Solution.} The tangent power is even and the secant power is odd, so we rewrite $\tan^2x=\sec^2x-1$ (Theorem~\ref{thm:tansec}(3)):
-\[\int\tan^2x\sec^3x\,dx=\int\big(\sec^2x-1\big)\sec^3x\,dx=\int\sec^5x\,dx-\int\sec^3x\,dx .\]
-By Theorem~\ref{thm:redtan} with $n=5$, $\int\sec^5x\,dx=\frac{\sec^3x\tan x}4+\frac34\int\sec^3x\,dx$. Substituting,
+\textbf{Solution.} \emph{Why this method.} The tangent power $2$ is \emph{even} and the secant power $3$ is \emph{odd}: neither $u=\tan x$ nor $u=\sec x$ leaves a polynomial. This is case (3) of Theorem~\ref{thm:tansec}: turn everything into secants.
+
+\medskip\emph{Step 1: convert the tangent.}
+\begin{align*}
+\tan^2x\sec^3x&=\big(\sec^2x-1\big)\sec^3x &&\text{(Pythagorean identity)}\\
+&=\sec^5x-\sec^3x &&\text{(multiply out)}
+\end{align*}
+Therefore $\int\tan^2x\sec^3x\,dx=\int\sec^5x\,dx-\int\sec^3x\,dx$.
+
+\medskip\emph{Step 2: reduce the fifth power.} By Theorem~\ref{thm:redtan} with $n=5$,
+\[\int\sec^5x\,dx=\frac{\sec^3x\tan x}4+\frac34\int\sec^3x\,dx .\]
+
+\medskip\emph{Step 3: collect the integrals of $\sec^3x$.} Since $\frac34-1=-\frac14$,
 \[\int\tan^2x\sec^3x\,dx=\frac{\sec^3x\tan x}4+\frac34\int\sec^3x\,dx-\int\sec^3x\,dx=\frac{\sec^3x\tan x}4-\frac14\int\sec^3x\,dx .\]
-Now use $\int\sec^3x\,dx=\frac12\sec x\tan x+\frac12\ln\lvert\sec x+\tan x\rvert$:
+
+\medskip\emph{Step 4: insert} $\int\sec^3x\,dx=\frac12\sec x\tan x+\frac12\ln\lvert\sec x+\tan x\rvert$ and multiply by $-\frac14$:
 \[\int\tan^2x\sec^3x\,dx=\frac{\sec^3x\tan x}4-\frac{\sec x\tan x}8-\frac18\ln\lvert\sec x+\tan x\rvert+C .\]
-%@ m7a | simplify(diff(sec(x)**3*tan(x)/4-sec(x)*tan(x)/8-log(sec(x)+tan(x))/8,x)-tan(x)**2*sec(x)**3) == 0 and Q(1,4)*Q(1,2) == Q(1,8) | \frac{\sec^3x\tan x}4-\frac{\sec x\tan x}8-\frac18\ln\lvert\sec x+\tan x\rvert+C .\]
-\emph{The definite integral.} At $x=\frac\pi4$: $\sec\frac\pi4=\sqrt2$, $\tan\frac\pi4=1$, so $\sec^3\frac\pi4=2\sqrt2$, and the antiderivative is $\frac{2\sqrt2}4-\frac{\sqrt2}8-\frac18\ln\left(\sqrt2+1\right)=\frac{3\sqrt2}8-\frac18\ln\left(1+\sqrt2\right)$. At $x=0$: $\tan0=0$ and $\ln\lvert\sec0+0\rvert=\ln1=0$, so it is $0$. Hence
+%@ m7a | Q(1,4)*Q(1,2) == Q(1,8) and ANT(sec(x)**3*tan(x)/4-sec(x)*tan(x)/8-log(sec(x)+tan(x))/8, tan(x)**2*sec(x)**3, [Q(1,3),Q(7,5)]) == 0 | 8\ln\lvert\sec x+\tan x\rvert+C .\]
+
+\medskip\emph{Step 5: the definite integral.} The integrand is continuous on $\left[0,\frac\pi4\right]$, since $\cos x\ge\frac{\sqrt2}2>0$ there. The values are $\sec\frac\pi4=\sqrt2$, $\tan\frac\pi4=1$, $\sec^3\frac\pi4=2\sqrt2$, $\sec0=1$ and $\tan0=0$. At $x=\frac\pi4$ the antiderivative is
+\[\frac{2\sqrt2}4-\frac{\sqrt2}8-\frac18\ln\left(\sqrt2+1\right)=\frac{3\sqrt2}8-\frac18\ln\left(1+\sqrt2\right),\]
+and at $x=0$ it is $0-0-\frac18\ln\lvert1+0\rvert=0$, because $\ln1=0$. Hence
 \[\int_0^{\pi/4}\tan^2x\sec^3x\,dx=\frac{3\sqrt2-\ln\left(1+\sqrt2\right)}8\approx0.4202 .\]
-%@ m7b | abs((integrate(tan(x)**2*sec(x)**3,(x,0,pi/4))-(3*sqrt(2)-log(1+sqrt(2)))/8).evalf(30)) < 1e-20 and abs(float((3*sqrt(2)-log(1+sqrt(2)))/8)-0.4202) < 1e-4 and simplify(sqrt(2)**3/4-sqrt(2)/8-3*sqrt(2)/8) == 0 | \frac{3\sqrt2-\ln\left(1+\sqrt2\right)}8\approx0.4202 .\]
+%@ m7b | abs((Integral(tan(x)**2*sec(x)**3,(x,0,pi/4)).evalf(35)-(3*sqrt(2)-log(1+sqrt(2)))/8).evalf(30)) < 1e-20 and RND((3*sqrt(2)-log(1+sqrt(2)))/8,4) == Q(4202,10000) and simplify(sqrt(2)**3/4-sqrt(2)/8-3*sqrt(2)/8) == 0 | \right)}8\approx0.4202 .\]
+
+\medskip\emph{Conclusion.} The antiderivative of Step 4 holds on every interval where $\cos x\ne0$, and the definite integral is about $0.4202$.
+
+\emph{Check by differentiating.} Using the derivatives found in the check of Example~\ref{ex:m5}(b), with the coefficients $\frac14$, $-\frac18$ and $-\frac18$:
+\[\Big(\sec^5x-\tfrac34\sec^3x\Big)-\Big(\tfrac14\sec^3x-\tfrac18\sec x\Big)-\tfrac18\sec x=\sec^5x-\sec^3x=\sec^3x\tan^2x .\]
+A bound agrees too: the integrand increases from $0$ to $2\sqrt2\approx2.83$, so the integral is less than $2.83\cdot\frac\pi4\approx2.22$.
+%@ m7c | simplify((sec(x)**5-Q(3,4)*sec(x)**3)-(sec(x)**3/4-sec(x)/8)-sec(x)/8-(sec(x)**5-sec(x)**3)) == 0 and RND(Q(283,100)*pi/4,2) == Q(222,100) | \frac\pi4\approx2.22$.
+
+\begin{center}
+\begin{tikzpicture}[x=3.6cm,y=0.75cm]
+  \draw[->] (-0.1,0) -- (1.95,0) node[right] {$x$};
+  \draw[->] (0,-0.25) -- (0,5.4) node[above] {$y$};
+  \draw[dashed,gray] (1.5708,-0.1) -- (1.5708,5.2);
+  \fill[blue!25] (0,0) -- plot[domain=0:0.7854,samples=40,variable=\t] ({\t},{tan(\t r)*tan(\t r)/(cos(\t r)*cos(\t r)*cos(\t r))}) -- (0.7854,0) -- cycle;
+  \draw[very thick,blue!70!black,domain=0:0.862,samples=70,variable=\t] plot ({\t},{tan(\t r)*tan(\t r)/(cos(\t r)*cos(\t r)*cos(\t r))});
+  \draw[dashed,gray] (0.7854,0) -- (0.7854,2.8284);
+  \fill (0.7854,2.8284) circle (2pt) node[left,font=\small] {$(\pi/4,\,2.83)$};
+%@ f-m7-p | tan(pi/4)**2*sec(pi/4)**3 == 2*sqrt(2) and RND(2*sqrt(2),4) == Q(28284,10000) | \small] {$(\pi/4,\,2.83)$};
+  \fill (0,0) circle (2pt);
+%@ f-m7-o | tan(0)**2*sec(0)**3 == 0 | \fill (0,0) circle (2pt);
+  \node[below,font=\small] at (1.5708,-0.1) {$\pi/2$};
+  \node[below,font=\small] at (0.7854,-0.05) {$\pi/4$};
+  \node[left,font=\small] at (0.77,4.4) {$y=\tan^2x\sec^3x$};
+  \node[right,font=\small] at (0.82,0.6) {area $0.4202$};
+%@ f-m7-a | RND((3*sqrt(2)-log(1+sqrt(2)))/8,4) == Q(4202,10000) | ,0.6) {area $0.4202$};
+\end{tikzpicture}
+\end{center}
+\begin{center}\small $y=\tan^2x\sec^3x$ with its asymptote $x=\frac\pi2$; the shaded area over $\left[0,\frac\pi4\right]$ is the definite integral.\end{center}
 \end{exmp}
 
 % ---------------------------------------------------------------------
@@ -315,36 +843,93 @@ Let $n\ge2$ and $m\ge0$ be integers, on an interval where the functions are defi
   In particular $\displaystyle\int\csc^3x\,dx=-\frac12\csc x\cot x-\frac12\ln\lvert\csc x+\cot x\rvert+C$.
   \item \emph{$n$ even and positive}, $n=2j+2$. With $u=\cot x$: $\displaystyle\int\cot^mx\csc^nx\,dx=-\int u^m\big(1+u^2\big)^j\,du$.
   \item \emph{$m$ odd and $n\ge1$}, $m=2i+1$. With $u=\csc x$: $\displaystyle\int\cot^mx\csc^nx\,dx=-\int\big(u^2-1\big)^iu^{n-1}\,du$.
-  \item \emph{$m$ even and $n$ odd.} Replace $\cot^2x=\csc^2x-1$, expand, and use (1).
+  \item \emph{$m$ even and $n$ odd.} Replace $\cot^2x=\csc^2x-1$, expand, and use (1) (for the first power, Theorem~\ref{8.1-thm:trig4}).
 \end{enumerate}
 \end{thm}
 \begin{proof}
-(1) \emph{Cotangent.} $\cot^nx=\cot^{n-2}x\big(\csc^2x-1\big)$ by Theorem~\ref{thm:ident}(1). In $\int\cot^{n-2}x\csc^2x\,dx$ let $u=\cot x$, $du=-\csc^2x\,dx$: it equals $-\frac{u^{n-1}}{n-1}$. \emph{Cosecant.} Parts with $u=\csc^{n-2}x$, $dv=\csc^2x\,dx$: $du=-(n-2)\csc^{n-2}x\cot x\,dx$ (since $\frac{d}{dx}\csc x=-\csc x\cot x$) and $v=-\cot x$. Then
+
+\medskip\emph{Hypotheses.} $I$ is an interval on which $\sin x\ne0$; on it $\cot x$ and $\csc x$ have the continuous derivatives $-\csc^2x$ and $-\csc x\cot x$. In (1), $n\ge2$.
+
+\medskip\emph{(1), cotangent: Step 1.} By Theorem~\ref{thm:ident}(1),
+\[\cot^nx=\cot^{n-2}x\,\cot^2x=\cot^{n-2}x\big(\csc^2x-1\big)=\cot^{n-2}x\csc^2x-\cot^{n-2}x .\]
+
+\medskip\emph{(1), cotangent: Step 2.} Let $u=\cot x$, $du=-\csc^2x\,dx$, so $\csc^2x\,dx=-du$:
+\[\int\cot^{n-2}x\csc^2x\,dx=-\int u^{n-2}\,du=-\frac{u^{n-1}}{n-1}+C=-\frac{\cot^{n-1}x}{n-1}+C .\]
+Integrating Step 1 and inserting this gives the cotangent formula.
+
+\medskip\emph{(1), cosecant: Step 1, the parts.} Write $\csc^nx=\csc^{n-2}x\cdot\csc^2x$ and take
+\[\begin{array}{ll}u=\csc^{n-2}x&dv=\csc^2x\,dx\\[2pt]du=-(n-2)\csc^{n-2}x\cot x\,dx&v=-\cot x\end{array}\]
+(For $n=2$, $u=1$ and $du=0$.)
+
+\medskip\emph{(1), cosecant: Step 2, integrate by parts} (Theorem~\ref{8.2-thm:parts}). The product $v\,du$ is $(-\cot x)\cdot\big(-(n-2)\csc^{n-2}x\cot x\big)\,dx=(n-2)\csc^{n-2}x\cot^2x\,dx$, so
 \[\int\csc^nx\,dx=-\csc^{n-2}x\cot x-(n-2)\int\csc^{n-2}x\cot^2x\,dx .\]
-Replace $\cot^2x=\csc^2x-1$:
+
+\medskip\emph{(1), cosecant: Step 3, return to cosecants.} With $\cot^2x=\csc^2x-1$,
 \[\int\csc^nx\,dx=-\csc^{n-2}x\cot x-(n-2)\int\csc^nx\,dx+(n-2)\int\csc^{n-2}x\,dx .\]
-Add $(n-2)\int\csc^nx\,dx$ to both sides and divide by $n-1$. For $n=3$ use $\int\csc x\,dx=-\ln\lvert\csc x+\cot x\rvert$ (Theorem~\ref{8.1-thm:trig4}).
 
-(2) $\cot^mx\csc^nx\,dx=\cot^mx\big(1+\cot^2x\big)^j\big(\csc^2x\,dx\big)$ and $du=-\csc^2x\,dx$.
+\medskip\emph{(1), cosecant: Step 4, solve.} Add $(n-2)\int\csc^nx\,dx$ to both sides:
+\[(n-1)\int\csc^nx\,dx=-\csc^{n-2}x\cot x+(n-2)\int\csc^{n-2}x\,dx .\]
+Divide by $n-1\ne0$.
 
-(3) $\cot^mx\csc^nx=\big(\csc^2x-1\big)^i\csc^{n-1}x\cdot\big(\csc x\cot x\big)$ and $du=-\csc x\cot x\,dx$ for $u=\csc x$.
+\medskip\emph{(1), the case $n=3$.} By formula (17) of Section~8.1, $\int\csc x\,dx=-\ln\lvert\csc x+\cot x\rvert+C$. Hence
+\begin{align*}
+\int\csc^3x\,dx&=-\frac{\csc x\cot x}2+\frac12\int\csc x\,dx &&\text{(the formula, $n=3$)}\\
+&=-\frac12\csc x\cot x-\frac12\ln\lvert\csc x+\cot x\rvert+C &&\text{(formula (17))}
+\end{align*}
 
-(4) is the same expansion as in Theorem~\ref{thm:tansec}(3).
+\medskip\emph{(1), why the formulas always finish.} Each formula lowers the exponent by $2$. By induction on the exponent, as in Theorem~\ref{thm:redtan}, $\cot^nx$ ends at $\int1\,dx=x$ or $\int\cot x\,dx=\ln\lvert\sin x\rvert$, and $\csc^nx$ ends at $\int\csc^2x\,dx=-\cot x$ or $\int\csc x\,dx$.
+
+\medskip\emph{(2): $n=2j+2$.} Save $\csc^2x$ and write the remaining power as $(\csc^2x)^j=(1+\cot^2x)^j$:
+\[\cot^mx\csc^nx\,dx=\cot^mx\big(1+\cot^2x\big)^j\big(\csc^2x\,dx\big).\]
+With $u=\cot x$, $\csc^2x\,dx=-du$, so the integral is $-\int u^m(1+u^2)^j\,du=-\sum_{l=0}^j\binom jl\frac{u^{m+2l+1}}{m+2l+1}+C$.
+
+\medskip\emph{(3): $m=2i+1$ and $n\ge1$.} Save $\csc x\cot x$ and write $\cot^{2i}x=(\csc^2x-1)^i$:
+\[\cot^mx\csc^nx\,dx=\big(\csc^2x-1\big)^i\csc^{n-1}x\,\big(\csc x\cot x\,dx\big).\]
+With $u=\csc x$, $\csc x\cot x\,dx=-du$, so the integral is $-\int(u^2-1)^iu^{n-1}\,du$, a polynomial integral.
+
+\medskip\emph{(4): $m=2i$ even and $n$ odd.}
+\[\cot^mx\csc^nx=\big(\csc^2x-1\big)^i\csc^nx=\sum_{l=0}^i(-1)^{i-l}\binom il\csc^{n+2l}x ,\]
+a sum of odd powers of cosecant. The power $1$ is formula (17) of Section~8.1, and higher powers are reduced to it by (1).
+
+\medskip\emph{Which part covers which pair.} The case $n=0$ is the cotangent formula of (1) when $m\ge2$ (and $\int1\,dx$ or $\int\cot x\,dx$ when $m\le1$); $n\ge2$ even is (2); $n$ odd with $m$ odd is (3); $n$ odd with $m$ even is (4).
+%@ t5-check | all(simplify(diff(-cot(x)**(nn-1)/(nn-1),x)-cot(x)**(nn-2)-cot(x)**nn) == 0 and simplify(diff(-csc(x)**(nn-2)*cot(x)/(nn-1),x)+Q(nn-2,nn-1)*csc(x)**(nn-2)-csc(x)**nn) == 0 for nn in range(2,9)) and ANT(-csc(x)*cot(x)/2-log(csc(x)+cot(x))/2, csc(x)**3, [Q(1,3),Q(7,5)]) == 0 | odd with $m$ even is (4).
 \end{proof}
-%@ t5-check | all(simplify(diff(-cot(x)**(nn-1)/(nn-1),x)-cot(x)**(nn-2)-cot(x)**nn) == 0 and simplify(diff(-csc(x)**(nn-2)*cot(x)/(nn-1),x)+Q(nn-2,nn-1)*csc(x)**(nn-2)-csc(x)**nn) == 0 for nn in range(2,9)) and simplify(diff(-csc(x)*cot(x)/2-log(csc(x)+cot(x))/2,x)-csc(x)**3) == 0 | (4) is the same expansion as in Theorem~\ref{thm:tansec}(3).
 
 \begin{exmp}{Cotangent and cosecant}{m8}
 Find (a) $\int\cot^4x\csc^4x\,dx$ and (b) $\int\cot^3x\,dx$.
 
-\textbf{Solution.} (a) The power of $\csc x$ is $4$, even: set aside $\csc^2x$ and write $\csc^2x=1+\cot^2x$. Let $u=\cot x$, $du=-\csc^2x\,dx$:
-\[\int\cot^4x\csc^4x\,dx=-\int u^4\big(1+u^2\big)du=-\frac{u^5}5-\frac{u^7}7+C=-\frac{\cot^5x}5-\frac{\cot^7x}7+C .\]
-%@ m8a | simplify(diff(-cot(x)**5/5-cot(x)**7/7,x)-cot(x)**4*csc(x)**4) == 0 | =-\frac{\cot^5x}5-\frac{\cot^7x}7+C .\]
-\emph{Check.} $\frac{d}{dx}\left[-\frac{\cot^5x}5-\frac{\cot^7x}7\right]=\cot^4x\csc^2x+\cot^6x\csc^2x=\cot^4x\csc^2x\big(1+\cot^2x\big)=\cot^4x\csc^4x$.
+\textbf{Solution.} We work on an interval where $\sin x\ne0$, for example $(0,\pi)$.
 
-(b) By Theorem~\ref{thm:cotcsc}(1) with $n=3$, and $\int\cot x\,dx=\ln\lvert\sin x\rvert$ (formula (15) of Section~8.1):
-\[\int\cot^3x\,dx=-\frac{\cot^2x}2-\int\cot x\,dx=-\frac{\cot^2x}2-\ln\lvert\sin x\rvert+C .\]
-%@ m8b | simplify(diff(-cot(x)**2/2-log(sin(x)),x)-cot(x)**3) == 0 | =-\frac{\cot^2x}2-\int\cot x\,dx=-\frac{\cot^2x}2-\ln\lvert\sin x\rvert+C .\]
-\emph{Check.} $\frac{d}{dx}\left[-\frac{\cot^2x}2-\ln\lvert\sin x\rvert\right]=\cot x\csc^2x-\cot x=\cot x\big(\csc^2x-1\big)=\cot^3x$.
+\medskip\emph{(a) Why this method.} The power of cosecant is $4$, \emph{even}: case (2) of Theorem~\ref{thm:cotcsc}. Save $\csc^2x$, which is $-\frac{d}{dx}\cot x$.
+
+\medskip\emph{(a), Step 1: save and convert.}
+\[\cot^4x\csc^4x=\cot^4x\cdot\csc^2x\cdot\csc^2x=\cot^4x\big(1+\cot^2x\big)\cdot\csc^2x .\]
+
+\medskip\emph{(a), Step 2: substitute $u=\cot x$, $du=-\csc^2x\,dx$.}
+\begin{align*}
+\int\cot^4x\csc^4x\,dx&=-\int u^4\big(1+u^2\big)\,du &&\text{($\csc^2x\,dx=-du$)}\\
+&=-\int\big(u^4+u^6\big)\,du &&\text{(multiply out)}\\
+&=-\frac{u^5}5-\frac{u^7}7+C &&\text{(power rule)}
+\end{align*}
+
+\medskip\emph{(a), Step 3: back-substitute.}
+\[\int\cot^4x\csc^4x\,dx=-\frac{\cot^5x}5-\frac{\cot^7x}7+C .\]
+%@ m8a | ANT(-cot(x)**5/5-cot(x)**7/7, cot(x)**4*csc(x)**4, [Q(1,3),Q(7,5),Q(11,4)]) == 0 | -\frac{\cot^7x}7+C .\]
+
+\medskip\emph{(a), conclusion and check.} Valid on every interval where $\sin x\ne0$. The derivative is
+\[\cot^4x\csc^2x+\cot^6x\csc^2x=\cot^4x\csc^2x\big(1+\cot^2x\big)=\cot^4x\csc^4x .\]
+
+\medskip\emph{(b) Why this method.} A single power of cotangent, with no cosecant ($n=0$): use the reduction formula of Theorem~\ref{thm:cotcsc}(1).
+
+\medskip\emph{(b), Step 1: the formula with $n=3$.}
+\[\int\cot^3x\,dx=-\frac{\cot^2x}2-\int\cot x\,dx .\]
+
+\medskip\emph{(b), Step 2: the last integral.} Formula (15) of Section~8.1 gives $\int\cot x\,dx=\ln\lvert\sin x\rvert$. Hence
+\[\int\cot^3x\,dx=-\frac{\cot^2x}2-\ln\lvert\sin x\rvert+C .\]
+%@ m8b | ANT(-cot(x)**2/2-log(sin(x)), cot(x)**3, [Q(1,3),Q(7,5),Q(11,4)]) == 0 | 2-\ln\lvert\sin x\rvert+C .\]
+
+\medskip\emph{(b), conclusion and check.} Valid on every interval where $\sin x\ne0$. The derivative is
+\[\cot x\csc^2x-\frac{\cos x}{\sin x}=\cot x\csc^2x-\cot x=\cot x\big(\csc^2x-1\big)=\cot^3x .\]
 \end{exmp}
 
 % ---------------------------------------------------------------------
@@ -360,21 +945,111 @@ Let $a$ and $b$ be real numbers with $a^2\ne b^2$ (that is, $a\ne b$ and $a\ne-b
 If $a=b\ne0$, then $\int\sin ax\cos ax\,dx=-\frac{\cos2ax}{4a}+C$, $\int\sin^2ax\,dx=\frac x2-\frac{\sin2ax}{4a}+C$ and $\int\cos^2ax\,dx=\frac x2+\frac{\sin2ax}{4a}+C$.
 \end{thm}
 \begin{proof}
-By Theorem~\ref{thm:ident}(4), $\sin ax\cos bx=\frac12\big[\sin(a-b)x+\sin(a+b)x\big]$. Since $a-b\ne0$ and $a+b\ne0$, formula (4) of Section~8.1 (with the constants $a-b$ and $a+b$ in place of $a$) gives $\int\sin cx\,dx=-\frac{\cos cx}c$ for $c=a\mp b$. The sine--sine and cosine--cosine formulas follow in the same way from $\sin ax\sin bx=\frac12\big[\cos(a-b)x-\cos(a+b)x\big]$ and $\cos ax\cos bx=\frac12\big[\cos(a-b)x+\cos(a+b)x\big]$, with formula (3): $\int\cos cx\,dx=\frac{\sin cx}c$. If $a=b$ the term with $a-b=0$ is $\sin0=0$ in the first case and the constant $\cos0=1$ in the others, and the double-angle and power-reducing identities give the three formulas: $\sin ax\cos ax=\frac12\sin2ax$, $\sin^2ax=\frac{1-\cos2ax}2$, $\cos^2ax=\frac{1+\cos2ax}2$.
+
+\medskip\emph{Hypotheses.} $a,b$ are real constants and $x$ ranges over any interval (all integrands are continuous everywhere).
+
+\medskip\emph{A tool.} For a constant $c\ne0$, the substitution $u=cx$, $du=c\,dx$ gives
+\[\int\sin cx\,dx=\frac1c\int\sin u\,du=-\frac{\cos cx}c+C,\qquad\int\cos cx\,dx=\frac1c\int\cos u\,du=\frac{\sin cx}c+C .\]
+These are formulas (4) and (3) of Section~8.1.
+
+\medskip\emph{Case $a^2\ne b^2$, Step 1: the three identities.} Put $A=ax$, $B=bx$ in Theorem~\ref{thm:ident}(4):
+\begin{align*}
+\sin ax\cos bx&=\tfrac12\big[\sin(a-b)x+\sin(a+b)x\big]\\
+\sin ax\sin bx&=\tfrac12\big[\cos(a-b)x-\cos(a+b)x\big]\\
+\cos ax\cos bx&=\tfrac12\big[\cos(a-b)x+\cos(a+b)x\big]
+\end{align*}
+
+\medskip\emph{Case $a^2\ne b^2$, Step 2: integrate.} Here $a-b\ne0$ and $a+b\ne0$, so the tool applies with $c=a-b$ and with $c=a+b$:
+\begin{align*}
+\int\sin ax\cos bx\,dx&=\frac12\left[-\frac{\cos(a-b)x}{a-b}-\frac{\cos(a+b)x}{a+b}\right]+C &&\text{(sine rule)}\\
+\int\sin ax\sin bx\,dx&=\frac12\left[\frac{\sin(a-b)x}{a-b}-\frac{\sin(a+b)x}{a+b}\right]+C &&\text{(cosine rule)}\\
+\int\cos ax\cos bx\,dx&=\frac12\left[\frac{\sin(a-b)x}{a-b}+\frac{\sin(a+b)x}{a+b}\right]+C &&\text{(cosine rule)}
+\end{align*}
+Multiplying by $\frac12$ gives the three formulas of the theorem.
+
+\medskip\emph{Case $a=b\ne0$.} Now $a-b=0$ and $c=a-b$ cannot be divided by, so we start again from the identities with $b=a$:
+\begin{align*}
+\sin ax\cos ax&=\tfrac12\sin2ax &&\text{(double angle)}\\
+\sin^2ax&=\tfrac12\big(1-\cos2ax\big) &&\text{(power-reducing)}\\
+\cos^2ax&=\tfrac12\big(1+\cos2ax\big) &&\text{(power-reducing)}
+\end{align*}
+Since $2a\ne0$, the tool with $c=2a$ gives
+\begin{align*}
+\int\sin ax\cos ax\,dx&=\frac12\left(-\frac{\cos2ax}{2a}\right)=-\frac{\cos2ax}{4a}+C\\
+\int\sin^2ax\,dx&=\frac12\left(x-\frac{\sin2ax}{2a}\right)=\frac x2-\frac{\sin2ax}{4a}+C\\
+\int\cos^2ax\,dx&=\frac12\left(x+\frac{\sin2ax}{2a}\right)=\frac x2+\frac{\sin2ax}{4a}+C
+\end{align*}
+
+\medskip\emph{Case $a=-b\ne0$.} This case is not listed separately because it reduces to the previous one. Here $\cos bx=\cos(-ax)=\cos ax$ and $\sin bx=\sin(-ax)=-\sin ax$. Therefore
+\begin{align*}
+\int\sin ax\cos bx\,dx&=\int\sin ax\cos ax\,dx=-\frac{\cos2ax}{4a}+C &&\text{(cosine is even)}\\
+\int\sin ax\sin bx\,dx&=-\int\sin^2ax\,dx=-\frac x2+\frac{\sin2ax}{4a}+C &&\text{(sine is odd)}\\
+\int\cos ax\cos bx\,dx&=\int\cos^2ax\,dx=\frac x2+\frac{\sin2ax}{4a}+C &&\text{(cosine is even)}
+\end{align*}
+
+\medskip\emph{Case $a=b=0$.} The three integrands are the constants $0$, $0$ and $1$, with integrals $C$, $C$ and $x+C$.
+%@ t6-check | simplify(diff(-cos((a-b)*x)/(2*(a-b))-cos((a+b)*x)/(2*(a+b)),x)-sin(a*x)*cos(b*x)) == 0 and simplify(diff(sin((a-b)*x)/(2*(a-b))-sin((a+b)*x)/(2*(a+b)),x)-sin(a*x)*sin(b*x)) == 0 and simplify(diff(sin((a-b)*x)/(2*(a-b))+sin((a+b)*x)/(2*(a+b)),x)-cos(a*x)*cos(b*x)) == 0 and simplify(diff(-cos(2*a*x)/(4*a),x)-sin(a*x)*cos(a*x)) == 0 and simplify(diff(x/2-sin(2*a*x)/(4*a),x)-sin(a*x)**2) == 0 and simplify(diff(x/2+sin(2*a*x)/(4*a),x)-cos(a*x)**2) == 0 and simplify(diff(-x/2+sin(2*a*x)/(4*a),x)-sin(a*x)*sin(-a*x)) == 0 | 1$, with integrals $C$, $C$ and $x+C$.
 \end{proof}
-%@ t6-check | simplify(diff(-cos((a-b)*x)/(2*(a-b))-cos((a+b)*x)/(2*(a+b)),x)-sin(a*x)*cos(b*x)) == 0 and simplify(diff(sin((a-b)*x)/(2*(a-b))-sin((a+b)*x)/(2*(a+b)),x)-sin(a*x)*sin(b*x)) == 0 and simplify(diff(sin((a-b)*x)/(2*(a-b))+sin((a+b)*x)/(2*(a+b)),x)-cos(a*x)*cos(b*x)) == 0 and simplify(diff(-cos(2*a*x)/(4*a),x)-sin(a*x)*cos(a*x)) == 0 and simplify(diff(x/2-sin(2*a*x)/(4*a),x)-sin(a*x)**2) == 0 and simplify(diff(x/2+sin(2*a*x)/(4*a),x)-cos(a*x)**2) == 0 | and the double-angle and power-reducing identities give the three formulas: $\sin ax\cos ax=\frac12\sin2ax$, $\sin^2ax=\frac{1-\cos2ax}2$, $\cos^2ax=\frac{1+\cos2ax}2$.
 
 \begin{exmp}{Products of sines and cosines}{m9}
 Find (a) $\int\sin5x\cos2x\,dx$ and (b) $\int_0^{\pi/4}\cos3x\cos x\,dx$.
 
-\textbf{Solution.} (a) By the product-to-sum identity with $A=5x$, $B=2x$: $\sin5x\cos2x=\frac12\big[\sin3x+\sin7x\big]$. Integrating each term with formula (4) of Section~8.1,
-\[\int\sin5x\cos2x\,dx=\frac12\left(-\frac{\cos3x}3-\frac{\cos7x}7\right)+C=-\frac{\cos3x}6-\frac{\cos7x}{14}+C .\]
-%@ m9a | simplify(diff(-cos(3*x)/6-cos(7*x)/14,x)-sin(5*x)*cos(2*x)) == 0 and simplify(sin(5*x)*cos(2*x)-(sin(3*x)+sin(7*x))/2) == 0 | =-\frac{\cos3x}6-\frac{\cos7x}{14}+C .\]
-\emph{Check.} $\frac{d}{dx}\left[-\frac{\cos3x}6-\frac{\cos7x}{14}\right]=\frac{\sin3x}2+\frac{\sin7x}2=\sin5x\cos2x$ by the same identity read backward.
+\textbf{Solution.} \emph{Why this method.} In both parts the two angles are \emph{different} multiples of $x$, so there is no power to split off and no Pythagorean identity to use. The product-to-sum identities apply, with $a^2\ne b^2$.
 
-(b) $\cos3x\cos x=\frac12\big[\cos2x+\cos4x\big]$, so an antiderivative is $\frac12\left(\frac{\sin2x}2+\frac{\sin4x}4\right)=\frac{\sin2x}4+\frac{\sin4x}8$. At $x=\frac\pi4$: $\frac{\sin\frac\pi2}4+\frac{\sin\pi}8=\frac14+0$. At $x=0$: $0$. Hence
-\[\int_0^{\pi/4}\cos3x\cos x\,dx=\frac14 .\]
-%@ m9b | integrate(cos(3*x)*cos(x),(x,0,pi/4)) == Q(1,4) and simplify(expand_trig(cos(3*x)*cos(x)-(cos(2*x)+cos(4*x))/2)) == 0 | \int_0^{\pi/4}\cos3x\cos x\,dx=\frac14 .\]
+\medskip\emph{(a), Step 1: the identity} $\sin A\cos B=\frac12[\sin(A-B)+\sin(A+B)]$ with $A=5x$, $B=2x$, so $A-B=3x$ and $A+B=7x$:
+\[\sin5x\cos2x=\frac12\big[\sin3x+\sin7x\big].\]
+
+\medskip\emph{(a), Step 2: integrate each term} (formula (4) of Section~8.1, or $u=3x$ and $u=7x$):
+\[\int\sin3x\,dx=-\frac{\cos3x}3,\qquad\int\sin7x\,dx=-\frac{\cos7x}7 .\]
+
+\medskip\emph{(a), Step 3: assemble.}
+\[\int\sin5x\cos2x\,dx=\frac12\left(-\frac{\cos3x}3-\frac{\cos7x}7\right)+C=-\frac{\cos3x}6-\frac{\cos7x}{14}+C .\]
+%@ m9a | simplify(expand_trig(sin(5*x)*cos(2*x)-(sin(3*x)+sin(7*x))/2)) == 0 and ANT(-cos(3*x)/6-cos(7*x)/14, sin(5*x)*cos(2*x), [Q(1,3),Q(7,5)]) == 0 | \frac{\cos7x}{14}+C .\]
+
+\medskip\emph{(a), conclusion and check.} Valid for all real $x$. The derivative is $\frac{3\sin3x}6+\frac{7\sin7x}{14}=\frac{\sin3x}2+\frac{\sin7x}2=\sin5x\cos2x$, by the identity read backward.
+
+\medskip\emph{(b), Step 1: the identity} $\cos A\cos B=\frac12[\cos(A-B)+\cos(A+B)]$ with $A=3x$, $B=x$:
+\[\cos3x\cos x=\frac12\big[\cos2x+\cos4x\big].\]
+
+\medskip\emph{(b), Step 2: an antiderivative.}
+\[F(x)=\frac12\left(\frac{\sin2x}2+\frac{\sin4x}4\right)=\frac{\sin2x}4+\frac{\sin4x}8 .\]
+
+\medskip\emph{(b), Step 3: evaluate.} The integrand is continuous. At $x=\frac\pi4$ we need $\sin\frac\pi2=1$ and $\sin\pi=0$; at $x=0$ both sines are $0$:
+\begin{align*}
+F\left(\tfrac\pi4\right)&=\tfrac14\cdot1+\tfrac18\cdot0=\tfrac14\\
+F(0)&=\tfrac14\cdot0+\tfrac18\cdot0=0
+\end{align*}
+\[\int_0^{\pi/4}\cos3x\cos x\,dx=F\left(\tfrac\pi4\right)-F(0)=\frac14 .\]
+%@ m9b | integrate(cos(3*x)*cos(x),(x,0,pi/4)) == Q(1,4) and simplify(expand_trig(cos(3*x)*cos(x)-(cos(2*x)+cos(4*x))/2)) == 0 and (sin(2*pi/4)/4+sin(pi)/8) == Q(1,4) | \right)-F(0)=\frac14 .\]
+
+\medskip\emph{(b), conclusion.} The value is $\frac14$.
+
+\emph{Check by signed areas.} The integrand is positive on $\left[0,\frac\pi6\right)$ and negative on $\left(\frac\pi6,\frac\pi4\right]$, because $\cos3x$ changes sign at $\frac\pi6$ while $\cos x>0$. We have $F\left(\frac\pi6\right)=\frac14\cdot\frac{\sqrt3}2+\frac18\cdot\frac{\sqrt3}2=\frac{3\sqrt3}{16}\approx0.3248$, and the second piece is $\frac14-0.3248\approx-0.0748$. Their sum is $\frac14$.
+%@ m9c | simplify(sin(2*pi/6)/4+sin(4*pi/6)/8-3*sqrt(3)/16) == 0 and RND(3*sqrt(3)/16,4) == Q(3248,10000) and RND(Q(1,4)-3*sqrt(3)/16,4) == -Q(748,10000) | Their sum is $\frac14$.
+
+\begin{center}
+\begin{tikzpicture}[x=4.6cm,y=2.4cm]
+  \draw[->] (-0.06,0) -- (1.72,0) node[right] {$x$};
+  \draw[->] (0,-0.95) -- (0,1.3) node[above] {$y$};
+  \fill[blue!18] (0,0) -- plot[domain=0:0.5236,samples=40,variable=\t] ({\t},{cos(3*\t r)*cos(\t r)}) -- cycle;
+  \fill[red!18] (0.5236,0) -- plot[domain=0.5236:0.7854,samples=30,variable=\t] ({\t},{cos(3*\t r)*cos(\t r)}) -- (0.7854,0) -- cycle;
+  \draw[dashed,thick,gray] plot[domain=0:1.5708,samples=60,variable=\t] ({\t},{0.5*cos(2*\t r)});
+  \draw[dotted,very thick,orange!80!black] plot[domain=0:1.5708,samples=80,variable=\t] ({\t},{0.5*cos(4*\t r)});
+  \draw[very thick,blue!70!black,domain=0:1.5708,samples=100,variable=\t] plot ({\t},{cos(3*\t r)*cos(\t r)});
+  \fill (0,1) circle (2pt) node[left,font=\small] {$1$};
+%@ f-m9-a | cos(0)*cos(0) == 1 | left,font=\small] {$1$};
+  \fill (0.5236,0) circle (2pt);
+%@ f-m9-b | cos(3*pi/6)*cos(pi/6) == 0 and RND(pi/6,4) == Q(5236,10000) | .5236,0) circle (2pt);
+  \fill (0.7854,-0.5) circle (2pt) node[below left,font=\small] {$(\pi/4,\,-1/2)$};
+%@ f-m9-c | simplify(cos(3*pi/4)*cos(pi/4)) == -Q(1,2) and RND(pi/4,4) == Q(7854,10000) | \small] {$(\pi/4,\,-1/2)$};
+  \draw[gray] (0.5236,-0.03) -- (0.36,-0.34);
+  \node[below,font=\small] at (0.34,-0.32) {$\pi/6$};
+  \draw[blue!70!black,very thick] (1.05,1.2) -- (1.17,1.2) node[right,font=\small,text=black] {$\cos3x\cos x$};
+  \draw[dashed,thick,gray] (1.05,0.98) -- (1.17,0.98) node[right,font=\small,text=black] {$\cos2x$ halved};
+  \draw[dotted,very thick,orange!80!black] (1.05,0.76) -- (1.17,0.76) node[right,font=\small,text=black] {$\cos4x$ halved};
+\end{tikzpicture}
+\end{center}
+\begin{center}\small The product $\cos3x\cos x$ (solid) is at every point the sum of the two waves $\frac12\cos2x$ (dashed) and $\frac12\cos4x$ (dotted). On $\left[0,\frac\pi4\right]$ the signed areas are about $0.3248$ and $-0.0748$.\end{center}
 \end{exmp}
 
 % ---------------------------------------------------------------------
@@ -393,19 +1068,37 @@ Let $m$ and $n$ be positive integers and let $a$ be any real number. On $[a,a+2\
 (All integrals are over $[a,a+2\pi]$.)
 \end{thm}
 \begin{proof}
-(1) Let $k$ be a nonzero integer. By formula (3) of Section~8.1,
-\[\int_a^{a+2\pi}\cos kx\,dx=\frac{\sin k(a+2\pi)-\sin ka}k .\]
-Since $k$ is an integer, $k(a+2\pi)=ka+2\pi k$ differs from $ka$ by a whole number of full turns, so $\sin k(a+2\pi)=\sin ka$ and the integral is $0$. In the same way $\int_a^{a+2\pi}\sin kx\,dx=-\frac{\cos k(a+2\pi)-\cos ka}k=0$. Finally $\int_a^{a+2\pi}1\,dx=2\pi$.
 
-(2) By Theorem~\ref{thm:ident}(4), $\sin mx\cos nx=\frac12\big[\sin(m-n)x+\sin(m+n)x\big]$. The number $m+n$ is a positive integer, so $\int\sin(m+n)x\,dx=0$ by (1). If $m\ne n$, then $m-n$ is a nonzero integer and $\int\sin(m-n)x\,dx=0$ by (1) as well. If $m=n$ the term is $\sin0=0$. So the integral is $0$.
+\medskip\emph{Hypotheses.} $m,n$ are positive integers, $a$ is real, and every integral is over $[a,a+2\pi]$.
 
-(3) $\sin mx\sin nx=\frac12\big[\cos(m-n)x-\cos(m+n)x\big]$. If $m\ne n$, both $m-n$ and $m+n$ are nonzero integers, so both integrals vanish by (1). If $m=n$, the first term is $\cos0=1$, and $\int_a^{a+2\pi}\frac12\big[1-\cos2mx\big]\,dx=\frac12\cdot2\pi-0=\pi$.
+\medskip\emph{Part (1): the lemma on one wave.} Let $k$ be a nonzero integer (of either sign).
+\begin{align*}
+\int_a^{a+2\pi}\cos kx\,dx&=\frac{\sin k(a+2\pi)-\sin ka}k &&\text{(formula (3) of Section 8.1)}\\
+&=\frac{\sin(ka+2\pi k)-\sin ka}k=0 &&\text{($2\pi k$ is $k$ full turns)}\\
+\int_a^{a+2\pi}\sin kx\,dx&=-\frac{\cos(ka+2\pi k)-\cos ka}k=0 &&\text{(formula (4); same reason)}
+\end{align*}
+Finally $\int_a^{a+2\pi}1\,dx=(a+2\pi)-a=2\pi$.
 
-(4) $\cos mx\cos nx=\frac12\big[\cos(m-n)x+\cos(m+n)x\big]$. If $m\ne n$ both integrals vanish by (1); if $m=n$, then $\int\frac12\big[1+\cos2mx\big]\,dx=\pi$.
+\medskip\emph{Part (2).} By Theorem~\ref{thm:ident}(4), $\sin mx\cos nx=\frac12\big[\sin(m-n)x+\sin(m+n)x\big]$. The number $m+n$ is a positive integer, so $\int\sin(m+n)x\,dx=0$ by (1).
+
+\emph{Case $m\ne n$:} $m-n$ is a nonzero integer, so $\int\sin(m-n)x\,dx=0$ by (1) as well. \emph{Case $m=n$:} $\sin(m-n)x=\sin0=0$. In both cases the integral is $\frac12(0+0)=0$.
+
+\medskip\emph{Part (3).} By the identity, $\sin mx\sin nx=\frac12\big[\cos(m-n)x-\cos(m+n)x\big]$, and $\int\cos(m+n)x\,dx=0$ by (1).
+
+\emph{Case $m\ne n$:} $\int\cos(m-n)x\,dx=0$ by (1), so the integral is $\frac12(0-0)=0$. \emph{Case $m=n$:} $\cos(m-n)x=\cos0=1$, so
+\[\int_a^{a+2\pi}\sin^2mx\,dx=\frac12\left(\int_a^{a+2\pi}1\,dx-\int_a^{a+2\pi}\cos2mx\,dx\right)=\frac12\big(2\pi-0\big)=\pi .\]
+
+\medskip\emph{Part (4).} Similarly $\cos mx\cos nx=\frac12\big[\cos(m-n)x+\cos(m+n)x\big]$. \emph{Case $m\ne n$:} both integrals vanish by (1). \emph{Case $m=n$:}
+\[\int_a^{a+2\pi}\cos^2mx\,dx=\frac12\left(\int_a^{a+2\pi}1\,dx+\int_a^{a+2\pi}\cos2mx\,dx\right)=\frac12\big(2\pi+0\big)=\pi .\]
+
+\medskip\emph{The case $m=-n$.} It cannot occur, since $m$ and $n$ are positive. (For integers of either sign, $\sin(-n)x=-\sin nx$ and $\cos(-n)x=\cos nx$ reduce it to $m=n$, with the sine--sine product multiplied by $-1$.)
+%@ t7-check | all(simplify(integrate(sin(i0*x)*cos(l0*x),(x,-pi,pi))) == 0 and simplify(integrate(sin(i0*x)*sin(l0*x),(x,-pi,pi))-(pi if i0 == l0 else 0)) == 0 and simplify(integrate(cos(i0*x)*cos(l0*x),(x,-pi,pi))-(pi if i0 == l0 else 0)) == 0 for i0 in range(1,4) for l0 in range(1,4)) and simplify(integrate(sin(3*x)*sin(2*x),(x,0,2*pi))) == 0 and simplify(integrate(sin(2*x)*sin(-2*x),(x,1,1+2*pi))+pi) == 0 and simplify(integrate(cos(2*x)*cos(2*x),(x,0,2*pi))) == pi | product multiplied by $-1$.)
 \end{proof}
-%@ t7-check | all(simplify(integrate(sin(i0*x)*cos(l0*x),(x,-pi,pi))) == 0 and simplify(integrate(sin(i0*x)*sin(l0*x),(x,-pi,pi))-(pi if i0 == l0 else 0)) == 0 and simplify(integrate(cos(i0*x)*cos(l0*x),(x,-pi,pi))-(pi if i0 == l0 else 0)) == 0 for i0 in range(1,4) for l0 in range(1,4)) and simplify(integrate(sin(3*x)*sin(2*x),(x,0,2*pi))) == 0 and simplify(integrate(cos(2*x)*cos(2*x),(x,0,2*pi))) == pi | if $m=n$, then $\int\frac12\big[1+\cos2mx\big]\,dx=\pi$.
 
-\emph{A picture of orthogonality.} Figure~2 shows $y=\sin x\sin2x$ on $[-\pi,\pi]$, the case $m=1$, $n=2$. The graph is positive on $\left(-\frac\pi2,0\right)$ and $\left(0,\frac\pi2\right)$ and negative on the two outer intervals. Each of the four lobes has area $\frac23$, so the signed areas cancel exactly: $\frac23+\frac23-\frac23-\frac23=0$. The theorem says this cancellation happens for \emph{every} pair $m\ne n$.
+\emph{A picture of orthogonality.} Figure~2 shows $y=\sin x\sin2x$ on $[-\pi,\pi]$, the case $m=1$, $n=2$. Since $\sin x\sin2x=2\sin^2x\cos x$, the sign is that of $\cos x$: the graph is positive on $\left(-\frac\pi2,0\right)$ and $\left(0,\frac\pi2\right)$ and negative on the two outer intervals. On $\left[0,\frac\pi2\right]$, with $u=\sin x$ (limits $0$ and $1$),
+\[\int_0^{\pi/2}2\sin^2x\cos x\,dx=\int_0^12u^2\,du=\frac23 .\]
+Each of the four lobes has area $\frac23$, so the signed areas cancel exactly: $\frac23+\frac23-\frac23-\frac23=0$. The theorem says this cancellation happens for \emph{every} pair $m\ne n$.
+%@ f2-lobe | integrate(2*t**2,(t,0,1)) == Q(2,3) and simplify(expand_trig(sin(a)*sin(2*a)-2*sin(a)**2*cos(a))) == 0 | 0$. The theorem says this cancellation happens for \emph{every} pair $m\ne n$.
 
 \begin{center}
 \begin{tikzpicture}[x=1.5cm,y=3cm]
@@ -415,29 +1108,59 @@ Since $k$ is an integer, $k(a+2\pi)=ka+2\pi k$ differs from $ka$ by a whole numb
   \fill[red!18] (1.5708,0) -- plot[domain=1.5708:3.1416,samples=40,variable=\t] ({\t},{sin(\t r)*sin(2*\t r)}) -- (3.1416,0) -- cycle;
   \fill[red!18] (-3.1416,0) -- plot[domain=-3.1416:-1.5708,samples=40,variable=\t] ({\t},{sin(\t r)*sin(2*\t r)}) -- (-1.5708,0) -- cycle;
   \draw[very thick,blue!70!black,domain=-3.1416:3.1416,samples=120,variable=\t] plot ({\t},{sin(\t r)*sin(2*\t r)});
-  \fill (0.9553,0.7698) circle (1.6pt) node[above,font=\small] {$(0.955,\,0.770)$};
-%@ g2-peak | (lambda x0: simplify(diff(sin(t)*sin(2*t),t).subs(t,x0)) == 0 and abs(float(x0)-0.9553) < 1e-4 and abs(float(sin(x0)*sin(2*x0))-0.7698) < 1e-4 and simplify(sin(x0)*sin(2*x0)-4*sqrt(3)/9) == 0)(acos(1/sqrt(3))) | \fill (0.9553,0.7698) circle (1.6pt) node[above,font=\small] {$(0.955,\,0.770)$};
-  \fill (2.1863,-0.7698) circle (1.6pt) node[below,font=\small] {$(2.186,\,-0.770)$};
-%@ g2-trough | (lambda x0: simplify(diff(sin(t)*sin(2*t),t).subs(t,x0)) == 0 and abs(float(x0)-2.1863) < 1e-4 and abs(float(sin(x0)*sin(2*x0))+0.7698) < 1e-4 and simplify(sin(x0)*sin(2*x0)+4*sqrt(3)/9) == 0)(pi-acos(1/sqrt(3))) | \fill (2.1863,-0.7698) circle (1.6pt) node[below,font=\small] {$(2.186,\,-0.770)$};
-  \fill (1.5708,0) circle (1.6pt) node[above right,font=\small] {$\frac\pi2$};
-%@ g2-zero | sin(pi/2)*sin(2*(pi/2)) == 0 and abs(float(pi/2)-1.5708) < 1e-4 | \fill (1.5708,0) circle (1.6pt) node[above right,font=\small] {$\frac\pi2$};
-  \fill (-1.5708,0) circle (1.6pt) node[above left,font=\small] {$-\frac\pi2$};
-%@ g2-zero2 | sin(-pi/2)*sin(2*(-pi/2)) == 0 and abs(float(-pi/2)+1.5708) < 1e-4 | \fill (-1.5708,0) circle (1.6pt) node[above left,font=\small] {$-\frac\pi2$};
-  \node[font=\small] at (0.95,0.3) {$+\frac23$};
-%@ g2-pos | integrate(sin(t)*sin(2*t),(t,0,pi/2)) == Q(2,3) | \node[font=\small] at (0.95,0.3) {$+\frac23$};
-  \node[font=\small] at (-0.95,0.3) {$+\frac23$};
-%@ g2-pos2 | integrate(sin(t)*sin(2*t),(t,-pi/2,0)) == Q(2,3) | \node[font=\small] at (-0.95,0.3) {$+\frac23$};
-  \node[font=\small] at (2.19,-0.3) {$-\frac23$};
-%@ g2-neg | integrate(sin(t)*sin(2*t),(t,pi/2,pi)) == -Q(2,3) | \node[font=\small] at (2.19,-0.3) {$-\frac23$};
-  \node[font=\small] at (-2.19,-0.3) {$-\frac23$};
-%@ g2-neg2 | integrate(sin(t)*sin(2*t),(t,-pi,-pi/2)) == -Q(2,3) and (Q(2,3)+Q(2,3)-Q(2,3)-Q(2,3)) == 0 | \node[font=\small] at (-2.19,-0.3) {$-\frac23$};
-  \node[below,font=\small] at (3.1416,0) {$\pi$};
-  \node[below,font=\small] at (-3.1416,0) {$-\pi$};
+  \fill (0.9553,0.7698) circle (2pt) node[above,font=\small] {$(0.955,\,0.770)$};
+%@ g2-peak | (lambda x0: abs(float(x0)-0.9553) < 1e-4 and abs(float(sin(x0)*sin(2*x0))-0.7698) < 1e-4 and simplify(diff(sin(t)*sin(2*t),t).subs(t,x0)) == 0)(acos(1/sqrt(3))) and RND(4*sqrt(3)/9,4) == Q(7698,10000) | ] {$(0.955,\,0.770)$};
+  \fill (2.1863,-0.7698) circle (2pt) node[below,font=\small] {$(2.186,\,-0.770)$};
+%@ g2-trough | (lambda x0: abs(float(x0)-2.1863) < 1e-4 and simplify(sin(x0)*sin(2*x0)+4*sqrt(3)/9) == 0)(pi-acos(1/sqrt(3))) and RND(-4*sqrt(3)/9,4) == -Q(7698,10000) | ] {$(2.186,\,-0.770)$};
+  \fill (1.5708,0) circle (2pt) node[above right,font=\small] {$\pi/2$};
+%@ g2-zero | sin(pi/2)*sin(2*(pi/2)) == 0 and RND(pi/2,4) == Q(15708,10000) | font=\small] {$\pi/2$};
+  \fill (-1.5708,0) circle (2pt) node[above left,font=\small] {$-\pi/2$};
+%@ g2-zero2 | sin(-pi/2)*sin(2*(-pi/2)) == 0 and RND(-pi/2,4) == -Q(15708,10000) | font=\small] {$-\pi/2$};
+  \node[font=\small] at (0.95,0.3) {$+2/3$};
+%@ g2-pos | integrate(sin(t)*sin(2*t),(t,0,pi/2)) == Q(2,3) | at (0.95,0.3) {$+2/3$};
+  \node[font=\small] at (-0.95,0.3) {$+2/3$};
+%@ g2-pos2 | integrate(sin(t)*sin(2*t),(t,-pi/2,0)) == Q(2,3) | at (-0.95,0.3) {$+2/3$};
+  \node[font=\small] at (2.19,-0.3) {$-2/3$};
+%@ g2-neg | integrate(sin(t)*sin(2*t),(t,pi/2,pi)) == -Q(2,3) | at (2.19,-0.3) {$-2/3$};
+  \node[font=\small] at (-2.19,-0.3) {$-2/3$};
+%@ g2-neg2 | integrate(sin(t)*sin(2*t),(t,-pi,-pi/2)) == -Q(2,3) and (Q(2,3)+Q(2,3)-Q(2,3)-Q(2,3)) == 0 | (-2.19,-0.3) {$-2/3$};
+  \node[above,font=\small] at (3.1416,0.02) {$\pi$};
+  \node[above,font=\small] at (-3.1416,0.02) {$-\pi$};
 \end{tikzpicture}
 \end{center}
 \begin{center}\small Figure 2. The graph of $y=\sin x\sin2x$ on $[-\pi,\pi]$. The four signed areas $\frac23$, $\frac23$, $-\frac23$, $-\frac23$ add to $0$.\end{center}
 
-\emph{Symmetry gives part (2) at once.} The function $\sin mx\cos nx$ is \emph{odd} (replacing $x$ by $-x$ changes its sign, because $\sin$ is odd and $\cos$ is even). The integral of an odd function over $[-\pi,\pi]$ is $0$: with $x=-s$ in $\int_{-\pi}^0f(x)\,dx$ we get $\int_{\pi}^{0}f(-s)(-ds)=\int_0^\pi f(-s)\,ds=-\int_0^\pi f(s)\,ds$ (Theorem~\ref{8.1-thm:subst}), which cancels $\int_0^\pi f(x)\,dx$. This argument works only on an interval symmetric about $0$; the proof above works on every interval of length $2\pi$.
+When $m=n$ nothing can cancel: the integrand is a square. The next figure shows $\sin^22x$, whose area over $[-\pi,\pi]$ is $\pi$, half of the rectangle of height $1$ and length $2\pi$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.5cm,y=1.8cm]
+  \draw[->] (-3.5,0) -- (3.6,0) node[right] {$x$};
+  \draw[->] (0,-0.15) -- (0,1.4) node[above] {$y$};
+  \fill[blue!18] (-3.1416,0) -- plot[domain=-3.1416:3.1416,samples=160,variable=\t] ({\t},{sin(2*\t r)*sin(2*\t r)}) -- (3.1416,0) -- cycle;
+  \draw[dashed,gray] (-3.1416,0.5) -- (3.1416,0.5);
+  \draw[very thick,blue!70!black,domain=-3.1416:3.1416,samples=160,variable=\t] plot ({\t},{sin(2*\t r)*sin(2*\t r)});
+  \fill (0.7854,1) circle (2pt) node[above,font=\small] {$(\pi/4,\,1)$};
+%@ f-sq-p | sin(2*pi/4)**2 == 1 and RND(pi/4,4) == Q(7854,10000) | \small] {$(\pi/4,\,1)$};
+  \fill (-2.3562,1) circle (2pt) node[above,font=\small] {$(-3\pi/4,\,1)$};
+%@ f-sq-q | sin(2*(-3*pi/4))**2 == 1 and RND(-3*pi/4,4) == -Q(23562,10000) | \small] {$(-3\pi/4,\,1)$};
+  \node[below,font=\small] at (3.1416,0) {$\pi$};
+  \node[below,font=\small] at (-3.1416,0) {$-\pi$};
+  \node[above right,font=\small] at (3.2,0.5) {$1/2$};
+  \node[right,font=\small] at (2.55,1.2) {$y=\sin^22x$};
+\end{tikzpicture}
+\end{center}
+\begin{center}\small For $m=n=2$ the integrand $\sin^22x$ is never negative; its average is $\frac12$ and its integral over $[-\pi,\pi]$ is $\pi$.\end{center}
+%@ f-sq-a | integrate(sin(2*t)**2,(t,-pi,pi)) == pi | 2$ and its integral over $[-\pi,\pi]$ is $\pi$.\end{center}
+
+\emph{Symmetry gives part (2) at once.} The function $f(x)=\sin mx\cos nx$ is \emph{odd}: since $\sin$ is odd and $\cos$ is even,
+\[f(-x)=\sin(-mx)\cos(-nx)=-\sin mx\cos nx=-f(x).\]
+For any continuous odd $f$, substitute $x=-s$, $dx=-ds$ in the left half (the limits $x=-\pi,0$ become $s=\pi,0$; Theorem~\ref{8.1-thm:subst}):
+\begin{align*}
+\int_{-\pi}^0f(x)\,dx&=\int_{\pi}^{0}f(-s)\,(-ds) &&\text{(substitution)}\\
+&=\int_0^\pi f(-s)\,ds &&\text{(reversing limits changes the sign)}\\
+&=-\int_0^\pi f(s)\,ds &&\text{($f$ is odd)}
+\end{align*}
+Adding $\int_0^\pi f(x)\,dx$ gives $\int_{-\pi}^{\pi}f(x)\,dx=0$. This argument works only on an interval symmetric about $0$; the proof above works on every interval of length $2\pi$.
 
 \begin{warn}[Orthogonality needs a full period]
 The interval matters. On $\left[0,\frac\pi2\right]$ the functions $\sin x$ and $\sin2x$ are \emph{not} orthogonal: $\int_0^{\pi/2}\sin x\sin2x\,dx=\frac23\ne0$. Theorem~\ref{thm:orth} holds on an interval whose length is $2\pi$ (or, for sines with sines and cosines with cosines, on $[0,\pi]$; see the bank).
@@ -454,63 +1177,165 @@ The proof of Theorem~\ref{thm:orth} used $\sin k(a+2\pi)=\sin ka$ for every inte
 \begin{exmp}{Reading off coefficients with orthogonality}{m10}
 (a) Suppose $f(x)=4-3\cos x+5\sin2x+2\cos3x$. Compute $\int_{-\pi}^{\pi}f(x)\cos3x\,dx$ and explain how it identifies the coefficient $2$. (b) For $f(x)=x$ on $[-\pi,\pi]$, compute $b_n=\frac1\pi\int_{-\pi}^{\pi}x\sin nx\,dx$ for a positive integer $n$.
 
-\textbf{Solution.} (a) Multiply $f$ by $\cos3x$ and integrate term by term over $[-\pi,\pi]$. By Theorem~\ref{thm:orth}: $\int4\cos3x\,dx=0$ by (1); $\int-3\cos x\cos3x\,dx=0$ by (4) with $m=1\ne3$; $\int5\sin2x\cos3x\,dx=0$ by (2); and $\int2\cos^23x\,dx=2\pi$ by (4) with $m=n=3$. Hence
+\textbf{Solution.} \emph{Why this method.} In (a) $f$ is a combination of sines, cosines and a constant, so Theorem~\ref{thm:orth} evaluates every product without any antiderivative. In (b) $x$ is not such a combination, so we integrate by parts.
+
+\medskip\emph{(a), Step 1: multiply and split by linearity.}
+\[\int_{-\pi}^{\pi}f\cos3x\,dx=4\int\cos3x\,dx-3\int\cos x\cos3x\,dx+5\int\sin2x\cos3x\,dx+2\int\cos^23x\,dx ,\]
+all integrals over $[-\pi,\pi]$.
+
+\medskip\emph{(a), Step 2: apply the theorem to each.}
+\begin{align*}
+4\int\cos3x\,dx&=4\cdot0=0 &&\text{(part (1), $m=3$)}\\
+-3\int\cos x\cos3x\,dx&=-3\cdot0=0 &&\text{(part (4), $1\ne3$)}\\
+5\int\sin2x\cos3x\,dx&=5\cdot0=0 &&\text{(part (2))}\\
+2\int\cos^23x\,dx&=2\cdot\pi=2\pi &&\text{(part (4), $m=n=3$)}
+\end{align*}
+Hence
 \[\int_{-\pi}^{\pi}f(x)\cos3x\,dx=2\pi .\]
-%@ m10a | integrate((4-3*cos(x)+5*sin(2*x)+2*cos(3*x))*cos(3*x),(x,-pi,pi)) == 2*pi | \int_{-\pi}^{\pi}f(x)\cos3x\,dx=2\pi .\]
-Every term except the one containing $\cos3x$ dropped out, and that term gave $\pi$ times its coefficient. So the coefficient of $\cos3x$ is $\frac1\pi\int_{-\pi}^{\pi}f(x)\cos3x\,dx=2$. In the same way $\frac1\pi\int_{-\pi}^{\pi}f(x)\sin2x\,dx=5$, and $\frac1\pi\int_{-\pi}^\pi f(x)\cos x\,dx=-3$.
-%@ m10b | integrate((4-3*cos(x)+5*sin(2*x)+2*cos(3*x))*sin(2*x),(x,-pi,pi))/pi == 5 and integrate((4-3*cos(x)+5*sin(2*x)+2*cos(3*x))*cos(x),(x,-pi,pi))/pi == -3 | and $\frac1\pi\int_{-\pi}^\pi f(x)\cos x\,dx=-3$.
-(b) Here we cannot use orthogonality, since $x$ is not a combination of sines and cosines; we integrate by parts (Theorem~\ref{8.2-thm:parts}) with $u=x$, $dv=\sin nx\,dx$, $du=dx$, $v=-\frac{\cos nx}n$:
-\[\int x\sin nx\,dx=-\frac{x\cos nx}n+\frac1n\int\cos nx\,dx=-\frac{x\cos nx}n+\frac{\sin nx}{n^2}+C .\]
-At $x=\pi$ the antiderivative is $-\frac{\pi\cos n\pi}n+0$ and at $x=-\pi$ it is $\frac{\pi\cos n\pi}n+0$ (because $\cos(-n\pi)=\cos n\pi$ and $\sin(\pm n\pi)=0$). With $\cos n\pi=(-1)^n$,
-\[\int_{-\pi}^{\pi}x\sin nx\,dx=-\frac{2\pi(-1)^n}n,\qquad b_n=\frac{2(-1)^{n+1}}n .\]
-%@ m10c | all(integrate(x*sin(nn*x),(x,-pi,pi))/pi == Q(2*(-1)**(nn+1),nn) for nn in range(1,6)) and simplify(diff(-x*cos(3*x)/3+sin(3*x)/9,x)-x*sin(3*x)) == 0 | \int_{-\pi}^{\pi}x\sin nx\,dx=-\frac{2\pi(-1)^n}n,\qquad b_n=\frac{2(-1)^{n+1}}n .\]
-So $b_1=2$, $b_2=-1$, $b_3=\frac23$, $b_4=-\frac12$. (A later course shows that $2\sin x-\sin2x+\frac23\sin3x-\cdots$ is the \emph{Fourier series} of $x$ on $(-\pi,\pi)$.)
+%@ m10a | integrate((4-3*cos(x)+5*sin(2*x)+2*cos(3*x))*cos(3*x),(x,-pi,pi)) == 2*pi | (x)\cos3x\,dx=2\pi .\]
+
+\medskip\emph{(a), conclusion.} Every term except the one containing $\cos3x$ dropped out, and that term gave $\pi$ times its coefficient. So the coefficient of $\cos3x$ is $\frac1\pi\int_{-\pi}^{\pi}f(x)\cos3x\,dx=2$. In the same way the only surviving term gives $\frac1\pi\int_{-\pi}^{\pi}f(x)\sin2x\,dx=5$ and $\frac1\pi\int_{-\pi}^\pi f(x)\cos x\,dx=-3$.
+%@ m10b | integrate((4-3*cos(x)+5*sin(2*x)+2*cos(3*x))*sin(2*x),(x,-pi,pi))/pi == 5 and integrate((4-3*cos(x)+5*sin(2*x)+2*cos(3*x))*cos(x),(x,-pi,pi))/pi == -3 | \pi f(x)\cos x\,dx=-3$.
+
+\emph{Check} the constant term the same way: $\frac1{2\pi}\int_{-\pi}^{\pi}f(x)\,dx=\frac{4\cdot2\pi}{2\pi}=4$, as it should.
+%@ m10d | integrate(4-3*cos(x)+5*sin(2*x)+2*cos(3*x),(x,-pi,pi))/(2*pi) == 4 | \pi}=4$, as it should.
+
+\medskip\emph{(b), Step 1: the table.} Use Theorem~\ref{8.2-thm:parts} with
+\[\begin{array}{ll}u=x&dv=\sin nx\,dx\\[2pt]du=dx&v=-\dfrac{\cos nx}n\end{array}\]
+
+\medskip\emph{(b), Step 2: integrate by parts.}
+\begin{align*}
+\int x\sin nx\,dx&=-\frac{x\cos nx}n+\frac1n\int\cos nx\,dx &&\text{($uv-\int v\,du$)}\\
+&=-\frac{x\cos nx}n+\frac{\sin nx}{n^2}+C &&\text{(formula (3) of Section 8.1)}
+\end{align*}
+
+\medskip\emph{(b), Step 3: evaluate at the limits.} The integrand is continuous on $[-\pi,\pi]$. We need $\sin(\pm n\pi)=0$ and $\cos(\pm n\pi)=(-1)^n$:
+\begin{align*}
+\text{at }x=\pi:&\quad-\frac{\pi(-1)^n}n+0\\
+\text{at }x=-\pi:&\quad-\frac{(-\pi)(-1)^n}n+0=\frac{\pi(-1)^n}n
+\end{align*}
+
+\medskip\emph{(b), Step 4: subtract.}
+\[\int_{-\pi}^{\pi}x\sin nx\,dx=-\frac{2\pi(-1)^n}n,\qquad b_n=\frac1\pi\cdot\left(-\frac{2\pi(-1)^n}n\right)=\frac{2(-1)^{n+1}}n .\]
+%@ m10c | all(integrate(x*sin(nn*x),(x,-pi,pi))/pi == Q(2*(-1)**(nn+1),nn) for nn in range(1,6)) and ANT(-x*cos(3*x)/3+sin(3*x)/9, x*sin(3*x), [Q(1,3),Q(7,5)]) == 0 | \frac{2(-1)^{n+1}}n .\]
+
+\medskip\emph{(b), conclusion.} So $b_1=2$, $b_2=-1$, $b_3=\frac23$, $b_4=-\frac12$. (A later course shows that $2\sin x-\sin2x+\frac23\sin3x-\cdots$ is the \emph{Fourier series} of $x$ on $(-\pi,\pi)$.)
+
+\emph{Check.} For $n=1$ the integrand $x\sin x$ is even, so $b_1=\frac2\pi\int_0^\pi x\sin x\,dx$, and $\int_0^\pi x\sin x\,dx=\big[-x\cos x+\sin x\big]_0^\pi=\pi$, giving $b_1=2$.
+%@ m10e | integrate(x*sin(x),(x,0,pi)) == pi and integrate(x*sin(x),(x,-pi,pi))/pi == 2 | =\pi$, giving $b_1=2$.
+
+The figure shows how the first few of these coefficients rebuild $x$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.4cm,y=0.75cm]
+  \draw[->] (-3.5,0) -- (3.6,0) node[right] {$x$};
+  \draw[->] (0,-3.4) -- (0,3.6) node[above] {$y$};
+  \draw[thick,black] (-3.1416,-3.1416) -- (3.1416,3.1416);
+  \draw[thick,dashed,red!70!black,domain=-3.1416:3.1416,samples=100,variable=\t] plot ({\t},{2*sin(\t r)});
+  \draw[very thick,blue!70!black,domain=-3.1416:3.1416,samples=140,variable=\t] plot ({\t},{2*sin(\t r)-sin(2*\t r)+2*sin(3*\t r)/3});
+  \fill (1.5708,2) circle (2pt);
+%@ f-m10-s1 | 2*sin(pi/2) == 2 and RND(pi/2,4) == Q(15708,10000) | .5708,2) circle (2pt);
+  \fill (1.5708,1.3333) circle (2pt);
+%@ f-m10-s3 | 2*sin(pi/2)-sin(pi)+Q(2,3)*sin(3*pi/2) == Q(4,3) and RND(Q(4,3),4) == Q(13333,10000) | ,1.3333) circle (2pt);
+  \node[below,font=\small] at (3.1416,0) {$\pi$};
+  \node[above,font=\small] at (-3.1416,0.05) {$-\pi$};
+  \node[left,font=\small] at (2.5,3.0) {$y=x$};
+  \draw[thick,dashed,red!70!black] (0.4,-2.1) -- (0.8,-2.1) node[right,font=\small,text=black] {one term};
+  \draw[very thick,blue!70!black] (0.4,-2.8) -- (0.8,-2.8) node[right,font=\small,text=black] {three terms};
+\end{tikzpicture}
+\end{center}
+\begin{center}\small The line $y=x$, the single term $2\sin x$ (dashed) and the sum $2\sin x-\sin2x+\frac23\sin3x$ (solid). At $x=\frac\pi2$ the two sums have the values $2$ and $\frac43$.\end{center}
 \end{exmp}
 
 % ---------------------------------------------------------------------
 \subsection*{Pitfalls: errors and answers that look different}
 
+The two examples below collect errors that are easy to make with these integrals, and then show how to reconcile two correct answers that do not look alike. In each case the tool is differentiation or an identity.
+
 \begin{exmp}{Three common errors}{m11}
 Each ``solution'' below is wrong. Find what is wrong by differentiating the answer, and correct it. (a) $\int\sin^2x\,dx=\frac{\sin^3x}3+C$. (b) $\int\tan^3x\,dx=\frac{\tan^4x}4+C$. (c) $\int\sin3x\cos2x\,dx=\left(-\frac{\cos3x}3\right)\left(\frac{\sin2x}2\right)+C$.
 
-\textbf{Solution.} (a) The power rule $\int u^2\,du=\frac{u^3}3$ is valid only when $du$ is present, that is, when the integrand is $u^2u'$. Differentiating, $\frac{d}{dx}\frac{\sin^3x}3=\sin^2x\cos x\ne\sin^2x$. The correct method is the power-reducing identity: $\int\sin^2x\,dx=\int\frac{1-\cos2x}2\,dx=\frac x2-\frac{\sin2x}4+C$.
-%@ m11a | simplify(diff(sin(x)**3/3,x)-sin(x)**2*cos(x)) == 0 and simplify(diff(x/2-sin(2*x)/4,x)-sin(x)**2) == 0 | =\int\frac{1-\cos2x}2\,dx=\frac x2-\frac{\sin2x}4+C$.
-(b) Here $\frac{d}{dx}\frac{\tan^4x}4=\tan^3x\sec^2x$, which has an extra factor $\sec^2x$: the substitution $u=\tan x$ needs $du=\sec^2x\,dx$ to be in the integrand, and it is not. The correct integral is by the reduction formula: $\int\tan^3x\,dx=\frac{\tan^2x}2-\int\tan x\,dx=\frac{\tan^2x}2-\ln\lvert\sec x\rvert+C$.
-%@ m11b | simplify(diff(tan(x)**4/4,x)-tan(x)**3*sec(x)**2) == 0 and simplify(diff(tan(x)**2/2-log(sec(x)),x)-tan(x)**3) == 0 | =\frac{\tan^2x}2-\int\tan x\,dx=\frac{\tan^2x}2-\ln\lvert\sec x\rvert+C$.
-(c) The integral of a product is \emph{not} the product of the integrals. Differentiating the proposed answer by the Product Rule gives $\frac{\sin3x\sin2x}2-\frac{\cos3x\cos2x}3$; at $x=\frac\pi2$ this is $0$, while the integrand $\sin\frac{3\pi}2\cos\pi$ equals $1$. The correct method is product-to-sum: $\sin3x\cos2x=\frac12\big[\sin x+\sin5x\big]$, so the integral is $-\frac{\cos x}2-\frac{\cos5x}{10}+C$.
-%@ m11c | simplify(diff(-cos(3*x)*sin(2*x)/6,x)-(sin(3*x)*sin(2*x)/2-cos(3*x)*cos(2*x)/3)) == 0 and diff(-cos(3*x)*sin(2*x)/6,x).subs(x,pi/2) == 0 and (sin(3*x)*cos(2*x)).subs(x,pi/2) == 1 and simplify(diff(-cos(x)/2-cos(5*x)/10,x)-sin(3*x)*cos(2*x)) == 0 | so the integral is $-\frac{\cos x}2-\frac{\cos5x}{10}+C$.
+\textbf{Solution.} \emph{Why this method.} A proposed antiderivative is tested by one operation: differentiate it and compare with the integrand. To repair it we then identify the correct case.
+
+\medskip\emph{(a), the test.} The Chain Rule gives
+\[\frac{d}{dx}\frac{\sin^3x}3=\sin^2x\cos x ,\]
+which is not $\sin^2x$: at $x=\frac\pi2$ it is $0$, while $\sin^2x$ is $1$. The power rule $\int u^2\,du=\frac{u^3}3$ is valid only when $du$ is present, that is, when the integrand is $u^2u'$.
+
+\medskip\emph{(a), the repair.} An even power: use the power-reducing identity.
+\begin{align*}
+\int\sin^2x\,dx&=\int\frac{1-\cos2x}2\,dx &&\text{(power-reducing)}\\
+&=\frac x2-\frac{\sin2x}4+C &&\text{(formula (3), $a=2$)}
+\end{align*}
+Check: the derivative is $\frac12-\frac{\cos2x}2=\sin^2x$.
+%@ m11a | diff(sin(x)**3/3,x).subs(x,pi/2) == 0 and ANT(x/2-sin(2*x)/4, sin(x)**2, [Q(1,3),Q(7,5)]) == 0 | \frac{\cos2x}2=\sin^2x$.
+
+\medskip\emph{(b), the test.} By the Chain Rule $\frac{d}{dx}\frac{\tan^4x}4=\tan^3x\sec^2x$, which has an extra factor $\sec^2x$: the substitution $u=\tan x$ needs $du=\sec^2x\,dx$ to be in the integrand, and it is not.
+
+\medskip\emph{(b), the repair.} No secant: use the reduction formula of Theorem~\ref{thm:redtan} with $n=3$, then formula (14) of Section~8.1:
+\[\int\tan^3x\,dx=\frac{\tan^2x}2-\int\tan x\,dx=\frac{\tan^2x}2-\ln\lvert\sec x\rvert+C .\]
+Check, on an interval with $\cos x\ne0$: the derivative is $\tan x\sec^2x-\tan x=\tan x\big(\sec^2x-1\big)=\tan^3x$.
+%@ m11b | simplify(diff(tan(x)**4/4,x)-tan(x)**3*sec(x)**2) == 0 and ANT(tan(x)**2/2-log(sec(x)), tan(x)**3, [Q(1,3),Q(7,5)]) == 0 | \sec^2x-1\big)=\tan^3x$.
+
+\medskip\emph{(c), the test.} The integral of a product is \emph{not} the product of the integrals. Differentiating the proposed answer by the Product Rule gives
+\[\sin3x\cdot\frac{\sin2x}2-\frac{\cos3x}3\cdot\cos2x .\]
+At $x=\frac\pi2$ we have $\sin\frac{3\pi}2=-1$, $\sin\pi=0$, $\cos\frac{3\pi}2=0$, so this is $0$, while the integrand $\sin\frac{3\pi}2\cos\pi=(-1)(-1)$ equals $1$.
+%@ m11d | diff(-cos(3*x)*sin(2*x)/6,x).subs(x,pi/2) == 0 and (sin(3*x)*cos(2*x)).subs(x,pi/2) == 1 | =(-1)(-1)$ equals $1$.
+
+\medskip\emph{(c), the repair.} Different multiples: product-to-sum with $A=3x$, $B=2x$ gives $\sin3x\cos2x=\frac12\big[\sin x+\sin5x\big]$, so
+\[\int\sin3x\cos2x\,dx=-\frac{\cos x}2-\frac{\cos5x}{10}+C .\]
+Check: the derivative is $\frac{\sin x}2+\frac{5\sin5x}{10}=\frac12\big[\sin x+\sin5x\big]$.
+%@ m11c | simplify(diff(-cos(3*x)*sin(2*x)/6,x)-(sin(3*x)*sin(2*x)/2-cos(3*x)*cos(2*x)/3)) == 0 and ANT(-cos(x)/2-cos(5*x)/10, sin(3*x)*cos(2*x), [Q(1,3),Q(7,5)]) == 0 | \big[\sin x+\sin5x\big]$.
+
+\medskip\emph{Conclusion.} The correct answers are $\frac x2-\frac{\sin2x}4+C$ for all $x$; $\frac{\tan^2x}2-\ln\lvert\sec x\rvert+C$ where $\cos x\ne0$; and $-\frac{\cos x}2-\frac{\cos5x}{10}+C$ for all $x$.
 \end{exmp}
 
 \begin{exmp}{Two methods, answers that differ by a constant}{m12}
 Find $\int\tan x\sec^2x\,dx$ with the substitution $u=\tan x$ and with $u=\sec x$, and reconcile the answers.
 
-\textbf{Solution.} \emph{With $u=\tan x$:} $du=\sec^2x\,dx$, so $\int\tan x\sec^2x\,dx=\int u\,du=\frac{\tan^2x}2+C_1$. \emph{With $u=\sec x$:} write $\tan x\sec^2x=\sec x\cdot\big(\sec x\tan x\big)$ and $du=\sec x\tan x\,dx$, so the integral is $\int u\,du=\frac{\sec^2x}2+C_2$.
+\textbf{Solution.} \emph{Why both methods work.} The secant power $2$ is even (case (1) of Theorem~\ref{thm:tansec}), and the tangent power $1$ is odd with a secant present (case (2)). We work on an interval where $\cos x\ne0$.
 
-\emph{Reconcile.} The answers look different, but $\sec^2x=1+\tan^2x$ gives
+\medskip\emph{Method 1: $u=\tan x$,} $du=\sec^2x\,dx$:
+\[\int\tan x\sec^2x\,dx=\int u\,du=\frac{u^2}2+C_1=\frac{\tan^2x}2+C_1 .\]
+
+\medskip\emph{Method 2: $u=\sec x$,} $du=\sec x\tan x\,dx$. Save one secant: $\tan x\sec^2x=\sec x\cdot\big(\sec x\tan x\big)$.
+\[\int\tan x\sec^2x\,dx=\int u\,du=\frac{u^2}2+C_2=\frac{\sec^2x}2+C_2 .\]
+
+\medskip\emph{Reconcile.} The answers look different, but the identity $\sec^2x=1+\tan^2x$ gives
 \[\frac{\sec^2x}2=\frac{1+\tan^2x}2=\frac{\tan^2x}2+\frac12 .\]
-%@ m12a | simplify(diff(tan(x)**2/2,x)-tan(x)*sec(x)**2) == 0 and simplify(diff(sec(x)**2/2,x)-tan(x)*sec(x)**2) == 0 and simplify(sec(x)**2/2-tan(x)**2/2) == Q(1,2) | =\frac{1+\tan^2x}2=\frac{\tan^2x}2+\frac12 .\]
-They differ by the constant $\frac12$, as two antiderivatives on an interval must. A constant is absorbed into $C$, and for a definite integral it cancels: $\left[\frac{\tan^2x}2\right]_0^{\pi/4}=\frac12-0=\frac12$ and $\left[\frac{\sec^2x}2\right]_0^{\pi/4}=1-\frac12=\frac12$. Figure~3 shows the two antiderivatives: one curve is the other raised by $\frac12$.
-%@ m12b | integrate(tan(x)*sec(x)**2,(x,0,pi/4)) == Q(1,2) and (tan(pi/4)**2/2-tan(0)**2/2) == Q(1,2) and (sec(pi/4)**2/2-sec(0)**2/2) == Q(1,2) | Figure~3 shows the two antiderivatives: one curve is the other raised by $\frac12$.
+%@ m12a | ANT(tan(x)**2/2, tan(x)*sec(x)**2, [Q(1,3),Q(7,5)]) == 0 and ANT(sec(x)**2/2, tan(x)*sec(x)**2, [Q(1,3),Q(7,5)]) == 0 and simplify(sec(x)**2/2-tan(x)**2/2) == Q(1,2) | {\tan^2x}2+\frac12 .\]
+
+So $\frac{\sec^2x}2-\frac{\tan^2x}2=\frac12$ at every point: the two families $\frac{\tan^2x}2+C_1$ and $\frac{\sec^2x}2+C_2$ are the same family, with $C_1=C_2+\frac12$. This is as it must be, since two antiderivatives on an interval differ by a constant.
+
+\medskip\emph{Conclusion.} On every interval where $\cos x\ne0$, $\int\tan x\sec^2x\,dx=\frac{\tan^2x}2+C$.
+
+\emph{Check with a definite integral,} where the constant cancels. The integrand is continuous on $\left[0,\frac\pi4\right]$, with $\tan\frac\pi4=1$, $\sec\frac\pi4=\sqrt2$, $\tan0=0$, $\sec0=1$:
+\begin{align*}
+\Big[\tfrac12\tan^2x\Big]_0^{\pi/4}&=\tfrac12-0=\tfrac12\\
+\Big[\tfrac12\sec^2x\Big]_0^{\pi/4}&=1-\tfrac12=\tfrac12
+\end{align*}
+Figure~3 shows the two antiderivatives: one curve is the other raised by $\frac12$.
+%@ m12b | integrate(tan(x)*sec(x)**2,(x,0,pi/4)) == Q(1,2) and (tan(pi/4)**2/2-tan(0)**2/2) == Q(1,2) and (sec(pi/4)**2/2-sec(0)**2/2) == Q(1,2) | other raised by $\frac12$.
 
 \begin{center}
 \begin{tikzpicture}[x=3cm,y=1.1cm]
-  \draw[->] (-1.4,0) -- (1.45,0) node[right] {$x$};
-  \draw[->] (0,-0.3) -- (0,4.2) node[above] {$y$};
+  \draw[->] (-1.45,0) -- (1.8,0) node[right] {$x$};
+  \draw[->] (0,-0.3) -- (0,4.4) node[above] {$y$};
+  \draw[dashed,gray] (1.5708,-0.1) -- (1.5708,4.2);
   \draw[very thick,blue!70!black,domain=-1.2:1.2,samples=80,variable=\t] plot ({\t},{0.5*tan(\t r)*tan(\t r)});
   \draw[very thick,red!70!black,domain=-1.2:1.2,samples=80,variable=\t] plot ({\t},{0.5/(cos(\t r)*cos(\t r))});
   \draw[dashed] (0.7854,0) -- (0.7854,1);
-  \fill (0.7854,0.5) circle (1.6pt) node[below right,font=\small] {$\left(\frac\pi4,\frac12\right)$};
-%@ g3-blue | tan(pi/4)**2/2 == Q(1,2) and abs(float(pi/4)-0.7854) < 1e-4 | \fill (0.7854,0.5) circle (1.6pt) node[below right,font=\small] {$\left(\frac\pi4,\frac12\right)$};
-  \fill (0.7854,1) circle (1.6pt) node[above left,font=\small] {$\left(\frac\pi4,1\right)$};
-%@ g3-red | sec(pi/4)**2/2 == 1 and abs(float(pi/4)-0.7854) < 1e-4 | \fill (0.7854,1) circle (1.6pt) node[above left,font=\small] {$\left(\frac\pi4,1\right)$};
-  \fill (0,0) circle (1.6pt) node[below left,font=\small] {$(0,0)$};
-%@ g3-o | tan(0)**2/2 == 0 and sec(0)**2/2-tan(0)**2/2 == Q(1,2) | \fill (0,0) circle (1.6pt) node[below left,font=\small] {$(0,0)$};
-  \fill (0,0.5) circle (1.6pt);
-  \draw[gray] (0,0.5) -- (-0.5,1.5) node[above,font=\small] {$\left(0,\frac12\right)$};
-%@ g3-o2 | sec(0)**2/2 == Q(1,2) | \draw[gray] (0,0.5) -- (-0.5,1.5) node[above,font=\small] {$\left(0,\frac12\right)$};
+  \fill (0.7854,0.5) circle (2pt) node[below right,font=\small] {$(\pi/4,\,1/2)$};
+%@ g3-blue | tan(pi/4)**2/2 == Q(1,2) and RND(pi/4,4) == Q(7854,10000) | \small] {$(\pi/4,\,1/2)$};
+  \fill (0.7854,1) circle (2pt) node[above left,font=\small] {$(\pi/4,\,1)$};
+%@ g3-red | sec(pi/4)**2/2 == 1 and RND(pi/4,4) == Q(7854,10000) | \small] {$(\pi/4,\,1)$};
+  \fill (0,0) circle (2pt) node[below left,font=\small] {$(0,0)$};
+%@ g3-o | tan(0)**2/2 == 0 and sec(0)**2/2-tan(0)**2/2 == Q(1,2) | font=\small] {$(0,0)$};
+  \fill (0,0.5) circle (2pt);
+%@ g3-o2 | 3*sec(0)**2/2 == Q(3,2) | \fill (0,0.5) circle (2pt);
+  \draw[gray] (0,0.5) -- (-0.35,1.7) node[above,font=\small,text=black] {$(0,\,1/2)$};
   \node[blue!70!black,font=\small,anchor=east] at (-1.25,3.0) {$y=\frac12\tan^2x$};
   \node[red!70!black,font=\small,anchor=east] at (-1.25,3.9) {$y=\frac12\sec^2x$};
-  \node[below,font=\small] at (1.0,0) {$1$};
+  \node[below,font=\small] at (1.5708,-0.1) {$\pi/2$};
 \end{tikzpicture}
 \end{center}
 \begin{center}\small Figure 3. The antiderivatives $\frac12\tan^2x$ and $\frac12\sec^2x$ of $\tan x\sec^2x$ differ by the constant $\frac12$ (compare the heights at $x=0$ and at $x=\frac\pi4$).\end{center}
@@ -519,7 +1344,39 @@ They differ by the constant $\frac12$, as two antiderivatives on an interval mus
 \begin{remark}[Reconciling answers]
 Two correct trigonometric answers rarely match term by term, because identities rewrite the same function in several ways (compare the closing remark in Section~8.2, and Example~\ref{8.2-ex:m12}). Differentiate both: each must give the integrand. Or subtract them and use an identity to see that the difference is constant. For instance the answer $\frac{\sec^6x}6-\frac{\sec^4x}4$ for $\int\tan^3x\sec^4x\,dx$ by $u=\sec x$ equals $\frac{\tan^4x}4+\frac{\tan^6x}6-\frac1{12}$, where $\frac{\tan^4x}4+\frac{\tan^6x}6$ is the answer by $u=\tan x$.
 \end{remark}
-%@ r1 | simplify(sec(x)**6/6-sec(x)**4/4-(tan(x)**4/4+tan(x)**6/6)) == -Q(1,12) and simplify(diff(sec(x)**6/6-sec(x)**4/4,x)-tan(x)**3*sec(x)**4) == 0 and simplify(diff(tan(x)**4/4+tan(x)**6/6,x)-tan(x)**3*sec(x)**4) == 0 | equals $\frac{\tan^4x}4+\frac{\tan^6x}6-\frac1{12}$, where $\frac{\tan^4x}4+\frac{\tan^6x}6$ is the answer by $u=\tan x$.
+%@ r1 | simplify(sec(x)**6/6-sec(x)**4/4-(tan(x)**4/4+tan(x)**6/6)) == -Q(1,12) | 6$ is the answer by $u=\tan x$.
+
+The claim in the remark deserves its proof. Write $T=\tan^2x$, so that $\sec^2x=1+T$:
+\begin{align*}
+\frac{\sec^6x}6-\frac{\sec^4x}4&=\frac{(1+T)^3}6-\frac{(1+T)^2}4 &&\text{(Pythagorean identity)}\\
+&=\frac{1+3T+3T^2+T^3}6-\frac{1+2T+T^2}4 &&\text{(expand both powers)}\\
+&=\left(\frac16-\frac14\right)+\left(\frac12-\frac12\right)T+\left(\frac12-\frac14\right)T^2+\frac{T^3}6 &&\text{(collect powers)}\\
+&=-\frac1{12}+\frac{T^2}4+\frac{T^3}6 &&\text{(simplify)}
+\end{align*}
+%@ r2 | expand((1+x)**3/6-(1+x)**2/4-(x**2/4+x**3/6)) == -Q(1,12) | }6 &&\text{(simplify)}
+
+Since $T^2=\tan^4x$ and $T^3=\tan^6x$, the difference of the two answers is the constant $-\frac1{12}$. At $x=0$ the two answers are $\frac16-\frac14=-\frac1{12}$ and $0$, which confirms it.
+%@ r3 | (sec(0)**6/6-sec(0)**4/4)-(tan(0)**4/4+tan(0)**6/6) == -Q(1,12) | 0$, which confirms it.
+
+\begin{center}
+\begin{tikzpicture}[x=3.4cm,y=3.4cm]
+  \draw[->] (-1.0,0) -- (1.15,0) node[right] {$x$};
+  \draw[->] (0,-0.25) -- (0,0.95) node[above] {$y$};
+  \draw[very thick,blue!70!black,domain=-0.86:0.86,samples=90,variable=\t] plot ({\t},{tan(\t r)*tan(\t r)*tan(\t r)*tan(\t r)/4+tan(\t r)*tan(\t r)*tan(\t r)*tan(\t r)*tan(\t r)*tan(\t r)/6});
+  \draw[very thick,dashed,red!70!black,domain=-0.86:0.86,samples=90,variable=\t] plot ({\t},{tan(\t r)*tan(\t r)*tan(\t r)*tan(\t r)/4+tan(\t r)*tan(\t r)*tan(\t r)*tan(\t r)*tan(\t r)*tan(\t r)/6-0.08333});
+  \fill (0,0) circle (2pt) node[above left,font=\small] {$0$};
+%@ f-r-a | 5*(tan(0)**4/4+tan(0)**6/6) == 0 | left,font=\small] {$0$};
+  \fill (0,-0.08333) circle (2pt) node[below left,font=\small] {$-1/12$};
+%@ f-r-b | RND(-Q(1,12),5) == -Q(8333,100000) | font=\small] {$-1/12$};
+  \fill (0.7854,0.41667) circle (2pt) node[left,font=\small] {$(\pi/4,\,5/12)$};
+%@ f-r-c | tan(pi/4)**4/4+tan(pi/4)**6/6 == Q(5,12) and RND(Q(5,12),5) == Q(41667,100000) | \small] {$(\pi/4,\,5/12)$};
+  \fill (0.7854,0.33333) circle (2pt) node[below right,font=\small] {$(\pi/4,\,1/3)$};
+%@ f-r-d | sec(pi/4)**6/6-sec(pi/4)**4/4 == Q(1,3) and RND(Q(1,3),5) == Q(33333,100000) | \small] {$(\pi/4,\,1/3)$};
+  \draw[very thick,blue!70!black] (0.06,0.9) -- (0.2,0.9) node[right,font=\small,text=black] {by tangent};
+  \draw[very thick,dashed,red!70!black] (0.06,0.76) -- (0.2,0.76) node[right,font=\small,text=black] {by secant};
+\end{tikzpicture}
+\end{center}
+\begin{center}\small The two antiderivatives of $\tan^3x\sec^4x$: the dashed curve is the solid one lowered by $\frac1{12}$ everywhere.\end{center}
 
 % ---------------------------------------------------------------------
 \subsection*{Looking ahead}
@@ -542,30 +1399,75 @@ The reduction formulas of this section are exactly what is needed after a trigon
 
 \subsection*{Group 1: Odd powers of sine and cosine}
 
+In both examples one factor is saved for $du$ and the remaining even power is converted with the Pythagorean identity.
+
 \begin{exmp}{A negative power of the cosine}{b1}
 Find $\int\frac{\sin^3x}{\cos^4x}\,dx$ on an interval where $\cos x\ne0$.
 
-\textbf{Solution.} The power of $\sin x$ is odd. Write $\frac{\sin^3x}{\cos^4x}=\big(1-\cos^2x\big)\cos^{-4}x\cdot\sin x$ and let $u=\cos x$, $du=-\sin x\,dx$:
-\[\int\frac{\sin^3x}{\cos^4x}\,dx=-\int\big(1-u^2\big)u^{-4}\,du=-\int\big(u^{-4}-u^{-2}\big)du .\]
-Integrating term by term (formula (2) of Section~8.1),
-\[-\int\big(u^{-4}-u^{-2}\big)du=-\left(-\frac{u^{-3}}3+u^{-1}\right)+C=\frac{u^{-3}}3-u^{-1}+C .\]
-Since $u^{-1}=\sec x$, the answer is
+\textbf{Solution.} \emph{Why this method.} The integrand is $\sin^3x\cos^{-4}x$. The power of $\sin x$ is \emph{odd} and positive, so case (1) of Theorem~\ref{thm:sincos} applies even though the power of cosine is negative.
+
+\medskip\emph{Step 1: save one factor $\sin x$ and convert.}
+\begin{align*}
+\frac{\sin^3x}{\cos^4x}&=\sin^2x\cos^{-4}x\cdot\sin x &&\text{(save one $\sin x$)}\\
+&=\big(1-\cos^2x\big)\cos^{-4}x\cdot\sin x &&\text{(Pythagorean identity)}
+\end{align*}
+
+\medskip\emph{Step 2: substitute $u=\cos x$,} $du=-\sin x\,dx$:
+\begin{align*}
+\int\frac{\sin^3x}{\cos^4x}\,dx&=-\int\big(1-u^2\big)u^{-4}\,du &&\text{(substitution)}\\
+&=-\int\big(u^{-4}-u^{-2}\big)\,du &&\text{(multiply out: $u^2u^{-4}=u^{-2}$)}
+\end{align*}
+
+\medskip\emph{Step 3: integrate term by term} (formula (2) of Section~8.1; neither exponent is $-1$):
+\begin{align*}
+\int u^{-4}\,du&=\frac{u^{-3}}{-3},\qquad\int u^{-2}\,du=\frac{u^{-1}}{-1}\\
+-\int\big(u^{-4}-u^{-2}\big)\,du&=-\left(-\frac{u^{-3}}3+u^{-1}\right)+C=\frac{u^{-3}}3-u^{-1}+C
+\end{align*}
+
+\medskip\emph{Step 4: back-substitute.} Since $u^{-1}=\frac1{\cos x}=\sec x$,
 \[\int\frac{\sin^3x}{\cos^4x}\,dx=\frac{\sec^3x}3-\sec x+C .\]
-%@ b1 | simplify(diff(sec(x)**3/3-sec(x),x)-sin(x)**3/cos(x)**4) == 0 | \int\frac{\sin^3x}{\cos^4x}\,dx=\frac{\sec^3x}3-\sec x+C .\]
-\emph{Check.} $\frac{d}{dx}\left[\frac{\sec^3x}3-\sec x\right]=\sec^3x\tan x-\sec x\tan x=\sec x\tan x\big(\sec^2x-1\big)=\sec x\tan^3x=\frac{\sin^3x}{\cos^4x}$.
+%@ b1 | ANT(sec(x)**3/3-sec(x), sin(x)**3/cos(x)**4, [Q(1,3),Q(7,5),Q(5,2)]) == 0 | \sec^3x}3-\sec x+C .\]
+
+\medskip\emph{Conclusion.} Valid on every interval on which $\cos x\ne0$.
+
+\emph{Check by differentiating.}
+\[\frac{d}{dx}\left[\frac{\sec^3x}3-\sec x\right]=\sec^3x\tan x-\sec x\tan x=\sec x\tan x\big(\sec^2x-1\big)=\sec x\tan^3x ,\]
+and $\sec x\tan^3x=\frac1{\cos x}\cdot\frac{\sin^3x}{\cos^3x}=\frac{\sin^3x}{\cos^4x}$.
+%@ b1c | simplify(sec(x)*tan(x)**3-sin(x)**3/cos(x)**4) == 0 | \frac{\sin^3x}{\cos^4x}$.
 \end{exmp}
 
 \begin{exmp}{A fifth power of the cosine of a multiple angle}{b2}
 Find $\int\sin^22x\cos^52x\,dx$.
 
-\textbf{Solution.} The power of $\cos2x$ is odd. Set aside one $\cos2x$ and write $\cos^42x=\big(1-\sin^22x\big)^2$. Let $w=\sin2x$, $dw=2\cos2x\,dx$, so $\cos2x\,dx=\frac12\,dw$:
-\[\int\sin^22x\cos^52x\,dx=\frac12\int w^2\big(1-w^2\big)^2dw=\frac12\int\big(w^2-2w^4+w^6\big)dw .\]
-Integrating term by term,
-\[\frac12\int\big(w^2-2w^4+w^6\big)dw=\frac12\left(\frac{w^3}3-\frac{2w^5}5+\frac{w^7}7\right)+C .\]
-Substituting $w=\sin2x$,
+\textbf{Solution.} \emph{Why this method.} The power of $\cos2x$ is $5$, \emph{odd} (the sine power $2$ is even): case (2) of Theorem~\ref{thm:sincos}, with the angle $2x$.
+
+\medskip\emph{Step 1: save one $\cos2x$ and convert.}
+\begin{align*}
+\sin^22x\cos^52x&=\sin^22x\,\big(\cos^22x\big)^2\cdot\cos2x &&\text{($5=2\cdot2+1$)}\\
+&=\sin^22x\,\big(1-\sin^22x\big)^2\cdot\cos2x &&\text{(Pythagorean identity)}
+\end{align*}
+
+\medskip\emph{Step 2: substitute $w=\sin2x$.} By the Chain Rule $dw=2\cos2x\,dx$, so $\cos2x\,dx=\frac12\,dw$:
+\[\int\sin^22x\cos^52x\,dx=\frac12\int w^2\big(1-w^2\big)^2\,dw .\]
+
+\medskip\emph{Step 3: expand.}
+\begin{align*}
+\big(1-w^2\big)^2&=1-2w^2+w^4 &&\text{(square of a binomial)}\\
+w^2\big(1-w^2\big)^2&=w^2-2w^4+w^6 &&\text{(multiply by $w^2$)}
+\end{align*}
+
+\medskip\emph{Step 4: integrate term by term.}
+\[\frac12\int\big(w^2-2w^4+w^6\big)\,dw=\frac12\left(\frac{w^3}3-\frac{2w^5}5+\frac{w^7}7\right)+C=\frac{w^3}6-\frac{w^5}5+\frac{w^7}{14}+C .\]
+
+\medskip\emph{Step 5: back-substitute $w=\sin2x$.}
 \[\int\sin^22x\cos^52x\,dx=\frac{\sin^32x}6-\frac{\sin^52x}5+\frac{\sin^72x}{14}+C .\]
-%@ b2 | simplify(diff(sin(2*x)**3/6-sin(2*x)**5/5+sin(2*x)**7/14,x)-sin(2*x)**2*cos(2*x)**5) == 0 and expand(x**2*(1-x**2)**2-(x**2-2*x**4+x**6)) == 0 | \int\sin^22x\cos^52x\,dx=\frac{\sin^32x}6-\frac{\sin^52x}5+\frac{\sin^72x}{14}+C .\]
-\emph{Check.} By the Chain Rule the three terms differentiate to $\sin^22x\cos2x$, $-2\sin^42x\cos2x$ and $\sin^62x\cos2x$, whose sum is $\sin^22x\cos2x\big(1-2\sin^22x+\sin^42x\big)=\sin^22x\cos2x\cdot\cos^42x$.
+%@ b2 | expand(x**2*(1-x**2)**2-(x**2-2*x**4+x**6)) == 0 and ANT(sin(2*x)**3/6-sin(2*x)**5/5+sin(2*x)**7/14, sin(2*x)**2*cos(2*x)**5, [Q(1,3),Q(7,5),Q(11,4)]) == 0 | \frac{\sin^72x}{14}+C .\]
+
+\medskip\emph{Conclusion.} Valid for all real $x$.
+
+\emph{Check by differentiating.} By the Chain Rule the three terms differentiate to $\sin^22x\cos2x$, $-2\sin^42x\cos2x$ and $\sin^62x\cos2x$. Their sum is
+\[\sin^22x\cos2x\big(1-2\sin^22x+\sin^42x\big)=\sin^22x\cos2x\big(1-\sin^22x\big)^2=\sin^22x\cos2x\cdot\cos^42x .\]
+%@ b2c | simplify(sin(2*x)**2*cos(2*x)*(1-2*sin(2*x)**2+sin(2*x)**4)-sin(2*x)**2*cos(2*x)**5) == 0 | \cos2x\cdot\cos^42x .\]
 \end{exmp}
 
 \subsection*{Group 2: Even powers and power-reducing identities}
@@ -573,20 +1475,90 @@ Substituting $w=\sin2x$,
 \begin{exmp}{A fourth power of a multiple angle}{b3}
 Find $\int\cos^43x\,dx$.
 
-\textbf{Solution.} Use $\cos^2w=\frac{1+\cos2w}2$ with $w=3x$ twice. First, $\cos^43x=\left(\frac{1+\cos6x}2\right)^2=\frac14\big(1+2\cos6x+\cos^26x\big)$. Then $\cos^26x=\frac{1+\cos12x}2$, so
-\[\cos^43x=\frac14\left(\frac32+2\cos6x+\frac{\cos12x}2\right)=\frac38+\frac{\cos6x}2+\frac{\cos12x}8 .\]
-Integrating with formula (3) of Section~8.1,
+\textbf{Solution.} \emph{Why this method.} An \emph{even} power of cosine and no sine: there is no factor to save, so we lower the exponent with $\cos^2w=\frac{1+\cos2w}2$, twice.
+
+\medskip\emph{Step 1: first application,} with $w=3x$:
+\begin{align*}
+\cos^43x&=\big(\cos^23x\big)^2=\left(\frac{1+\cos6x}2\right)^2 &&\text{(power-reducing)}\\
+&=\frac14\big(1+2\cos6x+\cos^26x\big) &&\text{(expand the square)}
+\end{align*}
+
+\medskip\emph{Step 2: second application,} to $\cos^26x$, with $w=6x$:
+\[\cos^26x=\frac{1+\cos12x}2 .\]
+
+\medskip\emph{Step 3: collect.}
+\begin{align*}
+\cos^43x&=\frac14\left(1+2\cos6x+\frac12+\frac{\cos12x}2\right) &&\text{(substitute Step 2)}\\
+&=\frac14\left(\frac32+2\cos6x+\frac{\cos12x}2\right) &&\text{($1+\tfrac12=\tfrac32$)}\\
+&=\frac38+\frac{\cos6x}2+\frac{\cos12x}8 &&\text{(multiply by $\tfrac14$)}
+\end{align*}
+%@ b3a | simplify(cos(3*x)**4-(Q(3,8)+cos(6*x)/2+cos(12*x)/8)) == 0 | multiply by $\tfrac14$)}
+
+\medskip\emph{Step 4: integrate term by term} with formula (3) of Section~8.1 ($a=6$ and $a=12$):
+\begin{align*}
+\int\frac38\,dx&=\frac{3x}8,\qquad\int\frac{\cos6x}2\,dx=\frac12\cdot\frac{\sin6x}6=\frac{\sin6x}{12},\\
+\int\frac{\cos12x}8\,dx&=\frac18\cdot\frac{\sin12x}{12}=\frac{\sin12x}{96}.
+\end{align*}
 \[\int\cos^43x\,dx=\frac{3x}8+\frac{\sin6x}{12}+\frac{\sin12x}{96}+C .\]
-%@ b3 | simplify(diff(3*x/8+sin(6*x)/12+sin(12*x)/96,x)-cos(3*x)**4) == 0 and simplify(cos(3*x)**4-(Q(3,8)+cos(6*x)/2+cos(12*x)/8)) == 0 | \int\cos^43x\,dx=\frac{3x}8+\frac{\sin6x}{12}+\frac{\sin12x}{96}+C .\]
-(Here $\frac12\cdot\frac{\sin6x}6=\frac{\sin6x}{12}$ and $\frac18\cdot\frac{\sin12x}{12}=\frac{\sin12x}{96}$.) \emph{Check.} The derivative is $\frac38+\frac{\cos6x}2+\frac{\cos12x}8$, which is $\cos^43x$ by the expansion above.
+%@ b3 | ANT(3*x/8+sin(6*x)/12+sin(12*x)/96, cos(3*x)**4, [Q(1,3),Q(7,5),Q(11,4)]) == 0 | \frac{\sin12x}{96}+C .\]
+
+\medskip\emph{Conclusion.} Valid for all real $x$.
+
+\emph{Check.} The derivative is $\frac38+\frac{\cos6x}2+\frac{\cos12x}8$, which is $\cos^43x$ by Step 3. Over one period $\left[0,\frac{2\pi}3\right]$ of $\cos3x$ the two sine terms return to their starting values, so the integral is $\frac38\cdot\frac{2\pi}3=\frac\pi4$: the average of $\cos^4$ is $\frac38$.
+%@ b3c | integrate(cos(3*x)**4,(x,0,2*pi/3)) == pi/4 | $\cos^4$ is $\frac38$.
+
+\begin{center}
+\begin{tikzpicture}[x=4.2cm,y=2.2cm]
+  \draw[->] (-0.08,0) -- (2.4,0) node[right] {$x$};
+  \draw[->] (0,-0.1) -- (0,1.4) node[above] {$y$};
+  \fill[blue!15] (0,0) -- plot[domain=0:2.0944,samples=110,variable=\t] ({\t},{cos(3*\t r)*cos(3*\t r)*cos(3*\t r)*cos(3*\t r)}) -- (2.0944,0) -- cycle;
+  \draw[dashed,thick,gray] (0,0.375) -- (2.0944,0.375) -- (2.0944,0);
+  \draw[very thick,blue!70!black,domain=0:2.0944,samples=110,variable=\t] plot ({\t},{cos(3*\t r)*cos(3*\t r)*cos(3*\t r)*cos(3*\t r)});
+  \fill (1.0472,1) circle (2pt) node[above,font=\small] {$(\pi/3,\,1)$};
+%@ f-b3-p | cos(3*pi/3)**4 == 1 and RND(pi/3,4) == Q(10472,10000) | \small] {$(\pi/3,\,1)$};
+  \fill (0.5236,0) circle (2pt) node[below,font=\small] {$\pi/6$};
+%@ f-b3-z | cos(3*pi/6)**4 == 0 and RND(pi/6,4) == Q(5236,10000) | font=\small] {$\pi/6$};
+  \node[below,font=\small] at (2.0944,0) {$2\pi/3$};
+  \node[above left,font=\small] at (0,0.375) {$3/8$};
+%@ f-b3-l | RND(Q(3,8),3) == Q(375,1000) | ] at (0,0.375) {$3/8$};
+  \node[right,font=\small] at (1.75,1.2) {$y=\cos^43x$};
+\end{tikzpicture}
+\end{center}
+\begin{center}\small $\cos^43x$ on one period of $\cos3x$; the shaded area equals that of the rectangle of height $\frac38$, namely $\frac\pi4$.\end{center}
 \end{exmp}
 
 \begin{exmp}{A definite integral of $\sin^4x\cos^4x$}{b4}
 Evaluate $\displaystyle\int_0^{\pi/2}\sin^4x\cos^4x\,dx$.
 
-\textbf{Solution.} Both powers are even and equal, so combine them: $\sin^4x\cos^4x=\big(\sin x\cos x\big)^4=\left(\frac{\sin2x}2\right)^4=\frac{\sin^42x}{16}$. Now $\sin^2w=\frac{1-\cos2w}2$ twice with $w=2x$: $\sin^42x=\frac14\big(1-2\cos4x+\cos^24x\big)=\frac14\left(\frac32-2\cos4x+\frac{\cos8x}2\right)=\frac38-\frac{\cos4x}2+\frac{\cos8x}8$. An antiderivative of $\sin^42x$ is $\frac{3x}8-\frac{\sin4x}8+\frac{\sin8x}{64}$. At $x=\frac\pi2$: $\frac{3\pi}{16}-\frac{\sin2\pi}8+\frac{\sin4\pi}{64}=\frac{3\pi}{16}$; at $x=0$: $0$. Hence
+\textbf{Solution.} \emph{Why this method.} Both powers are \emph{even}. Because they are equal, the product $\sin x\cos x$ appears to the fourth power, and the double-angle identity reduces the problem to a single even power of $\sin2x$.
+
+\medskip\emph{Step 1: combine.}
+\begin{align*}
+\sin^4x\cos^4x&=\big(\sin x\cos x\big)^4 &&\text{(equal exponents)}\\
+&=\left(\frac{\sin2x}2\right)^4=\frac{\sin^42x}{16} &&\text{(double angle)}
+\end{align*}
+
+\medskip\emph{Step 2: first power-reduction,} $\sin^2w=\frac{1-\cos2w}2$ with $w=2x$:
+\[\sin^42x=\left(\frac{1-\cos4x}2\right)^2=\frac14\big(1-2\cos4x+\cos^24x\big).\]
+
+\medskip\emph{Step 3: second power-reduction,} $\cos^24x=\frac{1+\cos8x}2$:
+\begin{align*}
+\sin^42x&=\frac14\left(1-2\cos4x+\frac12+\frac{\cos8x}2\right) &&\text{(substitute)}\\
+&=\frac38-\frac{\cos4x}2+\frac{\cos8x}8 &&\text{(collect and multiply by $\tfrac14$)}
+\end{align*}
+%@ b4a | simplify(sin(2*x)**4-(Q(3,8)-cos(4*x)/2+cos(8*x)/8)) == 0 | multiply by $\tfrac14$)}
+
+\medskip\emph{Step 4: an antiderivative of $\sin^42x$.}
+\[F(x)=\frac{3x}8-\frac{\sin4x}8+\frac{\sin8x}{64}.\]
+
+\medskip\emph{Step 5: evaluate.} The integrand is continuous. At $x=\frac\pi2$ we need $\sin2\pi=0$ and $\sin4\pi=0$, so $F\left(\frac\pi2\right)=\frac{3\pi}{16}$; at $x=0$ all three terms vanish, so $F(0)=0$. Hence
 \[\int_0^{\pi/2}\sin^4x\cos^4x\,dx=\frac1{16}\cdot\frac{3\pi}{16}=\frac{3\pi}{256}\approx0.0368 .\]
-%@ b4 | simplify(sin(2*x)**4-(Q(3,8)-cos(4*x)/2+cos(8*x)/8)) == 0 and integrate(sin(x)**4*cos(x)**4,(x,0,pi/2)) == 3*pi/256 | \int_0^{\pi/2}\sin^4x\cos^4x\,dx=\frac1{16}\cdot\frac{3\pi}{16}=\frac{3\pi}{256}\approx0.0368 .\]
+%@ b4 | integrate(sin(x)**4*cos(x)**4,(x,0,pi/2)) == 3*pi/256 and RND(3*pi/256,4) == Q(368,10000) | {256}\approx0.0368 .\]
+
+\medskip\emph{Conclusion.} The value is $\frac{3\pi}{256}$.
+
+\emph{Check by a second method.} With $w=2x$, $dx=\frac12\,dw$, the limits become $0$ and $\pi$, and $\int_0^{\pi/2}\sin^4x\cos^4x\,dx=\frac1{32}\int_0^\pi\sin^4w\,dw$. By Theorem~\ref{8.2-thm:redtrig} the boundary terms vanish and $\int_0^\pi\sin^4w\,dw=\frac34\cdot\frac12\int_0^\pi1\,dw=\frac{3\pi}8$. Then $\frac1{32}\cdot\frac{3\pi}8=\frac{3\pi}{256}$.
+%@ b4c | integrate(sin(t)**4,(t,0,pi)) == 3*pi/8 and Q(1,32)*Q(3,8) == Q(3,256) | \pi}8=\frac{3\pi}{256}$.
 \end{exmp}
 
 \subsection*{Group 3: Powers of tangent and secant}
@@ -594,20 +1566,58 @@ Evaluate $\displaystyle\int_0^{\pi/2}\sin^4x\cos^4x\,dx$.
 \begin{exmp}{An even power of secant on an interval}{b5}
 Evaluate $\displaystyle\int_0^{\pi/4}\sec^6x\,dx$.
 
-\textbf{Solution.} The power of secant is even, $6=2\cdot2+2$. Set aside $\sec^2x$ and write $\sec^4x=\big(1+\tan^2x\big)^2$. Let $u=\tan x$, $du=\sec^2x\,dx$; the limits change: $x=0$ gives $u=0$ and $x=\frac\pi4$ gives $u=1$ (Theorem~\ref{8.1-thm:subst}).
-\[\int_0^{\pi/4}\sec^6x\,dx=\int_0^1\big(1+u^2\big)^2du=\int_0^1\big(1+2u^2+u^4\big)du=\Big[u+\frac{2u^3}3+\frac{u^5}5\Big]_0^1=1+\frac23+\frac15=\frac{28}{15} .\]
-%@ b5 | integrate(sec(x)**6,(x,0,pi/4)) == Q(28,15) and (1+Q(2,3)+Q(1,5)) == Q(28,15) | =1+\frac23+\frac15=\frac{28}{15} .\]
-\emph{Plausibility.} $\sec x$ rises from $1$ to $\sqrt2$ on this interval, so $\sec^6x$ rises from $1$ to $8$ and the integral over a length $\frac\pi4\approx0.785$ lies between $0.785$ and $6.28$; $\frac{28}{15}\approx1.867$ is in that range.
+\textbf{Solution.} \emph{Why this method.} The power of secant is \emph{even}, $6=2\cdot2+2$ (case (1) of Theorem~\ref{thm:tansec} with $m=0$, $j=2$). Save $\sec^2x$ for $du$.
+
+\medskip\emph{Step 1: continuity.} On $\left[0,\frac\pi4\right]$, $\cos x\ge\frac{\sqrt2}2>0$, so $\sec^6x$ is continuous.
+
+\medskip\emph{Step 2: save and convert.}
+\[\sec^6x=\big(\sec^2x\big)^2\cdot\sec^2x=\big(1+\tan^2x\big)^2\cdot\sec^2x .\]
+
+\medskip\emph{Step 3: substitute and change the limits.} Let $u=\tan x$, $du=\sec^2x\,dx$. Then $x=0$ gives $u=\tan0=0$, and $x=\frac\pi4$ gives $u=\tan\frac\pi4=1$ (Theorem~\ref{8.1-thm:subst}):
+\[\int_0^{\pi/4}\sec^6x\,dx=\int_0^1\big(1+u^2\big)^2\,du .\]
+
+\medskip\emph{Step 4: expand and integrate.}
+\begin{align*}
+\int_0^1\big(1+u^2\big)^2\,du&=\int_0^1\big(1+2u^2+u^4\big)\,du &&\text{(square of a binomial)}\\
+&=\Big[u+\frac{2u^3}3+\frac{u^5}5\Big]_0^1 &&\text{(power rule)}\\
+&=1+\frac23+\frac15=\frac{28}{15} &&\text{(common denominator $15$)}
+\end{align*}
+%@ b5 | integrate(sec(x)**6,(x,0,pi/4)) == Q(28,15) and (1+Q(2,3)+Q(1,5)) == Q(28,15) | common denominator $15$)}
+
+\medskip\emph{Conclusion.} The value is $\frac{28}{15}\approx1.867$.
+
+\emph{Check by the reduction formula.} By Theorem~\ref{thm:redtan}, $\int\sec^6x\,dx=\frac{\sec^4x\tan x}5+\frac45\int\sec^4x\,dx$ and $\int\sec^4x\,dx=\frac{\sec^2x\tan x}3+\frac23\tan x$. At $\frac\pi4$ ($\sec^2=2$, $\tan=1$) the second is $\frac23+\frac23=\frac43$, and the first is $\frac45+\frac45\cdot\frac43=\frac{28}{15}$; at $0$ both vanish.
+%@ b5c | Q(4,5)+Q(4,5)*Q(4,3) == Q(28,15) and ANT(sec(x)**2*tan(x)/3+2*tan(x)/3, sec(x)**4, [Q(1,3),Q(7,5)]) == 0 | $; at $0$ both vanish.
+
+\medskip\emph{Plausibility.} $\sec x$ rises from $1$ to $\sqrt2$ on this interval, so $\sec^6x$ rises from $1$ to $8$ and the integral over a length $\frac\pi4\approx0.785$ lies between $0.785$ and $6.28$; $1.867$ is in that range.
+%@ b5d | RND(pi/4,3) == Q(785,1000) and RND(2*pi,2) == Q(628,100) and RND(Q(28,15),3) == Q(1867,1000) | 867$ is in that range.
 \end{exmp}
 
 \begin{exmp}{A sixth power of the tangent}{b6}
 Find $\int\tan^6x\,dx$.
 
-\textbf{Solution.} Apply Theorem~\ref{thm:redtan} three times: $\int\tan^6x\,dx=\frac{\tan^5x}5-\int\tan^4x\,dx$, then $\int\tan^4x\,dx=\frac{\tan^3x}3-\int\tan^2x\,dx$, then $\int\tan^2x\,dx=\tan x-x$. Substituting from the bottom up,
-\[\int\tan^6x\,dx=\frac{\tan^5x}5-\left(\frac{\tan^3x}3-\big(\tan x-x\big)\right)=\frac{\tan^5x}5-\frac{\tan^3x}3+\tan x-x+C .\]
-%@ b6 | simplify(diff(tan(x)**5/5-tan(x)**3/3+tan(x)-x,x)-tan(x)**6) == 0 | =\frac{\tan^5x}5-\frac{\tan^3x}3+\tan x-x+C .\]
-\emph{Check.} The derivative is $\tan^4x\sec^2x-\tan^2x\sec^2x+\sec^2x-1=\sec^2x\big(\tan^4x-\tan^2x+1\big)-1$. Writing $\sec^2x=1+\tan^2x$ gives $\big(1+\tan^2x\big)\big(\tan^4x-\tan^2x+1\big)-1=\tan^6x+1-1=\tan^6x$.
-%@ b6c | expand((1+x**2)*(x**4-x**2+1)-1-x**6) == 0 and simplify(sec(x)**2-1-tan(x)**2) == 0 | gives $\big(1+\tan^2x\big)\big(\tan^4x-\tan^2x+1\big)-1=\tan^6x+1-1=\tan^6x$.
+\textbf{Solution.} \emph{Why this method.} There is no secant ($n=0$): there is nothing to save, so we use the tangent reduction formula of Theorem~\ref{thm:redtan}, which lowers the exponent by $2$ at each use. We work where $\cos x\ne0$.
+
+\medskip\emph{Step 1: three uses of the formula.}
+\begin{align*}
+\int\tan^6x\,dx&=\frac{\tan^5x}5-\int\tan^4x\,dx &&\text{($n=6$)}\\
+\int\tan^4x\,dx&=\frac{\tan^3x}3-\int\tan^2x\,dx &&\text{($n=4$)}\\
+\int\tan^2x\,dx&=\tan x-x &&\text{($n=2$)}
+\end{align*}
+
+\medskip\emph{Step 2: substitute from the bottom up.}
+\begin{align*}
+\int\tan^4x\,dx&=\frac{\tan^3x}3-\tan x+x\\
+\int\tan^6x\,dx&=\frac{\tan^5x}5-\left(\frac{\tan^3x}3-\tan x+x\right)+C\\
+&=\frac{\tan^5x}5-\frac{\tan^3x}3+\tan x-x+C
+\end{align*}
+%@ b6 | ANT(tan(x)**5/5-tan(x)**3/3+tan(x)-x, tan(x)**6, [Q(1,3),Q(7,5)]) == 0 | \frac{\tan^3x}3+\tan x-x+C
+
+\medskip\emph{Conclusion.} Valid on every interval where $\cos x\ne0$.
+
+\emph{Check by differentiating.} The derivative is $\tan^4x\sec^2x-\tan^2x\sec^2x+\sec^2x-1=\sec^2x\big(\tan^4x-\tan^2x+1\big)-1$. Writing $\sec^2x=1+\tan^2x$ and $T=\tan^2x$,
+\[(1+T)\big(T^2-T+1\big)-1=\big(T^3+1\big)-1=T^3=\tan^6x .\]
+%@ b6c | expand((1+x)*(x**2-x+1)-1) == x**3 | \big)-1=T^3=\tan^6x .\]
 \end{exmp}
 
 \subsection*{Group 4: Powers of cotangent and cosecant}
@@ -615,21 +1625,76 @@ Find $\int\tan^6x\,dx$.
 \begin{exmp}{An odd power of cotangent}{b7}
 Find $\int\cot^3x\csc^3x\,dx$.
 
-\textbf{Solution.} The power of $\cot x$ is odd, so set aside $\csc x\cot x$ and write $\cot^2x=\csc^2x-1$: $\cot^3x\csc^3x=\big(\csc^2x-1\big)\csc^2x\cdot\csc x\cot x$. Let $u=\csc x$, $du=-\csc x\cot x\,dx$:
-\[\int\cot^3x\csc^3x\,dx=-\int\big(u^2-1\big)u^2\,du=-\int\big(u^4-u^2\big)du .\]
-Integrating term by term and substituting back $u=\csc x$,
-\[-\int\big(u^4-u^2\big)du=-\frac{u^5}5+\frac{u^3}3+C=-\frac{\csc^5x}5+\frac{\csc^3x}3+C .\]
-%@ b7 | simplify(diff(-csc(x)**5/5+csc(x)**3/3,x)-cot(x)**3*csc(x)**3) == 0 | =-\frac{u^5}5+\frac{u^3}3+C=-\frac{\csc^5x}5+\frac{\csc^3x}3+C .\]
-\emph{Check.} $\frac{d}{dx}\left[-\frac{\csc^5x}5+\frac{\csc^3x}3\right]=\csc^5x\cot x-\csc^3x\cot x=\csc^3x\cot x\big(\csc^2x-1\big)=\csc^3x\cot^3x$.
+\textbf{Solution.} \emph{Why this method.} The power of $\csc x$ is $3$, odd, so $u=\cot x$ is not available. The power of $\cot x$ is $3$, \emph{odd}, and there is a cosecant: case (3) of Theorem~\ref{thm:cotcsc}. Save $\csc x\cot x$, which is $-\frac{d}{dx}\csc x$.
+
+\medskip\emph{Step 1: save and convert.}
+\begin{align*}
+\cot^3x\csc^3x&=\cot^2x\csc^2x\cdot\csc x\cot x &&\text{(save one factor of each)}\\
+&=\big(\csc^2x-1\big)\csc^2x\cdot\csc x\cot x &&\text{(Pythagorean identity)}
+\end{align*}
+
+\medskip\emph{Step 2: substitute $u=\csc x$,} $du=-\csc x\cot x\,dx$:
+\begin{align*}
+\int\cot^3x\csc^3x\,dx&=-\int\big(u^2-1\big)u^2\,du &&\text{(substitution)}\\
+&=-\int\big(u^4-u^2\big)\,du &&\text{(multiply out)}\\
+&=-\frac{u^5}5+\frac{u^3}3+C &&\text{(power rule)}
+\end{align*}
+
+\medskip\emph{Step 3: back-substitute.}
+\[\int\cot^3x\csc^3x\,dx=-\frac{\csc^5x}5+\frac{\csc^3x}3+C .\]
+%@ b7 | ANT(-csc(x)**5/5+csc(x)**3/3, cot(x)**3*csc(x)**3, [Q(1,3),Q(7,5),Q(11,4)]) == 0 | +\frac{\csc^3x}3+C .\]
+
+\medskip\emph{Conclusion.} Valid on every interval where $\sin x\ne0$.
+
+\emph{Check by differentiating.} $\frac{d}{dx}\left[-\frac{\csc^5x}5+\frac{\csc^3x}3\right]=\csc^5x\cot x-\csc^3x\cot x=\csc^3x\cot x\big(\csc^2x-1\big)=\csc^3x\cot^3x$.
+
+\emph{Check by a second method.} In sines and cosines the integrand is $\cos^3x\sin^{-6}x$. With $u=\sin x$ the integral is $\int(1-u^2)u^{-6}\,du=-\frac{u^{-5}}5+\frac{u^{-3}}3$, the same answer.
+%@ b7c | simplify(cot(x)**3*csc(x)**3-cos(x)**3/sin(x)**6) == 0 and ANT(-x**(-5)/5+x**(-3)/3, (1-x**2)*x**(-6), [Q(1,3),Q(7,5)]) == 0 | }}3$, the same answer.
 \end{exmp}
 
 \begin{exmp}{The cube of the cosecant on an interval}{b8}
 Evaluate $\displaystyle\int_{\pi/6}^{\pi/2}\csc^3x\,dx$.
 
-\textbf{Solution.} By Theorem~\ref{thm:cotcsc}(1), an antiderivative is $F(x)=-\frac12\csc x\cot x-\frac12\ln\lvert\csc x+\cot x\rvert$, valid on $\left[\frac\pi6,\frac\pi2\right]$ where $\sin x>0$. At $x=\frac\pi2$: $\csc=1$, $\cot=0$, so $F=0-\frac12\ln1=0$. At $x=\frac\pi6$: $\csc=2$, $\cot=\sqrt3$, so $F=-\frac12\cdot2\sqrt3-\frac12\ln\left(2+\sqrt3\right)=-\sqrt3-\frac12\ln\left(2+\sqrt3\right)$. Hence
+\textbf{Solution.} \emph{Why this method.} An odd power of cosecant with no cotangent: neither substitution is available, so we use the formula for $\int\csc^3x\,dx$ from Theorem~\ref{thm:cotcsc}(1).
+
+\medskip\emph{Step 1: continuity.} On $\left[\frac\pi6,\frac\pi2\right]$ we have $\sin x\ge\frac12>0$, so $\csc^3x$ is continuous, and
+\[F(x)=-\frac12\csc x\cot x-\frac12\ln\lvert\csc x+\cot x\rvert\]
+is an antiderivative there.
+
+\medskip\emph{Step 2: the values at the ends.}
+\begin{align*}
+x=\tfrac\pi2:&\quad\csc x=1,\ \cot x=0,\quad F=0-\tfrac12\ln1=0\\
+x=\tfrac\pi6:&\quad\csc x=2,\ \cot x=\sqrt3,\quad F=-\tfrac12\cdot2\sqrt3-\tfrac12\ln\left(2+\sqrt3\right)
+\end{align*}
+So $F\left(\frac\pi6\right)=-\sqrt3-\frac12\ln\left(2+\sqrt3\right)$.
+
+\medskip\emph{Step 3: subtract.}
 \[\int_{\pi/6}^{\pi/2}\csc^3x\,dx=0-\left(-\sqrt3-\frac12\ln\left(2+\sqrt3\right)\right)=\sqrt3+\frac12\ln\left(2+\sqrt3\right)\approx2.3905 .\]
-%@ b8 | abs((integrate(csc(x)**3,(x,pi/6,pi/2))-(sqrt(3)+log(2+sqrt(3))/2)).evalf(30)) < 1e-20 and abs(float(sqrt(3)+log(2+sqrt(3))/2)-2.3905) < 1e-4 and simplify(csc(pi/6)*cot(pi/6)/2-sqrt(3)) == 0 | =\sqrt3+\frac12\ln\left(2+\sqrt3\right)\approx2.3905 .\]
-\emph{Plausibility.} On the interval, $\csc x$ decreases from $2$ to $1$, so $\csc^3x$ decreases from $8$ to $1$; the interval has length $\frac\pi3\approx1.047$, so the integral lies between $1.05$ and $8.4$, and $2.39$ is reasonable.
+%@ b8 | abs((Integral(csc(x)**3,(x,pi/6,pi/2)).evalf(35)-(sqrt(3)+log(2+sqrt(3))/2)).evalf(30)) < 1e-20 and csc(pi/6) == 2 and cot(pi/6) == sqrt(3) and RND(sqrt(3)+log(2+sqrt(3))/2,4) == Q(23905,10000) | \right)\approx2.3905 .\]
+
+\medskip\emph{Conclusion.} The value is $\sqrt3+\frac12\ln\left(2+\sqrt3\right)$.
+
+\emph{Check by numbers.} On the interval, $\csc x$ decreases from $2$ to $1$, so $\csc^3x$ decreases from $8$ to $1$; the interval has length $\frac\pi3\approx1.047$, so the integral lies between $1.05$ and $8.4$. A sharper check: Simpson's rule with $n=16$ gives $2.391$.
+%@ b8c | RND(RULE(csc(x)**3,pi/6,pi/2,16,'S'),3) == Q(2391,1000) | with $n=16$ gives $2.391$.
+
+\begin{center}
+\begin{tikzpicture}[x=3.3cm,y=0.55cm]
+  \draw[->] (-0.08,0) -- (2.3,0) node[right] {$x$};
+  \draw[->] (0,-0.4) -- (0,9.8) node[above] {$y$};
+  \fill[blue!18] (0.5236,0) -- plot[domain=0.5236:1.5708,samples=60,variable=\t] ({\t},{1/(sin(\t r)*sin(\t r)*sin(\t r))}) -- (1.5708,0) -- cycle;
+  \draw[very thick,blue!70!black,domain=0.49:2.0,samples=90,variable=\t] plot ({\t},{1/(sin(\t r)*sin(\t r)*sin(\t r))});
+  \draw[dashed,gray] (0.5236,0) -- (0.5236,8);
+  \fill (0.5236,8) circle (2pt) node[right,font=\small] {$(\pi/6,\,8)$};
+%@ f-b8-p | csc(pi/6)**3 == 8 and RND(pi/6,4) == Q(5236,10000) | \small] {$(\pi/6,\,8)$};
+  \fill (1.5708,1) circle (2pt) node[above,font=\small] {$(\pi/2,\,1)$};
+%@ f-b8-q | csc(pi/2)**3 == 1 and RND(pi/2,4) == Q(15708,10000) | \small] {$(\pi/2,\,1)$};
+  \node[below,font=\small] at (0.5236,-0.1) {$\pi/6$};
+  \node[below,font=\small] at (1.5708,-0.1) {$\pi/2$};
+  \node[left,font=\small] at (0,5) {asymptote};
+  \node[right,font=\small] at (0.85,4.2) {$y=\csc^3x$};
+\end{tikzpicture}
+\end{center}
+\begin{center}\small $y=\csc^3x$ blows up at the asymptote $x=0$ (the $y$-axis). The shaded region over $\left[\frac\pi6,\frac\pi2\right]$ stays away from it and has area about $2.3905$.\end{center}
 \end{exmp}
 
 \subsection*{Group 5: Products with different angles}
@@ -637,18 +1702,41 @@ Evaluate $\displaystyle\int_{\pi/6}^{\pi/2}\csc^3x\,dx$.
 \begin{exmp}{A sine times a cosine}{b9}
 Find $\int\sin6x\cos x\,dx$.
 
-\textbf{Solution.} With $A=6x$, $B=x$: $\sin6x\cos x=\frac12\big[\sin5x+\sin7x\big]$ (Theorem~\ref{thm:ident}(4)). Then
+\textbf{Solution.} \emph{Why this method.} Two \emph{different} angles, $6x$ and $x$: use the product-to-sum identity (Theorem~\ref{thm:ident}(4)).
+
+\medskip\emph{Step 1: the identity} $\sin A\cos B=\frac12[\sin(A-B)+\sin(A+B)]$ with $A=6x$, $B=x$:
+\[\sin6x\cos x=\frac12\big[\sin5x+\sin7x\big].\]
+
+\medskip\emph{Step 2: integrate} with $\int\sin cx\,dx=-\frac{\cos cx}c$ for $c=5$ and $c=7$:
 \[\int\sin6x\cos x\,dx=\frac12\left(-\frac{\cos5x}5-\frac{\cos7x}7\right)+C=-\frac{\cos5x}{10}-\frac{\cos7x}{14}+C .\]
-%@ b9 | simplify(diff(-cos(5*x)/10-cos(7*x)/14,x)-sin(6*x)*cos(x)) == 0 | =-\frac{\cos5x}{10}-\frac{\cos7x}{14}+C .\]
-\emph{Check.} The derivative is $\frac{\sin5x}2+\frac{\sin7x}2=\sin6x\cos x$.
+%@ b9 | simplify(expand_trig(sin(6*x)*cos(x)-(sin(5*x)+sin(7*x))/2)) == 0 and ANT(-cos(5*x)/10-cos(7*x)/14, sin(6*x)*cos(x), [Q(1,3),Q(7,5)]) == 0 | \frac{\cos7x}{14}+C .\]
+
+\medskip\emph{Conclusion.} Valid for all real $x$.
+
+\emph{Check.} The derivative is $\frac{5\sin5x}{10}+\frac{7\sin7x}{14}=\frac{\sin5x+\sin7x}2=\sin6x\cos x$.
 \end{exmp}
 
 \begin{exmp}{A product of cosines on an interval}{b10}
 Evaluate $\displaystyle\int_0^{\pi/3}\cos5x\cos2x\,dx$.
 
-\textbf{Solution.} $\cos5x\cos2x=\frac12\big[\cos3x+\cos7x\big]$, so an antiderivative is $\frac12\left(\frac{\sin3x}3+\frac{\sin7x}7\right)$. At $x=\frac\pi3$: $\sin\pi=0$ and $\sin\frac{7\pi}3=\sin\left(2\pi+\frac\pi3\right)=\sin\frac\pi3=\frac{\sqrt3}2$, so the value is $\frac12\left(0+\frac{\sqrt3}{14}\right)=\frac{\sqrt3}{28}$. At $x=0$ it is $0$. Hence
+\textbf{Solution.} \emph{Why this method.} Different multiples of $x$: product-to-sum.
+
+\medskip\emph{Step 1: the identity} $\cos A\cos B=\frac12[\cos(A-B)+\cos(A+B)]$ with $A=5x$, $B=2x$:
+\[\cos5x\cos2x=\frac12\big[\cos3x+\cos7x\big].\]
+
+\medskip\emph{Step 2: an antiderivative.}
+\[F(x)=\frac12\left(\frac{\sin3x}3+\frac{\sin7x}7\right).\]
+
+\medskip\emph{Step 3: evaluate.} The integrand is continuous. At $x=\frac\pi3$ we have $\sin\pi=0$ and
+\[\sin\frac{7\pi}3=\sin\left(2\pi+\frac\pi3\right)=\sin\frac\pi3=\frac{\sqrt3}2 ,\]
+so $F\left(\frac\pi3\right)=\frac12\left(0+\frac17\cdot\frac{\sqrt3}2\right)=\frac{\sqrt3}{28}$. At $x=0$ both sines are $0$, so $F(0)=0$. Hence
 \[\int_0^{\pi/3}\cos5x\cos2x\,dx=\frac{\sqrt3}{28}\approx0.0619 .\]
-%@ b10 | simplify(integrate(cos(5*x)*cos(2*x),(x,0,pi/3))-sqrt(3)/28) == 0 and abs(float(sqrt(3)/28)-0.0619) < 1e-4 and simplify(sin(7*pi/3)-sqrt(3)/2) == 0 | \int_0^{\pi/3}\cos5x\cos2x\,dx=\frac{\sqrt3}{28}\approx0.0619 .\]
+%@ b10 | simplify(sin(7*pi/3)-sqrt(3)/2) == 0 and RND(sqrt(3)/28,4) == Q(619,10000) and abs((Integral(cos(5*x)*cos(2*x),(x,0,pi/3)).evalf(30)-sqrt(3)/28).evalf(25)) < 1e-18 and simplify((sin(pi)/3+sin(7*pi/3)/7)/2-sqrt(3)/28) == 0 | }{28}\approx0.0619 .\]
+
+\medskip\emph{Conclusion.} The value is $\frac{\sqrt3}{28}$.
+
+\emph{Check by a number.} Simpson's rule with $n=12$ gives $0.062$ to three decimals.
+%@ b10c | RND(RULE(cos(5*x)*cos(2*x),0,pi/3,12,'S'),3) == Q(62,1000) | 62$ to three decimals.
 \end{exmp}
 
 \subsection*{Group 6: Rewriting the integrand first}
@@ -656,69 +1744,244 @@ Evaluate $\displaystyle\int_0^{\pi/3}\cos5x\cos2x\,dx$.
 \begin{exmp}{Expanding a square}{b11}
 Find $\int(\sin x+\cos x)^2\,dx$.
 
-\textbf{Solution.} Expand: $(\sin x+\cos x)^2=\sin^2x+2\sin x\cos x+\cos^2x=1+\sin2x$, using $\sin^2x+\cos^2x=1$ and the double-angle identity. Then
+\textbf{Solution.} \emph{Why this method.} The integrand is not a single power or product. Expanding the square produces a Pythagorean pair and a double angle.
+
+\medskip\emph{Step 1: expand and simplify.}
+\begin{align*}
+(\sin x+\cos x)^2&=\sin^2x+2\sin x\cos x+\cos^2x &&\text{(square of a binomial)}\\
+&=1+2\sin x\cos x &&\text{($\sin^2x+\cos^2x=1$)}\\
+&=1+\sin2x &&\text{(double angle)}
+\end{align*}
+
+\medskip\emph{Step 2: integrate} (formula (4) of Section~8.1 with $a=2$):
 \[\int(\sin x+\cos x)^2\,dx=\int(1+\sin2x)\,dx=x-\frac{\cos2x}2+C .\]
-%@ b11 | simplify(diff(x-cos(2*x)/2,x)-(sin(x)+cos(x))**2) == 0 | =x-\frac{\cos2x}2+C .\]
-\emph{Check.} The derivative is $1+\sin2x=(\sin x+\cos x)^2$. (An answer that looks different, $x+\sin^2x+C$, is also correct, since $-\frac{\cos2x}2=\sin^2x-\frac12$.)
-%@ b11b | simplify(diff(x+sin(x)**2,x)-(sin(x)+cos(x))**2) == 0 and simplify(-cos(2*x)/2-(sin(x)**2-Q(1,2))) == 0 | since $-\frac{\cos2x}2=\sin^2x-\frac12$.)
+%@ b11 | ANT(x-cos(2*x)/2, (sin(x)+cos(x))**2, [Q(1,3),Q(7,5),Q(11,4)]) == 0 | x-\frac{\cos2x}2+C .\]
+
+\medskip\emph{Conclusion.} Valid for all real $x$.
+
+\emph{Check.} The derivative is $1+\sin2x=(\sin x+\cos x)^2$.
+
+\medskip\emph{An answer that looks different.} The substitution $u=\sin x$ in the middle term, $\int2\sin x\cos x\,dx=\sin^2x$, gives $x+\sin^2x+C$. To compare, use $\cos2x=1-2\sin^2x$:
+\[-\frac{\cos2x}2=-\frac{1-2\sin^2x}2=\sin^2x-\frac12 .\]
+So $x-\frac{\cos2x}2=\big(x+\sin^2x\big)-\frac12$: the two antiderivatives differ by the constant $-\frac12$, and both are correct.
+%@ b11b | ANT(x+sin(x)**2, (sin(x)+cos(x))**2, [Q(1,3),Q(7,5)]) == 0 and simplify((x-cos(2*x)/2)-(x+sin(x)**2)) == -Q(1,2) | 2$, and both are correct.
+
+\begin{center}
+\begin{tikzpicture}[x=1.7cm,y=0.85cm]
+  \draw[->] (-0.15,0) -- (3.6,0) node[right] {$x$};
+  \draw[->] (0,-0.8) -- (0,4.2) node[above] {$y$};
+  \draw[very thick,blue!70!black,domain=0:3.1416,samples=90,variable=\t] plot ({\t},{\t+sin(\t r)*sin(\t r)});
+  \draw[very thick,dashed,red!70!black,domain=0:3.1416,samples=90,variable=\t] plot ({\t},{\t-cos(2*\t r)/2});
+  \fill (0,0) circle (2pt) node[above left,font=\small] {$0$};
+%@ f-b11-a | 3*(0+sin(0)**2) == 0 | left,font=\small] {$0$};
+  \fill (0,-0.5) circle (2pt) node[left,font=\small] {$-1/2$};
+%@ f-b11-b | 0-cos(0)/2 == -Q(1,2) | font=\small] {$-1/2$};
+  \fill (1.5708,2.5708) circle (2pt);
+%@ f-b11-c | pi/2+sin(pi/2)**2 == pi/2+1 and RND(pi/2+1,4) == Q(25708,10000) | ,2.5708) circle (2pt);
+  \fill (1.5708,2.0708) circle (2pt);
+%@ f-b11-d | pi/2-cos(pi)/2 == pi/2+Q(1,2) and RND(pi/2+Q(1,2),4) == Q(20708,10000) | ,2.0708) circle (2pt);
+  \node[below,font=\small] at (1.5708,0) {$\pi/2$};
+  \node[below,font=\small] at (3.1416,0) {$\pi$};
+  \draw[very thick,blue!70!black] (0.25,3.9) -- (0.55,3.9) node[right,font=\small,text=black] {$x+\sin^2x$};
+  \draw[very thick,dashed,red!70!black] (0.25,3.3) -- (0.55,3.3) node[right,font=\small,text=black] {$x-\frac12\cos2x$};
+\end{tikzpicture}
+\end{center}
+\begin{center}\small Two antiderivatives of $(\sin x+\cos x)^2$: the dashed curve is the solid one lowered by $\frac12$ at every point.\end{center}
 \end{exmp}
 
 \begin{exmp}{Multiplying by a conjugate}{b12}
 Find $\int\frac{dx}{1-\sin x}$ on an interval where $\cos x\ne0$, and evaluate $\int_0^{\pi/4}\frac{dx}{1-\sin x}$.
 
-\textbf{Solution.} Multiply numerator and denominator by $1+\sin x$, which is nonzero where $\cos x\ne0$:
-\[\frac1{1-\sin x}=\frac{1+\sin x}{(1-\sin x)(1+\sin x)}=\frac{1+\sin x}{1-\sin^2x}=\frac{1+\sin x}{\cos^2x}=\sec^2x+\sec x\tan x .\]
-Both terms are in the table of Section~8.1 (formulas (5) and (7)), so
+\textbf{Solution.} \emph{Why this method.} The denominator $1-\sin x$ is not in the table, but multiplying by its conjugate $1+\sin x$ produces $1-\sin^2x=\cos^2x$, a single term.
+
+\medskip\emph{Step 1: multiply numerator and denominator by $1+\sin x$,} which is nonzero where $\cos x\ne0$:
+\begin{align*}
+\frac1{1-\sin x}&=\frac{1+\sin x}{(1-\sin x)(1+\sin x)} &&\text{(multiply by $1$)}\\
+&=\frac{1+\sin x}{1-\sin^2x} &&\text{(difference of squares)}\\
+&=\frac{1+\sin x}{\cos^2x} &&\text{(Pythagorean identity)}\\
+&=\frac1{\cos^2x}+\frac1{\cos x}\cdot\frac{\sin x}{\cos x} &&\text{(split the fraction)}\\
+&=\sec^2x+\sec x\tan x &&\text{(definitions)}
+\end{align*}
+
+\medskip\emph{Step 2: integrate} (formulas (5) and (7) of Section~8.1):
 \[\int\frac{dx}{1-\sin x}=\tan x+\sec x+C .\]
-%@ b12 | simplify(diff(tan(x)+sec(x),x)-1/(1-sin(x))) == 0 and simplify((1+sin(x))/cos(x)**2-sec(x)**2-sec(x)*tan(x)) == 0 | \int\frac{dx}{1-\sin x}=\tan x+\sec x+C .\]
-For the definite integral, $\big[\tan x+\sec x\big]_0^{\pi/4}=(1+\sqrt2)-(0+1)=\sqrt2\approx1.4142$.
-%@ b12b | simplify(integrate(1/(1-sin(x)),(x,0,pi/4))-sqrt(2)) == 0 and abs(float(sqrt(2))-1.4142) < 1e-4 | $\big[\tan x+\sec x\big]_0^{\pi/4}=(1+\sqrt2)-(0+1)=\sqrt2\approx1.4142$.
+%@ b12 | simplify((1+sin(x))/cos(x)**2-sec(x)**2-sec(x)*tan(x)) == 0 and ANT(tan(x)+sec(x), 1/(1-sin(x)), [Q(1,3),Q(7,5),Q(5,2)]) == 0 | 1-\sin x}=\tan x+\sec x+C .\]
+
+\medskip\emph{Step 3: the definite integral.} On $\left[0,\frac\pi4\right]$, $1-\sin x\ge1-\frac{\sqrt2}2>0$ and $\cos x>0$, so the integrand is continuous and Step 2 applies. With $\tan\frac\pi4=1$, $\sec\frac\pi4=\sqrt2$, $\tan0=0$, $\sec0=1$:
+\[\Big[\tan x+\sec x\Big]_0^{\pi/4}=(1+\sqrt2)-(0+1)=\sqrt2\approx1.4142 .\]
+%@ b12b | abs((Integral(1/(1-sin(x)),(x,0,pi/4)).evalf(30)-sqrt(2)).evalf(25)) < 1e-18 and RND(sqrt(2),4) == Q(14142,10000) | \sqrt2\approx1.4142 .\]
+
+\medskip\emph{Conclusion.} $\int\frac{dx}{1-\sin x}=\tan x+\sec x+C$ where $\cos x\ne0$, and the definite integral is $\sqrt2$.
+
+\emph{Check by differentiating.} $\sec^2x+\sec x\tan x$ is the expression of Step 1. A bound: the integrand rises from $1$ to $\frac1{1-\sqrt2/2}\approx3.41$, so the integral lies between $0.78$ and $2.69$.
+%@ b12c | RND(1/(1-sqrt(2)/2),2) == Q(341,100) and RND(pi/4/(1-sqrt(2)/2),2) == Q(268,100) | between $0.78$ and $2.69$.
+
+\begin{center}
+\begin{tikzpicture}[x=3.6cm,y=0.65cm]
+  \draw[->] (-0.1,0) -- (1.95,0) node[right] {$x$};
+  \draw[->] (0,-0.35) -- (0,8.4) node[above] {$y$};
+  \draw[dashed,gray] (1.5708,-0.1) -- (1.5708,8.2);
+  \fill[blue!18] (0,0) -- plot[domain=0:0.7854,samples=40,variable=\t] ({\t},{1/(1-sin(\t r))}) -- (0.7854,0) -- cycle;
+  \draw[very thick,blue!70!black,domain=0:1.06,samples=80,variable=\t] plot ({\t},{1/(1-sin(\t r))});
+  \fill (0,1) circle (2pt) node[above left,font=\small] {$1$};
+%@ f-b12-a | 1/(1-sin(0)) == 1 | left,font=\small] {$1$};
+  \fill (0.7854,3.4142) circle (2pt) node[left,font=\small] {$(\pi/4,\,3.41)$};
+%@ f-b12-b | RND(1/(1-sin(pi/4)),4) == Q(34142,10000) and RND(pi/4,4) == Q(7854,10000) | \small] {$(\pi/4,\,3.41)$};
+  \node[below,font=\small] at (0.7854,-0.1) {$\pi/4$};
+  \node[below,font=\small] at (1.5708,-0.1) {$\pi/2$};
+  \node[font=\small] at (0.45,0.6) {area $1.41$};
+%@ f-b12-c | RND(sqrt(2),2) == Q(141,100) | 45,0.6) {area $1.41$};
+  \node[left,font=\small] at (0.95,7.2) {$y=1/(1-\sin x)$};
+\end{tikzpicture}
+\end{center}
+\begin{center}\small The integrand blows up at the asymptote $x=\frac\pi2$; the shaded area on $\left[0,\frac\pi4\right]$ is $\sqrt2$.\end{center}
 \end{exmp}
 
 \subsection*{Group 7: Proofs}
 
+The first proof uses the product-to-sum identities on a half period; the second derives a reduction formula by integration by parts.
+
 \begin{exmp}{Orthogonality on $[0,\pi]$}{b13}
 Let $m$ and $n$ be positive integers. Prove that $\int_0^\pi\sin mx\sin nx\,dx=0$ if $m\ne n$ and $=\frac\pi2$ if $m=n$, and that $\int_0^\pi\cos mx\cos nx\,dx=0$ if $m\ne n$. Check with $m=2$, $n=5$, and show that the corresponding statement for $\sin mx\cos nx$ needs a condition on $m+n$.
 
-\textbf{Proof.} \emph{Plan:} product-to-sum, then integrate, then use $\sin k\pi=0$ for integers $k$. By Theorem~\ref{thm:ident}(4), $\sin mx\sin nx=\frac12\big[\cos(m-n)x-\cos(m+n)x\big]$. If $m\ne n$, then $m-n$ and $m+n$ are nonzero integers, and
-\[\int_0^\pi\sin mx\sin nx\,dx=\frac12\left[\frac{\sin(m-n)x}{m-n}-\frac{\sin(m+n)x}{m+n}\right]_0^\pi,\]
-which is $\frac12\left(\frac{\sin(m-n)\pi}{m-n}-\frac{\sin(m+n)\pi}{m+n}\right)=0$
-because $\sin k\pi=0$ for every integer $k$ and the bracket is $0$ at $x=0$. If $m=n$, then $\sin^2mx=\frac{1-\cos2mx}2$ and $\int_0^\pi\frac{1-\cos2mx}2\,dx=\frac\pi2-\frac{\sin2m\pi}{4m}=\frac\pi2$. The cosine statement is the same with $\cos mx\cos nx=\frac12\big[\cos(m-n)x+\cos(m+n)x\big]$. For $m=2$, $n=5$: $\int_0^\pi\sin2x\sin5x\,dx=\frac12\left[\frac{\sin(-3x)}{-3}-\frac{\sin7x}7\right]_0^\pi=0$.
-%@ b13a | integrate(sin(2*x)*sin(5*x),(x,0,pi)) == 0 and integrate(sin(3*x)**2,(x,0,pi)) == pi/2 and integrate(cos(2*x)*cos(5*x),(x,0,pi)) == 0 | \int_0^\pi\sin2x\sin5x\,dx=\frac12\left[\frac{\sin(-3x)}{-3}-\frac{\sin7x}7\right]_0^\pi=0$.
-\emph{A common mistake.} For $\sin mx\cos nx$ the integral over $[0,\pi]$ is $\frac12\int_0^\pi\big[\sin(m-n)x+\sin(m+n)x\big]dx$, and $\int_0^\pi\sin kx\,dx=\frac{1-\cos k\pi}k$ is $0$ only for \emph{even} $k$. So it vanishes when $m+n$ (and then $m-n$) is even, but not always: $\int_0^\pi\sin x\cos2x\,dx=-\frac23$, while $\int_0^\pi\sin x\cos3x\,dx=0$.
-%@ b13b | integrate(sin(x)*cos(2*x),(x,0,pi)) == -Q(2,3) and integrate(sin(x)*cos(3*x),(x,0,pi)) == 0 | while $\int_0^\pi\sin x\cos3x\,dx=0$.
+\textbf{Proof.} \emph{Why this method.} Product-to-sum turns each product into single cosines or sines; then only the values $\sin k\pi$ and $\cos k\pi$ for integers $k$ are needed. On a half period Theorem~\ref{thm:orth} does not apply, so we compute.
+
+\medskip\emph{Step 1: a lemma.} For an integer $k\ne0$,
+\[\int_0^\pi\cos kx\,dx=\left[\frac{\sin kx}k\right]_0^\pi=\frac{\sin k\pi-\sin0}k=0 ,\]
+because $\sin k\pi=0$ for every integer $k$.
+
+\medskip\emph{Step 2: sine times sine, case $m\ne n$.} By Theorem~\ref{thm:ident}(4), $\sin mx\sin nx=\frac12\big[\cos(m-n)x-\cos(m+n)x\big]$. Here $m-n$ and $m+n$ are nonzero integers, so by Step 1
+\[\int_0^\pi\sin mx\sin nx\,dx=\frac12(0-0)=0 .\]
+
+\medskip\emph{Step 3: sine times sine, case $m=n$.} Now $\sin^2mx=\frac{1-\cos2mx}2$, and $2m\ne0$, so by Step 1
+\[\int_0^\pi\sin^2mx\,dx=\frac12\int_0^\pi1\,dx-\frac12\int_0^\pi\cos2mx\,dx=\frac\pi2-0=\frac\pi2 .\]
+
+\medskip\emph{Step 4: cosine times cosine, $m\ne n$.} $\cos mx\cos nx=\frac12\big[\cos(m-n)x+\cos(m+n)x\big]$, and both integrals vanish by Step 1. This completes the statement to be proved.
+
+\medskip\emph{Step 5: the numerical case $m=2$, $n=5$.} Here $m-n=-3$ and $m+n=7$:
+\[\int_0^\pi\sin2x\sin5x\,dx=\frac12\left[\frac{\sin(-3x)}{-3}-\frac{\sin7x}7\right]_0^\pi=0 .\]
+%@ b13a | integrate(sin(2*x)*sin(5*x),(x,0,pi)) == 0 and integrate(sin(3*x)**2,(x,0,pi)) == pi/2 and integrate(cos(2*x)*cos(5*x),(x,0,pi)) == 0 | x}7\right]_0^\pi=0 .\]
+
+\medskip\emph{Step 6: sine times cosine.} Here $\sin mx\cos nx=\frac12\big[\sin(m-n)x+\sin(m+n)x\big]$, and for an integer $k\ne0$
+\[\int_0^\pi\sin kx\,dx=\left[-\frac{\cos kx}k\right]_0^\pi=\frac{1-\cos k\pi}k=\frac{1-(-1)^k}k ,\]
+which is $0$ if $k$ is even and $\frac2k$ if $k$ is odd. The integers $m-n$ and $m+n$ differ by $2n$, so they have the same parity. There are three cases.
+
+\emph{(i) $m+n$ even, $m\ne n$:} both integrals are $0$, so the total is $0$. \emph{(ii) $m=n$:} $\sin0=0$ and $m+n=2n$ is even, so the total is $0$. \emph{(iii) $m+n$ odd} (so $m\ne n$): both $k$ are odd, and
+\[\int_0^\pi\sin mx\cos nx\,dx=\frac12\left(\frac2{m-n}+\frac2{m+n}\right)=\frac1{m-n}+\frac1{m+n}=\frac{2m}{m^2-n^2}\ne0 .\]
+%@ b13c | simplify(1/(a-b)+1/(a+b)-2*a/(a**2-b**2)) == 0 | \frac{2m}{m^2-n^2}\ne0 .\]
+
+Therefore $\int_0^\pi\sin mx\cos nx\,dx=0$ \emph{exactly when} $m+n$ is even. For example, $\int_0^\pi\sin x\cos2x\,dx=\frac{2\cdot1}{1-4}=-\frac23$, while $\int_0^\pi\sin x\cos3x\,dx=0$.
+%@ b13b | integrate(sin(x)*cos(2*x),(x,0,pi)) == -Q(2,3) and integrate(sin(x)*cos(3*x),(x,0,pi)) == 0 | \pi\sin x\cos3x\,dx=0$.
+
+\medskip\emph{Conclusion.} All the statements are proved. \emph{A common mistake} is to copy the full-period result $\int\sin mx\cos nx\,dx=0$ to the half period; case (iii) shows that it is false there.
 \end{exmp}
 
 \begin{exmp}{A two-index reduction formula}{b14}
 For integers $m\ge0$ and $n\ge2$ let $I(m,n)=\int_0^{\pi/2}\sin^mx\cos^nx\,dx$. Prove that $I(m,n)=\frac{n-1}{m+n}\,I(m,n-2)$, and use it to evaluate $I(2,4)$.
 
-\textbf{Proof.} \emph{Plan:} parts with $u=\cos^{n-1}x$ and $dv=\sin^mx\cos x\,dx$, then a Pythagorean identity, then solve for $I(m,n)$. We have $du=-(n-1)\cos^{n-2}x\sin x\,dx$ and $v=\frac{\sin^{m+1}x}{m+1}$ (here $m+1\ge1$). The definite form of Theorem~\ref{8.2-thm:parts} applies, since the functions are smooth, and gives
-\[I(m,n)=\left[\frac{\cos^{n-1}x\sin^{m+1}x}{m+1}\right]_0^{\pi/2}+\frac{n-1}{m+1}\int_0^{\pi/2}\cos^{n-2}x\sin^{m+2}x\,dx .\]
-The bracket is $0$ at both ends: at $x=\frac\pi2$ because $\cos^{n-1}\frac\pi2=0$ (as $n-1\ge1$), and at $x=0$ because $\sin^{m+1}0=0$ (as $m+1\ge1$). In the integral write $\sin^{m+2}x=\sin^mx\big(1-\cos^2x\big)$, so it equals $I(m,n-2)-I(m,n)$. Therefore $I(m,n)=\frac{n-1}{m+1}\big[I(m,n-2)-I(m,n)\big]$. Multiply by $m+1$ and collect $I(m,n)$: $\big(m+1+n-1\big)I(m,n)=(n-1)\,I(m,n-2)$, that is $I(m,n)=\frac{n-1}{m+n}I(m,n-2)$.
+\textbf{Proof.} \emph{Why this method.} A reduction formula comes from integration by parts. We keep $\sin^mx\cos x$ together as $dv$, because it can be integrated; then a Pythagorean identity brings the original integral back, and we solve for it.
 
-\emph{Application.} $I(2,4)=\frac36I(2,2)=\frac12\cdot\frac14I(2,0)=\frac18\int_0^{\pi/2}\sin^2x\,dx=\frac18\cdot\frac\pi4=\frac\pi{32}\approx0.0982$, because $\int_0^{\pi/2}\sin^2x\,dx=\frac12\left[x-\frac{\sin2x}2\right]_0^{\pi/2}=\frac\pi4$.
-%@ b14 | all(simplify(integrate(sin(x)**m0*cos(x)**n0,(x,0,pi/2))-Q(n0-1,m0+n0)*integrate(sin(x)**m0*cos(x)**(n0-2),(x,0,pi/2))) == 0 for m0 in range(0,3) for n0 in range(2,5)) and integrate(sin(x)**2,(x,0,pi/2)) == pi/4 and integrate(sin(x)**2*cos(x)**4,(x,0,pi/2)) == pi/32 | because $\int_0^{\pi/2}\sin^2x\,dx=\frac12\left[x-\frac{\sin2x}2\right]_0^{\pi/2}=\frac\pi4$.
+\medskip\emph{Step 1: the parts.}
+\[\begin{array}{ll}u=\cos^{n-1}x&dv=\sin^mx\cos x\,dx\\[2pt]du=-(n-1)\cos^{n-2}x\sin x\,dx&v=\dfrac{\sin^{m+1}x}{m+1}\end{array}\]
+Here $m+1\ge1$, and $n-1\ge1$, so $u'$ and $v'$ are continuous on $\left[0,\frac\pi2\right]$: the definite form of Theorem~\ref{8.2-thm:parts} applies.
+
+\medskip\emph{Step 2: integrate by parts.}
+\[I(m,n)=\left[\frac{\cos^{n-1}x\sin^{m+1}x}{m+1}\right]_0^{\pi/2}+\frac{n-1}{m+1}\int_0^{\pi/2}\cos^{n-2}x\sin^{m+2}x\,dx .\]
+
+\medskip\emph{Step 3: the boundary term} is $0$ at both ends: at $x=\frac\pi2$ because $\cos^{n-1}\frac\pi2=0$ (as $n-1\ge1$), and at $x=0$ because $\sin^{m+1}0=0$ (as $m+1\ge1$).
+
+\medskip\emph{Step 4: bring back the original integral.}
+\begin{align*}
+\cos^{n-2}x\sin^{m+2}x&=\cos^{n-2}x\sin^mx\big(1-\cos^2x\big) &&\text{(Pythagorean identity)}\\
+&=\sin^mx\cos^{n-2}x-\sin^mx\cos^nx &&\text{(multiply out)}
+\end{align*}
+so the integral in Step 2 equals $I(m,n-2)-I(m,n)$.
+
+\medskip\emph{Step 5: solve for $I(m,n)$.}
+\begin{align*}
+I(m,n)&=\frac{n-1}{m+1}\big[I(m,n-2)-I(m,n)\big] &&\text{(Steps 2 to 4)}\\
+(m+1)\,I(m,n)&=(n-1)\,I(m,n-2)-(n-1)\,I(m,n) &&\text{(multiply by $m+1$)}\\
+(m+n)\,I(m,n)&=(n-1)\,I(m,n-2) &&\text{(add $(n-1)I(m,n)$)}
+\end{align*}
+Since $m+n\ge2>0$, dividing by $m+n$ gives $I(m,n)=\frac{n-1}{m+n}I(m,n-2)$. $\;$This proves the formula.
+
+\medskip\emph{Application: $I(2,4)$.} Apply the formula twice, with $m=2$:
+\begin{align*}
+I(2,4)&=\frac{3}{6}\,I(2,2) &&\text{($n=4$)}\\
+I(2,2)&=\frac14\,I(2,0) &&\text{($n=2$)}\\
+I(2,0)&=\int_0^{\pi/2}\sin^2x\,dx=\Big[\frac x2-\frac{\sin2x}4\Big]_0^{\pi/2}=\frac\pi4 &&\text{(power-reducing)}
+\end{align*}
+Therefore $I(2,4)=\frac36\cdot\frac14\cdot\frac\pi4=\frac\pi{32}\approx0.0982$.
+%@ b14 | all(simplify(integrate(sin(x)**m0*cos(x)**n0,(x,0,pi/2))-Q(n0-1,m0+n0)*integrate(sin(x)**m0*cos(x)**(n0-2),(x,0,pi/2))) == 0 for m0 in range(0,3) for n0 in range(2,5)) and Q(3,6)*Q(1,4)*Q(1,4) == Q(1,32) and RND(pi/32,4) == Q(982,10000) and integrate(sin(x)**2*cos(x)**4,(x,0,pi/2)) == pi/32 | \pi{32}\approx0.0982$.
+
+\medskip\emph{Check with Example~\ref{ex:m3}.} There $\int\sin^2x\cos^4x\,dx=\frac x{16}-\frac{\sin4x}{64}+\frac{\sin^32x}{48}$. At $x=\frac\pi2$ the sines are $\sin2\pi=0$ and $\sin\pi=0$, and at $0$ everything vanishes, so the definite integral is $\frac\pi{32}$, as found.
+%@ b14c | (x/16-sin(4*x)/64+sin(2*x)**3/48).subs(x,pi/2) == pi/32 | \frac\pi{32}$, as found.
 \end{exmp}
 
 % =====================================================================
 \subsection*{Answers and discussion}
 
 \begin{description}
-  \item[Knowledge Check \ref{kc:kcodd}.] The power of $\cos x$ is odd, so set aside one $\cos x$ and write $\cos^2x=1-\sin^2x$: $\sin^2x\cos^3x=\sin^2x\big(1-\sin^2x\big)\cos x$. With $u=\sin x$, $du=\cos x\,dx$: $\int u^2\big(1-u^2\big)du=\frac{u^3}3-\frac{u^5}5$. So $\int\sin^2x\cos^3x\,dx=\frac{\sin^3x}3-\frac{\sin^5x}5+C$. Check: the derivative is $\sin^2x\cos x-\sin^4x\cos x=\sin^2x\cos x\big(1-\sin^2x\big)=\sin^2x\cos^3x$.
-%@ ans-kcodd | simplify(diff(sin(x)**3/3-sin(x)**5/5,x)-sin(x)**2*cos(x)**3) == 0 | $\sin^2x\cos x-\sin^4x\cos x=\sin^2x\cos x\big(1-\sin^2x\big)=\sin^2x\cos^3x$.
+  \item[Knowledge Check \ref{kc:kcodd}.] \emph{Why this method.} The power of $\cos x$ is $3$, odd, and the sine power is even, so we save one factor $\cos x$ (case (2) of Theorem~\ref{thm:sincos}).
 
-  \item[Knowledge Check \ref{kc:kcred}.] By Theorem~\ref{thm:redtan} with $n=3$: $\int\tan^3x\,dx=\frac{\tan^2x}2-\int\tan x\,dx=\frac{\tan^2x}2-\ln\lvert\sec x\rvert+C$. Check: the derivative is $\tan x\sec^2x-\tan x=\tan x\big(\sec^2x-1\big)=\tan^3x$.
-%@ ans-kcred | simplify(diff(tan(x)**2/2-log(sec(x)),x)-tan(x)**3) == 0 | the derivative is $\tan x\sec^2x-\tan x=\tan x\big(\sec^2x-1\big)=\tan^3x$.
+\emph{Save and convert:} $\sin^2x\cos^3x=\sin^2x\cos^2x\cdot\cos x=\sin^2x\big(1-\sin^2x\big)\cos x$.
 
-  \item[Knowledge Check \ref{kc:kcorth}.] By Theorem~\ref{thm:orth}(2), $\int_{-\pi}^{\pi}\sin4x\cos3x\,dx=0$ (sine times cosine is always $0$; also, the integrand is odd). By Theorem~\ref{thm:orth}(3) with $m=n=4$, $\int_{-\pi}^{\pi}\sin^24x\,dx=\pi$.
-%@ ans-kcorth | integrate(sin(4*x)*cos(3*x),(x,-pi,pi)) == 0 and integrate(sin(4*x)**2,(x,-pi,pi)) == pi | $\int_{-\pi}^{\pi}\sin^24x\,dx=\pi$.
+\emph{Substitute} $u=\sin x$, $du=\cos x\,dx$, expand and integrate:
+\[\int u^2\big(1-u^2\big)\,du=\int\big(u^2-u^4\big)\,du=\frac{u^3}3-\frac{u^5}5+C .\]
+\emph{Back-substitute:} for all real $x$,
+\[\int\sin^2x\cos^3x\,dx=\frac{\sin^3x}3-\frac{\sin^5x}5+C .\]
+\emph{Check:} the derivative is $\sin^2x\cos x-\sin^4x\cos x=\sin^2x\cos x\big(1-\sin^2x\big)=\sin^2x\cos^3x$.
+%@ ans-kcodd | ANT(sin(x)**3/3-sin(x)**5/5, sin(x)**2*cos(x)**3, [Q(1,3),Q(7,5),Q(11,4)]) == 0 | \big)=\sin^2x\cos^3x$.
 
-  \item[Pause and think \ref{think:sign}.] At $x=0$ we have $\sin^20=0$ and $\cos^20=1$. Since $\cos0=1$, the expression $\frac{1-\cos0}2=0$ matches $\sin^2$, and $\frac{1+\cos0}2=1$ matches $\cos^2$. So $\sin^2x=\frac{1-\cos2x}2$ and $\cos^2x=\frac{1+\cos2x}2$ (``sine is minus''). A second test at $x=\frac\pi2$ agrees: $\sin^2\frac\pi2=1=\frac{1-\cos\pi}2$.
+  \item[Knowledge Check \ref{kc:kcred}.] \emph{Why this method.} A pure power of the tangent: the reduction formula of Theorem~\ref{thm:redtan} with $n=3$ lowers the exponent to $1$ in one step.
+\[\int\tan^3x\,dx=\frac{\tan^2x}2-\int\tan x\,dx=\frac{\tan^2x}2-\ln\lvert\sec x\rvert+C ,\]
+on every interval where $\cos x\ne0$ (formula (14) of Section~8.1).
 
-  \item[Pause and think \ref{think:whyparts}.] With $u=\sec x$, $du=\sec x\tan x\,dx$, the integrand $\tan^2x\sec x\,dx=\tan x\cdot\big(\sec x\tan x\,dx\big)=\tan x\,du$, and $\tan x=\pm\sqrt{u^2-1}$ is not a polynomial in $u$. With $u=\tan x$, $du=\sec^2x\,dx$, we would need $\sec x\,dx=\frac{du}{\sec x}=\frac{du}{\sqrt{1+u^2}}$, again a square root. Not an accident: the case $m=0$, $n=1$, $\int\sec x\,dx=\ln\lvert\sec x+\tan x\rvert$, has a logarithm in its answer, and no polynomial integral in $u$ can produce it; the reduction formula (parts) is what creates the logarithm, through $\int\sec x\,dx$.
+\emph{Check:} $\frac{d}{dx}\ln\lvert\sec x\rvert=\tan x$, so the derivative is $\tan x\sec^2x-\tan x=\tan x\big(\sec^2x-1\big)=\tan^3x$.
+%@ ans-kcred | ANT(tan(x)**2/2-log(sec(x)), tan(x)**3, [Q(1,3),Q(7,5)]) == 0 | \sec^2x-1\big)=\tan^3x$.
 
-  \item[Pause and think \ref{think:halfper}.] On $\left[0,\frac\pi2\right]$ the antiderivatives are evaluated at $\frac\pi2$ and $0$, and $\sin k\frac\pi2$ is not $0$ for odd $k$, so the step ``$\sin k(a+2\pi)=\sin ka$'' (which needs a whole number of full turns) is gone. By Theorem~\ref{thm:prod}, $\int_0^{\pi/2}\sin x\sin2x\,dx=\frac12\left[\sin x-\frac{\sin3x}3\right]_0^{\pi/2}=\frac12\left(1+\frac13\right)=\frac23$, because $\sin\frac{3\pi}2=-1$.
-%@ ans-halfper | integrate(sin(x)*sin(2*x),(x,0,pi/2)) == Q(2,3) and sin(3*pi/2) == -1 | because $\sin\frac{3\pi}2=-1$.
+\emph{Remark.} The substitution $u=\sec x$ (the tangent power is odd) cannot be used here, because there is no factor of $\sec x$ to save, unless we multiply and divide by $\sec x$: then $\tan^3x=\frac{\sec^2x-1}{\sec x}\sec x\tan x$ and $\int\big(u-\frac1u\big)du=\frac{u^2}2-\ln\lvert u\rvert$, the same answer up to the constant $\frac12$.
+%@ ans-kcred2 | simplify((sec(x)**2/2-log(sec(x)))-(tan(x)**2/2-log(sec(x)))) == Q(1,2) | the constant $\frac12$.
+
+  \item[Knowledge Check \ref{kc:kcorth}.] \emph{Why this method.} Both integrals are over $[-\pi,\pi]$, a full period, and the frequencies are positive integers, so Theorem~\ref{thm:orth} applies.
+
+\emph{First integral:} by part (2) (sine times cosine, any $m,n$), here $m=4$, $n=3$,
+\[\int_{-\pi}^{\pi}\sin4x\cos3x\,dx=0 .\]
+Symmetry confirms it: the integrand is odd.
+
+\emph{Second integral:} by part (3) with $m=n=4$,
+\[\int_{-\pi}^{\pi}\sin^24x\,dx=\pi .\]
+Directly: $\sin^24x=\frac{1-\cos8x}2$ integrates to $\frac12\cdot2\pi-0=\pi$.
+%@ ans-kcorth | integrate(sin(4*x)*cos(3*x),(x,-pi,pi)) == 0 and integrate(sin(4*x)**2,(x,-pi,pi)) == pi | \frac12\cdot2\pi-0=\pi$.
+
+  \item[Pause and think \ref{think:sign}.] Test at $x=0$: $\sin^20=0$ and $\cos^20=1$. Since $\cos0=1$,
+\[\frac{1-\cos0}2=0\qquad\text{and}\qquad\frac{1+\cos0}2=1 .\]
+So the minus sign belongs to $\sin^2$ and the plus sign to $\cos^2$: $\sin^2x=\frac{1-\cos2x}2$ and $\cos^2x=\frac{1+\cos2x}2$ (``sine is minus''). A second test at $x=\frac\pi2$ agrees: $\sin^2\frac\pi2=1=\frac{1-\cos\pi}2$ and $\cos^2\frac\pi2=0=\frac{1+\cos\pi}2$. A single test value is enough to \emph{choose} between the two signs once we know that one of them is right; it would not by itself \emph{prove} the identity, which Theorem~\ref{thm:ident}(3) does.
+%@ ans-sign | (1-cos(pi))/2 == 1 and (1+cos(pi))/2 == 0 | \ref{thm:ident}(3) does.
+
+  \item[Pause and think \ref{think:whyparts}.] \emph{Try $u=\sec x$,} $du=\sec x\tan x\,dx$. Then
+\[\tan^2x\sec x\,dx=\tan x\cdot\big(\sec x\tan x\,dx\big)=\tan x\,du .\]
+One tangent is left over, and $\tan x=\pm\sqrt{u^2-1}$ (the sign depends on the interval) is not a polynomial in $u$.
+
+\emph{Try $u=\tan x$,} $du=\sec^2x\,dx$. Then
+\[\tan^2x\sec x\,dx=\frac{\tan^2x}{\sec x}\,\big(\sec^2x\,dx\big)=\frac{u^2}{\sec x}\,du ,\]
+and $\sec x=\pm\sqrt{1+u^2}$, again a square root.
+
+\emph{Not an accident:} to save $\sec x\tan x$ the number of tangents left must be even, and to save $\sec^2x$ the number of secants left must be even. With $m$ even and $n$ odd both counts come out odd. The answer shows it too: by Theorem~\ref{thm:tansec}(3),
+\[\int\tan^2x\sec x\,dx=\int\sec^3x\,dx-\int\sec x\,dx=\tfrac12\sec x\tan x-\tfrac12\ln\lvert\sec x+\tan x\rvert+C ,\]
+which contains a logarithm, coming from $\int\sec x\,dx$. The reduction formula (integration by parts) is what brings $\int\sec^3x\,dx$ down to that integral.
+%@ ans-why | ANT(sec(x)*tan(x)/2-log(sec(x)+tan(x))/2, tan(x)**2*sec(x), [Q(1,3),Q(7,5)]) == 0 | 3x\,dx$ down to that integral.
+
+  \item[Pause and think \ref{think:halfper}.] The proof evaluates $\frac{\sin kx}k$ at the two ends and uses that a whole number of full turns leaves the sine unchanged. On $\left[0,\frac\pi2\right]$ the ends differ by a quarter turn, and $\sin\left(k\frac\pi2\right)$ is $\pm1$, not $\sin0=0$, for odd $k$. So the step ``$\sin k(a+2\pi)=\sin ka$'' is gone.
+
+By Theorem~\ref{thm:prod} with $a=1$, $b=2$, so $a-b=-1$ and $a+b=3$:
+\begin{align*}
+\int\sin x\sin2x\,dx&=\frac{\sin(-x)}{-2}-\frac{\sin3x}6+C=\frac{\sin x}2-\frac{\sin3x}6+C &&\text{($\sin(-x)=-\sin x$)}\\
+\int_0^{\pi/2}\sin x\sin2x\,dx&=\left(\frac12\cdot1-\frac16\cdot(-1)\right)-0 &&\text{($\sin\tfrac{3\pi}2=-1$)}\\
+&=\frac12+\frac16=\frac23
+\end{align*}
+Both frequencies $a-b$ and $a+b$ are odd, which is why neither sine returns to $0$ at $\frac\pi2$.
+%@ ans-halfper | ANT(sin(x)/2-sin(3*x)/6, sin(x)*sin(2*x), [Q(1,3),Q(7,5)]) == 0 and sin(3*pi/2) == -1 and Q(1,2)+Q(1,6) == Q(2,3) | to $0$ at $\frac\pi2$.
 \end{description}
 
 \end{document}
