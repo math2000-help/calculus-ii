@@ -4339,6 +4339,7 @@
 <p>combine parts with substitution, check every answer by differentiating, and avoid the common errors.</p>
 </li>
 </ul>
+<p><strong>How to read the worked solutions.</strong> Every solution begins with a line headed <em>Why this method</em>, which says what in the integrand points to the choice made. Each integration by parts is then written out in the same order: the reason for the choice of <span class="arithmatex">\(u\)</span> and <span class="arithmatex">\(dv\)</span>, the four entries <span class="arithmatex">\(u\)</span>, <span class="arithmatex">\(du\)</span>, <span class="arithmatex">\(dv\)</span>, <span class="arithmatex">\(v\)</span> in a small table, the formula <span class="arithmatex">\(\int u\,dv=uv-\int v\,du\)</span> with these entries put in, and the algebra, one step per line. In a displayed calculation the reason for a line stands in the right-hand column, in parentheses. A substitution inside a solution shows the new variable, its differential, the integral in the new variable and the return to <span class="arithmatex">\(x\)</span>; for a definite integral it also shows the new limits. In a definite integral the hypotheses of the formula are checked and the <em>boundary term</em> <span class="arithmatex">\(\big[uv\big]_a^b\)</span> is evaluated on its own. Each solution ends with a <em>conclusion</em>, which gives the answer and the interval on which it holds, and a <em>check</em>: differentiating the answer, computing it a second way, or comparing it with a bound or a number obtained independently. Decimal values are rounded to the nearest unit in the last digit shown.</p>
 <h2 id="the-formula-and-why-it-works">The formula and why it works<a class="headerlink" href="#the-formula-and-why-it-works" title="Permanent link">&para;</a></h2>
 <p>The Product Rule says <span class="arithmatex">\((uv)'=u'v+uv'\)</span>. Integrating both sides and rearranging gives a rule for integrating a product <span class="arithmatex">\(uv'\)</span>, provided we can integrate <span class="arithmatex">\(vu'\)</span>. The theorem states this carefully, with the hypotheses needed for the definite form.</p>
 <div class="admonition theorem">
@@ -4351,36 +4352,65 @@
 <p><strong>(2)</strong> <em>Definite form.</em> If <span class="arithmatex">\(u'\)</span> and <span class="arithmatex">\(v'\)</span> are continuous on <span class="arithmatex">\([a,b]\subseteq I\)</span>, then</p>
 <div class="arithmatex">\[\int_a^bu\,v'\,dx=\Big[uv\Big]_a^b-\int_a^bv\,u'\,dx,\qquad\text{where }\Big[uv\Big]_a^b=u(b)v(b)-u(a)v(a).\]</div>
 </div>
-<p><em>Proof.</em> (1) Let <span class="arithmatex">\(H\)</span> be an antiderivative of <span class="arithmatex">\(vu'\)</span> on <span class="arithmatex">\(I\)</span>, so <span class="arithmatex">\(H'=vu'\)</span>. By the Product Rule <span class="arithmatex">\((uv)'=u'v+uv'\)</span>, so</p>
-<div class="arithmatex">\[\frac{d}{dx}\big(uv-H\big)=u'v+uv'-vu'=uv' .\]</div>
-<p>Hence <span class="arithmatex">\(uv-H\)</span> is an antiderivative of <span class="arithmatex">\(uv'\)</span> on <span class="arithmatex">\(I\)</span>. Any other antiderivative differs from it by a constant, so <span class="arithmatex">\(\int uv'\,dx=uv-\int vu'\,dx\)</span>, where the second integral stands for <span class="arithmatex">\(H+C\)</span>.</p>
-<p>(2) The functions <span class="arithmatex">\(u\)</span>, <span class="arithmatex">\(v\)</span>, <span class="arithmatex">\(u'\)</span> and <span class="arithmatex">\(v'\)</span> are continuous on <span class="arithmatex">\([a,b]\)</span>, so <span class="arithmatex">\((uv)'=u'v+uv'\)</span> is continuous there. The Fundamental Theorem of Calculus (the part that evaluates an integral with an antiderivative) gives</p>
-<div class="arithmatex">\[\int_a^b\big(u'v+uv'\big)\,dx=u(b)v(b)-u(a)v(a).\]</div>
-<p>Both <span class="arithmatex">\(u'v\)</span> and <span class="arithmatex">\(uv'\)</span> are continuous, so both integrals exist and the integral of the sum is the sum of the integrals. Subtracting <span class="arithmatex">\(\int_a^bvu'\,dx\)</span> from both sides gives the formula. ◻ ∎</p>
+<p><em>Proof.</em> <em>Hypotheses.</em> (H1) <span class="arithmatex">\(u\)</span> and <span class="arithmatex">\(v\)</span> are differentiable on the interval <span class="arithmatex">\(I\)</span>. For part (1) also (H2): <span class="arithmatex">\(vu'\)</span> has an antiderivative on <span class="arithmatex">\(I\)</span>. For part (2) also (H3): <span class="arithmatex">\(u'\)</span> and <span class="arithmatex">\(v'\)</span> are continuous on <span class="arithmatex">\([a,b]\subseteq I\)</span>.</p>
+<p><em>Part (1), Step 1: name the antiderivative that is given.</em> By (H2) there is a function <span class="arithmatex">\(H\)</span> on <span class="arithmatex">\(I\)</span> with <span class="arithmatex">\(H'=vu'\)</span>.</p>
+<p><em>Part (1), Step 2: differentiate <span class="arithmatex">\(uv-H\)</span>.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\frac{d}{dx}\big(uv-H\big)&amp;=(uv)'-H' &amp;&amp;\text{(derivative of a difference)}\\
+&amp;=u'v+uv'-H' &amp;&amp;\text{(Product Rule, by (H1))}\\
+&amp;=u'v+uv'-vu' &amp;&amp;\text{(Step 1: $H'=vu'$)}\\
+&amp;=uv' &amp;&amp;\text{($u'v$ and $vu'$ are the same product)}
+\end{aligned}\]</div>
+<p>So <span class="arithmatex">\(uv-H\)</span> is an antiderivative of <span class="arithmatex">\(uv'\)</span> on <span class="arithmatex">\(I\)</span>. In particular <span class="arithmatex">\(uv'\)</span> has one.</p>
+<p><em>Part (1), Step 3: all antiderivatives.</em> On the interval <span class="arithmatex">\(I\)</span> any other antiderivative of <span class="arithmatex">\(uv'\)</span> differs from <span class="arithmatex">\(uv-H\)</span> by a constant. Hence <span class="arithmatex">\(\int uv'\,dx=uv-H+C=uv-\int vu'\,dx\)</span>, where the last symbol stands for <span class="arithmatex">\(H\)</span> plus an arbitrary constant.</p>
+<p><em>Part (1), Step 4: the short notation.</em> With <span class="arithmatex">\(du=u'(x)\,dx\)</span> and <span class="arithmatex">\(dv=v'(x)\,dx\)</span>, the left side is <span class="arithmatex">\(\int u\,dv\)</span> and the integral on the right is <span class="arithmatex">\(\int v\,du\)</span>.</p>
+<p><em>Part (2), Step 1: the integrals exist.</em> By (H1) <span class="arithmatex">\(u\)</span> and <span class="arithmatex">\(v\)</span> are continuous, and by (H3) so are <span class="arithmatex">\(u'\)</span> and <span class="arithmatex">\(v'\)</span>. Therefore <span class="arithmatex">\(u'v\)</span>, <span class="arithmatex">\(uv'\)</span> and <span class="arithmatex">\((uv)'=u'v+uv'\)</span> are continuous on <span class="arithmatex">\([a,b]\)</span>.</p>
+<p><em>Part (2), Step 2: integrate the Product Rule.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\int_a^b(uv)'\,dx&amp;=u(b)v(b)-u(a)v(a) &amp;&amp;\text{(Fundamental Theorem of Calculus)}\\
+\int_a^b(uv)'\,dx&amp;=\int_a^bu'v\,dx+\int_a^buv'\,dx &amp;&amp;\text{(Product Rule; integral of a sum)}
+\end{aligned}\]</div>
+<p><em>Part (2), Step 3: solve for <span class="arithmatex">\(\int_a^buv'\,dx\)</span>.</em> Set the two right sides equal and subtract <span class="arithmatex">\(\int_a^bvu'\,dx\)</span> from both sides:</p>
+<div class="arithmatex">\[\int_a^buv'\,dx=u(b)v(b)-u(a)v(a)-\int_a^bvu'\,dx .\]</div>
+<p>This is the formula of part (2). ◻ ∎</p>
 <p>Why the name? We split the integrand <span class="arithmatex">\(uv'\)</span> into two <em>parts</em>: <span class="arithmatex">\(u\)</span>, which we will differentiate, and <span class="arithmatex">\(dv=v'\,dx\)</span>, which we will integrate. The goal is that the <em>new</em> integral <span class="arithmatex">\(\int v\,du\)</span> is simpler than the one we started with, or is one we can already do. Notice that integration by parts does not evaluate the integral; it <em>trades</em> it for another.</p>
 <p><em>A picture.</em> Suppose <span class="arithmatex">\(u(x)\)</span> and <span class="arithmatex">\(v(x)\)</span> are nonnegative and increase with <span class="arithmatex">\(x\)</span> on <span class="arithmatex">\([a,b]\)</span>. Then the point <span class="arithmatex">\((u(x),v(x))\)</span> traces a rising curve in a <span class="arithmatex">\(uv\)</span>-plane. The area under the curve, between the curve and the <span class="arithmatex">\(u\)</span>-axis, is <span class="arithmatex">\(\int v\,du\)</span>; the area to the left of the curve, between the curve and the <span class="arithmatex">\(v\)</span>-axis, is <span class="arithmatex">\(\int u\,dv\)</span>. Together with the small rectangle <span class="arithmatex">\([0,u(a)]\times[0,v(a)]\)</span> these two areas fill the big rectangle <span class="arithmatex">\([0,u(b)]\times[0,v(b)]\)</span>, so</p>
 <div class="arithmatex">\[\int_a^bu\,dv+\int_a^bv\,du=u(b)v(b)-u(a)v(a),\]</div>
-<p>which is the definite formula in the form <span class="arithmatex">\(\int u\,dv=\big[uv\big]-\int v\,du\)</span>. Figure 1 shows <span class="arithmatex">\(u=x\)</span>, <span class="arithmatex">\(v=x^2\)</span> for <span class="arithmatex">\(0\le x\le2\)</span>, that is, the curve <span class="arithmatex">\(v=u^2\)</span> from <span class="arithmatex">\((0,0)\)</span> to <span class="arithmatex">\((2,4)\)</span>: the two areas are <span class="arithmatex">\(\frac83\)</span> and <span class="arithmatex">\(\frac{16}3\)</span> and they add up to <span class="arithmatex">\(2\cdot4=8\)</span>. The picture illustrates the formula; the proof above is what establishes it.</p>
-<p><img alt="Diagram: \(\displaystyle\int_0^2v\,du=\frac83\); $\displaystyle\int_0^4u\,dv=\frac{16; \(u=2\); \(v=4\)" class="calc-figure" src="../figures/notes-fig1.svg" width="375" /></p>
+<p>which is the definite formula in the form <span class="arithmatex">\(\int u\,dv=\big[uv\big]-\int v\,du\)</span>. Figure 1 shows <span class="arithmatex">\(u=x\)</span>, <span class="arithmatex">\(v=x^2\)</span> for <span class="arithmatex">\(0\le x\le2\)</span>, that is, the curve <span class="arithmatex">\(v=u^2\)</span> from <span class="arithmatex">\((0,0)\)</span> to <span class="arithmatex">\((2,4)\)</span>. Here the small rectangle has area <span class="arithmatex">\(0\)</span>, and the two areas are</p>
+<div class="arithmatex">\[\begin{aligned}
+\int_0^2v\,du&amp;=\int_0^2u^2\,du=\left[\frac{u^3}3\right]_0^2=\frac83 &amp;&amp;\text{(area under the curve)}\\
+\int_0^4u\,dv&amp;=\int_0^4v^{1/2}\,dv=\left[\frac23v^{3/2}\right]_0^4=\frac{16}3 &amp;&amp;\text{(on the curve $u=\surd v$)}
+\end{aligned}\]</div>
+<p>They add up to <span class="arithmatex">\(\frac83+\frac{16}3=8=2\cdot4\)</span>. The picture illustrates the formula; the proof above is what establishes it.</p>
+<p><img alt="Diagram: area \(8/3\); area \(16/3\); \(v=u^2\); \(2\); \(4\)" class="calc-figure" src="../figures/notes-fig1.svg" width="367" /></p>
 <p>Figure 1. The curve <span class="arithmatex">\(v=u^2\)</span> for <span class="arithmatex">\(0\le u\le2\)</span>. Blue: the area under the curve, <span class="arithmatex">\(\int v\,du\)</span>. Orange: the area to the left of the curve, <span class="arithmatex">\(\int u\,dv\)</span>. Together they fill the rectangle of area <span class="arithmatex">\(2\cdot4=8\)</span>.</p>
+<p><em>The boundary term.</em> If the curve does not start at the origin, the two areas fill only what is left of the big rectangle after the small one is removed. That difference of rectangles is exactly <span class="arithmatex">\(\big[uv\big]_a^b\)</span>. On the same curve from <span class="arithmatex">\((1,1)\)</span> to <span class="arithmatex">\((2,4)\)</span>,</p>
+<div class="arithmatex">\[\begin{aligned}
+\Big[uv\Big]&amp;=2\cdot4-1\cdot1=7 &amp;&amp;\text{(big rectangle minus small one)}\\
+\int_1^2v\,du&amp;=\left[\frac{u^3}3\right]_1^2=\frac{8-1}3=\frac73 &amp;&amp;\text{(area under the curve)}\\
+\int_1^4u\,dv&amp;=\left[\frac23v^{3/2}\right]_1^4=\frac{16-2}3=\frac{14}3 &amp;&amp;\text{(area to the left)}
+\end{aligned}\]</div>
+<p>and <span class="arithmatex">\(\frac73+\frac{14}3=7\)</span>.</p>
+<p><img alt="Diagram: removed: \(1\); area \(7/3\); area \(14/3\); \(1\); \(2\); \(4\)" class="calc-figure" src="../figures/notes-fig2.svg" width="338" /></p>
+<p>The boundary term as a difference of rectangles: <span class="arithmatex">\(\big[uv\big]=2\cdot4-1\cdot1=7\)</span> is the area of the large rectangle without the gray corner, and the blue and orange regions fill it.</p>
 <div class="admonition procedure">
 <p class="admonition-title">Procedure 8.2.2: Integration by parts</p>
 <p><span id="proc-parts"></span></p>
 <ol>
 <li>
-<p><em>Split</em> the integrand into <span class="arithmatex">\(u\)</span> (to be differentiated) and <span class="arithmatex">\(dv\)</span> (everything else, including <span class="arithmatex">\(dx\)</span>, to be integrated). Section “Choosing <span class="arithmatex">\(u\)</span> and <span class="arithmatex">\(dv\)</span>” below gives a heuristic.</p>
+<p><em>Split</em> the integrand into <span class="arithmatex">\(u\)</span> (to be differentiated) and <span class="arithmatex">\(dv\)</span> (everything else, including <span class="arithmatex">\(dx\)</span>, to be integrated). The subsection “Choosing <span class="arithmatex">\(u\)</span> and <span class="arithmatex">\(dv\)</span>” below gives a heuristic.</p>
 </li>
 <li>
-<p><em>Table.</em> Write <span class="arithmatex">\(u=\dots\)</span>, <span class="arithmatex">\(dv=\dots\,dx\)</span>, then <span class="arithmatex">\(du=u'\,dx\)</span> and <span class="arithmatex">\(v=\)</span> <em>one</em> antiderivative of <span class="arithmatex">\(dv\)</span> (no constant is needed; see Example <a href="#ex-m1">8.2.3</a>).</p>
+<p><em>Table.</em> Write <span class="arithmatex">\(u=\dots\)</span>, <span class="arithmatex">\(dv=\dots\,dx\)</span>, then <span class="arithmatex">\(du=u'\,dx\)</span> and <span class="arithmatex">\(v=\)</span> <em>one</em> antiderivative of <span class="arithmatex">\(dv\)</span> (no constant is needed; the first example below shows why).</p>
 </li>
 <li>
 <p><em>Apply</em> <span class="arithmatex">\(\int u\,dv=uv-\int v\,du\)</span>. Watch the minus sign, and remember that <span class="arithmatex">\(uv\)</span> is the <em>product</em> of <span class="arithmatex">\(u\)</span> with <span class="arithmatex">\(v\)</span>, not with <span class="arithmatex">\(dv\)</span>.</p>
 </li>
 <li>
-<p><em>Finish</em> the new integral (by another round of parts, a substitution, or a table formula), then add <span class="arithmatex">\(C\)</span>.</p>
+<p><em>Finish</em> the new integral (by another round of parts, a substitution, or a table formula), then add <span class="arithmatex">\(C\)</span> and name the interval.</p>
 </li>
 <li>
-<p><em>Definite integrals:</em> evaluate <span class="arithmatex">\(\big[uv\big]_a^b\)</span> and the new integral between the same limits, both in the variable <span class="arithmatex">\(x\)</span>. Do not change limits unless you also substitute.</p>
+<p><em>Definite integrals:</em> check that <span class="arithmatex">\(u'\)</span> and <span class="arithmatex">\(v'\)</span> are continuous on <span class="arithmatex">\([a,b]\)</span>; evaluate <span class="arithmatex">\(\big[uv\big]_a^b\)</span> and the new integral between the same limits, both in the variable <span class="arithmatex">\(x\)</span>. Do not change limits unless you also substitute.</p>
 </li>
 <li>
 <p><em>Check</em> by differentiating the answer.</p>
@@ -4391,17 +4421,33 @@
 <p class="admonition-title">Example 8.2.3: A first integral by parts</p>
 <p><span id="ex-m1"></span></p>
 <p>Find <span class="arithmatex">\(\int x\cos2x\,dx\)</span>.</p>
-<p><strong>Solution.</strong> The integrand is a product. The factor <span class="arithmatex">\(x\)</span> becomes simpler when differentiated (its derivative is <span class="arithmatex">\(1\)</span>), and <span class="arithmatex">\(\cos2x\)</span> is easy to integrate, so we take <span class="arithmatex">\(u=x\)</span> and <span class="arithmatex">\(dv=\cos2x\,dx\)</span>. Then <span class="arithmatex">\(du=dx\)</span>, and <span class="arithmatex">\(v=\int\cos2x\,dx=\frac12\sin2x\)</span> (formula (3) of Section 8.1 with <span class="arithmatex">\(a=2\)</span>).</p>
+<p><strong>Solution.</strong> <em>Why this method.</em> The integrand is a product of two unrelated functions, so no substitution removes one of them. The factor <span class="arithmatex">\(x\)</span> becomes simpler when differentiated (its derivative is <span class="arithmatex">\(1\)</span>), and <span class="arithmatex">\(\cos2x\)</span> is easy to integrate. So <span class="arithmatex">\(x\)</span> is the part to differentiate.</p>
+<p><em>Step 1: the table.</em> Take <span class="arithmatex">\(u=x\)</span> and <span class="arithmatex">\(dv=\cos2x\,dx\)</span>. Formula (3) of Section 8.1 with <span class="arithmatex">\(a=2\)</span> gives <span class="arithmatex">\(v=\frac12\sin2x\)</span>.</p>
 <div class="arithmatex">\[\begin{array}{ll}u=x&amp;dv=\cos2x\,dx\\[2pt]du=dx&amp;v=\tfrac12\sin2x\end{array}\]</div>
-<p>Parts gives</p>
-<div class="arithmatex">\[\int x\cos2x\,dx=x\cdot\tfrac12\sin2x-\int\tfrac12\sin2x\,dx=\tfrac12x\sin2x-\tfrac12\left(-\tfrac12\cos2x\right)+C=\tfrac12x\sin2x+\tfrac14\cos2x+C .\]</div>
-<p>Here <span class="arithmatex">\(\int\sin2x\,dx=-\frac12\cos2x\)</span> (formula (4) with <span class="arithmatex">\(a=2\)</span>), and the two minus signs combine to a plus.</p>
-<p><em>Check by differentiating.</em> By the Product Rule and the Chain Rule,</p>
-<div class="arithmatex">\[\frac{d}{dx}\left[\tfrac12x\sin2x+\tfrac14\cos2x\right]=\tfrac12\sin2x+\tfrac12x\cdot2\cos2x-\tfrac14\cdot2\sin2x=x\cos2x,\]</div>
-<p>because the two terms in <span class="arithmatex">\(\sin2x\)</span> cancel.</p>
+<p><em>Step 2: substitute into the formula and finish.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\int x\cos2x\,dx&amp;=x\cdot\tfrac12\sin2x-\int\tfrac12\sin2x\,dx &amp;&amp;\text{($\int u\,dv=uv-\int v\,du$)}\\
+&amp;=\tfrac12x\sin2x-\tfrac12\int\sin2x\,dx &amp;&amp;\text{(constant factor out)}\\
+&amp;=\tfrac12x\sin2x-\tfrac12\left(-\tfrac12\cos2x\right)+C &amp;&amp;\text{(formula (4) with $a=2$)}\\
+&amp;=\tfrac12x\sin2x+\tfrac14\cos2x+C &amp;&amp;\text{(two minus signs; $\tfrac12\cdot\tfrac12=\tfrac14$)}
+\end{aligned}\]</div>
+<p><em>Conclusion.</em> For all real <span class="arithmatex">\(x\)</span>, <span class="arithmatex">\(\int x\cos2x\,dx=\frac12x\sin2x+\frac14\cos2x+C\)</span>.</p>
+<p><em>Check by differentiating.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\frac{d}{dx}\left[\tfrac12x\sin2x\right]&amp;=\tfrac12\sin2x+\tfrac12x\cdot2\cos2x &amp;&amp;\text{(Product and Chain Rules)}\\
+\frac{d}{dx}\left[\tfrac14\cos2x\right]&amp;=\tfrac14\cdot(-2\sin2x)=-\tfrac12\sin2x &amp;&amp;\text{(Chain Rule)}
+\end{aligned}\]</div>
+<p>Adding, the two terms in <span class="arithmatex">\(\sin2x\)</span> cancel and <span class="arithmatex">\(\frac12\cdot2\,x\cos2x=x\cos2x\)</span> remains.</p>
 <p><em>Why no constant is needed in <span class="arithmatex">\(v\)</span>.</em> Suppose we had taken the antiderivative <span class="arithmatex">\(v=\frac12\sin2x+5\)</span> instead. Then</p>
-<div class="arithmatex">\[x\left(\tfrac12\sin2x+5\right)-\int\left(\tfrac12\sin2x+5\right)dx=\tfrac12x\sin2x+5x+\tfrac14\cos2x-5x+C=\tfrac12x\sin2x+\tfrac14\cos2x+C,\]</div>
-<p>the same answer: the extra <span class="arithmatex">\(5\)</span> contributes <span class="arithmatex">\(5x\)</span> in the first term and <span class="arithmatex">\(-5x\)</span> in the second. In general, replacing <span class="arithmatex">\(v\)</span> by <span class="arithmatex">\(v+K\)</span> adds <span class="arithmatex">\(Ku\)</span> to <span class="arithmatex">\(uv\)</span> and <span class="arithmatex">\(K\int u'\,dx=Ku\)</span> is subtracted, so <span class="arithmatex">\(K\)</span> cancels.</p>
+<div class="arithmatex">\[\begin{aligned}
+&amp;x\left(\tfrac12\sin2x+5\right)-\int\left(\tfrac12\sin2x+5\right)dx &amp;&amp;\text{(the formula with the new $v$)}\\
+&amp;\quad=\tfrac12x\sin2x+5x+\tfrac14\cos2x-5x+C &amp;&amp;\text{(expand; integrate term by term)}\\
+&amp;\quad=\tfrac12x\sin2x+\tfrac14\cos2x+C &amp;&amp;\text{($5x-5x=0$)}
+\end{aligned}\]</div>
+<p>the same answer. In general, replacing <span class="arithmatex">\(v\)</span> by <span class="arithmatex">\(v+K\)</span> adds <span class="arithmatex">\(Ku\)</span> to <span class="arithmatex">\(uv\)</span>, and it also adds <span class="arithmatex">\(K\int u'\,dx=Ku+\text{constant}\)</span> to the integral that is subtracted, so <span class="arithmatex">\(K\)</span> cancels.</p>
+<p>The graph below is a second, visual check: the antiderivative <span class="arithmatex">\(F\)</span> (with <span class="arithmatex">\(C=0\)</span>) is flat exactly where the integrand is <span class="arithmatex">\(0\)</span>, rises where the integrand is positive and falls where it is negative.</p>
+<p><img alt="Diagram: \(\pi/4\); \(3\pi/4\)" class="calc-figure" src="../figures/notes-fig3.svg" width="415" /></p>
+<p>The integrand (solid) and its antiderivative <span class="arithmatex">\(F(x)=\frac12x\sin2x+\frac14\cos2x\)</span> (dashed). At <span class="arithmatex">\(x=\frac\pi4\)</span> the integrand changes from positive to negative and <span class="arithmatex">\(F\)</span> has a maximum; at <span class="arithmatex">\(x=\frac{3\pi}4\)</span> it changes back and <span class="arithmatex">\(F\)</span> has a minimum.</p>
 </div>
 <div class="admonition question">
 <p class="admonition-title">Knowledge Check 8.2.1: Your first integral by parts</p>
@@ -4416,25 +4462,43 @@
 <p>Subtracting <span class="arithmatex">\(\int\frac{dx}x\)</span> from both sides seems to give <span class="arithmatex">\(0=1\)</span>. Where is the flaw? (Think about what the symbol <span class="arithmatex">\(\int\cdots dx\)</span> stands for.)</p>
 <details class="success">
 <summary>Answer and discussion</summary>
-<p>The symbol <span class="arithmatex">\(\int\frac{dx}x\)</span> stands for a whole family of antiderivatives, not one number, so cancelling it from both sides is only valid up to a constant: the true statement is <span class="arithmatex">\(\int\frac{dx}x=1+\int\frac{dx}x\)</span> <em>as families</em>, which says <span class="arithmatex">\(0=1+C\)</span> for some <span class="arithmatex">\(C\)</span> (namely <span class="arithmatex">\(C=-1\)</span>). No contradiction arises.</p>
+<p>The calculation <span class="arithmatex">\(\int\frac{dx}x=1+\int\frac{dx}x\)</span> is a correct application of Theorem <a href="#thm-parts">8.2.1</a> on an interval that does not contain <span class="arithmatex">\(0\)</span>. The flaw is in the next move. The symbol <span class="arithmatex">\(\int\frac{dx}x\)</span> stands for a whole family of functions, <span class="arithmatex">\(\ln\lvert x\rvert+C\)</span>, and not for one number or one function. The identity says that two <em>families</em> agree: the family <span class="arithmatex">\(\ln\lvert x\rvert+C\)</span> and the family <span class="arithmatex">\(1+\ln\lvert x\rvert+C\)</span> are the same set, since adding <span class="arithmatex">\(1\)</span> only renames the constant. “Subtracting” the two symbols subtracts two members that need not carry the same constant, so the result is <span class="arithmatex">\(0=1+(\text{a constant})\)</span>, which is true for the constant <span class="arithmatex">\(-1\)</span>.</p>
+<p>With limits the paradox disappears. The boundary term is <span class="arithmatex">\(\big[x\cdot\frac1x\big]_a^b=1-1=0\)</span>, so for <span class="arithmatex">\(0&lt;a&lt;b\)</span> the formula reads <span class="arithmatex">\(\int_a^b\frac{dx}x=0+\int_a^b\frac{dx}x\)</span>, which is correct.</p>
 </details>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 8.2.4: A definite integral and the area it measures</p>
 <p><span id="ex-m2"></span></p>
 <p>Evaluate <span class="arithmatex">\(\int_0^1xe^{-2x}\,dx\)</span>. This is the area of the region under <span class="arithmatex">\(y=xe^{-2x}\)</span> for <span class="arithmatex">\(0\le x\le1\)</span> (Figure 2).</p>
-<p><strong>Solution.</strong> Take <span class="arithmatex">\(u=x\)</span> and <span class="arithmatex">\(dv=e^{-2x}\,dx\)</span>. Then <span class="arithmatex">\(du=dx\)</span> and <span class="arithmatex">\(v=-\frac12e^{-2x}\)</span> (formula (9) with <span class="arithmatex">\(a=-2\)</span>). Using the definite form of Theorem <a href="#thm-parts">8.2.1</a>, with both integrals written in <span class="arithmatex">\(x\)</span> and the limits <span class="arithmatex">\(0\)</span> and <span class="arithmatex">\(1\)</span>,</p>
-<div class="arithmatex">\[\int_0^1xe^{-2x}\,dx=\Big[-\tfrac12xe^{-2x}\Big]_0^1-\int_0^1\left(-\tfrac12e^{-2x}\right)dx=-\tfrac12e^{-2}-0+\tfrac12\int_0^1e^{-2x}\,dx .\]</div>
-<p>The boundary term is <span class="arithmatex">\(-\frac12\cdot1\cdot e^{-2}-\left(-\frac12\cdot0\cdot e^0\right)=-\frac12e^{-2}\)</span>. The remaining integral is</p>
-<div class="arithmatex">\[\tfrac12\int_0^1e^{-2x}\,dx=\tfrac12\Big[-\tfrac12e^{-2x}\Big]_0^1=-\tfrac14e^{-2}+\tfrac14 .\]</div>
-<p>Adding the two pieces,</p>
-<div class="arithmatex">\[\int_0^1xe^{-2x}\,dx=-\tfrac12e^{-2}-\tfrac14e^{-2}+\tfrac14=\frac{1-3e^{-2}}4\approx0.1485 .\]</div>
-<p><em>Check.</em> Differentiating <span class="arithmatex">\(F(x)=-\frac12xe^{-2x}-\frac14e^{-2x}=-\frac{(2x+1)e^{-2x}}4\)</span> gives <span class="arithmatex">\(-\frac12e^{-2x}+xe^{-2x}+\frac12e^{-2x}=xe^{-2x}\)</span>, and <span class="arithmatex">\(F(1)-F(0)=-\frac34e^{-2}+\frac14\)</span>, the same value. The number is plausible: on <span class="arithmatex">\([0,1]\)</span> the height never exceeds <span class="arithmatex">\(\frac1{2e}\approx0.184\)</span> (at <span class="arithmatex">\(x=\frac12\)</span>), so the area is less than <span class="arithmatex">\(0.184\cdot1\)</span>, and <span class="arithmatex">\(0.1485\)</span> is below that bound.</p>
-<p><img alt="Diagram: \(x=1\); area $\frac14-\frac34e^{-2; $y=xe^{-2x" class="calc-figure" src="../figures/notes-fig2.svg" width="382" /></p>
-<p>Figure 2. The region under <span class="arithmatex">\(y=xe^{-2x}\)</span> on <span class="arithmatex">\([0,1]\)</span>. Its area is <span class="arithmatex">\(\int_0^1xe^{-2x}\,dx=\frac14-\frac34e^{-2}\)</span>.</p>
+<p><strong>Solution.</strong> <em>Why this method.</em> The integrand is a polynomial times an exponential. Differentiating <span class="arithmatex">\(x\)</span> removes it, while integrating <span class="arithmatex">\(e^{-2x}\)</span> only changes the constant in front.</p>
+<p><em>Step 1: the table.</em> Take <span class="arithmatex">\(u=x\)</span> and <span class="arithmatex">\(dv=e^{-2x}\,dx\)</span>; formula (9) of Section 8.1 with <span class="arithmatex">\(a=-2\)</span> gives <span class="arithmatex">\(v\)</span>.</p>
+<div class="arithmatex">\[\begin{array}{ll}u=x&amp;dv=e^{-2x}\,dx\\[2pt]du=dx&amp;v=-\tfrac12e^{-2x}\end{array}\]</div>
+<p><em>Step 2: hypotheses.</em> The derivatives <span class="arithmatex">\(u'=1\)</span> and <span class="arithmatex">\(v'=e^{-2x}\)</span> are continuous on <span class="arithmatex">\([0,1]\)</span>, so Theorem <a href="#thm-parts">8.2.1</a>(2) applies:</p>
+<div class="arithmatex">\[\int_0^1xe^{-2x}\,dx=\Big[-\tfrac12xe^{-2x}\Big]_0^1-\int_0^1\left(-\tfrac12e^{-2x}\right)dx .\]</div>
+<p><em>Step 3: the boundary term.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\Big[-\tfrac12xe^{-2x}\Big]_0^1&amp;=\left(-\tfrac12\cdot1\cdot e^{-2}\right)-\left(-\tfrac12\cdot0\cdot e^0\right) &amp;&amp;\text{(upper minus lower)}\\
+&amp;=-\tfrac12e^{-2} &amp;&amp;\text{(the lower value is $0$)}
+\end{aligned}\]</div>
+<p><em>Step 4: the remaining integral.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+-\int_0^1\left(-\tfrac12e^{-2x}\right)dx&amp;=\tfrac12\int_0^1e^{-2x}\,dx &amp;&amp;\text{(two minus signs; constant out)}\\
+&amp;=\tfrac12\Big[-\tfrac12e^{-2x}\Big]_0^1 &amp;&amp;\text{(formula (9) again)}\\
+&amp;=\tfrac12\left(-\tfrac12e^{-2}+\tfrac12\right) &amp;&amp;\text{($e^0=1$)}\\
+&amp;=-\tfrac14e^{-2}+\tfrac14 &amp;&amp;\text{(multiply out)}
+\end{aligned}\]</div>
+<p><em>Step 5: add the two pieces.</em></p>
+<div class="arithmatex">\[\int_0^1xe^{-2x}\,dx=-\tfrac12e^{-2}-\tfrac14e^{-2}+\tfrac14=\tfrac14-\tfrac34e^{-2}=\frac{1-3e^{-2}}4\approx0.1485 .\]</div>
+<p><em>Conclusion.</em> The integral, and so the area in Figure 2, equals <span class="arithmatex">\(\frac{1-3e^{-2}}4\approx0.1485\)</span>.</p>
+<p><em>Check.</em> First, differentiate <span class="arithmatex">\(F(x)=-\frac12xe^{-2x}-\frac14e^{-2x}\)</span>:</p>
+<div class="arithmatex">\[F'(x)=-\tfrac12e^{-2x}+xe^{-2x}+\tfrac12e^{-2x}=xe^{-2x},\]</div>
+<p>and <span class="arithmatex">\(F(1)-F(0)=-\frac34e^{-2}-\left(-\frac14\right)\)</span>, the same value.</p>
+<p>Second, a bound: the derivative <span class="arithmatex">\((1-2x)e^{-2x}\)</span> changes sign from <span class="arithmatex">\(+\)</span> to <span class="arithmatex">\(-\)</span> at <span class="arithmatex">\(x=\frac12\)</span>, so on <span class="arithmatex">\([0,1]\)</span> the height is at most <span class="arithmatex">\(\frac12e^{-1}=\frac1{2e}\approx0.184\)</span>. The area is therefore less than <span class="arithmatex">\(0.184\cdot1\)</span>, and <span class="arithmatex">\(0.1485\)</span> is below that bound.</p>
+<p><img alt="Diagram: \(1\); area \(0.1485\); \(y=x\exp(-2x)\)" class="calc-figure" src="../figures/notes-fig4.svg" width="416" /></p>
+<p>Figure 2. The region under <span class="arithmatex">\(y=xe^{-2x}\)</span> on <span class="arithmatex">\([0,1]\)</span>. Its area is <span class="arithmatex">\(\int_0^1xe^{-2x}\,dx=\frac14-\frac34e^{-2}\)</span>. The dashed rectangle of height <span class="arithmatex">\(\frac1{2e}\)</span> contains it.</p>
 </div>
 <h2 id="integrals-of-ln-x-tan-1x-and-sin-1x">Integrals of <span class="arithmatex">\(\ln x\)</span>, <span class="arithmatex">\(\tan^{-1}x\)</span> and <span class="arithmatex">\(\sin^{-1}x\)</span><a class="headerlink" href="#integrals-of-ln-x-tan-1x-and-sin-1x" title="Permanent link">&para;</a></h2>
-<p>A single function has no obvious “product”, but we can always write <span class="arithmatex">\(f(x)=f(x)\cdot1\)</span> and take <span class="arithmatex">\(u=f(x)\)</span>, <span class="arithmatex">\(dv=dx\)</span>. This works when <span class="arithmatex">\(f'\)</span> is simpler than <span class="arithmatex">\(f\)</span>, as it is for the logarithm and the inverse trigonometric functions. (Section 8.1 could not integrate these functions; no substitution helps.)</p>
+<p>A single function has no obvious “product”, but we can always write <span class="arithmatex">\(f(x)=f(x)\cdot1\)</span> and take <span class="arithmatex">\(u=f(x)\)</span>, <span class="arithmatex">\(dv=dx\)</span>. This works when <span class="arithmatex">\(f'\)</span> is simpler than <span class="arithmatex">\(f\)</span>, as it is for the logarithm and the inverse trigonometric functions. (The methods of Section 8.1 do not integrate these functions directly.)</p>
 <div class="admonition theorem">
 <p class="admonition-title">Theorem 8.2.5: Integrals of the logarithm and the inverse tangent and sine</p>
 <p><span id="thm-inv"></span></p>
@@ -4444,31 +4508,80 @@
 &amp;\int\sin^{-1}x\,dx=x\sin^{-1}x+\sqrt{1-x^2}+C\quad(-1&lt;x&lt;1).
 \end{aligned}\]</div>
 </div>
-<p><em>Proof.</em> In each case take <span class="arithmatex">\(dv=dx\)</span>, so <span class="arithmatex">\(v=x\)</span>, and apply Theorem <a href="#thm-parts">8.2.1</a>(1).</p>
-<p><em>Logarithm.</em> Let <span class="arithmatex">\(u=\ln x\)</span>, so <span class="arithmatex">\(du=\frac1x\,dx\)</span> (Calculus I). Then</p>
-<div class="arithmatex">\[\int\ln x\,dx=x\ln x-\int x\cdot\frac1x\,dx=x\ln x-\int1\,dx=x\ln x-x+C .\]</div>
-<p><em>Inverse tangent.</em> Let <span class="arithmatex">\(u=\tan^{-1}x\)</span>, so <span class="arithmatex">\(du=\frac{dx}{1+x^2}\)</span>. Then</p>
+<p><em>Proof.</em> <em>Plan.</em> In each case take <span class="arithmatex">\(dv=dx\)</span>, so <span class="arithmatex">\(v=x\)</span>, and apply Theorem <a href="#thm-parts">8.2.1</a>(1). The condition to check there is that <span class="arithmatex">\(v\,u'=x\,u'\)</span> has an antiderivative; it is a continuous function in all three cases, so it has one.</p>
+<p><em>Case A (logarithm), Step A1: the table</em>, on <span class="arithmatex">\(x&gt;0\)</span>.</p>
+<div class="arithmatex">\[\begin{array}{ll}u=\ln x&amp;dv=dx\\[2pt]du=\frac1x\,dx&amp;v=x\end{array}\]</div>
+<p><em>Step A2: the formula.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\int\ln x\,dx&amp;=x\ln x-\int x\cdot\frac1x\,dx &amp;&amp;\text{($uv-\int v\,du$)}\\
+&amp;=x\ln x-\int1\,dx &amp;&amp;\text{($x\cdot\frac1x=1$ because $x&gt;0$)}\\
+&amp;=x\ln x-x+C &amp;&amp;\text{(power rule)}
+\end{aligned}\]</div>
+<p><em>Case B (inverse tangent), Step B1: the table</em>, for all real <span class="arithmatex">\(x\)</span>. The derivative of <span class="arithmatex">\(\tan^{-1}x\)</span> is a Calculus I fact.</p>
+<div class="arithmatex">\[\begin{array}{ll}u=\tan^{-1}x&amp;dv=dx\\[2pt]du=\frac{dx}{1+x^2}&amp;v=x\end{array}\]</div>
 <div class="arithmatex">\[\int\tan^{-1}x\,dx=x\tan^{-1}x-\int\frac{x}{1+x^2}\,dx .\]</div>
-<p>In the last integral let <span class="arithmatex">\(w=1+x^2\)</span>, so <span class="arithmatex">\(dw=2x\,dx\)</span> and <span class="arithmatex">\(x\,dx=\frac12\,dw\)</span> (Theorem <a href="../../8.1/notes/#thm-subst">8.1.1</a>). Since <span class="arithmatex">\(w&gt;0\)</span>,</p>
-<div class="arithmatex">\[\int\frac{x}{1+x^2}\,dx=\frac12\int\frac{dw}{w}=\frac12\ln w=\frac12\ln\left(1+x^2\right).\]</div>
-<p>Hence <span class="arithmatex">\(\int\tan^{-1}x\,dx=x\tan^{-1}x-\frac12\ln\left(1+x^2\right)+C\)</span>.</p>
-<p><em>Inverse sine.</em> Let <span class="arithmatex">\(u=\sin^{-1}x\)</span> for <span class="arithmatex">\(\lvert x\rvert&lt;1\)</span>, so <span class="arithmatex">\(du=\frac{dx}{\sqrt{1-x^2}}\)</span>. Then</p>
+<p><em>Step B2: an inner substitution.</em> The numerator is half the derivative of the denominator, so put <span class="arithmatex">\(w=1+x^2\)</span>.</p>
+<div class="arithmatex">\[\begin{aligned}
+w&amp;=1+x^2,\qquad dw=2x\,dx,\qquad x\,dx=\tfrac12\,dw &amp;&amp;\text{(Theorem of Section 8.1)}\\
+\int\frac{x}{1+x^2}\,dx&amp;=\frac12\int\frac{dw}{w} &amp;&amp;\text{(replace $x\,dx$ and $1+x^2$)}\\
+&amp;=\frac12\ln w+C_1 &amp;&amp;\text{(formula (10); $w\ge1&gt;0$)}\\
+&amp;=\frac12\ln\left(1+x^2\right)+C_1 &amp;&amp;\text{(return to $x$)}
+\end{aligned}\]</div>
+<p>This is the substitution rule, Theorem <a href="../../8.1/notes/#thm-subst">8.1.1</a>(1).</p>
+<p><em>Step B3: assemble.</em></p>
+<div class="arithmatex">\[\int\tan^{-1}x\,dx=x\tan^{-1}x-\frac12\ln\left(1+x^2\right)+C .\]</div>
+<p><em>Case C (inverse sine), Step C1: the table</em>, on <span class="arithmatex">\(-1&lt;x&lt;1\)</span>, where <span class="arithmatex">\(\sin^{-1}x\)</span> is differentiable.</p>
+<div class="arithmatex">\[\begin{array}{ll}u=\sin^{-1}x&amp;dv=dx\\[2pt]du=\frac{dx}{\sqrt{1-x^2}}&amp;v=x\end{array}\]</div>
 <div class="arithmatex">\[\int\sin^{-1}x\,dx=x\sin^{-1}x-\int\frac{x}{\sqrt{1-x^2}}\,dx .\]</div>
-<p>Let <span class="arithmatex">\(w=1-x^2\)</span>, so <span class="arithmatex">\(dw=-2x\,dx\)</span> and <span class="arithmatex">\(x\,dx=-\frac12\,dw\)</span>. Then</p>
-<div class="arithmatex">\[\int\frac{x}{\sqrt{1-x^2}}\,dx=-\frac12\int w^{-1/2}\,dw=-\frac12\cdot2w^{1/2}=-\sqrt{1-x^2}.\]</div>
-<p>Therefore <span class="arithmatex">\(\int\sin^{-1}x\,dx=x\sin^{-1}x+\sqrt{1-x^2}+C\)</span> (the two minus signs give a plus). ◻ ∎</p>
-<p>The antiderivative <span class="arithmatex">\(x\sin^{-1}x+\sqrt{1-x^2}\)</span> is continuous on <span class="arithmatex">\([-1,1]\)</span>, so the formula can also be used for definite integrals with limits <span class="arithmatex">\(\pm1\)</span>. The same idea (take <span class="arithmatex">\(dv=dx\)</span>) integrates <span class="arithmatex">\(\ln(ax)\)</span>, <span class="arithmatex">\(\tan^{-1}(ax)\)</span>, <span class="arithmatex">\(\sin^{-1}(ax)\)</span> and <span class="arithmatex">\(\cos^{-1}x\)</span>, and Example <a href="#ex-m3">8.2.6</a> shows it combined with a second factor.</p>
+<p><em>Step C2: an inner substitution.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+w&amp;=1-x^2,\qquad dw=-2x\,dx,\qquad x\,dx=-\tfrac12\,dw &amp;&amp;\text{($0&lt;w\le1$)}\\
+\int\frac{x}{\sqrt{1-x^2}}\,dx&amp;=-\frac12\int w^{-1/2}\,dw &amp;&amp;\text{(replace $x\,dx$ and the root)}\\
+&amp;=-\frac12\cdot2w^{1/2}+C_1 &amp;&amp;\text{(power rule, $-\tfrac12+1=\tfrac12$)}\\
+&amp;=-\sqrt{1-x^2}+C_1 &amp;&amp;\text{(return to $x$)}
+\end{aligned}\]</div>
+<p><em>Step C3: assemble.</em> Subtracting <span class="arithmatex">\(-\sqrt{1-x^2}\)</span> gives a plus sign:</p>
+<div class="arithmatex">\[\int\sin^{-1}x\,dx=x\sin^{-1}x+\sqrt{1-x^2}+C .\]</div>
+<p>◻ ∎</p>
+<p><em>The endpoints <span class="arithmatex">\(x=\pm1\)</span>.</em> The function <span class="arithmatex">\(F(x)=x\sin^{-1}x+\sqrt{1-x^2}\)</span> is continuous on all of <span class="arithmatex">\([-1,1]\)</span>, although <span class="arithmatex">\(\sin^{-1}x\)</span> has no derivative at <span class="arithmatex">\(\pm1\)</span>. For <span class="arithmatex">\(-1&lt;c&lt;d&lt;1\)</span> the Fundamental Theorem gives <span class="arithmatex">\(\int_c^d\sin^{-1}x\,dx=F(d)-F(c)\)</span>. As <span class="arithmatex">\(c\to-1\)</span> and <span class="arithmatex">\(d\to1\)</span> both sides change continuously (the integrand is continuous on <span class="arithmatex">\([-1,1]\)</span>, and so is <span class="arithmatex">\(F\)</span>), so the formula also holds with limits <span class="arithmatex">\(\pm1\)</span>. For example,</p>
+<div class="arithmatex">\[\int_0^1\sin^{-1}x\,dx=F(1)-F(0)=\frac\pi2-1\approx0.5708 .\]</div>
+<p>The same idea (take <span class="arithmatex">\(dv=dx\)</span>) integrates <span class="arithmatex">\(\ln(ax)\)</span>, <span class="arithmatex">\(\tan^{-1}(ax)\)</span>, <span class="arithmatex">\(\sin^{-1}(ax)\)</span> and <span class="arithmatex">\(\cos^{-1}x\)</span>, and the next example shows it combined with a second factor.</p>
+<p>There is also a picture behind these formulas, the picture of Figure 1 applied to an inverse function. The curve <span class="arithmatex">\(y=\ln x\)</span> from <span class="arithmatex">\((1,0)\)</span> to <span class="arithmatex">\((e,1)\)</span> splits the rectangle <span class="arithmatex">\([0,e]\times[0,1]\)</span> into the area under the curve, <span class="arithmatex">\(\int_1^e\ln x\,dx\)</span>, and the area to its left, <span class="arithmatex">\(\int_0^1e^y\,dy\)</span>:</p>
+<div class="arithmatex">\[\begin{aligned}
+\int_1^e\ln x\,dx&amp;=\Big[x\ln x-x\Big]_1^e=(e-e)-(0-1)=1 &amp;&amp;\text{(area under)}\\
+\int_0^1e^y\,dy&amp;=e-1 &amp;&amp;\text{(area to the left)}
+\end{aligned}\]</div>
+<p>and <span class="arithmatex">\(1+(e-1)=e\)</span>, the area of the rectangle.</p>
+<p><img alt="Diagram: area \(1\); area \(e-1\); \(y=\ln x\); \(1\)" class="calc-figure" src="../figures/notes-fig5.svg" width="471" /></p>
+<p>The curve <span class="arithmatex">\(y=\ln x\)</span> cuts the rectangle of area <span class="arithmatex">\(e\)</span> into the area under it (blue, equal to <span class="arithmatex">\(1\)</span>) and the area to its left (orange, equal to <span class="arithmatex">\(e-1\)</span>).</p>
 <div class="admonition example">
 <p class="admonition-title">Example 8.2.6: An inverse tangent times a power</p>
 <p><span id="ex-m3"></span></p>
 <p>Find <span class="arithmatex">\(\int x\tan^{-1}x\,dx\)</span>.</p>
-<p><strong>Solution.</strong> The derivative of <span class="arithmatex">\(\tan^{-1}x\)</span> is a rational function, but its antiderivative is more complicated, while <span class="arithmatex">\(x\)</span> is easy to integrate. So take <span class="arithmatex">\(u=\tan^{-1}x\)</span> and <span class="arithmatex">\(dv=x\,dx\)</span>. Then <span class="arithmatex">\(du=\frac{dx}{1+x^2}\)</span> and <span class="arithmatex">\(v=\frac{x^2}2\)</span>. By Theorem <a href="#thm-parts">8.2.1</a>,</p>
-<div class="arithmatex">\[\int x\tan^{-1}x\,dx=\frac{x^2}2\tan^{-1}x-\frac12\int\frac{x^2}{1+x^2}\,dx .\]</div>
-<p>The new integrand has numerator and denominator of the same degree, so we divide (Procedure <a href="../../8.1/notes/#proc-rewrite">8.1.9</a>): <span class="arithmatex">\(x^2=(x^2+1)-1\)</span>, so <span class="arithmatex">\(\frac{x^2}{1+x^2}=1-\frac1{1+x^2}\)</span>. Then</p>
-<div class="arithmatex">\[\frac12\int\frac{x^2}{1+x^2}\,dx=\frac12\int\left(1-\frac1{1+x^2}\right)dx=\frac12\left(x-\tan^{-1}x\right),\]</div>
-<p>using <span class="arithmatex">\(\int\frac{dx}{1+x^2}=\tan^{-1}x\)</span> (formula (11) with <span class="arithmatex">\(a=1\)</span>). Subtracting it from the first term,</p>
-<div class="arithmatex">\[\int x\tan^{-1}x\,dx=\frac{x^2}2\tan^{-1}x-\frac x2+\frac12\tan^{-1}x+C=\frac{x^2+1}2\tan^{-1}x-\frac x2+C .\]</div>
-<p><em>Check.</em> <span class="arithmatex">\(\frac{d}{dx}\left[\frac{x^2+1}2\tan^{-1}x-\frac x2\right]=x\tan^{-1}x+\frac{x^2+1}2\cdot\frac1{1+x^2}-\frac12=x\tan^{-1}x+\frac12-\frac12=x\tan^{-1}x\)</span>.</p>
+<p><strong>Solution.</strong> <em>Why this method.</em> The factor <span class="arithmatex">\(\tan^{-1}x\)</span> has a rational derivative, which is simpler than the function; its antiderivative is more complicated. The factor <span class="arithmatex">\(x\)</span> is easy to integrate. So <span class="arithmatex">\(\tan^{-1}x\)</span> is differentiated.</p>
+<p><em>Step 1: the table.</em></p>
+<div class="arithmatex">\[\begin{array}{ll}u=\tan^{-1}x&amp;dv=x\,dx\\[2pt]du=\frac{dx}{1+x^2}&amp;v=\frac{x^2}2\end{array}\]</div>
+<p><em>Step 2: the formula.</em> By Theorem <a href="#thm-parts">8.2.1</a>,</p>
+<div class="arithmatex">\[\begin{aligned}
+\int x\tan^{-1}x\,dx&amp;=\frac{x^2}2\tan^{-1}x-\int\frac{x^2}2\cdot\frac{1}{1+x^2}\,dx &amp;&amp;\text{($uv-\int v\,du$)}\\
+&amp;=\frac{x^2}2\tan^{-1}x-\frac12\int\frac{x^2}{1+x^2}\,dx &amp;&amp;\text{(constant factor out)}
+\end{aligned}\]</div>
+<p><em>Step 3: divide.</em> Numerator and denominator have the same degree, so we divide first (Procedure <a href="../../8.1/notes/#proc-rewrite">8.1.9</a>).</p>
+<div class="arithmatex">\[\begin{aligned}
+\frac{x^2}{1+x^2}&amp;=\frac{(x^2+1)-1}{x^2+1} &amp;&amp;\text{(add and subtract $1$)}\\
+&amp;=1-\frac1{1+x^2} &amp;&amp;\text{(split the fraction)}\\
+\int\frac{x^2}{1+x^2}\,dx&amp;=x-\tan^{-1}x+C_1 &amp;&amp;\text{(formula (11) with $a=1$)}
+\end{aligned}\]</div>
+<p><em>Step 4: assemble.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\int x\tan^{-1}x\,dx&amp;=\frac{x^2}2\tan^{-1}x-\frac12\left(x-\tan^{-1}x\right)+C &amp;&amp;\text{(insert Step 3)}\\
+&amp;=\frac{x^2}2\tan^{-1}x-\frac x2+\frac12\tan^{-1}x+C &amp;&amp;\text{(multiply out $-\frac12$)}\\
+&amp;=\frac{x^2+1}2\tan^{-1}x-\frac x2+C &amp;&amp;\text{(collect $\tan^{-1}x$)}
+\end{aligned}\]</div>
+<p><em>Conclusion.</em> For all real <span class="arithmatex">\(x\)</span>, <span class="arithmatex">\(\int x\tan^{-1}x\,dx=\frac{x^2+1}2\tan^{-1}x-\frac x2+C\)</span>.</p>
+<p><em>Check.</em> By the Product Rule,</p>
+<div class="arithmatex">\[\frac{d}{dx}\left[\frac{x^2+1}2\tan^{-1}x-\frac x2\right]=x\tan^{-1}x+\frac{x^2+1}2\cdot\frac1{1+x^2}-\frac12=x\tan^{-1}x+\frac12-\frac12,\]</div>
+<p>which is <span class="arithmatex">\(x\tan^{-1}x\)</span>. A number: on <span class="arithmatex">\([0,1]\)</span> the formula gives <span class="arithmatex">\(\frac22\cdot\frac\pi4-\frac12=\frac\pi4-\frac12\approx0.2854\)</span>, a positive value below <span class="arithmatex">\(\int_0^1x\cdot\frac\pi4\,dx=\frac\pi8\approx0.3927\)</span>, as it must be since <span class="arithmatex">\(\tan^{-1}x\le\frac\pi4\)</span> there.</p>
 </div>
 <div class="admonition question">
 <p class="admonition-title">Knowledge Check 8.2.2: An inverse sine</p>
@@ -4483,21 +4596,52 @@
 <p class="admonition-title">Example 8.2.7: Two choices that both work</p>
 <p><span id="ex-m4"></span></p>
 <p>Find <span class="arithmatex">\(\int x\ln x\,dx\)</span> for <span class="arithmatex">\(x&gt;0\)</span> in two ways.</p>
-<p><strong>Solution.</strong> <em>LIATE choice.</em> <span class="arithmatex">\(\ln x\)</span> comes before <span class="arithmatex">\(x\)</span> in the list, so <span class="arithmatex">\(u=\ln x\)</span>, <span class="arithmatex">\(dv=x\,dx\)</span>, <span class="arithmatex">\(du=\frac{dx}x\)</span>, <span class="arithmatex">\(v=\frac{x^2}2\)</span>:</p>
-<div class="arithmatex">\[\int x\ln x\,dx=\frac{x^2}2\ln x-\int\frac{x^2}2\cdot\frac1x\,dx=\frac{x^2}2\ln x-\frac12\int x\,dx=\frac{x^2}2\ln x-\frac{x^2}4+C .\]</div>
-<p><em>The other choice.</em> Take <span class="arithmatex">\(u=x\)</span>, <span class="arithmatex">\(dv=\ln x\,dx\)</span>. Then <span class="arithmatex">\(du=dx\)</span> and <span class="arithmatex">\(v=x\ln x-x\)</span> (Theorem <a href="#thm-inv">8.2.5</a>). Writing <span class="arithmatex">\(I=\int x\ln x\,dx\)</span>,</p>
-<div class="arithmatex">\[I=x\left(x\ln x-x\right)-\int\left(x\ln x-x\right)dx=x^2\ln x-x^2-I+\frac{x^2}2 .\]</div>
-<p>The unknown <span class="arithmatex">\(I\)</span> appears on both sides (compare the cyclic case below). Adding <span class="arithmatex">\(I\)</span> to both sides and dividing by <span class="arithmatex">\(2\)</span>,</p>
-<div class="arithmatex">\[I=\frac{x^2}2\ln x-\frac{x^2}4\quad(+\,C).\]</div>
-<p>Both choices give the same answer, but the second is longer: it needs the integral of <span class="arithmatex">\(\ln x\)</span> first and then an equation to solve. LIATE picked the economical route. A <em>bad</em> choice makes things worse: for <span class="arithmatex">\(\int xe^x\,dx\)</span> the choice <span class="arithmatex">\(u=e^x\)</span>, <span class="arithmatex">\(dv=x\,dx\)</span> leads to <span class="arithmatex">\(\frac{x^2}2e^x-\frac12\int x^2e^x\,dx\)</span>, and the power of <span class="arithmatex">\(x\)</span> has <em>gone up</em>.</p>
+<p><strong>Solution.</strong> <em>Why this method.</em> The integrand is a power times a logarithm. Both factors can be integrated (the logarithm by Theorem <a href="#thm-inv">8.2.5</a>), so both assignments are possible, and we compare them.</p>
+<p><em>Way 1 (the LIATE choice).</em> The logarithm comes before the power in the list.</p>
+<div class="arithmatex">\[\begin{array}{ll}u=\ln x&amp;dv=x\,dx\\[2pt]du=\frac{dx}x&amp;v=\frac{x^2}2\end{array}\]</div>
+<div class="arithmatex">\[\begin{aligned}
+\int x\ln x\,dx&amp;=\frac{x^2}2\ln x-\int\frac{x^2}2\cdot\frac1x\,dx &amp;&amp;\text{($uv-\int v\,du$)}\\
+&amp;=\frac{x^2}2\ln x-\frac12\int x\,dx &amp;&amp;\text{(cancel one $x$; $x&gt;0$)}\\
+&amp;=\frac{x^2}2\ln x-\frac12\cdot\frac{x^2}2+C &amp;&amp;\text{(power rule)}\\
+&amp;=\frac{x^2}2\ln x-\frac{x^2}4+C &amp;&amp;\text{(multiply)}
+\end{aligned}\]</div>
+<p><em>Way 2 (the other choice).</em> Take the logarithm into <span class="arithmatex">\(dv\)</span>; Theorem <a href="#thm-inv">8.2.5</a> supplies <span class="arithmatex">\(v\)</span>.</p>
+<div class="arithmatex">\[\begin{array}{ll}u=x&amp;dv=\ln x\,dx\\[2pt]du=dx&amp;v=x\ln x-x\end{array}\]</div>
+<p>Write <span class="arithmatex">\(I=\int x\ln x\,dx\)</span>.</p>
+<div class="arithmatex">\[\begin{aligned}
+I&amp;=x\left(x\ln x-x\right)-\int\left(x\ln x-x\right)dx &amp;&amp;\text{($uv-\int v\,du$)}\\
+&amp;=x^2\ln x-x^2-\int x\ln x\,dx+\int x\,dx &amp;&amp;\text{(expand; split the integral)}\\
+&amp;=x^2\ln x-x^2-I+\frac{x^2}2+C_1 &amp;&amp;\text{(the unknown $I$ has come back)}\\
+2I&amp;=x^2\ln x-\frac{x^2}2+C_1 &amp;&amp;\text{(add $I$; $-x^2+\frac{x^2}2=-\frac{x^2}2$)}\\
+I&amp;=\frac{x^2}2\ln x-\frac{x^2}4+C &amp;&amp;\text{(divide by $2$; $C=C_1/2$)}
+\end{aligned}\]</div>
+<p><em>Conclusion.</em> On <span class="arithmatex">\(x&gt;0\)</span> both ways give <span class="arithmatex">\(\int x\ln x\,dx=\frac{x^2}2\ln x-\frac{x^2}4+C\)</span>. The second is longer: it needs the integral of <span class="arithmatex">\(\ln x\)</span> first and then an equation to solve. LIATE picked the economical route.</p>
+<p><em>Check.</em> <span class="arithmatex">\(\frac{d}{dx}\left[\frac{x^2}2\ln x-\frac{x^2}4\right]=x\ln x+\frac x2-\frac x2=x\ln x\)</span>. A number: the integral from <span class="arithmatex">\(1\)</span> to <span class="arithmatex">\(e\)</span> is <span class="arithmatex">\(F(e)-F(1)=\frac{e^2}4+\frac14\approx2.0973\)</span>.</p>
+<p><em>A bad choice makes things worse.</em> For <span class="arithmatex">\(\int xe^x\,dx\)</span> the choice <span class="arithmatex">\(u=e^x\)</span>, <span class="arithmatex">\(dv=x\,dx\)</span> (so <span class="arithmatex">\(du=e^x\,dx\)</span>, <span class="arithmatex">\(v=\frac{x^2}2\)</span>) leads to</p>
+<div class="arithmatex">\[\int xe^x\,dx=\frac{x^2}2e^x-\frac12\int x^2e^x\,dx,\]</div>
+<p>a true identity in which the power of <span class="arithmatex">\(x\)</span> has <em>gone up</em>.</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 8.2.8: When LIATE fails</p>
 <p><span id="ex-m5"></span></p>
 <p>Find <span class="arithmatex">\(\int x^3e^{x^2}\,dx\)</span>.</p>
-<p><strong>Solution.</strong> LIATE puts the algebraic factor <span class="arithmatex">\(x^3\)</span> before the exponential, suggesting <span class="arithmatex">\(u=x^3\)</span>, <span class="arithmatex">\(dv=e^{x^2}\,dx\)</span>. But <span class="arithmatex">\(e^{x^2}\)</span> has no antiderivative that we can write with the functions we know (a later chapter on power series shows how to represent it), so <span class="arithmatex">\(v\)</span> cannot be found: the heuristic fails. The fix is to put <em>part of the algebraic factor into <span class="arithmatex">\(dv\)</span></em>: write <span class="arithmatex">\(x^3e^{x^2}\,dx=x^2\cdot\left(xe^{x^2}\,dx\right)\)</span> and take <span class="arithmatex">\(u=x^2\)</span>, <span class="arithmatex">\(dv=xe^{x^2}\,dx\)</span>. By substitution (<span class="arithmatex">\(w=x^2\)</span>, <span class="arithmatex">\(dw=2x\,dx\)</span>, Theorem <a href="../../8.1/notes/#thm-subst">8.1.1</a>), <span class="arithmatex">\(v=\int xe^{x^2}\,dx=\frac12e^{x^2}\)</span>, and <span class="arithmatex">\(du=2x\,dx\)</span>. Then</p>
-<div class="arithmatex">\[\int x^3e^{x^2}\,dx=\frac{x^2}2e^{x^2}-\int\frac12e^{x^2}\cdot2x\,dx=\frac{x^2}2e^{x^2}-\int xe^{x^2}\,dx=\frac{x^2}2e^{x^2}-\frac12e^{x^2}+C=\frac{x^2-1}2\,e^{x^2}+C .\]</div>
-<p><em>A second route.</em> Substitute first: with <span class="arithmatex">\(w=x^2\)</span>, <span class="arithmatex">\(x^3e^{x^2}\,dx=x^2e^{x^2}\cdot x\,dx=\frac12we^w\,dw\)</span>, and <span class="arithmatex">\(\frac12\int we^w\,dw=\frac12\left(we^w-e^w\right)=\frac{x^2-1}2e^{x^2}\)</span> by parts with <span class="arithmatex">\(u=w\)</span>, <span class="arithmatex">\(dv=e^w\,dw\)</span>. The two routes agree. <em>Check:</em> <span class="arithmatex">\(\frac{d}{dx}\left[\frac{x^2-1}2e^{x^2}\right]=xe^{x^2}+\frac{x^2-1}2\cdot2xe^{x^2}=x^3e^{x^2}\)</span>.</p>
+<p><strong>Solution.</strong> <em>Why this method.</em> LIATE puts the algebraic factor <span class="arithmatex">\(x^3\)</span> before the exponential, suggesting <span class="arithmatex">\(u=x^3\)</span>, <span class="arithmatex">\(dv=e^{x^2}\,dx\)</span>. But <span class="arithmatex">\(e^{x^2}\)</span> has no antiderivative that can be written with the functions we know (a later section of this chapter returns to this, and a later chapter on power series shows how to represent it), so <span class="arithmatex">\(v\)</span> cannot be found: the heuristic fails. The repair is to put <em>part of the algebraic factor into <span class="arithmatex">\(dv\)</span></em>, namely one factor <span class="arithmatex">\(x\)</span>, which is what the substitution <span class="arithmatex">\(w=x^2\)</span> needs.</p>
+<p><em>Step 1: split and tabulate.</em> Write <span class="arithmatex">\(x^3e^{x^2}\,dx=x^2\cdot\left(xe^{x^2}\,dx\right)\)</span>.</p>
+<div class="arithmatex">\[\begin{array}{ll}u=x^2&amp;dv=xe^{x^2}\,dx\\[2pt]du=2x\,dx&amp;v=\frac12e^{x^2}\end{array}\]</div>
+<p><em>Step 2: how <span class="arithmatex">\(v\)</span> was found</em> (substitution inside the table).</p>
+<div class="arithmatex">\[\begin{aligned}
+w&amp;=x^2,\qquad dw=2x\,dx,\qquad x\,dx=\tfrac12\,dw &amp;&amp;\text{(substitution)}\\
+v&amp;=\int xe^{x^2}\,dx=\tfrac12\int e^w\,dw=\tfrac12e^w=\tfrac12e^{x^2} &amp;&amp;\text{(return to $x$; no constant)}
+\end{aligned}\]</div>
+<p><em>Step 3: the formula.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\int x^3e^{x^2}\,dx&amp;=\frac{x^2}2e^{x^2}-\int\frac12e^{x^2}\cdot2x\,dx &amp;&amp;\text{($uv-\int v\,du$)}\\
+&amp;=\frac{x^2}2e^{x^2}-\int xe^{x^2}\,dx &amp;&amp;\text{($\tfrac12\cdot2=1$)}\\
+&amp;=\frac{x^2}2e^{x^2}-\frac12e^{x^2}+C &amp;&amp;\text{(Step 2 once more)}\\
+&amp;=\frac{x^2-1}2\,e^{x^2}+C &amp;&amp;\text{(factor $e^{x^2}$)}
+\end{aligned}\]</div>
+<p><em>Conclusion.</em> For all real <span class="arithmatex">\(x\)</span>, <span class="arithmatex">\(\int x^3e^{x^2}\,dx=\frac{x^2-1}2e^{x^2}+C\)</span>.</p>
+<p><em>Check by a second method.</em> Substitute first. With <span class="arithmatex">\(w=x^2\)</span> we have <span class="arithmatex">\(x^3\,dx=x^2\cdot x\,dx=\frac12w\,dw\)</span>, so <span class="arithmatex">\(\int x^3e^{x^2}\,dx=\frac12\int we^w\,dw\)</span>. Parts with <span class="arithmatex">\(u=w\)</span>, <span class="arithmatex">\(dv=e^w\,dw\)</span>, <span class="arithmatex">\(du=dw\)</span>, <span class="arithmatex">\(v=e^w\)</span> gives <span class="arithmatex">\(\frac12\left(we^w-e^w\right)+C=\frac{x^2-1}2e^{x^2}+C\)</span>. The two routes agree.</p>
 </div>
 <div class="admonition think">
 <p class="admonition-title">Pause and think 8.2.2: Why logarithms first?</p>
@@ -4505,7 +4649,12 @@
 <p><span class="arithmatex">\(\int\ln x\,dx\)</span> is itself a perfectly good integral, yet LIATE puts <span class="arithmatex">\(\ln x\)</span> at the very front of the list, to be differentiated, and not integrated. Explain the ranking: what happens to <span class="arithmatex">\(\ln x\)</span> under differentiation, and what would happen to it as a choice for <span class="arithmatex">\(dv\)</span> in <span class="arithmatex">\(\int x^3\ln x\,dx\)</span>?</p>
 <details class="success">
 <summary>Answer and discussion</summary>
-<p>A logarithm is hard to integrate (it needs parts itself) but easy to differentiate, and its derivative <span class="arithmatex">\(\frac1x\)</span> is algebraic and simpler. If <span class="arithmatex">\(\ln x\)</span> is put into <span class="arithmatex">\(dv\)</span> you must first integrate it, getting <span class="arithmatex">\(x\ln x-x\)</span>, which is more complicated, so the second integral is no easier.</p>
+<p>Under differentiation a logarithm becomes <span class="arithmatex">\(\frac1x\)</span>, which is algebraic and simpler; this is the best thing that can happen to it. As a part of <span class="arithmatex">\(dv\)</span> it must first be integrated, which already needs parts, and produces <span class="arithmatex">\(x\ln x-x\)</span>, which is more complicated than <span class="arithmatex">\(\ln x\)</span>.</p>
+<p>In <span class="arithmatex">\(\int x^3\ln x\,dx\)</span> the LIATE choice <span class="arithmatex">\(u=\ln x\)</span>, <span class="arithmatex">\(dv=x^3\,dx\)</span>, <span class="arithmatex">\(du=\frac{dx}x\)</span>, <span class="arithmatex">\(v=\frac{x^4}4\)</span> gives</p>
+<div class="arithmatex">\[\int x^3\ln x\,dx=\frac{x^4}4\ln x-\int\frac{x^3}4\,dx=\frac{x^4}4\ln x-\frac{x^4}{16}+C\qquad(x&gt;0).\]</div>
+<p>The other choice <span class="arithmatex">\(u=x^3\)</span>, <span class="arithmatex">\(dv=\ln x\,dx\)</span>, <span class="arithmatex">\(v=x\ln x-x\)</span> gives <span class="arithmatex">\(x^3(x\ln x-x)-\int3x^2(x\ln x-x)\,dx\)</span>, that is</p>
+<div class="arithmatex">\[I=x^4\ln x-x^4-3I+\frac34x^4,\qquad\text{so}\qquad4I=x^4\ln x-\frac14x^4 .\]</div>
+<p>It reaches the same answer, but only after the original integral <span class="arithmatex">\(I\)</span> has come back and an equation has been solved.</p>
 </details>
 </div>
 <h2 id="repeated-parts-and-reduction-formulas">Repeated parts and reduction formulas<a class="headerlink" href="#repeated-parts-and-reduction-formulas" title="Permanent link">&para;</a></h2>
@@ -4514,13 +4663,33 @@
 <p class="admonition-title">Example 8.2.9: Parts twice</p>
 <p><span id="ex-m6"></span></p>
 <p>Find <span class="arithmatex">\(\int x^2\sin3x\,dx\)</span>.</p>
-<p><strong>Solution.</strong> <em>Round 1.</em> Take <span class="arithmatex">\(u=x^2\)</span> (algebraic before trigonometric), <span class="arithmatex">\(dv=\sin3x\,dx\)</span>. Then <span class="arithmatex">\(du=2x\,dx\)</span> and <span class="arithmatex">\(v=-\frac13\cos3x\)</span> (formula (4) with <span class="arithmatex">\(a=3\)</span>):</p>
-<div class="arithmatex">\[\int x^2\sin3x\,dx=-\frac13x^2\cos3x-\int\left(-\frac13\cos3x\right)2x\,dx=-\frac13x^2\cos3x+\frac23\int x\cos3x\,dx .\]</div>
-<p><em>Round 2.</em> The new integral has <span class="arithmatex">\(x\)</span> to the first power. Take <span class="arithmatex">\(u=x\)</span>, <span class="arithmatex">\(dv=\cos3x\,dx\)</span>, so <span class="arithmatex">\(du=dx\)</span>, <span class="arithmatex">\(v=\frac13\sin3x\)</span>:</p>
-<div class="arithmatex">\[\int x\cos3x\,dx=\frac13x\sin3x-\frac13\int\sin3x\,dx=\frac13x\sin3x+\frac19\cos3x+C_1,\]</div>
-<p>because <span class="arithmatex">\(\int\sin3x\,dx=-\frac13\cos3x\)</span>. <em>Assemble.</em> Substituting into Round 1 and multiplying out <span class="arithmatex">\(\frac23\)</span>,</p>
-<div class="arithmatex">\[\int x^2\sin3x\,dx=-\frac13x^2\cos3x+\frac23\left(\frac13x\sin3x+\frac19\cos3x\right)+C=-\frac13x^2\cos3x+\frac29x\sin3x+\frac2{27}\cos3x+C .\]</div>
-<p><em>Check.</em> Differentiate term by term: <span class="arithmatex">\(\frac{d}{dx}\left[-\frac13x^2\cos3x\right]=-\frac23x\cos3x+x^2\sin3x\)</span>, <span class="arithmatex">\(\frac{d}{dx}\left[\frac29x\sin3x\right]=\frac29\sin3x+\frac23x\cos3x\)</span>, <span class="arithmatex">\(\frac{d}{dx}\left[\frac2{27}\cos3x\right]=-\frac29\sin3x\)</span>. The terms in <span class="arithmatex">\(x\cos3x\)</span> cancel, the terms in <span class="arithmatex">\(\sin3x\)</span> cancel, and <span class="arithmatex">\(x^2\sin3x\)</span> remains.</p>
+<p><strong>Solution.</strong> <em>Why this method.</em> A power of <span class="arithmatex">\(x\)</span> times a sine: each differentiation of the power lowers it by one, and the sine can be integrated as often as we like. Two rounds reach a constant.</p>
+<p><em>Round 1: table.</em> Algebraic comes before trigonometric; <span class="arithmatex">\(v\)</span> comes from formula (4) with <span class="arithmatex">\(a=3\)</span>.</p>
+<div class="arithmatex">\[\begin{array}{ll}u=x^2&amp;dv=\sin3x\,dx\\[2pt]du=2x\,dx&amp;v=-\frac13\cos3x\end{array}\]</div>
+<div class="arithmatex">\[\begin{aligned}
+\int x^2\sin3x\,dx&amp;=x^2\left(-\tfrac13\cos3x\right)-\int\left(-\tfrac13\cos3x\right)2x\,dx &amp;&amp;\text{($uv-\int v\,du$)}\\
+&amp;=-\tfrac13x^2\cos3x+\tfrac23\int x\cos3x\,dx &amp;&amp;\text{(constants out, signs)}
+\end{aligned}\]</div>
+<p><em>Round 2: table</em> for <span class="arithmatex">\(\int x\cos3x\,dx\)</span>.</p>
+<div class="arithmatex">\[\begin{array}{ll}u=x&amp;dv=\cos3x\,dx\\[2pt]du=dx&amp;v=\frac13\sin3x\end{array}\]</div>
+<div class="arithmatex">\[\begin{aligned}
+\int x\cos3x\,dx&amp;=\tfrac13x\sin3x-\int\tfrac13\sin3x\,dx &amp;&amp;\text{($uv-\int v\,du$)}\\
+&amp;=\tfrac13x\sin3x-\tfrac13\left(-\tfrac13\cos3x\right)+C_1 &amp;&amp;\text{(formula (4) with $a=3$)}\\
+&amp;=\tfrac13x\sin3x+\tfrac19\cos3x+C_1 &amp;&amp;\text{($\tfrac13\cdot\tfrac13=\tfrac19$)}
+\end{aligned}\]</div>
+<p><em>Assemble.</em> Put Round 2 into Round 1.</p>
+<div class="arithmatex">\[\begin{aligned}
+\int x^2\sin3x\,dx&amp;=-\tfrac13x^2\cos3x+\tfrac23\left(\tfrac13x\sin3x+\tfrac19\cos3x\right)+C &amp;&amp;\text{(substitute)}\\
+&amp;=-\tfrac13x^2\cos3x+\tfrac29x\sin3x+\tfrac2{27}\cos3x+C &amp;&amp;\text{(distribute $\tfrac23$)}
+\end{aligned}\]</div>
+<p><em>Conclusion.</em> For all real <span class="arithmatex">\(x\)</span>, <span class="arithmatex">\(\int x^2\sin3x\,dx=-\frac13x^2\cos3x+\frac29x\sin3x+\frac2{27}\cos3x+C\)</span>.</p>
+<p><em>Check by differentiating term by term.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\frac{d}{dx}\left[-\tfrac13x^2\cos3x\right]&amp;=-\tfrac23x\cos3x+x^2\sin3x &amp;&amp;\text{(Product Rule)}\\
+\frac{d}{dx}\left[\tfrac29x\sin3x\right]&amp;=\tfrac29\sin3x+\tfrac23x\cos3x &amp;&amp;\text{(Product Rule)}\\
+\frac{d}{dx}\left[\tfrac2{27}\cos3x\right]&amp;=-\tfrac29\sin3x &amp;&amp;\text{(Chain Rule)}
+\end{aligned}\]</div>
+<p>Adding, the terms in <span class="arithmatex">\(x\cos3x\)</span> cancel, the terms in <span class="arithmatex">\(\sin3x\)</span> cancel, and <span class="arithmatex">\(x^2\sin3x\)</span> remains.</p>
 </div>
 <p>The pattern <span class="arithmatex">\(\int x^ne^{ax}\,dx\)</span> can be handled once and for all by a <em>reduction formula</em>: an identity that expresses an integral involving <span class="arithmatex">\(n\)</span> in terms of a similar integral with a smaller <span class="arithmatex">\(n\)</span>.</p>
 <div class="admonition theorem">
@@ -4531,70 +4700,177 @@
 <p>Consequently, for every integer <span class="arithmatex">\(n\ge0\)</span>,</p>
 <div class="arithmatex">\[\int x^ne^{ax}\,dx=e^{ax}\sum_{k=0}^{n}(-1)^{n-k}\,\frac{n!}{k!}\,\frac{x^k}{a^{\,n-k+1}}+C .\]</div>
 </div>
-<p><em>Proof.</em> Take <span class="arithmatex">\(u=x^n\)</span> and <span class="arithmatex">\(dv=e^{ax}\,dx\)</span>. Then <span class="arithmatex">\(du=nx^{n-1}\,dx\)</span> and <span class="arithmatex">\(v=\frac1ae^{ax}\)</span>, and Theorem <a href="#thm-parts">8.2.1</a> gives</p>
-<div class="arithmatex">\[\int x^ne^{ax}\,dx=x^n\cdot\frac{e^{ax}}a-\int\frac{e^{ax}}a\cdot nx^{n-1}\,dx=\frac{x^ne^{ax}}a-\frac na\int x^{n-1}e^{ax}\,dx .\]</div>
-<p>For the second formula we use induction on <span class="arithmatex">\(n\)</span>. For <span class="arithmatex">\(n=0\)</span> the sum has the single term <span class="arithmatex">\(k=0\)</span>, equal to <span class="arithmatex">\((-1)^0\frac{0!}{0!}\frac{1}{a}=\frac1a\)</span>, and <span class="arithmatex">\(\int e^{ax}\,dx=\frac{e^{ax}}a+C\)</span>. Suppose the formula holds for <span class="arithmatex">\(n\)</span>. By the reduction formula for <span class="arithmatex">\(n+1\)</span> and the induction hypothesis,</p>
-<div class="arithmatex">\[\int x^{n+1}e^{ax}\,dx=\frac{x^{n+1}e^{ax}}a-\frac{n+1}a\,e^{ax}\sum_{k=0}^{n}(-1)^{n-k}\frac{n!}{k!}\frac{x^k}{a^{\,n-k+1}}
-=e^{ax}\left[\frac{x^{n+1}}a+\sum_{k=0}^{n}(-1)^{n+1-k}\frac{(n+1)!}{k!}\frac{x^k}{a^{\,n+1-k+1}}\right]+C .\]</div>
-<p>(We used <span class="arithmatex">\(-(-1)^{n-k}=(-1)^{n+1-k}\)</span>, <span class="arithmatex">\((n+1)\,n!=(n+1)!\)</span> and <span class="arithmatex">\(\frac1a\cdot\frac1{a^{n-k+1}}=\frac1{a^{n+1-k+1}}\)</span>.) The term <span class="arithmatex">\(\frac{x^{n+1}}a\)</span> is exactly the missing term <span class="arithmatex">\(k=n+1\)</span> of the formula for <span class="arithmatex">\(n+1\)</span>, since <span class="arithmatex">\((-1)^0\frac{(n+1)!}{(n+1)!}\frac{x^{n+1}}{a^1}=\frac{x^{n+1}}a\)</span>. So the formula holds for <span class="arithmatex">\(n+1\)</span>. ◻ ∎</p>
-<p>For <span class="arithmatex">\(a=1\)</span> the closed formula gives <span class="arithmatex">\(\int x^2e^x\,dx=e^x\left(x^2-2x+2\right)+C\)</span> and <span class="arithmatex">\(\int x^3e^x\,dx=e^x\left(x^3-3x^2+6x-6\right)+C\)</span>. Integrals of this kind appear later when the error in a Taylor polynomial is estimated.</p>
+<p><em>Proof.</em> <em>Hypotheses.</em> <span class="arithmatex">\(a\ne0\)</span>, and <span class="arithmatex">\(n\)</span> is an integer. Everything holds on the whole real line.</p>
+<p><em>Part A (the reduction formula), <span class="arithmatex">\(n\ge1\)</span>. Step A1: the table.</em></p>
+<div class="arithmatex">\[\begin{array}{ll}u=x^n&amp;dv=e^{ax}\,dx\\[2pt]du=nx^{n-1}\,dx&amp;v=\frac1ae^{ax}\end{array}\]</div>
+<p>Here <span class="arithmatex">\(a\ne0\)</span> is needed for <span class="arithmatex">\(v\)</span>, and <span class="arithmatex">\(v\,u'=\frac na x^{n-1}e^{ax}\)</span> is continuous, so it has an antiderivative.</p>
+<p><em>Step A2: Theorem <a href="#thm-parts">8.2.1</a>(1).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\int x^ne^{ax}\,dx&amp;=x^n\cdot\frac{e^{ax}}a-\int\frac{e^{ax}}a\cdot nx^{n-1}\,dx &amp;&amp;\text{($uv-\int v\,du$)}\\
+&amp;=\frac{x^ne^{ax}}a-\frac na\int x^{n-1}e^{ax}\,dx &amp;&amp;\text{(constant $\tfrac na$ out)}
+\end{aligned}\]</div>
+<p><em>Part B (the closed formula), by induction on <span class="arithmatex">\(n\)</span>. Base case <span class="arithmatex">\(n=0\)</span>.</em> The sum has the single term <span class="arithmatex">\(k=0\)</span>, which is <span class="arithmatex">\((-1)^0\frac{0!}{0!}\cdot\frac{x^0}{a^1}=\frac1a\)</span>. So the right side is <span class="arithmatex">\(\frac{e^{ax}}a+C\)</span>, which is <span class="arithmatex">\(\int e^{ax}\,dx\)</span>.</p>
+<p><em>Induction hypothesis.</em> Suppose the closed formula holds for some <span class="arithmatex">\(n\ge0\)</span>.</p>
+<p><em>Inductive step, line 1: reduce.</em> Part A with <span class="arithmatex">\(n+1\)</span> in place of <span class="arithmatex">\(n\)</span>, then the hypothesis:</p>
+<div class="arithmatex">\[\begin{aligned}
+\int x^{n+1}e^{ax}\,dx&amp;=\frac{x^{n+1}e^{ax}}a-\frac{n+1}a\int x^{n}e^{ax}\,dx &amp;&amp;\text{(Part A)}\\
+&amp;=\frac{x^{n+1}e^{ax}}a-\frac{n+1}a\,e^{ax}\sum_{k=0}^{n}(-1)^{n-k}\frac{n!}{k!}\frac{x^k}{a^{\,n-k+1}}+C &amp;&amp;\text{(hypothesis)}
+\end{aligned}\]</div>
+<p><em>Inductive step, line 2: move the factor <span class="arithmatex">\(-\frac{n+1}a\)</span> into the sum.</em> Three small identities do it:</p>
+<div class="arithmatex">\[-(-1)^{n-k}=(-1)^{(n+1)-k},\qquad(n+1)\cdot n!=(n+1)!,\qquad\frac1a\cdot\frac1{a^{\,n-k+1}}=\frac1{a^{\,(n+1)-k+1}}.\]</div>
+<p>Therefore</p>
+<div class="arithmatex">\[\int x^{n+1}e^{ax}\,dx=e^{ax}\left[\frac{x^{n+1}}a+\sum_{k=0}^{n}(-1)^{(n+1)-k}\frac{(n+1)!}{k!}\frac{x^k}{a^{\,(n+1)-k+1}}\right]+C .\]</div>
+<p><em>Inductive step, line 3: the missing term.</em> The term <span class="arithmatex">\(k=n+1\)</span> of the formula for <span class="arithmatex">\(n+1\)</span> is <span class="arithmatex">\((-1)^0\frac{(n+1)!}{(n+1)!}\cdot\frac{x^{n+1}}{a^1}=\frac{x^{n+1}}a\)</span>. This is exactly the first term in the bracket. So the bracket is the sum from <span class="arithmatex">\(k=0\)</span> to <span class="arithmatex">\(n+1\)</span>, which is the formula for <span class="arithmatex">\(n+1\)</span>.</p>
+<p><em>Conclusion.</em> By induction the closed formula holds for every <span class="arithmatex">\(n\ge0\)</span>. ◻ ∎</p>
+<p>For <span class="arithmatex">\(a=1\)</span> every power of <span class="arithmatex">\(a\)</span> is <span class="arithmatex">\(1\)</span> and the coefficient of <span class="arithmatex">\(x^k\)</span> is <span class="arithmatex">\((-1)^{n-k}\frac{n!}{k!}\)</span>. This gives</p>
+<div class="arithmatex">\[\begin{aligned}
+\int x^2e^x\,dx&amp;=e^x\left(x^2-2x+2\right)+C &amp;&amp;\text{(coefficients $1,-2,2$)}\\
+\int x^3e^x\,dx&amp;=e^x\left(x^3-3x^2+6x-6\right)+C &amp;&amp;\text{(coefficients $1,-3,6,-6$)}
+\end{aligned}\]</div>
+<p>Integrals of this kind appear later when the error in a Taylor polynomial is estimated.</p>
 <p>Sines and cosines have reduction formulas in the exponent. The proof uses parts once and the Pythagorean identity.</p>
 <div class="admonition theorem">
 <p class="admonition-title">Theorem 8.2.11: Reduction formulas for <span class="arithmatex">\(\sin^nx\)</span> and <span class="arithmatex">\(\cos^nx\)</span></p>
 <p><span id="thm-redtrig"></span></p>
 <p>For every integer <span class="arithmatex">\(n\ge2\)</span>,</p>
-<div class="arithmatex">\[\int\sin^nx\,dx=-\frac{\sin^{n-1}x\cos x}n+\frac{n-1}n\int\sin^{n-2}x\,dx,\qquad\int\cos^nx\,dx=\frac{\cos^{n-1}x\sin x}n+\frac{n-1}n\int\cos^{n-2}x\,dx .\]</div>
+<div class="arithmatex">\[\begin{gathered}
+\int\sin^nx\,dx=-\frac{\sin^{n-1}x\cos x}n+\frac{n-1}n\int\sin^{n-2}x\,dx,\\
+\int\cos^nx\,dx=\frac{\cos^{n-1}x\sin x}n+\frac{n-1}n\int\cos^{n-2}x\,dx .
+\end{gathered}\]</div>
 <p>In particular, <span class="arithmatex">\(\displaystyle\int_0^{\pi/2}\sin^nx\,dx=\frac{n-1}n\int_0^{\pi/2}\sin^{n-2}x\,dx\)</span> and the same holds with <span class="arithmatex">\(\cos\)</span> in place of <span class="arithmatex">\(\sin\)</span>.</p>
 </div>
-<p><em>Proof.</em> <em>Sine.</em> Write <span class="arithmatex">\(\sin^nx=\sin^{n-1}x\cdot\sin x\)</span> and take <span class="arithmatex">\(u=\sin^{n-1}x\)</span>, <span class="arithmatex">\(dv=\sin x\,dx\)</span>. Then <span class="arithmatex">\(du=(n-1)\sin^{n-2}x\cos x\,dx\)</span> and <span class="arithmatex">\(v=-\cos x\)</span>, so</p>
-<div class="arithmatex">\[\int\sin^nx\,dx=-\sin^{n-1}x\cos x+(n-1)\int\sin^{n-2}x\cos^2x\,dx .\]</div>
-<p>Now <span class="arithmatex">\(\cos^2x=1-\sin^2x\)</span>, so <span class="arithmatex">\(\sin^{n-2}x\cos^2x=\sin^{n-2}x-\sin^nx\)</span> and</p>
-<div class="arithmatex">\[\int\sin^nx\,dx=-\sin^{n-1}x\cos x+(n-1)\int\sin^{n-2}x\,dx-(n-1)\int\sin^nx\,dx .\]</div>
-<p>The unknown integral <span class="arithmatex">\(\int\sin^nx\,dx\)</span> appears on both sides. Adding <span class="arithmatex">\((n-1)\int\sin^nx\,dx\)</span> to both sides gives <span class="arithmatex">\(n\int\sin^nx\,dx=-\sin^{n-1}x\cos x+(n-1)\int\sin^{n-2}x\,dx\)</span>, and dividing by <span class="arithmatex">\(n\)</span> gives the formula. (Each integral sign stands for one fixed antiderivative; all constants are collected in the final <span class="arithmatex">\(+C\)</span>.)</p>
-<p><em>Cosine.</em> Take <span class="arithmatex">\(u=\cos^{n-1}x\)</span>, <span class="arithmatex">\(dv=\cos x\,dx\)</span>, so <span class="arithmatex">\(du=-(n-1)\cos^{n-2}x\sin x\,dx\)</span> and <span class="arithmatex">\(v=\sin x\)</span>:</p>
-<div class="arithmatex">\[\int\cos^nx\,dx=\cos^{n-1}x\sin x+(n-1)\int\cos^{n-2}x\sin^2x\,dx=\cos^{n-1}x\sin x+(n-1)\int\cos^{n-2}x\,dx-(n-1)\int\cos^nx\,dx,\]</div>
-<p>using <span class="arithmatex">\(\sin^2x=1-\cos^2x\)</span>. Adding <span class="arithmatex">\((n-1)\int\cos^nx\,dx\)</span> to both sides and dividing by <span class="arithmatex">\(n\)</span> gives the formula.</p>
-<p><em>Definite form.</em> For <span class="arithmatex">\(n\ge2\)</span> the boundary terms vanish on <span class="arithmatex">\(\left[0,\frac\pi2\right]\)</span>. For the sine, <span class="arithmatex">\(-\sin^{n-1}x\cos x\)</span> equals <span class="arithmatex">\(-1\cdot0=0\)</span> at <span class="arithmatex">\(x=\frac\pi2\)</span> (because <span class="arithmatex">\(\sin\frac\pi2=1\)</span> and <span class="arithmatex">\(\cos\frac\pi2=0\)</span>) and <span class="arithmatex">\(-0^{n-1}\cdot1=0\)</span> at <span class="arithmatex">\(x=0\)</span> (because <span class="arithmatex">\(n-1\ge1\)</span>). For the cosine, <span class="arithmatex">\(\cos^{n-1}x\sin x\)</span> equals <span class="arithmatex">\(0^{n-1}\cdot1=0\)</span> at <span class="arithmatex">\(x=\frac\pi2\)</span> and <span class="arithmatex">\(1\cdot0=0\)</span> at <span class="arithmatex">\(x=0\)</span>. With the boundary terms gone, the formulas give the last statement. ◻ ∎</p>
-<p>The formulas hold with <span class="arithmatex">\(\sin^{n-2}x\)</span> and <span class="arithmatex">\(\cos^{n-2}x\)</span> replaced by <span class="arithmatex">\(1\)</span> when <span class="arithmatex">\(n=2\)</span>: <span class="arithmatex">\(\int\sin^2x\,dx=-\frac{\sin x\cos x}2+\frac x2+C\)</span>. A later section of this chapter uses these formulas for products of powers of sine and cosine, and adds the corresponding formulas for the tangent and the secant.</p>
+<p><em>Proof.</em> <em>Hypotheses and notation.</em> <span class="arithmatex">\(n\ge2\)</span> is an integer; <span class="arithmatex">\(\sin^0x\)</span> and <span class="arithmatex">\(\cos^0x\)</span> mean the constant <span class="arithmatex">\(1\)</span>. Every integrand here is continuous on the whole line, so it has antiderivatives.</p>
+<p><em>Part A (sine). Step A1: split and tabulate.</em> Write <span class="arithmatex">\(\sin^nx=\sin^{n-1}x\cdot\sin x\)</span>.</p>
+<div class="arithmatex">\[\begin{array}{ll}u=\sin^{n-1}x&amp;dv=\sin x\,dx\\[2pt]du=(n-1)\sin^{n-2}x\cos x\,dx&amp;v=-\cos x\end{array}\]</div>
+<p><em>Step A2: parts and the identity <span class="arithmatex">\(\cos^2x=1-\sin^2x\)</span>.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\int\sin^nx\,dx&amp;=-\sin^{n-1}x\cos x+(n-1)\int\sin^{n-2}x\cos^2x\,dx &amp;&amp;\text{(two minus signs)}\\
+&amp;=-\sin^{n-1}x\cos x+(n-1)\int\sin^{n-2}x\left(1-\sin^2x\right)dx &amp;&amp;\text{(identity)}\\
+&amp;=-\sin^{n-1}x\cos x+(n-1)\int\sin^{n-2}x\,dx-(n-1)\int\sin^nx\,dx &amp;&amp;\text{(split)}
+\end{aligned}\]</div>
+<p><em>Step A3: solve for the unknown integral.</em> The integral <span class="arithmatex">\(\int\sin^nx\,dx\)</span> now appears on both sides. Add <span class="arithmatex">\((n-1)\int\sin^nx\,dx\)</span> to both sides:</p>
+<div class="arithmatex">\[\big(1+(n-1)\big)\int\sin^nx\,dx=-\sin^{n-1}x\cos x+(n-1)\int\sin^{n-2}x\,dx .\]</div>
+<p>Since <span class="arithmatex">\(1+(n-1)=n\)</span> and <span class="arithmatex">\(n\ne0\)</span>, divide by <span class="arithmatex">\(n\)</span>. This is the formula. (Each integral sign stands for a family of antiderivatives, so the two sides agree up to a constant, which is absorbed in the integral that remains on the right.)</p>
+<p><em>Part B (cosine). Step B1: split and tabulate.</em></p>
+<div class="arithmatex">\[\begin{array}{ll}u=\cos^{n-1}x&amp;dv=\cos x\,dx\\[2pt]du=-(n-1)\cos^{n-2}x\sin x\,dx&amp;v=\sin x\end{array}\]</div>
+<p><em>Step B2: parts and <span class="arithmatex">\(\sin^2x=1-\cos^2x\)</span>.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\int\cos^nx\,dx&amp;=\cos^{n-1}x\sin x+(n-1)\int\cos^{n-2}x\sin^2x\,dx &amp;&amp;\text{(two minus signs)}\\
+&amp;=\cos^{n-1}x\sin x+(n-1)\int\cos^{n-2}x\,dx-(n-1)\int\cos^nx\,dx &amp;&amp;\text{(identity, split)}
+\end{aligned}\]</div>
+<p><em>Step B3: solve.</em> Add <span class="arithmatex">\((n-1)\int\cos^nx\,dx\)</span> to both sides and divide by <span class="arithmatex">\(n\)</span>. This is the second formula.</p>
+<p><em>Part C (definite form). Step C1: hypotheses.</em> On <span class="arithmatex">\(\left[0,\frac\pi2\right]\)</span> the derivatives <span class="arithmatex">\(u'\)</span> and <span class="arithmatex">\(v'\)</span> in both tables are continuous (here <span class="arithmatex">\(n\ge2\)</span> makes <span class="arithmatex">\(n-2\ge0\)</span>), so Theorem <a href="#thm-parts">8.2.1</a>(2) applies and the same algebra gives the formulas with limits.</p>
+<p><em>Step C2: the boundary term for the sine</em>, <span class="arithmatex">\(-\sin^{n-1}x\cos x\)</span>:</p>
+<div class="arithmatex">\[\begin{aligned}
+x=\tfrac\pi2:&amp;\quad-\,1^{n-1}\cdot0=0 &amp;&amp;\text{($\sin\frac\pi2=1$, $\cos\frac\pi2=0$)}\\
+x=0:&amp;\quad-\,0^{n-1}\cdot1=0 &amp;&amp;\text{($\sin0=0$ and $n-1\ge1$)}
+\end{aligned}\]</div>
+<p><em>Step C3: the boundary term for the cosine</em>, <span class="arithmatex">\(\cos^{n-1}x\sin x\)</span>:</p>
+<div class="arithmatex">\[\begin{aligned}
+x=\tfrac\pi2:&amp;\quad0^{n-1}\cdot1=0 &amp;&amp;\text{($\cos\frac\pi2=0$ and $n-1\ge1$)}\\
+x=0:&amp;\quad1^{n-1}\cdot0=0 &amp;&amp;\text{($\sin0=0$)}
+\end{aligned}\]</div>
+<p>Both boundary terms <span class="arithmatex">\(\big[\,\cdot\,\big]_0^{\pi/2}\)</span> are <span class="arithmatex">\(0-0\)</span>, and dividing by <span class="arithmatex">\(n\)</span> as before gives the last statement. ◻ ∎</p>
+<p>For <span class="arithmatex">\(n=2\)</span> the integral on the right is <span class="arithmatex">\(\int1\,dx=x\)</span>:</p>
+<div class="arithmatex">\[\begin{aligned}
+\int\sin^2x\,dx&amp;=-\frac{\sin x\cos x}2+\frac12\int1\,dx=-\frac{\sin x\cos x}2+\frac x2+C &amp;&amp;\text{(all real $x$)}
+\end{aligned}\]</div>
+<p>A later section of this chapter uses these formulas for products of powers of sine and cosine, and adds the corresponding formulas for the tangent and the secant.</p>
+<p>For definite integrals on <span class="arithmatex">\(\left[0,\frac\pi2\right]\)</span> the formula is a pure recursion. Starting from <span class="arithmatex">\(\int_0^{\pi/2}1\,dx=\frac\pi2\)</span> it gives</p>
+<div class="arithmatex">\[\begin{aligned}
+\int_0^{\pi/2}\sin^2x\,dx&amp;=\frac12\cdot\frac\pi2=\frac\pi4\approx0.7854 &amp;&amp;\text{($n=2$)}\\
+\int_0^{\pi/2}\sin^4x\,dx&amp;=\frac34\cdot\frac\pi4=\frac{3\pi}{16}\approx0.5890 &amp;&amp;\text{($n=4$)}\\
+\int_0^{\pi/2}\sin^6x\,dx&amp;=\frac56\cdot\frac{3\pi}{16}=\frac{5\pi}{32}\approx0.4909 &amp;&amp;\text{($n=6$)}
+\end{aligned}\]</div>
+<p><img alt="Diagram: \(1\)" class="calc-figure" src="../figures/notes-fig6.svg" width="505" /></p>
+<p>Higher powers of the sine lie lower on <span class="arithmatex">\(\left(0,\frac\pi2\right)\)</span>, so the areas decrease: about <span class="arithmatex">\(0.7854\)</span> for <span class="arithmatex">\(\sin^2x\)</span> and <span class="arithmatex">\(0.4909\)</span> for <span class="arithmatex">\(\sin^6x\)</span>.</p>
 <div class="admonition question">
 <p class="admonition-title">Knowledge Check 8.2.3: A reduction formula</p>
 <p><span id="kc-kcred"></span></p>
 <p>Use the reduction formula for <span class="arithmatex">\(\cos^nx\)</span> to evaluate <span class="arithmatex">\(\int\cos^3x\,dx\)</span>. Then show that your answer equals <span class="arithmatex">\(\sin x-\frac13\sin^3x\)</span>.</p>
 </div>
 <h2 id="the-cyclic-case-eaxsin-bx-and-eaxcos-bx">The cyclic case: <span class="arithmatex">\(e^{ax}\sin bx\)</span> and <span class="arithmatex">\(e^{ax}\cos bx\)</span><a class="headerlink" href="#the-cyclic-case-eaxsin-bx-and-eaxcos-bx" title="Permanent link">&para;</a></h2>
-<p>Neither factor of <span class="arithmatex">\(e^{ax}\sin bx\)</span> gets simpler under differentiation, and the Pythagorean trick of the last proof has a relative here: after two rounds of parts the <em>original integral</em> comes back, with a coefficient different from <span class="arithmatex">\(1\)</span>, and we solve for it.</p>
+<p>Neither factor of <span class="arithmatex">\(e^{ax}\sin bx\)</span> gets simpler under differentiation, and the algebra of the last proof has a relative here: after two rounds of parts the <em>original integral</em> comes back, with a coefficient different from <span class="arithmatex">\(1\)</span>, and we solve for it.</p>
 <div class="admonition theorem">
 <p class="admonition-title">Theorem 8.2.12: The cyclic integrals</p>
 <p><span id="thm-cyc"></span></p>
 <p>Let <span class="arithmatex">\(a\)</span> and <span class="arithmatex">\(b\)</span> be real numbers, not both <span class="arithmatex">\(0\)</span>. Then</p>
-<div class="arithmatex">\[\int e^{ax}\sin bx\,dx=\frac{e^{ax}\left(a\sin bx-b\cos bx\right)}{a^2+b^2}+C,\qquad\int e^{ax}\cos bx\,dx=\frac{e^{ax}\left(a\cos bx+b\sin bx\right)}{a^2+b^2}+C .\]</div>
+<div class="arithmatex">\[\begin{gathered}
+\int e^{ax}\sin bx\,dx=\frac{e^{ax}\left(a\sin bx-b\cos bx\right)}{a^2+b^2}+C,\\
+\int e^{ax}\cos bx\,dx=\frac{e^{ax}\left(a\cos bx+b\sin bx\right)}{a^2+b^2}+C .
+\end{gathered}\]</div>
 </div>
-<p><em>Proof.</em> If <span class="arithmatex">\(b=0\)</span> then <span class="arithmatex">\(a\ne0\)</span>, <span class="arithmatex">\(\sin bx=0\)</span> and <span class="arithmatex">\(\cos bx=1\)</span>, and the formulas say <span class="arithmatex">\(0+C\)</span> and <span class="arithmatex">\(\frac{e^{ax}}a+C\)</span>, which are correct. Let <span class="arithmatex">\(b\ne0\)</span> and write <span class="arithmatex">\(S=\int e^{ax}\sin bx\,dx\)</span> and <span class="arithmatex">\(K=\int e^{ax}\cos bx\,dx\)</span>. In the first round take <span class="arithmatex">\(u=e^{ax}\)</span>, <span class="arithmatex">\(dv=\sin bx\,dx\)</span>, so <span class="arithmatex">\(du=ae^{ax}\,dx\)</span> and <span class="arithmatex">\(v=-\frac1b\cos bx\)</span>:</p>
-<div class="arithmatex">\[S=-\frac{e^{ax}\cos bx}b+\frac ab\int e^{ax}\cos bx\,dx=-\frac{e^{ax}\cos bx}b+\frac abK .\]</div>
-<p>In the second round, for <span class="arithmatex">\(K\)</span>, again take <span class="arithmatex">\(u=e^{ax}\)</span> (the <em>same type</em> of choice), <span class="arithmatex">\(dv=\cos bx\,dx\)</span>, so <span class="arithmatex">\(v=\frac1b\sin bx\)</span>:</p>
-<div class="arithmatex">\[K=\frac{e^{ax}\sin bx}b-\frac ab\int e^{ax}\sin bx\,dx=\frac{e^{ax}\sin bx}b-\frac abS .\]</div>
-<p>Substituting this expression for <span class="arithmatex">\(K\)</span> into the equation for <span class="arithmatex">\(S\)</span>,</p>
-<div class="arithmatex">\[S=-\frac{e^{ax}\cos bx}b+\frac ab\left(\frac{e^{ax}\sin bx}b-\frac abS\right)=\frac{e^{ax}\left(a\sin bx-b\cos bx\right)}{b^2}-\frac{a^2}{b^2}S .\]</div>
-<p>Moving the last term to the left, <span class="arithmatex">\(\left(1+\frac{a^2}{b^2}\right)S=\frac{a^2+b^2}{b^2}S=\frac{e^{ax}\left(a\sin bx-b\cos bx\right)}{b^2}\)</span>, and dividing by <span class="arithmatex">\(\frac{a^2+b^2}{b^2}\ne0\)</span> gives the first formula (plus a constant). For the second, substitute the first formula into <span class="arithmatex">\(K=\frac{e^{ax}\sin bx}b-\frac abS\)</span>:</p>
-<div class="arithmatex">\[K=\frac{e^{ax}\sin bx}b-\frac{a\,e^{ax}\left(a\sin bx-b\cos bx\right)}{b\left(a^2+b^2\right)}=\frac{e^{ax}\left[\left(a^2+b^2\right)\sin bx-a^2\sin bx+ab\cos bx\right]}{b\left(a^2+b^2\right)}=\frac{e^{ax}\left(a\cos bx+b\sin bx\right)}{a^2+b^2}.\]</div>
+<p><em>Proof.</em> <em>Hypotheses.</em> <span class="arithmatex">\(a,b\)</span> are real with <span class="arithmatex">\(a^2+b^2\ne0\)</span>. All functions here are continuous on the whole line.</p>
+<p><em>Case 1: <span class="arithmatex">\(b=0\)</span>.</em> Then <span class="arithmatex">\(a\ne0\)</span>, <span class="arithmatex">\(\sin bx=0\)</span> and <span class="arithmatex">\(\cos bx=1\)</span>. The first formula reads <span class="arithmatex">\(\frac{e^{ax}(a\cdot0-0\cdot1)}{a^2}+C=C\)</span>, which is <span class="arithmatex">\(\int0\,dx\)</span>. The second reads <span class="arithmatex">\(\frac{e^{ax}\cdot a}{a^2}+C=\frac{e^{ax}}a+C\)</span>, which is <span class="arithmatex">\(\int e^{ax}\,dx\)</span>.</p>
+<p><em>Case 2: <span class="arithmatex">\(b\ne0\)</span>.</em> Let <span class="arithmatex">\(S\)</span> be an antiderivative of <span class="arithmatex">\(e^{ax}\sin bx\)</span> and <span class="arithmatex">\(K\)</span> an antiderivative of <span class="arithmatex">\(e^{ax}\cos bx\)</span>.</p>
+<p><em>Round 1: table for <span class="arithmatex">\(S\)</span>.</em></p>
+<div class="arithmatex">\[\begin{array}{ll}u=e^{ax}&amp;dv=\sin bx\,dx\\[2pt]du=ae^{ax}\,dx&amp;v=-\frac1b\cos bx\end{array}\]</div>
+<div class="arithmatex">\[\begin{aligned}
+S&amp;=-\frac{e^{ax}\cos bx}b-\int\left(-\frac{\cos bx}b\right)ae^{ax}\,dx &amp;&amp;\text{($uv-\int v\,du$)}\\
+&amp;=-\frac{e^{ax}\cos bx}b+\frac ab\,K+C_1 &amp;&amp;\text{(constant $\tfrac ab$ out)}
+\end{aligned}\]</div>
+<p><em>Round 2: table for <span class="arithmatex">\(K\)</span>.</em> Take <span class="arithmatex">\(u\)</span> of the <em>same type</em> as before, the exponential.</p>
+<div class="arithmatex">\[\begin{array}{ll}u=e^{ax}&amp;dv=\cos bx\,dx\\[2pt]du=ae^{ax}\,dx&amp;v=\frac1b\sin bx\end{array}\]</div>
+<div class="arithmatex">\[\begin{aligned}
+K&amp;=\frac{e^{ax}\sin bx}b-\int\frac{\sin bx}b\,ae^{ax}\,dx &amp;&amp;\text{($uv-\int v\,du$)}\\
+&amp;=\frac{e^{ax}\sin bx}b-\frac ab\,S+C_2 &amp;&amp;\text{(constant $\tfrac ab$ out)}
+\end{aligned}\]</div>
+<p><em>Step 3: solve for <span class="arithmatex">\(S\)</span>.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+S&amp;=-\frac{e^{ax}\cos bx}b+\frac ab\left(\frac{e^{ax}\sin bx}b-\frac abS+C_2\right)+C_1 &amp;&amp;\text{(insert $K$)}\\
+&amp;=-\frac{e^{ax}\cos bx}b+\frac{a\,e^{ax}\sin bx}{b^2}-\frac{a^2}{b^2}S+C_3 &amp;&amp;\text{(multiply out)}\\
+\left(1+\frac{a^2}{b^2}\right)S&amp;=\frac{a\,e^{ax}\sin bx-b\,e^{ax}\cos bx}{b^2}+C_3 &amp;&amp;\text{(add $\tfrac{a^2}{b^2}S$; denominator $b^2$)}\\
+\frac{a^2+b^2}{b^2}\,S&amp;=\frac{e^{ax}\left(a\sin bx-b\cos bx\right)}{b^2}+C_3 &amp;&amp;\text{(factor $e^{ax}$)}\\
+S&amp;=\frac{e^{ax}\left(a\sin bx-b\cos bx\right)}{a^2+b^2}+C &amp;&amp;\text{(multiply by $\tfrac{b^2}{a^2+b^2}$)}
+\end{aligned}\]</div>
+<p>Here <span class="arithmatex">\(C_3=C_1+\frac abC_2\)</span> and <span class="arithmatex">\(C=\frac{b^2}{a^2+b^2}C_3\)</span>. The division is allowed because <span class="arithmatex">\(a^2+b^2&gt;0\)</span>. This is the first formula.</p>
+<p><em>Step 4: the second formula.</em> Insert <span class="arithmatex">\(S\)</span> (without its constant) into Round 2.</p>
+<div class="arithmatex">\[\begin{aligned}
+K&amp;=\frac{e^{ax}\sin bx}b-\frac{a\,e^{ax}\left(a\sin bx-b\cos bx\right)}{b\left(a^2+b^2\right)}+C &amp;&amp;\text{(substitute)}\\
+&amp;=\frac{e^{ax}\left[\left(a^2+b^2\right)\sin bx-a^2\sin bx+ab\cos bx\right]}{b\left(a^2+b^2\right)}+C &amp;&amp;\text{(common denominator)}\\
+&amp;=\frac{e^{ax}\left[b^2\sin bx+ab\cos bx\right]}{b\left(a^2+b^2\right)}+C &amp;&amp;\text{($a^2\sin bx$ cancels)}\\
+&amp;=\frac{e^{ax}\left(a\cos bx+b\sin bx\right)}{a^2+b^2}+C &amp;&amp;\text{(cancel $b\ne0$)}
+\end{aligned}\]</div>
 <p>◻ ∎</p>
 <div class="admonition warning">
 <p class="admonition-title">Choose the same type twice</p>
-<p>In the second round of the cyclic case, the choice of <span class="arithmatex">\(u\)</span> must be the <em>same type</em> as in the first round (here, the exponential both times). If in the second round you take <span class="arithmatex">\(u=\cos bx\)</span> and <span class="arithmatex">\(dv=e^{ax}\,dx\)</span> instead, you simply undo the first round and obtain the true but useless statement <span class="arithmatex">\(S=S\)</span>. If the first round used <span class="arithmatex">\(u=\sin bx\)</span>, then both rounds must use trigonometric <span class="arithmatex">\(u\)</span>.</p>
+<p>In the second round of the cyclic case, the choice of <span class="arithmatex">\(u\)</span> must be the <em>same type</em> as in the first round (here, the exponential both times). If in the second round you take <span class="arithmatex">\(u=\cos bx\)</span> and <span class="arithmatex">\(dv=e^{ax}\,dx\)</span> instead (with <span class="arithmatex">\(a\ne0\)</span>), you get <span class="arithmatex">\(K=\frac1ae^{ax}\cos bx+\frac baS\)</span>; putting this into <span class="arithmatex">\(S=-\frac1be^{ax}\cos bx+\frac abK\)</span> gives the true but useless statement <span class="arithmatex">\(S=S\)</span>. If the first round used <span class="arithmatex">\(u=\sin bx\)</span>, then both rounds must use a trigonometric <span class="arithmatex">\(u\)</span>.</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 8.2.13: A cyclic integral</p>
 <p><span id="ex-m7"></span></p>
 <p>Find <span class="arithmatex">\(\int e^{2x}\cos3x\,dx\)</span>.</p>
-<p><strong>Solution.</strong> Let <span class="arithmatex">\(I=\int e^{2x}\cos3x\,dx\)</span> and <span class="arithmatex">\(J=\int e^{2x}\sin3x\,dx\)</span>. <em>Round 1.</em> <span class="arithmatex">\(u=e^{2x}\)</span>, <span class="arithmatex">\(dv=\cos3x\,dx\)</span>, so <span class="arithmatex">\(du=2e^{2x}\,dx\)</span>, <span class="arithmatex">\(v=\frac13\sin3x\)</span>:</p>
-<div class="arithmatex">\[I=\frac13e^{2x}\sin3x-\frac23J .\]</div>
-<p><em>Round 2.</em> For <span class="arithmatex">\(J\)</span>, again <span class="arithmatex">\(u=e^{2x}\)</span>, <span class="arithmatex">\(dv=\sin3x\,dx\)</span>, so <span class="arithmatex">\(du=2e^{2x}\,dx\)</span>, <span class="arithmatex">\(v=-\frac13\cos3x\)</span>:</p>
-<div class="arithmatex">\[J=-\frac13e^{2x}\cos3x+\frac23I .\]</div>
-<p><em>Substitute and solve.</em> Replacing <span class="arithmatex">\(J\)</span> in the first equation,</p>
-<div class="arithmatex">\[I=\frac13e^{2x}\sin3x-\frac23\left(-\frac13e^{2x}\cos3x+\frac23I\right)=\frac13e^{2x}\sin3x+\frac29e^{2x}\cos3x-\frac49I .\]</div>
-<p>Add <span class="arithmatex">\(\frac49I\)</span> to both sides: <span class="arithmatex">\(\frac{13}9I=\frac{e^{2x}}9\left(3\sin3x+2\cos3x\right)\)</span>. Multiply by <span class="arithmatex">\(\frac9{13}\)</span>:</p>
+<p><strong>Solution.</strong> <em>Why this method.</em> An exponential times a cosine: neither factor ever disappears, but both come back after two differentiations. So we plan two rounds and then solve an equation. We take <span class="arithmatex">\(u\)</span> to be the exponential both times. Write <span class="arithmatex">\(I=\int e^{2x}\cos3x\,dx\)</span> and <span class="arithmatex">\(J=\int e^{2x}\sin3x\,dx\)</span>.</p>
+<p><em>Round 1.</em></p>
+<div class="arithmatex">\[\begin{array}{ll}u=e^{2x}&amp;dv=\cos3x\,dx\\[2pt]du=2e^{2x}\,dx&amp;v=\frac13\sin3x\end{array}\]</div>
+<div class="arithmatex">\[\begin{aligned}
+I&amp;=\tfrac13e^{2x}\sin3x-\int\tfrac13\sin3x\cdot2e^{2x}\,dx &amp;&amp;\text{($uv-\int v\,du$)}\\
+&amp;=\tfrac13e^{2x}\sin3x-\tfrac23J &amp;&amp;\text{(constant $\tfrac23$ out)}
+\end{aligned}\]</div>
+<p><em>Round 2</em>, for <span class="arithmatex">\(J\)</span>.</p>
+<div class="arithmatex">\[\begin{array}{ll}u=e^{2x}&amp;dv=\sin3x\,dx\\[2pt]du=2e^{2x}\,dx&amp;v=-\frac13\cos3x\end{array}\]</div>
+<div class="arithmatex">\[\begin{aligned}
+J&amp;=-\tfrac13e^{2x}\cos3x-\int\left(-\tfrac13\cos3x\right)2e^{2x}\,dx &amp;&amp;\text{($uv-\int v\,du$)}\\
+&amp;=-\tfrac13e^{2x}\cos3x+\tfrac23I &amp;&amp;\text{(the original integral returns)}
+\end{aligned}\]</div>
+<p><em>Solve for <span class="arithmatex">\(I\)</span>, line by line.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+I&amp;=\tfrac13e^{2x}\sin3x-\tfrac23\left(-\tfrac13e^{2x}\cos3x+\tfrac23I\right) &amp;&amp;\text{(insert $J$)}\\
+I&amp;=\tfrac13e^{2x}\sin3x+\tfrac29e^{2x}\cos3x-\tfrac49I &amp;&amp;\text{(multiply out)}\\
+I+\tfrac49I&amp;=\tfrac13e^{2x}\sin3x+\tfrac29e^{2x}\cos3x &amp;&amp;\text{(add $\tfrac49I$)}\\
+\tfrac{13}9I&amp;=\tfrac19e^{2x}\left(3\sin3x+2\cos3x\right) &amp;&amp;\text{($1+\tfrac49=\tfrac{13}9$; $\tfrac13=\tfrac39$)}\\
+I&amp;=\tfrac1{13}e^{2x}\left(3\sin3x+2\cos3x\right)+C &amp;&amp;\text{(multiply by $\tfrac9{13}$; add $C$)}
+\end{aligned}\]</div>
+<p><em>Conclusion.</em> For all real <span class="arithmatex">\(x\)</span>,</p>
 <div class="arithmatex">\[\int e^{2x}\cos3x\,dx=\frac{e^{2x}\left(2\cos3x+3\sin3x\right)}{13}+C .\]</div>
-<p>This agrees with Theorem <a href="#thm-cyc">8.2.12</a> for <span class="arithmatex">\(a=2\)</span>, <span class="arithmatex">\(b=3\)</span>, <span class="arithmatex">\(a^2+b^2=13\)</span>. <em>Check.</em> <span class="arithmatex">\(\frac{d}{dx}\frac{e^{2x}(2\cos3x+3\sin3x)}{13}=\frac{e^{2x}\left[2(2\cos3x+3\sin3x)+(-6\sin3x+9\cos3x)\right]}{13}=\frac{13e^{2x}\cos3x}{13}\)</span>.</p>
+<p><em>Check.</em> This agrees with Theorem <a href="#thm-cyc">8.2.12</a> for <span class="arithmatex">\(a=2\)</span>, <span class="arithmatex">\(b=3\)</span>, <span class="arithmatex">\(a^2+b^2=13\)</span>. Directly,</p>
+<div class="arithmatex">\[\begin{aligned}
+\frac{d}{dx}\left[\frac{e^{2x}(2\cos3x+3\sin3x)}{13}\right]&amp;=\frac{e^{2x}\left[2(2\cos3x+3\sin3x)+(-6\sin3x+9\cos3x)\right]}{13}\\
+&amp;=\frac{13e^{2x}\cos3x}{13}=e^{2x}\cos3x .
+\end{aligned}\]</div>
+<p><em>The picture.</em> The integrand oscillates between the <em>envelopes</em> <span class="arithmatex">\(y=\pm e^{2x}\)</span>, and it touches them where <span class="arithmatex">\(\cos3x=\pm1\)</span>, for example at <span class="arithmatex">\(x=0\)</span> and at <span class="arithmatex">\(x=-\frac\pi3\)</span>. The factor <span class="arithmatex">\(\frac1{\sqrt{13}}\)</span> in the antiderivative’s amplitude comes from <span class="arithmatex">\(\sqrt{(2/13)^2+(3/13)^2}\)</span>: the antiderivative stays between <span class="arithmatex">\(\pm\frac{e^{2x}}{\surd13}\)</span>.</p>
+<p><img alt="Diagram: \(y=\exp(2x)\); \(y=-\exp(2x)\); \(y=\exp(2x)\cos3x\)" class="calc-figure" src="../figures/notes-fig7.svg" width="484" /></p>
+<p>The integrand of the example (solid) oscillates inside the envelopes <span class="arithmatex">\(\pm e^{2x}\)</span> (dashed), with growing amplitude.</p>
 </div>
 <h2 id="the-tabular-method-for-a-polynomial-times-an-easy-function">The tabular method for a polynomial times an easy function<a class="headerlink" href="#the-tabular-method-for-a-polynomial-times-an-easy-function" title="Permanent link">&para;</a></h2>
 <p>When the integrand is <span class="arithmatex">\(p(x)\,g(x)\)</span> with <span class="arithmatex">\(p\)</span> a polynomial and <span class="arithmatex">\(g\)</span> a function that can be integrated over and over, repeated parts always follows the same pattern: differentiate <span class="arithmatex">\(p\)</span> until it vanishes, integrate <span class="arithmatex">\(g\)</span> as many times, and add up the products with alternating signs. The <em>tabular method</em> (also called tabular integration) records this pattern in a table. The theorem says exactly what the table computes and why it ends.</p>
@@ -4605,26 +4881,47 @@
 <p>Let <span class="arithmatex">\(p\)</span> be a polynomial of degree <span class="arithmatex">\(n\)</span> and <span class="arithmatex">\(g\)</span>, <span class="arithmatex">\(G_1,G_2,\dots,G_{n+1}\)</span> as above. Then</p>
 <div class="arithmatex">\[\int p(x)\,g(x)\,dx=\sum_{j=0}^{n}(-1)^jp^{(j)}(x)\,G_{j+1}(x)+C=pG_1-p'G_2+p''G_3-\cdots+(-1)^np^{(n)}G_{n+1}+C .\]</div>
 </div>
-<p><em>Proof.</em> Let <span class="arithmatex">\(A_j=p^{(j)}G_j\)</span> for <span class="arithmatex">\(j=0,1,\dots,n+1\)</span>, so that <span class="arithmatex">\(A_0=pg\)</span>. By the Product Rule, since <span class="arithmatex">\(\left(p^{(j)}\right)'=p^{(j+1)}\)</span> and <span class="arithmatex">\(G_{j+1}'=G_j\)</span>,</p>
-<div class="arithmatex">\[\frac{d}{dx}\left(p^{(j)}G_{j+1}\right)=p^{(j+1)}G_{j+1}+p^{(j)}G_j=A_{j+1}+A_j .\]</div>
-<p>Multiply by <span class="arithmatex">\((-1)^j\)</span> and add for <span class="arithmatex">\(j=0,1,\dots,n\)</span>. The sum of the derivatives of the terms telescopes:</p>
-<div class="arithmatex">\[\frac{d}{dx}\sum_{j=0}^n(-1)^jp^{(j)}G_{j+1}=\sum_{j=0}^n(-1)^j\left(A_j+A_{j+1}\right)=\left(A_0+A_1\right)-\left(A_1+A_2\right)+\cdots+(-1)^n\left(A_n+A_{n+1}\right)=A_0+(-1)^nA_{n+1},\]</div>
-<p>because every other <span class="arithmatex">\(A_j\)</span> appears once with each sign. But <span class="arithmatex">\(A_{n+1}=p^{(n+1)}G_{n+1}=0\)</span>, since a polynomial of degree <span class="arithmatex">\(n\)</span> has <span class="arithmatex">\(p^{(n+1)}=0\)</span>. Hence the derivative of the sum is <span class="arithmatex">\(A_0=pg\)</span>, so the sum is an antiderivative of <span class="arithmatex">\(pg\)</span>, and every antiderivative differs from it by a constant. ◻ ∎</p>
-<p><em>Why a polynomial?</em> The telescoping argument works for any smooth <span class="arithmatex">\(p\)</span>, but then the leftover term <span class="arithmatex">\((-1)^{n}A_{n+1}\)</span> is <span class="arithmatex">\((-1)^{n}p^{(n+1)}G_{n+1}\)</span>, which is zero only when <span class="arithmatex">\(p^{(n+1)}=0\)</span>. For a general factor the process does not stop, so the method needs a polynomial (or a polynomial times a factor that is handled as part of <span class="arithmatex">\(g\)</span>).</p>
-<p><em>The table.</em> Make rows <span class="arithmatex">\(j=0,1,\dots,n\)</span> listing <span class="arithmatex">\(p^{(j)}\)</span> and <span class="arithmatex">\(G_{j+1}\)</span>, and add the products with signs <span class="arithmatex">\(+,-,+,-,\dots\)</span> (the diagonal products of “differentiate” and “integrate” columns in the usual picture):</p>
+<p><em>Proof.</em> <em>Hypotheses.</em> <span class="arithmatex">\(p\)</span> is a polynomial of degree <span class="arithmatex">\(n\)</span>, so <span class="arithmatex">\(p^{(n+1)}=0\)</span>. The function <span class="arithmatex">\(g\)</span> is continuous on the interval.</p>
+<p><em>Step 0: the functions <span class="arithmatex">\(G_j\)</span> exist.</em> A continuous function has an antiderivative (Fundamental Theorem of Calculus), so <span class="arithmatex">\(G_1\)</span> exists. Each <span class="arithmatex">\(G_j\)</span> is differentiable, hence continuous, so the next one exists.</p>
+<p><em>Step 1: differentiate one row.</em> Put <span class="arithmatex">\(A_j=p^{(j)}G_j\)</span> for <span class="arithmatex">\(j=0,1,\dots,n+1\)</span>, so that <span class="arithmatex">\(A_0=pg\)</span>. Since <span class="arithmatex">\(\left(p^{(j)}\right)'=p^{(j+1)}\)</span> and <span class="arithmatex">\(G_{j+1}'=G_j\)</span>,</p>
+<div class="arithmatex">\[\begin{aligned}
+\frac{d}{dx}\left(p^{(j)}G_{j+1}\right)&amp;=p^{(j+1)}G_{j+1}+p^{(j)}G_j &amp;&amp;\text{(Product Rule)}\\
+&amp;=A_{j+1}+A_j &amp;&amp;\text{(definition of $A_j$)}
+\end{aligned}\]</div>
+<p><em>Step 2: add the rows with alternating signs.</em> Multiply by <span class="arithmatex">\((-1)^j\)</span> and add for <span class="arithmatex">\(j=0,\dots,n\)</span>:</p>
+<div class="arithmatex">\[\begin{aligned}
+\frac{d}{dx}\sum_{j=0}^n(-1)^jp^{(j)}G_{j+1}&amp;=\sum_{j=0}^n(-1)^jA_j+\sum_{j=0}^n(-1)^jA_{j+1} &amp;&amp;\text{(Step 1; split)}\\
+&amp;=\sum_{j=0}^n(-1)^jA_j-\sum_{i=1}^{n+1}(-1)^{i}A_{i} &amp;&amp;\text{(put $i=j+1$)}\\
+&amp;=A_0-(-1)^{n+1}A_{n+1} &amp;&amp;\text{(terms $1,\dots,n$ cancel)}\\
+&amp;=A_0+(-1)^{n}A_{n+1} &amp;&amp;\text{($-(-1)^{n+1}=(-1)^n$)}
+\end{aligned}\]</div>
+<p>The sums telescope. For <span class="arithmatex">\(n=1\)</span>, for instance, they read <span class="arithmatex">\((A_0+A_1)-(A_1+A_2)=A_0-A_2\)</span>.</p>
+<p><em>Step 3: the last term vanishes.</em> <span class="arithmatex">\(A_{n+1}=p^{(n+1)}G_{n+1}=0\)</span> because <span class="arithmatex">\(p^{(n+1)}=0\)</span>.</p>
+<p><em>Step 4: conclude.</em> The derivative of the alternating sum is <span class="arithmatex">\(A_0=pg\)</span>. So the sum is an antiderivative of <span class="arithmatex">\(pg\)</span>, and on an interval every antiderivative differs from it by a constant. ◻ ∎</p>
+<p><em>Why a polynomial?</em> The telescoping argument works for any function <span class="arithmatex">\(p\)</span> with enough derivatives, but then the leftover term <span class="arithmatex">\((-1)^{n}A_{n+1}=(-1)^{n}p^{(n+1)}G_{n+1}\)</span> remains, and it is zero when <span class="arithmatex">\(p^{(n+1)}=0\)</span>. For a general factor the process does not stop. (Stopping anyway is still correct if the leftover is kept under an integral sign: <span class="arithmatex">\(\int pg\,dx=\sum_{j=0}^n(-1)^jp^{(j)}G_{j+1}-(-1)^{n}\int p^{(n+1)}G_{n+1}\,dx\)</span>, which is the formula just proved with the last term moved across.)</p>
+<p><em>The table.</em> Make rows <span class="arithmatex">\(j=0,1,\dots,n\)</span> listing <span class="arithmatex">\(p^{(j)}\)</span> and <span class="arithmatex">\(G_{j+1}\)</span>:</p>
 <div class="arithmatex">\[\begin{array}{c|c|c}\text{sign}&amp;p^{(j)}&amp;G_{j+1}\\\hline+&amp;p&amp;G_1\\-&amp;p'&amp;G_2\\+&amp;p''&amp;G_3\\\vdots&amp;\vdots&amp;\vdots\end{array}\]</div>
-<p>The answer is the sum of (sign)<span class="arithmatex">\(\times p^{(j)}\times G_{j+1}\)</span> over the rows. The table stops after the row in which <span class="arithmatex">\(p^{(j)}\)</span> is the constant (the last nonzero derivative).</p>
+<p>The answer is the sum of (sign)<span class="arithmatex">\(\times p^{(j)}\times G_{j+1}\)</span> over the rows. The signs are the factors <span class="arithmatex">\((-1)^j\)</span> of the theorem: each new round of parts subtracts the integral left over from the round before, so the sign flips each time. The first row has sign <span class="arithmatex">\(+\)</span> because it is the term <span class="arithmatex">\(uv\)</span> of the first round. In the usual picture, where the columns start with <span class="arithmatex">\(p\)</span> and <span class="arithmatex">\(g\)</span>, these are the diagonal products of the “differentiate” and “integrate” columns. The table stops after the row in which <span class="arithmatex">\(p^{(j)}\)</span> is the constant (the last nonzero derivative).</p>
 <div class="admonition example">
 <p class="admonition-title">Example 8.2.15: The tabular method</p>
 <p><span id="ex-m8"></span></p>
 <p>Find <span class="arithmatex">\(\int\left(x^3-2x\right)e^{2x}\,dx\)</span>.</p>
-<p><strong>Solution.</strong> Here <span class="arithmatex">\(p(x)=x^3-2x\)</span> has degree <span class="arithmatex">\(3\)</span> and <span class="arithmatex">\(g(x)=e^{2x}\)</span>. Differentiate <span class="arithmatex">\(p\)</span> until it vanishes, and integrate <span class="arithmatex">\(g\)</span> repeatedly (each antiderivative of <span class="arithmatex">\(e^{2x}\)</span> is <span class="arithmatex">\(\frac12\)</span> of the previous one, by formula (9)):</p>
+<p><strong>Solution.</strong> <em>Why this method.</em> A cubic times an exponential would need three rounds of parts, all of the same shape: <span class="arithmatex">\(u\)</span> the polynomial, <span class="arithmatex">\(dv\)</span> the rest. That is exactly what the table records (Theorem <a href="#thm-tab">8.2.14</a>).</p>
+<p><em>Step 1: the two columns.</em> Here <span class="arithmatex">\(p(x)=x^3-2x\)</span> has degree <span class="arithmatex">\(3\)</span> and <span class="arithmatex">\(g(x)=e^{2x}\)</span>. Differentiate <span class="arithmatex">\(p\)</span> until it vanishes, and integrate <span class="arithmatex">\(g\)</span> repeatedly; by formula (9) of Section 8.1, each antiderivative of <span class="arithmatex">\(e^{2x}\)</span> is <span class="arithmatex">\(\frac12\)</span> of the previous one.</p>
 <div class="arithmatex">\[\begin{array}{c|c|c}\text{sign}&amp;p^{(j)}&amp;G_{j+1}\\\hline+&amp;x^3-2x&amp;\frac12e^{2x}\\-&amp;3x^2-2&amp;\frac14e^{2x}\\+&amp;6x&amp;\frac18e^{2x}\\-&amp;6&amp;\frac1{16}e^{2x}\end{array}\]</div>
-<p>The next derivative is <span class="arithmatex">\(0\)</span>, so the table stops. Adding the signed products,</p>
+<p>The next derivative is <span class="arithmatex">\(0\)</span>, so the table stops.</p>
+<p><em>Step 2: add the signed products.</em></p>
 <div class="arithmatex">\[\int\left(x^3-2x\right)e^{2x}\,dx=\left(x^3-2x\right)\frac{e^{2x}}2-\left(3x^2-2\right)\frac{e^{2x}}4+6x\,\frac{e^{2x}}8-6\,\frac{e^{2x}}{16}+C .\]</div>
-<p>Factor out <span class="arithmatex">\(e^{2x}\)</span> and combine like terms: <span class="arithmatex">\(\frac{x^3}2-x-\frac{3x^2}4+\frac12+\frac{3x}4-\frac38=\frac{x^3}2-\frac{3x^2}4-\frac x4+\frac18\)</span>, so</p>
+<p><em>Step 3: collect the coefficient of <span class="arithmatex">\(e^{2x}\)</span>.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+&amp;\frac{x^3-2x}2-\frac{3x^2-2}4+\frac{6x}8-\frac6{16} &amp;&amp;\text{(factor $e^{2x}$)}\\
+&amp;\quad=\frac{x^3}2-x-\frac{3x^2}4+\frac12+\frac{3x}4-\frac38 &amp;&amp;\text{(each quotient)}\\
+&amp;\quad=\frac{x^3}2-\frac{3x^2}4-\frac x4+\frac18 &amp;&amp;\text{($-x+\tfrac{3x}4=-\tfrac x4$; $\tfrac12-\tfrac38=\tfrac18$)}
+\end{aligned}\]</div>
+<p><em>Conclusion.</em> For all real <span class="arithmatex">\(x\)</span>,</p>
 <div class="arithmatex">\[\int\left(x^3-2x\right)e^{2x}\,dx=e^{2x}\left(\frac{x^3}2-\frac{3x^2}4-\frac x4+\frac18\right)+C .\]</div>
-<p><em>Check by differentiating.</em> By the Product Rule, <span class="arithmatex">\(\frac{d}{dx}\left[e^{2x}q(x)\right]=e^{2x}\left(2q+q'\right)\)</span> with <span class="arithmatex">\(q=\frac{x^3}2-\frac{3x^2}4-\frac x4+\frac18\)</span> and <span class="arithmatex">\(q'=\frac{3x^2}2-\frac{3x}2-\frac14\)</span>. Then <span class="arithmatex">\(2q+q'=x^3-\frac{3x^2}2-\frac x2+\frac14+\frac{3x^2}2-\frac{3x}2-\frac14=x^3-2x\)</span>.</p>
+<p><em>Check by differentiating.</em> By the Product Rule, <span class="arithmatex">\(\frac{d}{dx}\left[e^{2x}q(x)\right]=e^{2x}\left(2q+q'\right)\)</span> with <span class="arithmatex">\(q=\frac{x^3}2-\frac{3x^2}4-\frac x4+\frac18\)</span> and <span class="arithmatex">\(q'=\frac{3x^2}2-\frac{3x}2-\frac14\)</span>. Then</p>
+<div class="arithmatex">\[2q+q'=x^3-\frac{3x^2}2-\frac x2+\frac14+\frac{3x^2}2-\frac{3x}2-\frac14=x^3-2x .\]</div>
 </div>
 <div class="admonition think">
 <p class="admonition-title">Pause and think 8.2.3: When the table cannot be used</p>
@@ -4632,7 +4929,17 @@
 <p>Can you use the tabular method for <span class="arithmatex">\(\int x^2\ln x\,dx\)</span> by placing <span class="arithmatex">\(x^2\)</span> in the “differentiate” column and <span class="arithmatex">\(\ln x\)</span> in the “integrate” column? What are the first two entries of the column of <span class="arithmatex">\(G_{k}\)</span>, and why is the method not an efficient choice here? What does LIATE suggest instead?</p>
 <details class="success">
 <summary>Answer and discussion</summary>
-<p>The columns can be made, but they are unpleasant: <span class="arithmatex">\(G_1=x\ln x-x\)</span> and <span class="arithmatex">\(G_2=\frac{x^2\ln x}2-\frac{3x^2}4\)</span>, and the table needs <span class="arithmatex">\(G_3\)</span> as well, so the work is longer than necessary. (If <span class="arithmatex">\(\ln x\)</span> is in the <em>differentiate</em> column, the table never ends, since <span class="arithmatex">\(\ln x,\frac1x,-\frac1{x^2},\dots\)</span> never reach <span class="arithmatex">\(0\)</span>.) LIATE suggests <span class="arithmatex">\(u=\ln x\)</span>, <span class="arithmatex">\(dv=x^2\,dx\)</span>, which gives <span class="arithmatex">\(\int x^2\ln x\,dx=\frac{x^3\ln x}3-\frac{x^3}9+C\)</span> in one round.</p>
+<p>The columns can be written down, since <span class="arithmatex">\(\ln x\)</span> can be integrated repeatedly on <span class="arithmatex">\(x&gt;0\)</span> and <span class="arithmatex">\(x^2\)</span> differentiates to <span class="arithmatex">\(0\)</span>. The first two entries of the <span class="arithmatex">\(G\)</span> column are</p>
+<div class="arithmatex">\[\begin{aligned}
+G_1&amp;=x\ln x-x &amp;&amp;\text{(Theorem on $\ln x$)}\\
+G_2&amp;=\int x\ln x\,dx-\int x\,dx &amp;&amp;\text{(split)}\\
+&amp;=\left(\frac{x^2}2\ln x-\frac{x^2}4\right)-\frac{x^2}2 &amp;&amp;\text{(the example $\int x\ln x\,dx$)}\\
+&amp;=\frac{x^2}2\ln x-\frac34x^2 &amp;&amp;\text{(collect $x^2$)}
+\end{aligned}\]</div>
+<p>Since <span class="arithmatex">\(p=x^2\)</span> has degree <span class="arithmatex">\(2\)</span>, a third entry is needed, <span class="arithmatex">\(G_3=\frac{x^3}6\ln x-\frac{11}{36}x^3\)</span>. The table then gives</p>
+<div class="arithmatex">\[\int x^2\ln x\,dx=x^2G_1-2x\,G_2+2\,G_3+C=\frac{x^3}3\ln x-\frac{x^3}9+C .\]</div>
+<p>So the method is valid but wasteful: each entry of the <span class="arithmatex">\(G\)</span> column is itself an integration by parts. (If instead <span class="arithmatex">\(\ln x\)</span> is put in the <em>differentiate</em> column, the table never ends, because <span class="arithmatex">\(\ln x,\ \frac1x,\ -\frac1{x^2},\dots\)</span> never reach <span class="arithmatex">\(0\)</span>.) LIATE suggests <span class="arithmatex">\(u=\ln x\)</span>, <span class="arithmatex">\(dv=x^2\,dx\)</span>, <span class="arithmatex">\(du=\frac{dx}x\)</span>, <span class="arithmatex">\(v=\frac{x^3}3\)</span>, which finishes in one round:</p>
+<div class="arithmatex">\[\int x^2\ln x\,dx=\frac{x^3}3\ln x-\int\frac{x^2}3\,dx=\frac{x^3}3\ln x-\frac{x^3}9+C\qquad(x&gt;0).\]</div>
 </details>
 </div>
 <h2 id="parts-together-with-substitution">Parts together with substitution<a class="headerlink" href="#parts-together-with-substitution" title="Permanent link">&para;</a></h2>
@@ -4641,59 +4948,142 @@
 <p class="admonition-title">Example 8.2.16: Substitution first, then parts</p>
 <p><span id="ex-m9"></span></p>
 <p>Find <span class="arithmatex">\(\int e^{3\sqrt x}\,dx\)</span> for <span class="arithmatex">\(x&gt;0\)</span>.</p>
-<p><strong>Solution.</strong> The square root inside the exponential suggests <span class="arithmatex">\(w=\sqrt x\)</span>. Then <span class="arithmatex">\(x=w^2\)</span> and <span class="arithmatex">\(dx=2w\,dw\)</span>, so</p>
-<div class="arithmatex">\[\int e^{3\sqrt x}\,dx=\int e^{3w}\cdot2w\,dw=2\int we^{3w}\,dw .\]</div>
-<p>Now integrate by parts: <span class="arithmatex">\(u=w\)</span>, <span class="arithmatex">\(dv=e^{3w}\,dw\)</span>, <span class="arithmatex">\(du=dw\)</span>, <span class="arithmatex">\(v=\frac13e^{3w}\)</span>:</p>
-<div class="arithmatex">\[2\int we^{3w}\,dw=2\left(\frac w3e^{3w}-\frac13\int e^{3w}\,dw\right)=2\left(\frac w3e^{3w}-\frac19e^{3w}\right)+C=\frac29e^{3w}\left(3w-1\right)+C .\]</div>
-<p>Return to <span class="arithmatex">\(x\)</span> with <span class="arithmatex">\(w=\sqrt x\)</span>:</p>
+<p><strong>Solution.</strong> <em>Why this method.</em> The integrand is a single exponential with an awkward inner function <span class="arithmatex">\(\sqrt x\)</span>, and its derivative is not present as a factor. Naming the inner function removes the root; the price is a new factor <span class="arithmatex">\(2w\)</span>, and a polynomial times an exponential is a job for parts.</p>
+<p><em>Step 1: substitute.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+w&amp;=\sqrt x,\qquad x=w^2,\qquad dx=2w\,dw &amp;&amp;\text{($x&gt;0$ gives $w&gt;0$)}\\
+\int e^{3\sqrt x}\,dx&amp;=\int e^{3w}\cdot2w\,dw=2\int we^{3w}\,dw &amp;&amp;\text{(constant $2$ out)}
+\end{aligned}\]</div>
+<p><em>Step 2: parts in <span class="arithmatex">\(w\)</span>.</em> The polynomial <span class="arithmatex">\(w\)</span> is differentiated.</p>
+<div class="arithmatex">\[\begin{array}{ll}u=w&amp;dv=e^{3w}\,dw\\[2pt]du=dw&amp;v=\frac13e^{3w}\end{array}\]</div>
+<div class="arithmatex">\[\begin{aligned}
+2\int we^{3w}\,dw&amp;=2\left(\frac w3e^{3w}-\int\frac13e^{3w}\,dw\right) &amp;&amp;\text{($uv-\int v\,du$)}\\
+&amp;=2\left(\frac w3e^{3w}-\frac19e^{3w}\right)+C &amp;&amp;\text{($\int e^{3w}\,dw=\tfrac13e^{3w}$)}\\
+&amp;=\frac{2w}3e^{3w}-\frac29e^{3w}+C &amp;&amp;\text{(multiply by $2$)}\\
+&amp;=\frac29e^{3w}\left(3w-1\right)+C &amp;&amp;\text{(factor $\tfrac29e^{3w}$)}
+\end{aligned}\]</div>
+<p><em>Step 3: return to <span class="arithmatex">\(x\)</span></em> with <span class="arithmatex">\(w=\sqrt x\)</span>.</p>
+<p><em>Conclusion.</em> For <span class="arithmatex">\(x&gt;0\)</span>,</p>
 <div class="arithmatex">\[\int e^{3\sqrt x}\,dx=\frac29\,e^{3\sqrt x}\left(3\sqrt x-1\right)+C .\]</div>
-<p><em>Check.</em> With <span class="arithmatex">\(F=\frac29e^{3\sqrt x}\left(3\sqrt x-1\right)\)</span> and <span class="arithmatex">\(\frac{d}{dx}\sqrt x=\frac1{2\sqrt x}\)</span>: <span class="arithmatex">\(F'=\frac29\left[\frac{3}{2\sqrt x}e^{3\sqrt x}\left(3\sqrt x-1\right)+e^{3\sqrt x}\cdot\frac3{2\sqrt x}\right]=\frac29\cdot\frac{3e^{3\sqrt x}}{2\sqrt x}\cdot3\sqrt x=e^{3\sqrt x}\)</span>.</p>
+<p><em>Check by differentiating.</em> With <span class="arithmatex">\(F\)</span> the right side (without <span class="arithmatex">\(C\)</span>) and <span class="arithmatex">\(\frac{d}{dx}\sqrt x=\frac1{2\sqrt x}\)</span>:</p>
+<div class="arithmatex">\[\begin{aligned}
+F'&amp;=\frac29\left[\frac{3}{2\sqrt x}e^{3\sqrt x}\left(3\sqrt x-1\right)+e^{3\sqrt x}\cdot\frac3{2\sqrt x}\right] &amp;&amp;\text{(Product, Chain Rules)}\\
+&amp;=\frac29\cdot\frac{3e^{3\sqrt x}}{2\sqrt x}\left(3\sqrt x-1+1\right) &amp;&amp;\text{(common factor)}\\
+&amp;=\frac29\cdot\frac{3e^{3\sqrt x}}{2\sqrt x}\cdot3\sqrt x=e^{3\sqrt x} &amp;&amp;\text{($\tfrac29\cdot\tfrac92=1$)}
+\end{aligned}\]</div>
+<p><em>The two pictures.</em> For limits <span class="arithmatex">\(x=0\)</span> to <span class="arithmatex">\(x=1\)</span> the new limits are <span class="arithmatex">\(w=0\)</span> to <span class="arithmatex">\(w=1\)</span>, and the substitution says that two different regions have the same area. The antiderivative extends continuously to <span class="arithmatex">\(x=0\)</span>, so</p>
+<div class="arithmatex">\[\int_0^1e^{3\sqrt x}\,dx=\int_0^12we^{3w}\,dw=\frac29\left(2e^3+1\right)\approx9.1491 .\]</div>
+<p><img alt="Diagram: area \(9.149\); \(y=\exp(3\surd x)\); area \(9.149\); \(y=2w\exp(3w)\)" class="calc-figure" src="../figures/notes-fig8.svg" width="542" /></p>
+<p>Left: the region before the substitution. Right: after it. The shapes differ, but both areas equal <span class="arithmatex">\(\frac29(2e^3+1)\)</span>.</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 8.2.17: A challenging integral: parts, then substitution</p>
 <p><span id="ex-m10"></span></p>
 <p>Find <span class="arithmatex">\(\int x^2\sin^{-1}x\,dx\)</span> for <span class="arithmatex">\(-1&lt;x&lt;1\)</span>, and evaluate <span class="arithmatex">\(\int_0^1x^2\sin^{-1}x\,dx\)</span>.</p>
-<p><strong>Solution.</strong> <span class="arithmatex">\(\sin^{-1}x\)</span> comes first in LIATE, so <span class="arithmatex">\(u=\sin^{-1}x\)</span>, <span class="arithmatex">\(dv=x^2\,dx\)</span>, <span class="arithmatex">\(du=\frac{dx}{\sqrt{1-x^2}}\)</span>, <span class="arithmatex">\(v=\frac{x^3}3\)</span>:</p>
+<p><strong>Solution.</strong> <em>Why this method.</em> The inverse sine comes first in LIATE: its derivative is algebraic, while <span class="arithmatex">\(x^2\)</span> is easy to integrate. The integral left over contains <span class="arithmatex">\(\sqrt{1-x^2}\)</span> with an odd power of <span class="arithmatex">\(x\)</span> above it, which invites a substitution.</p>
+<p><em>Step 1: parts.</em></p>
+<div class="arithmatex">\[\begin{array}{ll}u=\sin^{-1}x&amp;dv=x^2\,dx\\[2pt]du=\frac{dx}{\sqrt{1-x^2}}&amp;v=\frac{x^3}3\end{array}\]</div>
 <div class="arithmatex">\[\int x^2\sin^{-1}x\,dx=\frac{x^3}3\sin^{-1}x-\frac13\int\frac{x^3}{\sqrt{1-x^2}}\,dx .\]</div>
-<p>For the new integral let <span class="arithmatex">\(w=1-x^2\)</span>, so <span class="arithmatex">\(x^2=1-w\)</span> and <span class="arithmatex">\(x\,dx=-\frac12\,dw\)</span>. Write <span class="arithmatex">\(x^3\,dx=x^2\cdot x\,dx=(1-w)\left(-\frac12\,dw\right)\)</span>. Then</p>
-<div class="arithmatex">\[\int\frac{x^3}{\sqrt{1-x^2}}\,dx=-\frac12\int\frac{1-w}{\sqrt w}\,dw=-\frac12\int\left(w^{-1/2}-w^{1/2}\right)dw=-\frac12\left(2w^{1/2}-\frac23w^{3/2}\right)=-\sqrt w+\frac13w^{3/2}.\]</div>
-<p>Back in <span class="arithmatex">\(x\)</span>: <span class="arithmatex">\(-\sqrt{1-x^2}+\frac13\left(1-x^2\right)^{3/2}\)</span>. Therefore</p>
+<p><em>Step 2: an inner substitution.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+w&amp;=1-x^2,\qquad x^2=1-w,\qquad x\,dx=-\tfrac12\,dw &amp;&amp;\text{($0&lt;w\le1$)}\\
+x^3\,dx&amp;=x^2\cdot x\,dx=(1-w)\left(-\tfrac12\,dw\right) &amp;&amp;\text{(split off one $x$)}\\
+\int\frac{x^3\,dx}{\sqrt{1-x^2}}&amp;=-\frac12\int\frac{1-w}{\sqrt w}\,dw &amp;&amp;\text{(substitute)}\\
+&amp;=-\frac12\int\left(w^{-1/2}-w^{1/2}\right)dw &amp;&amp;\text{(divide each term by $\surd w$)}\\
+&amp;=-\frac12\left(2w^{1/2}-\frac23w^{3/2}\right)+C_1 &amp;&amp;\text{(power rule twice)}\\
+&amp;=-w^{1/2}+\frac13w^{3/2}+C_1 &amp;&amp;\text{(multiply by $-\tfrac12$)}\\
+&amp;=-\sqrt{1-x^2}+\frac13\left(1-x^2\right)^{3/2}+C_1 &amp;&amp;\text{(back to $x$)}
+\end{aligned}\]</div>
+<p><em>Step 3: assemble.</em> Multiply the result of Step 2 by <span class="arithmatex">\(-\frac13\)</span>:</p>
 <div class="arithmatex">\[\int x^2\sin^{-1}x\,dx=\frac{x^3}3\sin^{-1}x+\frac13\sqrt{1-x^2}-\frac19\left(1-x^2\right)^{3/2}+C .\]</div>
-<p><em>Check by differentiating.</em> With <span class="arithmatex">\(F\)</span> the right side, <span class="arithmatex">\(F'=x^2\sin^{-1}x+\frac{x^3}{3\sqrt{1-x^2}}-\frac{x}{3\sqrt{1-x^2}}+\frac x3\sqrt{1-x^2}\)</span>. Since <span class="arithmatex">\(x^3-x=-x\left(1-x^2\right)\)</span>, the second and third terms combine to <span class="arithmatex">\(-\frac{x\left(1-x^2\right)}{3\sqrt{1-x^2}}=-\frac x3\sqrt{1-x^2}\)</span>, which cancels the last term, so <span class="arithmatex">\(F'=x^2\sin^{-1}x\)</span>. <em>The definite integral.</em> <span class="arithmatex">\(F\)</span> is continuous on <span class="arithmatex">\([0,1]\)</span> (the integrand is continuous there too, since <span class="arithmatex">\(\sin^{-1}\)</span> is continuous at <span class="arithmatex">\(1\)</span>), so the Fundamental Theorem gives <span class="arithmatex">\(F(1)-F(0)\)</span> with <span class="arithmatex">\(F(1)=\frac13\cdot\frac\pi2+0-0=\frac\pi6\)</span> and <span class="arithmatex">\(F(0)=0+\frac13-\frac19=\frac29\)</span>:</p>
-<div class="arithmatex">\[\int_0^1x^2\sin^{-1}x\,dx=\frac\pi6-\frac29\approx0.3014 .\]</div>
+<p><em>Step 4: the definite integral.</em> Call the right side without <span class="arithmatex">\(C\)</span> by the name <span class="arithmatex">\(F\)</span>. The function <span class="arithmatex">\(F\)</span> is continuous on <span class="arithmatex">\([0,1]\)</span> and <span class="arithmatex">\(F'\)</span> equals the integrand on <span class="arithmatex">\((0,1)\)</span>. The integrand is continuous on <span class="arithmatex">\([0,1]\)</span>, so, as for the inverse sine after Theorem <a href="#thm-inv">8.2.5</a>, we may integrate up to <span class="arithmatex">\(c&lt;1\)</span> and let <span class="arithmatex">\(c\to1\)</span>:</p>
+<div class="arithmatex">\[\begin{aligned}
+F(1)&amp;=\frac13\cdot\frac\pi2+0-0=\frac\pi6 &amp;&amp;\text{($\sin^{-1}1=\tfrac\pi2$, both roots are $0$)}\\
+F(0)&amp;=0+\frac13-\frac19=\frac29 &amp;&amp;\text{(both roots are $1$)}\\
+\int_0^1x^2\sin^{-1}x\,dx&amp;=F(1)-F(0)=\frac\pi6-\frac29\approx0.3014 &amp;&amp;\text{(subtract)}
+\end{aligned}\]</div>
+<p><em>Conclusion.</em> The indefinite integral is the formula of Step 3 on <span class="arithmatex">\(-1&lt;x&lt;1\)</span>, and <span class="arithmatex">\(\int_0^1x^2\sin^{-1}x\,dx=\frac\pi6-\frac29\approx0.3014\)</span>.</p>
+<p><em>Check by differentiating.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+F'&amp;=x^2\sin^{-1}x+\frac{x^3}{3\sqrt{1-x^2}}-\frac{x}{3\sqrt{1-x^2}}+\frac x3\sqrt{1-x^2} &amp;&amp;\text{(term by term)}\\
+\frac{x^3-x}{3\sqrt{1-x^2}}&amp;=-\frac{x\left(1-x^2\right)}{3\sqrt{1-x^2}}=-\frac x3\sqrt{1-x^2} &amp;&amp;\text{($x^3-x=-x(1-x^2)$)}
+\end{aligned}\]</div>
+<p>The last line cancels the final term of <span class="arithmatex">\(F'\)</span>, so <span class="arithmatex">\(F'=x^2\sin^{-1}x\)</span>.</p>
+<p><img alt="Diagram: area \(0.3014\); \(y=x^2\arcsin x\); \(1\)" class="calc-figure" src="../figures/notes-fig9.svg" width="380" /></p>
+<p>The region under <span class="arithmatex">\(y=x^2\sin^{-1}x\)</span> on <span class="arithmatex">\([0,1]\)</span>. The curve rises steeply to <span class="arithmatex">\((1,\frac\pi2)\)</span>.</p>
 </div>
 <h2 id="pitfalls-errors-and-answers-that-look-different">Pitfalls: errors and answers that look different<a class="headerlink" href="#pitfalls-errors-and-answers-that-look-different" title="Permanent link">&para;</a></h2>
 <div class="admonition example">
 <p class="admonition-title">Example 8.2.18: Two common errors</p>
 <p><span id="ex-m11"></span></p>
 <p>Two students try to integrate by parts. Find each mistake, give the correct antiderivative, and show how differentiating would have caught the error. (a) <span class="arithmatex">\(\int x\sin x\,dx\)</span> with <span class="arithmatex">\(u=x\)</span>, <span class="arithmatex">\(dv=\sin x\,dx\)</span>: the student writes <span class="arithmatex">\(v=\cos x\)</span> and obtains <span class="arithmatex">\(x\cos x-\sin x+C\)</span>. (b) <span class="arithmatex">\(\int xe^{2x}\,dx\)</span> with <span class="arithmatex">\(u=x\)</span>, <span class="arithmatex">\(dv=e^{2x}\,dx\)</span>: the student writes <span class="arithmatex">\(v=e^{2x}\)</span> and obtains <span class="arithmatex">\(xe^{2x}-\frac12e^{2x}+C\)</span>.</p>
-<p><strong>Solution.</strong> (a) <em>The mistake</em> is the sign of <span class="arithmatex">\(v\)</span>: an antiderivative of <span class="arithmatex">\(\sin x\)</span> is <span class="arithmatex">\(-\cos x\)</span>, not <span class="arithmatex">\(\cos x\)</span>. With the correct <span class="arithmatex">\(v=-\cos x\)</span>,</p>
-<div class="arithmatex">\[\int x\sin x\,dx=x(-\cos x)-\int(-\cos x)\,dx=-x\cos x+\sin x+C .\]</div>
-<p><em>Check of the wrong answer:</em> <span class="arithmatex">\(\frac{d}{dx}\left[x\cos x-\sin x\right]=\cos x-x\sin x-\cos x=-x\sin x\)</span>, the <em>negative</em> of the integrand, so the antiderivative is wrong. A sign error in <span class="arithmatex">\(v\)</span> usually shows up as an overall sign error like this. (b) <em>The mistake</em> is that <span class="arithmatex">\(v\)</span> is not an antiderivative of <span class="arithmatex">\(e^{2x}\)</span> (the Chain Rule factor <span class="arithmatex">\(\frac12\)</span> is missing): <span class="arithmatex">\(\frac{d}{dx}e^{2x}=2e^{2x}\ne e^{2x}\)</span>. The correct <span class="arithmatex">\(v=\frac12e^{2x}\)</span> gives</p>
-<div class="arithmatex">\[\int xe^{2x}\,dx=x\cdot\frac12e^{2x}-\int\frac12e^{2x}\,dx=\frac12xe^{2x}-\frac14e^{2x}+C .\]</div>
-<p><em>Check of the wrong answer:</em> <span class="arithmatex">\(\frac{d}{dx}\left[xe^{2x}-\frac12e^{2x}\right]=e^{2x}+2xe^{2x}-e^{2x}=2xe^{2x}\)</span>, which is <em>twice</em> the integrand. In both parts, the habit that prevents the error is to <em>always differentiate <span class="arithmatex">\(v\)</span></em> to confirm that <span class="arithmatex">\(v'=\)</span> the factor you called <span class="arithmatex">\(dv/dx\)</span>.</p>
+<p><strong>Solution.</strong> <em>Why this method.</em> In both attempts the choice of <span class="arithmatex">\(u\)</span> and <span class="arithmatex">\(dv\)</span> is good, so the error must be in the table or in the formula. We recompute <span class="arithmatex">\(v\)</span> and test the student’s answer by differentiating it.</p>
+<p><em>(a) The mistake</em> is the sign of <span class="arithmatex">\(v\)</span>: an antiderivative of <span class="arithmatex">\(\sin x\)</span> is <span class="arithmatex">\(-\cos x\)</span>, not <span class="arithmatex">\(\cos x\)</span>. The correct table is</p>
+<div class="arithmatex">\[\begin{array}{ll}u=x&amp;dv=\sin x\,dx\\[2pt]du=dx&amp;v=-\cos x\end{array}\]</div>
+<div class="arithmatex">\[\begin{aligned}
+\int x\sin x\,dx&amp;=x(-\cos x)-\int(-\cos x)\,dx &amp;&amp;\text{($uv-\int v\,du$)}\\
+&amp;=-x\cos x+\int\cos x\,dx &amp;&amp;\text{(two minus signs)}\\
+&amp;=-x\cos x+\sin x+C &amp;&amp;\text{(all real $x$)}
+\end{aligned}\]</div>
+<p><em>Test of the wrong answer.</em></p>
+<div class="arithmatex">\[\frac{d}{dx}\left[x\cos x-\sin x\right]=\cos x-x\sin x-\cos x=-x\sin x,\]</div>
+<p>the <em>negative</em> of the integrand, so the answer is wrong. A sign error in <span class="arithmatex">\(v\)</span> often shows up as a wrong overall factor <span class="arithmatex">\(-1\)</span>, like this.</p>
+<p><em>(b) The mistake</em> is that <span class="arithmatex">\(v\)</span> is not an antiderivative of <span class="arithmatex">\(e^{2x}\)</span>: the Chain Rule factor <span class="arithmatex">\(\frac12\)</span> is missing, since <span class="arithmatex">\(\frac{d}{dx}e^{2x}=2e^{2x}\ne e^{2x}\)</span>. The correct table is</p>
+<div class="arithmatex">\[\begin{array}{ll}u=x&amp;dv=e^{2x}\,dx\\[2pt]du=dx&amp;v=\frac12e^{2x}\end{array}\]</div>
+<div class="arithmatex">\[\begin{aligned}
+\int xe^{2x}\,dx&amp;=x\cdot\tfrac12e^{2x}-\int\tfrac12e^{2x}\,dx &amp;&amp;\text{($uv-\int v\,du$)}\\
+&amp;=\tfrac12xe^{2x}-\tfrac14e^{2x}+C &amp;&amp;\text{(formula (9); all real $x$)}
+\end{aligned}\]</div>
+<p><em>Test of the wrong answer.</em></p>
+<div class="arithmatex">\[\frac{d}{dx}\left[xe^{2x}-\tfrac12e^{2x}\right]=e^{2x}+2xe^{2x}-e^{2x}=2xe^{2x},\]</div>
+<p>which is <em>twice</em> the integrand.</p>
+<p><em>Conclusion.</em> The correct antiderivatives are <span class="arithmatex">\(-x\cos x+\sin x+C\)</span> for (a) and <span class="arithmatex">\(\frac12xe^{2x}-\frac14e^{2x}+C\)</span> for (b). The habit that prevents both errors is to <em>differentiate <span class="arithmatex">\(v\)</span></em> and confirm that <span class="arithmatex">\(v'\)</span> equals the factor you called <span class="arithmatex">\(dv/dx\)</span>.</p>
+<p><em>Check by a graph.</em> For (a) a correct answer must have slope <span class="arithmatex">\(x\sin x\)</span>. The wrong answer has slope <span class="arithmatex">\(-x\sin x\)</span>: on <span class="arithmatex">\((0,\pi)\)</span> it falls although the integrand is positive.</p>
+<p><img alt="Diagram: correct; wrong; \(\pi\)" class="calc-figure" src="../figures/notes-fig10.svg" width="331" /></p>
+<p>The correct antiderivative <span class="arithmatex">\(-x\cos x+\sin x\)</span> (solid) rises on <span class="arithmatex">\((0,\pi)\)</span>; the wrong one <span class="arithmatex">\(x\cos x-\sin x\)</span> (dashed) is its mirror image and falls.</p>
 </div>
 <p>Another frequent slip is forgetting the minus sign in front of <span class="arithmatex">\(\int v\,du\)</span>, or dropping it when <span class="arithmatex">\(v\)</span> is negative; in Example <a href="#ex-m11">8.2.18</a>(a) two minus signs combine to a plus.</p>
 <div class="admonition example">
 <p class="admonition-title">Example 8.2.19: Two methods, answers that differ by a constant</p>
 <p><span id="ex-m12"></span></p>
 <p>Find <span class="arithmatex">\(\int\sin x\cos x\,dx\)</span> by parts and by substitution, and reconcile the answers.</p>
-<p><strong>Solution.</strong> <em>By parts.</em> Let <span class="arithmatex">\(I=\int\sin x\cos x\,dx\)</span> and take <span class="arithmatex">\(u=\sin x\)</span>, <span class="arithmatex">\(dv=\cos x\,dx\)</span>, so <span class="arithmatex">\(du=\cos x\,dx\)</span> and <span class="arithmatex">\(v=\sin x\)</span>:</p>
-<div class="arithmatex">\[I=\sin^2x-\int\sin x\cos x\,dx=\sin^2x-I\quad\Longrightarrow\quad2I=\sin^2x\quad\Longrightarrow\quad I=\frac{\sin^2x}2+C_1 .\]</div>
-<p><em>By substitution.</em> Let <span class="arithmatex">\(w=\cos x\)</span>, <span class="arithmatex">\(dw=-\sin x\,dx\)</span> (Theorem <a href="../../8.1/notes/#thm-subst">8.1.1</a>):</p>
-<div class="arithmatex">\[I=-\int w\,dw=-\frac{w^2}2+C_2=-\frac{\cos^2x}2+C_2 .\]</div>
+<p><strong>Solution.</strong> <em>Why this method.</em> The factor <span class="arithmatex">\(\cos x\)</span> is the derivative of <span class="arithmatex">\(\sin x\)</span>, so substitution is natural. Parts also applies, because the integral reappears and can be solved for; comparing the two shows how correct answers may look different.</p>
+<p><em>Method 1: by parts.</em> Let <span class="arithmatex">\(I=\int\sin x\cos x\,dx\)</span>.</p>
+<div class="arithmatex">\[\begin{array}{ll}u=\sin x&amp;dv=\cos x\,dx\\[2pt]du=\cos x\,dx&amp;v=\sin x\end{array}\]</div>
+<div class="arithmatex">\[\begin{aligned}
+I&amp;=\sin^2x-\int\sin x\cos x\,dx &amp;&amp;\text{($uv-\int v\,du$)}\\
+I&amp;=\sin^2x-I &amp;&amp;\text{(the same integral)}\\
+2I&amp;=\sin^2x+C_0 &amp;&amp;\text{(add $I$)}\\
+I&amp;=\tfrac12\sin^2x+C_1 &amp;&amp;\text{(divide by $2$)}
+\end{aligned}\]</div>
+<p><em>Method 2: by substitution</em> (Theorem <a href="../../8.1/notes/#thm-subst">8.1.1</a>).</p>
+<div class="arithmatex">\[\begin{aligned}
+w&amp;=\cos x,\qquad dw=-\sin x\,dx &amp;&amp;\text{(the new variable)}\\
+I&amp;=-\int w\,dw=-\tfrac12w^2+C_2 &amp;&amp;\text{(power rule)}\\
+&amp;=-\tfrac12\cos^2x+C_2 &amp;&amp;\text{(back to $x$)}
+\end{aligned}\]</div>
 <p><em>Reconcile.</em> The two antiderivatives look different. But <span class="arithmatex">\(\cos^2x=1-\sin^2x\)</span>, so</p>
-<div class="arithmatex">\[-\frac{\cos^2x}2=-\frac{1-\sin^2x}2=\frac{\sin^2x}2-\frac12 .\]</div>
-<p>They differ by the constant <span class="arithmatex">\(\frac12\)</span>, as two antiderivatives of the same function on an interval must. A third form comes from the identity <span class="arithmatex">\(\sin x\cos x=\frac12\sin2x\)</span>: <span class="arithmatex">\(\int\frac12\sin2x\,dx=-\frac14\cos2x\)</span>, and <span class="arithmatex">\(-\frac14\cos2x=-\frac14\left(1-2\sin^2x\right)=\frac{\sin^2x}2-\frac14\)</span>, which differs from the first by <span class="arithmatex">\(\frac14\)</span>. <em>Why it never matters for definite integrals.</em> Any antiderivative gives the same value: <span class="arithmatex">\(\left[\frac{\sin^2x}2\right]_0^{\pi/2}=\frac12-0=\frac12\)</span> and <span class="arithmatex">\(\left[-\frac{\cos^2x}2\right]_0^{\pi/2}=0-\left(-\frac12\right)=\frac12\)</span>. Figure 3 shows the two antiderivatives: one curve is the other shifted up by <span class="arithmatex">\(\frac12\)</span>.</p>
-<p><img alt="Diagram: \(y=\frac12\sin^2x\); \(y=-\frac12\cos^2x\); \(\pi\); \(2\pi\)" class="calc-figure" src="../figures/notes-fig3.svg" width="449" /></p>
-<p>Figure 3. Two antiderivatives of <span class="arithmatex">\(\sin x\cos x\)</span> differ by the constant <span class="arithmatex">\(\frac12\)</span> (compare the heights <span class="arithmatex">\(\frac12\)</span> and <span class="arithmatex">\(0\)</span> at <span class="arithmatex">\(x=\frac\pi2\)</span>).</p>
+<div class="arithmatex">\[-\tfrac12\cos^2x=-\tfrac12\left(1-\sin^2x\right)=\tfrac12\sin^2x-\tfrac12 .\]</div>
+<p>They differ by the constant <span class="arithmatex">\(\frac12\)</span>, as two antiderivatives of the same function on an interval must differ by a constant.</p>
+<p><em>A third form.</em> The identity <span class="arithmatex">\(\sin x\cos x=\frac12\sin2x\)</span> gives <span class="arithmatex">\(\int\frac12\sin2x\,dx=-\frac14\cos2x+C_3\)</span>. With <span class="arithmatex">\(\cos2x=1-2\sin^2x\)</span>,</p>
+<div class="arithmatex">\[-\tfrac14\cos2x=-\tfrac14\left(1-2\sin^2x\right)=\tfrac12\sin^2x-\tfrac14,\]</div>
+<p>which differs from the first by <span class="arithmatex">\(\frac14\)</span>.</p>
+<p><em>Conclusion.</em> For all real <span class="arithmatex">\(x\)</span>, <span class="arithmatex">\(\int\sin x\cos x\,dx=\frac12\sin^2x+C\)</span>; the forms <span class="arithmatex">\(-\frac12\cos^2x+C\)</span> and <span class="arithmatex">\(-\frac14\cos2x+C\)</span> describe the same family.</p>
+<p><em>Check with a definite integral.</em> Any antiderivative gives the same value, because the constant cancels:</p>
+<div class="arithmatex">\[\begin{aligned}
+\Big[\tfrac12\sin^2x\Big]_0^{\pi/2}&amp;=\tfrac12-0=\tfrac12 &amp;&amp;\text{(first form)}\\
+\Big[-\tfrac12\cos^2x\Big]_0^{\pi/2}&amp;=0-\left(-\tfrac12\right)=\tfrac12 &amp;&amp;\text{(second form)}
+\end{aligned}\]</div>
+<p>Figure 3 shows the two antiderivatives: one curve is the other shifted up by <span class="arithmatex">\(\frac12\)</span>.</p>
+<p><img alt="Diagram: gap \(1/2\); \(y=\frac12\sin^2x\); \(y=-\frac12\cos^2x\); \(\pi\); \(2\pi\)" class="calc-figure" src="../figures/notes-fig11.svg" width="642" /></p>
+<p>Figure 3. Two antiderivatives of <span class="arithmatex">\(\sin x\cos x\)</span> differ by the constant <span class="arithmatex">\(\frac12\)</span> at every point.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Reconciling answers</p>
 <p>When two correct methods give answers that look different, do not expect them to match term by term. Differentiate each (both must give the integrand), or subtract them and use an identity to see that the difference is constant. The same happens in Section 8.1 (Example <a href="../../8.1/notes/#ex-m7">8.1.12</a>), and in general after trigonometric identities, long division or a different substitution. A constant, say <span class="arithmatex">\(\frac12\)</span>, can be absorbed into the arbitrary constant <span class="arithmatex">\(C\)</span>.</p>
 </div>
 <h2 id="looking-ahead">Looking ahead<a class="headerlink" href="#looking-ahead" title="Permanent link">&para;</a></h2>
-<p>Integration by parts is the most flexible technique of this chapter. A later section of this chapter applies the reduction formulas of this section to products of powers of sine and cosine, and extends them to powers of tangent and secant; the next technique after that, trigonometric substitution, produces exactly such integrals. Parts is also the tool behind several results of later chapters: the integral form of the error in a Taylor polynomial is derived by repeated integration by parts, integrals of <span class="arithmatex">\(x^ne^x\)</span> appear in estimates of those errors, and integrals of <span class="arithmatex">\(x^ne^{-x}\)</span> over an infinite interval lead to factorials (see the section on improper integrals). Wallis’s formula for <span class="arithmatex">\(\pi\)</span> comes from the reduction formula for <span class="arithmatex">\(\sin^nx\)</span> (Example <a href="#ex-b14">8.2.33</a> in the bank below).</p>
+<p>Integration by parts is the most flexible technique of this chapter. A later section of this chapter applies the reduction formulas of this section to products of powers of sine and cosine, and extends them to powers of tangent and secant; the technique after that, trigonometric substitution, produces exactly such integrals. Parts is also a tool behind results met later: an integral form of the error in a Taylor polynomial can be derived by repeated integration by parts, integrals of <span class="arithmatex">\(x^ne^x\)</span> appear in estimates of such errors, and integrals of <span class="arithmatex">\(x^ne^{-x}\)</span> over an infinite interval lead to factorials (see the later section on improper integrals). A product formula for <span class="arithmatex">\(\pi\)</span> due to Wallis starts from the reduction formula for <span class="arithmatex">\(\sin^nx\)</span>; the first step is taken in the proofs group of the bank below.</p>
 <h2 id="example-bank">Example bank<a class="headerlink" href="#example-bank" title="Permanent link">&para;</a></h2>
 <p><strong>What’s in this bank.</strong> Fourteen further worked examples, grouped by problem type and ordered from easiest to hardest within each group.</p>
 <ul>
@@ -4724,40 +5114,85 @@
 <p class="admonition-title">Example 8.2.20: A linear factor</p>
 <p><span id="ex-b1"></span></p>
 <p>Find <span class="arithmatex">\(\int(2x+5)e^{4x}\,dx\)</span>.</p>
-<p><strong>Solution.</strong> <span class="arithmatex">\(u=2x+5\)</span> (algebraic before exponential), <span class="arithmatex">\(dv=e^{4x}\,dx\)</span>, so <span class="arithmatex">\(du=2\,dx\)</span>, <span class="arithmatex">\(v=\frac14e^{4x}\)</span>:</p>
-<div class="arithmatex">\[\int(2x+5)e^{4x}\,dx=\frac{(2x+5)e^{4x}}4-\frac12\int e^{4x}\,dx=\frac{(2x+5)e^{4x}}4-\frac{e^{4x}}8+C .\]</div>
-<p>Combine over <span class="arithmatex">\(8\)</span>: <span class="arithmatex">\(\frac{2(2x+5)-1}8e^{4x}\)</span>, so the answer is</p>
-<div class="arithmatex">\[\int(2x+5)e^{4x}\,dx=\frac{e^{4x}(4x+9)}8+C .\]</div>
-<p><em>Check.</em> <span class="arithmatex">\(\frac{d}{dx}\frac{e^{4x}(4x+9)}8=\frac{e^{4x}\left[4(4x+9)+4\right]}8=\frac{e^{4x}(16x+40)}8=(2x+5)e^{4x}\)</span>.</p>
+<p><strong>Solution.</strong> <em>Why this method.</em> A linear polynomial times an exponential: one differentiation turns the polynomial into a constant.</p>
+<p><em>Step 1: the table.</em> Algebraic comes before exponential in LIATE.</p>
+<div class="arithmatex">\[\begin{array}{ll}u=2x+5&amp;dv=e^{4x}\,dx\\[2pt]du=2\,dx&amp;v=\frac14e^{4x}\end{array}\]</div>
+<p><em>Step 2: the formula.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\int(2x+5)e^{4x}\,dx&amp;=\frac{(2x+5)e^{4x}}4-\int\frac14e^{4x}\cdot2\,dx &amp;&amp;\text{($uv-\int v\,du$)}\\
+&amp;=\frac{(2x+5)e^{4x}}4-\frac12\int e^{4x}\,dx &amp;&amp;\text{($\tfrac14\cdot2=\tfrac12$)}\\
+&amp;=\frac{(2x+5)e^{4x}}4-\frac{e^{4x}}8+C &amp;&amp;\text{($\tfrac12\cdot\tfrac14=\tfrac18$)}\\
+&amp;=\frac{2(2x+5)-1}8\,e^{4x}+C &amp;&amp;\text{(common denominator $8$)}\\
+&amp;=\frac{(4x+9)e^{4x}}8+C &amp;&amp;\text{(simplify)}
+\end{aligned}\]</div>
+<p><em>Conclusion.</em> For all real <span class="arithmatex">\(x\)</span>, <span class="arithmatex">\(\int(2x+5)e^{4x}\,dx=\frac{e^{4x}(4x+9)}8+C\)</span>.</p>
+<p><em>Check.</em></p>
+<div class="arithmatex">\[\frac{d}{dx}\left[\frac{e^{4x}(4x+9)}8\right]=\frac{e^{4x}\left[4(4x+9)+4\right]}8=\frac{e^{4x}(16x+40)}8=(2x+5)e^{4x}.\]</div>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 8.2.21: A quadratic times a cosine, by the table</p>
 <p><span id="ex-b2"></span></p>
 <p>Find <span class="arithmatex">\(\int\left(x^2-3x\right)\cos2x\,dx\)</span>.</p>
-<p><strong>Solution.</strong> <span class="arithmatex">\(p=x^2-3x\)</span> and <span class="arithmatex">\(g=\cos2x\)</span>. By Theorem <a href="#thm-tab">8.2.14</a>, differentiate <span class="arithmatex">\(p\)</span> and integrate <span class="arithmatex">\(g\)</span> repeatedly: <span class="arithmatex">\(p'=2x-3\)</span>, <span class="arithmatex">\(p''=2\)</span>, and <span class="arithmatex">\(G_1=\frac12\sin2x\)</span>, <span class="arithmatex">\(G_2=-\frac14\cos2x\)</span>, <span class="arithmatex">\(G_3=-\frac18\sin2x\)</span>.</p>
+<p><strong>Solution.</strong> <em>Why this method.</em> The factor <span class="arithmatex">\(x^2-3x\)</span> is a polynomial, which vanishes after three differentiations, and <span class="arithmatex">\(\cos2x\)</span> can be integrated repeatedly. So the tabular method (Theorem <a href="#thm-tab">8.2.14</a>) applies.</p>
+<p><em>Step 1: derivatives of <span class="arithmatex">\(p=x^2-3x\)</span>.</em> <span class="arithmatex">\(p'=2x-3\)</span>, <span class="arithmatex">\(p''=2\)</span>, <span class="arithmatex">\(p'''=0\)</span>.</p>
+<p><em>Step 2: antiderivatives of <span class="arithmatex">\(g=\cos2x\)</span>,</em> one after another, with no constants.</p>
+<div class="arithmatex">\[\begin{aligned}
+G_1&amp;=\tfrac12\sin2x &amp;&amp;\text{(formula (3), $a=2$)}\\
+G_2&amp;=\tfrac12\left(-\tfrac12\cos2x\right)=-\tfrac14\cos2x &amp;&amp;\text{(formula (4))}\\
+G_3&amp;=-\tfrac14\left(\tfrac12\sin2x\right)=-\tfrac18\sin2x &amp;&amp;\text{(formula (3))}
+\end{aligned}\]</div>
+<p><em>Step 3: the table.</em> The signs are <span class="arithmatex">\((-1)^j\)</span>, that is <span class="arithmatex">\(+,-,+\)</span>, because each further round of parts subtracts the integral left by the round before.</p>
 <div class="arithmatex">\[\begin{array}{c|c|c}\text{sign}&amp;p^{(j)}&amp;G_{j+1}\\\hline+&amp;x^2-3x&amp;\frac12\sin2x\\-&amp;2x-3&amp;-\frac14\cos2x\\+&amp;2&amp;-\frac18\sin2x\end{array}\]</div>
-<p>Adding the signed products,</p>
-<div class="arithmatex">\[\int\left(x^2-3x\right)\cos2x\,dx=\frac{(x^2-3x)\sin2x}2+\frac{(2x-3)\cos2x}4-\frac{\sin2x}4+C .\]</div>
-<p><em>Check.</em> The derivative of the first term is <span class="arithmatex">\(\frac{(2x-3)\sin2x}2+(x^2-3x)\cos2x\)</span>; of the second, <span class="arithmatex">\(\frac{\cos2x}2-\frac{(2x-3)\sin2x}2\)</span>; of the third, <span class="arithmatex">\(-\frac{\cos2x}2\)</span>. The <span class="arithmatex">\(\sin2x\)</span> terms cancel, the <span class="arithmatex">\(\cos2x\)</span> terms cancel, and <span class="arithmatex">\((x^2-3x)\cos2x\)</span> remains.</p>
+<p><em>Step 4: add the signed products.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\int p\,g\,dx&amp;=(x^2-3x)\tfrac12\sin2x-(2x-3)\left(-\tfrac14\cos2x\right)+2\left(-\tfrac18\sin2x\right)+C &amp;&amp;\text{(rows)}\\
+&amp;=\frac{(x^2-3x)\sin2x}2+\frac{(2x-3)\cos2x}4-\frac{\sin2x}4+C &amp;&amp;\text{(signs)}
+\end{aligned}\]</div>
+<p><em>Conclusion.</em> For all real <span class="arithmatex">\(x\)</span>,</p>
+<div class="arithmatex">\[\int(x^2-3x)\cos2x\,dx=\frac{(x^2-3x)\sin2x}2+\frac{(2x-3)\cos2x}4-\frac{\sin2x}4+C .\]</div>
+<p><em>Check by differentiating.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\frac{d}{dx}\,\frac{(x^2-3x)\sin2x}2&amp;=\frac{(2x-3)\sin2x}2+(x^2-3x)\cos2x &amp;&amp;\text{(Product Rule)}\\
+\frac{d}{dx}\,\frac{(2x-3)\cos2x}4&amp;=\frac{\cos2x}2-\frac{(2x-3)\sin2x}2 &amp;&amp;\text{(Product Rule)}\\
+\frac{d}{dx}\left(-\frac{\sin2x}4\right)&amp;=-\frac{\cos2x}2 &amp;&amp;\text{(Chain Rule)}
+\end{aligned}\]</div>
+<p>The <span class="arithmatex">\(\sin2x\)</span> terms cancel, the two terms <span class="arithmatex">\(\pm\frac12\cos2x\)</span> cancel, and <span class="arithmatex">\((x^2-3x)\cos2x\)</span> remains.</p>
 </div>
 <h2 id="group-2-logarithms-and-inverse-functions">Group 2: Logarithms and inverse functions<a class="headerlink" href="#group-2-logarithms-and-inverse-functions" title="Permanent link">&para;</a></h2>
 <div class="admonition example">
 <p class="admonition-title">Example 8.2.22: A logarithm over a power</p>
 <p><span id="ex-b3"></span></p>
 <p>Find <span class="arithmatex">\(\int\frac{\ln x}{x^2}\,dx\)</span> for <span class="arithmatex">\(x&gt;0\)</span>.</p>
-<p><strong>Solution.</strong> <span class="arithmatex">\(u=\ln x\)</span> (logarithm first), <span class="arithmatex">\(dv=x^{-2}\,dx\)</span>, so <span class="arithmatex">\(du=\frac{dx}x\)</span>, <span class="arithmatex">\(v=-\frac1x\)</span>:</p>
-<div class="arithmatex">\[\int\frac{\ln x}{x^2}\,dx=-\frac{\ln x}x+\int\frac1x\cdot\frac1x\,dx=-\frac{\ln x}x+\int x^{-2}\,dx=-\frac{\ln x}x-\frac1x+C=-\frac{1+\ln x}x+C .\]</div>
-<p><em>Check.</em> <span class="arithmatex">\(\frac{d}{dx}\left[-\frac{1+\ln x}x\right]=-\frac{\frac1x\cdot x-(1+\ln x)}{x^2}=\frac{\ln x}{x^2}\)</span>.</p>
+<p><strong>Solution.</strong> <em>Why this method.</em> A logarithm times a power: differentiating <span class="arithmatex">\(\ln x\)</span> gives a power again, so after one round only powers are left. (The substitution <span class="arithmatex">\(w=\ln x\)</span> would leave an exponential factor.)</p>
+<p><em>Step 1: the table.</em></p>
+<div class="arithmatex">\[\begin{array}{ll}u=\ln x&amp;dv=x^{-2}\,dx\\[2pt]du=\frac{dx}x&amp;v=-\frac1x\end{array}\]</div>
+<p><em>Step 2: the formula.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\int\frac{\ln x}{x^2}\,dx&amp;=-\frac{\ln x}x-\int\left(-\frac1x\right)\frac1x\,dx &amp;&amp;\text{($uv-\int v\,du$)}\\
+&amp;=-\frac{\ln x}x+\int x^{-2}\,dx &amp;&amp;\text{(two minus signs)}\\
+&amp;=-\frac{\ln x}x-\frac1x+C &amp;&amp;\text{(power rule, exponent $-1$)}\\
+&amp;=-\frac{1+\ln x}x+C &amp;&amp;\text{(common denominator)}
+\end{aligned}\]</div>
+<p><em>Conclusion.</em> For <span class="arithmatex">\(x&gt;0\)</span>, <span class="arithmatex">\(\int\frac{\ln x}{x^2}\,dx=-\frac{1+\ln x}x+C\)</span>.</p>
+<p><em>Check.</em> By the Quotient Rule,</p>
+<div class="arithmatex">\[\frac{d}{dx}\left[-\frac{1+\ln x}x\right]=-\frac{\frac1x\cdot x-(1+\ln x)}{x^2}=-\frac{1-1-\ln x}{x^2}=\frac{\ln x}{x^2}.\]</div>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 8.2.23: An inverse sine with a scaled argument</p>
 <p><span id="ex-b4"></span></p>
 <p>Find <span class="arithmatex">\(\int\sin^{-1}(3x)\,dx\)</span> for <span class="arithmatex">\(\lvert x\rvert&lt;\frac13\)</span>.</p>
-<p><strong>Solution.</strong> <span class="arithmatex">\(u=\sin^{-1}3x\)</span>, <span class="arithmatex">\(dv=dx\)</span>, so <span class="arithmatex">\(du=\frac{3\,dx}{\sqrt{1-9x^2}}\)</span> (Chain Rule) and <span class="arithmatex">\(v=x\)</span>:</p>
+<p><strong>Solution.</strong> <em>Why this method.</em> A single inverse function: take <span class="arithmatex">\(dv=dx\)</span>, as in Theorem <a href="#thm-inv">8.2.5</a>. The new integral then has the derivative of the inside of its root in the numerator.</p>
+<p><em>Step 1: the table.</em> The Chain Rule gives <span class="arithmatex">\(du\)</span>.</p>
+<div class="arithmatex">\[\begin{array}{ll}u=\sin^{-1}3x&amp;dv=dx\\[2pt]du=\frac{3\,dx}{\sqrt{1-9x^2}}&amp;v=x\end{array}\]</div>
 <div class="arithmatex">\[\int\sin^{-1}3x\,dx=x\sin^{-1}3x-\int\frac{3x}{\sqrt{1-9x^2}}\,dx .\]</div>
-<p>Let <span class="arithmatex">\(w=1-9x^2\)</span>, <span class="arithmatex">\(dw=-18x\,dx\)</span>, so <span class="arithmatex">\(3x\,dx=-\frac16\,dw\)</span>:</p>
-<div class="arithmatex">\[\int\frac{3x}{\sqrt{1-9x^2}}\,dx=-\frac16\int w^{-1/2}\,dw=-\frac13\sqrt w=-\frac13\sqrt{1-9x^2} .\]</div>
-<p>Therefore</p>
+<p><em>Step 2: inner substitution.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+w&amp;=1-9x^2,\qquad dw=-18x\,dx,\qquad 3x\,dx=-\tfrac16\,dw &amp;&amp;\text{($0&lt;w\le1$)}\\
+\int\frac{3x}{\sqrt{1-9x^2}}\,dx&amp;=-\frac16\int w^{-1/2}\,dw &amp;&amp;\text{(substitute)}\\
+&amp;=-\frac16\cdot2\sqrt w+C_1=-\frac13\sqrt w+C_1 &amp;&amp;\text{(power rule)}\\
+&amp;=-\frac13\sqrt{1-9x^2}+C_1 &amp;&amp;\text{(back to $x$)}
+\end{aligned}\]</div>
+<p><em>Conclusion.</em> On <span class="arithmatex">\(\lvert x\rvert&lt;\frac13\)</span>,</p>
 <div class="arithmatex">\[\int\sin^{-1}3x\,dx=x\sin^{-1}3x+\frac13\sqrt{1-9x^2}+C .\]</div>
 <p><em>Check.</em> <span class="arithmatex">\(\frac{d}{dx}\left[\frac13\sqrt{1-9x^2}\right]=\frac13\cdot\frac{-18x}{2\sqrt{1-9x^2}}=-\frac{3x}{\sqrt{1-9x^2}}\)</span>, which cancels the second term of <span class="arithmatex">\(\frac{d}{dx}\left[x\sin^{-1}3x\right]=\sin^{-1}3x+\frac{3x}{\sqrt{1-9x^2}}\)</span>.</p>
 </div>
@@ -4766,97 +5201,300 @@
 <p class="admonition-title">Example 8.2.24: A decaying exponential times a sine</p>
 <p><span id="ex-b5"></span></p>
 <p>Find <span class="arithmatex">\(\int e^{-3x}\sin2x\,dx\)</span>.</p>
-<p><strong>Solution.</strong> This is Theorem <a href="#thm-cyc">8.2.12</a> with <span class="arithmatex">\(a=-3\)</span>, <span class="arithmatex">\(b=2\)</span>, <span class="arithmatex">\(a^2+b^2=13\)</span>:</p>
-<div class="arithmatex">\[\int e^{-3x}\sin2x\,dx=\frac{e^{-3x}\left(-3\sin2x-2\cos2x\right)}{13}+C=-\frac{e^{-3x}\left(3\sin2x+2\cos2x\right)}{13}+C .\]</div>
-<p><em>Check.</em> <span class="arithmatex">\(\frac{d}{dx}\left[-\frac{e^{-3x}(3\sin2x+2\cos2x)}{13}\right]=-\frac{e^{-3x}\left[-3(3\sin2x+2\cos2x)+6\cos2x-4\sin2x\right]}{13}=-\frac{e^{-3x}\left(-13\sin2x\right)}{13}=e^{-3x}\sin2x\)</span>.</p>
+<p><strong>Solution.</strong> <em>Why this method.</em> An exponential times a sine is the cyclic type. Theorem <a href="#thm-cyc">8.2.12</a> gives the answer at once; we also carry out the two rounds, so that the formula can be reproduced on a blank page. Let <span class="arithmatex">\(I\)</span> be the integral and <span class="arithmatex">\(J=\int e^{-3x}\cos2x\,dx\)</span>.</p>
+<p><em>Round 1.</em></p>
+<div class="arithmatex">\[\begin{array}{ll}u=e^{-3x}&amp;dv=\sin2x\,dx\\[2pt]du=-3e^{-3x}\,dx&amp;v=-\frac12\cos2x\end{array}\]</div>
+<div class="arithmatex">\[\begin{aligned}
+I&amp;=-\tfrac12e^{-3x}\cos2x-\int\left(-\tfrac12\cos2x\right)\left(-3e^{-3x}\right)dx &amp;&amp;\text{($uv-\int v\,du$)}\\
+&amp;=-\tfrac12e^{-3x}\cos2x-\tfrac32J &amp;&amp;\text{($\left(-\tfrac12\right)(-3)=\tfrac32$)}
+\end{aligned}\]</div>
+<p><em>Round 2,</em> with <span class="arithmatex">\(u\)</span> the exponential again.</p>
+<div class="arithmatex">\[\begin{array}{ll}u=e^{-3x}&amp;dv=\cos2x\,dx\\[2pt]du=-3e^{-3x}\,dx&amp;v=\frac12\sin2x\end{array}\]</div>
+<div class="arithmatex">\[\begin{aligned}
+J&amp;=\tfrac12e^{-3x}\sin2x-\int\tfrac12\sin2x\left(-3e^{-3x}\right)dx &amp;&amp;\text{($uv-\int v\,du$)}\\
+&amp;=\tfrac12e^{-3x}\sin2x+\tfrac32I &amp;&amp;\text{(the original returns)}
+\end{aligned}\]</div>
+<p><em>Solve for <span class="arithmatex">\(I\)</span>.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+I&amp;=-\tfrac12e^{-3x}\cos2x-\tfrac32\left(\tfrac12e^{-3x}\sin2x+\tfrac32I\right) &amp;&amp;\text{(insert $J$)}\\
+I&amp;=-\tfrac12e^{-3x}\cos2x-\tfrac34e^{-3x}\sin2x-\tfrac94I &amp;&amp;\text{(multiply out)}\\
+\tfrac{13}4I&amp;=-\tfrac14e^{-3x}\left(3\sin2x+2\cos2x\right) &amp;&amp;\text{(add $\tfrac94I$)}\\
+I&amp;=-\tfrac1{13}e^{-3x}\left(3\sin2x+2\cos2x\right)+C &amp;&amp;\text{(multiply by $\tfrac4{13}$)}
+\end{aligned}\]</div>
+<p><em>Conclusion.</em> For all real <span class="arithmatex">\(x\)</span>, <span class="arithmatex">\(\int e^{-3x}\sin2x\,dx=-\frac{e^{-3x}\left(3\sin2x+2\cos2x\right)}{13}+C\)</span>.</p>
+<p><em>Check.</em> Theorem <a href="#thm-cyc">8.2.12</a> with <span class="arithmatex">\(a=-3\)</span>, <span class="arithmatex">\(b=2\)</span>, <span class="arithmatex">\(a^2+b^2=13\)</span> gives <span class="arithmatex">\(\frac{e^{-3x}(-3\sin2x-2\cos2x)}{13}\)</span>, the same. Differentiating,</p>
+<div class="arithmatex">\[\begin{aligned}
+\frac{d}{dx}\left[-\frac{e^{-3x}(3\sin2x+2\cos2x)}{13}\right]&amp;=-\frac{e^{-3x}\left[-3(3\sin2x+2\cos2x)+6\cos2x-4\sin2x\right]}{13}\\
+&amp;=-\frac{e^{-3x}\left(-13\sin2x\right)}{13},
+\end{aligned}\]</div>
+<p>which is <span class="arithmatex">\(e^{-3x}\sin2x\)</span>.</p>
+<p><em>The picture.</em> The integrand oscillates between the envelopes <span class="arithmatex">\(\pm e^{-3x}\)</span>, which shrink as <span class="arithmatex">\(x\)</span> grows.</p>
+<p><img alt="Diagram: \(y=\exp(-3x)\); \(y=-\exp(-3x)\); \(y=\exp(-3x)\sin2x\); maximum near \((0.29,0.23)\)" class="calc-figure" src="../figures/notes-fig12.svg" width="444" /></p>
+<p>The integrand (solid) inside the envelopes <span class="arithmatex">\(\pm e^{-3x}\)</span> (dashed). The first maximum for <span class="arithmatex">\(x&gt;0\)</span> is where <span class="arithmatex">\(\tan2x=\frac23\)</span>.</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 8.2.25: A cyclic integral after a substitution</p>
 <p><span id="ex-b6"></span></p>
 <p>Find <span class="arithmatex">\(\int\sin(\ln x)\,dx\)</span> for <span class="arithmatex">\(x&gt;0\)</span>.</p>
-<p><strong>Solution.</strong> Let <span class="arithmatex">\(w=\ln x\)</span>, so <span class="arithmatex">\(x=e^w\)</span> and <span class="arithmatex">\(dx=e^w\,dw\)</span>: <span class="arithmatex">\(\int\sin(\ln x)\,dx=\int e^w\sin w\,dw\)</span>. By Theorem <a href="#thm-cyc">8.2.12</a> with <span class="arithmatex">\(a=b=1\)</span> (so <span class="arithmatex">\(a^2+b^2=2\)</span>),</p>
-<div class="arithmatex">\[\int e^w\sin w\,dw=\frac{e^w(\sin w-\cos w)}2+C .\]</div>
-<p>Return to <span class="arithmatex">\(x\)</span> with <span class="arithmatex">\(e^w=x\)</span> and <span class="arithmatex">\(w=\ln x\)</span>:</p>
+<p><strong>Solution.</strong> <em>Why this method.</em> The inner function <span class="arithmatex">\(\ln x\)</span> blocks every direct formula. Naming it turns <span class="arithmatex">\(dx\)</span> into <span class="arithmatex">\(e^w\,dw\)</span>, and the result is exponential times sine, the cyclic type.</p>
+<p><em>Step 1: substitute.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+w&amp;=\ln x,\qquad x=e^w,\qquad dx=e^w\,dw &amp;&amp;\text{($x&gt;0$, all real $w$)}\\
+\int\sin(\ln x)\,dx&amp;=\int e^w\sin w\,dw &amp;&amp;\text{(replace)}
+\end{aligned}\]</div>
+<p><em>Step 2: two rounds of parts.</em> Let <span class="arithmatex">\(S=\int e^w\sin w\,dw\)</span> and <span class="arithmatex">\(K=\int e^w\cos w\,dw\)</span>. In both rounds <span class="arithmatex">\(u\)</span> is the exponential.</p>
+<div class="arithmatex">\[\begin{array}{ll}u=e^w&amp;dv=\sin w\,dw\\[2pt]du=e^w\,dw&amp;v=-\cos w\end{array}\qquad\qquad\begin{array}{ll}u=e^w&amp;dv=\cos w\,dw\\[2pt]du=e^w\,dw&amp;v=\sin w\end{array}\]</div>
+<div class="arithmatex">\[\begin{aligned}
+S&amp;=-e^w\cos w+K &amp;&amp;\text{(round 1: $uv-\int v\,du$)}\\
+K&amp;=e^w\sin w-S &amp;&amp;\text{(round 2: $uv-\int v\,du$)}\\
+S&amp;=-e^w\cos w+e^w\sin w-S &amp;&amp;\text{(insert $K$)}\\
+2S&amp;=e^w\left(\sin w-\cos w\right) &amp;&amp;\text{(add $S$; factor $e^w$)}\\
+S&amp;=\frac{e^w(\sin w-\cos w)}2+C &amp;&amp;\text{(divide by $2$)}
+\end{aligned}\]</div>
+<p>This agrees with Theorem <a href="#thm-cyc">8.2.12</a> for <span class="arithmatex">\(a=b=1\)</span>, <span class="arithmatex">\(a^2+b^2=2\)</span>.</p>
+<p><em>Step 3: back to <span class="arithmatex">\(x\)</span></em> with <span class="arithmatex">\(e^w=x\)</span> and <span class="arithmatex">\(w=\ln x\)</span>.</p>
+<p><em>Conclusion.</em> For <span class="arithmatex">\(x&gt;0\)</span>,</p>
 <div class="arithmatex">\[\int\sin(\ln x)\,dx=\frac{x\left(\sin(\ln x)-\cos(\ln x)\right)}2+C .\]</div>
-<p><em>Check.</em> <span class="arithmatex">\(\frac{d}{dx}\)</span> of this is <span class="arithmatex">\(\frac12\left[\sin(\ln x)-\cos(\ln x)\right]+\frac x2\left[\frac{\cos(\ln x)}x+\frac{\sin(\ln x)}x\right]=\sin(\ln x)\)</span>.</p>
+<p><em>Check by differentiating.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\frac{d}{dx}\,\frac x2\big(\sin(\ln x)-\cos(\ln x)\big)&amp;=\tfrac12\big[\sin(\ln x)-\cos(\ln x)\big] &amp;&amp;\text{(Product Rule)}\\
+&amp;\quad+\tfrac x2\left[\frac{\cos(\ln x)}x+\frac{\sin(\ln x)}x\right] &amp;&amp;\text{(Chain Rule)}\\
+&amp;=\tfrac12\cdot2\sin(\ln x)=\sin(\ln x) &amp;&amp;\text{(cosines cancel)}
+\end{aligned}\]</div>
 </div>
 <h2 id="group-4-definite-integrals">Group 4: Definite integrals<a class="headerlink" href="#group-4-definite-integrals" title="Permanent link">&para;</a></h2>
 <div class="admonition example">
 <p class="admonition-title">Example 8.2.26: Parts twice on an interval</p>
 <p><span id="ex-b7"></span></p>
 <p>Evaluate <span class="arithmatex">\(\int_0^{\pi/2}x^2\cos x\,dx\)</span>.</p>
-<p><strong>Solution.</strong> By the table, with <span class="arithmatex">\(p=x^2\)</span> and <span class="arithmatex">\(g=\cos x\)</span> (<span class="arithmatex">\(G_1=\sin x\)</span>, <span class="arithmatex">\(G_2=-\cos x\)</span>, <span class="arithmatex">\(G_3=-\sin x\)</span>), an antiderivative is <span class="arithmatex">\(x^2\sin x-2x(-\cos x)+2(-\sin x)=x^2\sin x+2x\cos x-2\sin x\)</span>. Evaluate:</p>
-<div class="arithmatex">\[\Big[x^2\sin x+2x\cos x-2\sin x\Big]_0^{\pi/2}=\left(\frac{\pi^2}4+0-2\right)-(0+0-0)=\frac{\pi^2}4-2\approx0.4674 .\]</div>
-<p><em>Check.</em> The integrand is positive on <span class="arithmatex">\(\left(0,\frac\pi2\right]\)</span>, and <span class="arithmatex">\(0\le x^2\cos x\le\frac{\pi^2}4\cdot1\)</span> gives an upper bound far above <span class="arithmatex">\(0.47\)</span>, so the sign and size are plausible.</p>
+<p><strong>Solution.</strong> <em>Why this method.</em> A power times a cosine: two rounds of parts reduce the power to a constant. With limits, each boundary term is evaluated as soon as it appears.</p>
+<p><em>Round 1: table and hypotheses.</em> All the derivatives below are continuous on <span class="arithmatex">\(\left[0,\frac\pi2\right]\)</span>, so Theorem <a href="#thm-parts">8.2.1</a>(2) applies.</p>
+<div class="arithmatex">\[\begin{array}{ll}u=x^2&amp;dv=\cos x\,dx\\[2pt]du=2x\,dx&amp;v=\sin x\end{array}\]</div>
+<div class="arithmatex">\[\begin{aligned}
+\Big[x^2\sin x\Big]_0^{\pi/2}&amp;=\frac{\pi^2}4\cdot1-0=\frac{\pi^2}4 &amp;&amp;\text{(boundary term)}\\
+\int_0^{\pi/2}x^2\cos x\,dx&amp;=\frac{\pi^2}4-\int_0^{\pi/2}2x\sin x\,dx &amp;&amp;\text{(formula with limits)}
+\end{aligned}\]</div>
+<p><em>Round 2: table</em> for <span class="arithmatex">\(\int_0^{\pi/2}2x\sin x\,dx\)</span>.</p>
+<div class="arithmatex">\[\begin{array}{ll}u=2x&amp;dv=\sin x\,dx\\[2pt]du=2\,dx&amp;v=-\cos x\end{array}\]</div>
+<div class="arithmatex">\[\begin{aligned}
+\Big[-2x\cos x\Big]_0^{\pi/2}&amp;=-\pi\cdot0-0=0 &amp;&amp;\text{(boundary term; $\cos\tfrac\pi2=0$)}\\
+\int_0^{\pi/2}2x\sin x\,dx&amp;=0+\int_0^{\pi/2}2\cos x\,dx &amp;&amp;\text{(two minus signs)}\\
+&amp;=\Big[2\sin x\Big]_0^{\pi/2}=2 &amp;&amp;\text{($\sin\tfrac\pi2=1$, $\sin0=0$)}
+\end{aligned}\]</div>
+<p><em>Assemble.</em></p>
+<div class="arithmatex">\[\int_0^{\pi/2}x^2\cos x\,dx=\frac{\pi^2}4-2\approx0.4674 .\]</div>
+<p><em>Conclusion.</em> The integral equals <span class="arithmatex">\(\frac{\pi^2}4-2\approx0.4674\)</span>.</p>
+<p><em>Check by the table.</em> With <span class="arithmatex">\(p=x^2\)</span> and <span class="arithmatex">\(g=\cos x\)</span> (<span class="arithmatex">\(G_1=\sin x\)</span>, <span class="arithmatex">\(G_2=-\cos x\)</span>, <span class="arithmatex">\(G_3=-\sin x\)</span>, signs <span class="arithmatex">\(+,-,+\)</span>), an antiderivative is</p>
+<div class="arithmatex">\[x^2\sin x-2x(-\cos x)+2(-\sin x)=x^2\sin x+2x\cos x-2\sin x,\]</div>
+<p>and between <span class="arithmatex">\(0\)</span> and <span class="arithmatex">\(\frac\pi2\)</span> it changes by <span class="arithmatex">\(\left(\frac{\pi^2}4+0-2\right)-0\)</span>, the same value. Its size is reasonable: <span class="arithmatex">\(0\le x^2\cos x&lt;0.56\)</span> on the interval, so the integral is less than <span class="arithmatex">\(0.56\cdot\frac\pi2\approx0.88\)</span>.</p>
+<p><img alt="Diagram: height \(0.56\); \((1,0.54)\); area \(0.4674\); \(y=x^2\cos x\)" class="calc-figure" src="../figures/notes-fig13.svg" width="398" /></p>
+<p>The region lies inside the rectangle of height <span class="arithmatex">\(0.56\)</span> and width <span class="arithmatex">\(\frac\pi2\)</span>.</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 8.2.27: Area under an inverse tangent</p>
 <p><span id="ex-b8"></span></p>
 <p>Evaluate <span class="arithmatex">\(\int_0^{\sqrt3}\tan^{-1}x\,dx\)</span>.</p>
-<p><strong>Solution.</strong> By Theorem <a href="#thm-inv">8.2.5</a>, an antiderivative is <span class="arithmatex">\(x\tan^{-1}x-\frac12\ln\left(1+x^2\right)\)</span>. At <span class="arithmatex">\(x=\sqrt3\)</span>: <span class="arithmatex">\(\tan^{-1}\sqrt3=\frac\pi3\)</span> and <span class="arithmatex">\(1+3=4\)</span>, so the value is <span class="arithmatex">\(\frac{\sqrt3\,\pi}3-\frac12\ln4=\frac{\pi\sqrt3}3-\ln2\)</span> (using <span class="arithmatex">\(\frac12\ln4=\ln2\)</span>). At <span class="arithmatex">\(x=0\)</span> it is <span class="arithmatex">\(0\)</span>. Hence</p>
+<p><strong>Solution.</strong> <em>Why this method.</em> A single inverse function: take <span class="arithmatex">\(dv=dx\)</span>. We carry the limits through the formula.</p>
+<p><em>Step 1: table and hypotheses.</em> Both <span class="arithmatex">\(u'=\frac1{1+x^2}\)</span> and <span class="arithmatex">\(v'=1\)</span> are continuous on <span class="arithmatex">\([0,\sqrt3]\)</span>.</p>
+<div class="arithmatex">\[\begin{array}{ll}u=\tan^{-1}x&amp;dv=dx\\[2pt]du=\frac{dx}{1+x^2}&amp;v=x\end{array}\]</div>
+<p><em>Step 2: the boundary term.</em></p>
+<div class="arithmatex">\[\Big[x\tan^{-1}x\Big]_0^{\sqrt3}=\sqrt3\cdot\frac\pi3-0=\frac{\sqrt3\,\pi}3 .\]</div>
+<p><em>Step 3: the remaining integral,</em> with an inner substitution.</p>
+<div class="arithmatex">\[\begin{aligned}
+w&amp;=1+x^2,\qquad x\,dx=\tfrac12\,dw &amp;&amp;\text{(substitution)}\\
+x&amp;=0\ \Rightarrow\ w=1,\qquad x=\sqrt3\ \Rightarrow\ w=4 &amp;&amp;\text{(new limits)}\\
+\int_0^{\sqrt3}\frac{x}{1+x^2}\,dx&amp;=\frac12\int_1^4\frac{dw}w=\frac12\big(\ln4-\ln1\big) &amp;&amp;\text{(formula (10), $w&gt;0$)}\\
+&amp;=\frac12\ln4=\ln2 &amp;&amp;\text{($\ln4=2\ln2$)}
+\end{aligned}\]</div>
+<p><em>Step 4: subtract.</em></p>
 <div class="arithmatex">\[\int_0^{\sqrt3}\tan^{-1}x\,dx=\frac{\pi\sqrt3}3-\ln2\approx1.8138-0.6931=1.1207 .\]</div>
+<p><em>Conclusion.</em> The area under <span class="arithmatex">\(y=\tan^{-1}x\)</span> on <span class="arithmatex">\([0,\sqrt3]\)</span> is <span class="arithmatex">\(\frac{\pi\sqrt3}3-\ln2\approx1.1207\)</span>.</p>
+<p><em>Check by a second method: the area to the left.</em> The rectangle <span class="arithmatex">\([0,\sqrt3]\times[0,\frac\pi3]\)</span> is split by the curve <span class="arithmatex">\(x=\tan y\)</span>. So the area wanted is the rectangle minus the area to the left:</p>
+<div class="arithmatex">\[\frac{\pi\sqrt3}3-\int_0^{\pi/3}\tan y\,dy=\frac{\pi\sqrt3}3-\Big[\ln\lvert\sec y\rvert\Big]_0^{\pi/3}=\frac{\pi\sqrt3}3-\ln2,\]</div>
+<p>using formula (14) of Section 8.1 and <span class="arithmatex">\(\sec\frac\pi3=2\)</span>.</p>
+<p><img alt="Diagram: area \(1.1207\); area \(\ln2\); \(y=\arctan x\)" class="calc-figure" src="../figures/notes-fig14.svg" width="402" /></p>
+<p>The blue area under the curve and the orange area to its left fill the rectangle of area <span class="arithmatex">\(\frac{\pi\sqrt3}3\)</span>.</p>
 </div>
 <h2 id="group-5-parts-with-substitution-or-logarithm-powers">Group 5: Parts with substitution or logarithm powers<a class="headerlink" href="#group-5-parts-with-substitution-or-logarithm-powers" title="Permanent link">&para;</a></h2>
 <div class="admonition example">
 <p class="admonition-title">Example 8.2.28: Substitute <span class="arithmatex">\(w=x^2\)</span>, then parts</p>
 <p><span id="ex-b9"></span></p>
 <p>Find <span class="arithmatex">\(\int x^3\cos\left(x^2\right)\,dx\)</span>.</p>
-<p><strong>Solution.</strong> Let <span class="arithmatex">\(w=x^2\)</span>, <span class="arithmatex">\(dw=2x\,dx\)</span>, so <span class="arithmatex">\(x^3\,dx=x^2\cdot x\,dx=\frac12w\,dw\)</span>:</p>
-<div class="arithmatex">\[\int x^3\cos\left(x^2\right)dx=\frac12\int w\cos w\,dw .\]</div>
-<p>By parts, <span class="arithmatex">\(u=w\)</span>, <span class="arithmatex">\(dv=\cos w\,dw\)</span>: <span class="arithmatex">\(\int w\cos w\,dw=w\sin w-\int\sin w\,dw=w\sin w+\cos w+C\)</span>. So</p>
+<p><strong>Solution.</strong> <em>Why this method.</em> The inside function is <span class="arithmatex">\(x^2\)</span>, and <span class="arithmatex">\(x^3\)</span> contains one factor <span class="arithmatex">\(x\)</span> to serve as its derivative. After substituting, a polynomial times a cosine remains.</p>
+<p><em>Step 1: substitute.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+w&amp;=x^2,\qquad dw=2x\,dx,\qquad x\,dx=\tfrac12\,dw &amp;&amp;\text{(new variable)}\\
+x^3\,dx&amp;=x^2\cdot x\,dx=\tfrac12w\,dw &amp;&amp;\text{(split off one $x$)}\\
+\int x^3\cos\left(x^2\right)dx&amp;=\tfrac12\int w\cos w\,dw &amp;&amp;\text{(replace)}
+\end{aligned}\]</div>
+<p><em>Step 2: parts in <span class="arithmatex">\(w\)</span>.</em></p>
+<div class="arithmatex">\[\begin{array}{ll}u=w&amp;dv=\cos w\,dw\\[2pt]du=dw&amp;v=\sin w\end{array}\]</div>
+<div class="arithmatex">\[\begin{aligned}
+\int w\cos w\,dw&amp;=w\sin w-\int\sin w\,dw &amp;&amp;\text{($uv-\int v\,du$)}\\
+&amp;=w\sin w+\cos w+C_1 &amp;&amp;\text{($\int\sin w\,dw=-\cos w$)}
+\end{aligned}\]</div>
+<p><em>Step 3: multiply by <span class="arithmatex">\(\frac12\)</span> and return to <span class="arithmatex">\(x\)</span>.</em></p>
+<p><em>Conclusion.</em> For all real <span class="arithmatex">\(x\)</span>,</p>
 <div class="arithmatex">\[\int x^3\cos\left(x^2\right)dx=\frac{x^2\sin\left(x^2\right)+\cos\left(x^2\right)}2+C .\]</div>
-<p><em>Check.</em> <span class="arithmatex">\(\frac{d}{dx}\frac{x^2\sin x^2+\cos x^2}2=\frac{2x\sin x^2+2x^3\cos x^2-2x\sin x^2}2=x^3\cos x^2\)</span>.</p>
+<p><em>Check.</em> The Product and Chain Rules give</p>
+<div class="arithmatex">\[\frac{d}{dx}\left[\frac{x^2\sin x^2+\cos x^2}2\right]=\frac{2x\sin x^2+2x^3\cos x^2-2x\sin x^2}2=x^3\cos x^2 .\]</div>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 8.2.29: A squared logarithm on an interval</p>
 <p><span id="ex-b10"></span></p>
 <p>Evaluate <span class="arithmatex">\(\int_1^e\frac{(\ln x)^2}{x^2}\,dx\)</span>.</p>
-<p><strong>Solution.</strong> <span class="arithmatex">\(u=(\ln x)^2\)</span>, <span class="arithmatex">\(dv=x^{-2}\,dx\)</span>, so <span class="arithmatex">\(du=\frac{2\ln x}x\,dx\)</span>, <span class="arithmatex">\(v=-\frac1x\)</span>:</p>
-<div class="arithmatex">\[\int\frac{(\ln x)^2}{x^2}\,dx=-\frac{(\ln x)^2}x+2\int\frac{\ln x}{x^2}\,dx .\]</div>
-<p>The last integral is Example <a href="#ex-b3">8.2.22</a>: <span class="arithmatex">\(-\frac{1+\ln x}x\)</span>. So an antiderivative is <span class="arithmatex">\(F(x)=-\frac{(\ln x)^2}x-\frac{2(1+\ln x)}x\)</span>. At <span class="arithmatex">\(x=e\)</span> (<span class="arithmatex">\(\ln e=1\)</span>): <span class="arithmatex">\(F(e)=-\frac1e-\frac4e=-\frac5e\)</span>. At <span class="arithmatex">\(x=1\)</span> (<span class="arithmatex">\(\ln1=0\)</span>): <span class="arithmatex">\(F(1)=0-2=-2\)</span>. Therefore</p>
-<div class="arithmatex">\[\int_1^e\frac{(\ln x)^2}{x^2}\,dx=F(e)-F(1)=2-\frac5e\approx0.1606 .\]</div>
+<p><strong>Solution.</strong> <em>Why this method.</em> Differentiating <span class="arithmatex">\((\ln x)^2\)</span> lowers the power of the logarithm by one, and <span class="arithmatex">\(x^{-2}\)</span> is easy to integrate. So two rounds remove the logarithm.</p>
+<p><em>Round 1: table.</em> All derivatives are continuous on <span class="arithmatex">\([1,e]\)</span>.</p>
+<div class="arithmatex">\[\begin{array}{ll}u=(\ln x)^2&amp;dv=x^{-2}\,dx\\[2pt]du=\frac{2\ln x}x\,dx&amp;v=-\frac1x\end{array}\]</div>
+<div class="arithmatex">\[\begin{aligned}
+\Big[-\frac{(\ln x)^2}x\Big]_1^e&amp;=-\frac1e-0=-\frac1e &amp;&amp;\text{(boundary term; $\ln e=1$, $\ln1=0$)}\\
+\int_1^e\frac{(\ln x)^2}{x^2}\,dx&amp;=-\frac1e+2\int_1^e\frac{\ln x}{x^2}\,dx &amp;&amp;\text{(two minus signs)}
+\end{aligned}\]</div>
+<p><em>Round 2: table.</em> This is the integral of Example <a href="#ex-b3">8.2.22</a>, now with limits.</p>
+<div class="arithmatex">\[\begin{array}{ll}u=\ln x&amp;dv=x^{-2}\,dx\\[2pt]du=\frac{dx}x&amp;v=-\frac1x\end{array}\]</div>
+<div class="arithmatex">\[\begin{aligned}
+\Big[-\frac{\ln x}x\Big]_1^e&amp;=-\frac1e-0=-\frac1e &amp;&amp;\text{(boundary term)}\\
+\int_1^ex^{-2}\,dx&amp;=\Big[-\frac1x\Big]_1^e=1-\frac1e &amp;&amp;\text{(power rule)}\\
+\int_1^e\frac{\ln x}{x^2}\,dx&amp;=-\frac1e+1-\frac1e=1-\frac2e &amp;&amp;\text{(add)}
+\end{aligned}\]</div>
+<p><em>Assemble.</em></p>
+<div class="arithmatex">\[\int_1^e\frac{(\ln x)^2}{x^2}\,dx=-\frac1e+2\left(1-\frac2e\right)=2-\frac5e\approx0.1606 .\]</div>
+<p><em>Conclusion.</em> The integral equals <span class="arithmatex">\(2-\frac5e\approx0.1606\)</span>.</p>
+<p><em>Check by a second method.</em> Put <span class="arithmatex">\(w=\ln x\)</span>, so <span class="arithmatex">\(x=e^w\)</span>, <span class="arithmatex">\(dx=e^w\,dw\)</span>, with new limits <span class="arithmatex">\(w=0\)</span> and <span class="arithmatex">\(w=1\)</span>. The integral becomes <span class="arithmatex">\(\int_0^1w^2e^{-w}\,dw\)</span>. The closed formula of Theorem <a href="#thm-redexp">8.2.10</a> with <span class="arithmatex">\(a=-1\)</span>, <span class="arithmatex">\(n=2\)</span> gives the antiderivative <span class="arithmatex">\(-e^{-w}\left(w^2+2w+2\right)\)</span>, so the value is <span class="arithmatex">\(-\frac5e+2\)</span>.</p>
+<p><img alt="Diagram: area \(0.1606\); \(y=(\ln x)^2/x^2\)" class="calc-figure" src="../figures/notes-fig15.svg" width="409" /></p>
+<p>The region under <span class="arithmatex">\(y=(\ln x)^2/x^2\)</span> on <span class="arithmatex">\([1,e]\)</span>. The curve rises on the whole interval and reaches its maximum height <span class="arithmatex">\(e^{-2}\)</span> at <span class="arithmatex">\(x=e\)</span>.</p>
 </div>
 <h2 id="group-6-reduction-formulas">Group 6: Reduction formulas<a class="headerlink" href="#group-6-reduction-formulas" title="Permanent link">&para;</a></h2>
 <div class="admonition example">
 <p class="admonition-title">Example 8.2.30: The fourth power of the sine</p>
 <p><span id="ex-b11"></span></p>
 <p>Find <span class="arithmatex">\(\int\sin^4x\,dx\)</span>.</p>
-<p><strong>Solution.</strong> Theorem <a href="#thm-redtrig">8.2.11</a> with <span class="arithmatex">\(n=4\)</span>, then with <span class="arithmatex">\(n=2\)</span>:</p>
-<div class="arithmatex">\[\int\sin^4x\,dx=-\frac{\sin^3x\cos x}4+\frac34\int\sin^2x\,dx,\qquad\int\sin^2x\,dx=-\frac{\sin x\cos x}2+\frac x2 .\]</div>
-<p>Substituting the second into the first and multiplying out <span class="arithmatex">\(\frac34\)</span>,</p>
+<p><strong>Solution.</strong> <em>Why this method.</em> An even power of the sine alone: there is no spare factor for a substitution. The reduction formula lowers the exponent by <span class="arithmatex">\(2\)</span> each time, so two uses reach <span class="arithmatex">\(\int1\,dx\)</span>.</p>
+<p><em>Step 1: parts for the fourth power</em> (Theorem <a href="#thm-redtrig">8.2.11</a> with <span class="arithmatex">\(n=4\)</span>, shown in full).</p>
+<div class="arithmatex">\[\begin{array}{ll}u=\sin^3x&amp;dv=\sin x\,dx\\[2pt]du=3\sin^2x\cos x\,dx&amp;v=-\cos x\end{array}\]</div>
+<div class="arithmatex">\[\begin{aligned}
+\int\sin^4x\,dx&amp;=-\sin^3x\cos x+3\int\sin^2x\cos^2x\,dx &amp;&amp;\text{($uv-\int v\,du$)}\\
+&amp;=-\sin^3x\cos x+3\int\sin^2x\,dx-3\int\sin^4x\,dx &amp;&amp;\text{($\cos^2x=1-\sin^2x$)}\\
+4\int\sin^4x\,dx&amp;=-\sin^3x\cos x+3\int\sin^2x\,dx &amp;&amp;\text{(add $3\int\sin^4x\,dx$)}\\
+\int\sin^4x\,dx&amp;=-\frac{\sin^3x\cos x}4+\frac34\int\sin^2x\,dx &amp;&amp;\text{(divide by $4$)}
+\end{aligned}\]</div>
+<p><em>Step 2: parts for the square</em> (<span class="arithmatex">\(n=2\)</span>).</p>
+<div class="arithmatex">\[\begin{array}{ll}u=\sin x&amp;dv=\sin x\,dx\\[2pt]du=\cos x\,dx&amp;v=-\cos x\end{array}\]</div>
+<div class="arithmatex">\[\begin{aligned}
+\int\sin^2x\,dx&amp;=-\sin x\cos x+\int\cos^2x\,dx &amp;&amp;\text{($uv-\int v\,du$)}\\
+&amp;=-\sin x\cos x+\int1\,dx-\int\sin^2x\,dx &amp;&amp;\text{($\cos^2x=1-\sin^2x$)}\\
+2\int\sin^2x\,dx&amp;=-\sin x\cos x+x+C_0 &amp;&amp;\text{(add $\int\sin^2x\,dx$)}\\
+\int\sin^2x\,dx&amp;=-\frac{\sin x\cos x}2+\frac x2+C_1 &amp;&amp;\text{(divide by $2$)}
+\end{aligned}\]</div>
+<p><em>Step 3: substitute and multiply out <span class="arithmatex">\(\frac34\)</span>.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\int\sin^4x\,dx&amp;=-\frac{\sin^3x\cos x}4+\frac34\left(-\frac{\sin x\cos x}2+\frac x2\right)+C &amp;&amp;\text{(insert Step 2)}\\
+&amp;=-\frac{\sin^3x\cos x}4-\frac{3\sin x\cos x}8+\frac{3x}8+C &amp;&amp;\text{($\tfrac34\cdot\tfrac12=\tfrac38$)}
+\end{aligned}\]</div>
+<p><em>Conclusion.</em> For all real <span class="arithmatex">\(x\)</span>,</p>
 <div class="arithmatex">\[\int\sin^4x\,dx=-\frac{\sin^3x\cos x}4-\frac{3\sin x\cos x}8+\frac{3x}8+C .\]</div>
-<p><em>Check by a second method.</em> Using <span class="arithmatex">\(\sin^2x=\frac{1-\cos2x}2\)</span>, <span class="arithmatex">\(\sin^4x=\frac{1-2\cos2x+\cos^22x}4\)</span> and <span class="arithmatex">\(\cos^22x=\frac{1+\cos4x}2\)</span> give <span class="arithmatex">\(\sin^4x=\frac38-\frac12\cos2x+\frac18\cos4x\)</span>, whose antiderivative is <span class="arithmatex">\(\frac{3x}8-\frac{\sin2x}4+\frac{\sin4x}{32}\)</span>. The two answers differ by <span class="arithmatex">\(0\)</span> (they are the same function).</p>
+<p><em>Check by a second method.</em> Reduce the power with identities.</p>
+<div class="arithmatex">\[\begin{aligned}
+\sin^4x&amp;=\left(\frac{1-\cos2x}2\right)^2=\frac{1-2\cos2x+\cos^22x}4 &amp;&amp;\text{(square)}\\
+&amp;=\frac{1-2\cos2x}4+\frac{1+\cos4x}8 &amp;&amp;\text{($\cos^22x=\tfrac{1+\cos4x}2$)}\\
+&amp;=\frac38-\frac12\cos2x+\frac18\cos4x &amp;&amp;\text{($\tfrac14+\tfrac18=\tfrac38$)}
+\end{aligned}\]</div>
+<p>Integrating gives <span class="arithmatex">\(\frac{3x}8-\frac{\sin2x}4+\frac{\sin4x}{32}\)</span>. To compare, use <span class="arithmatex">\(\sin2x=2\sin x\cos x\)</span> and <span class="arithmatex">\(\sin4x=2\sin2x\cos2x=4\sin x\cos x\left(1-2\sin^2x\right)\)</span>:</p>
+<div class="arithmatex">\[-\frac{\sin2x}4+\frac{\sin4x}{32}=-\frac{\sin x\cos x}2+\frac{\sin x\cos x}8-\frac{\sin^3x\cos x}4=-\frac{3\sin x\cos x}8-\frac{\sin^3x\cos x}4 .\]</div>
+<p>So the two antiderivatives are the same function.</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 8.2.31: A fourth power times an exponential</p>
 <p><span id="ex-b12"></span></p>
 <p>Evaluate <span class="arithmatex">\(\int_0^1x^4e^x\,dx\)</span>.</p>
-<p><strong>Solution.</strong> By Theorem <a href="#thm-redexp">8.2.10</a> with <span class="arithmatex">\(a=1\)</span>, <span class="arithmatex">\(n=4\)</span>, an antiderivative is <span class="arithmatex">\(F(x)=e^x\left(x^4-4x^3+12x^2-24x+24\right)\)</span> (the coefficients are <span class="arithmatex">\(\frac{4!}{k!}\)</span> with alternating signs: <span class="arithmatex">\(1,4,12,24,24\)</span>). Then <span class="arithmatex">\(F(1)=e(1-4+12-24+24)=9e\)</span> and <span class="arithmatex">\(F(0)=24\)</span>, so</p>
+<p><strong>Solution.</strong> <em>Why this method.</em> Four rounds of parts would be needed. The closed formula of Theorem <a href="#thm-redexp">8.2.10</a> does them all at once.</p>
+<p><em>Step 1: the coefficients</em> for <span class="arithmatex">\(a=1\)</span>, <span class="arithmatex">\(n=4\)</span> are <span class="arithmatex">\((-1)^{4-k}\frac{4!}{k!}\)</span>.</p>
+<div class="arithmatex">\[\begin{array}{c|ccccc}k&amp;4&amp;3&amp;2&amp;1&amp;0\\\hline(-1)^{4-k}\,4!/k!&amp;1&amp;-4&amp;12&amp;-24&amp;24\end{array}\]</div>
+<p>So an antiderivative is <span class="arithmatex">\(F(x)=e^x\left(x^4-4x^3+12x^2-24x+24\right)\)</span>.</p>
+<p><em>Step 2: the same by recursion.</em> With <span class="arithmatex">\(I_n=\int_0^1x^ne^x\,dx\)</span>, parts with <span class="arithmatex">\(u=x^n\)</span>, <span class="arithmatex">\(dv=e^x\,dx\)</span>, <span class="arithmatex">\(du=nx^{n-1}\,dx\)</span>, <span class="arithmatex">\(v=e^x\)</span> gives the boundary term <span class="arithmatex">\(\big[x^ne^x\big]_0^1=e\)</span> (for <span class="arithmatex">\(n\ge1\)</span>) and <span class="arithmatex">\(I_n=e-nI_{n-1}\)</span>. Hence</p>
+<div class="arithmatex">\[\begin{aligned}
+I_0&amp;=e-1 &amp;&amp;\text{(direct)}\\
+I_1&amp;=e-I_0=1,\qquad I_2=e-2I_1=e-2 &amp;&amp;\text{($n=1,2$)}\\
+I_3&amp;=e-3I_2=6-2e,\qquad I_4=e-4I_3=9e-24 &amp;&amp;\text{($n=3,4$)}
+\end{aligned}\]</div>
+<p><em>Step 3: from <span class="arithmatex">\(F\)</span>.</em> <span class="arithmatex">\(F(1)=e(1-4+12-24+24)=9e\)</span> and <span class="arithmatex">\(F(0)=24\)</span>.</p>
+<p><em>Conclusion.</em></p>
 <div class="arithmatex">\[\int_0^1x^4e^x\,dx=9e-24\approx0.4645 .\]</div>
-<p><em>Check.</em> On <span class="arithmatex">\([0,1]\)</span>, <span class="arithmatex">\(0\le x^4e^x\le e\)</span> and the integrand is small except near <span class="arithmatex">\(x=1\)</span>; <span class="arithmatex">\(0.46\)</span> is below <span class="arithmatex">\(\int_0^1e\,x^4\,dx=\frac e5\approx0.54\)</span>, as it must be, since <span class="arithmatex">\(e^x\le e\)</span>.</p>
+<p><em>Check by bounds.</em> On <span class="arithmatex">\([0,1]\)</span> we have <span class="arithmatex">\(1\le e^x\le e\)</span>, so the integral lies between <span class="arithmatex">\(\int_0^1x^4\,dx=\frac15=0.2\)</span> and <span class="arithmatex">\(e\int_0^1x^4\,dx=\frac e5\approx0.5437\)</span>. The value <span class="arithmatex">\(0.4645\)</span> lies between them, nearer the upper bound because <span class="arithmatex">\(x^4\)</span> puts its weight near <span class="arithmatex">\(x=1\)</span>.</p>
+<p><img alt="Diagram: " class="calc-figure" src="../figures/notes-fig16.svg" width="382" /></p>
+<p>The integrand lies between <span class="arithmatex">\(x^4\)</span> and <span class="arithmatex">\(ex^4\)</span> on <span class="arithmatex">\([0,1]\)</span>.</p>
 </div>
 <h2 id="group-7-proofs">Group 7: Proofs<a class="headerlink" href="#group-7-proofs" title="Permanent link">&para;</a></h2>
 <div class="admonition example">
 <p class="admonition-title">Example 8.2.32: An integral identity for <span class="arithmatex">\(f f''\)</span></p>
 <p><span id="ex-b13"></span></p>
 <p>Let <span class="arithmatex">\(f\)</span> be twice differentiable on <span class="arithmatex">\([a,b]\)</span> with <span class="arithmatex">\(f''\)</span> continuous and <span class="arithmatex">\(f(a)=f(b)=0\)</span>. Prove that <span class="arithmatex">\(\int_a^bf(x)f''(x)\,dx=-\int_a^b\left(f'(x)\right)^2dx\)</span>, and use it to check it for <span class="arithmatex">\(f=\sin x\)</span> on <span class="arithmatex">\([0,\pi]\)</span>.</p>
-<p><strong>Proof.</strong> Take <span class="arithmatex">\(u=f\)</span>, <span class="arithmatex">\(dv=f''\,dx\)</span>, so <span class="arithmatex">\(du=f'\,dx\)</span> and <span class="arithmatex">\(v=f'\)</span> (both <span class="arithmatex">\(f'\)</span> and <span class="arithmatex">\(f''\)</span> are continuous, so the definite form of Theorem <a href="#thm-parts">8.2.1</a> applies):</p>
-<div class="arithmatex">\[\int_a^bff''\,dx=\Big[ff'\Big]_a^b-\int_a^b\left(f'\right)^2dx=f(b)f'(b)-f(a)f'(a)-\int_a^b\left(f'\right)^2dx=-\int_a^b\left(f'\right)^2dx,\]</div>
-<p>because <span class="arithmatex">\(f(a)=f(b)=0\)</span>. For <span class="arithmatex">\(f=\sin x\)</span> on <span class="arithmatex">\([0,\pi]\)</span> we have <span class="arithmatex">\(f(0)=f(\pi)=0\)</span>, <span class="arithmatex">\(f''=-\sin x\)</span> and <span class="arithmatex">\(f'=\cos x\)</span>, so <span class="arithmatex">\(\int_0^\pi\sin x\cdot(-\sin x)\,dx=-\int_0^\pi\cos^2x\,dx\)</span>. Both sides equal <span class="arithmatex">\(-\frac\pi2\)</span>.</p>
+<p><strong>Proof.</strong> <em>Why this method.</em> The left side contains <span class="arithmatex">\(f''\)</span> and the right side has two copies of <span class="arithmatex">\(f'\)</span>. So the plan is to integrate <span class="arithmatex">\(f''\)</span> once and differentiate <span class="arithmatex">\(f\)</span> once: that is parts.</p>
+<p><em>Step 1: choose and tabulate.</em></p>
+<div class="arithmatex">\[\begin{array}{ll}u=f&amp;dv=f''\,dx\\[2pt]du=f'\,dx&amp;v=f'\end{array}\]</div>
+<p><em>Step 2: check the hypotheses of Theorem <a href="#thm-parts">8.2.1</a>(2).</em> Since <span class="arithmatex">\(f''\)</span> exists, <span class="arithmatex">\(f'\)</span> is differentiable, hence continuous. So <span class="arithmatex">\(u'=f'\)</span> is continuous, and <span class="arithmatex">\(v'=f''\)</span> is continuous by assumption.</p>
+<p><em>Step 3: apply the formula.</em></p>
+<div class="arithmatex">\[\int_a^bf\,f''\,dx=\Big[f\,f'\Big]_a^b-\int_a^bf'\cdot f'\,dx .\]</div>
+<p><em>Step 4: the boundary term.</em></p>
+<div class="arithmatex">\[\Big[f\,f'\Big]_a^b=f(b)f'(b)-f(a)f'(a)=0\cdot f'(b)-0\cdot f'(a)=0 .\]</div>
+<p><em>Step 5: conclude.</em> Therefore <span class="arithmatex">\(\int_a^bf\,f''\,dx=-\int_a^b\left(f'\right)^2dx\)</span>.</p>
+<p><em>Conclusion.</em> The identity holds for every <span class="arithmatex">\(f\)</span> with the stated hypotheses. Since the right side is never positive when <span class="arithmatex">\(a&lt;b\)</span>, neither is <span class="arithmatex">\(\int_a^bf\,f''\,dx\)</span>.</p>
+<p><em>Check: the example <span class="arithmatex">\(f=\sin x\)</span> on <span class="arithmatex">\([0,\pi]\)</span>.</em> Here <span class="arithmatex">\(f(0)=f(\pi)=0\)</span>, <span class="arithmatex">\(f'=\cos x\)</span> and <span class="arithmatex">\(f''=-\sin x\)</span>. Each side is computed on its own:</p>
+<div class="arithmatex">\[\begin{aligned}
+\int_0^\pi\sin x\,(-\sin x)\,dx&amp;=-\int_0^\pi\sin^2x\,dx=-\frac\pi2 &amp;&amp;\text{($\sin^2x=\tfrac{1-\cos2x}2$)}\\
+-\int_0^\pi\cos^2x\,dx&amp;=-\frac\pi2 &amp;&amp;\text{($\cos^2x=\tfrac{1+\cos2x}2$)}
+\end{aligned}\]</div>
+<p>Both sides equal <span class="arithmatex">\(-\frac\pi2\)</span>.</p>
+<p><em>Common mistake.</em> Dropping the boundary term without saying why. It vanishes only because <span class="arithmatex">\(f(a)=f(b)=0\)</span>; for <span class="arithmatex">\(f=x\)</span> on <span class="arithmatex">\([0,1]\)</span> the left side is <span class="arithmatex">\(0\)</span>, while <span class="arithmatex">\(-\int_0^11\,dx=-1\)</span>.</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 8.2.33: Wallis’s integrals</p>
 <p><span id="ex-b14"></span></p>
 <p>Let <span class="arithmatex">\(W_m=\int_0^{\pi/2}\sin^{2m}x\,dx\)</span> for <span class="arithmatex">\(m\ge0\)</span>. Prove that <span class="arithmatex">\(W_m=\frac\pi2\cdot\frac{1\cdot3\cdot5\cdots(2m-1)}{2\cdot4\cdot6\cdots(2m)}\)</span> (an empty product is <span class="arithmatex">\(1\)</span>), and evaluate <span class="arithmatex">\(W_3\)</span>.</p>
-<p><strong>Proof.</strong> By induction on <span class="arithmatex">\(m\)</span>. For <span class="arithmatex">\(m=0\)</span>: <span class="arithmatex">\(W_0=\int_0^{\pi/2}1\,dx=\frac\pi2\)</span>, which is <span class="arithmatex">\(\frac\pi2\)</span> times the empty quotient <span class="arithmatex">\(1\)</span>. Suppose the formula holds for <span class="arithmatex">\(m-1\)</span> where <span class="arithmatex">\(m\ge1\)</span>. By the definite form in Theorem <a href="#thm-redtrig">8.2.11</a> with <span class="arithmatex">\(n=2m\ge2\)</span>,</p>
-<div class="arithmatex">\[W_m=\frac{2m-1}{2m}\,W_{m-1}=\frac{2m-1}{2m}\cdot\frac\pi2\cdot\frac{1\cdot3\cdots(2m-3)}{2\cdot4\cdots(2m-2)}=\frac\pi2\cdot\frac{1\cdot3\cdots(2m-3)(2m-1)}{2\cdot4\cdots(2m-2)(2m)},\]</div>
-<p>which is the formula for <span class="arithmatex">\(m\)</span>. For <span class="arithmatex">\(m=3\)</span>:</p>
+<p><strong>Proof.</strong> <em>Why this method.</em> The reduction formula connects <span class="arithmatex">\(W_m\)</span> to <span class="arithmatex">\(W_{m-1}\)</span>, so the plan is induction on <span class="arithmatex">\(m\)</span>.</p>
+<p><em>Base case <span class="arithmatex">\(m=0\)</span>.</em> <span class="arithmatex">\(W_0=\int_0^{\pi/2}1\,dx=\frac\pi2\)</span>, which is <span class="arithmatex">\(\frac\pi2\)</span> times the quotient of two empty products, <span class="arithmatex">\(1\)</span>.</p>
+<p><em>Induction hypothesis.</em> Let <span class="arithmatex">\(m\ge1\)</span> and suppose the formula holds for <span class="arithmatex">\(m-1\)</span>:</p>
+<div class="arithmatex">\[W_{m-1}=\frac\pi2\cdot\frac{1\cdot3\cdots(2m-3)}{2\cdot4\cdots(2m-2)} .\]</div>
+<p><em>Inductive step.</em> Since <span class="arithmatex">\(2m\ge2\)</span>, the definite form in Theorem <a href="#thm-redtrig">8.2.11</a> applies with <span class="arithmatex">\(n=2m\)</span>.</p>
+<div class="arithmatex">\[\begin{aligned}
+W_m&amp;=\frac{2m-1}{2m}\int_0^{\pi/2}\sin^{2m-2}x\,dx &amp;&amp;\text{(reduction formula)}\\
+&amp;=\frac{2m-1}{2m}\,W_{m-1} &amp;&amp;\text{($2m-2=2(m-1)$)}\\
+&amp;=\frac{2m-1}{2m}\cdot\frac\pi2\cdot\frac{1\cdot3\cdots(2m-3)}{2\cdot4\cdots(2m-2)} &amp;&amp;\text{(hypothesis)}\\
+&amp;=\frac\pi2\cdot\frac{1\cdot3\cdots(2m-3)(2m-1)}{2\cdot4\cdots(2m-2)(2m)} &amp;&amp;\text{(append the new factors)}
+\end{aligned}\]</div>
+<p>This is the formula for <span class="arithmatex">\(m\)</span>. By induction it holds for all <span class="arithmatex">\(m\ge0\)</span>.</p>
+<p><em>The value <span class="arithmatex">\(W_3\)</span>.</em></p>
 <div class="arithmatex">\[W_3=\frac\pi2\cdot\frac{1\cdot3\cdot5}{2\cdot4\cdot6}=\frac\pi2\cdot\frac{15}{48}=\frac{5\pi}{32}\approx0.4909 .\]</div>
+<p><em>Conclusion.</em> The product formula holds for all <span class="arithmatex">\(m\ge0\)</span>, and <span class="arithmatex">\(W_3=\frac{5\pi}{32}\)</span>.</p>
+<p><em>Check.</em> The value agrees with the recursion computed after Theorem <a href="#thm-redtrig">8.2.11</a>. <em>Common mistake:</em> using the indefinite formula and forgetting to say that its boundary term vanishes at both limits.</p>
 </div>
 <h2 id="answers-and-discussion">Answers and discussion<a class="headerlink" href="#answers-and-discussion" title="Permanent link">&para;</a></h2>
-<p><strong>Knowledge Check <a href="#kc-kcfirst">8.2.1</a>.</strong> Take <span class="arithmatex">\(u=x\)</span>, <span class="arithmatex">\(dv=e^{-3x}\,dx\)</span>, so <span class="arithmatex">\(du=dx\)</span>, <span class="arithmatex">\(v=-\frac13e^{-3x}\)</span>. Then <span class="arithmatex">\(\int xe^{-3x}\,dx=-\frac13xe^{-3x}+\frac13\int e^{-3x}\,dx=-\frac13xe^{-3x}-\frac19e^{-3x}+C\)</span>. Check: the derivative is <span class="arithmatex">\(-\frac13e^{-3x}+xe^{-3x}+\frac13e^{-3x}=xe^{-3x}\)</span>.</p>
-<p><strong>Knowledge Check <a href="#kc-kcasin">8.2.2</a>.</strong> By Theorem <a href="#thm-inv">8.2.5</a>, an antiderivative of <span class="arithmatex">\(\sin^{-1}x\)</span> is <span class="arithmatex">\(x\sin^{-1}x+\sqrt{1-x^2}\)</span>. At <span class="arithmatex">\(\frac12\)</span>: <span class="arithmatex">\(\frac12\cdot\frac\pi6+\frac{\sqrt3}2=\frac\pi{12}+\frac{\sqrt3}2\)</span>. At <span class="arithmatex">\(0\)</span>: <span class="arithmatex">\(0+1=1\)</span>. So <span class="arithmatex">\(\int_0^{1/2}\sin^{-1}x\,dx=\frac\pi{12}+\frac{\sqrt3}2-1\approx0.1278\)</span>.</p>
-<p><strong>Knowledge Check <a href="#kc-kcred">8.2.3</a>.</strong> With <span class="arithmatex">\(n=3\)</span>: <span class="arithmatex">\(\int\cos^3x\,dx=\frac{\cos^2x\sin x}3+\frac23\int\cos x\,dx=\frac{\cos^2x\sin x}3+\frac23\sin x+C\)</span>. Replace <span class="arithmatex">\(\cos^2x=1-\sin^2x\)</span>: <span class="arithmatex">\(\frac{\sin x-\sin^3x}3+\frac{2\sin x}3=\sin x-\frac13\sin^3x\)</span>.</p>
+<p><strong>Knowledge Check <a href="#kc-kcfirst">8.2.1</a>.</strong> <em>Why this method.</em> It is a polynomial times an exponential, so the polynomial is differentiated: <span class="arithmatex">\(u=x\)</span>, <span class="arithmatex">\(dv=e^{-3x}\,dx\)</span>.</p>
+<div class="arithmatex">\[\begin{array}{ll}u=x&amp;dv=e^{-3x}\,dx\\[2pt]du=dx&amp;v=-\frac13e^{-3x}\end{array}\]</div>
+<div class="arithmatex">\[\begin{aligned}
+\int xe^{-3x}\,dx&amp;=-\tfrac13xe^{-3x}-\int\left(-\tfrac13e^{-3x}\right)dx &amp;&amp;\text{($uv-\int v\,du$)}\\
+&amp;=-\tfrac13xe^{-3x}+\tfrac13\int e^{-3x}\,dx &amp;&amp;\text{(two minus signs)}\\
+&amp;=-\tfrac13xe^{-3x}-\tfrac19e^{-3x}+C &amp;&amp;\text{(formula (9), $a=-3$)}
+\end{aligned}\]</div>
+<p>The answer holds for all real <span class="arithmatex">\(x\)</span>. <em>Check:</em> the derivative is <span class="arithmatex">\(-\frac13e^{-3x}+xe^{-3x}+\frac13e^{-3x}=xe^{-3x}\)</span>.</p>
+<p>A common slip is to write <span class="arithmatex">\(v=e^{-3x}\)</span> without the factor <span class="arithmatex">\(-\frac13\)</span>; differentiating <span class="arithmatex">\(v\)</span> catches it at once.</p>
+<p><strong>Knowledge Check <a href="#kc-kcasin">8.2.2</a>.</strong> <em>Why this method.</em> A single inverse function, so <span class="arithmatex">\(dv=dx\)</span>; Theorem <a href="#thm-inv">8.2.5</a> records the result: an antiderivative of <span class="arithmatex">\(\sin^{-1}x\)</span> on <span class="arithmatex">\((-1,1)\)</span> is <span class="arithmatex">\(x\sin^{-1}x+\sqrt{1-x^2}\)</span>. The interval <span class="arithmatex">\(\left[0,\frac12\right]\)</span> lies inside <span class="arithmatex">\((-1,1)\)</span>.</p>
+<div class="arithmatex">\[\begin{aligned}
+F\left(\tfrac12\right)&amp;=\tfrac12\cdot\tfrac\pi6+\sqrt{\tfrac34}=\tfrac\pi{12}+\tfrac{\sqrt3}2 &amp;&amp;\text{($\sin^{-1}\tfrac12=\tfrac\pi6$)}\\
+F(0)&amp;=0+1=1 &amp;&amp;\text{($\sin^{-1}0=0$)}\\
+\int_0^{1/2}\sin^{-1}x\,dx&amp;=\tfrac\pi{12}+\tfrac{\sqrt3}2-1\approx0.1278 &amp;&amp;\text{(subtract)}
+\end{aligned}\]</div>
+<p><em>Check by a bound.</em> The graph of <span class="arithmatex">\(\sin^{-1}x\)</span> curves upward on <span class="arithmatex">\(\left[0,\frac12\right]\)</span>, so it lies below the chord from <span class="arithmatex">\((0,0)\)</span> to <span class="arithmatex">\((\frac12,\frac\pi6)\)</span> and above its tangent <span class="arithmatex">\(y=x\)</span>. The area is between <span class="arithmatex">\(\frac18=0.125\)</span> and <span class="arithmatex">\(\frac12\cdot\frac12\cdot\frac\pi6=\frac\pi{24}\approx0.1309\)</span>.</p>
+<p><img alt="Diagram: area \(0.1278\); \(y=\arcsin x\)" class="calc-figure" src="../figures/notes-fig17.svg" width="370" /></p>
+<p>The curve lies between the tangent <span class="arithmatex">\(y=x\)</span> (lower dashed line) and the chord (upper dashed line).</p>
+<p><strong>Knowledge Check <a href="#kc-kcred">8.2.3</a>.</strong> <em>Why this method.</em> An odd power of the cosine alone; the reduction formula lowers <span class="arithmatex">\(3\)</span> to <span class="arithmatex">\(1\)</span> in one step. It is parts with <span class="arithmatex">\(u=\cos^2x\)</span>, <span class="arithmatex">\(dv=\cos x\,dx\)</span>, <span class="arithmatex">\(du=-2\cos x\sin x\,dx\)</span>, <span class="arithmatex">\(v=\sin x\)</span>.</p>
+<div class="arithmatex">\[\begin{aligned}
+\int\cos^3x\,dx&amp;=\frac{\cos^2x\sin x}3+\frac23\int\cos x\,dx &amp;&amp;\text{($n=3$)}\\
+&amp;=\frac{\cos^2x\sin x}3+\frac23\sin x+C &amp;&amp;\text{(all real $x$)}\\
+&amp;=\frac{(1-\sin^2x)\sin x}3+\frac{2\sin x}3+C &amp;&amp;\text{($\cos^2x=1-\sin^2x$)}\\
+&amp;=\sin x-\frac13\sin^3x+C &amp;&amp;\text{($\tfrac13+\tfrac23=1$)}
+\end{aligned}\]</div>
+<p><em>Check:</em> <span class="arithmatex">\(\frac{d}{dx}\left[\sin x-\frac13\sin^3x\right]=\cos x-\sin^2x\cos x=\cos x\left(1-\sin^2x\right)=\cos^3x\)</span>.</p>
 
 
 
