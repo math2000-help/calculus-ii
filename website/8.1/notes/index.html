@@ -4207,8 +4207,9 @@
 <p>check an antiderivative by differentiating it and a definite integral by a numerical value, and recognize the common errors.</p>
 </li>
 </ul>
+<p><strong>How to read the worked solutions.</strong> Every solution begins with a line headed <em>Why this method</em>, which says what in the integrand points to the method. The calculation follows in numbered steps. In a displayed calculation the reason for a line stands in the right-hand column, in parentheses. A substitution is always written out in full: the new variable <span class="arithmatex">\(u\)</span>, its differential <span class="arithmatex">\(du\)</span>, the part of the integrand that each of them replaces, the integral in <span class="arithmatex">\(u\)</span>, and (for an indefinite integral) the return to <span class="arithmatex">\(x\)</span> with the constant <span class="arithmatex">\(C\)</span> and the interval on which the answer holds. For a definite integral each new limit is computed, and the hypotheses of the substitution rule are checked. Absolute values and signs are justified before they are dropped. Each solution ends with a <em>conclusion</em> and a <em>check</em>: differentiating the answer, computing it a second way, or comparing it with bounds or a numerical value that were obtained independently. Decimal values are rounded to the nearest unit in the last digit shown.</p>
 <h2 id="the-substitution-method-and-why-it-works">The substitution method and why it works<a class="headerlink" href="#the-substitution-method-and-why-it-works" title="Permanent link">&para;</a></h2>
-<p>An <em>antiderivative</em> of <span class="arithmatex">\(f\)</span> on an interval <span class="arithmatex">\(I\)</span> is a function <span class="arithmatex">\(F\)</span> with <span class="arithmatex">\(F'=f\)</span> on <span class="arithmatex">\(I\)</span>, and <span class="arithmatex">\(\int f(x)\,dx=F(x)+C\)</span> means “<span class="arithmatex">\(F(x)\)</span> plus an arbitrary constant”. By Calculus I (a consequence of the Mean Value Theorem), two antiderivatives of <span class="arithmatex">\(f\)</span> on an interval differ by a constant, so this describes all of them.</p>
+<p>An <em>antiderivative</em> of <span class="arithmatex">\(f\)</span> on an interval <span class="arithmatex">\(I\)</span> is a function <span class="arithmatex">\(F\)</span> with <span class="arithmatex">\(F'=f\)</span> on <span class="arithmatex">\(I\)</span>, and <span class="arithmatex">\(\int f(x)\,dx=F(x)+C\)</span> means “<span class="arithmatex">\(F(x)\)</span> plus an arbitrary constant”. By Calculus I (a consequence of the Mean Value Theorem), two antiderivatives of <span class="arithmatex">\(f\)</span> on an interval differ by a constant, so this describes all of them. At an endpoint that belongs to <span class="arithmatex">\(I\)</span>, the derivative <span class="arithmatex">\(F'\)</span> means the one-sided derivative.</p>
 <div class="admonition theorem">
 <p class="admonition-title">Theorem 8.1.1: The substitution rule</p>
 <p><span id="thm-subst"></span></p>
@@ -4218,14 +4219,37 @@
 <p><strong>(2)</strong> <em>Definite integrals.</em> If in addition <span class="arithmatex">\(g'\)</span> is continuous on <span class="arithmatex">\([a,b]\subseteq J\)</span>, then</p>
 <div class="arithmatex">\[\int_a^b f(g(x))\,g'(x)\,dx=\int_{g(a)}^{g(b)}f(u)\,du .\]</div>
 </div>
-<p><em>Proof.</em> Since <span class="arithmatex">\(f\)</span> is continuous on the interval <span class="arithmatex">\(I\)</span>, the Fundamental Theorem of Calculus (the part that differentiates an integral) gives an antiderivative of <span class="arithmatex">\(f\)</span> on <span class="arithmatex">\(I\)</span>: fix <span class="arithmatex">\(c\in I\)</span> and put <span class="arithmatex">\(F(u)=\int_c^uf(s)\,ds\)</span>, so <span class="arithmatex">\(F'=f\)</span>.</p>
-<p>(1) For <span class="arithmatex">\(x\in J\)</span> the number <span class="arithmatex">\(g(x)\)</span> lies in <span class="arithmatex">\(I\)</span>, so <span class="arithmatex">\(F(g(x))\)</span> is defined, and the Chain Rule gives</p>
-<div class="arithmatex">\[\frac{d}{dx}F(g(x))=F'(g(x))\,g'(x)=f(g(x))\,g'(x).\]</div>
-<p>So <span class="arithmatex">\(F\circ g\)</span> is an antiderivative of <span class="arithmatex">\(f(g(x))g'(x)\)</span> on <span class="arithmatex">\(J\)</span>. Any other antiderivative on <span class="arithmatex">\(J\)</span> differs from it by a constant, which gives the displayed formula.</p>
-<p>(2) The function <span class="arithmatex">\(h(x)=f(g(x))g'(x)\)</span> is continuous on <span class="arithmatex">\([a,b]\)</span>, because <span class="arithmatex">\(g\)</span>, <span class="arithmatex">\(g'\)</span> and <span class="arithmatex">\(f\)</span> are continuous. By part (1), <span class="arithmatex">\(F\circ g\)</span> is an antiderivative of <span class="arithmatex">\(h\)</span> on <span class="arithmatex">\([a,b]\)</span>, so the Fundamental Theorem of Calculus (the part that evaluates an integral with an antiderivative) gives</p>
-<div class="arithmatex">\[\int_a^bh(x)\,dx=F(g(b))-F(g(a)).\]</div>
-<p>The set <span class="arithmatex">\(g([a,b])\)</span> is an interval (Intermediate Value Theorem) inside <span class="arithmatex">\(I\)</span> that contains <span class="arithmatex">\(g(a)\)</span> and <span class="arithmatex">\(g(b)\)</span>; <span class="arithmatex">\(f\)</span> is continuous on it and <span class="arithmatex">\(F'=f\)</span>, so the same theorem gives <span class="arithmatex">\(\int_{g(a)}^{g(b)}f(u)\,du=F(g(b))-F(g(a))\)</span> (also when <span class="arithmatex">\(g(b)&lt;g(a)\)</span>, with the convention <span class="arithmatex">\(\int_p^q=-\int_q^p\)</span>). The two integrals are equal. ◻ ∎</p>
-<p>Notice what the proof uses and what it does not use. It uses only the Chain Rule, so <em>substitution is the Chain Rule read backward</em>. It does not need <span class="arithmatex">\(g\)</span> to be one-to-one or increasing, and in part (2) it shows that the new limits of integration are the <em>values</em> <span class="arithmatex">\(g(a)\)</span> and <span class="arithmatex">\(g(b)\)</span>. The symbols <span class="arithmatex">\(u=g(x)\)</span> and <span class="arithmatex">\(du=g'(x)\,dx\)</span> are bookkeeping that automate the theorem: <span class="arithmatex">\(\frac{du}{dx}=g'(x)\)</span> is written as <span class="arithmatex">\(du=g'(x)\,dx\)</span>, and then “replace <span class="arithmatex">\(g(x)\)</span> by <span class="arithmatex">\(u\)</span> and <span class="arithmatex">\(g'(x)\,dx\)</span> by <span class="arithmatex">\(du\)</span>”.</p>
+<p><em>Proof.</em> <em>Hypotheses.</em> (H1) <span class="arithmatex">\(g\)</span> is differentiable on the interval <span class="arithmatex">\(J\)</span>. (H2) <span class="arithmatex">\(I\)</span> is an interval with <span class="arithmatex">\(g(x)\in I\)</span> for every <span class="arithmatex">\(x\in J\)</span>. (H3) <span class="arithmatex">\(f\)</span> is continuous on <span class="arithmatex">\(I\)</span>. For part (2) also (H4): <span class="arithmatex">\(g'\)</span> is continuous on <span class="arithmatex">\([a,b]\subseteq J\)</span>.</p>
+<p><em>Step 0: antiderivatives of <span class="arithmatex">\(f\)</span> exist.</em> Fix a point <span class="arithmatex">\(p\in I\)</span> and define <span class="arithmatex">\(\Phi(u)=\int_p^uf(s)\,ds\)</span> for <span class="arithmatex">\(u\in I\)</span>. By (H3) and the Fundamental Theorem of Calculus (the part that differentiates an integral), <span class="arithmatex">\(\Phi'=f\)</span> on <span class="arithmatex">\(I\)</span>. So the antiderivative <span class="arithmatex">\(F\)</span> named in part (1) is never missing.</p>
+<p><em>Part (1), Step 1: the composition is defined.</em> Take <span class="arithmatex">\(x\in J\)</span>. By (H2) the number <span class="arithmatex">\(g(x)\)</span> lies in <span class="arithmatex">\(I\)</span>, so <span class="arithmatex">\(F(g(x))\)</span> makes sense.</p>
+<p><em>Part (1), Step 2: differentiate.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\frac{d}{dx}F(g(x))&amp;=F'(g(x))\,g'(x) &amp;&amp;\text{(Chain Rule, using (H1))}\\
+&amp;=f(g(x))\,g'(x) &amp;&amp;\text{($F'=f$ on $I$, and $g(x)\in I$)}
+\end{aligned}\]</div>
+<p>So <span class="arithmatex">\(F\circ g\)</span> is an antiderivative of <span class="arithmatex">\(f(g(x))\,g'(x)\)</span> on <span class="arithmatex">\(J\)</span>.</p>
+<p><em>Part (1), Step 3: every antiderivative.</em> Because <span class="arithmatex">\(J\)</span> is an interval, any other antiderivative of <span class="arithmatex">\(f(g(x))\,g'(x)\)</span> on <span class="arithmatex">\(J\)</span> equals <span class="arithmatex">\(F(g(x))+C\)</span> for a constant <span class="arithmatex">\(C\)</span>. This is the first equality in the display. The second equality is only notation: <span class="arithmatex">\(\int f(u)\,du=F(u)+C\)</span>, and then <span class="arithmatex">\(u\)</span> is replaced by <span class="arithmatex">\(g(x)\)</span>.</p>
+<p><em>Part (2), Step 1: the integral on the left exists.</em> Let <span class="arithmatex">\(F\)</span> be an antiderivative of <span class="arithmatex">\(f\)</span> on <span class="arithmatex">\(I\)</span> (Step 0). Put <span class="arithmatex">\(h(x)=f(g(x))\,g'(x)\)</span>. On <span class="arithmatex">\([a,b]\)</span> the function <span class="arithmatex">\(g\)</span> is continuous by (H1), <span class="arithmatex">\(f\)</span> is continuous on <span class="arithmatex">\(I\supseteq g([a,b])\)</span> by (H3), and <span class="arithmatex">\(g'\)</span> is continuous by (H4). Compositions and products of continuous functions are continuous, so <span class="arithmatex">\(h\)</span> is continuous on <span class="arithmatex">\([a,b]\)</span>.</p>
+<p><em>Part (2), Step 2: evaluate the left side.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\int_a^bf(g(x))\,g'(x)\,dx&amp;=\Big[F(g(x))\Big]_a^b &amp;&amp;\text{($F\circ g$ is an antiderivative of $h$)}\\
+&amp;=F(g(b))-F(g(a)) &amp;&amp;\text{(Fundamental Theorem of Calculus)}
+\end{aligned}\]</div>
+<p><em>Part (2), Step 3: evaluate the right side.</em> The set <span class="arithmatex">\(g([a,b])\)</span> is an interval (Intermediate Value Theorem) that lies in <span class="arithmatex">\(I\)</span> and contains <span class="arithmatex">\(g(a)\)</span> and <span class="arithmatex">\(g(b)\)</span>. So <span class="arithmatex">\(f\)</span> is continuous, with antiderivative <span class="arithmatex">\(F\)</span>, on the whole segment between <span class="arithmatex">\(g(a)\)</span> and <span class="arithmatex">\(g(b)\)</span>. There are three cases.</p>
+<ul>
+<li>
+<p><em>Case <span class="arithmatex">\(g(a)&lt;g(b)\)</span>:</em> the Fundamental Theorem gives <span class="arithmatex">\(\int_{g(a)}^{g(b)}f(u)\,du=F(g(b))-F(g(a))\)</span>.</p>
+</li>
+<li>
+<p><em>Case <span class="arithmatex">\(g(a)=g(b)\)</span>:</em> the integral is <span class="arithmatex">\(0\)</span>, and <span class="arithmatex">\(F(g(b))-F(g(a))=0\)</span>.</p>
+</li>
+<li>
+<p><em>Case <span class="arithmatex">\(g(a)&gt;g(b)\)</span>:</em> by the convention <span class="arithmatex">\(\int_p^q=-\int_q^p\)</span>,</p>
+<div class="arithmatex">\[\int_{g(a)}^{g(b)}f(u)\,du=-\int_{g(b)}^{g(a)}f(u)\,du=-\big(F(g(a))-F(g(b))\big)=F(g(b))-F(g(a)).\]</div>
+</li>
+</ul>
+<p><em>Part (2), Step 4: compare.</em> In every case the right side equals <span class="arithmatex">\(F(g(b))-F(g(a))\)</span>, which by Step 2 is the left side. ◻ ∎</p>
+<p>Notice what the proof uses and what it does not use. Part (1) uses only the Chain Rule, so <em>substitution is the Chain Rule read backward</em>. The proof does not need <span class="arithmatex">\(g\)</span> to be one-to-one or increasing, and in part (2) it shows that the new limits of integration are the <em>values</em> <span class="arithmatex">\(g(a)\)</span> and <span class="arithmatex">\(g(b)\)</span>, in that order. The symbols <span class="arithmatex">\(u=g(x)\)</span> and <span class="arithmatex">\(du=g'(x)\,dx\)</span> are bookkeeping that automate the theorem: <span class="arithmatex">\(\frac{du}{dx}=g'(x)\)</span> is written as <span class="arithmatex">\(du=g'(x)\,dx\)</span>, and then “replace <span class="arithmatex">\(g(x)\)</span> by <span class="arithmatex">\(u\)</span> and <span class="arithmatex">\(g'(x)\,dx\)</span> by <span class="arithmatex">\(du\)</span>”.</p>
 <div class="admonition procedure">
 <p class="admonition-title">Procedure 8.1.2: Substitution</p>
 <p><span id="proc-subst"></span></p>
@@ -4248,22 +4272,62 @@
 <p class="admonition-title">Example 8.1.3: An indefinite substitution</p>
 <p><span id="ex-m1"></span></p>
 <p>Find <span class="arithmatex">\(\int x^2\sqrt{x^3+7}\,dx\)</span>.</p>
-<p><strong>Solution.</strong> The expression <span class="arithmatex">\(x^3+7\)</span> sits inside the root, and its derivative <span class="arithmatex">\(3x^2\)</span> appears in the integrand up to the constant factor <span class="arithmatex">\(3\)</span>. So let <span class="arithmatex">\(u=x^3+7\)</span>. Then <span class="arithmatex">\(du=3x^2\,dx\)</span>, that is, <span class="arithmatex">\(x^2\,dx=\frac13\,du\)</span>. Replacing each piece,</p>
-<div class="arithmatex">\[\int x^2\sqrt{x^3+7}\,dx=\int\sqrt u\cdot\frac13\,du=\frac13\int u^{1/2}\,du=\frac13\cdot\frac23u^{3/2}+C=\frac29\,(x^3+7)^{3/2}+C .\]</div>
-<p>The antiderivative of <span class="arithmatex">\(u^{1/2}\)</span> is <span class="arithmatex">\(\frac{u^{3/2}}{3/2}=\frac23u^{3/2}\)</span> (power rule), and in the last step <span class="arithmatex">\(u\)</span> is replaced by <span class="arithmatex">\(x^3+7\)</span>.</p>
-<p><em>Check by differentiating.</em> By the Chain Rule,</p>
-<div class="arithmatex">\[\frac{d}{dx}\left[\frac29(x^3+7)^{3/2}\right]=\frac29\cdot\frac32(x^3+7)^{1/2}\cdot3x^2=x^2\sqrt{x^3+7},\]</div>
-<p>which is the original integrand.</p>
+<p><strong>Solution.</strong> <em>Why this method.</em> The expression <span class="arithmatex">\(x^3+7\)</span> sits inside the root, and its derivative <span class="arithmatex">\(3x^2\)</span> appears outside the root up to the constant factor <span class="arithmatex">\(3\)</span>. That is the pattern <span class="arithmatex">\(f(g(x))\,g'(x)\)</span>.</p>
+<p><em>Step 1: choose <span class="arithmatex">\(u\)</span> and compute <span class="arithmatex">\(du\)</span>.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+u&amp;=x^3+7 &amp;&amp;\text{(the inside function)}\\
+\frac{du}{dx}&amp;=3x^2 &amp;&amp;\text{(power rule)}\\
+du&amp;=3x^2\,dx &amp;&amp;\text{(differential form)}\\
+x^2\,dx&amp;=\tfrac13\,du &amp;&amp;\text{(divide by $3$)}
+\end{aligned}\]</div>
+<p><em>Step 2: replace every piece, integrate, and return to <span class="arithmatex">\(x\)</span>.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\int x^2\sqrt{x^3+7}\,dx&amp;=\int\sqrt{x^3+7}\cdot x^2\,dx &amp;&amp;\text{(reorder the factors)}\\
+&amp;=\int\sqrt u\cdot\frac13\,du &amp;&amp;\text{(substitute $u$ and $x^2\,dx$)}\\
+&amp;=\frac13\int u^{1/2}\,du &amp;&amp;\text{(constant factor out; $\surd u=u^{1/2}$)}\\
+&amp;=\frac13\cdot\frac{u^{3/2}}{3/2}+C &amp;&amp;\text{(power rule, exponent $\tfrac12+1=\tfrac32$)}\\
+&amp;=\frac13\cdot\frac23\,u^{3/2}+C &amp;&amp;\text{(dividing by $\tfrac32$ is multiplying by $\tfrac23$)}\\
+&amp;=\frac29\,(x^3+7)^{3/2}+C &amp;&amp;\text{(multiply; put back $u=x^3+7$)}
+\end{aligned}\]</div>
+<p><em>Step 3: the interval.</em> The root needs <span class="arithmatex">\(x^3+7\ge0\)</span>, that is <span class="arithmatex">\(x\ge-\sqrt[3]7\)</span>. In Theorem <a href="#thm-subst">8.1.1</a>(1) take <span class="arithmatex">\(g(x)=x^3+7\)</span> on <span class="arithmatex">\(J=[-\sqrt[3]7,\infty)\)</span>, <span class="arithmatex">\(I=[0,\infty)\)</span> and <span class="arithmatex">\(f(u)=\frac13\sqrt u\)</span>, which is continuous on <span class="arithmatex">\(I\)</span>.</p>
+<p><em>Conclusion.</em> On <span class="arithmatex">\([-\sqrt[3]7,\infty)\)</span>,</p>
+<div class="arithmatex">\[\int x^2\sqrt{x^3+7}\,dx=\frac29\,(x^3+7)^{3/2}+C .\]</div>
+<p><em>Check by differentiating.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\frac{d}{dx}\left[\frac29(x^3+7)^{3/2}\right]&amp;=\frac29\cdot\frac32(x^3+7)^{1/2}\cdot3x^2 &amp;&amp;\text{(Chain Rule)}\\
+&amp;=\frac13\,(x^3+7)^{1/2}\cdot3x^2 &amp;&amp;\text{($\tfrac29\cdot\tfrac32=\tfrac13$)}\\
+&amp;=x^2\sqrt{x^3+7} &amp;&amp;\text{($\tfrac13\cdot3=1$): the integrand}
+\end{aligned}\]</div>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 8.1.4: A definite substitution: change the limits</p>
 <p><span id="ex-m2"></span></p>
 <p>Evaluate <span class="arithmatex">\(\int_0^2\frac{x}{x^2+1}\,dx\)</span>.</p>
-<p><strong>Solution.</strong> Let <span class="arithmatex">\(u=x^2+1\)</span>, so <span class="arithmatex">\(du=2x\,dx\)</span> and <span class="arithmatex">\(x\,dx=\frac12\,du\)</span>. The limits belong to <span class="arithmatex">\(x\)</span>, so they must be converted with <span class="arithmatex">\(u=x^2+1\)</span>: when <span class="arithmatex">\(x=0\)</span>, <span class="arithmatex">\(u=1\)</span>; when <span class="arithmatex">\(x=2\)</span>, <span class="arithmatex">\(u=5\)</span>. Then (Theorem <a href="#thm-subst">8.1.1</a>(2))</p>
-<div class="arithmatex">\[\int_0^2\frac{x}{x^2+1}\,dx=\frac12\int_1^5\frac{du}{u}=\frac12\Big[\ln\lvert u\rvert\Big]_1^5=\frac12(\ln5-\ln1)=\frac12\ln5\approx0.8047 .\]</div>
-<p>(Here <span class="arithmatex">\(u&gt;0\)</span>, so <span class="arithmatex">\(\ln\lvert u\rvert=\ln u\)</span>, and <span class="arithmatex">\(\ln 1=0\)</span>.) The figure below shows the two integrals: the regions have different shapes but the <em>same area</em>.</p>
-<p><em>Check.</em> Method (B): <span class="arithmatex">\(\frac{d}{dx}\frac12\ln(x^2+1)=\frac12\cdot\frac{2x}{x^2+1}=\frac{x}{x^2+1}\)</span>, and <span class="arithmatex">\(\frac12\ln(2^2+1)-\frac12\ln(0^2+1)=\frac12\ln5\)</span>. A numerical integration of the original integral gives <span class="arithmatex">\(0.80472\)</span>, in agreement.</p>
-<p><img alt="Diagram: \(x=2\); area \(\frac12\ln5\); $\displaystyle\int_0^2\frac{x; \(u=1\); \(u=5\); area \(\frac12\ln5\); $\displaystyle\int_1^5\frac{1" class="calc-figure" src="../figures/notes-fig1.svg" width="513" /></p>
+<p><strong>Solution.</strong> <em>Why this method.</em> The numerator <span class="arithmatex">\(x\)</span> is, up to the factor <span class="arithmatex">\(2\)</span>, the derivative of the denominator <span class="arithmatex">\(x^2+1\)</span>. So <span class="arithmatex">\(u=x^2+1\)</span> turns the integrand into a multiple of <span class="arithmatex">\(\frac1u\)</span>.</p>
+<p><em>Step 1: the substitution.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+u&amp;=x^2+1 &amp;&amp;\text{(the denominator)}\\
+du&amp;=2x\,dx &amp;&amp;\text{(power rule)}\\
+x\,dx&amp;=\tfrac12\,du &amp;&amp;\text{(divide by $2$)}
+\end{aligned}\]</div>
+<p><em>Step 2: hypotheses of Theorem <a href="#thm-subst">8.1.1</a>(2).</em> The function <span class="arithmatex">\(g(x)=x^2+1\)</span> has the continuous derivative <span class="arithmatex">\(2x\)</span> on <span class="arithmatex">\([0,2]\)</span>. It increases from <span class="arithmatex">\(1\)</span> to <span class="arithmatex">\(5\)</span>, so <span class="arithmatex">\(g([0,2])=[1,5]\)</span>, and <span class="arithmatex">\(f(u)=\frac1{2u}\)</span> is continuous there.</p>
+<p><em>Step 3: new limits.</em> The limits <span class="arithmatex">\(0\)</span> and <span class="arithmatex">\(2\)</span> are values of <span class="arithmatex">\(x\)</span>, so they are converted with <span class="arithmatex">\(u=x^2+1\)</span>:</p>
+<div class="arithmatex">\[\begin{aligned}
+x=0:&amp;\quad u=0^2+1=1 &amp;&amp;\text{(lower limit)}\\
+x=2:&amp;\quad u=2^2+1=5 &amp;&amp;\text{(upper limit)}
+\end{aligned}\]</div>
+<p><em>Step 4: integrate in <span class="arithmatex">\(u\)</span>.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\int_0^2\frac{x}{x^2+1}\,dx&amp;=\int_1^5\frac1u\cdot\frac12\,du &amp;&amp;\text{(substitute, with the new limits)}\\
+&amp;=\frac12\int_1^5\frac{du}{u} &amp;&amp;\text{(constant factor out)}\\
+&amp;=\frac12\Big[\ln\lvert u\rvert\Big]_1^5 &amp;&amp;\text{(antiderivative of $1/u$)}\\
+&amp;=\frac12\Big[\ln u\Big]_1^5 &amp;&amp;\text{($u&gt;0$ on $[1,5]$, so $\lvert u\rvert=u$)}\\
+&amp;=\frac12(\ln5-\ln1) &amp;&amp;\text{(upper value minus lower value)}\\
+&amp;=\frac12\ln5\approx0.8047 &amp;&amp;\text{($\ln1=0$)}
+\end{aligned}\]</div>
+<p><em>Conclusion.</em> <span class="arithmatex">\(\int_0^2\frac{x}{x^2+1}\,dx=\frac12\ln5\)</span>. The figure below shows the two integrals: the regions have different shapes but the <em>same area</em>.</p>
+<p><em>Check (method (B), a second route).</em> First, <span class="arithmatex">\(\frac{d}{dx}\frac12\ln(x^2+1)=\frac12\cdot\frac{2x}{x^2+1}=\frac{x}{x^2+1}\)</span>, so with the original limits the value is <span class="arithmatex">\(\frac12\ln(2^2+1)-\frac12\ln(0^2+1)=\frac12\ln5\)</span>.</p>
+<p><img alt="Diagram: \(x=0\); \(x=2\); area \(\frac12\ln5\); \(y=x/(x^2+1)\); \(u=1\); \(u=5\); area \(\frac12\ln5\); \(y=1/(2u)\); \(u=x^2+1\) sends \([0,2]\) to \([1,5]\)" class="calc-figure" src="../figures/notes-fig1.svg" width="513" /></p>
 </div>
 <div class="admonition think">
 <p class="admonition-title">Pause and think 8.1.1: Substituting with a function that is not one-to-one</p>
@@ -4271,17 +4335,44 @@
 <p>Use <span class="arithmatex">\(u=x^2\)</span> in <span class="arithmatex">\(\int_{-1}^{1}xe^{x^2}\,dx\)</span>. Both limits become <span class="arithmatex">\(1\)</span>, so the integral in <span class="arithmatex">\(u\)</span> runs from <span class="arithmatex">\(1\)</span> to <span class="arithmatex">\(1\)</span> and equals <span class="arithmatex">\(0\)</span>. Is that answer right, even though <span class="arithmatex">\(u=x^2\)</span> turns the two halves of <span class="arithmatex">\([-1,1]\)</span> into the same interval <span class="arithmatex">\([0,1]\)</span>? Which part of the proof of Theorem <a href="#thm-subst">8.1.1</a> explains why no difficulty arises?</p>
 <details class="success">
 <summary>Answer and discussion</summary>
-<p>The answer <span class="arithmatex">\(0\)</span> is right: the integrand <span class="arithmatex">\(xe^{x^2}\)</span> is odd, so its integral over <span class="arithmatex">\([-1,1]\)</span> is <span class="arithmatex">\(0\)</span> (Example <a href="#ex-b9">8.1.23</a>). The substitution rule needs only that <span class="arithmatex">\(u=g(x)\)</span> is differentiable with a continuous derivative and that <span class="arithmatex">\(f\)</span> is continuous on the interval that <span class="arithmatex">\(g\)</span> maps onto; it does not need <span class="arithmatex">\(g\)</span> to be one-to-one. In the proof, the Chain Rule shows <span class="arithmatex">\(F(g(x))\)</span> is an antiderivative of <span class="arithmatex">\(f(g(x))g'(x)\)</span>, and the Fundamental Theorem gives <span class="arithmatex">\(F(g(1))-F(g(-1))=F(1)-F(1)=0\)</span>. Here the two halves of the integral cancel: one contributes <span class="arithmatex">\(\frac{e-1}2\)</span> and the other <span class="arithmatex">\(-\frac{e-1}2\)</span>.</p>
+<p><em>The answer <span class="arithmatex">\(0\)</span> is right.</em> The substitution rule asks only that <span class="arithmatex">\(g(x)=x^2\)</span> have a continuous derivative on <span class="arithmatex">\([-1,1]\)</span> and that <span class="arithmatex">\(f\)</span> be continuous on an interval that contains <span class="arithmatex">\(g([-1,1])=[0,1]\)</span>. It never asks <span class="arithmatex">\(g\)</span> to be one-to-one.</p>
+<p><em>The substitution.</em> <span class="arithmatex">\(u=x^2\)</span>, <span class="arithmatex">\(du=2x\,dx\)</span>, so <span class="arithmatex">\(x\,dx=\frac12\,du\)</span>. At <span class="arithmatex">\(x=-1\)</span>, <span class="arithmatex">\(u=1\)</span>; at <span class="arithmatex">\(x=1\)</span>, <span class="arithmatex">\(u=1\)</span>. Hence</p>
+<div class="arithmatex">\[\int_{-1}^1xe^{x^2}\,dx=\frac12\int_1^1e^u\,du=0 .\]</div>
+<p><em>Which part of the proof explains it.</em> Step 2 of Part (1), the Chain Rule, shows that <span class="arithmatex">\(F(g(x))=\frac12e^{x^2}\)</span> is an antiderivative of <span class="arithmatex">\(xe^{x^2}\)</span> on all of <span class="arithmatex">\([-1,1]\)</span>. The Fundamental Theorem, in Step 2 of Part (2), then needs only its values at the ends: <span class="arithmatex">\(F(g(1))-F(g(-1))=F(1)-F(1)=0\)</span>. What <span class="arithmatex">\(g\)</span> does in between, going from <span class="arithmatex">\(1\)</span> down to <span class="arithmatex">\(0\)</span> and back, is irrelevant.</p>
+<p><em>Check by halves.</em> The integrand is odd, so Example <a href="#ex-b9">8.1.23</a> also gives <span class="arithmatex">\(0\)</span>. Explicitly,</p>
+<div class="arithmatex">\[\int_0^1xe^{x^2}\,dx=\frac{e-1}2,\qquad\int_{-1}^0xe^{x^2}\,dx=-\frac{e-1}2,\]</div>
+<p>and the two halves cancel.</p>
+<p><img alt="Diagram: \(1\); \(-1\); \(+(e-1)/2\); \(-(e-1)/2\); \(u=x^2\), drawn with \(u\) doubled" class="calc-figure" src="../figures/notes-fig17.svg" width="751" /></p>
+<p>Left: the integrand, with signed areas that cancel. Right: <span class="arithmatex">\(u=x^2\)</span> starts at <span class="arithmatex">\(1\)</span>, falls to <span class="arithmatex">\(0\)</span> and returns to <span class="arithmatex">\(1\)</span>.</p>
 </details>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 8.1.5: A common error: the limits are not changed</p>
 <p><span id="ex-m3"></span></p>
 <p>A student evaluates <span class="arithmatex">\(\int_0^3x\sqrt{x^2+16}\,dx\)</span> by substituting <span class="arithmatex">\(u=x^2+16\)</span> and writes <span class="arithmatex">\(\frac12\int_0^3\sqrt u\,du=\frac12\cdot\frac23\big[u^{3/2}\big]_0^3=\frac13\cdot3\sqrt3=\sqrt3\approx1.73\)</span>. Find the mistake and give the correct value.</p>
-<p><strong>Solution.</strong> The limits <span class="arithmatex">\(0\)</span> and <span class="arithmatex">\(3\)</span> are values of <span class="arithmatex">\(x\)</span>, but the integral is now in <span class="arithmatex">\(u\)</span>, so they must be converted. This is the mistake. Correctly, <span class="arithmatex">\(u=x^2+16\)</span> gives <span class="arithmatex">\(u=16\)</span> at <span class="arithmatex">\(x=0\)</span> and <span class="arithmatex">\(u=25\)</span> at <span class="arithmatex">\(x=3\)</span>, and <span class="arithmatex">\(x\,dx=\frac12\,du\)</span>, so</p>
-<div class="arithmatex">\[\int_0^3x\sqrt{x^2+16}\,dx=\frac12\int_{16}^{25}u^{1/2}\,du=\frac12\cdot\frac23\Big[u^{3/2}\Big]_{16}^{25}=\frac13\left(125-64\right)=\frac{61}{3}\approx20.33 ,\]</div>
-<p>because <span class="arithmatex">\(25^{3/2}=125\)</span> and <span class="arithmatex">\(16^{3/2}=64\)</span>.</p>
-<p><em>Why the first answer cannot be right.</em> For <span class="arithmatex">\(0\le x\le3\)</span> we have <span class="arithmatex">\(\sqrt{x^2+16}\ge4\)</span> and <span class="arithmatex">\(\le5\)</span>, so <span class="arithmatex">\(4x\le x\sqrt{x^2+16}\le5x\)</span> and the integral lies between <span class="arithmatex">\(\int_0^34x\,dx=18\)</span> and <span class="arithmatex">\(\int_0^35x\,dx=\frac{45}2=22.5\)</span>. The value <span class="arithmatex">\(\sqrt3\)</span> is far outside this range, and <span class="arithmatex">\(\frac{61}3\)</span> is inside it. (Using method (B) gives the same result: <span class="arithmatex">\(\frac13(x^2+16)^{3/2}\big|_0^3=\frac13(125-64)\)</span>.)</p>
+<p><strong>Solution.</strong> <em>Why this method.</em> The substitution itself is sensible, because <span class="arithmatex">\(x\,dx\)</span> is half of <span class="arithmatex">\(du\)</span>. So the error must be in how the substitution was carried out, and we redo it line by line.</p>
+<p><em>Step 1: the mistake.</em> The limits <span class="arithmatex">\(0\)</span> and <span class="arithmatex">\(3\)</span> are values of <span class="arithmatex">\(x\)</span>, but the student’s integral is in <span class="arithmatex">\(u\)</span>. In <span class="arithmatex">\(\int_0^3\sqrt u\,du\)</span> the numbers <span class="arithmatex">\(0\)</span> and <span class="arithmatex">\(3\)</span> are read as values of <span class="arithmatex">\(u\)</span>. They must be converted.</p>
+<p><em>Step 2: the substitution, with the hypotheses.</em> Let <span class="arithmatex">\(u=x^2+16\)</span>. Then <span class="arithmatex">\(du=2x\,dx\)</span>, so <span class="arithmatex">\(x\,dx=\frac12\,du\)</span>. The derivative <span class="arithmatex">\(g'(x)=2x\)</span> is continuous on <span class="arithmatex">\([0,3]\)</span>, <span class="arithmatex">\(g\)</span> increases from <span class="arithmatex">\(16\)</span> to <span class="arithmatex">\(25\)</span>, and <span class="arithmatex">\(f(u)=\frac12\sqrt u\)</span> is continuous on <span class="arithmatex">\([16,25]\)</span>. So Theorem <a href="#thm-subst">8.1.1</a>(2) applies.</p>
+<p><em>Step 3: new limits.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+x=0:&amp;\quad u=0^2+16=16 &amp;&amp;\text{(lower limit)}\\
+x=3:&amp;\quad u=3^2+16=25 &amp;&amp;\text{(upper limit)}
+\end{aligned}\]</div>
+<p><em>Step 4: the correct calculation.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\int_0^3x\sqrt{x^2+16}\,dx&amp;=\frac12\int_{16}^{25}u^{1/2}\,du &amp;&amp;\text{(substitute, with the new limits)}\\
+&amp;=\frac12\cdot\frac23\Big[u^{3/2}\Big]_{16}^{25} &amp;&amp;\text{(power rule)}\\
+&amp;=\frac13\left(25^{3/2}-16^{3/2}\right) &amp;&amp;\text{($\tfrac12\cdot\tfrac23=\tfrac13$)}\\
+&amp;=\frac13\left(5^3-4^3\right) &amp;&amp;\text{($\surd25=5$, $\surd16=4$)}\\
+&amp;=\frac13\,(125-64) &amp;&amp;\text{(cube)}\\
+&amp;=\frac{61}{3}\approx20.33 &amp;&amp;\text{(subtract)}
+\end{aligned}\]</div>
+<p><em>Conclusion.</em> The integral equals <span class="arithmatex">\(\frac{61}{3}\)</span>. The value <span class="arithmatex">\(\sqrt3\)</span> came from using the <span class="arithmatex">\(x\)</span>-limits in a <span class="arithmatex">\(u\)</span>-integral.</p>
+<p><em>Check 1: bounds that do not use any substitution.</em> For <span class="arithmatex">\(0\le x\le3\)</span> we have <span class="arithmatex">\(16\le x^2+16\le25\)</span>, so <span class="arithmatex">\(4\le\sqrt{x^2+16}\le5\)</span>. Multiplying by <span class="arithmatex">\(x\ge0\)</span> keeps the inequalities: <span class="arithmatex">\(4x\le x\sqrt{x^2+16}\le5x\)</span>. Integrating, the value lies between <span class="arithmatex">\(\int_0^34x\,dx=18\)</span> and <span class="arithmatex">\(\int_0^35x\,dx=\frac{45}2=22.5\)</span>.</p>
+<p>The value <span class="arithmatex">\(\sqrt3\)</span> is far outside this range, and <span class="arithmatex">\(\frac{61}3\)</span> is inside it.</p>
+<p><em>Check 2: method (B).</em> Returning to <span class="arithmatex">\(x\)</span>, an antiderivative is <span class="arithmatex">\(\frac13(x^2+16)^{3/2}\)</span>, and with the original limits <span class="arithmatex">\(\frac13(x^2+16)^{3/2}\Big|_0^3=\frac13(125-64)=\frac{61}3\)</span>.</p>
+<p><img alt="Diagram: \(3\); area \(61/3\); \(y=x\surd(x^2+16)\)" class="calc-figure" src="../figures/notes-fig2.svg" width="391" /></p>
+<p>The graph of the integrand lies between the lines <span class="arithmatex">\(y=4x\)</span> and <span class="arithmatex">\(y=5x\)</span>, so the area lies between the areas of two triangles, <span class="arithmatex">\(18\)</span> and <span class="arithmatex">\(22.5\)</span>.</p>
 </div>
 <div class="admonition question">
 <p class="admonition-title">Knowledge Check 8.1.1: New limits</p>
@@ -4356,7 +4447,7 @@
 </tr>
 </tbody>
 </table>
-<p>The inverse trigonometric formulas are the derivative formulas for inverse sine, tangent and secant, written with the constant <span class="arithmatex">\(a\)</span>. For (10) we recall that <span class="arithmatex">\(\frac{d}{dx}\ln\lvert x\rvert=\frac1x\)</span> for <em>both</em> signs of <span class="arithmatex">\(x\)</span>: for <span class="arithmatex">\(x&lt;0\)</span>, <span class="arithmatex">\(\ln\lvert x\rvert=\ln(-x)\)</span> has derivative <span class="arithmatex">\(\frac{-1}{-x}=\frac1x\)</span>.</p>
+<p>The inverse trigonometric formulas are the derivative formulas for inverse sine, tangent and secant, written with the constant <span class="arithmatex">\(a\)</span>. For (10) we recall that <span class="arithmatex">\(\frac{d}{dx}\ln\lvert x\rvert=\frac1x\)</span> for <em>both</em> signs of <span class="arithmatex">\(x\)</span>. For <span class="arithmatex">\(x&gt;0\)</span>, <span class="arithmatex">\(\ln\lvert x\rvert=\ln x\)</span> has derivative <span class="arithmatex">\(\frac1x\)</span>. For <span class="arithmatex">\(x&lt;0\)</span>, <span class="arithmatex">\(\ln\lvert x\rvert=\ln(-x)\)</span>, and by the Chain Rule its derivative is <span class="arithmatex">\(\frac{1}{-x}\cdot(-1)=\frac1x\)</span>.</p>
 <div class="admonition theorem">
 <p class="admonition-title">Theorem 8.1.6: The inverse trigonometric formulas</p>
 <p><span id="thm-invtrig"></span></p>
@@ -4364,26 +4455,64 @@
 <div class="arithmatex">\[\int\frac{dx}{a^2+x^2}=\frac1a\tan^{-1}\frac xa+C\ \ (\text{all }x),\qquad\int\frac{dx}{\sqrt{a^2-x^2}}=\sin^{-1}\frac xa+C\ \ (\lvert x\rvert&lt;a),\]</div>
 <div class="arithmatex">\[\int\frac{dx}{x\sqrt{x^2-a^2}}=\frac1a\sec^{-1}\left\lvert\frac xa\right\rvert+C\ \ (\lvert x\rvert&gt;a).\]</div>
 </div>
-<p><em>Proof.</em> In each case we differentiate the right side and obtain the integrand.</p>
-<p><em>Tangent.</em> By the Chain Rule and <span class="arithmatex">\(\frac{d}{dw}\tan^{-1}w=\frac1{1+w^2}\)</span> with <span class="arithmatex">\(w=\frac xa\)</span>, <span class="arithmatex">\(\frac{dw}{dx}=\frac1a\)</span>:</p>
-<div class="arithmatex">\[\frac{d}{dx}\left[\frac1a\tan^{-1}\frac xa\right]=\frac1a\cdot\frac1{1+x^2/a^2}\cdot\frac1a=\frac1{a^2+x^2}\]</div>
-<p>(multiply numerator and denominator by <span class="arithmatex">\(a^2\)</span>).</p>
-<p><em>Sine.</em> With <span class="arithmatex">\(\frac{d}{dw}\sin^{-1}w=\frac1{\sqrt{1-w^2}}\)</span> for <span class="arithmatex">\(\lvert w\rvert&lt;1\)</span>, and <span class="arithmatex">\(w=\frac xa\)</span>, <span class="arithmatex">\(\lvert x\rvert&lt;a\)</span>:</p>
-<div class="arithmatex">\[\frac{d}{dx}\sin^{-1}\frac xa=\frac1{\sqrt{1-x^2/a^2}}\cdot\frac1a=\frac1{a\sqrt{(a^2-x^2)/a^2}}=\frac1{a\cdot\sqrt{a^2-x^2}/a}=\frac1{\sqrt{a^2-x^2}} ,\]</div>
-<p>where <span class="arithmatex">\(\sqrt{a^2}=a\)</span> because <span class="arithmatex">\(a&gt;0\)</span>.</p>
-<p><em>Secant.</em> First we find the derivative of <span class="arithmatex">\(\sec^{-1}w\)</span> for <span class="arithmatex">\(w&gt;1\)</span>. For <span class="arithmatex">\(w&gt;1\)</span>, <span class="arithmatex">\(\theta=\sec^{-1}w\)</span> is the angle in <span class="arithmatex">\(\left(0,\frac\pi2\right)\)</span> with <span class="arithmatex">\(\sec\theta=w\)</span>. On this interval <span class="arithmatex">\(\sec\)</span> has the derivative <span class="arithmatex">\(\sec\theta\tan\theta&gt;0\)</span>, so by the derivative rule for inverse functions</p>
-<div class="arithmatex">\[\frac{d}{dw}\sec^{-1}w=\frac1{\sec\theta\tan\theta}=\frac1{w\sqrt{w^2-1}},\]</div>
-<p>because <span class="arithmatex">\(\tan\theta&gt;0\)</span> and <span class="arithmatex">\(\tan^2\theta=\sec^2\theta-1=w^2-1\)</span>. Now let <span class="arithmatex">\(\lvert x\rvert&gt;a\)</span> and <span class="arithmatex">\(F(x)=\frac1a\sec^{-1}w(x)\)</span> with <span class="arithmatex">\(w(x)=\frac{\lvert x\rvert}a&gt;1\)</span>. For <span class="arithmatex">\(x\ne0\)</span> the derivative of <span class="arithmatex">\(\lvert x\rvert\)</span> is <span class="arithmatex">\(\frac x{\lvert x\rvert}\)</span>, so <span class="arithmatex">\(w'(x)=\frac{x}{a\lvert x\rvert}\)</span>. By the Chain Rule, and <span class="arithmatex">\(\sqrt{x^2/a^2-1}=\frac{\sqrt{x^2-a^2}}a\)</span> (since <span class="arithmatex">\(a&gt;0\)</span>),</p>
-<div class="arithmatex">\[F'(x)=\frac1a\cdot\frac1{\frac{\lvert x\rvert}a\cdot\frac{\sqrt{x^2-a^2}}a}\cdot\frac x{a\lvert x\rvert}=\frac1a\cdot\frac{a^2}{\lvert x\rvert\sqrt{x^2-a^2}}\cdot\frac{x}{a\lvert x\rvert}=\frac{x}{\lvert x\rvert^2\sqrt{x^2-a^2}}=\frac1{x\sqrt{x^2-a^2}},\]</div>
-<p>because <span class="arithmatex">\(\lvert x\rvert^2=x^2\)</span>. Both signs of <span class="arithmatex">\(x\)</span> are covered: for <span class="arithmatex">\(x&lt;-a\)</span> the integrand is negative and <span class="arithmatex">\(F\)</span> decreases as <span class="arithmatex">\(x\)</span> increases (since <span class="arithmatex">\(\lvert x\rvert\)</span> decreases), in agreement with the sign of <span class="arithmatex">\(F'\)</span>. ◻ ∎</p>
-<p>The absolute value in (13) matters. Without it the formula is wrong for <span class="arithmatex">\(x&lt;-a\)</span> (Example <a href="#ex-b7">8.1.21</a> computes an integral over <span class="arithmatex">\(x&lt;0\)</span>).</p>
+<p><em>Proof.</em> <em>Plan.</em> In each part we differentiate the right side, obtain the integrand, and then use that on an interval all antiderivatives differ by a constant. Throughout, <span class="arithmatex">\(a&gt;0\)</span> and <span class="arithmatex">\(w=\frac xa\)</span>, so <span class="arithmatex">\(\frac{dw}{dx}=\frac1a\)</span>.</p>
+<p><em>Part A (tangent), Step 1: the derivative of <span class="arithmatex">\(\tan^{-1}w\)</span>.</em> Let <span class="arithmatex">\(\theta=\tan^{-1}w\)</span>, so <span class="arithmatex">\(\theta\in\left(-\frac\pi2,\frac\pi2\right)\)</span> and <span class="arithmatex">\(\tan\theta=w\)</span>. By the derivative rule for inverse functions,</p>
+<div class="arithmatex">\[\frac{d\theta}{dw}=\frac1{\sec^2\theta}=\frac1{1+\tan^2\theta}=\frac1{1+w^2}.\]</div>
+<p><em>Part A, Step 2: the Chain Rule.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\frac{d}{dx}\left[\frac1a\tan^{-1}\frac xa\right]&amp;=\frac1a\cdot\frac1{1+(x/a)^2}\cdot\frac1a &amp;&amp;\text{(Chain Rule with $w=x/a$)}\\
+&amp;=\frac1{a^2\left(1+x^2/a^2\right)} &amp;&amp;\text{(multiply the two factors $1/a$)}\\
+&amp;=\frac1{a^2+x^2} &amp;&amp;\text{(distribute $a^2$)}
+\end{aligned}\]</div>
+<p>The denominator is at least <span class="arithmatex">\(a^2&gt;0\)</span>, so the formula holds on the whole line.</p>
+<p><em>Part B (sine), Step 1: the derivative of <span class="arithmatex">\(\sin^{-1}w\)</span>.</em> For <span class="arithmatex">\(\lvert w\rvert&lt;1\)</span> let <span class="arithmatex">\(\theta=\sin^{-1}w\in\left(-\frac\pi2,\frac\pi2\right)\)</span>. There <span class="arithmatex">\(\cos\theta&gt;0\)</span>, so <span class="arithmatex">\(\cos\theta=+\sqrt{1-\sin^2\theta}=\sqrt{1-w^2}\)</span>, and</p>
+<div class="arithmatex">\[\frac{d\theta}{dw}=\frac1{\cos\theta}=\frac1{\sqrt{1-w^2}}.\]</div>
+<p><em>Part B, Step 2: the Chain Rule</em>, for <span class="arithmatex">\(\lvert x\rvert&lt;a\)</span> (so that <span class="arithmatex">\(\lvert w\rvert&lt;1\)</span>).</p>
+<div class="arithmatex">\[\begin{aligned}
+\frac{d}{dx}\sin^{-1}\frac xa&amp;=\frac1{\sqrt{1-x^2/a^2}}\cdot\frac1a &amp;&amp;\text{(Chain Rule with $w=x/a$)}\\
+&amp;=\frac1{a\sqrt{(a^2-x^2)/a^2}} &amp;&amp;\text{(common denominator under the root)}\\
+&amp;=\frac1{a\cdot\sqrt{a^2-x^2}\,/\,a} &amp;&amp;\text{($\surd a^2=\lvert a\rvert=a$, since $a&gt;0$)}\\
+&amp;=\frac1{\sqrt{a^2-x^2}} &amp;&amp;\text{(cancel $a$): the integrand of (12)}
+\end{aligned}\]</div>
+<p><em>Part C (secant), Step 1: the derivative of <span class="arithmatex">\(\sec^{-1}w\)</span> for <span class="arithmatex">\(w&gt;1\)</span>.</em> For <span class="arithmatex">\(w&gt;1\)</span>, <span class="arithmatex">\(\theta=\sec^{-1}w\)</span> is the angle in <span class="arithmatex">\(\left(0,\frac\pi2\right)\)</span> with <span class="arithmatex">\(\sec\theta=w\)</span>. On this interval <span class="arithmatex">\(\sec\)</span> has the derivative <span class="arithmatex">\(\sec\theta\tan\theta&gt;0\)</span>. So by the derivative rule for inverse functions,</p>
+<div class="arithmatex">\[\frac{d\theta}{dw}=\frac1{\sec\theta\tan\theta}.\]</div>
+<p>Here <span class="arithmatex">\(\tan^2\theta=\sec^2\theta-1=w^2-1\)</span>, and <span class="arithmatex">\(\tan\theta&gt;0\)</span> on <span class="arithmatex">\(\left(0,\frac\pi2\right)\)</span>, so <span class="arithmatex">\(\tan\theta=+\sqrt{w^2-1}\)</span>. Hence</p>
+<div class="arithmatex">\[\frac{d}{dw}\sec^{-1}w=\frac1{w\sqrt{w^2-1}}\qquad(w&gt;1).\]</div>
+<p><em>Part C, Step 2: the inner function.</em> Let <span class="arithmatex">\(\lvert x\rvert&gt;a\)</span> and <span class="arithmatex">\(W(x)=\frac{\lvert x\rvert}a&gt;1\)</span>, and put <span class="arithmatex">\(F(x)=\frac1a\sec^{-1}W(x)\)</span>. The set <span class="arithmatex">\(\lvert x\rvert&gt;a\)</span> consists of two intervals, which we treat as two cases. By the Chain Rule, in both of them</p>
+<div class="arithmatex">\[F'(x)=\frac1a\cdot\frac1{W\sqrt{W^2-1}}\cdot W'(x).\]</div>
+<p>Also, since <span class="arithmatex">\(a&gt;0\)</span>,</p>
+<div class="arithmatex">\[\sqrt{W^2-1}=\sqrt{\frac{x^2-a^2}{a^2}}=\frac{\sqrt{x^2-a^2}}a .\]</div>
+<p><em>Part C, Case <span class="arithmatex">\(x&gt;a\)</span>.</em> Here <span class="arithmatex">\(\lvert x\rvert=x\)</span>, so <span class="arithmatex">\(W=\frac xa\)</span> and <span class="arithmatex">\(W'=\frac1a\)</span>.</p>
+<div class="arithmatex">\[\begin{aligned}
+F'(x)&amp;=\frac1a\cdot\frac1{\frac xa\cdot\frac{\sqrt{x^2-a^2}}a}\cdot\frac1a &amp;&amp;\text{(insert $W$, the root and $W'$)}\\
+&amp;=\frac1a\cdot\frac{a^2}{x\sqrt{x^2-a^2}}\cdot\frac1a &amp;&amp;\text{(invert the compound fraction)}\\
+&amp;=\frac1{x\sqrt{x^2-a^2}} &amp;&amp;\text{($\tfrac1a\cdot a^2\cdot\tfrac1a=1$)}
+\end{aligned}\]</div>
+<p><em>Part C, Case <span class="arithmatex">\(x&lt;-a\)</span>.</em> Here <span class="arithmatex">\(\lvert x\rvert=-x\)</span>, so <span class="arithmatex">\(W=\frac{-x}a\)</span> and <span class="arithmatex">\(W'=-\frac1a\)</span>.</p>
+<div class="arithmatex">\[\begin{aligned}
+F'(x)&amp;=\frac1a\cdot\frac1{\frac{-x}a\cdot\frac{\sqrt{x^2-a^2}}a}\cdot\left(-\frac1a\right) &amp;&amp;\text{(insert $W$, the root and $W'$)}\\
+&amp;=\frac1a\cdot\frac{a^2}{(-x)\sqrt{x^2-a^2}}\cdot\left(-\frac1a\right) &amp;&amp;\text{(invert the compound fraction)}\\
+&amp;=\frac1{x\sqrt{x^2-a^2}} &amp;&amp;\text{(the two minus signs cancel)}
+\end{aligned}\]</div>
+<p><em>Part C, Step 3: the sign makes sense.</em> For <span class="arithmatex">\(x&lt;-a\)</span> the integrand is negative (a negative number times a positive root). And <span class="arithmatex">\(F\)</span> does decrease there: as <span class="arithmatex">\(x\)</span> increases toward <span class="arithmatex">\(-a\)</span>, <span class="arithmatex">\(\lvert x\rvert\)</span> decreases, so <span class="arithmatex">\(\sec^{-1}W\)</span> decreases.</p>
+<p><em>Conclusion.</em> In each part the right side has the integrand as its derivative on every interval named. Adding an arbitrary constant <span class="arithmatex">\(C\)</span> gives all antiderivatives on that interval. For the third formula the constant may be chosen separately on <span class="arithmatex">\(x&gt;a\)</span> and on <span class="arithmatex">\(x&lt;-a\)</span>. ◻ ∎</p>
+<p><img alt="Diagram: \(\pi/2\); \(-1\); \(\theta\) = arcsec \(w\); \(y\) = arcsec \(\lvert x\rvert\); rises; falls" class="calc-figure" src="../figures/notes-fig3.svg" width="843" /></p>
+<p>Left: the two branches of <span class="arithmatex">\(\sec^{-1}w\)</span> (written arcsec in the pictures), for <span class="arithmatex">\(w\ge1\)</span> with values in <span class="arithmatex">\([0,\frac\pi2)\)</span> and for <span class="arithmatex">\(w\le-1\)</span> with values in <span class="arithmatex">\((\frac\pi2,\pi]\)</span>. Right: <span class="arithmatex">\(\sec^{-1}\lvert x\rvert\)</span>, the case <span class="arithmatex">\(a=1\)</span> of formula (13), uses only the first branch. It rises for <span class="arithmatex">\(x&gt;1\)</span>, where <span class="arithmatex">\(\frac1{x\sqrt{x^2-1}}&gt;0\)</span>, and falls for <span class="arithmatex">\(x&lt;-1\)</span>, where that integrand is negative.</p>
+<p>The absolute value in (13) matters. Without it the formula is wrong for <span class="arithmatex">\(x&lt;-a\)</span> (a worked example in the bank at the end of this section computes an integral over negative <span class="arithmatex">\(x\)</span>).</p>
 <div class="admonition think">
 <p class="admonition-title">Pause and think 8.1.2: Two antiderivatives of <span class="arithmatex">\(\frac1x\)</span></p>
 <p><span id="think-twoint"></span></p>
 <p>Both <span class="arithmatex">\(F(x)=\ln\lvert x\rvert\)</span> and <span class="arithmatex">\(G(x)=\ln\lvert x\rvert+1\)</span> for <span class="arithmatex">\(x&gt;0\)</span> together with <span class="arithmatex">\(G(x)=\ln\lvert x\rvert-5\)</span> for <span class="arithmatex">\(x&lt;0\)</span> are antiderivatives of <span class="arithmatex">\(\frac1x\)</span> on <span class="arithmatex">\(x\ne0\)</span>. Why does this not contradict the statement that antiderivatives differ by a constant?</p>
 <details class="success">
 <summary>Answer and discussion</summary>
-<p>The statement says two antiderivatives differ by a constant <em>on an interval</em>. The set <span class="arithmatex">\(x\ne0\)</span> is two intervals, <span class="arithmatex">\(x&lt;0\)</span> and <span class="arithmatex">\(x&gt;0\)</span>, so <span class="arithmatex">\(F\)</span> and <span class="arithmatex">\(G\)</span> may differ by a different constant on each: here by <span class="arithmatex">\(1\)</span> on <span class="arithmatex">\(x&gt;0\)</span> and by <span class="arithmatex">\(-5\)</span> on <span class="arithmatex">\(x&lt;0\)</span>. On each interval separately they do differ by a constant.</p>
+<p><em>The statement is about an interval.</em> Two antiderivatives of the same function differ by a constant <em>on an interval</em>. Its proof applies the Mean Value Theorem to the difference <span class="arithmatex">\(G-F\)</span> between two points, and that needs the whole segment between them to lie in the domain.</p>
+<p><em>Here.</em> The set <span class="arithmatex">\(x\ne0\)</span> is two intervals, <span class="arithmatex">\(x&lt;0\)</span> and <span class="arithmatex">\(x&gt;0\)</span>, and no segment can pass from one to the other without meeting <span class="arithmatex">\(0\)</span>. On each, <span class="arithmatex">\(G-F\)</span> is constant:</p>
+<div class="arithmatex">\[\begin{aligned}
+x&gt;0:&amp;\quad G(x)-F(x)=(\ln x+1)-\ln x=1 &amp;&amp;\text{(first formula for $G$)}\\
+x&lt;0:&amp;\quad G(x)-F(x)=(\ln(-x)-5)-\ln(-x)=-5 &amp;&amp;\text{(second formula)}
+\end{aligned}\]</div>
+<p><em>Conclusion.</em> There is no contradiction: the constant may be different on each interval. This is why <span class="arithmatex">\(\int\frac{dx}x=\ln\lvert x\rvert+C\)</span> is read on one interval at a time.</p>
+<p><img alt="Diagram: \(F\); \(G\), gap \(1\); \(G\), gap \(-5\); \(F\)" class="calc-figure" src="../figures/notes-fig18.svg" width="542" /></p>
 </details>
 </div>
 <div class="admonition theorem">
@@ -4395,25 +4524,80 @@
 \int\sec ax\,dx&amp;=\frac1a\ln\lvert\sec ax+\tan ax\rvert+C, &amp; \int\csc ax\,dx&amp;=-\frac1a\ln\lvert\csc ax+\cot ax\rvert+C .
 \end{aligned}\]</div>
 </div>
-<p><em>Proof.</em> We use <span class="arithmatex">\(\int\frac{du}{u}=\ln\lvert u\rvert+C\)</span> on an interval where <span class="arithmatex">\(u\ne0\)</span> (formula (10)). First take <span class="arithmatex">\(a=1\)</span>.</p>
-<p><em>Tangent.</em> Write <span class="arithmatex">\(\tan x=\frac{\sin x}{\cos x}\)</span> and let <span class="arithmatex">\(u=\cos x\)</span>, <span class="arithmatex">\(du=-\sin x\,dx\)</span>. On an interval where <span class="arithmatex">\(\tan x\)</span> is defined, <span class="arithmatex">\(\cos x\ne0\)</span>, so</p>
-<div class="arithmatex">\[\int\tan x\,dx=-\int\frac{du}u=-\ln\lvert\cos x\rvert+C=\ln\left\lvert\frac1{\cos x}\right\rvert+C=\ln\lvert\sec x\rvert+C,\]</div>
-<p>using <span class="arithmatex">\(-\ln\lvert p\rvert=\ln\lvert1/p\rvert\)</span>.</p>
-<p><em>Cotangent.</em> Write <span class="arithmatex">\(\cot x=\frac{\cos x}{\sin x}\)</span> and let <span class="arithmatex">\(u=\sin x\)</span>, <span class="arithmatex">\(du=\cos x\,dx\)</span> (<span class="arithmatex">\(\sin x\ne0\)</span> on the interval): <span class="arithmatex">\(\int\cot x\,dx=\int\frac{du}u=\ln\lvert\sin x\rvert+C\)</span>.</p>
-<p><em>Secant.</em> Multiply and divide by <span class="arithmatex">\(\sec x+\tan x\)</span>:</p>
-<div class="arithmatex">\[\int\sec x\,dx=\int\frac{\sec x(\sec x+\tan x)}{\sec x+\tan x}\,dx=\int\frac{\sec^2x+\sec x\tan x}{\sec x+\tan x}\,dx .\]</div>
-<p>Let <span class="arithmatex">\(u=\sec x+\tan x\)</span>; then <span class="arithmatex">\(du=(\sec x\tan x+\sec^2x)\,dx\)</span>, which is exactly the numerator times <span class="arithmatex">\(dx\)</span>. The number <span class="arithmatex">\(u=\frac{1+\sin x}{\cos x}\)</span> is never <span class="arithmatex">\(0\)</span> where it is defined: it would need <span class="arithmatex">\(\sin x=-1\)</span>, but then <span class="arithmatex">\(\cos x=0\)</span>. So <span class="arithmatex">\(\int\sec x\,dx=\int\frac{du}u=\ln\lvert\sec x+\tan x\rvert+C\)</span>.</p>
-<p><em>Cosecant.</em> Multiply and divide by <span class="arithmatex">\(\csc x+\cot x\)</span>:</p>
-<div class="arithmatex">\[\int\csc x\,dx=\int\frac{\csc x(\csc x+\cot x)}{\csc x+\cot x}\,dx=\int\frac{\csc^2x+\csc x\cot x}{\csc x+\cot x}\,dx .\]</div>
-<p>Let <span class="arithmatex">\(u=\csc x+\cot x\)</span>; then <span class="arithmatex">\(du=(-\csc x\cot x-\csc^2x)\,dx\)</span>, so the numerator times <span class="arithmatex">\(dx\)</span> is <span class="arithmatex">\(-du\)</span>. Here <span class="arithmatex">\(u=\frac{1+\cos x}{\sin x}\ne0\)</span> (it would need <span class="arithmatex">\(\cos x=-1\)</span> and then <span class="arithmatex">\(\sin x=0\)</span>). So <span class="arithmatex">\(\int\csc x\,dx=-\int\frac{du}u=-\ln\lvert\csc x+\cot x\rvert+C\)</span>.</p>
-<p><em>General <span class="arithmatex">\(a\ne0\)</span>.</em> Substitute <span class="arithmatex">\(v=ax\)</span>, <span class="arithmatex">\(dv=a\,dx\)</span>, so <span class="arithmatex">\(dx=\frac1a\,dv\)</span>, and use the case <span class="arithmatex">\(a=1\)</span>: for example <span class="arithmatex">\(\int\tan ax\,dx=\frac1a\int\tan v\,dv=\frac1a\ln\lvert\sec v\rvert+C=\frac1a\ln\lvert\sec ax\rvert+C\)</span>. The other three are identical. ◻ ∎</p>
+<p><em>Proof.</em> <em>The tool.</em> Let <span class="arithmatex">\(u=g(x)\)</span> have a continuous derivative on an interval <span class="arithmatex">\(J\)</span>, with <span class="arithmatex">\(g(x)\ne0\)</span> on <span class="arithmatex">\(J\)</span>. Then <span class="arithmatex">\(g(J)\)</span> is an interval that avoids <span class="arithmatex">\(0\)</span>, so it lies entirely in <span class="arithmatex">\(u&gt;0\)</span> or entirely in <span class="arithmatex">\(u&lt;0\)</span>. On it <span class="arithmatex">\(f(u)=\frac1u\)</span> is continuous with antiderivative <span class="arithmatex">\(\ln\lvert u\rvert\)</span> (formula (10)). So Theorem <a href="#thm-subst">8.1.1</a>(1) gives</p>
+<div class="arithmatex">\[\int\frac{g'(x)}{g(x)}\,dx=\ln\lvert g(x)\rvert+C\qquad\text{on }J.\]</div>
+<p>We apply it four times with <span class="arithmatex">\(a=1\)</span>, and then pass to a general <span class="arithmatex">\(a\)</span>.</p>
+<p><em>Step 1: tangent.</em> Let <span class="arithmatex">\(J\)</span> be an interval on which <span class="arithmatex">\(\tan x\)</span> is defined, so <span class="arithmatex">\(\cos x\ne0\)</span> on <span class="arithmatex">\(J\)</span>. Write <span class="arithmatex">\(\tan x=\frac{\sin x}{\cos x}\)</span> and take <span class="arithmatex">\(u=\cos x\)</span>. Then <span class="arithmatex">\(du=-\sin x\,dx\)</span>, that is, <span class="arithmatex">\(\sin x\,dx=-du\)</span>.</p>
+<div class="arithmatex">\[\begin{aligned}
+\int\tan x\,dx&amp;=\int\frac{\sin x}{\cos x}\,dx &amp;&amp;\text{(definition of $\tan$)}\\
+&amp;=-\int\frac{du}u &amp;&amp;\text{(substitute $u$ and $\sin x\,dx$)}\\
+&amp;=-\ln\lvert u\rvert+C &amp;&amp;\text{(the tool; $u\ne0$)}\\
+&amp;=-\ln\lvert\cos x\rvert+C &amp;&amp;\text{(back-substitute)}\\
+&amp;=\ln\left\lvert\frac1{\cos x}\right\rvert+C &amp;&amp;\text{($-\ln\lvert q\rvert=\ln\lvert1/q\rvert$)}\\
+&amp;=\ln\lvert\sec x\rvert+C &amp;&amp;\text{($\sec x=1/\cos x$)}
+\end{aligned}\]</div>
+<p><em>Step 2: cotangent.</em> Let <span class="arithmatex">\(\sin x\ne0\)</span> on <span class="arithmatex">\(J\)</span>. Write <span class="arithmatex">\(\cot x=\frac{\cos x}{\sin x}\)</span> and take <span class="arithmatex">\(u=\sin x\)</span>, so <span class="arithmatex">\(du=\cos x\,dx\)</span>.</p>
+<div class="arithmatex">\[\begin{aligned}
+\int\cot x\,dx&amp;=\int\frac{\cos x}{\sin x}\,dx &amp;&amp;\text{(definition of $\cot$)}\\
+&amp;=\int\frac{du}u &amp;&amp;\text{(substitute $u$ and $\cos x\,dx$)}\\
+&amp;=\ln\lvert\sin x\rvert+C &amp;&amp;\text{(the tool with $a=1$; $u=\sin x$)}
+\end{aligned}\]</div>
+<p><em>Step 3: secant.</em> Let <span class="arithmatex">\(\cos x\ne0\)</span> on <span class="arithmatex">\(J\)</span> and take <span class="arithmatex">\(u=\sec x+\tan x\)</span>.</p>
+<p><em>(i) <span class="arithmatex">\(u\)</span> is never <span class="arithmatex">\(0\)</span>.</em> We have <span class="arithmatex">\(u=\frac{1+\sin x}{\cos x}\)</span>. It could vanish only if <span class="arithmatex">\(\sin x=-1\)</span>, but then <span class="arithmatex">\(\cos x=0\)</span>, which is excluded.</p>
+<p><em>(ii) The differential.</em> <span class="arithmatex">\(du=(\sec x\tan x+\sec^2x)\,dx=\sec x\,(\tan x+\sec x)\,dx\)</span>.</p>
+<p><em>(iii) Multiply and divide by <span class="arithmatex">\(u\)</span>, then substitute.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\int\sec x\,dx&amp;=\int\frac{\sec x\,(\sec x+\tan x)}{\sec x+\tan x}\,dx &amp;&amp;\text{(multiply by $u/u$, allowed by (i))}\\
+&amp;=\int\frac{\sec^2x+\sec x\tan x}{\sec x+\tan x}\,dx &amp;&amp;\text{(distribute $\sec x$)}\\
+&amp;=\int\frac{du}u &amp;&amp;\text{(the numerator times $dx$ is $du$, by (ii))}\\
+&amp;=\ln\lvert\sec x+\tan x\rvert+C &amp;&amp;\text{(the tool with $a=1$; back-substitute)}
+\end{aligned}\]</div>
+<p><em>Step 4: cosecant.</em> Let <span class="arithmatex">\(\sin x\ne0\)</span> on <span class="arithmatex">\(J\)</span> and take <span class="arithmatex">\(u=\csc x+\cot x\)</span>.</p>
+<p><em>(i) <span class="arithmatex">\(u\)</span> is never <span class="arithmatex">\(0\)</span>.</em> We have <span class="arithmatex">\(u=\frac{1+\cos x}{\sin x}\)</span>. It could vanish only if <span class="arithmatex">\(\cos x=-1\)</span>, but then <span class="arithmatex">\(\sin x=0\)</span>, which is excluded.</p>
+<p><em>(ii) The differential.</em> <span class="arithmatex">\(du=(-\csc x\cot x-\csc^2x)\,dx=-\csc x\,(\cot x+\csc x)\,dx\)</span>.</p>
+<p><em>(iii) Multiply and divide by <span class="arithmatex">\(u\)</span>, then substitute.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\int\csc x\,dx&amp;=\int\frac{\csc x\,(\csc x+\cot x)}{\csc x+\cot x}\,dx &amp;&amp;\text{(multiply by $u/u$, allowed by (i))}\\
+&amp;=\int\frac{\csc^2x+\csc x\cot x}{\csc x+\cot x}\,dx &amp;&amp;\text{(distribute $\csc x$)}\\
+&amp;=-\int\frac{du}u &amp;&amp;\text{(the numerator times $dx$ is $-du$, by (ii))}\\
+&amp;=-\ln\lvert\csc x+\cot x\rvert+C &amp;&amp;\text{(the tool with $a=1$; back-substitute)}
+\end{aligned}\]</div>
+<p><em>Step 5: general <span class="arithmatex">\(a\ne0\)</span>.</em> Let <span class="arithmatex">\(J\)</span> be an interval on which the integrand with <span class="arithmatex">\(ax\)</span> is defined. Put <span class="arithmatex">\(v=ax\)</span>, so <span class="arithmatex">\(dv=a\,dx\)</span> and <span class="arithmatex">\(dx=\frac1a\,dv\)</span>. As <span class="arithmatex">\(x\)</span> runs through <span class="arithmatex">\(J\)</span>, <span class="arithmatex">\(v\)</span> runs through an interval on which the function of <span class="arithmatex">\(v\)</span> is defined, so Steps 1 to 4 apply there.</p>
+<div class="arithmatex">\[\begin{aligned}
+\int\tan ax\,dx&amp;=\frac1a\int\tan v\,dv=\frac1a\ln\lvert\sec ax\rvert+C &amp;&amp;\text{(Step 1)}\\
+\int\cot ax\,dx&amp;=\frac1a\int\cot v\,dv=\frac1a\ln\lvert\sin ax\rvert+C &amp;&amp;\text{(Step 2)}\\
+\int\sec ax\,dx&amp;=\frac1a\int\sec v\,dv=\frac1a\ln\lvert\sec ax+\tan ax\rvert+C &amp;&amp;\text{(Step 3)}\\
+\int\csc ax\,dx&amp;=\frac1a\int\csc v\,dv=-\frac1a\ln\lvert\csc ax+\cot ax\rvert+C &amp;&amp;\text{(Step 4)}
+\end{aligned}\]</div>
+<p>In each line the constant <span class="arithmatex">\(C\)</span> is arbitrary on the interval, and a different interval may take a different constant. ◻ ∎</p>
 <div class="admonition example">
 <p class="admonition-title">Example 8.1.8: Using the trigonometric integrals</p>
 <p><span id="ex-m4"></span></p>
 <p>(a) Evaluate <span class="arithmatex">\(\int_0^{\pi/8}\tan2x\,dx\)</span>. (b) Find <span class="arithmatex">\(\int\csc3x\,dx\)</span> and check it.</p>
-<p><strong>Solution.</strong> (a) By the tangent formula with <span class="arithmatex">\(a=2\)</span>, an antiderivative is <span class="arithmatex">\(\frac12\ln\lvert\sec2x\rvert\)</span>. On <span class="arithmatex">\(\left[0,\frac\pi8\right]\)</span> we have <span class="arithmatex">\(2x\in\left[0,\frac\pi4\right]\)</span>, where <span class="arithmatex">\(\cos2x&gt;0\)</span>, so <span class="arithmatex">\(\sec2x&gt;0\)</span>. At <span class="arithmatex">\(x=\frac\pi8\)</span>: <span class="arithmatex">\(\sec\frac\pi4=\sqrt2\)</span> and <span class="arithmatex">\(\ln\sqrt2=\frac12\ln2\)</span>. At <span class="arithmatex">\(x=0\)</span>: <span class="arithmatex">\(\sec0=1\)</span> and <span class="arithmatex">\(\ln1=0\)</span>. Hence</p>
-<div class="arithmatex">\[\int_0^{\pi/8}\tan2x\,dx=\frac12\Big[\ln\sec2x\Big]_0^{\pi/8}=\frac12\left(\frac12\ln2-0\right)=\frac14\ln2\approx0.1733 .\]</div>
-<p><em>Check.</em> On this interval <span class="arithmatex">\(\tan2x\)</span> increases from <span class="arithmatex">\(0\)</span> to <span class="arithmatex">\(1\)</span>, so the area is less than the trapezoid area <span class="arithmatex">\(\frac12\cdot\frac\pi8\cdot1\approx0.196\)</span> and positive: <span class="arithmatex">\(0.1733\)</span> is reasonable. A numerical integration gives <span class="arithmatex">\(0.17329\)</span>. (b) By the cosecant formula with <span class="arithmatex">\(a=3\)</span>, <span class="arithmatex">\(\int\csc3x\,dx=-\frac13\ln\lvert\csc3x+\cot3x\rvert+C\)</span>. <em>Check:</em> <span class="arithmatex">\(\frac{d}{dx}\left[-\frac13\ln\lvert\csc3x+\cot3x\rvert\right]=-\frac13\cdot\frac{-3\csc3x\cot3x-3\csc^23x}{\csc3x+\cot3x}\)</span>, using <span class="arithmatex">\(\frac{d}{dx}\ln\lvert u\rvert=\frac{u'}u\)</span>; the numerator is <span class="arithmatex">\(-3\csc3x(\cot3x+\csc3x)\)</span>, so the result is <span class="arithmatex">\(\csc3x\)</span>.</p>
+<p><strong>Solution.</strong> <em>Why this method.</em> Both integrands are among the four of Theorem <a href="#thm-trig4">8.1.7</a>, with a linear argument <span class="arithmatex">\(ax\)</span>. Only the value of <span class="arithmatex">\(a\)</span> has to be read off.</p>
+<p><em>Part (a), Step 1: the antiderivative.</em> With <span class="arithmatex">\(a=2\)</span>, formula (14) gives <span class="arithmatex">\(\frac12\ln\lvert\sec2x\rvert\)</span>. In detail: <span class="arithmatex">\(u=2x\)</span>, <span class="arithmatex">\(du=2\,dx\)</span>, <span class="arithmatex">\(dx=\frac12\,du\)</span>, and <span class="arithmatex">\(\int\tan2x\,dx=\frac12\int\tan u\,du\)</span>.</p>
+<p><em>Part (a), Step 2: the sign.</em> On <span class="arithmatex">\(\left[0,\frac\pi8\right]\)</span> we have <span class="arithmatex">\(2x\in\left[0,\frac\pi4\right]\)</span>, where <span class="arithmatex">\(\cos2x&gt;0\)</span>. So <span class="arithmatex">\(\tan2x\)</span> is continuous there, <span class="arithmatex">\(\sec2x&gt;0\)</span>, and <span class="arithmatex">\(\lvert\sec2x\rvert=\sec2x\)</span>.</p>
+<p><em>Part (a), Step 3: evaluate.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\int_0^{\pi/8}\tan2x\,dx&amp;=\frac12\Big[\ln\sec2x\Big]_0^{\pi/8} &amp;&amp;\text{(Fundamental Theorem)}\\
+&amp;=\frac12\left(\ln\sec\frac\pi4-\ln\sec0\right) &amp;&amp;\text{(insert the limits)}\\
+&amp;=\frac12\left(\ln\sqrt2-\ln1\right) &amp;&amp;\text{($\sec\frac\pi4=\surd2$, $\sec0=1$)}\\
+&amp;=\frac12\left(\frac12\ln2-0\right) &amp;&amp;\text{($\ln\surd2=\tfrac12\ln2$, $\ln1=0$)}\\
+&amp;=\frac14\ln2\approx0.1733 &amp;&amp;\text{(multiply)}
+\end{aligned}\]</div>
+<p><em>Conclusion (a).</em> The integral equals <span class="arithmatex">\(\frac14\ln2\)</span>.</p>
+<p><em>Check (a): an upper bound from the picture.</em> On this interval <span class="arithmatex">\(\tan2x\)</span> increases from <span class="arithmatex">\(0\)</span> to <span class="arithmatex">\(1\)</span> and its graph is concave up, so it lies below the chord from <span class="arithmatex">\((0,0)\)</span> to <span class="arithmatex">\(\left(\frac\pi8,1\right)\)</span>. The area is therefore positive and less than the triangle under the chord, <span class="arithmatex">\(\frac12\cdot\frac\pi8\cdot1\approx0.196\)</span>. The value <span class="arithmatex">\(0.1733\)</span> passes.</p>
+<p><img alt="Diagram: \(\pi/8\); area \(\frac14\ln2\); \(y=\tan2x\); chord" class="calc-figure" src="../figures/notes-fig4.svg" width="356" /></p>
+<p><em>Part (b), Step 1: the formula.</em> By formula (17) with <span class="arithmatex">\(a=3\)</span> (substitution <span class="arithmatex">\(u=3x\)</span>, <span class="arithmatex">\(du=3\,dx\)</span>, <span class="arithmatex">\(dx=\frac13\,du\)</span>),</p>
+<div class="arithmatex">\[\int\csc3x\,dx=-\frac13\ln\lvert\csc3x+\cot3x\rvert+C .\]</div>
+<p>It holds on each interval on which <span class="arithmatex">\(\sin3x\ne0\)</span>, that is, on each <span class="arithmatex">\(\left(\frac{m\pi}3,\frac{(m+1)\pi}3\right)\)</span> with <span class="arithmatex">\(m\)</span> an integer. The absolute value stays, because <span class="arithmatex">\(\csc3x+\cot3x\)</span> is negative on some of these intervals.</p>
+<p><em>Conclusion (b).</em> <span class="arithmatex">\(\int\csc3x\,dx=-\frac13\ln\lvert\csc3x+\cot3x\rvert+C\)</span> on each such interval.</p>
+<p><em>Check (b): differentiate.</em> Let <span class="arithmatex">\(v=\csc3x+\cot3x\)</span>, so <span class="arithmatex">\(v'=-3\csc3x\cot3x-3\csc^23x\)</span>.</p>
+<div class="arithmatex">\[\begin{aligned}
+\frac{d}{dx}\left[-\frac13\ln\lvert v\rvert\right]&amp;=-\frac13\cdot\frac{v'}v &amp;&amp;\text{(derivative of $\ln\lvert v\rvert$ is $v'/v$)}\\
+&amp;=-\frac13\cdot\frac{-3\csc3x\,(\cot3x+\csc3x)}{\csc3x+\cot3x} &amp;&amp;\text{(factor $-3\csc3x$ out of $v'$)}\\
+&amp;=\csc3x &amp;&amp;\text{(cancel; $-\tfrac13\cdot(-3)=1$)}
+\end{aligned}\]</div>
 </div>
 <div class="admonition question">
 <p class="admonition-title">Knowledge Check 8.1.2: An integral of the cotangent</p>
@@ -4439,7 +4623,7 @@
 <p><em>Use an identity:</em> <span class="arithmatex">\(\sin^2\theta=\frac{1-\cos2\theta}2\)</span>, <span class="arithmatex">\(\cos^2\theta=\frac{1+\cos2\theta}2\)</span>, <span class="arithmatex">\(1+\tan^2\theta=\sec^2\theta\)</span>, and so on.</p>
 </li>
 <li>
-<p><em>Multiply by a conjugate or by <span class="arithmatex">\(1\)</span> in a useful form:</em> for example <span class="arithmatex">\(\frac1{\sqrt A+\sqrt B}\cdot\frac{\sqrt A-\sqrt B}{\sqrt A-\sqrt B}=\frac{\sqrt A-\sqrt B}{A-B}\)</span>, or <span class="arithmatex">\(\frac{e^x}{e^x}\)</span> (the idea behind the integral of <span class="arithmatex">\(\sec x\)</span>).</p>
+<p><em>Multiply by a conjugate or by <span class="arithmatex">\(1\)</span> in a useful form:</em> for example <span class="arithmatex">\(\frac1{\sqrt A+\sqrt B}\cdot\frac{\sqrt A-\sqrt B}{\sqrt A-\sqrt B}=\frac{\sqrt A-\sqrt B}{A-B}\)</span> (when <span class="arithmatex">\(A\ne B\)</span>), or <span class="arithmatex">\(\frac{e^x}{e^x}\)</span>. Multiplying by <span class="arithmatex">\(\frac{\sec x+\tan x}{\sec x+\tan x}\)</span> is the idea behind the integral of <span class="arithmatex">\(\sec x\)</span>.</p>
 </li>
 </ol>
 <p>If one rewrite leads nowhere, try another; several different routes often work.</p>
@@ -4452,35 +4636,132 @@
 <p class="admonition-title">Example 8.1.10: Three rewriting moves</p>
 <p><span id="ex-m5"></span></p>
 <p>Evaluate (a) <span class="arithmatex">\(\int_1^4\frac{x^2-2\sqrt x+5}{x}\,dx\)</span>, (b) <span class="arithmatex">\(\int_0^{\pi/8}\cos^22x\,dx\)</span>, (c) <span class="arithmatex">\(\int_0^3\frac{dx}{\sqrt{x+1}+\sqrt x}\)</span>.</p>
-<p><strong>Solution.</strong> (a) <em>Split the fraction.</em> Each term of the numerator is divided by <span class="arithmatex">\(x\)</span>, and <span class="arithmatex">\(\frac{\sqrt x}x=x^{1/2-1}=x^{-1/2}\)</span>:</p>
-<div class="arithmatex">\[\int_1^4\frac{x^2-2\sqrt x+5}{x}\,dx=\int_1^4\left(x-2x^{-1/2}+\frac5x\right)dx=\left[\frac{x^2}2-4\sqrt x+5\ln x\right]_1^4 ,\]</div>
-<p>because <span class="arithmatex">\(\int x^{-1/2}\,dx=2x^{1/2}\)</span> and <span class="arithmatex">\(x&gt;0\)</span> on <span class="arithmatex">\([1,4]\)</span>. At <span class="arithmatex">\(x=4\)</span> the bracket is <span class="arithmatex">\(8-8+5\ln4=5\ln4\)</span>; at <span class="arithmatex">\(x=1\)</span> it is <span class="arithmatex">\(\frac12-4+0=-\frac72\)</span>. So the integral is <span class="arithmatex">\(5\ln4+\frac72\approx10.431\)</span>.</p>
-<p>(b) <em>Use an identity.</em> With <span class="arithmatex">\(\theta=2x\)</span>, <span class="arithmatex">\(\cos^22x=\frac{1+\cos4x}2\)</span>. Then</p>
-<div class="arithmatex">\[\int_0^{\pi/8}\cos^22x\,dx=\frac12\int_0^{\pi/8}(1+\cos4x)\,dx=\frac12\left[x+\frac{\sin4x}4\right]_0^{\pi/8}=\frac12\left(\frac\pi8+\frac{\sin(\pi/2)}4\right)=\frac\pi{16}+\frac18\approx0.3213 .\]</div>
-<p>Here <span class="arithmatex">\(\int\cos4x\,dx=\frac{\sin4x}4\)</span> is formula (3) with <span class="arithmatex">\(a=4\)</span>, and the bracket is <span class="arithmatex">\(0\)</span> at <span class="arithmatex">\(x=0\)</span>.</p>
-<p>(c) <em>Multiply by a conjugate.</em> Multiply numerator and denominator by <span class="arithmatex">\(\sqrt{x+1}-\sqrt x\)</span>. The new denominator is a difference of squares, <span class="arithmatex">\((\sqrt{x+1})^2-(\sqrt x)^2=(x+1)-x=1\)</span>, so the integrand becomes <span class="arithmatex">\(\sqrt{x+1}-\sqrt x\)</span> and</p>
-<div class="arithmatex">\[\int_0^3\left(\sqrt{x+1}-\sqrt x\right)dx=\frac23\Big[(x+1)^{3/2}-x^{3/2}\Big]_0^3=\frac23\left[(8-3\sqrt3)-1\right]=\frac{14}3-2\sqrt3\approx1.2026 ,\]</div>
-<p>since <span class="arithmatex">\(4^{3/2}=8\)</span> and <span class="arithmatex">\(3^{3/2}=3\sqrt3\)</span>. <em>Check:</em> a numerical integration of the original integrand gives <span class="arithmatex">\(1.20257\)</span>.</p>
+<p><strong>Solution (a): split the fraction.</strong> <em>Why this method.</em> The denominator is the single term <span class="arithmatex">\(x\)</span>, so every term of the numerator can be divided by it, and each quotient is a power of <span class="arithmatex">\(x\)</span>.</p>
+<p><em>Step 1: split and simplify.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\frac{x^2-2\sqrt x+5}{x}&amp;=\frac{x^2}x-\frac{2\sqrt x}x+\frac5x &amp;&amp;\text{(split the numerator)}\\
+&amp;=x-2x^{1/2-1}+\frac5x &amp;&amp;\text{($\surd x=x^{1/2}$; subtract exponents)}\\
+&amp;=x-2x^{-1/2}+\frac5x &amp;&amp;\text{($\tfrac12-1=-\tfrac12$)}
+\end{aligned}\]</div>
+<p><em>Step 2: antiderivative</em>, term by term on <span class="arithmatex">\(x&gt;0\)</span>.</p>
+<div class="arithmatex">\[\begin{aligned}
+\int x\,dx&amp;=\frac{x^2}2 &amp;&amp;\text{(formula (2), $p=1$)}\\
+\int-2x^{-1/2}\,dx&amp;=-2\cdot\frac{x^{1/2}}{1/2}=-4\sqrt x &amp;&amp;\text{(formula (2), $p=-\tfrac12$)}\\
+\int\frac5x\,dx&amp;=5\ln x &amp;&amp;\text{(formula (10); $x&gt;0$, so $\lvert x\rvert=x$)}
+\end{aligned}\]</div>
+<p><em>Step 3: evaluate on <span class="arithmatex">\([1,4]\)</span></em>, where the integrand is continuous.</p>
+<div class="arithmatex">\[\begin{aligned}
+F(x)&amp;=\frac{x^2}2-4\sqrt x+5\ln x &amp;&amp;\text{(sum of the three pieces)}\\
+F(4)&amp;=\frac{16}2-4\cdot2+5\ln4=5\ln4 &amp;&amp;\text{($8-8=0$)}\\
+F(1)&amp;=\frac12-4\cdot1+5\ln1=-\frac72 &amp;&amp;\text{($\ln1=0$)}\\
+F(4)-F(1)&amp;=5\ln4+\frac72\approx10.431 &amp;&amp;\text{(subtract a negative number)}
+\end{aligned}\]</div>
+<p><em>Conclusion.</em> The integral equals <span class="arithmatex">\(5\ln4+\frac72\approx10.431\)</span>.</p>
+<p><em>Check.</em> <span class="arithmatex">\(F'(x)=x-4\cdot\frac1{2\sqrt x}+\frac5x=x-\frac2{\sqrt x}+\frac5x\)</span>, which is the split form of the integrand.</p>
+<p><strong>Solution (b): use an identity.</strong> <em>Why this method.</em> The table has no formula for a square of a cosine. The power-reducing identity replaces <span class="arithmatex">\(\cos^2\)</span> by a constant plus a cosine of the double angle, and both are in the table.</p>
+<p><em>Step 1: the identity</em> with <span class="arithmatex">\(\theta=2x\)</span>, so that <span class="arithmatex">\(2\theta=4x\)</span>:</p>
+<div class="arithmatex">\[\cos^22x=\frac{1+\cos4x}2 .\]</div>
+<p><em>Step 2: the term <span class="arithmatex">\(\cos4x\)</span>.</em> Let <span class="arithmatex">\(u=4x\)</span>, <span class="arithmatex">\(du=4\,dx\)</span>, <span class="arithmatex">\(dx=\frac14\,du\)</span>. Then <span class="arithmatex">\(\int\cos4x\,dx=\frac14\int\cos u\,du=\frac14\sin u=\frac14\sin4x\)</span>. This is formula (3) with <span class="arithmatex">\(a=4\)</span>.</p>
+<p><em>Step 3: evaluate.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\int_0^{\pi/8}\cos^22x\,dx&amp;=\frac12\int_0^{\pi/8}(1+\cos4x)\,dx &amp;&amp;\text{(identity, constant out)}\\
+&amp;=\frac12\left[x+\frac{\sin4x}4\right]_0^{\pi/8} &amp;&amp;\text{(Step 2)}\\
+&amp;=\frac12\left(\frac\pi8+\frac{\sin(\pi/2)}4-0\right) &amp;&amp;\text{(the bracket is $0$ at $x=0$)}\\
+&amp;=\frac12\left(\frac\pi8+\frac14\right) &amp;&amp;\text{($\sin\tfrac\pi2=1$)}\\
+&amp;=\frac\pi{16}+\frac18\approx0.3213 &amp;&amp;\text{(multiply out)}
+\end{aligned}\]</div>
+<p><em>Conclusion.</em> The integral equals <span class="arithmatex">\(\frac\pi{16}+\frac18\)</span>.</p>
+<p><em>Check: a second computation.</em> Let <span class="arithmatex">\(t=\frac\pi8-x\)</span>, so <span class="arithmatex">\(x=\frac\pi8-t\)</span> and <span class="arithmatex">\(dx=-dt\)</span>; the limits <span class="arithmatex">\(x=0,\frac\pi8\)</span> become <span class="arithmatex">\(t=\frac\pi8,0\)</span>, and <span class="arithmatex">\(\cos2x=\cos\left(\frac\pi4-2t\right)\)</span>. Reversing the limits absorbs the minus sign: <span class="arithmatex">\(\int_0^{\pi/8}\cos^22x\,dx=\int_0^{\pi/8}\cos^2\left(\frac\pi4-2t\right)dt\)</span>. Since <span class="arithmatex">\(\cos^2\left(\frac\pi4-2t\right)=\frac{1+\cos(\pi/2-4t)}2=\frac{1+\sin4t}2\)</span>, the same number equals <span class="arithmatex">\(\frac12\left[t-\frac{\cos4t}4\right]_0^{\pi/8}=\frac12\left(\frac\pi8+\frac14\right)\)</span>.</p>
+<p><strong>Solution (c): multiply by a conjugate.</strong> <em>Why this method.</em> A sum of two roots in a denominator blocks every table formula. Multiplying by the conjugate produces a difference of squares, which removes both roots from the denominator.</p>
+<p><em>Step 1: rewrite.</em> For <span class="arithmatex">\(x\ge0\)</span> we have <span class="arithmatex">\(\sqrt{x+1}-\sqrt x\ne0\)</span>, because <span class="arithmatex">\(x+1&gt;x\)</span>. So we may multiply by <span class="arithmatex">\(\frac{\sqrt{x+1}-\sqrt x}{\sqrt{x+1}-\sqrt x}=1\)</span>.</p>
+<div class="arithmatex">\[\begin{aligned}
+\frac1{\sqrt{x+1}+\sqrt x}&amp;=\frac{\sqrt{x+1}-\sqrt x}{(\sqrt{x+1}+\sqrt x)(\sqrt{x+1}-\sqrt x)} &amp;&amp;\text{(multiply by $1$)}\\
+&amp;=\frac{\sqrt{x+1}-\sqrt x}{(x+1)-x} &amp;&amp;\text{(difference of squares)}\\
+&amp;=\sqrt{x+1}-\sqrt x &amp;&amp;\text{($(x+1)-x=1$)}
+\end{aligned}\]</div>
+<p><em>Step 2: integrate.</em> For the first root let <span class="arithmatex">\(u=x+1\)</span>, <span class="arithmatex">\(du=dx\)</span>: <span class="arithmatex">\(\int\sqrt{x+1}\,dx=\int u^{1/2}\,du=\frac23(x+1)^{3/2}\)</span>. Similarly <span class="arithmatex">\(\int\sqrt x\,dx=\frac23x^{3/2}\)</span>.</p>
+<p><em>Step 3: evaluate.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\int_0^3\left(\sqrt{x+1}-\sqrt x\right)dx&amp;=\frac23\Big[(x+1)^{3/2}-x^{3/2}\Big]_0^3 &amp;&amp;\text{(Step 2)}\\
+&amp;=\frac23\Big[\left(4^{3/2}-3^{3/2}\right)-\left(1^{3/2}-0\right)\Big] &amp;&amp;\text{(insert the limits)}\\
+&amp;=\frac23\Big[(8-3\sqrt3)-1\Big] &amp;&amp;\text{($4^{3/2}=8$, $3^{3/2}=3\surd3$)}\\
+&amp;=\frac23\,(7-3\sqrt3) &amp;&amp;\text{($8-1=7$)}\\
+&amp;=\frac{14}3-2\sqrt3\approx1.2026 &amp;&amp;\text{(distribute $\tfrac23$)}
+\end{aligned}\]</div>
+<p><em>Conclusion.</em> The integral equals <span class="arithmatex">\(\frac{14}3-2\sqrt3\)</span>.</p>
+<p><em>Check: two-sided bounds.</em> Since <span class="arithmatex">\(\sqrt x&lt;\sqrt{x+1}\)</span>, the denominator lies between <span class="arithmatex">\(2\sqrt x\)</span> and <span class="arithmatex">\(2\sqrt{x+1}\)</span>. So for <span class="arithmatex">\(x&gt;0\)</span> the integrand lies between <span class="arithmatex">\(\frac1{2\sqrt{x+1}}\)</span> and <span class="arithmatex">\(\frac1{2\sqrt x}\)</span>. The integrals of the bounds are <span class="arithmatex">\(\sqrt4-\sqrt1=1\)</span> and <span class="arithmatex">\(\sqrt3\approx1.732\)</span> (the second is improper at <span class="arithmatex">\(0\)</span>, a topic treated later in this chapter; its value is the limit of <span class="arithmatex">\(\sqrt3-\sqrt s\)</span> as <span class="arithmatex">\(s\to0^+\)</span>). The value <span class="arithmatex">\(1.2026\)</span> lies between.</p>
+<p><img alt="Diagram: \(3\); area \(\approx1.2026\); upper: \(1/(2\surd x)\); lower: \(1/(2\surd(x+1))\); \((3,\,2-\surd3)\)" class="calc-figure" src="../figures/notes-fig5.svg" width="388" /></p>
+<p>Part (c) after rewriting: the integrand <span class="arithmatex">\(\sqrt{x+1}-\sqrt x\)</span> (solid) lies between the two dashed bounds used in the check.</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 8.1.11: Long division, then split</p>
 <p><span id="ex-m6"></span></p>
 <p>Find <span class="arithmatex">\(\int\frac{x^3+2x^2-x+5}{x^2+1}\,dx\)</span>.</p>
-<p><strong>Solution.</strong> The degree <span class="arithmatex">\(3\)</span> of the numerator is at least the degree <span class="arithmatex">\(2\)</span> of the denominator, so we divide. The first term of the quotient is <span class="arithmatex">\(x\)</span>, since <span class="arithmatex">\(x\cdot(x^2+1)=x^3+x\)</span>; subtracting leaves <span class="arithmatex">\(2x^2-2x+5\)</span>. The next term is <span class="arithmatex">\(2\)</span>, since <span class="arithmatex">\(2(x^2+1)=2x^2+2\)</span>; subtracting leaves <span class="arithmatex">\(-2x+3\)</span>, of degree less than <span class="arithmatex">\(2\)</span>, so we stop:</p>
+<p><strong>Solution.</strong> <em>Why this method.</em> The integrand is a quotient of polynomials, and the degree <span class="arithmatex">\(3\)</span> of the numerator is at least the degree <span class="arithmatex">\(2\)</span> of the denominator. So the first move is long division.</p>
+<p><em>Step 1: long division, line by line.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+x^3\div x^2&amp;=x &amp;&amp;\text{(first term of the quotient)}\\
+x\cdot(x^2+1)&amp;=x^3+x &amp;&amp;\text{(multiply back)}\\
+(x^3+2x^2-x+5)-(x^3+x)&amp;=2x^2-2x+5 &amp;&amp;\text{(subtract)}\\
+2x^2\div x^2&amp;=2 &amp;&amp;\text{(second term of the quotient)}\\
+2\cdot(x^2+1)&amp;=2x^2+2 &amp;&amp;\text{(multiply back)}\\
+(2x^2-2x+5)-(2x^2+2)&amp;=-2x+3 &amp;&amp;\text{(subtract; degree $1&lt;2$, so stop)}
+\end{aligned}\]</div>
+<p>Hence</p>
 <div class="arithmatex">\[\frac{x^3+2x^2-x+5}{x^2+1}=x+2+\frac{3-2x}{x^2+1}\qquad\text{because }(x+2)(x^2+1)+(3-2x)=x^3+2x^2-x+5 .\]</div>
-<p>Split the last fraction, <span class="arithmatex">\(\frac{3-2x}{x^2+1}=\frac3{x^2+1}-\frac{2x}{x^2+1}\)</span>. The first piece is formula (11) with <span class="arithmatex">\(a=1\)</span>. For the second let <span class="arithmatex">\(u=x^2+1\)</span>, <span class="arithmatex">\(du=2x\,dx\)</span>, which gives <span class="arithmatex">\(\int\frac{2x}{x^2+1}\,dx=\ln(x^2+1)\)</span> (and <span class="arithmatex">\(x^2+1&gt;0\)</span>). Therefore</p>
+<p><em>Step 2: split the remainder.</em></p>
+<div class="arithmatex">\[\frac{3-2x}{x^2+1}=\frac3{x^2+1}-\frac{2x}{x^2+1}.\]</div>
+<p>The first piece has a constant numerator. The numerator of the second is the derivative of the denominator.</p>
+<p><em>Step 3: integrate each piece.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\int(x+2)\,dx&amp;=\frac{x^2}2+2x &amp;&amp;\text{(power rule)}\\
+\int\frac3{x^2+1}\,dx&amp;=3\tan^{-1}x &amp;&amp;\text{(formula (11) with $a=1$)}
+\end{aligned}\]</div>
+<p>For the third piece let <span class="arithmatex">\(u=x^2+1\)</span>, <span class="arithmatex">\(du=2x\,dx\)</span>. Then</p>
+<div class="arithmatex">\[\int\frac{2x}{x^2+1}\,dx=\int\frac{du}u=\ln\lvert u\rvert=\ln(x^2+1),\]</div>
+<p>and the absolute value may be dropped because <span class="arithmatex">\(x^2+1\ge1&gt;0\)</span>.</p>
+<p><em>Conclusion.</em> For all real <span class="arithmatex">\(x\)</span>,</p>
 <div class="arithmatex">\[\int\frac{x^3+2x^2-x+5}{x^2+1}\,dx=\frac{x^2}2+2x+3\tan^{-1}x-\ln(x^2+1)+C .\]</div>
-<p><em>Check.</em> Differentiating gives <span class="arithmatex">\(x+2+\frac3{x^2+1}-\frac{2x}{x^2+1}=x+2+\frac{3-2x}{x^2+1}\)</span>, the rewritten integrand.</p>
+<p><em>Check.</em> Differentiating gives <span class="arithmatex">\(x+2+\frac3{x^2+1}-\frac{2x}{x^2+1}=x+2+\frac{3-2x}{x^2+1}\)</span>, the rewritten integrand. At <span class="arithmatex">\(x=0\)</span> both the derivative and the original integrand equal <span class="arithmatex">\(5\)</span>.</p>
+<p><img alt="Diagram: integrand; quotient \(y=x+2\)" class="calc-figure" src="../figures/notes-fig6.svg" width="477" /></p>
+<p>The integrand and the quotient <span class="arithmatex">\(x+2\)</span>. Their difference is <span class="arithmatex">\(\frac{3-2x}{x^2+1}\)</span>: it is <span class="arithmatex">\(0\)</span> at <span class="arithmatex">\(x=\frac32\)</span> and tends to <span class="arithmatex">\(0\)</span> far from the origin.</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 8.1.12: Two methods, two answers</p>
 <p><span id="ex-m7"></span></p>
 <p>Find <span class="arithmatex">\(\int\frac{x}{x+3}\,dx\)</span> in two ways, and reconcile the answers.</p>
-<p><strong>Solution.</strong> <em>Method 1: substitution.</em> Let <span class="arithmatex">\(u=x+3\)</span>, so <span class="arithmatex">\(x=u-3\)</span> and <span class="arithmatex">\(dx=du\)</span>. Then</p>
-<div class="arithmatex">\[\int\frac{x}{x+3}\,dx=\int\frac{u-3}u\,du=\int\left(1-\frac3u\right)du=u-3\ln\lvert u\rvert+C_1=x+3-3\ln\lvert x+3\rvert+C_1 .\]</div>
-<p><em>Method 2: rewriting.</em> Since <span class="arithmatex">\(x=(x+3)-3\)</span>, we have <span class="arithmatex">\(\frac x{x+3}=1-\frac3{x+3}\)</span> (this is what long division gives), and</p>
-<div class="arithmatex">\[\int\frac{x}{x+3}\,dx=x-3\ln\lvert x+3\rvert+C_2 .\]</div>
-<p><em>Reconciling.</em> The two antiderivatives differ by <span class="arithmatex">\((x+3-3\ln\lvert x+3\rvert)-(x-3\ln\lvert x+3\rvert)=3\)</span>, a constant. Both are correct (each differentiates to <span class="arithmatex">\(\frac x{x+3}\)</span>) because <span class="arithmatex">\(C_2=C_1+3\)</span> and the constant of integration is arbitrary. For a definite integral the constant cancels: <span class="arithmatex">\(\int_0^3\frac{x}{x+3}\,dx=\left[x-3\ln(x+3)\right]_0^3=(3-3\ln6)-(-3\ln3)=3-3\ln2\approx0.9206\)</span>, and with Method 1 and the new limits <span class="arithmatex">\(u=3\)</span> to <span class="arithmatex">\(u=6\)</span> we get <span class="arithmatex">\(\left[u-3\ln u\right]_3^6=(6-3\ln6)-(3-3\ln3)=3-3\ln2\)</span>.</p>
+<p><strong>Solution.</strong> <em>Why these methods.</em> The denominator is linear, so it can be named <span class="arithmatex">\(u\)</span>. Alternatively, the numerator has the same degree as the denominator, so we may divide. Both routes work on each of the intervals <span class="arithmatex">\(x&gt;-3\)</span> and <span class="arithmatex">\(x&lt;-3\)</span>.</p>
+<p><em>Method 1: substitution.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+u&amp;=x+3 &amp;&amp;\text{(the denominator)}\\
+du&amp;=dx &amp;&amp;\text{(derivative $1$)}\\
+x&amp;=u-3 &amp;&amp;\text{(solve for $x$ to replace the numerator)}
+\end{aligned}\]</div>
+<p>Then</p>
+<div class="arithmatex">\[\begin{aligned}
+\int\frac{x}{x+3}\,dx&amp;=\int\frac{u-3}u\,du &amp;&amp;\text{(substitute)}\\
+&amp;=\int\left(1-\frac3u\right)du &amp;&amp;\text{(split the numerator)}\\
+&amp;=u-3\ln\lvert u\rvert+C_1 &amp;&amp;\text{(formulas (1) and (10))}\\
+&amp;=x+3-3\ln\lvert x+3\rvert+C_1 &amp;&amp;\text{(back-substitute)}
+\end{aligned}\]</div>
+<p><em>Method 2: rewriting.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\frac{x}{x+3}&amp;=\frac{(x+3)-3}{x+3} &amp;&amp;\text{(add and subtract $3$)}\\
+&amp;=1-\frac3{x+3} &amp;&amp;\text{(split; this is what long division gives)}\\
+\int\frac{x}{x+3}\,dx&amp;=x-3\ln\lvert x+3\rvert+C_2 &amp;&amp;\text{($v=x+3$, $dv=dx$ in the second term)}
+\end{aligned}\]</div>
+<p>The absolute value is needed: for <span class="arithmatex">\(x&lt;-3\)</span> the number <span class="arithmatex">\(x+3\)</span> is negative.</p>
+<p><em>Reconciling.</em> The two antiderivatives (without the constants) differ by</p>
+<div class="arithmatex">\[\big(x+3-3\ln\lvert x+3\rvert\big)-\big(x-3\ln\lvert x+3\rvert\big)=3,\]</div>
+<p>a constant. Both are correct (each differentiates to <span class="arithmatex">\(\frac x{x+3}\)</span>), and <span class="arithmatex">\(C_2=C_1+3\)</span> turns one into the other. The constant of integration is arbitrary.</p>
+<p><em>A definite integral.</em> On <span class="arithmatex">\([0,3]\)</span> we have <span class="arithmatex">\(x+3&gt;0\)</span>. Method 2 gives</p>
+<div class="arithmatex">\[\int_0^3\frac{x}{x+3}\,dx=\Big[x-3\ln(x+3)\Big]_0^3=(3-3\ln6)-(-3\ln3)=3-3\ln2\approx0.9206 .\]</div>
+<p>Method 1 with new limits: <span class="arithmatex">\(u=0+3=3\)</span> and <span class="arithmatex">\(u=3+3=6\)</span>, and <span class="arithmatex">\(g'(x)=1\)</span> is continuous, so</p>
+<div class="arithmatex">\[\Big[u-3\ln u\Big]_3^6=(6-3\ln6)-(3-3\ln3)=3-3\ln2 .\]</div>
+<p><em>Conclusion.</em> <span class="arithmatex">\(\int\frac{x}{x+3}\,dx=x-3\ln\lvert x+3\rvert+C\)</span> on each of <span class="arithmatex">\(x&gt;-3\)</span> and <span class="arithmatex">\(x&lt;-3\)</span>. In a definite integral the constant cancels, so both methods give the same number.</p>
+<p><em>Check.</em> <span class="arithmatex">\(\frac{d}{dx}\big(x-3\ln\lvert x+3\rvert\big)=1-\frac3{x+3}=\frac{x}{x+3}\)</span>. Numerically, the integrand rises from <span class="arithmatex">\(0\)</span> to <span class="arithmatex">\(\frac12\)</span> on <span class="arithmatex">\([0,3]\)</span>, so the integral lies between <span class="arithmatex">\(0\)</span> and <span class="arithmatex">\(\frac32\)</span>, as <span class="arithmatex">\(0.9206\)</span> does.</p>
+<p><img alt="Diagram: \(x+3-3\ln(x+3)\); \(x-3\ln(x+3)\)" class="calc-figure" src="../figures/notes-fig7.svg" width="441" /></p>
+<p>The two antiderivatives of <span class="arithmatex">\(\frac x{x+3}\)</span> for <span class="arithmatex">\(x&gt;-3\)</span> are vertical shifts of each other: at every <span class="arithmatex">\(x\)</span> the gap is <span class="arithmatex">\(3\)</span>, and the slopes agree.</p>
 </div>
 <h2 id="completing-the-square-the-integral-of-1x2bxc">Completing the square: the integral of <span class="arithmatex">\(1/(x^2+bx+c)\)</span><a class="headerlink" href="#completing-the-square-the-integral-of-1x2bxc" title="Permanent link">&para;</a></h2>
 <p>Completing the square rewrites <span class="arithmatex">\(x^2+bx+c=\left(x+\frac b2\right)^2+D\)</span> with <span class="arithmatex">\(D=c-\frac{b^2}4=-\frac{b^2-4c}4\)</span>. (Expand the right side: <span class="arithmatex">\(x^2+bx+\frac{b^2}4+c-\frac{b^2}4\)</span>.) The sign of <span class="arithmatex">\(D\)</span>, that is, the sign of the discriminant <span class="arithmatex">\(b^2-4c\)</span>, decides the answer.</p>
@@ -4492,26 +4773,96 @@
 <p><strong>(ii)</strong> If <span class="arithmatex">\(D=0\)</span> (one double root <span class="arithmatex">\(-\frac b2\)</span>): <span class="arithmatex">\(\displaystyle\int\frac{dx}{x^2+bx+c}=-\frac1{x+b/2}+C\)</span> on each interval not containing <span class="arithmatex">\(-\frac b2\)</span>.</p>
 <p><strong>(iii)</strong> If <span class="arithmatex">\(D&lt;0\)</span> (two real roots <span class="arithmatex">\(r_{1,2}=-\frac b2\pm k\)</span>, where <span class="arithmatex">\(k=\sqrt{-D}\)</span>): <span class="arithmatex">\(\displaystyle\int\frac{dx}{x^2+bx+c}=\frac1{2k}\ln\left\lvert\frac{x+b/2-k}{x+b/2+k}\right\rvert+C\)</span> on each interval not containing a root.</p>
 </div>
-<p><em>Proof.</em> In every case <span class="arithmatex">\(x^2+bx+c=u^2+D\)</span> and <span class="arithmatex">\(\frac{du}{dx}=1\)</span>. We differentiate the right side.</p>
-<p>(i) By the Chain Rule and <span class="arithmatex">\(\frac{d}{dw}\tan^{-1}w=\frac1{1+w^2}\)</span> with <span class="arithmatex">\(w=\frac u{\sqrt D}\)</span>:</p>
-<div class="arithmatex">\[\frac{d}{dx}\left[\frac1{\sqrt D}\tan^{-1}\frac u{\sqrt D}\right]=\frac1{\sqrt D}\cdot\frac1{1+u^2/D}\cdot\frac1{\sqrt D}=\frac1{D+u^2}=\frac1{x^2+bx+c}.\]</div>
-<p>(ii) Here <span class="arithmatex">\(x^2+bx+c=u^2\)</span> and <span class="arithmatex">\(\frac{d}{dx}\left(-\frac1u\right)=\frac1{u^2}\)</span>.</p>
-<p>(iii) Here <span class="arithmatex">\(D=-k^2\)</span>, so <span class="arithmatex">\(x^2+bx+c=u^2-k^2=(u-k)(u+k)\)</span>, and on an interval where <span class="arithmatex">\(u-k\ne0\)</span> and <span class="arithmatex">\(u+k\ne0\)</span> we may write <span class="arithmatex">\(\ln\left\lvert\frac{u-k}{u+k}\right\rvert=\ln\lvert u-k\rvert-\ln\lvert u+k\rvert\)</span>. Using <span class="arithmatex">\(\frac{d}{dx}\ln\lvert w\rvert=\frac{w'}w\)</span>,</p>
-<div class="arithmatex">\[\frac{d}{dx}\,\frac1{2k}\Big(\ln\lvert u-k\rvert-\ln\lvert u+k\rvert\Big)=\frac1{2k}\left(\frac1{u-k}-\frac1{u+k}\right)=\frac1{2k}\cdot\frac{2k}{u^2-k^2}=\frac1{x^2+bx+c}.\]</div>
-<p>In each case the right side is an antiderivative, so the formula holds, with an arbitrary constant, on each interval named. ◻ ∎</p>
+<p><em>Proof.</em> <em>Hypotheses.</em> <span class="arithmatex">\(b\)</span> and <span class="arithmatex">\(c\)</span> are real numbers, <span class="arithmatex">\(D=c-\frac{b^2}4\)</span>, and <span class="arithmatex">\(u=x+\frac b2\)</span>, so that <span class="arithmatex">\(\frac{du}{dx}=1\)</span> and <span class="arithmatex">\(du=dx\)</span>.</p>
+<p><em>Step 0: the completed square.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+u^2+D&amp;=\left(x+\tfrac b2\right)^2+c-\tfrac{b^2}4 &amp;&amp;\text{(definitions of $u$ and $D$)}\\
+&amp;=x^2+bx+\tfrac{b^2}4+c-\tfrac{b^2}4 &amp;&amp;\text{(expand the square)}\\
+&amp;=x^2+bx+c &amp;&amp;\text{(the terms $\pm b^2/4$ cancel)}
+\end{aligned}\]</div>
+<p>So in every case <span class="arithmatex">\(\int\frac{dx}{x^2+bx+c}=\int\frac{du}{u^2+D}\)</span>.</p>
+<p><em>Case (i): <span class="arithmatex">\(D&gt;0\)</span>.</em> Put <span class="arithmatex">\(s=\sqrt D&gt;0\)</span>, so <span class="arithmatex">\(D=s^2\)</span>. The denominator satisfies <span class="arithmatex">\(u^2+D\ge D&gt;0\)</span>, so the integrand is continuous on the whole line and has no real root.</p>
+<p><em>Where the formula comes from:</em> <span class="arithmatex">\(\int\frac{du}{u^2+s^2}\)</span> is formula (11) with <span class="arithmatex">\(a=s\)</span>, which gives <span class="arithmatex">\(\frac1s\tan^{-1}\frac us+C\)</span>.</p>
+<p><em>Verification</em> by the Chain Rule, using <span class="arithmatex">\(\frac{d}{dw}\tan^{-1}w=\frac1{1+w^2}\)</span> with <span class="arithmatex">\(w=\frac u{\sqrt D}\)</span>:</p>
+<div class="arithmatex">\[\begin{aligned}
+\frac{d}{dx}\left[\frac1{\sqrt D}\tan^{-1}\frac u{\sqrt D}\right]&amp;=\frac1{\sqrt D}\cdot\frac1{1+u^2/D}\cdot\frac1{\sqrt D} &amp;&amp;\text{(Chain Rule, $du/dx=1$)}\\
+&amp;=\frac1{D\,(1+u^2/D)} &amp;&amp;\text{($\surd D\cdot\surd D=D$)}\\
+&amp;=\frac1{D+u^2} &amp;&amp;\text{(distribute $D$)}\\
+&amp;=\frac1{x^2+bx+c} &amp;&amp;\text{(Step 0)}
+\end{aligned}\]</div>
+<p><em>Case (ii): <span class="arithmatex">\(D=0\)</span>.</em> Then <span class="arithmatex">\(x^2+bx+c=u^2\)</span>, which is <span class="arithmatex">\(0\)</span> only at <span class="arithmatex">\(u=0\)</span>, that is at <span class="arithmatex">\(x=-\frac b2\)</span>. On an interval that does not contain this point, <span class="arithmatex">\(u\ne0\)</span>, and</p>
+<div class="arithmatex">\[\begin{aligned}
+\frac{d}{dx}\left(-\frac1u\right)&amp;=-(-1)\,u^{-2}\cdot\frac{du}{dx} &amp;&amp;\text{(power rule with exponent $-1$)}\\
+&amp;=\frac1{u^2} &amp;&amp;\text{($du/dx=1$)}\\
+&amp;=\frac1{x^2+bx+c} &amp;&amp;\text{(Step 0 with $D=0$)}
+\end{aligned}\]</div>
+<p><em>Case (iii): <span class="arithmatex">\(D&lt;0\)</span>.</em> Put <span class="arithmatex">\(k=\sqrt{-D}&gt;0\)</span>, so <span class="arithmatex">\(D=-k^2\)</span>.</p>
+<p><em>Step (iii-a): factor.</em> <span class="arithmatex">\(x^2+bx+c=u^2-k^2=(u-k)(u+k)\)</span>. It vanishes exactly when <span class="arithmatex">\(u=\pm k\)</span>, that is at <span class="arithmatex">\(x=-\frac b2\pm k\)</span>. These are two different points, because <span class="arithmatex">\(k&gt;0\)</span>.</p>
+<p><em>Step (iii-b): partial fractions by a common denominator.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\frac1{u-k}-\frac1{u+k}&amp;=\frac{(u+k)-(u-k)}{(u-k)(u+k)} &amp;&amp;\text{(common denominator)}\\
+&amp;=\frac{2k}{u^2-k^2} &amp;&amp;\text{(simplify numerator and denominator)}
+\end{aligned}\]</div>
+<p>Therefore <span class="arithmatex">\(\dfrac1{u^2-k^2}=\dfrac1{2k}\left(\dfrac1{u-k}-\dfrac1{u+k}\right)\)</span>.</p>
+<p><em>Step (iii-c): the logarithms and their absolute values.</em> On an interval that contains no root, each of <span class="arithmatex">\(u-k\)</span> and <span class="arithmatex">\(u+k\)</span> is continuous and never <span class="arithmatex">\(0\)</span>, so each keeps one sign. By formula (10) and the substitutions <span class="arithmatex">\(v=u\mp k\)</span>, <span class="arithmatex">\(dv=dx\)</span>,</p>
+<div class="arithmatex">\[\int\frac{dx}{u-k}=\ln\lvert u-k\rvert+C,\qquad\int\frac{dx}{u+k}=\ln\lvert u+k\rvert+C .\]</div>
+<p>The absolute values are needed, because either factor may be negative on the interval.</p>
+<p><em>Step (iii-d): combine.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\int\frac{dx}{x^2+bx+c}&amp;=\frac1{2k}\Big(\ln\lvert u-k\rvert-\ln\lvert u+k\rvert\Big)+C &amp;&amp;\text{((iii-b) and (iii-c))}\\
+&amp;=\frac1{2k}\ln\left\lvert\frac{u-k}{u+k}\right\rvert+C &amp;&amp;\text{(difference of logarithms)}\\
+&amp;=\frac1{2k}\ln\left\lvert\frac{x+b/2-k}{x+b/2+k}\right\rvert+C &amp;&amp;\text{($u=x+b/2$)}
+\end{aligned}\]</div>
+<p><em>Conclusion.</em> In each case the right side is an antiderivative of <span class="arithmatex">\(\frac1{x^2+bx+c}\)</span> on every interval named, so with an arbitrary constant on each such interval it gives all of them. ◻ ∎</p>
 <p>In case (iii) the denominator is <span class="arithmatex">\(0\)</span> at the two roots, so the real line splits into three intervals and the constant <span class="arithmatex">\(C\)</span> may be different on each (Pause and think <a href="#think-twoint">8.1.2</a>). For a definite integral, both limits must lie in the same interval. If the leading coefficient is <span class="arithmatex">\(a\ne1\)</span>, factor it out: <span class="arithmatex">\(\frac1{ax^2+bx+c}=\frac1a\cdot\frac1{x^2+(b/a)x+c/a}\)</span>.</p>
+<p><img alt="Diagram: min \(1\); (i) \(D=1\): \(y=u^2+1\); reciprocal, drawn as \(3y\); double root; (ii) \(D=0\): \(y=u^2\); reciprocal; (iii) \(D=-1\): \(y=u^2-1\); reciprocal: three intervals" class="calc-figure" src="../figures/notes-fig8.svg" width="667" /></p>
+<p>The three cases, drawn in the variable <span class="arithmatex">\(u=x+\frac b2\)</span>. Left: the quadratic <span class="arithmatex">\(u^2+D\)</span>. Right: its reciprocal (in case (i) the heights are tripled to make the bump visible). No root gives one smooth bump and an arctangent; a double root gives one vertical asymptote and <span class="arithmatex">\(-\frac1u\)</span>; two roots give two asymptotes, three intervals and a logarithm.</p>
 <div class="admonition example">
 <p class="admonition-title">Example 8.1.14: Completing the square</p>
 <p><span id="ex-m8"></span></p>
 <p>(a) Evaluate <span class="arithmatex">\(\int_{-2}^{1}\frac{dx}{x^2+4x+13}\)</span>. (b) Evaluate <span class="arithmatex">\(\int_{-2}^{-1/2}\frac{dx}{\sqrt{5-4x-x^2}}\)</span>.</p>
-<p><strong>Solution.</strong> (a) Add and subtract <span class="arithmatex">\(\left(\frac42\right)^2=4\)</span>: <span class="arithmatex">\(x^2+4x+13=(x^2+4x+4)+9=(x+2)^2+9\)</span>. Let <span class="arithmatex">\(u=x+2\)</span>, <span class="arithmatex">\(du=dx\)</span>; the limits become <span class="arithmatex">\(u=0\)</span> (at <span class="arithmatex">\(x=-2\)</span>) and <span class="arithmatex">\(u=3\)</span> (at <span class="arithmatex">\(x=1\)</span>). By formula (11) with <span class="arithmatex">\(a=3\)</span>,</p>
-<div class="arithmatex">\[\int_{-2}^1\frac{dx}{(x+2)^2+9}=\int_0^3\frac{du}{u^2+9}=\frac13\Big[\tan^{-1}\frac u3\Big]_0^3=\frac13\left(\tan^{-1}1-\tan^{-1}0\right)=\frac13\cdot\frac\pi4=\frac\pi{12}\approx0.2618 .\]</div>
-<p><em>Check:</em> a numerical integration gives <span class="arithmatex">\(0.26180\)</span>. The figure below shows why: the quadratic <span class="arithmatex">\((x+2)^2+9\)</span> never drops below <span class="arithmatex">\(9\)</span>, so its reciprocal is a bell-shaped curve with a maximum <span class="arithmatex">\(\frac19\)</span> at <span class="arithmatex">\(x=-2\)</span>.</p>
-<p>(b) The quantity under the root is <span class="arithmatex">\(5-4x-x^2=-(x^2+4x)+5=-\big((x+2)^2-4\big)+5=9-(x+2)^2\)</span>. Let <span class="arithmatex">\(u=x+2\)</span>; the limits become <span class="arithmatex">\(u=0\)</span> and <span class="arithmatex">\(u=\frac32\)</span>. By formula (12) with <span class="arithmatex">\(a=3\)</span>,</p>
-<div class="arithmatex">\[\int_0^{3/2}\frac{du}{\sqrt{9-u^2}}=\Big[\sin^{-1}\frac u3\Big]_0^{3/2}=\sin^{-1}\frac12-\sin^{-1}0=\frac\pi6\approx0.5236 .\]</div>
-<p>The integrand is defined for <span class="arithmatex">\(-5&lt;x&lt;1\)</span> (where <span class="arithmatex">\(9-(x+2)^2&gt;0\)</span>), and both limits lie in this interval.</p>
-<p><img alt="Diagram: \(y=(x+2)^2+9\); \(-2\); \(-2\); \(1\); $y=\dfrac{1; area $\frac\pi{12" class="calc-figure" src="../figures/notes-fig2.svg" width="603" /></p>
-<p>Left: the shifted quadratic <span class="arithmatex">\(y=(x+2)^2+9\)</span>. Right: its reciprocal and the area <span class="arithmatex">\(\frac\pi{12}\)</span> found in (a); the vertical axis shows <span class="arithmatex">\(180\,y\)</span> so that the two curves have comparable heights, and the labels give the true values of <span class="arithmatex">\(y\)</span>.</p>
+<p><strong>Solution (a).</strong> <em>Why this method.</em> The numerator is constant and the quadratic does not factor, since its discriminant is <span class="arithmatex">\(4^2-4\cdot13=-36&lt;0\)</span>. Completing the square turns it into the shape <span class="arithmatex">\(u^2+a^2\)</span> of formula (11).</p>
+<p><em>Step 1: complete the square, line by line.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+x^2+4x+13&amp;=\left(x^2+4x+4\right)-4+13 &amp;&amp;\text{(add and subtract $(4/2)^2=4$)}\\
+&amp;=(x+2)^2+9 &amp;&amp;\text{(perfect square; $13-4=9$)}
+\end{aligned}\]</div>
+<p><em>Step 2: substitute.</em> Let <span class="arithmatex">\(u=x+2\)</span>, <span class="arithmatex">\(du=dx\)</span>. The derivative <span class="arithmatex">\(1\)</span> is continuous and <span class="arithmatex">\(f(u)=\frac1{u^2+9}\)</span> is continuous everywhere. The new limits are</p>
+<div class="arithmatex">\[\begin{aligned}
+x=-2:&amp;\quad u=-2+2=0 &amp;&amp;\text{(lower limit)}\\
+x=1:&amp;\quad u=1+2=3 &amp;&amp;\text{(upper limit)}
+\end{aligned}\]</div>
+<p><em>Step 3: integrate.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\int_{-2}^1\frac{dx}{(x+2)^2+9}&amp;=\int_0^3\frac{du}{u^2+9} &amp;&amp;\text{(substitute)}\\
+&amp;=\frac13\Big[\tan^{-1}\frac u3\Big]_0^3 &amp;&amp;\text{(formula (11) with $a=3$)}\\
+&amp;=\frac13\left(\tan^{-1}1-\tan^{-1}0\right) &amp;&amp;\text{(insert the limits)}\\
+&amp;=\frac13\cdot\frac\pi4=\frac\pi{12}\approx0.2618 &amp;&amp;\text{($\tan^{-1}1=\pi/4$, $\tan^{-1}0=0$)}
+\end{aligned}\]</div>
+<p><em>Conclusion (a).</em> The integral equals <span class="arithmatex">\(\frac\pi{12}\)</span>.</p>
+<p><em>Check (a): bounds from the graph.</em> The figure below shows why: <span class="arithmatex">\((x+2)^2+9\)</span> never drops below <span class="arithmatex">\(9\)</span>, and on <span class="arithmatex">\([-2,1]\)</span> it rises from <span class="arithmatex">\(9\)</span> to <span class="arithmatex">\(18\)</span>. So the integrand lies between <span class="arithmatex">\(\frac1{18}\)</span> and <span class="arithmatex">\(\frac19\)</span>, and the integral over an interval of length <span class="arithmatex">\(3\)</span> lies between <span class="arithmatex">\(\frac3{18}\approx0.167\)</span> and <span class="arithmatex">\(\frac39\approx0.333\)</span>.</p>
+<p><strong>Solution (b).</strong> <em>Why this method.</em> There is a square root of a quadratic with a negative leading term. Completing the square gives the shape <span class="arithmatex">\(\sqrt{a^2-u^2}\)</span> of formula (12).</p>
+<p><em>Step 1: complete the square, line by line.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+5-4x-x^2&amp;=-(x^2+4x)+5 &amp;&amp;\text{(factor $-1$ out of the $x$-terms)}\\
+&amp;=-\big((x+2)^2-4\big)+5 &amp;&amp;\text{($x^2+4x=(x+2)^2-4$)}\\
+&amp;=9-(x+2)^2 &amp;&amp;\text{(distribute the minus sign)}
+\end{aligned}\]</div>
+<p><em>Step 2: domain.</em> The integrand is defined where <span class="arithmatex">\(9-(x+2)^2&gt;0\)</span>, that is <span class="arithmatex">\(-3&lt;x+2&lt;3\)</span>, or <span class="arithmatex">\(-5&lt;x&lt;1\)</span>. Both limits lie in this interval.</p>
+<p><em>Step 3: substitute.</em> Let <span class="arithmatex">\(u=x+2\)</span>, <span class="arithmatex">\(du=dx\)</span>. The derivative <span class="arithmatex">\(1\)</span> is continuous, <span class="arithmatex">\(x\mapsto x+2\)</span> sends <span class="arithmatex">\(\left[-2,-\frac12\right]\)</span> onto <span class="arithmatex">\(\left[0,\frac32\right]\)</span>, and <span class="arithmatex">\(\frac1{\sqrt{9-u^2}}\)</span> is continuous there. The new limits are <span class="arithmatex">\(u=-2+2=0\)</span> and <span class="arithmatex">\(u=-\frac12+2=\frac32\)</span>.</p>
+<p><em>Step 4: integrate.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\int_{-2}^{-1/2}\frac{dx}{\sqrt{5-4x-x^2}}&amp;=\int_0^{3/2}\frac{du}{\sqrt{9-u^2}} &amp;&amp;\text{(substitute)}\\
+&amp;=\Big[\sin^{-1}\frac u3\Big]_0^{3/2} &amp;&amp;\text{(formula (12) with $a=3$)}\\
+&amp;=\sin^{-1}\frac12-\sin^{-1}0 &amp;&amp;\text{($\tfrac32\div3=\tfrac12$)}\\
+&amp;=\frac\pi6\approx0.5236 &amp;&amp;\text{($\sin(\pi/6)=\tfrac12$)}
+\end{aligned}\]</div>
+<p><em>Conclusion (b).</em> The integral equals <span class="arithmatex">\(\frac\pi6\)</span>.</p>
+<p><em>Check (b).</em> On <span class="arithmatex">\(\left[0,\frac32\right]\)</span> the integrand <span class="arithmatex">\(\frac1{\sqrt{9-u^2}}\)</span> rises from <span class="arithmatex">\(\frac13\)</span> to <span class="arithmatex">\(\frac1{\sqrt{6.75}}\approx0.3849\)</span>. So the integral lies between <span class="arithmatex">\(\frac32\cdot\frac13=0.5\)</span> and <span class="arithmatex">\(\frac32\cdot0.3849\approx0.577\)</span>.</p>
+<p><img alt="Diagram: \(y=(x+2)^2+9\); \(-2\); \(-2\); \(1\); \(y=1/((x+2)^2+9)\); area \(\pi/12\)" class="calc-figure" src="../figures/notes-fig9.svg" width="634" /></p>
+<p>Part (a). Left: the shifted quadratic <span class="arithmatex">\(y=(x+2)^2+9\)</span>. Right: its reciprocal and the area <span class="arithmatex">\(\frac\pi{12}\)</span>; the vertical axis shows <span class="arithmatex">\(180\,y\)</span> so that the two curves have comparable heights, and the labels give the true values of <span class="arithmatex">\(y\)</span>.</p>
+<p><img alt="Diagram: \(-5\); \(-2\); \(-0.5\); \(1\); area \(\frac\pi6\); \((-0.5,\,0.385)\)" class="calc-figure" src="../figures/notes-fig10.svg" width="471" /></p>
+<p>Part (b). The integrand exists only for <span class="arithmatex">\(-5&lt;x&lt;1\)</span> and grows without bound at both ends. The interval of integration stays well inside.</p>
 </div>
 <div class="admonition question">
 <p class="admonition-title">Knowledge Check 8.1.3: Completing the square</p>
@@ -4524,7 +4875,12 @@
 <p>The integrands <span class="arithmatex">\(\frac1{x^2+2x+5}\)</span> and <span class="arithmatex">\(\frac1{x^2+2x-3}\)</span> look alike, yet their antiderivatives look completely different. What single feature of the quadratic decides which kind of answer you get, and what does it say about the graph of <span class="arithmatex">\(y=x^2+bx+c\)</span>?</p>
 <details class="success">
 <summary>Answer and discussion</summary>
-<p>The sign of <span class="arithmatex">\(D=c-\frac{b^2}4\)</span>, equivalently of the discriminant <span class="arithmatex">\(b^2-4c\)</span>. For <span class="arithmatex">\(x^2+2x+5\)</span>: <span class="arithmatex">\(D=4&gt;0\)</span>, no real roots, the parabola stays above the axis, and the integrand is continuous everywhere with an arctangent antiderivative <span class="arithmatex">\(\frac12\tan^{-1}\frac{x+1}2\)</span>. For <span class="arithmatex">\(x^2+2x-3=(x+3)(x-1)\)</span>: <span class="arithmatex">\(D=-4&lt;0\)</span>, two real roots <span class="arithmatex">\(-3\)</span> and <span class="arithmatex">\(1\)</span> where the integrand blows up, and the antiderivative <span class="arithmatex">\(\frac14\ln\left\lvert\frac{x-1}{x+3}\right\rvert\)</span> is a logarithm that is defined separately on three intervals.</p>
+<p><em>The deciding feature</em> is the sign of <span class="arithmatex">\(D=c-\frac{b^2}4\)</span>, equivalently of the discriminant <span class="arithmatex">\(b^2-4c\)</span> (they have opposite signs).</p>
+<p><em>First integrand.</em> <span class="arithmatex">\(x^2+2x+5=(x+1)^2+4\)</span>, so <span class="arithmatex">\(D=4&gt;0\)</span>. There are no real roots, the parabola <span class="arithmatex">\(y=x^2+2x+5\)</span> stays above the axis, the integrand is continuous everywhere, and Theorem <a href="#thm-quad">8.1.13</a>(i) gives <span class="arithmatex">\(\frac12\tan^{-1}\frac{x+1}2+C\)</span>.</p>
+<p><em>Second integrand.</em> <span class="arithmatex">\(x^2+2x-3=(x+1)^2-4\)</span>, so <span class="arithmatex">\(D=-4&lt;0\)</span> and <span class="arithmatex">\(k=2\)</span>. The parabola crosses the axis at the two roots <span class="arithmatex">\(-3\)</span> and <span class="arithmatex">\(1\)</span>, where the integrand blows up. Theorem <a href="#thm-quad">8.1.13</a>(iii) gives</p>
+<div class="arithmatex">\[\frac14\ln\left\lvert\frac{x+1-2}{x+1+2}\right\rvert+C=\frac14\ln\left\lvert\frac{x-1}{x+3}\right\rvert+C,\]</div>
+<p>a logarithm that is defined separately on the three intervals <span class="arithmatex">\(x&lt;-3\)</span>, <span class="arithmatex">\(-3&lt;x&lt;1\)</span> and <span class="arithmatex">\(x&gt;1\)</span>.</p>
+<p><em>In the graph:</em> a parabola that misses the <span class="arithmatex">\(x\)</span>-axis gives an arctangent, one that touches it gives <span class="arithmatex">\(-\frac1{x+b/2}\)</span>, and one that crosses it twice gives a logarithm.</p>
 </details>
 </div>
 <h2 id="looking-ahead">Looking ahead<a class="headerlink" href="#looking-ahead" title="Permanent link">&para;</a></h2>
@@ -4553,103 +4909,295 @@
 <p class="admonition-title">Example 8.1.15: A logarithm on a negative interval</p>
 <p><span id="ex-b1"></span></p>
 <p>Evaluate <span class="arithmatex">\(\int_{-3}^{-1}\frac{dx}x\)</span>.</p>
-<p><strong>Solution.</strong> The integrand is continuous on <span class="arithmatex">\([-3,-1]\)</span> (it is undefined only at <span class="arithmatex">\(0\)</span>). An antiderivative on <span class="arithmatex">\(x&lt;0\)</span> is <span class="arithmatex">\(\ln\lvert x\rvert\)</span>, since <span class="arithmatex">\(\frac{d}{dx}\ln\lvert x\rvert=\frac1x\)</span>. Therefore</p>
-<div class="arithmatex">\[\int_{-3}^{-1}\frac{dx}x=\Big[\ln\lvert x\rvert\Big]_{-3}^{-1}=\ln1-\ln3=-\ln3\approx-1.0986 .\]</div>
-<p><em>Check.</em> The integrand is negative on the interval, so the answer must be negative; the interval has length <span class="arithmatex">\(2\)</span> and <span class="arithmatex">\(\frac1x\)</span> runs from <span class="arithmatex">\(-\frac13\)</span> to <span class="arithmatex">\(-1\)</span>, so the answer lies between <span class="arithmatex">\(-2\)</span> and <span class="arithmatex">\(-\frac23\)</span>. <em>Common error:</em> writing <span class="arithmatex">\(\ln x\)</span> gives <span class="arithmatex">\(\ln(-1)-\ln(-3)\)</span>, which is not defined.</p>
+<p><strong>Solution.</strong> <em>Why this method.</em> The integrand is formula (10), but the interval lies to the left of <span class="arithmatex">\(0\)</span>. So the only issue is the absolute value in the logarithm.</p>
+<p><em>Step 1: hypotheses.</em> The integrand <span class="arithmatex">\(\frac1x\)</span> is continuous on <span class="arithmatex">\([-3,-1]\)</span>, since it is undefined only at <span class="arithmatex">\(0\)</span>, which is not in the interval.</p>
+<p><em>Step 2: the antiderivative.</em> On <span class="arithmatex">\(x&lt;0\)</span> we have <span class="arithmatex">\(\ln\lvert x\rvert=\ln(-x)\)</span>. With <span class="arithmatex">\(u=-x\)</span>, <span class="arithmatex">\(du=-dx\)</span>, the Chain Rule gives <span class="arithmatex">\(\frac{d}{dx}\ln(-x)=\frac{-1}{-x}=\frac1x\)</span>.</p>
+<p><em>Step 3: evaluate.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\int_{-3}^{-1}\frac{dx}x&amp;=\Big[\ln\lvert x\rvert\Big]_{-3}^{-1} &amp;&amp;\text{(Fundamental Theorem)}\\
+&amp;=\ln\lvert-1\rvert-\ln\lvert-3\rvert &amp;&amp;\text{(upper value minus lower value)}\\
+&amp;=\ln1-\ln3 &amp;&amp;\text{(absolute values)}\\
+&amp;=-\ln3\approx-1.0986 &amp;&amp;\text{($\ln1=0$)}
+\end{aligned}\]</div>
+<p><em>Conclusion.</em> The integral equals <span class="arithmatex">\(-\ln3\)</span>.</p>
+<p><em>Check: a second method.</em> Substitute <span class="arithmatex">\(x=-t\)</span>, <span class="arithmatex">\(dx=-dt\)</span>. The new limits are <span class="arithmatex">\(t=3\)</span> (at <span class="arithmatex">\(x=-3\)</span>) and <span class="arithmatex">\(t=1\)</span> (at <span class="arithmatex">\(x=-1\)</span>), and</p>
+<div class="arithmatex">\[\int_{-3}^{-1}\frac{dx}x=\int_3^1\frac{-dt}{-t}=\int_3^1\frac{dt}t=-\int_1^3\frac{dt}t=-\ln3 .\]</div>
+<p>The sign is right: the integrand is negative on the interval.</p>
+<p><em>Common error:</em> writing <span class="arithmatex">\(\ln x\)</span> gives <span class="arithmatex">\(\ln(-1)-\ln(-3)\)</span>, which is not defined.</p>
+<p><img alt="Diagram: signed area \(-\ln3\); area \(\ln3\)" class="calc-figure" src="../figures/notes-fig11.svg" width="565" /></p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 8.1.16: A nested root</p>
 <p><span id="ex-b2"></span></p>
 <p>Evaluate <span class="arithmatex">\(\int_1^4\frac{dx}{\sqrt x\,(1+\sqrt x)^2}\)</span>.</p>
-<p><strong>Solution.</strong> Let <span class="arithmatex">\(u=1+\sqrt x\)</span>. Then <span class="arithmatex">\(du=\frac1{2\sqrt x}\,dx\)</span>, so <span class="arithmatex">\(\frac{dx}{\sqrt x}=2\,du\)</span>. The limits become <span class="arithmatex">\(u=1+1=2\)</span> and <span class="arithmatex">\(u=1+2=3\)</span>. Hence</p>
-<div class="arithmatex">\[\int_1^4\frac{dx}{\sqrt x\,(1+\sqrt x)^2}=2\int_2^3u^{-2}\,du=2\Big[-\frac1u\Big]_2^3=2\left(-\frac13+\frac12\right)=\frac13 .\]</div>
-<p><em>Check:</em> numerical integration gives <span class="arithmatex">\(0.33333\)</span>.</p>
+<p><strong>Solution.</strong> <em>Why this method.</em> The expression <span class="arithmatex">\(1+\sqrt x\)</span> sits inside a square, and its derivative <span class="arithmatex">\(\frac1{2\sqrt x}\)</span> is, up to the factor <span class="arithmatex">\(2\)</span>, the other factor of the integrand.</p>
+<p><em>Step 1: the substitution.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+u&amp;=1+\sqrt x &amp;&amp;\text{(the inside function)}\\
+du&amp;=\frac1{2\sqrt x}\,dx &amp;&amp;\text{(derivative of $\surd x$)}\\
+\frac{dx}{\sqrt x}&amp;=2\,du &amp;&amp;\text{(multiply by $2$)}
+\end{aligned}\]</div>
+<p><em>Step 2: hypotheses and new limits.</em> On <span class="arithmatex">\([1,4]\)</span> the derivative <span class="arithmatex">\(\frac1{2\sqrt x}\)</span> is continuous, <span class="arithmatex">\(u\)</span> increases from <span class="arithmatex">\(2\)</span> to <span class="arithmatex">\(3\)</span>, and <span class="arithmatex">\(f(u)=2u^{-2}\)</span> is continuous on <span class="arithmatex">\([2,3]\)</span>.</p>
+<div class="arithmatex">\[\begin{aligned}
+x=1:&amp;\quad u=1+\sqrt1=2 &amp;&amp;\text{(lower limit)}\\
+x=4:&amp;\quad u=1+\sqrt4=3 &amp;&amp;\text{(upper limit)}
+\end{aligned}\]</div>
+<p><em>Step 3: integrate.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\int_1^4\frac{dx}{\sqrt x\,(1+\sqrt x)^2}&amp;=\int_2^3\frac{2\,du}{u^2} &amp;&amp;\text{(substitute)}\\
+&amp;=2\int_2^3u^{-2}\,du &amp;&amp;\text{(constant out)}\\
+&amp;=2\Big[-\frac1u\Big]_2^3 &amp;&amp;\text{(power rule with exponent $-2$)}\\
+&amp;=2\left(-\frac13+\frac12\right) &amp;&amp;\text{(upper value minus lower value)}\\
+&amp;=2\cdot\frac16=\frac13 &amp;&amp;\text{(common denominator $6$)}
+\end{aligned}\]</div>
+<p><em>Conclusion.</em> The integral equals <span class="arithmatex">\(\frac13\)</span>.</p>
+<p><em>Check (method (B)).</em> Back in <span class="arithmatex">\(x\)</span>, an antiderivative is <span class="arithmatex">\(F(x)=-\frac2{1+\sqrt x}\)</span>, with <span class="arithmatex">\(F'(x)=\frac2{(1+\sqrt x)^2}\cdot\frac1{2\sqrt x}\)</span>, the integrand. And <span class="arithmatex">\(F(4)-F(1)=-\frac23+1=\frac13\)</span>.</p>
+<p><img alt="Diagram: \(1\); \(4\); area \(1/3\); \(2\); \(3\); area \(1/3\)" class="calc-figure" src="../figures/notes-fig12.svg" width="616" /></p>
+<p>The integral before the substitution, <span class="arithmatex">\(y=\frac1{\sqrt x(1+\sqrt x)^2}\)</span> on <span class="arithmatex">\([1,4]\)</span>, and after it, <span class="arithmatex">\(y=\frac2{u^2}\)</span> on <span class="arithmatex">\([2,3]\)</span>. The two areas are equal.</p>
 </div>
 <h2 id="group-2-rewriting-the-integrand">Group 2: Rewriting the integrand<a class="headerlink" href="#group-2-rewriting-the-integrand" title="Permanent link">&para;</a></h2>
 <div class="admonition example">
 <p class="admonition-title">Example 8.1.17: Exponentials in the denominator</p>
 <p><span id="ex-b3"></span></p>
 <p>Find <span class="arithmatex">\(\int\frac{dx}{e^x-e^{-x}}\)</span> for <span class="arithmatex">\(x&gt;0\)</span>.</p>
-<p><strong>Solution.</strong> Multiply numerator and denominator by <span class="arithmatex">\(e^x\)</span>: <span class="arithmatex">\(\frac1{e^x-e^{-x}}=\frac{e^x}{e^{2x}-1}\)</span>. Let <span class="arithmatex">\(u=e^x\)</span>, <span class="arithmatex">\(du=e^x\,dx\)</span>. Then the integral is <span class="arithmatex">\(\int\frac{du}{u^2-1}\)</span>. By Theorem <a href="#thm-quad">8.1.13</a>(iii) with <span class="arithmatex">\(b=0\)</span>, <span class="arithmatex">\(c=-1\)</span>, <span class="arithmatex">\(k=1\)</span>, and <span class="arithmatex">\(u&gt;1\)</span> because <span class="arithmatex">\(x&gt;0\)</span>,</p>
-<div class="arithmatex">\[\int\frac{du}{u^2-1}=\frac12\ln\left\lvert\frac{u-1}{u+1}\right\rvert+C=\frac12\ln\frac{e^x-1}{e^x+1}+C .\]</div>
-<p><em>Check.</em> <span class="arithmatex">\(\frac{d}{dx}\frac12\left[\ln(e^x-1)-\ln(e^x+1)\right]=\frac12\left(\frac{e^x}{e^x-1}-\frac{e^x}{e^x+1}\right)=\frac12\cdot\frac{2e^x}{e^{2x}-1}=\frac{e^x}{e^{2x}-1}\)</span>, the rewritten integrand.</p>
+<p><strong>Solution.</strong> <em>Why this method.</em> The integrand contains <span class="arithmatex">\(e^x\)</span> and <span class="arithmatex">\(e^{-x}\)</span> but no factor <span class="arithmatex">\(e^x\,dx\)</span> to serve as <span class="arithmatex">\(du\)</span>. Multiplying by <span class="arithmatex">\(\frac{e^x}{e^x}\)</span> creates that factor.</p>
+<p><em>Step 1: multiply by <span class="arithmatex">\(1\)</span>.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\frac1{e^x-e^{-x}}&amp;=\frac{e^x}{e^x\left(e^x-e^{-x}\right)} &amp;&amp;\text{(multiply top and bottom by $e^x&gt;0$)}\\
+&amp;=\frac{e^x}{e^{2x}-1} &amp;&amp;\text{($e^xe^x=e^{2x}$, $e^xe^{-x}=1$)}
+\end{aligned}\]</div>
+<p><em>Step 2: substitute.</em> Let <span class="arithmatex">\(u=e^x\)</span>, <span class="arithmatex">\(du=e^x\,dx\)</span>, and <span class="arithmatex">\(e^{2x}=u^2\)</span>. For <span class="arithmatex">\(x&gt;0\)</span> we have <span class="arithmatex">\(u&gt;1\)</span>. Then</p>
+<div class="arithmatex">\[\int\frac{e^x\,dx}{e^{2x}-1}=\int\frac{du}{u^2-1}.\]</div>
+<p><em>Step 3: the quadratic.</em> Theorem <a href="#thm-quad">8.1.13</a>(iii) applies with <span class="arithmatex">\(b=0\)</span> and <span class="arithmatex">\(c=-1\)</span>, so <span class="arithmatex">\(D=-1\)</span> and <span class="arithmatex">\(k=1\)</span>. The roots <span class="arithmatex">\(u=\pm1\)</span> are outside <span class="arithmatex">\(u&gt;1\)</span>.</p>
+<div class="arithmatex">\[\begin{aligned}
+\int\frac{du}{u^2-1}&amp;=\frac12\ln\left\lvert\frac{u-1}{u+1}\right\rvert+C &amp;&amp;\text{(Theorem on the quadratic, case (iii))}\\
+&amp;=\frac12\ln\frac{u-1}{u+1}+C &amp;&amp;\text{($u&gt;1$, so the quotient is positive)}\\
+&amp;=\frac12\ln\frac{e^x-1}{e^x+1}+C &amp;&amp;\text{(back-substitute $u=e^x$)}
+\end{aligned}\]</div>
+<p><em>Conclusion.</em> For <span class="arithmatex">\(x&gt;0\)</span>,</p>
+<div class="arithmatex">\[\int\frac{dx}{e^x-e^{-x}}=\frac12\ln\frac{e^x-1}{e^x+1}+C .\]</div>
+<p><em>Check by differentiating.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\frac{d}{dx}\,\frac12\Big[\ln(e^x-1)-\ln(e^x+1)\Big]&amp;=\frac12\left(\frac{e^x}{e^x-1}-\frac{e^x}{e^x+1}\right) &amp;&amp;\text{(Chain Rule)}\\
+&amp;=\frac12\cdot\frac{e^x(e^x+1)-e^x(e^x-1)}{e^{2x}-1} &amp;&amp;\text{(common denominator)}\\
+&amp;=\frac12\cdot\frac{2e^x}{e^{2x}-1}=\frac{e^x}{e^{2x}-1} &amp;&amp;\text{(the rewritten integrand)}
+\end{aligned}\]</div>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 8.1.18: Multiplying by a conjugate</p>
 <p><span id="ex-b4"></span></p>
 <p>Evaluate <span class="arithmatex">\(\int_0^{\pi/4}\frac{dx}{1+\sin x}\)</span>.</p>
-<p><strong>Solution.</strong> Multiply numerator and denominator by <span class="arithmatex">\(1-\sin x\)</span>. The denominator becomes <span class="arithmatex">\(1-\sin^2x=\cos^2x\)</span>, so</p>
-<div class="arithmatex">\[\frac1{1+\sin x}=\frac{1-\sin x}{\cos^2x}=\sec^2x-\sec x\tan x .\]</div>
-<p>Now <span class="arithmatex">\(\int\sec^2x\,dx=\tan x\)</span> and <span class="arithmatex">\(\int\sec x\tan x\,dx=\sec x\)</span> (formulas from the table), so an antiderivative is <span class="arithmatex">\(\tan x-\sec x\)</span> and</p>
-<div class="arithmatex">\[\int_0^{\pi/4}\frac{dx}{1+\sin x}=\Big[\tan x-\sec x\Big]_0^{\pi/4}=(1-\sqrt2)-(0-1)=2-\sqrt2\approx0.5858 .\]</div>
-<p><em>Check:</em> numerical integration gives <span class="arithmatex">\(0.58579\)</span>.</p>
+<p><strong>Solution.</strong> <em>Why this method.</em> The denominator <span class="arithmatex">\(1+\sin x\)</span> is a sum, so it cannot be split. Its conjugate <span class="arithmatex">\(1-\sin x\)</span> turns it into <span class="arithmatex">\(\cos^2x\)</span>, a single term, and then the numerator can be split.</p>
+<p><em>Step 1: rewrite.</em> On <span class="arithmatex">\(\left[0,\frac\pi4\right]\)</span> we have <span class="arithmatex">\(\sin x\le\frac{\sqrt2}2&lt;1\)</span> and <span class="arithmatex">\(\cos x&gt;0\)</span>, so <span class="arithmatex">\(1-\sin x\ne0\)</span>.</p>
+<div class="arithmatex">\[\begin{aligned}
+\frac1{1+\sin x}&amp;=\frac{1-\sin x}{(1+\sin x)(1-\sin x)} &amp;&amp;\text{(multiply by $1$)}\\
+&amp;=\frac{1-\sin x}{1-\sin^2x} &amp;&amp;\text{(difference of squares)}\\
+&amp;=\frac{1-\sin x}{\cos^2x} &amp;&amp;\text{($1-\sin^2x=\cos^2x$)}\\
+&amp;=\frac1{\cos^2x}-\frac1{\cos x}\cdot\frac{\sin x}{\cos x} &amp;&amp;\text{(split the numerator)}\\
+&amp;=\sec^2x-\sec x\tan x &amp;&amp;\text{(definitions)}
+\end{aligned}\]</div>
+<p><em>Step 2: integrate.</em> By formulas (5) and (7) with <span class="arithmatex">\(a=1\)</span>, an antiderivative is <span class="arithmatex">\(F(x)=\tan x-\sec x\)</span>.</p>
+<p><em>Step 3: evaluate.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+F\left(\tfrac\pi4\right)&amp;=1-\sqrt2 &amp;&amp;\text{($\tan\tfrac\pi4=1$, $\sec\tfrac\pi4=\surd2$)}\\
+F(0)&amp;=0-1=-1 &amp;&amp;\text{($\tan0=0$, $\sec0=1$)}\\
+F\left(\tfrac\pi4\right)-F(0)&amp;=2-\sqrt2\approx0.5858 &amp;&amp;\text{(subtract)}
+\end{aligned}\]</div>
+<p><em>Conclusion.</em> The integral equals <span class="arithmatex">\(2-\sqrt2\)</span>.</p>
+<p><em>Check: bounds.</em> On the interval the integrand decreases from <span class="arithmatex">\(1\)</span> to <span class="arithmatex">\(\frac1{1+\sqrt2/2}\approx0.5858\)</span>. So the integral lies between <span class="arithmatex">\(\frac\pi4\cdot0.585\approx0.46\)</span> and <span class="arithmatex">\(\frac\pi4\cdot1\approx0.79\)</span>. Also <span class="arithmatex">\(F'(x)=\sec^2x-\sec x\tan x\)</span>, the rewritten integrand.</p>
 </div>
 <h2 id="group-3-completing-the-square">Group 3: Completing the square<a class="headerlink" href="#group-3-completing-the-square" title="Permanent link">&para;</a></h2>
 <div class="admonition example">
 <p class="admonition-title">Example 8.1.19: A quadratic with two real roots</p>
 <p><span id="ex-b5"></span></p>
 <p>Evaluate <span class="arithmatex">\(\int_5^7\frac{dx}{x^2-6x+8}\)</span>.</p>
-<p><strong>Solution.</strong> <span class="arithmatex">\(x^2-6x+8=(x-3)^2-1\)</span> (add and subtract <span class="arithmatex">\(3^2=9\)</span>). With <span class="arithmatex">\(u=x-3\)</span> this is <span class="arithmatex">\(u^2-1\)</span>, the case <span class="arithmatex">\(k=1\)</span> of Theorem <a href="#thm-quad">8.1.13</a>(iii), so an antiderivative is <span class="arithmatex">\(\frac12\ln\left\lvert\frac{x-4}{x-2}\right\rvert\)</span>. (Check of the factors: the roots are <span class="arithmatex">\(2\)</span> and <span class="arithmatex">\(4\)</span>, and <span class="arithmatex">\(u\mp1=x-3\mp1\)</span>.) Both limits lie in the interval <span class="arithmatex">\(x&gt;4\)</span>, to the right of both roots, so</p>
-<div class="arithmatex">\[\int_5^7\frac{dx}{x^2-6x+8}=\frac12\left[\ln\frac{x-4}{x-2}\right]_5^7=\frac12\left(\ln\frac35-\ln\frac13\right)=\frac12\ln\frac95\approx0.2939 .\]</div>
-<p><em>Check:</em> numerical integration gives <span class="arithmatex">\(0.29389\)</span>.</p>
+<p><strong>Solution.</strong> <em>Why this method.</em> The discriminant is <span class="arithmatex">\(36-32=4&gt;0\)</span>, so the quadratic has two real roots. Completing the square leads to case (iii) of Theorem <a href="#thm-quad">8.1.13</a>.</p>
+<p><em>Step 1: complete the square, line by line.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+x^2-6x+8&amp;=(x^2-6x+9)-9+8 &amp;&amp;\text{(add and subtract $3^2=9$)}\\
+&amp;=(x-3)^2-1 &amp;&amp;\text{(perfect square; $-9+8=-1$)}
+\end{aligned}\]</div>
+<p><em>Step 2: the antiderivative.</em> With <span class="arithmatex">\(u=x-3\)</span>, <span class="arithmatex">\(du=dx\)</span>, the quadratic is <span class="arithmatex">\(u^2-1\)</span>, so <span class="arithmatex">\(D=-1\)</span> and <span class="arithmatex">\(k=1\)</span>. Then <span class="arithmatex">\(u-k=x-4\)</span> and <span class="arithmatex">\(u+k=x-2\)</span>, and</p>
+<div class="arithmatex">\[\int\frac{dx}{x^2-6x+8}=\frac12\ln\left\lvert\frac{x-4}{x-2}\right\rvert+C .\]</div>
+<p>The roots are <span class="arithmatex">\(x=2\)</span> and <span class="arithmatex">\(x=4\)</span>.</p>
+<p><em>Step 3: position and sign.</em> Both limits lie in the interval <span class="arithmatex">\(x&gt;4\)</span>, to the right of both roots, so the integrand is continuous on <span class="arithmatex">\([5,7]\)</span>. There <span class="arithmatex">\(x-4&gt;0\)</span> and <span class="arithmatex">\(x-2&gt;0\)</span>, so the absolute value may be dropped.</p>
+<p><em>Step 4: evaluate.</em> We use method (B): the antiderivative is written in <span class="arithmatex">\(x\)</span>, so the limits stay <span class="arithmatex">\(5\)</span> and <span class="arithmatex">\(7\)</span>.</p>
+<div class="arithmatex">\[\begin{aligned}
+\int_5^7\frac{dx}{x^2-6x+8}&amp;=\frac12\left[\ln\frac{x-4}{x-2}\right]_5^7 &amp;&amp;\text{(Fundamental Theorem)}\\
+&amp;=\frac12\left(\ln\frac35-\ln\frac13\right) &amp;&amp;\text{($x=7$: $3/5$; $x=5$: $1/3$)}\\
+&amp;=\frac12\ln\left(\frac35\cdot3\right) &amp;&amp;\text{(difference of logarithms)}\\
+&amp;=\frac12\ln\frac95\approx0.2939 &amp;&amp;\text{(multiply)}
+\end{aligned}\]</div>
+<p><em>Conclusion.</em> The integral equals <span class="arithmatex">\(\frac12\ln\frac95\)</span>.</p>
+<p><em>Check.</em> Differentiating, <span class="arithmatex">\(\frac12\left(\frac1{x-4}-\frac1{x-2}\right)=\frac12\cdot\frac{2}{(x-4)(x-2)}=\frac1{x^2-6x+8}\)</span>. And on <span class="arithmatex">\([5,7]\)</span> the integrand falls from <span class="arithmatex">\(\frac13\)</span> to <span class="arithmatex">\(\frac1{15}\)</span>, so the integral lies between <span class="arithmatex">\(\frac2{15}\approx0.133\)</span> and <span class="arithmatex">\(\frac23\approx0.667\)</span>.</p>
+<p><img alt="Diagram: \(2\); \(4\); \(5\); \(7\)" class="calc-figure" src="../figures/notes-fig13.svg" width="475" /></p>
+<p>The roots <span class="arithmatex">\(2\)</span> and <span class="arithmatex">\(4\)</span> cut the line into three intervals. The interval of integration <span class="arithmatex">\([5,7]\)</span> lies entirely in the right-hand one.</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 8.1.20: A linear numerator</p>
 <p><span id="ex-b6"></span></p>
 <p>Evaluate <span class="arithmatex">\(\int_0^1\frac{6x+5}{x^2+2x+5}\,dx\)</span>.</p>
-<p><strong>Solution.</strong> The derivative of the denominator is <span class="arithmatex">\(2x+2\)</span>. Write the numerator as a multiple of it plus a constant: <span class="arithmatex">\(6x+5=3(2x+2)-1\)</span>. Then</p>
+<p><strong>Solution.</strong> <em>Why this method.</em> The numerator is linear and the denominator quadratic. Part of the numerator is a multiple of the derivative of the denominator (a logarithm); what remains is a constant (completing the square).</p>
+<p><em>Step 1: split the numerator, line by line.</em> The derivative of the denominator is <span class="arithmatex">\(2x+2\)</span>.</p>
+<div class="arithmatex">\[\begin{aligned}
+6x&amp;=3\cdot2x &amp;&amp;\text{(match the coefficient of $x$)}\\
+3(2x+2)&amp;=6x+6 &amp;&amp;\text{(multiply out)}\\
+6x+5&amp;=(6x+6)-1 &amp;&amp;\text{(correct the constant term)}\\
+&amp;=3(2x+2)-1 &amp;&amp;\text{(the required form)}
+\end{aligned}\]</div>
+<p><em>Step 2: split the integral.</em></p>
 <div class="arithmatex">\[\int_0^1\frac{6x+5}{x^2+2x+5}\,dx=3\int_0^1\frac{2x+2}{x^2+2x+5}\,dx-\int_0^1\frac{dx}{x^2+2x+5}.\]</div>
-<p>In the first integral let <span class="arithmatex">\(u=x^2+2x+5&gt;0\)</span>, <span class="arithmatex">\(du=(2x+2)\,dx\)</span>: it equals <span class="arithmatex">\(3\ln(x^2+2x+5)\)</span>. In the second, <span class="arithmatex">\(x^2+2x+5=(x+1)^2+4\)</span>, and Theorem <a href="#thm-quad">8.1.13</a>(i) with <span class="arithmatex">\(D=4\)</span> gives <span class="arithmatex">\(\frac12\tan^{-1}\frac{x+1}2\)</span>. So an antiderivative is <span class="arithmatex">\(F(x)=3\ln(x^2+2x+5)-\frac12\tan^{-1}\frac{x+1}2\)</span>, and</p>
-<div class="arithmatex">\[F(1)=3\ln8-\frac12\tan^{-1}1,\qquad F(0)=3\ln5-\frac12\tan^{-1}\frac12,\]</div>
-<div class="arithmatex">\[F(1)-F(0)=3\ln\frac85-\frac12\left(\frac\pi4-\tan^{-1}\frac12\right)\approx1.2491 .\]</div>
-<p><em>Check.</em> Differentiating <span class="arithmatex">\(F\)</span>: <span class="arithmatex">\(\frac{3(2x+2)}{x^2+2x+5}-\frac12\cdot\frac{1/2}{1+(x+1)^2/4}=\frac{6x+6}{x^2+2x+5}-\frac{1}{x^2+2x+5}=\frac{6x+5}{x^2+2x+5}\)</span>. Numerical integration gives <span class="arithmatex">\(1.24914\)</span>.</p>
+<p><em>Step 3: the first integral.</em> Let <span class="arithmatex">\(u=x^2+2x+5\)</span>, <span class="arithmatex">\(du=(2x+2)\,dx\)</span>. Since <span class="arithmatex">\(x^2+2x+5=(x+1)^2+4\ge4\)</span>, <span class="arithmatex">\(u&gt;0\)</span>. The derivative <span class="arithmatex">\(2x+2\)</span> is continuous, and the new limits are <span class="arithmatex">\(u=5\)</span> at <span class="arithmatex">\(x=0\)</span> and <span class="arithmatex">\(u=8\)</span> at <span class="arithmatex">\(x=1\)</span>.</p>
+<div class="arithmatex">\[3\int_5^8\frac{du}u=3\Big[\ln u\Big]_5^8=3\ln\frac85 .\]</div>
+<p><em>Step 4: the second integral.</em> Here <span class="arithmatex">\(D=5-1=4&gt;0\)</span>, and Theorem <a href="#thm-quad">8.1.13</a>(i) gives</p>
+<div class="arithmatex">\[\int_0^1\frac{dx}{(x+1)^2+4}=\left[\frac12\tan^{-1}\frac{x+1}2\right]_0^1=\frac12\left(\tan^{-1}1-\tan^{-1}\frac12\right).\]</div>
+<p><em>Step 5: assemble.</em> With <span class="arithmatex">\(\tan^{-1}1=\frac\pi4\)</span>,</p>
+<div class="arithmatex">\[\int_0^1\frac{6x+5}{x^2+2x+5}\,dx=3\ln\frac85-\frac12\left(\frac\pi4-\tan^{-1}\frac12\right)\approx1.2491 .\]</div>
+<p><em>Conclusion.</em> The value is <span class="arithmatex">\(3\ln\frac85-\frac12\left(\frac\pi4-\tan^{-1}\frac12\right)\)</span>.</p>
+<p><em>Check by differentiating</em> <span class="arithmatex">\(F(x)=3\ln(x^2+2x+5)-\frac12\tan^{-1}\frac{x+1}2\)</span>.</p>
+<div class="arithmatex">\[\begin{aligned}
+F'(x)&amp;=\frac{3(2x+2)}{x^2+2x+5}-\frac12\cdot\frac{1/2}{1+(x+1)^2/4} &amp;&amp;\text{(Chain Rule)}\\
+&amp;=\frac{6x+6}{x^2+2x+5}-\frac{1}{4+(x+1)^2} &amp;&amp;\text{(multiply through by $4$)}\\
+&amp;=\frac{6x+5}{x^2+2x+5} &amp;&amp;\text{($4+(x+1)^2=x^2+2x+5$)}
+\end{aligned}\]</div>
 </div>
 <h2 id="group-4-table-formulas-and-combinations">Group 4: Table formulas and combinations<a class="headerlink" href="#group-4-table-formulas-and-combinations" title="Permanent link">&para;</a></h2>
 <div class="admonition example">
 <p class="admonition-title">Example 8.1.21: The secant formula on a negative interval</p>
 <p><span id="ex-b7"></span></p>
 <p>Evaluate <span class="arithmatex">\(\int_{-8}^{-5}\frac{dx}{x\sqrt{x^2-16}}\)</span>.</p>
-<p><strong>Solution.</strong> Formula (13) with <span class="arithmatex">\(a=4\)</span> gives the antiderivative <span class="arithmatex">\(\frac14\sec^{-1}\left\lvert\frac x4\right\rvert\)</span>, valid for <span class="arithmatex">\(\lvert x\rvert&gt;4\)</span>, and the interval <span class="arithmatex">\([-8,-5]\)</span> lies in <span class="arithmatex">\(x&lt;-4\)</span>. At <span class="arithmatex">\(x=-5\)</span>: <span class="arithmatex">\(\left\lvert\frac{-5}4\right\rvert=\frac54\)</span> and <span class="arithmatex">\(\sec^{-1}\frac54=\cos^{-1}\frac45\)</span>. At <span class="arithmatex">\(x=-8\)</span>: <span class="arithmatex">\(\left\lvert\frac{-8}4\right\rvert=2\)</span> and <span class="arithmatex">\(\sec^{-1}2=\frac\pi3\)</span>. Hence</p>
-<div class="arithmatex">\[\int_{-8}^{-5}\frac{dx}{x\sqrt{x^2-16}}=\frac14\left(\cos^{-1}\frac45-\frac\pi3\right)\approx\frac14(0.6435-1.0472)\approx-0.1009 .\]</div>
-<p><em>Check.</em> For <span class="arithmatex">\(x&lt;0\)</span> the integrand is negative (a negative <span class="arithmatex">\(x\)</span> times a positive root), so a negative answer is right. Without the absolute value, <span class="arithmatex">\(\frac14\sec^{-1}\frac x4\)</span> would need <span class="arithmatex">\(\sec^{-1}\)</span> of a negative number, which is a different branch and gives the wrong sign. Numerical integration gives <span class="arithmatex">\(-0.10092\)</span>.</p>
+<p><strong>Solution.</strong> <em>Why this method.</em> The integrand is exactly formula (13) with <span class="arithmatex">\(a=4\)</span>. The only care needed is that <span class="arithmatex">\(x\)</span> is negative.</p>
+<p><em>Step 1: hypotheses.</em> The interval <span class="arithmatex">\([-8,-5]\)</span> lies in <span class="arithmatex">\(x&lt;-4\)</span>, where <span class="arithmatex">\(x^2-16&gt;0\)</span> and <span class="arithmatex">\(x\ne0\)</span>. So the integrand is continuous there, and formula (13) applies:</p>
+<div class="arithmatex">\[F(x)=\frac14\sec^{-1}\left\lvert\frac x4\right\rvert .\]</div>
+<p><em>Step 2: the endpoint values.</em> On <span class="arithmatex">\(x&lt;0\)</span> we have <span class="arithmatex">\(\left\lvert\frac x4\right\rvert=-\frac x4\)</span>. Also <span class="arithmatex">\(\sec^{-1}w=\cos^{-1}\frac1w\)</span> for <span class="arithmatex">\(w\ge1\)</span>.</p>
+<div class="arithmatex">\[\begin{aligned}
+x=-5:&amp;\quad F=\frac14\sec^{-1}\frac54=\frac14\cos^{-1}\frac45 &amp;&amp;\text{($\lvert-5/4\rvert=5/4$)}\\
+x=-8:&amp;\quad F=\frac14\sec^{-1}2=\frac14\cdot\frac\pi3 &amp;&amp;\text{($\lvert-8/4\rvert=2$, $\cos(\pi/3)=\tfrac12$)}
+\end{aligned}\]</div>
+<p><em>Step 3: subtract.</em></p>
+<div class="arithmatex">\[\int_{-8}^{-5}\frac{dx}{x\sqrt{x^2-16}}=F(-5)-F(-8)=\frac14\left(\cos^{-1}\frac45-\frac\pi3\right)\approx\frac14(0.6435-1.0472)\approx-0.1009 .\]</div>
+<p><em>Conclusion.</em> The integral equals <span class="arithmatex">\(\frac14\left(\cos^{-1}\frac45-\frac\pi3\right)\approx-0.1009\)</span>.</p>
+<p><em>Check.</em> For <span class="arithmatex">\(x&lt;0\)</span> the integrand is negative (a negative <span class="arithmatex">\(x\)</span> times a positive root), and we integrate from the smaller limit to the larger, so a negative answer is right. A second method: put <span class="arithmatex">\(x=-t\)</span>, <span class="arithmatex">\(dx=-dt\)</span>, with new limits <span class="arithmatex">\(t=8\)</span> (from <span class="arithmatex">\(x=-8\)</span>) and <span class="arithmatex">\(t=5\)</span> (from <span class="arithmatex">\(x=-5\)</span>); the derivative <span class="arithmatex">\(-1\)</span> is continuous and the integrand is continuous on <span class="arithmatex">\([-8,-5]\)</span>. Since <span class="arithmatex">\(x\sqrt{x^2-16}=-t\sqrt{t^2-16}\)</span>,</p>
+<div class="arithmatex">\[\int_{-8}^{-5}\frac{dx}{x\sqrt{x^2-16}}=\int_8^5\frac{dt}{t\sqrt{t^2-16}}=-\int_5^8\frac{dt}{t\sqrt{t^2-16}},\]</div>
+<p>minus a positive integral, with the same value by formula (13) for <span class="arithmatex">\(t&gt;0\)</span>.</p>
+<p><em>Why the absolute value matters.</em> Without it, <span class="arithmatex">\(\frac14\sec^{-1}\frac x4\)</span> would need <span class="arithmatex">\(\sec^{-1}\)</span> of a negative number. With the usual values in <span class="arithmatex">\((\frac\pi2,\pi]\)</span> that function has derivative <span class="arithmatex">\(-\frac1{x\sqrt{x^2-16}}\)</span> for <span class="arithmatex">\(x&lt;-4\)</span>, so it gives the wrong sign.</p>
+<p><img alt="Diagram: \(-8\); \(-5\); \(-4\); negative integrand" class="calc-figure" src="../figures/notes-fig14.svg" width="522" /></p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 8.1.22: Long division, then completing the square</p>
 <p><span id="ex-b8"></span></p>
 <p>Evaluate <span class="arithmatex">\(\int_0^1\frac{x^2+x+3}{x^2+2x+2}\,dx\)</span>.</p>
-<p><strong>Solution.</strong> The numerator and denominator have the same degree, so divide: <span class="arithmatex">\(x^2+x+3=1\cdot(x^2+2x+2)+(1-x)\)</span>, hence <span class="arithmatex">\(\frac{x^2+x+3}{x^2+2x+2}=1+\frac{1-x}{x^2+2x+2}\)</span>. The derivative of the denominator is <span class="arithmatex">\(2x+2\)</span>, and <span class="arithmatex">\(1-x=-\frac12(2x+2)+2\)</span> (since <span class="arithmatex">\(-\frac12(2x+2)=-x-1\)</span>). So</p>
-<div class="arithmatex">\[\frac{x^2+x+3}{x^2+2x+2}=1-\frac12\cdot\frac{2x+2}{x^2+2x+2}+\frac2{(x+1)^2+1},\]</div>
-<p>using <span class="arithmatex">\(x^2+2x+2=(x+1)^2+1\)</span>. Integrating each piece (the middle one with <span class="arithmatex">\(u=x^2+2x+2\)</span>, which is positive):</p>
+<p><strong>Solution.</strong> <em>Why this method.</em> Numerator and denominator have the same degree, so divide first. The remainder is linear over a quadratic with no real roots: split it into a logarithm part and an arctangent part.</p>
+<p><em>Step 1: long division, line by line.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+x^2\div x^2&amp;=1 &amp;&amp;\text{(the quotient)}\\
+1\cdot(x^2+2x+2)&amp;=x^2+2x+2 &amp;&amp;\text{(multiply back)}\\
+(x^2+x+3)-(x^2+2x+2)&amp;=1-x &amp;&amp;\text{(the remainder, degree $1&lt;2$)}
+\end{aligned}\]</div>
+<p>Hence <span class="arithmatex">\(\frac{x^2+x+3}{x^2+2x+2}=1+\frac{1-x}{x^2+2x+2}\)</span>.</p>
+<p><em>Step 2: split the remainder.</em> The derivative of the denominator is <span class="arithmatex">\(2x+2\)</span>.</p>
+<div class="arithmatex">\[\begin{aligned}
+1-x&amp;=-\tfrac12\cdot2x+1 &amp;&amp;\text{(match the coefficient of $x$)}\\
+-\tfrac12(2x+2)&amp;=-x-1 &amp;&amp;\text{(multiply out)}\\
+1-x&amp;=-\tfrac12(2x+2)+2 &amp;&amp;\text{(correct the constant term)}
+\end{aligned}\]</div>
+<p><em>Step 3: complete the square.</em> <span class="arithmatex">\(x^2+2x+2=(x^2+2x+1)+1=(x+1)^2+1\)</span>. So</p>
+<div class="arithmatex">\[\frac{x^2+x+3}{x^2+2x+2}=1-\frac12\cdot\frac{2x+2}{x^2+2x+2}+\frac2{(x+1)^2+1}.\]</div>
+<p><em>Step 4: integrate each piece.</em> The first gives <span class="arithmatex">\(x\)</span>. In the second let <span class="arithmatex">\(u=x^2+2x+2\)</span>, <span class="arithmatex">\(du=(2x+2)\,dx\)</span>; here <span class="arithmatex">\(u=(x+1)^2+1\ge1\)</span>, so it gives <span class="arithmatex">\(-\frac12\ln u\)</span>. In the third let <span class="arithmatex">\(v=x+1\)</span>, <span class="arithmatex">\(dv=dx\)</span>; formula (11) gives <span class="arithmatex">\(2\tan^{-1}(x+1)\)</span>. Therefore</p>
 <div class="arithmatex">\[F(x)=x-\frac12\ln(x^2+2x+2)+2\tan^{-1}(x+1).\]</div>
-<p>Then <span class="arithmatex">\(F(1)=1-\frac12\ln5+2\tan^{-1}2\)</span> and <span class="arithmatex">\(F(0)=-\frac12\ln2+2\cdot\frac\pi4\)</span>, so</p>
-<div class="arithmatex">\[\int_0^1\frac{x^2+x+3}{x^2+2x+2}\,dx=1-\frac12\ln\frac52+2\left(\tan^{-1}2-\frac\pi4\right)\approx1.1854 .\]</div>
-<p><em>Check.</em> <span class="arithmatex">\(F'(x)=1-\frac{x+1}{x^2+2x+2}+\frac2{x^2+2x+2}=\frac{x^2+2x+2-x-1+2}{x^2+2x+2}=\frac{x^2+x+3}{x^2+2x+2}\)</span>. Numerical integration gives <span class="arithmatex">\(1.18536\)</span>.</p>
+<p><em>Step 5: evaluate.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+F(1)&amp;=1-\tfrac12\ln5+2\tan^{-1}2 &amp;&amp;\text{($1+2+2=5$)}\\
+F(0)&amp;=-\tfrac12\ln2+2\cdot\tfrac\pi4 &amp;&amp;\text{($\tan^{-1}1=\pi/4$)}\\
+F(1)-F(0)&amp;=1-\tfrac12\ln\tfrac52+2\left(\tan^{-1}2-\tfrac\pi4\right) &amp;&amp;\text{($\ln5-\ln2=\ln\tfrac52$)}
+\end{aligned}\]</div>
+<p>Numerically the value is <span class="arithmatex">\(1.1854\)</span>.</p>
+<p><em>Conclusion.</em> The integral equals <span class="arithmatex">\(1-\frac12\ln\frac52+2\left(\tan^{-1}2-\frac\pi4\right)\approx1.1854\)</span>.</p>
+<p><em>Check.</em> <span class="arithmatex">\(F'(x)=1-\frac{x+1}{x^2+2x+2}+\frac2{x^2+2x+2}=\frac{x^2+2x+2-x-1+2}{x^2+2x+2}=\frac{x^2+x+3}{x^2+2x+2}\)</span>. The integrand falls from <span class="arithmatex">\(\frac32\)</span> to <span class="arithmatex">\(1\)</span> on <span class="arithmatex">\([0,1]\)</span>, and <span class="arithmatex">\(1.1854\)</span> lies between.</p>
 </div>
 <h2 id="group-5-proofs">Group 5: Proofs<a class="headerlink" href="#group-5-proofs" title="Permanent link">&para;</a></h2>
 <div class="admonition example">
 <p class="admonition-title">Example 8.1.23: Integrals of odd functions</p>
 <p><span id="ex-b9"></span></p>
 <p>Prove that if <span class="arithmatex">\(f\)</span> is continuous and odd on <span class="arithmatex">\([-a,a]\)</span> (that is, <span class="arithmatex">\(f(-x)=-f(x)\)</span>), then <span class="arithmatex">\(\int_{-a}^af(x)\,dx=0\)</span>. Use it to evaluate <span class="arithmatex">\(\int_{-2}^2\frac{x^3}{x^4+1}\,dx\)</span>.</p>
-<p><strong>Plan.</strong> Split at <span class="arithmatex">\(0\)</span> and substitute <span class="arithmatex">\(u=-x\)</span> in one half.</p>
-<p><em>Proof.</em> Write <span class="arithmatex">\(\int_{-a}^af=\int_{-a}^0f+\int_0^af\)</span>. In the first integral let <span class="arithmatex">\(u=-x\)</span>, so <span class="arithmatex">\(du=-dx\)</span>; when <span class="arithmatex">\(x=-a\)</span>, <span class="arithmatex">\(u=a\)</span>, and when <span class="arithmatex">\(x=0\)</span>, <span class="arithmatex">\(u=0\)</span>. By Theorem <a href="#thm-subst">8.1.1</a> (definite form) and <span class="arithmatex">\(f(-u)=-f(u)\)</span>,</p>
-<div class="arithmatex">\[\int_{-a}^0f(x)\,dx=\int_a^0f(-u)\,(-du)=\int_0^af(-u)\,du=-\int_0^af(u)\,du .\]</div>
-<p>(The second step reverses the limits, which changes the sign.) Hence <span class="arithmatex">\(\int_{-a}^af=-\int_0^af+\int_0^af=0\)</span>. ◻ ∎</p>
-<p>The function <span class="arithmatex">\(f(x)=\frac{x^3}{x^4+1}\)</span> is continuous on <span class="arithmatex">\([-2,2]\)</span> and odd, because <span class="arithmatex">\(f(-x)=\frac{-x^3}{x^4+1}=-f(x)\)</span>, so the integral is <span class="arithmatex">\(0\)</span>. <em>Check:</em> with <span class="arithmatex">\(u=x^4+1\)</span> an antiderivative is <span class="arithmatex">\(\frac14\ln(x^4+1)\)</span>, which has the same value at <span class="arithmatex">\(x=2\)</span> and <span class="arithmatex">\(x=-2\)</span>.</p>
+<p><strong>Plan.</strong> <em>Why this method:</em> oddness relates the values at <span class="arithmatex">\(x\)</span> and <span class="arithmatex">\(-x\)</span>, so split at <span class="arithmatex">\(0\)</span> and substitute <span class="arithmatex">\(u=-x\)</span> in the left half.</p>
+<p><em>Proof.</em> <em>Hypotheses.</em> <span class="arithmatex">\(a&gt;0\)</span>, <span class="arithmatex">\(f\)</span> is continuous on <span class="arithmatex">\([-a,a]\)</span>, and <span class="arithmatex">\(f(-x)=-f(x)\)</span> there.</p>
+<p><em>Step 1: split at <span class="arithmatex">\(0\)</span>.</em> By additivity of the integral,</p>
+<div class="arithmatex">\[\int_{-a}^af(x)\,dx=\int_{-a}^0f(x)\,dx+\int_0^af(x)\,dx .\]</div>
+<p><em>Step 2: the substitution in the left half.</em> Let <span class="arithmatex">\(u=-x\)</span>, so <span class="arithmatex">\(x=-u\)</span>, <span class="arithmatex">\(du=-dx\)</span> and <span class="arithmatex">\(dx=-du\)</span>. The map <span class="arithmatex">\(g(x)=-x\)</span> has the continuous derivative <span class="arithmatex">\(-1\)</span> on <span class="arithmatex">\([-a,0]\)</span>, it sends <span class="arithmatex">\([-a,0]\)</span> onto <span class="arithmatex">\([0,a]\)</span>, and <span class="arithmatex">\(u\mapsto f(-u)\)</span> is continuous there. So Theorem <a href="#thm-subst">8.1.1</a>(2) applies.</p>
+<p><em>Step 3: new limits.</em> At <span class="arithmatex">\(x=-a\)</span> we get <span class="arithmatex">\(u=a\)</span>; at <span class="arithmatex">\(x=0\)</span> we get <span class="arithmatex">\(u=0\)</span>.</p>
+<p><em>Step 4: compute.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\int_{-a}^0f(x)\,dx&amp;=\int_a^0f(-u)\,(-du) &amp;&amp;\text{(substitute)}\\
+&amp;=-\int_a^0f(-u)\,du &amp;&amp;\text{(move the constant $-1$ out)}\\
+&amp;=\int_0^af(-u)\,du &amp;&amp;\text{(reversing the limits changes the sign)}\\
+&amp;=-\int_0^af(u)\,du &amp;&amp;\text{($f$ is odd)}
+\end{aligned}\]</div>
+<p><em>Step 5: add.</em> By Steps 1 and 4,</p>
+<div class="arithmatex">\[\int_{-a}^af(x)\,dx=-\int_0^af(u)\,du+\int_0^af(x)\,dx=0,\]</div>
+<p>because the name of the variable of integration does not matter. ◻ ∎</p>
+<p><em>The application.</em> The function <span class="arithmatex">\(f(x)=\frac{x^3}{x^4+1}\)</span> is continuous on <span class="arithmatex">\([-2,2]\)</span>, since <span class="arithmatex">\(x^4+1\ge1\)</span>. It is odd, because</p>
+<div class="arithmatex">\[f(-x)=\frac{(-x)^3}{(-x)^4+1}=\frac{-x^3}{x^4+1}=-f(x).\]</div>
+<p><em>Conclusion.</em> <span class="arithmatex">\(\int_{-2}^2\frac{x^3}{x^4+1}\,dx=0\)</span>.</p>
+<p><em>Check.</em> With <span class="arithmatex">\(u=x^4+1\)</span>, <span class="arithmatex">\(du=4x^3\,dx\)</span>, an antiderivative is <span class="arithmatex">\(\frac14\ln(x^4+1)\)</span>. It equals <span class="arithmatex">\(\frac14\ln17\)</span> both at <span class="arithmatex">\(x=2\)</span> and at <span class="arithmatex">\(x=-2\)</span>, so the difference is <span class="arithmatex">\(0\)</span>.</p>
+<p><em>A common mistake</em> is to use oddness on an interval that is not symmetric about <span class="arithmatex">\(0\)</span>, or across a point where <span class="arithmatex">\(f\)</span> is not continuous: <span class="arithmatex">\(\frac1x\)</span> is odd, but <span class="arithmatex">\(\int_{-1}^1\frac{dx}x\)</span> is not covered by this theorem.</p>
+<p><img alt="Diagram: \(+A\); \(-A\)" class="calc-figure" src="../figures/notes-fig15.svg" width="494" /></p>
+<p>An odd function: the two shaded regions are congruent under the half-turn about the origin, and their signed areas cancel.</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 8.1.24: An integral found by differentiation</p>
 <p><span id="ex-b10"></span></p>
 <p>Prove that for <span class="arithmatex">\(a&gt;0\)</span>, <span class="arithmatex">\(\displaystyle\int\frac{dx}{\sqrt{x^2+a^2}}=\ln\left(x+\sqrt{x^2+a^2}\right)+C\)</span>.</p>
-<p><strong>Plan.</strong> Differentiate the right side; also check that the logarithm’s argument is positive.</p>
-<p><em>Proof.</em> Since <span class="arithmatex">\(\sqrt{x^2+a^2}&gt;\sqrt{x^2}=\lvert x\rvert\ge-x\)</span>, we have <span class="arithmatex">\(x+\sqrt{x^2+a^2}&gt;0\)</span> for all <span class="arithmatex">\(x\)</span>, so the logarithm is defined (and no absolute value is needed). By the Chain Rule,</p>
-<div class="arithmatex">\[\frac{d}{dx}\ln\left(x+\sqrt{x^2+a^2}\right)=\frac{1+\frac{x}{\sqrt{x^2+a^2}}}{x+\sqrt{x^2+a^2}}=\frac{\frac{\sqrt{x^2+a^2}+x}{\sqrt{x^2+a^2}}}{x+\sqrt{x^2+a^2}}=\frac1{\sqrt{x^2+a^2}} .\]</div>
-<p>Thus the right side is an antiderivative of the integrand on the whole line. ◻ ∎</p>
-<p>For example, with <span class="arithmatex">\(a=1\)</span> and <span class="arithmatex">\(x=2\)</span> the derivative is <span class="arithmatex">\(\frac1{\sqrt5}\approx0.4472\)</span>.</p>
+<p><strong>Plan.</strong> <em>Why this method:</em> a formula for an antiderivative is proved by differentiating it. We also check that the argument of the logarithm is positive.</p>
+<p><em>Proof.</em> <em>Hypotheses.</em> <span class="arithmatex">\(a&gt;0\)</span> and <span class="arithmatex">\(x\)</span> is any real number. Write <span class="arithmatex">\(R=\sqrt{x^2+a^2}\)</span>; then <span class="arithmatex">\(R&gt;0\)</span>.</p>
+<p><em>Step 1: the logarithm is defined.</em> Since <span class="arithmatex">\(a&gt;0\)</span>, we have <span class="arithmatex">\(x^2+a^2&gt;x^2\)</span>. Therefore</p>
+<div class="arithmatex">\[R=\sqrt{x^2+a^2}&gt;\sqrt{x^2}=\lvert x\rvert\ge-x,\]</div>
+<p>so <span class="arithmatex">\(x+R&gt;0\)</span> for every <span class="arithmatex">\(x\)</span>. No absolute value is needed.</p>
+<p><em>Step 2: the derivative of the root.</em> By the Chain Rule, <span class="arithmatex">\(\frac{dR}{dx}=\frac{2x}{2\sqrt{x^2+a^2}}=\frac xR\)</span>.</p>
+<p><em>Step 3: the derivative of the logarithm.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\frac{d}{dx}\ln(x+R)&amp;=\frac{1+x/R}{x+R} &amp;&amp;\text{(Chain Rule and Step 2)}\\
+&amp;=\frac{(R+x)/R}{x+R} &amp;&amp;\text{(common denominator in the numerator)}\\
+&amp;=\frac1R &amp;&amp;\text{(cancel $x+R\ne0$)}\\
+&amp;=\frac1{\sqrt{x^2+a^2}} &amp;&amp;\text{(definition of $R$)}
+\end{aligned}\]</div>
+<p><em>Step 4: conclude.</em> The right side of the claimed formula has the integrand as its derivative on the whole line, which is an interval. So <span class="arithmatex">\(\ln(x+R)+C\)</span> gives all antiderivatives. ◻ ∎</p>
+<p><em>Conclusion.</em> For <span class="arithmatex">\(a&gt;0\)</span> and all <span class="arithmatex">\(x\)</span>, <span class="arithmatex">\(\int\frac{dx}{\sqrt{x^2+a^2}}=\ln\left(x+\sqrt{x^2+a^2}\right)+C\)</span>.</p>
+<p><em>Check: a numerical instance.</em> With <span class="arithmatex">\(a=1\)</span> and <span class="arithmatex">\(x=2\)</span> the derivative is <span class="arithmatex">\(\frac1{\sqrt5}\approx0.4472\)</span>, and the difference quotient of <span class="arithmatex">\(\ln(x+\sqrt{x^2+1})\)</span> between <span class="arithmatex">\(x=1.999\)</span> and <span class="arithmatex">\(x=2.001\)</span> is also <span class="arithmatex">\(0.4472\)</span>.</p>
+<p><em>A common mistake</em> is to write <span class="arithmatex">\(\ln(x+x+a)\)</span> by taking <span class="arithmatex">\(\sqrt{x^2+a^2}\)</span> to be <span class="arithmatex">\(x+a\)</span>. The root of a sum is not the sum of the roots. Later in this chapter the same formula is <em>derived</em>, by a trigonometric substitution.</p>
+<p><img alt="Diagram: \(F(x)=\ln(x+\surd(x^2+1))\); \(F\,^\prime(x)\)" class="calc-figure" src="../figures/notes-fig16.svg" width="465" /></p>
+<p>The case <span class="arithmatex">\(a=1\)</span>. The slope of the solid curve at each <span class="arithmatex">\(x\)</span> is the height of the dashed curve: steepest at <span class="arithmatex">\(x=0\)</span>, where the slope is <span class="arithmatex">\(1\)</span>.</p>
 </div>
 <h2 id="answers-and-discussion">Answers and discussion<a class="headerlink" href="#answers-and-discussion" title="Permanent link">&para;</a></h2>
-<p><strong>Knowledge Check <a href="#kc-kclimits">8.1.1</a>.</strong> Let <span class="arithmatex">\(u=x^2+3\)</span>, <span class="arithmatex">\(du=2x\,dx\)</span>. At <span class="arithmatex">\(x=1\)</span>, <span class="arithmatex">\(u=4\)</span>; at <span class="arithmatex">\(x=2\)</span>, <span class="arithmatex">\(u=7\)</span>. Then <span class="arithmatex">\(\int_1^2\frac{2x}{x^2+3}\,dx=\int_4^7\frac{du}u=\ln7-\ln4=\ln\frac74\approx0.5596\)</span>.</p>
-<p><strong>Knowledge Check <a href="#kc-kccot">8.1.2</a>.</strong> By the cotangent formula with <span class="arithmatex">\(a=5\)</span>: <span class="arithmatex">\(\int\cot5x\,dx=\frac15\ln\lvert\sin5x\rvert+C\)</span>. Check: <span class="arithmatex">\(\frac15\cdot\frac{5\cos5x}{\sin5x}=\cot5x\)</span>.</p>
-<p><strong>Knowledge Check <a href="#kc-kc3">8.1.3</a>.</strong> <span class="arithmatex">\(x^2-10x+34=(x-5)^2+9\)</span>, so <span class="arithmatex">\(D=9&gt;0\)</span> and <span class="arithmatex">\(\sqrt D=3\)</span>: <span class="arithmatex">\(\int\frac{dx}{x^2-10x+34}=\frac13\tan^{-1}\frac{x-5}3+C\)</span>. Check: <span class="arithmatex">\(\frac13\cdot\frac1{1+(x-5)^2/9}\cdot\frac13=\frac1{9+(x-5)^2}=\frac1{x^2-10x+34}\)</span>.</p>
+<p><strong>Knowledge Check <a href="#kc-kclimits">8.1.1</a>.</strong> <em>Substitution.</em> Let <span class="arithmatex">\(u=x^2+3\)</span>, <span class="arithmatex">\(du=2x\,dx\)</span>. The numerator times <span class="arithmatex">\(dx\)</span> is exactly <span class="arithmatex">\(du\)</span>.</p>
+<p><em>Hypotheses.</em> The derivative <span class="arithmatex">\(2x\)</span> is continuous on <span class="arithmatex">\([1,2]\)</span>, <span class="arithmatex">\(u\)</span> increases from <span class="arithmatex">\(4\)</span> to <span class="arithmatex">\(7\)</span>, and <span class="arithmatex">\(\frac1u\)</span> is continuous on <span class="arithmatex">\([4,7]\)</span>.</p>
+<p><em>New limits.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+x=1:&amp;\quad u=1^2+3=4 &amp;&amp;\text{(lower limit)}\\
+x=2:&amp;\quad u=2^2+3=7 &amp;&amp;\text{(upper limit)}
+\end{aligned}\]</div>
+<p><em>Answer.</em> <span class="arithmatex">\(\int_1^2\frac{2x}{x^2+3}\,dx=\int_4^7\frac{du}u\)</span>. The question stops here, but as a check the value is <span class="arithmatex">\(\ln7-\ln4=\ln\frac74\approx0.5596\)</span>, and a direct numerical integration of the left side gives the same.</p>
+<p><strong>Knowledge Check <a href="#kc-kccot">8.1.2</a>.</strong> <em>Substitution.</em> Let <span class="arithmatex">\(u=5x\)</span>, <span class="arithmatex">\(du=5\,dx\)</span>, <span class="arithmatex">\(dx=\frac15\,du\)</span>.</p>
+<div class="arithmatex">\[\begin{aligned}
+\int\cot5x\,dx&amp;=\frac15\int\cot u\,du &amp;&amp;\text{(substitute)}\\
+&amp;=\frac15\ln\lvert\sin u\rvert+C &amp;&amp;\text{(formula (15) with $a=1$)}\\
+&amp;=\frac15\ln\lvert\sin5x\rvert+C &amp;&amp;\text{(back-substitute)}
+\end{aligned}\]</div>
+<p><em>Interval.</em> The formula holds on each interval on which <span class="arithmatex">\(\sin5x\ne0\)</span>. These are the intervals <span class="arithmatex">\(\left(\frac{m\pi}5,\frac{(m+1)\pi}5\right)\)</span>, where <span class="arithmatex">\(m\)</span> is an integer. The absolute value is needed because <span class="arithmatex">\(\sin5x&lt;0\)</span> on every second interval.</p>
+<p><em>Check.</em> <span class="arithmatex">\(\frac{d}{dx}\,\frac15\ln\lvert\sin5x\rvert=\frac15\cdot\frac{5\cos5x}{\sin5x}=\cot5x\)</span>.</p>
+<p><strong>Knowledge Check <a href="#kc-kc3">8.1.3</a>.</strong> <em>Complete the square.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+x^2-10x+34&amp;=(x^2-10x+25)-25+34 &amp;&amp;\text{(add and subtract $(10/2)^2=25$)}\\
+&amp;=(x-5)^2+9 &amp;&amp;\text{($34-25=9$)}
+\end{aligned}\]</div>
+<p><em>Integrate.</em> Here <span class="arithmatex">\(D=9&gt;0\)</span> and <span class="arithmatex">\(\sqrt D=3\)</span>. With <span class="arithmatex">\(u=x-5\)</span>, <span class="arithmatex">\(du=dx\)</span>, Theorem <a href="#thm-quad">8.1.13</a>(i) gives, for all <span class="arithmatex">\(x\)</span>,</p>
+<div class="arithmatex">\[\int\frac{dx}{x^2-10x+34}=\int\frac{du}{u^2+9}=\frac13\tan^{-1}\frac u3+C=\frac13\tan^{-1}\frac{x-5}3+C .\]</div>
+<p><em>Check.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\frac{d}{dx}\,\frac13\tan^{-1}\frac{x-5}3&amp;=\frac13\cdot\frac1{1+(x-5)^2/9}\cdot\frac13 &amp;&amp;\text{(Chain Rule)}\\
+&amp;=\frac1{9+(x-5)^2} &amp;&amp;\text{($\tfrac13\cdot\tfrac13=\tfrac19$, then distribute $9$)}\\
+&amp;=\frac1{x^2-10x+34} &amp;&amp;\text{(the completed square)}
+\end{aligned}\]</div>
 
 
 
