@@ -24,6 +24,8 @@ Sections 8.1 to 8.5 taught one method at a time, so the method was always announ
   \item recognize integrals such as $\int e^{-x^2}\,dx$ that have no elementary antiderivative, say what that statement means and what it does not mean, and give a numerical value or a bound for the corresponding definite integral.
 \end{itemize}
 
+\textbf{How to read the worked solutions.} Every solution begins with \emph{Why this method}. It says what we see in the integrand and then goes through the questions of Procedure~\ref{proc:strategy} in order: question~1 (basic formula), question~2 (rewrite), question~3 (substitution), question~4 (pattern). A method that fails, or is longer, is actually tried for a few lines, so that you can see where it goes wrong. The chosen method is then carried out in full. A substitution states the new variable, its differential, its range, the inverse when one is used, and the return to $x$. Integration by parts states $u$, $dv$, $du$ and $v$ (when $u$ is already the name of a substitution variable we write $p$ instead). A trigonometric substitution states the range of $\theta$, justifies the sign of every square root and shows a reference triangle when it helps. A partial fraction decomposition shows the form, the cleared equation, every constant and a check. Each solution ends with a \emph{conclusion}, which names the intervals on which the answer holds, and a \emph{check}: differentiation, a second method, or, for a definite integral, bounds proved independently. An absolute value is removed only after the sign inside it has been proved. In a displayed calculation the reason for a line stands in the right-hand column. Decimals are rounded to the nearest unit in the last digit shown.
+
 % ---------------------------------------------------------------------
 \subsection*{A decision procedure}
 
@@ -41,6 +43,53 @@ An integral is attacked in a fixed order of questions. The order is not a law of
   \item \emph{Check.} Differentiate an indefinite answer; compare a definite answer with a numerical value or a rough estimate of sign and size.
 \end{enumerate}
 \end{proc}
+
+The same eight questions can be drawn as a chart. Read it from the top; each new integrand starts again at the top.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[draw,rounded corners,text width=5.4cm,align=center,font=\small] at (0,0) {1. A basic formula?};
+  \node[draw,rounded corners,text width=5.4cm,align=center,font=\small] at (0,-1.5) {2. Does a rewrite help?};
+  \node[draw,rounded corners,text width=5.4cm,align=center,font=\small] at (0,-3) {3. Substitution: is $g'(x)$ there?};
+  \node[draw,rounded corners,text width=5.4cm,align=center,font=\small] at (0,-4.5) {4. A pattern from the table?};
+  \node[draw,rounded corners,text width=5.4cm,align=center,font=\small] at (0,-6) {5. Try first steps of two methods};
+  \node[draw,rounded corners,text width=5.4cm,align=center,font=\small] at (0,-7.5) {7. An elementary answer?};
+  \node[draw,rounded corners,fill=blue!8,text width=5.4cm,align=center,font=\small] at (7.7,0) {Integrate, then go to 8};
+  \node[draw,rounded corners,fill=blue!8,text width=5.4cm,align=center,font=\small] at (7.7,-1.5) {Split, divide, use an identity,\\ complete the square, conjugate};
+  \node[draw,rounded corners,fill=blue!8,text width=5.4cm,align=center,font=\small] at (7.7,-3) {Substitute for the inside function};
+  \node[draw,rounded corners,fill=blue!8,text width=5.4cm,align=center,font=\small] at (7.7,-4.5) {Parts, trigonometric methods,\\ partial fractions, rationalizing};
+  \node[draw,rounded corners,fill=blue!8,text width=5.4cm,align=center,font=\small] at (7.7,-6) {6. Combine: the new integrand\\ starts again at question 1};
+  \node[draw,rounded corners,fill=orange!12,text width=5.4cm,align=center,font=\small] at (7.7,-7.5) {If not: numerical value or bounds\\ for a definite integral};
+  \node[draw,rounded corners,fill=green!10,text width=5.4cm,align=center,font=\small] at (0,-9) {8. Check the answer};
+  \draw[->] (2.87,0) -- (4.86,0);
+  \draw[->] (2.87,-1.5) -- (4.86,-1.5);
+  \draw[->] (2.87,-3) -- (4.86,-3);
+  \draw[->] (2.87,-4.5) -- (4.86,-4.5);
+  \draw[->] (2.87,-6) -- (4.86,-6);
+  \draw[->] (2.87,-7.5) -- (4.86,-7.5);
+  \node[above,font=\footnotesize] at (3.85,0) {yes};
+  \node[above,font=\footnotesize] at (3.85,-1.5) {yes};
+  \node[above,font=\footnotesize] at (3.85,-3) {yes};
+  \node[above,font=\footnotesize] at (3.85,-4.5) {yes};
+  \node[above,font=\footnotesize] at (3.85,-6) {simpler};
+  \node[above,font=\footnotesize] at (3.85,-7.5) {no};
+  \draw[->] (0,-0.4) -- (0,-1.1);
+  \draw[->] (0,-1.9) -- (0,-2.6);
+  \draw[->] (0,-3.4) -- (0,-4.1);
+  \draw[->] (0,-4.9) -- (0,-5.6);
+  \draw[->] (0,-6.4) -- (0,-7.1);
+  \node[right,font=\footnotesize] at (0,-0.75) {no};
+  \node[right,font=\footnotesize] at (0,-2.25) {no, or after rewriting};
+  \node[right,font=\footnotesize] at (0,-3.75) {no};
+  \node[right,font=\footnotesize] at (0,-5.25) {unclear};
+  \node[right,font=\footnotesize] at (0,-6.75) {every route fails};
+  \draw[->] (0,-7.9) -- (0,-8.6);
+  \node[right,font=\footnotesize] at (0,-8.25) {yes, found};
+\end{tikzpicture}\\*[4pt]
+\small The decision procedure as a chart. The numbers are the questions of Procedure~\ref{proc:strategy}.
+\end{center}
+
+The table lists the patterns that question~4 refers to.
 
 \begin{center}
 \renewcommand{\arraystretch}{1.3}
@@ -62,7 +111,7 @@ $(ax+b)^{1/n}$, or $x$ only inside $e^x$ & rationalizing substitution (Theorem~\
 % ---------------------------------------------------------------------
 \subsection*{Checking an answer, and why two answers can differ}
 
-Every method in this chapter produces a \emph{formula}. Whether the formula is correct can be settled in one line, independently of how it was found.
+Every method in this chapter produces a \emph{formula}. Whether the formula is correct can be settled by differentiating, independently of how it was found.
 
 \begin{thm}{Checking and comparing antiderivatives}{check}
 Let $f$ be defined on an interval $I$.
@@ -72,10 +121,61 @@ Let $f$ be defined on an interval $I$.
 \end{enumerate}
 \end{thm}
 \begin{proof}
-(1) This is the definition of an antiderivative. (2) Put $H=F-G$. Then $H'=F'-G'=f-f=0$ on $I$. Let $p<q$ be two points of $I$. By the Mean Value Theorem there is a number $s$ between $p$ and $q$ with $H(q)-H(p)=H'(s)(q-p)=0$. So $H(q)=H(p)$ for all $p,q$ in $I$, and $H$ is constant.
+
+\medskip\emph{Hypotheses.} (H1) $I$ is an interval. (H2) $f$ is a function on $I$. For part (2) also (H3): $F'=f$ and $G'=f$ at every point of $I$. At an endpoint that belongs to $I$, a derivative means the one-sided derivative.
+
+\medskip\emph{Part (1).} The words ``$F$ is an antiderivative of $f$ on $I$'' are defined to mean ``$F'(x)=f(x)$ for every $x$ in $I$''. So both directions of the equivalence are this definition. The practical content is the second sentence: to test a proposed $F$, compute $F'$ and compare it with $f$ at every point of $I$.
+
+\medskip\emph{Part (2), Step 1: the difference has derivative zero.} Put $H=F-G$. For every $x$ in $I$,
+\begin{align*}
+H'(x)&=F'(x)-G'(x) &&\text{(difference rule)}\\
+&=f(x)-f(x)=0 &&\text{(by (H3))}
+\end{align*}
+
+\medskip\emph{Part (2), Step 2: two arbitrary points.} Let $p<q$ be two points of $I$. By (H1) the whole segment $[p,q]$ lies in $I$. So $H$ is differentiable, hence continuous, on $[p,q]$.
+
+\medskip\emph{Part (2), Step 3: the Mean Value Theorem.} By the Mean Value Theorem of Calculus~I there is a number $s$ with $p<s<q$ and
+\begin{align*}
+H(q)-H(p)&=H'(s)\,(q-p) &&\text{(Mean Value Theorem)}\\
+&=0\cdot(q-p)=0 &&\text{(Step 1)}
+\end{align*}
+
+\medskip\emph{Part (2), Step 4: conclusion.} So $H(q)=H(p)$ for any two points of $I$. Hence $H$ is constant on $I$, that is, $F=G+C$ for one constant $C$.
 \end{proof}
 
-Part (2) needs an \emph{interval}. For $\frac1x$, the function that equals $\ln x+5$ for $x>0$ and $\ln(-x)-3$ for $x<0$ is an antiderivative on $x\ne0$, yet it is not $\ln\lvert x\rvert$ plus one constant: the constant may change from one interval to the next. The usual ``$+C$'' means one constant for each interval on which the integrand is defined.
+Part (2) needs an \emph{interval}: Step~2 of the proof uses the whole segment between $p$ and $q$. For $\frac1x$, the function that equals $\ln x+5$ for $x>0$ and $\ln(-x)-3$ for $x<0$ is an antiderivative on $x\ne0$, yet it is not $\ln\lvert x\rvert$ plus one constant: the constant may change from one interval to the next. The usual ``$+C$'' means one constant for each interval on which the integrand is defined.
+
+\begin{center}
+\begin{tikzpicture}[x=1.25cm,y=0.42cm]
+  \draw[->] (-3.6,0) -- (3.7,0) node[right] {$x$};
+  \draw[->] (0,-6.6) -- (0,7.4) node[above] {$y$};
+  \begin{scope}
+    \clip (-3.5,-6.3) rectangle (3.5,7);
+    \draw[thick,gray,dashed] plot[domain=-3.4:-0.002,samples=120] (\x,{ln(-\x)});
+    \draw[thick,gray,dashed] plot[domain=0.002:3.4,samples=120] (\x,{ln(\x)});
+    \draw[very thick,blue!70!black] plot[domain=-3.4:-0.04,samples=120] (\x,{ln(-\x)-3});
+    \draw[very thick,blue!70!black] plot[domain=0.001:3.4,samples=120] (\x,{ln(\x)+5});
+  \end{scope}
+  \fill (1,5) circle (2pt);
+%@ fk-a | log(1)+5 == 5 | \fill (1,5) circle (2pt);
+  \fill (-1,-3) circle (2pt);
+%@ fk-b | log(-(-1))-3 == -3 | \fill (-1,-3) circle (2pt);
+  \fill (1,0) circle (2pt);
+%@ fk-c | log(1)+0 == 0 | \fill (1,0) circle (2pt);
+  \draw[<->] (2,0.693) -- (2,5.693);
+  \draw[<->] (-2,0.693) -- (-2,-2.307);
+  \node[right,font=\small] at (2,3.2) {$+5$};
+  \node[left,font=\small] at (-2,-0.9) {$-3$};
+%@ fk-d | RND(log(2),3) == Q(693,1000) and RND(log(2)-3,3) == -Q(2307,1000) and RND(log(2)+5,3) == Q(5693,1000) | \node[left,font=\small] at (-2,-0.9) {$-3$};
+  \node[above left,font=\small] at (1,5) {$(1,5)$};
+  \node[below,font=\small] at (-0.8,-3.7) {$(-1,-3)$};
+  \node[below right,font=\small] at (1,0) {$1$};
+  \node[font=\small,blue!70!black] at (3,7) {$\ln x+5$};
+  \node[font=\small,blue!70!black] at (-2.8,-4) {$\ln(-x)-3$};
+  \node[font=\small] at (-3,2.1) {$\ln\lvert x\rvert$};
+\end{tikzpicture}\\*[4pt]
+\small Two antiderivatives of $1/x$ on $x\ne0$: $\ln\lvert x\rvert$ (dashed) and a second one (solid). Their difference is $5$ on $(0,\infty)$ and $-3$ on $(-\infty,0)$: constant on each interval, but not the same constant.
+\end{center}
 
 \begin{warn}[A table or a computer result is not a proof]
 A table of integrals, a computer algebra system or a classmate gives you a \emph{claim}: ``$F$ is an antiderivative of $f$''. It becomes a proven fact only when you differentiate $F$ and get $f$ (Theorem~\ref{thm:check}(1)). Tables and programs may leave out absolute values, give a formula valid only on part of the domain, or write the answer in a form that differs from yours by a constant (Theorem~\ref{thm:check}(2)). In this course every integral in the examples is checked by differentiation, and a table or computer result is used only as a way to guess an $F$ whose derivative we then compute.
@@ -84,30 +184,118 @@ A table of integrals, a computer algebra system or a classmate gives you a \emph
 % ---------------------------------------------------------------------
 \subsection*{Rewrite, substitute, recognize}
 
+The first three examples practise questions~1 to~4 of Procedure~\ref{proc:strategy} one after another.
+
 \begin{exmp}{Rewrite the integrand}{m1}
 Evaluate $\displaystyle\int\frac{1+\cos x}{\sin^2x}\,dx$.
 
-\textbf{Solution.} Split the fraction and use $\frac1{\sin x}=\csc x$ and $\frac{\cos x}{\sin x}=\cot x$:
-\[\frac{1+\cos x}{\sin^2x}=\frac1{\sin^2x}+\frac1{\sin x}\cdot\frac{\cos x}{\sin x}=\csc^2x+\csc x\cot x .\]
-Both terms are in the table of Section~8.1 (formulas (6) and (8) with $a=1$), so on each interval on which $\sin x\ne0$
+\textbf{Solution.} \emph{Why this method.} We see a quotient with $\sin^2x$ below and a sum above. \emph{Question~1:} it is not a formula of the table. \emph{Question~2:} the sum in the numerator can be split over the single denominator, and each part may then be recognizable. \emph{Question~3} alone does not finish: $u=\sin x$ needs $du=\cos x\,dx$, which accounts for the term $\cos x$ but not for the term $1$. So we rewrite first.
+
+\medskip\emph{Step 1: split the fraction.} On any interval with $\sin x\ne0$,
+\begin{align*}
+\frac{1+\cos x}{\sin^2x}&=\frac1{\sin^2x}+\frac{\cos x}{\sin^2x} &&\text{(split the numerator)}\\
+&=\frac1{\sin^2x}+\frac1{\sin x}\cdot\frac{\cos x}{\sin x} &&\text{(factor the second term)}\\
+&=\csc^2x+\csc x\cot x &&\text{(reciprocal and quotient identities)}
+\end{align*}
+%@ m1s | sum(NUM((1+cos(v))/sin(v)**2,csc(v)**2+csc(v)*cot(v)) for v in (Q(1,2),Q(2,1),Q(4,1))) == 0 | &=\csc^2x+\csc x\cot x &&\text{(reciprocal and quotient identities)}
+
+\medskip\emph{Step 2: integrate each term.} Formulas (6) and (8) of Section~8.1 with $a=1$ give
+\[\int\csc^2x\,dx=-\cot x,\qquad\int\csc x\cot x\,dx=-\csc x .\]
+The second formula can also be rebuilt by question~3: with $u=\sin x$, $du=\cos x\,dx$, we get $\int u^{-2}\,du=-u^{-1}=-\csc x$.
+
+\medskip\emph{Step 3: add.}
 \[\int\frac{1+\cos x}{\sin^2x}\,dx=-\cot x-\csc x+C .\]
-%@ m1a | ANT(-cot(x)-csc(x),(1+cos(x))/sin(x)**2,[Q(1,2),Q(1,1),Q(5,2),-Q(7,2)]) == 0 | =-\cot x-\csc x+C .
-\emph{Check.} $\frac d{dx}(-\cot x-\csc x)=\csc^2x+\csc x\cot x$, which is the integrand by the split above.
+%@ m1a | ANT(-cot(x)-csc(x),(1+cos(x))/sin(x)**2,[Q(1,2),Q(1,1),Q(5,2),-Q(7,2)]) == 0 | \[\int\frac{1+\cos x}{\sin^2x}\,dx=-\cot x-\csc x+C .\]
 
-\emph{Another form.} By the half-angle identity $\cot\frac x2=\frac{1+\cos x}{\sin x}=\csc x+\cot x$, the answer is also $-\cot\frac x2+C$. The two forms are the same function, so by Theorem~\ref{thm:check}(2) the constant is $0$.
-%@ m1b | sum(NUM(-cot(v)-csc(v),-cot(v/2)) for v in (Q(1,2),Q(1,1),Q(5,2))) == 0 | the constant is $0$.
+\medskip\emph{Conclusion.} The formula holds on each interval $(k\pi,(k+1)\pi)$, where $k$ is an integer, with its own constant on each.
 
-\emph{A route that goes in a circle.} If instead we write $\sin^2x=(1-\cos x)(1+\cos x)$ and cancel, the integral becomes $\int\frac{dx}{1-\cos x}$. This is correct, but it is not in our table. Multiplying top and bottom by $1+\cos x$ to get rid of the denominator gives $\frac{1+\cos x}{1-\cos^2x}=\frac{1+\cos x}{\sin^2x}$, the integral we started with. When a rewrite returns to the start, discard it and choose another.
+\medskip\emph{Check.}
+\begin{align*}
+\frac d{dx}(-\cot x-\csc x)&=-(-\csc^2x)-(-\csc x\cot x) &&\text{(derivatives of $\cot$, $\csc$)}\\
+&=\csc^2x+\csc x\cot x &&\text{(signs)}
+\end{align*}
+which is the integrand by Step~1.
+
+\medskip\emph{Another form.} We simplify the answer with the half-angle forms $1+\cos x=2\cos^2\frac x2$ and $\sin x=2\sin\frac x2\cos\frac x2$:
+\begin{align*}
+\cot x+\csc x&=\frac{\cos x+1}{\sin x} &&\text{(common denominator $\sin x$)}\\
+&=\frac{2\cos^2\frac x2}{2\sin\frac x2\cos\frac x2} &&\text{(half-angle forms)}\\
+&=\cot\frac x2 &&\text{($\cos\frac x2\ne0$ since $\sin x\ne0$)}
+\end{align*}
+So the answer is also $-\cot\frac x2+C$. The two forms are the same function, so in Theorem~\ref{thm:check}(2) the constant between them is $0$ on every interval.
+%@ m1b | sum(NUM(-cot(v)-csc(v),-cot(v/2)) for v in (Q(1,2),Q(1,1),Q(5,2),Q(4,1))) == 0 | (2) the constant between them is $0$ on every interval.
+
+\medskip\emph{A route that goes in a circle.} Suppose that in question~2 we use the Pythagorean identity in the form $\sin^2x=1-\cos^2x=(1-\cos x)(1+\cos x)$ and cancel the factor $1+\cos x$ (it is not $0$ where $\sin x\ne0$). The integral becomes $\int\frac{dx}{1-\cos x}$. This is correct, but it is not in our table. Multiplying top and bottom by the conjugate $1+\cos x$ gives
+\[\frac{1}{1-\cos x}=\frac{1+\cos x}{1-\cos^2x}=\frac{1+\cos x}{\sin^2x},\]
+%@ m1c | sum(NUM(1/(1-cos(v)),(1+cos(v))/sin(v)**2) for v in (Q(1,2),Q(2,1))) == 0 | =\frac{1+\cos x}{1-\cos^2x}=\frac{1+\cos x}{\sin^2x},\]
+the integrand we started with. When a rewrite returns to the start, discard it and choose another. (Here another rewrite of $\frac1{1-\cos x}$ does work: $1-\cos x=2\sin^2\frac x2$ turns it into $\frac12\csc^2\frac x2$, whose antiderivative is again $-\cot\frac x2$.)
+%@ m1d | ANT(-cot(x/2),csc(x/2)**2/2,[Q(1,2),Q(2,1),Q(4,1)]) == 0 | x2$, whose antiderivative is again $-\cot\frac x2$.)
+
+\begin{center}
+\begin{tikzpicture}
+  \begin{scope}[x=0.95cm,y=0.75cm]
+    \draw[->] (-0.3,0) -- (6.9,0) node[right] {$x$};
+    \draw[->] (0,-0.3) -- (0,4.6) node[above] {$y$};
+    \draw[dashed,gray] (6.2832,0) -- (6.2832,4.3);
+    \begin{scope}
+      \clip (0,0) rectangle (6.2832,4.2);
+      \draw[thick,blue!70!black] plot[domain=0.6:3.09,samples=80,variable=\t] ({\t},{1/(1-cos(\t r))});
+      \draw[thick,blue!70!black] plot[domain=3.19:5.68,samples=80,variable=\t] ({\t},{1/(1-cos(\t r))});
+    \end{scope}
+    \draw (3.1416,0.5) circle (2pt);
+%@ f4-a | Q(1,1-(-1)) == Q(1,2) and cos(pi) == -1 | \draw (3.1416,0.5) circle (2pt);
+    \node[above,font=\small] at (3.1416,0.7) {hole at $(\pi,1/2)$};
+    \node[below,font=\small] at (3.1416,0) {$\pi$};
+    \node[below,font=\small] at (6.2832,0) {$2\pi$};
+    \node[font=\small\bfseries] at (3.2,-1.1) {(a) the integrand};
+  \end{scope}
+  \begin{scope}[xshift=8.2cm,yshift=1.5cm,x=0.95cm,y=0.45cm]
+    \draw[->] (-0.3,0) -- (6.9,0) node[right] {$x$};
+    \draw[->] (0,-4.6) -- (0,4.8) node[above] {$y$};
+    \draw[dashed,gray] (6.2832,-4.3) -- (6.2832,4.3);
+    \begin{scope}
+      \clip (0,-4.2) rectangle (6.2832,4.2);
+      \draw[thick,red!70!black] plot[domain=0.4:3.09,samples=80,variable=\t] ({\t},{-cos((\t/2) r)/sin((\t/2) r)});
+      \draw[thick,red!70!black] plot[domain=3.19:5.88,samples=80,variable=\t] ({\t},{-cos((\t/2) r)/sin((\t/2) r)});
+    \end{scope}
+    \draw (3.1416,0) circle (2pt);
+%@ f4-b | cot(pi/2) == 0 | \draw (3.1416,0) circle (2pt);
+    \node[below right,font=\small] at (3.15,-0.2) {$\pi$};
+    \node[below,font=\small] at (6.2832,-4.4) {$2\pi$};
+    \node[font=\small\bfseries] at (3.2,-6) {(b) $y=-\cot(x/2)$};
+  \end{scope}
+\end{tikzpicture}\\*[4pt]
+\small (a) The integrand has vertical asymptotes at $0$ and $2\pi$ and is undefined at $\pi$, where its two sides approach $1/2$. (b) The antiderivative $-\cot(x/2)=-\cot x-\csc x$; the open dot marks the point at which the original integrand is undefined.
+\end{center}
 \end{exmp}
 
 \begin{exmp}{A substitution after a rewrite}{m2}
 Evaluate $\displaystyle\int\frac{x^3}{\sqrt{25-x^8}}\,dx$ on $\lvert x\rvert<\sqrt[4]5$.
 
-\textbf{Solution.} The root contains $25-x^8=25-(x^4)^2$, and the derivative of $x^4$ is $4x^3$, which is the numerator up to the factor $4$. So rewrite the denominator and put $u=x^4$, $du=4x^3\,dx$, $x^3\,dx=\frac14\,du$:
-\[\int\frac{x^3\,dx}{\sqrt{25-(x^4)^2}}=\frac14\int\frac{du}{\sqrt{25-u^2}}=\frac14\sin^{-1}\frac u5+C=\frac14\sin^{-1}\frac{x^4}5+C,\]
-using formula (12) of Section~8.1 with $a=5$. (A trigonometric substitution $x^4=5\sin\theta$ would work too, but the plain substitution does the job in one step, as the table says.)
-%@ m2 | ANT(asin(x**4/5)/4,x**3/sqrt(25-x**8),[Q(1,2),Q(1,1),Q(3,2),-Q(1,2)]) == 0 | =\frac14\sin^{-1}\frac u5+C=\frac14\sin^{-1}\frac{x^4}5+C,\]
-\emph{Check.} $\frac d{dx}\frac14\sin^{-1}\frac{x^4}5=\frac14\cdot\frac1{\sqrt{1-x^8/25}}\cdot\frac{4x^3}5=\frac{x^3}{5\sqrt{(25-x^8)/25}}=\frac{x^3}{\sqrt{25-x^8}}$, because $5\sqrt{\frac{25-x^8}{25}}=\sqrt{25-x^8}$.
+\textbf{Solution.} \emph{Why this method.} We see a power $x^3$ on top and a root of $25-x^8$ below. \emph{Question~1:} formula (12) of Section~8.1 has $\sqrt{a^2-x^2}$, not $\sqrt{25-x^8}$. \emph{Question~2:} since $x^8=(x^4)^2$, we may write $25-x^8=5^2-(x^4)^2$. \emph{Question~3:} the inside function is now $x^4$, and its derivative $4x^3$ is the numerator up to the factor $4$.
+
+\medskip\emph{A substitution that fails.} The whole radicand $w=25-x^8$ looks natural, but $dw=-8x^7\,dx$, so $x^3\,dx=-\frac{dw}{8x^4}$ with $x^4=\sqrt{25-w}$. The result,
+\[-\frac18\int\frac{dw}{\sqrt w\,\sqrt{25-w}},\]
+has two roots instead of one. A trigonometric substitution $x^4=5\sin\theta$ would also work, but it is the next method with an extra layer.
+
+\medskip\emph{Step 1: domain.} $25-x^8>0$ means $x^8<25$, that is, $x^4<5$, that is, $\lvert x\rvert<\sqrt[4]5$.
+
+\medskip\emph{Step 2: substitute.} Let $u=x^4$. Then $du=4x^3\,dx$, so $x^3\,dx=\frac14\,du$, and $0\le u<5$. The substitution is not one-to-one ($x$ and $-x$ give the same $u$), but Theorem~\ref{8.1-thm:subst}(1) does not need that.
+\begin{align*}
+\int\frac{x^3\,dx}{\sqrt{25-(x^4)^2}}&=\frac14\int\frac{du}{\sqrt{25-u^2}} &&\text{($u=x^4$, $x^3\,dx=\frac14\,du$)}\\
+&=\frac14\sin^{-1}\frac u5+C &&\text{(formula (12) with $a=5$)}\\
+&=\frac14\sin^{-1}\frac{x^4}5+C &&\text{(return to $x$)}
+\end{align*}
+%@ m2 | ANT(asin(x**4/5)/4,x**3/sqrt(25-x**8),[Q(1,2),Q(1,1),Q(7,5),-Q(1,2)]) == 0 | =\frac14\sin^{-1}\frac{x^4}5+C &&\text{(return to $x$)}
+
+\medskip\emph{Conclusion.} The formula holds on the whole interval $\left(-\sqrt[4]5,\sqrt[4]5\right)$, where $0\le\frac{x^4}5<1$.
+
+\medskip\emph{Check.}
+\begin{align*}
+\frac d{dx}\,\frac14\sin^{-1}\frac{x^4}5&=\frac14\cdot\frac1{\sqrt{1-x^8/25}}\cdot\frac{4x^3}5 &&\text{(Chain Rule)}\\
+&=\frac{x^3}{5\sqrt{(25-x^8)/25}} &&\text{(cancel $4$; common denominator)}\\
+&=\frac{x^3}{\sqrt{25-x^8}} &&\text{($\sqrt{25}=5$)}
+\end{align*}
 \end{exmp}
 
 \begin{exmp}{Identify the method, then finish}{m3}
@@ -115,123 +303,371 @@ For each integral decide on a method from the pattern in the integrand, and eval
 
 (a) $\displaystyle\int\frac{5-3x^2}{x^3-5x}\,dx$. \quad (b) $\displaystyle\int\ln\left(4+x^2\right)dx$. \quad (c) $\displaystyle\int\sin^3x\cos^2x\,dx$.
 
-\textbf{Solution.} (a) \emph{A rational function, but test the substitution first.} The derivative of the denominator is $3x^2-5$, and the numerator is $5-3x^2=-(3x^2-5)$. Let $u=x^3-5x$, $du=(3x^2-5)\,dx$, so $(5-3x^2)\,dx=-du$:
-\[\int\frac{5-3x^2}{x^3-5x}\,dx=-\int\frac{du}u=-\ln\lvert u\rvert+C=-\ln\left\lvert x^3-5x\right\rvert+C .\]
-%@ m3a | ANT(-log(sqrt((x**3-5*x)**2)),(5-3*x**2)/(x**3-5*x),[Q(1,2),Q(2,1),Q(3,1),-Q(1,1)]) == 0 | =-\ln\left\lvert x^3-5x\right\rvert+C .\]
-Partial fractions (Section~8.5) would give the same function after factoring $x^3-5x=x(x-\sqrt5)(x+\sqrt5)$: the three covered-up numerators are $A=\frac5{-5}=-1$ at $x=0$, and $-1$ at each of $x=\pm\sqrt5$ (check: $\frac{5-15}{\sqrt5\cdot2\sqrt5}=-1$), and $-\ln\lvert x\rvert-\ln\lvert x-\sqrt5\rvert-\ln\lvert x+\sqrt5\rvert=-\ln\lvert x^3-5x\rvert$. Same answer, far more work.
-%@ m3a2 | simplify(apart((5-3*x**2)/(x**3-5*x),x)-(-1/x-1/(x-sqrt(5))-1/(x+sqrt(5)))) == 0 | Same answer, far more work.
+\textbf{Solution.} (a) \emph{Why this method.} We see a rational function. \emph{Question~1:} not in the table. \emph{Question~2:} it is proper (degree $2<3$), so there is nothing to divide. \emph{Question~3:} test the denominator. Its derivative is $3x^2-5$, and the numerator is $5-3x^2=-(3x^2-5)$. The substitution therefore succeeds, and we do not need question~4 (partial fractions).
 
-(b) \emph{A single transcendental function with no polynomial factor:} parts with $dv=dx$ (Section~8.2, as for $\ln x$). Let $u=\ln(4+x^2)$, $dv=dx$, so $du=\frac{2x}{4+x^2}\,dx$ and $v=x$:
+\medskip\emph{Step 1: substitute.} Let $u=x^3-5x$, $du=(3x^2-5)\,dx$, so $(5-3x^2)\,dx=-du$. Here $u\ne0$ wherever the integrand is defined.
+\begin{align*}
+\int\frac{5-3x^2}{x^3-5x}\,dx&=-\int\frac{du}u &&\text{($(5-3x^2)\,dx=-du$)}\\
+&=-\ln\lvert u\rvert+C &&\text{(formula (10))}\\
+&=-\ln\left\lvert x^3-5x\right\rvert+C &&\text{(return to $x$)}
+\end{align*}
+%@ m3a | ANT(-log(sqrt((x**3-5*x)**2)),(5-3*x**2)/(x**3-5*x),[Q(1,2),Q(2,1),Q(3,1),-Q(1,1),-Q(3,1)]) == 0 | \lvert x^3-5x\right\rvert+C &&\text{(return to $x$)}
+
+\medskip\emph{Conclusion.} The formula holds on each of $(-\infty,-\sqrt5)$, $(-\sqrt5,0)$, $(0,\sqrt5)$ and $(\sqrt5,\infty)$. The bars must stay: $x^3-5x$ is negative on the first and third interval and positive on the other two.
+
+\medskip\emph{Check by the longer method.} Partial fractions (Section~8.5) start from $x^3-5x=x(x-\sqrt5)(x+\sqrt5)$:
+\[\frac{5-3x^2}{x^3-5x}=\frac Ax+\frac B{x-\sqrt5}+\frac D{x+\sqrt5},\]
+\[5-3x^2=A\left(x^2-5\right)+Bx\left(x+\sqrt5\right)+Dx\left(x-\sqrt5\right).\]
+Substitute the three zeros of the denominator:
+\begin{align*}
+x=0:&& 5&=-5A, & A&=-1;\\
+x=\sqrt5:&& 5-15&=B\sqrt5\cdot2\sqrt5=10B, & B&=-1;\\
+x=-\sqrt5:&& 5-15&=D(-\sqrt5)(-2\sqrt5)=10D, & D&=-1.
+\end{align*}
+%@ m3a2 | simplify(apart((5-3*x**2)/(x**3-5*x),x)-(-1/x-1/(x-sqrt(5))-1/(x+sqrt(5)))) == 0 | x=-\sqrt5:&& 5-15&=D(-\sqrt5)(-2\sqrt5)=10D, & D&=-1.
+Integrating, $-\ln\lvert x\rvert-\ln\lvert x-\sqrt5\rvert-\ln\lvert x+\sqrt5\rvert=-\ln\lvert x^3-5x\rvert$ by the law of logarithms for a product. Same answer, with a factorization and three constants of extra work.
+
+\medskip (b) \emph{Why this method.} We see one transcendental function and no other factor. \emph{Questions~1 and~2:} no formula and no useful rewrite. \emph{Question~3:} try $w=4+x^2$. Then $dw=2x\,dx$, but no factor $x$ is present; for $x>0$ we would get $\int\frac{\ln w}{2\sqrt{w-4}}\,dw$, which is no simpler. \emph{Question~4:} a logarithm standing alone is the pattern for parts with $dv=dx$ (Section~8.2, as for $\ln x$).
+
+\medskip\emph{Step 1: choose the parts.}
+\[u=\ln(4+x^2),\quad dv=dx,\qquad du=\frac{2x}{4+x^2}\,dx,\quad v=x .\]
+\emph{Step 2: apply the parts formula.}
 \[\int\ln\left(4+x^2\right)dx=x\ln\left(4+x^2\right)-\int\frac{2x^2}{4+x^2}\,dx .\]
-The new integrand is improper (equal degrees), so divide: $2x^2=2(x^2+4)-8$, hence $\frac{2x^2}{x^2+4}=2-\frac8{x^2+4}$, and $\int\frac8{x^2+4}\,dx=8\cdot\frac12\tan^{-1}\frac x2=4\tan^{-1}\frac x2$ (formula (11), $a=2$). Therefore
+\emph{Step 3: divide.} The new fraction is improper (equal degrees). Since $2x^2=2(x^2+4)-8$,
+\[\frac{2x^2}{x^2+4}=2-\frac8{x^2+4}.\]
+%@ m3b1 | simplify(2*x**2/(x**2+4)-(2-8/(x**2+4))) == 0 | \[\frac{2x^2}{x^2+4}=2-\frac8{x^2+4}.\]
+\emph{Step 4: integrate.} By formula (11) with $a=2$,
+\[\int\left(2-\frac8{x^2+4}\right)dx=2x-8\cdot\frac12\tan^{-1}\frac x2=2x-4\tan^{-1}\frac x2 .\]
+\emph{Step 5: subtract from $x\ln(4+x^2)$.}
 \[\int\ln\left(4+x^2\right)dx=x\ln\left(4+x^2\right)-2x+4\tan^{-1}\frac x2+C .\]
 %@ m3b | ANT(x*log(4+x**2)-2*x+4*atan(x/2),log(4+x**2),[Q(1,2),Q(3,2),Q(5,2),-Q(2,1)]) == 0 | =x\ln\left(4+x^2\right)-2x+4\tan^{-1}\frac x2+C .\]
 
-(c) \emph{Powers of sine and cosine, odd power of sine} (Section~8.3): save one factor $\sin x$ and write $\sin^2x=1-\cos^2x$. Let $u=\cos x$, $du=-\sin x\,dx$:
-\begin{align*}\int\sin^3x\cos^2x\,dx&=\int(1-\cos^2x)\cos^2x\,\sin x\,dx=-\int(1-u^2)u^2\,du\\&=-\frac{u^3}3+\frac{u^5}5+C=-\frac{\cos^3x}3+\frac{\cos^5x}5+C .\end{align*}
-%@ m3c | ANT(-cos(x)**3/3+cos(x)**5/5,sin(x)**3*cos(x)**2,[Q(1,2),Q(3,2),Q(5,2)]) == 0 | =-\frac{\cos^3x}3+\frac{\cos^5x}5+C .\end{align*}
-\emph{Check of (b) and (c).} $\frac d{dx}\left(x\ln(4+x^2)-2x+4\tan^{-1}\frac x2\right)=\ln(4+x^2)+\frac{2x^2}{4+x^2}-2+\frac{4\cdot\frac12}{1+x^2/4}=\ln(4+x^2)+\frac{2x^2}{4+x^2}-2+\frac8{4+x^2}=\ln(4+x^2)$, because $\frac{2x^2+8}{4+x^2}=2$. And $\frac d{dx}\left(-\frac{\cos^3x}3+\frac{\cos^5x}5\right)=\cos^2x\sin x-\cos^4x\sin x=\sin x\cos^2x(1-\cos^2x)=\sin^3x\cos^2x$.
+\medskip\emph{Conclusion.} The formula holds for all real $x$, since $4+x^2\ge4>0$ (no absolute value is needed).
+
+\medskip\emph{Check.}
+\begin{align*}
+\frac d{dx}\Big(x\ln(4+x^2)\Big)&=\ln(4+x^2)+\frac{2x^2}{4+x^2} &&\text{(Product Rule)}\\
+\frac d{dx}\Big(4\tan^{-1}\frac x2\Big)&=\frac{4\cdot\frac12}{1+x^2/4}=\frac8{4+x^2} &&\text{(Chain Rule)}
+\end{align*}
+So the derivative of the answer is $\ln(4+x^2)+\frac{2x^2+8}{4+x^2}-2=\ln(4+x^2)$.
+%@ m3b2 | simplify((2*x**2+8)/(4+x**2)-2) == 0 | is $\ln(4+x^2)+\frac{2x^2+8}{4+x^2}-2=\ln(4+x^2)$.
+
+\medskip (c) \emph{Why this method.} We see powers of sine and cosine. \emph{Question~3, first try:} $w=\sin x$, $dw=\cos x\,dx$ leaves one cosine over, $\cos x=\pm\sqrt{1-w^2}$, a root with a sign that depends on the interval. \emph{Question~4:} the power of sine is odd (Section~8.3, Theorem~\ref{8.3-thm:sincos}): save one factor $\sin x$ and convert the rest to cosines.
+
+\medskip\emph{Step 1: save a factor and use $\sin^2x=1-\cos^2x$} (Pythagorean identity):
+\[\sin^3x\cos^2x=\left(1-\cos^2x\right)\cos^2x\,\sin x .\]
+\emph{Step 2: substitute} $u=\cos x$, $du=-\sin x\,dx$, with $-1\le u\le1$.
+\begin{align*}
+\int\sin^3x\cos^2x\,dx&=-\int(1-u^2)\,u^2\,du &&\text{($\sin x\,dx=-du$)}\\
+&=-\int\left(u^2-u^4\right)du &&\text{(expand)}\\
+&=-\frac{u^3}3+\frac{u^5}5+C &&\text{(power rule)}\\
+&=-\frac{\cos^3x}3+\frac{\cos^5x}5+C &&\text{(return to $x$)}
+\end{align*}
+%@ m3c | ANT(-cos(x)**3/3+cos(x)**5/5,sin(x)**3*cos(x)**2,[Q(1,2),Q(3,2),Q(5,2),-Q(1,1)]) == 0 | \cos^3x}3+\frac{\cos^5x}5+C &&\text{(return to $x$)}
+
+\medskip\emph{Conclusion.} The formula holds for all real $x$.
+
+\medskip\emph{Check.}
+\begin{align*}
+\frac d{dx}\left(-\frac{\cos^3x}3+\frac{\cos^5x}5\right)&=\cos^2x\sin x-\cos^4x\sin x &&\text{(Chain Rule)}\\
+&=\sin x\cos^2x\,(1-\cos^2x) &&\text{(factor)}\\
+&=\sin^3x\cos^2x &&\text{(Pythagorean identity)}
+\end{align*}
+%@ m3c2 | simplify(sin(x)*cos(x)**2*(1-cos(x)**2)-sin(x)**3*cos(x)**2) == 0 | &=\sin^3x\cos^2x &&\text{(Pythagorean identity)}
+
+\begin{center}
+\begin{tikzpicture}[x=1.3cm,y=0.33cm]
+  \draw[->] (-4,0) -- (4.1,0) node[right] {$x$};
+  \draw[->] (0,-6.4) -- (0,7) node[above] {$y$};
+  \draw[dashed,gray] (-2.2361,-6) -- (-2.2361,6);
+  \draw[dashed,gray] (2.2361,-6) -- (2.2361,6);
+  \begin{scope}
+    \clip (-3.9,-6) rectangle (3.9,6);
+    \draw[thick,blue!70!black] plot[domain=-3.9:-2.27,samples=70,variable=\t] ({\t},{(5-3*\t*\t)/(\t*\t*\t-5*\t)});
+    \draw[thick,blue!70!black] plot[domain=-2.2:-0.12,samples=90,variable=\t] ({\t},{(5-3*\t*\t)/(\t*\t*\t-5*\t)});
+    \draw[thick,blue!70!black] plot[domain=0.12:2.2,samples=90,variable=\t] ({\t},{(5-3*\t*\t)/(\t*\t*\t-5*\t)});
+    \draw[thick,blue!70!black] plot[domain=2.27:3.9,samples=70,variable=\t] ({\t},{(5-3*\t*\t)/(\t*\t*\t-5*\t)});
+  \end{scope}
+  \fill (1.291,0) circle (2pt);
+%@ f5-a | RND(sqrt(Q(5,3)),3) == Q(1291,1000) | \fill (1.291,0) circle (2pt);
+  \fill (-1.291,0) circle (2pt);
+%@ f5-b | RND(-sqrt(Q(5,3)),3) == -Q(1291,1000) | \fill (-1.291,0) circle (2pt);
+  \node[below,font=\small] at (-2.2361,-6) {$x=-\surd5$};
+  \node[below,font=\small] at (2.2361,-6) {$x=\surd5$};
+  \node[below right,font=\small] at (1.3,-0.2) {$\surd(5/3)$};
+\end{tikzpicture}\\*[4pt]
+\small The integrand of part (a). It is undefined at $-\surd5$, $0$ (the $y$-axis is an asymptote) and $\surd5$, so there are four separate intervals, and each may carry its own constant.
+\end{center}
 \end{exmp}
 
 \begin{kc}{Choose the first move}{kc1}
 Name the first technique you would try for each integral (do not evaluate): (a) $\displaystyle\int x^2e^{x^3}\,dx$; (b) $\displaystyle\int xe^{3x}\,dx$; (c) $\displaystyle\int\frac{x+1}{x^2+2x+5}\,dx$; (d) $\displaystyle\int\frac{dx}{x^2\sqrt{x^2+9}}$.
 \end{kc}
 
+The next example shows what to do when the method suggested by the pattern makes the integral worse.
+
 \begin{exmp}{A dead end, and a fresh start}{m4}
 Evaluate $\displaystyle\int x^5e^{x^3}\,dx$.
 
-\textbf{Solution.} \emph{First attempt: parts.} The integrand is a power of $x$ times an exponential, a pattern that usually calls for parts. We cannot integrate $e^{x^3}$, so take $u=e^{x^3}$ and $dv=x^5\,dx$: $du=3x^2e^{x^3}dx$, $v=\frac{x^6}6$. Then
-\[\int x^5e^{x^3}\,dx=\frac{x^6e^{x^3}}6-\frac12\int x^8e^{x^3}\,dx .\]
-%@ m4a | simplify(diff(x**6*exp(x**3)/6,x)-(x**5*exp(x**3)+x**8*exp(x**3)/2)) == 0 | =\frac{x^6e^{x^3}}6-\frac12\int x^8e^{x^3}\,dx .\]
-The new integral has the power $x^8$ in place of $x^5$: it is \emph{worse}, so we stop and return to the start.
+\textbf{Solution.} \emph{Why this method.} We see a power of $x$ times an exponential with a non-linear exponent. \emph{Question~1:} no formula. \emph{Question~4}, taken too early, suggests parts, so we try it and watch what happens.
 
-\emph{Second attempt: substitution.} The exponent $x^3$ has derivative $3x^2$, and $x^5=x^3\cdot x^2$. Let $u=x^3$, $du=3x^2\,dx$, so $x^2\,dx=\frac13\,du$:
-\[\int x^5e^{x^3}\,dx=\int x^3\,e^{x^3}\,x^2\,dx=\frac13\int u\,e^u\,du .\]
-Now parts is the right tool (Section~8.2): $u=u$, $dv=e^u\,du$ gives $\int ue^u\,du=ue^u-\int e^u\,du=(u-1)e^u$. Therefore
+\medskip\emph{First attempt: parts.} We cannot integrate $e^{x^3}$ by itself, so it must be $u$:
+\[u=e^{x^3},\quad dv=x^5\,dx,\qquad du=3x^2e^{x^3}\,dx,\quad v=\frac{x^6}6 .\]
+\[\int x^5e^{x^3}\,dx=\frac{x^6e^{x^3}}6-\frac12\int x^8e^{x^3}\,dx .\]
+%@ m4a | simplify(diff(x**6*exp(x**3)/6,x)-(x**5*exp(x**3)+x**8*exp(x**3)/2)) == 0 | \,dx=\frac{x^6e^{x^3}}6-\frac12\int x^8e^{x^3}\,dx .\]
+The new integral has the power $x^8$ in place of $x^5$: it is \emph{worse}, so we stop (question~5) and return to the start.
+
+\medskip\emph{Second attempt: substitution} (question~3). Since $x^5=x^3\cdot x^2$ and $x^2$ is the derivative of the exponent $x^3$ up to the factor $3$, let $u=x^3$. Then $du=3x^2\,dx$, so $x^2\,dx=\frac13\,du$. Here $u$ runs over all real numbers and the inverse is $x=\sqrt[3]u$.
+\begin{align*}
+\int x^5e^{x^3}\,dx&=\int x^3\,e^{x^3}\,x^2\,dx &&\text{(split $x^5=x^3x^2$)}\\
+&=\frac13\int u\,e^u\,du &&\text{($u=x^3$, $x^2\,dx=\frac13\,du$)}
+\end{align*}
+
+\medskip\emph{Step 3: the new integrand starts again at question~1} (question~6). A polynomial times $e^u$ is the pattern for parts (Section~8.2), and this time $u$ is already taken, so we write
+\[p=u,\quad dv=e^u\,du,\qquad dp=du,\quad v=e^u .\]
+\begin{align*}
+\int ue^u\,du&=ue^u-\int e^u\,du &&\text{(parts formula)}\\
+&=ue^u-e^u=(u-1)\,e^u &&\text{(integrate; factor)}
+\end{align*}
+\emph{Step 4: return to $x$.}
 \[\int x^5e^{x^3}\,dx=\frac13\left(x^3-1\right)e^{x^3}+C .\]
-%@ m4 | ANT((x**3-1)*exp(x**3)/3,x**5*exp(x**3),[Q(1,2),Q(1,1),-Q(3,2),Q(2,1)]) == 0 | =\frac13\left(x^3-1\right)e^{x^3}+C .\]
-\emph{Check.} $\frac d{dx}\left[\frac13(x^3-1)e^{x^3}\right]=\frac13\left[3x^2e^{x^3}+(x^3-1)\cdot3x^2e^{x^3}\right]=x^2e^{x^3}\left(1+x^3-1\right)=x^5e^{x^3}$.
+%@ m4 | ANT((x**3-1)*exp(x**3)/3,x**5*exp(x**3),[Q(1,2),Q(1,1),-Q(3,2),Q(7,5)]) == 0 | x^5e^{x^3}\,dx=\frac13\left(x^3-1\right)e^{x^3}+C .\]
+
+\medskip\emph{Conclusion.} The formula holds for all real $x$.
+
+\medskip\emph{Check.}
+\begin{align*}
+\frac d{dx}\left[\frac13(x^3-1)e^{x^3}\right]&=\frac13\left[3x^2e^{x^3}+(x^3-1)\cdot3x^2e^{x^3}\right] &&\text{(Product, Chain Rules)}\\
+&=x^2e^{x^3}\left(1+x^3-1\right) &&\text{(factor $3x^2e^{x^3}$)}\\
+&=x^5e^{x^3} &&\text{(simplify)}
+\end{align*}
+
+\medskip\emph{Parts can be rescued.} With a better split, $u=x^3$ and $dv=x^2e^{x^3}\,dx$ (so $du=3x^2\,dx$ and $v=\frac13e^{x^3}$), parts gives $\frac13x^3e^{x^3}-\int x^2e^{x^3}\,dx=\frac13x^3e^{x^3}-\frac13e^{x^3}$, the same answer. This $dv$ can be integrated only because it contains the derivative of the exponent, which is the observation of question~3.
+%@ m4b | ANT(x**3*exp(x**3)/3-exp(x**3)/3,x**5*exp(x**3),[Q(1,2),Q(1,1),-Q(3,2)]) == 0 | the exponent, which is the observation of question~3.
 \end{exmp}
 
 \begin{think}{Was the first attempt wrong?}{deadend}
 In Example~\ref{ex:m4} the first attempt (parts) was not an error: the integral $\int x^8e^{x^3}\,dx$ can also be done with $u=x^3$. Why was it still the wrong start, and what could you look at, \emph{before} integrating, to see this?
 \end{think}
 
+The next two examples need three methods in a row.
+
 \begin{exmp}{Three methods in a row}{m5}
 Find the area under $y=e^x\sqrt{4+e^{2x}}$ for $0\le x\le\ln3$, that is, evaluate $\displaystyle\int_0^{\ln3}e^x\sqrt{4+e^{2x}}\,dx$.
 
-\textbf{Solution.} \emph{Substitution.} The factor $e^x$ is the derivative of the inside function $e^x$, and $e^{2x}=(e^x)^2$. Let $u=e^x$, $du=e^x\,dx$. The limits change: $x=0$ gives $u=1$ and $x=\ln3$ gives $u=3$. So the integral is $\int_1^3\sqrt{4+u^2}\,du$ (the second picture of Figure~1).
+\textbf{Solution.} \emph{Why this method.} We see $e^x$ twice: as a factor and, squared, inside a root. \emph{Question~1:} no formula. \emph{Question~2:} write $e^{2x}=(e^x)^2$. \emph{Question~3:} the factor $e^x$ is the derivative of the inside function $e^x$. The other candidate, $w=4+e^{2x}$, has $dw=2e^{2x}\,dx$, so $e^x\,dx=\frac{dw}{2\sqrt{w-4}}$ and the integrand becomes $\frac{\sqrt w}{2\sqrt{w-4}}$, with two roots. So $u=e^x$.
 
-\emph{Trigonometric substitution} (Section~8.4). The root $\sqrt{4+u^2}$ has the form $\sqrt{a^2+u^2}$ with $a=2$. Let $u=2\tan\theta$, $-\frac\pi2<\theta<\frac\pi2$, so $du=2\sec^2\theta\,d\theta$ and $\sqrt{4+u^2}=\sqrt{4\sec^2\theta}=2\sec\theta$ (because $\sec\theta>0$ on this interval). Then
+\medskip\emph{Step 0: continuity.} The integrand is a product and composition of continuous functions, with $4+e^{2x}>0$, so it is continuous on $[0,\ln3]$ and the integral exists. It is positive, so the area is positive.
+
+\medskip\emph{Step 1: substitute.} Let $u=e^x$, $du=e^x\,dx$. The inverse is $x=\ln u$. The limits change: $x=0$ gives $u=1$, and $x=\ln3$ gives $u=3$; $u$ increases from $1$ to $3$. By Theorem~\ref{8.1-thm:subst}(2),
+\[\int_0^{\ln3}e^x\sqrt{4+e^{2x}}\,dx=\int_1^3\sqrt{4+u^2}\,du .\]
+Figure~1 shows both regions.
+
+\medskip\emph{Step 2: start again at question~1} for $\int\sqrt{4+u^2}\,du$. It is not in the table. Question~3 fails: $w=4+u^2$ needs a factor $u$ that is not there. \emph{Question~4:} the root has the form $\sqrt{a^2+u^2}$ with $a=2$, the pattern for a tangent substitution (Section~8.4).
+
+\medskip\emph{Step 3: trigonometric substitution.} Let $u=2\tan\theta$ with $-\frac\pi2<\theta<\frac\pi2$, so $\theta=\tan^{-1}\frac u2$ and $du=2\sec^2\theta\,d\theta$. For $1\le u\le3$ the angle runs from $\theta_1=\tan^{-1}\frac12\approx0.4636$ to $\theta_2=\tan^{-1}\frac32\approx0.9828$.
+%@ m5t | RND(atan(Q(1,2)),4) == Q(4636,10000) and RND(atan(Q(3,2)),4) == Q(9828,10000) | $ to $\theta_2=\tan^{-1}\frac32\approx0.9828$.
+The root simplifies:
+\begin{align*}
+\sqrt{4+u^2}&=\sqrt{4\left(1+\tan^2\theta\right)} &&\text{($u=2\tan\theta$)}\\
+&=\sqrt{4\sec^2\theta} &&\text{($1+\tan^2\theta=\sec^2\theta$)}\\
+&=2\lvert\sec\theta\rvert=2\sec\theta &&\text{($\sec\theta>0$ for $-\frac\pi2<\theta<\frac\pi2$)}
+\end{align*}
+Therefore
 \[\int\sqrt{4+u^2}\,du=\int2\sec\theta\cdot2\sec^2\theta\,d\theta=4\int\sec^3\theta\,d\theta .\]
 
-\emph{A reduction formula} (Section~8.3). The secant reduction formula with $n=3$ gives $\int\sec^3\theta\,d\theta=\frac12\sec\theta\tan\theta+\frac12\int\sec\theta\,d\theta$, and $\int\sec\theta\,d\theta=\ln\lvert\sec\theta+\tan\theta\rvert$ (Theorem~\ref{8.1-thm:trig4}). So
-\[4\int\sec^3\theta\,d\theta=2\sec\theta\tan\theta+2\ln\lvert\sec\theta+\tan\theta\rvert+C .\]
+\medskip\emph{Step 4: a reduction formula.} By the secant reduction formula (Theorem~\ref{8.3-thm:redtan}) with $n=3$,
+\[\int\sec^3\theta\,d\theta=\frac12\sec\theta\tan\theta+\frac12\int\sec\theta\,d\theta,\]
+and $\int\sec\theta\,d\theta=\ln\lvert\sec\theta+\tan\theta\rvert$ (Theorem~\ref{8.1-thm:trig4}). Here $\sec\theta+\tan\theta=\frac{1+\sin\theta}{\cos\theta}>0$ on $\left(-\frac\pi2,\frac\pi2\right)$, so the bars may be dropped:
+\[4\int\sec^3\theta\,d\theta=2\sec\theta\tan\theta+2\ln\left(\sec\theta+\tan\theta\right)+C .\]
+%@ m5r | ANT(2*sec(x)*tan(x)+2*log(sec(x)+tan(x)),4*sec(x)**3,[Q(1,2),Q(1,1),-Q(1,2)]) == 0 | \tan\theta+2\ln\left(\sec\theta+\tan\theta\right)+C .\]
 
-\emph{Back to $u$} (Theorem~\ref{8.4-thm:back}): $\tan\theta=\frac u2$ and $\sec\theta=\frac{\sqrt{4+u^2}}2>0$. Then $2\sec\theta\tan\theta=\frac{u\sqrt{4+u^2}}2$ and $2\ln(\sec\theta+\tan\theta)=2\ln\frac{u+\sqrt{4+u^2}}2=2\ln\left(u+\sqrt{4+u^2}\right)-2\ln2$; the constant $-2\ln2$ is absorbed into $C$. So an antiderivative is
+\medskip\emph{Step 5: back to $u$} (Theorem~\ref{8.4-thm:back}): $\tan\theta=\frac u2$ and $\sec\theta=\frac{\sqrt{4+u^2}}2$. The reference triangle below shows these two ratios.
+\begin{align*}
+2\sec\theta\tan\theta&=2\cdot\frac{\sqrt{4+u^2}}2\cdot\frac u2=\frac{u\sqrt{4+u^2}}2 &&\text{(insert the ratios)}\\
+2\ln(\sec\theta+\tan\theta)&=2\ln\frac{u+\sqrt{4+u^2}}2 &&\text{(common denominator)}\\
+&=2\ln\left(u+\sqrt{4+u^2}\right)-2\ln2 &&\text{(logarithm of a quotient)}
+\end{align*}
+The constant $-2\ln2$ is absorbed into $C$. The argument is positive because $\sqrt{4+u^2}>\lvert u\rvert$. So an antiderivative of $\sqrt{4+u^2}$ is
 \[F(u)=\frac12\,u\sqrt{4+u^2}+2\ln\left(u+\sqrt{4+u^2}\right).\]
-%@ m5a | ANT(x*sqrt(4+x**2)/2+2*log(x+sqrt(4+x**2)),sqrt(4+x**2),[Q(0,1),Q(1,1),Q(3,1),Q(5,2)]) == 0 | F(u)=\frac12\,u\sqrt{4+u^2}+2\ln\left(u+\sqrt{4+u^2}\right).\]
-\emph{Check.} $\frac{d}{du}\ln\left(u+\sqrt{4+u^2}\right)=\frac{1+u/\sqrt{4+u^2}}{u+\sqrt{4+u^2}}=\frac{1}{\sqrt{4+u^2}}$, so $F'(u)=\frac12\sqrt{4+u^2}+\frac{u^2}{2\sqrt{4+u^2}}+\frac2{\sqrt{4+u^2}}=\frac{(4+u^2)+u^2+4}{2\sqrt{4+u^2}}=\frac{4+u^2}{\sqrt{4+u^2}}=\sqrt{4+u^2}$.
-
-\emph{Evaluate.} $F(3)=\frac{3\sqrt{13}}2+2\ln\left(3+\sqrt{13}\right)$ and $F(1)=\frac{\sqrt5}2+2\ln\left(1+\sqrt5\right)$, so
-\[\text{Area}=F(3)-F(1)=\frac{3\sqrt{13}-\sqrt5}2+2\ln\frac{3+\sqrt{13}}{1+\sqrt5}\approx5.7174 .\]
-%@ m5b | abs(((3*sqrt(13)-sqrt(5))/2+2*log((3+sqrt(13))/(1+sqrt(5)))).evalf()-5.7174) < 1e-4 and (lambda F: NUM(F(3)-F(1),(3*sqrt(13)-sqrt(5))/2+2*log((3+sqrt(13))/(1+sqrt(5)))))(lambda u: u*sqrt(4+u**2)/2+2*log(u+sqrt(4+u**2))) == 0 | \text{Area}=F(3)-F(1)=\frac{3\sqrt{13}-\sqrt5}2+2\ln\frac{3+\sqrt{13}}{1+\sqrt5}\approx5.7174 .\]
-\emph{Check by a numerical value.} A numerical evaluation of the original integral gives $5.71740$, in agreement. The picture shows why the answer is believable: the region has height from $\sqrt5\approx2.24$ to $3\sqrt{13}\approx10.8$ over a base of length $\ln3\approx1.10$, so the area lies between $2.24\cdot1.10\approx2.5$ and $10.8\cdot1.10\approx11.9$.
-%@ m5c | NUM(Integral(exp(x)*sqrt(4+exp(2*x)),(x,0,log(3))),(3*sqrt(13)-sqrt(5))/2+2*log((3+sqrt(13))/(1+sqrt(5)))) == 0 | so the area lies between $2.24\cdot1.10\approx2.5$ and $10.8\cdot1.10\approx11.9$.
+%@ m5a | ANT(x*sqrt(4+x**2)/2+2*log(x+sqrt(4+x**2)),sqrt(4+x**2),[Q(0,1),Q(1,1),Q(3,1),-Q(5,2)]) == 0 | \,u\sqrt{4+u^2}+2\ln\left(u+\sqrt{4+u^2}\right).\]
 
 \begin{center}
 \begin{tikzpicture}
-  \begin{scope}[x=2.4cm,y=0.3cm]
+  \begin{scope}[x=1.5cm,y=1.5cm]
+    \draw[thick] (0,0) -- (2,0) -- (2,1.5) -- cycle;
+    \draw (1.82,0) -- (1.82,0.18) -- (2,0.18);
+    \draw (0.5,0) arc (0:36.87:0.5);
+    \node[font=\small] at (0.72,0.2) {$\theta$};
+    \node[below,font=\small] at (1,0) {$2$};
+    \node[right,font=\small] at (2,0.75) {$u$};
+    \node[font=\small] at (0.65,1.05) {$\surd(4+u^2)$};
+    \node[font=\small\bfseries] at (1.1,-0.75) {reference triangle};
+  \end{scope}
+  \begin{scope}[xshift=7cm,yshift=-0.5cm,x=3.6cm,y=0.13cm]
+    \draw[->] (-0.05,0) -- (1.2,0) node[right] {$\theta$};
+    \draw[->] (0,-0.8) -- (0,27) node[above] {$y$};
+    \fill[blue!15] (0.4636,0) -- plot[domain=0.4636:0.9828,samples=40,variable=\t] ({\t},{4/(cos(\t r)*cos(\t r)*cos(\t r))}) -- (0.9828,0) -- cycle;
+    \draw[very thick,blue!70!black] plot[domain=0:1.02,samples=60,variable=\t] ({\t},{4/(cos(\t r)*cos(\t r)*cos(\t r))});
+    \fill (0.4636,5.59) circle (1.7pt);
+%@ f6-a | RND(4/cos(atan(Q(1,2)))**3,2) == Q(559,100) | \fill (0.4636,5.59) circle (1.7pt);
+    \fill (0.9828,23.436) circle (1.7pt);
+%@ f6-b | RND(4/cos(atan(Q(3,2)))**3,3) == Q(23436,1000) | \fill (0.9828,23.436) circle (1.7pt);
+    \node[below,font=\small] at (0.4636,0) {$\theta_1$};
+    \node[below,font=\small] at (0.9828,0) {$\theta_2$};
+    \node[above left,font=\small] at (0.4636,6.5) {$5.59$};
+    \node[left,font=\small] at (0.95,23.4) {$23.44$};
+    \node[font=\small\bfseries] at (0.6,-7.5) {the region in $\theta$};
+  \end{scope}
+\end{tikzpicture}\\*[4pt]
+\small Left: for $u>0$, $\tan\theta=u/2$ and $\sec\theta=\surd(4+u^2)/2$. Right: after the second substitution the same area is the area under $y=4\sec^3\theta$ for $\theta_1\le\theta\le\theta_2$.
+\end{center}
+
+\medskip\emph{Step 6: check $F$ by differentiation.} First,
+\[\frac{d}{du}\ln\left(u+\sqrt{4+u^2}\right)=\frac{1+u/\sqrt{4+u^2}}{u+\sqrt{4+u^2}}=\frac{1}{\sqrt{4+u^2}},\]
+because the numerator equals $\frac{\sqrt{4+u^2}+u}{\sqrt{4+u^2}}$. Then
+\begin{align*}
+F'(u)&=\frac12\sqrt{4+u^2}+\frac{u^2}{2\sqrt{4+u^2}}+\frac2{\sqrt{4+u^2}} &&\text{(Product and Chain Rules)}\\
+&=\frac{(4+u^2)+u^2+4}{2\sqrt{4+u^2}} &&\text{(common denominator)}\\
+&=\frac{4+u^2}{\sqrt{4+u^2}}=\sqrt{4+u^2} &&\text{(simplify)}
+\end{align*}
+%@ m5d | sum(NUM(sqrt(4+v**2)/2+v**2/(2*sqrt(4+v**2))+2/sqrt(4+v**2),sqrt(4+v**2)) for v in (Q(1,1),Q(3,1),Q(5,2))) == 0 | +u^2}{\sqrt{4+u^2}}=\sqrt{4+u^2} &&\text{(simplify)}
+
+\medskip\emph{Step 7: evaluate.}
+\[F(3)=\frac{3\sqrt{13}}2+2\ln\left(3+\sqrt{13}\right)\approx9.1841,\]
+\[F(1)=\frac{\sqrt5}2+2\ln\left(1+\sqrt5\right)\approx3.4668,\]
+%@ m5v | (lambda F: RND(F(3),4))(lambda u: u*sqrt(4+u**2)/2+2*log(u+sqrt(4+u**2))) == Q(91841,10000) and RND(sqrt(5)/2+2*log(1+sqrt(5)),4) == Q(34668,10000) | \sqrt5}2+2\ln\left(1+\sqrt5\right)\approx3.4668,\]
+\[\text{Area}=F(3)-F(1)=\frac{3\sqrt{13}-\sqrt5}2+2\ln\frac{3+\sqrt{13}}{1+\sqrt5}\approx5.7174 .\]
+%@ m5b | RND((3*sqrt(13)-sqrt(5))/2+2*log((3+sqrt(13))/(1+sqrt(5))),4) == Q(57174,10000) | +2\ln\frac{3+\sqrt{13}}{1+\sqrt5}\approx5.7174 .\]
+
+\medskip\emph{Conclusion.} The area is $\frac{3\sqrt{13}-\sqrt5}2+2\ln\frac{3+\sqrt{13}}{1+\sqrt5}\approx5.7174$ square units.
+
+\medskip\emph{Check by proved bounds.} Let $g(u)=\sqrt{4+u^2}$ on $[1,3]$. Since $g''(u)=\frac4{(4+u^2)^{3/2}}>0$, the graph of $g$ is convex: it lies above its tangent line at $u=2$ and below the chord from $u=1$ to $u=3$. The area under that tangent line is $2\,g(2)$ and the area under the chord is $g(1)+g(3)$. Hence
+\[4\sqrt2=2\sqrt8\le\text{Area}\le\sqrt5+\sqrt{13},\qquad\text{that is,}\qquad5.6569\le\text{Area}\le5.8416 .\]
+%@ m5c | simplify(diff(sqrt(4+x**2),x,2)-4/(4+x**2)**Q(3,2)) == 0 and RND(2*sqrt(8),4) == Q(56569,10000) and RND(sqrt(5)+sqrt(13),4) == Q(58416,10000) and NUM(Integral(exp(x)*sqrt(4+exp(2*x)),(x,0,log(3))),(3*sqrt(13)-sqrt(5))/2+2*log((3+sqrt(13))/(1+sqrt(5)))) == 0 | \text{that is,}\qquad5.6569\le\text{Area}\le5.8416 .\]
+The value $5.7174$ lies in this bracket. In the variable $x$ the integrand increases from $\sqrt5$ to $3\sqrt{13}$ over a base of length $\ln3$, which gives only the rough bracket $\sqrt5\ln3\approx2.46$ to $3\sqrt{13}\ln3\approx11.88$.
+%@ m5e | RND(sqrt(5)*log(3),2) == Q(246,100) and RND(3*sqrt(13)*log(3),2) == Q(1188,100) | \sqrt5\ln3\approx2.46$ to $3\sqrt{13}\ln3\approx11.88$.
+
+\begin{center}
+\begin{tikzpicture}
+  \begin{scope}[x=2.4cm,y=0.33cm]
     \draw[->] (-0.1,0) -- (1.35,0) node[right] {$x$};
     \draw[->] (0,-0.4) -- (0,12.5) node[above] {$y$};
     \fill[blue!15] (0,0) -- plot[domain=0:1.0986,samples=50,variable=\t] ({\t},{exp(\t)*sqrt(4+exp(2*\t))}) -- (1.0986,0) -- cycle;
     \draw[very thick,blue!70!black,domain=0:1.0986,samples=60,variable=\t] plot ({\t},{exp(\t)*sqrt(4+exp(2*\t))});
-    \fill (0,2.236) circle (1.5pt) node[left,font=\small] {$(0,\sqrt5)$};
-%@ f1-a | NUM(exp(0)*sqrt(4+exp(0)),sqrt(5)) == 0 | \fill (0,2.236) circle (1.5pt) node[left,font=\small] {$(0,\sqrt5)$};
-    \fill (1.0986,10.8167) circle (1.5pt) node[above left,font=\small] {$(\ln3,\,3\sqrt{13})$};
-%@ f1-b | NUM(exp(log(3))*sqrt(4+exp(2*log(3))),3*sqrt(13)) == 0 and abs(float(3*sqrt(13))-10.8167) < 1e-4 | \fill (1.0986,10.8167) circle (1.5pt) node[above left,font=\small] {$(\ln3,\,3\sqrt{13})$};
+    \draw[dashed,gray] (1.0986,0) -- (1.0986,10.8167);
+    \fill (0,2.236) circle (1.5pt) node[left,font=\small] {$(0,\surd5)$};
+%@ f1-a | NUM(exp(0)*sqrt(4+exp(0)),sqrt(5)) == 0 and RND(sqrt(5),3) == Q(2236,1000) | \fill (0,2.236) circle (1.5pt) node[left,font=\small] {$(0,\surd5)$};
+    \fill (1.0986,10.8167) circle (1.5pt);
+    \node[left,font=\small] at (1.05,11.2) {$(\ln3,\,3\surd13)$};
+%@ f1-b | NUM(exp(log(3))*sqrt(4+exp(2*log(3))),3*sqrt(13)) == 0 and RND(3*sqrt(13),4) == Q(108167,10000) | \node[left,font=\small] at (1.05,11.2) {$(\ln3,\,3\surd13)$};
     \node[below,font=\small] at (1.0986,0) {$\ln3$};
-    \node[font=\small] at (0.55,4) {area $\approx5.717$};
-    \node[font=\small\bfseries] at (0.6,-4.2) {(a) in $x$};
+    \node[font=\small] at (0.6,1.2) {area $5.717$};
+    \node[font=\small\bfseries] at (0.6,-4) {(a) in $x$};
   \end{scope}
-  \begin{scope}[xshift=6.3cm,x=1.0cm,y=0.9cm]
-    \draw[->] (-0.1,0) -- (3.6,0) node[right] {$u$};
-    \draw[->] (0,-0.1) -- (0,4.2) node[above] {$y$};
+  \begin{scope}[xshift=6.6cm,x=1.35cm,y=1.0cm]
+    \draw[->] (-0.1,0) -- (3.7,0) node[right] {$u$};
+    \draw[->] (0,-0.1) -- (0,4.4) node[above] {$y$};
     \fill[blue!15] (1,0) -- plot[domain=1:3,samples=50,variable=\t] ({\t},{sqrt(4+\t*\t)}) -- (3,0) -- cycle;
     \draw[very thick,blue!70!black,domain=0:3.4,samples=60,variable=\t] plot ({\t},{sqrt(4+\t*\t)});
-    \fill (1,2.236) circle (1.5pt) node[above left,font=\small] {$(1,\sqrt5)$};
-%@ f1-c | NUM(sqrt(4+1**2),sqrt(5)) == 0 and exp(0) == 1 | \fill (1,2.236) circle (1.5pt) node[above left,font=\small] {$(1,\sqrt5)$};
-    \fill (3,3.606) circle (1.5pt) node[above left,font=\small] {$(3,\sqrt{13})$};
-%@ f1-d | NUM(sqrt(4+3**2),sqrt(13)) == 0 and exp(log(3)) == 3 | \fill (3,3.606) circle (1.5pt) node[above left,font=\small] {$(3,\sqrt{13})$};
+    \draw[dashed,red!70!black] (1,2.236) -- (3,3.606);
+    \draw[dotted,thick] (1,2.121) -- (3,3.536);
+    \draw[gray] (1,0) -- (1,2.236);
+    \draw[gray] (3,0) -- (3,3.606);
+    \fill (1,2.236) circle (1.5pt);
+%@ f1-c | NUM(sqrt(4+Integer(1)**2),sqrt(5)) == 0 and RND(sqrt(5),3) == Q(2236,1000) | \fill (1,2.236) circle (1.5pt);
+    \fill (3,3.606) circle (1.5pt);
+%@ f1-d | RND(sqrt(4+Integer(3)**2),3) == Q(3606,1000) | \fill (3,3.606) circle (1.5pt);
+    \fill (2,2.828) circle (1.5pt);
+%@ f1-e | RND(sqrt(8),3) == Q(2828,1000) and RND(sqrt(8)-1/sqrt(2),3) == Q(2121,1000) and RND(sqrt(8)+1/sqrt(2),3) == Q(3536,1000) | \fill (2,2.828) circle (1.5pt);
+    \node[above left,font=\small] at (1,2.45) {$(1,\surd5)$};
+    \node[above left,font=\small] at (3,3.75) {$(3,\surd13)$};
     \node[below,font=\small] at (1,0) {$u=1$};
     \node[below,font=\small] at (3,0) {$u=3$};
-    \node[font=\small] at (2,1.2) {area $\approx5.717$};
-    \node[font=\small\bfseries] at (1.8,-1.3) {(b) in $u=e^x$};
+    \node[font=\small] at (2,1.1) {area $5.717$};
+    \node[font=\small\bfseries] at (1.8,-1.2) {(b) in $u=e^x$};
   \end{scope}
-\end{tikzpicture}
+\end{tikzpicture}\\*[4pt]
+\small Figure 1. (a) The region under $y=e^x\surd(4+e^{2x})$ for $0\le x\le\ln3$. (b) After the substitution $u=e^x$ the same area is the area under $y=\surd(4+u^2)$ for $1\le u\le3$; the dashed chord and the dotted tangent line at $u=2$ give the bounds of the check. The shapes and the scales differ, but both regions have area $\frac12(3\surd13-\surd5)+2\ln\frac{3+\surd13}{1+\surd5}\approx5.717$.
 \end{center}
-\begin{center}\small Figure 1. (a) The region under $y=e^x\sqrt{4+e^{2x}}$ for $0\le x\le\ln3$. (b) After the substitution $u=e^x$ the same area is the area under $y=\sqrt{4+u^2}$ for $1\le u\le3$. The shapes differ (note the different vertical scales: $0.3$ cm per unit in (a), $0.9$ cm per unit in (b)), but both regions have area $\frac{3\sqrt{13}-\sqrt5}2+2\ln\frac{3+\sqrt{13}}{1+\sqrt5}\approx5.717$.\end{center}
 \end{exmp}
 
 \begin{exmp}{Parts, then division, then partial fractions}{m6}
 Evaluate $\displaystyle\int\ln\left(x^2+x-6\right)dx$ on $x>2$ (the integrand is defined where $x^2+x-6=(x-2)(x+3)>0$, that is, for $x>2$ and for $x<-3$).
 
-\textbf{Solution.} \emph{Parts} (as for $\ln x$): $u=\ln(x^2+x-6)$, $dv=dx$, so $du=\frac{2x+1}{x^2+x-6}\,dx$ and $v=x$:
-\[\int\ln\left(x^2+x-6\right)dx=x\ln\left(x^2+x-6\right)-\int\frac{x(2x+1)}{x^2+x-6}\,dx .\]
-\emph{Division} (the numerator $2x^2+x$ has the same degree as the denominator): $2x^2+x=2(x^2+x-6)+(12-x)$, so $\frac{2x^2+x}{x^2+x-6}=2+\frac{12-x}{(x-2)(x+3)}$.
+\textbf{Solution.} \emph{Why this method.} We see a logarithm of a quadratic with no other factor. \emph{Question~1:} no formula. \emph{Question~3:} $w=x^2+x-6$ has $dw=(2x+1)\,dx$, and no factor $2x+1$ is present; solving for $x$ gives $dx=\frac{dw}{\sqrt{4w+25}}$ on $x>2$, a new root. \emph{Question~4:} a logarithm alone calls for parts with $dv=dx$. (Question~2 offers a shortcut, $\ln(x-2)+\ln(x+3)$, which we use as the check. We carry out parts first because it works for any quadratic, factorable or not, and shows three methods in a chain.)
 
-\emph{Partial fractions} (Section~8.5): $\frac{12-x}{(x-2)(x+3)}=\frac A{x-2}+\frac B{x+3}$ with $A=\frac{12-2}{2+3}=2$ (cover up $x-2$ at $x=2$) and $B=\frac{12+3}{-3-2}=-3$ (at $x=-3$). Check at $x=0$: $\frac{12}{-6}=-2$ and $\frac2{-2}+\frac{-3}3=-1-1=-2$. So
-\[\int\frac{x(2x+1)}{x^2+x-6}\,dx=\int\left(2+\frac2{x-2}-\frac3{x+3}\right)dx=2x+2\ln\lvert x-2\rvert-3\ln\lvert x+3\rvert,\]
-and therefore
+\medskip\emph{Step 1: parts.}
+\[u=\ln(x^2+x-6),\quad dv=dx,\qquad du=\frac{2x+1}{x^2+x-6}\,dx,\quad v=x .\]
+\[\int\ln\left(x^2+x-6\right)dx=x\ln\left(x^2+x-6\right)-\int\frac{x(2x+1)}{x^2+x-6}\,dx .\]
+
+\medskip\emph{Step 2: division.} The numerator $2x^2+x$ has the same degree as the denominator:
+\begin{align*}
+2x^2+x&=2\left(x^2+x-6\right)-x+12 &&\text{(quotient $2$; subtract)}\\
+\frac{2x^2+x}{x^2+x-6}&=2+\frac{12-x}{(x-2)(x+3)} &&\text{(divide by the denominator)}
+\end{align*}
+%@ m6d | simplify((2*x**2+x)/(x**2+x-6)-2-(12-x)/((x-2)*(x+3))) == 0 | -x}{(x-2)(x+3)} &&\text{(divide by the denominator)}
+
+\medskip\emph{Step 3: partial fractions} (Section~8.5). Two distinct linear factors:
+\[\frac{12-x}{(x-2)(x+3)}=\frac A{x-2}+\frac B{x+3},\qquad12-x=A(x+3)+B(x-2).\]
+\begin{align*}
+x=2:&& 10&=5A, & A&=2;\\
+x=-3:&& 15&=-5B, & B&=-3.
+\end{align*}
+Check at $x=0$: the right side is $3A-2B=6+6=12$.
+%@ m6p | 12-2 == 5*2 and 12-(-3) == -5*(-3) and 3*2-2*(-3) == 12 | Check at $x=0$: the right side is $3A-2B=6+6=12$.
+
+\medskip\emph{Step 4: integrate.}
+\[\int\left(2+\frac2{x-2}-\frac3{x+3}\right)dx=2x+2\ln\lvert x-2\rvert-3\ln\lvert x+3\rvert .\]
+On $x>2$ both $x-2$ and $x+3$ are positive, so the bars may be dropped.
+
+\medskip\emph{Step 5: assemble.} Subtracting from $x\ln(x^2+x-6)$,
 \[\int\ln\left(x^2+x-6\right)dx=x\ln\left(x^2+x-6\right)-2x-2\ln(x-2)+3\ln(x+3)+C\qquad(x>2).\]
-%@ m6 | ANT(x*log(x**2+x-6)-2*x-2*log(sqrt((x-2)**2))+3*log(sqrt((x+3)**2)),log(x**2+x-6),[Q(3,1),Q(5,2),Q(7,1),-Q(4,1),-Q(5,1)]) == 0 | -2x-2\ln(x-2)+3\ln(x+3)+C\qquad(x>2).\]
-\emph{Check.} The derivative is $\ln(x^2+x-6)+\frac{x(2x+1)}{x^2+x-6}-2-\frac2{x-2}+\frac3{x+3}$, and $\frac{x(2x+1)}{x^2+x-6}-2=\frac{12-x}{(x-2)(x+3)}=\frac2{x-2}-\frac3{x+3}$ cancels the last two terms. (For $x<-3$ the same formula holds with $\ln\lvert x-2\rvert$ and $\ln\lvert x+3\rvert$.)
+%@ m6 | ANT(x*log(x**2+x-6)-2*x-2*log(x-2)+3*log(x+3),log(x**2+x-6),[Q(3,1),Q(5,2),Q(7,1),Q(10,1)]) == 0 | (x^2+x-6\right)-2x-2\ln(x-2)+3\ln(x+3)+C\qquad(x>2).\]
+
+\medskip\emph{Conclusion.} The formula holds on $(2,\infty)$. On the other interval $(-\infty,-3)$ the same steps give $x\ln(x^2+x-6)-2x-2\ln\lvert x-2\rvert+3\ln\lvert x+3\rvert+C$, and there $\lvert x-2\rvert=2-x$ and $\lvert x+3\rvert=-x-3$.
+%@ m6n | ANT(x*log(x**2+x-6)-2*x-2*log(2-x)+3*log(-x-3),log(x**2+x-6),[-Q(4,1),-Q(5,1),-Q(7,2)]) == 0 | $\lvert x-2\rvert=2-x$ and $\lvert x+3\rvert=-x-3$.
+
+\medskip\emph{Check by differentiation.} The derivative is
+\[\ln(x^2+x-6)+\frac{x(2x+1)}{x^2+x-6}-2-\frac2{x-2}+\frac3{x+3}.\]
+By Steps~2 and~3, $\frac{x(2x+1)}{x^2+x-6}-2=\frac2{x-2}-\frac3{x+3}$, which cancels the last two terms and leaves $\ln(x^2+x-6)$.
+%@ m6k | simplify(x*(2*x+1)/(x**2+x-6)-2-(2/(x-2)-3/(x+3))) == 0 | cancels the last two terms and leaves $\ln(x^2+x-6)$.
+
+\medskip\emph{A second method, and the constant between the answers.} On $x>2$ rewrite $\ln(x^2+x-6)=\ln(x-2)+\ln(x+3)$ and use $\int\ln w\,dw=w\ln w-w$ with $w=x-2$ and with $w=x+3$:
+\[G(x)=(x-2)\ln(x-2)-(x-2)+(x+3)\ln(x+3)-(x+3).\]
+Expanding, $G(x)=x\ln\left(x^2+x-6\right)-2\ln(x-2)+3\ln(x+3)-2x-1$. So $G$ is our first antiderivative minus $1$: the two answers differ by the constant $-1$ on $(2,\infty)$, as Theorem~\ref{thm:check}(2) predicts.
+%@ m6g | sum(NUM((v-2)*log(v-2)-(v-2)+(v+3)*log(v+3)-(v+3)-(v*log(v**2+v-6)-2*v-2*log(v-2)+3*log(v+3)),-1) for v in (Q(3,1),Q(5,1),Q(10,1))) == 0 | $(2,\infty)$, as Theorem~\ref{thm:check}(2) predicts.
+
+\begin{center}
+\begin{tikzpicture}[x=0.9cm,y=0.5cm]
+  \fill[gray!15] (-3,-4.4) rectangle (2,4.4);
+  \draw[->] (-6.4,0) -- (5.6,0) node[right] {$x$};
+  \draw[->] (0,-4.6) -- (0,5) node[above] {$y$};
+  \draw[dashed,gray] (-3,-4.4) -- (-3,4.4);
+  \draw[dashed,gray] (2,-4.4) -- (2,4.4);
+  \begin{scope}
+    \clip (-6.2,-4.4) rectangle (5.3,4.4);
+    \draw[thick,blue!70!black] plot[domain=-6.2:-3.002,samples=200,variable=\t] ({\t},{ln(\t*\t+\t-6)});
+    \draw[thick,blue!70!black] plot[domain=2.002:5.3,samples=200,variable=\t] ({\t},{ln(\t*\t+\t-6)});
+  \end{scope}
+  \fill (2.193,0) circle (1.7pt);
+%@ f7-a | RND((-1+sqrt(29))/2,3) == Q(2193,1000) | \fill (2.193,0) circle (1.7pt);
+  \fill (-3.193,0) circle (1.7pt);
+%@ f7-b | RND((-1-sqrt(29))/2,3) == -Q(3193,1000) | \fill (-3.193,0) circle (1.7pt);
+  \node[below,font=\small] at (-3,-4.5) {$x=-3$};
+  \node[below,font=\small] at (2,-4.5) {$x=2$};
+  \node[font=\small] at (-1.5,2.5) {gap};
+  \node[below left,font=\small] at (-3.25,-0.15) {$-3.19$};
+  \node[below right,font=\small] at (2.3,-0.15) {$2.19$};
+\end{tikzpicture}\\*[4pt]
+\small The integrand $\ln(x^2+x-6)$ lives on two separate intervals; between $-3$ and $2$ (shaded) it is not defined. Its zeros are $(-1\pm\surd29)/2$.
+\end{center}
 \end{exmp}
 
 % ---------------------------------------------------------------------
 \subsection*{Making an integrand rational}
 
-A substitution that is not suggested by an inside function can still be the right idea when it removes a root or an exponential. After the substitution the integrand is a rational function, and Section~8.5 finishes the job.
+A substitution that is not suggested by an inside function with its derivative can still be the right idea when it removes a root or an exponential. After the substitution the integrand is a rational function, and Section~8.5 finishes the job.
 
 \begin{thm}{Rationalizing substitutions}{rational}
 Let $R(p,q)$ be a rational function of two variables.
@@ -239,28 +675,104 @@ Let $R(p,q)$ be a rational function of two variables.
   \item Let $n\ge2$ be an integer, $a\ne0$, and let $I$ be an open interval on which $ax+b>0$ (and on which the integrand is continuous). With $u=(ax+b)^{1/n}$,
   \[\int R\left(x,(ax+b)^{1/n}\right)dx=\left[\int R\left(\frac{u^n-b}a,\,u\right)\frac na\,u^{n-1}\,du\right]_{u=(ax+b)^{1/n}},\]
   and the integrand on the right is a rational function of $u$.
-  \item With $u=e^x$, $\displaystyle\int R(e^x)\,dx=\left[\int\frac{R(u)}u\,du\right]_{u=e^x}$, and the integrand on the right is a rational function of $u$.
+  \item Let $R(p)$ be a rational function of one variable and $I$ an open interval on which $R(e^x)$ is defined. With $u=e^x$, $\displaystyle\int R(e^x)\,dx=\left[\int\frac{R(u)}u\,du\right]_{u=e^x}$, and the integrand on the right is a rational function of $u$.
 \end{enumerate}
 \end{thm}
 \begin{proof}
-We use Theorem~\ref{8.4-thm:indef}: if $g$ is a differentiable one-to-one function from an open interval $J$ onto an open interval $I$ with $g'\ne0$, and $f$ is continuous on $I$, then $\int f(x)\,dx=\left[\int f(g(\theta))g'(\theta)\,d\theta\right]_{\theta=g^{-1}(x)}$.
 
-(1) Put $g(u)=\frac{u^n-b}a$ on $(0,\infty)$. Then $g'(u)=\frac na\,u^{n-1}\ne0$ for $u>0$, so $g$ is strictly monotone (hence one-to-one) and continuous; its image is the open interval $\{x:ax+b>0\}$, and $g^{-1}(x)=(ax+b)^{1/n}$, because $u^n=ax+b$ and $u>0$. Take $J=g^{-1}(I)$. For $f(x)=R\left(x,(ax+b)^{1/n}\right)$ we get $f(g(u))=R\left(g(u),(u^n)^{1/n}\right)=R\left(\frac{u^n-b}a,u\right)$ since $u>0$. The theorem gives the formula; the integrand $R\left(\frac{u^n-b}a,u\right)\frac na u^{n-1}$ is a rational function of $u$ because $R$ is rational and the other factors are polynomials.
+\medskip\emph{The tool.} We use Theorem~\ref{8.4-thm:indef}: let $g$ be a differentiable one-to-one function from an open interval $J$ onto an open interval $I$ with $g'\ne0$ on $J$, and let $f$ be continuous on $I$. Then
+\[\int f(x)\,dx=\left[\int f(g(u))\,g'(u)\,du\right]_{u=g^{-1}(x)} .\]
 
-(2) Put $g(u)=\ln u$ on $(0,\infty)$: it is differentiable, one-to-one, onto $(-\infty,\infty)$, with $g'(u)=\frac1u\ne0$ and $g^{-1}(x)=e^x$. Here $f(x)=R(e^x)$, so $f(g(u))=R(e^{\ln u})=R(u)$, and the theorem gives $\int R(e^x)\,dx=\left[\int R(u)\frac1u\,du\right]_{u=e^x}$.
+\medskip\emph{Part (1), Step 1: the function to be inverted.} Solving $u^n=ax+b$ for $x$ gives $g(u)=\frac{u^n-b}a$ for $u>0$. Then $g'(u)=\frac na\,u^{n-1}$, which is never $0$ for $u>0$: it is positive if $a>0$ and negative if $a<0$. So $g$ is strictly monotone, hence one-to-one.
+
+\medskip\emph{Part (1), Step 2: the image and the inverse.} If $u>0$, then $a\,g(u)+b=u^n>0$. Conversely, if $ax+b>0$, then $u=(ax+b)^{1/n}$ is positive and $g(u)=x$. So $g$ maps $(0,\infty)$ onto $\{x:ax+b>0\}$, and $g^{-1}(x)=(ax+b)^{1/n}$.
+
+\medskip\emph{Part (1), Step 3: the interval $J$.} Put $J=g^{-1}(I)$. The function $g^{-1}$ is continuous and strictly monotone on $I$, so it maps the open interval $I$ onto an open interval. Hence $g$ maps $J$ one-to-one onto $I$.
+
+\medskip\emph{Part (1), Step 4: the integrand.} Let $f(x)=R\left(x,(ax+b)^{1/n}\right)$, continuous on $I$ by hypothesis. For $u\in J$ we have $\left(a\,g(u)+b\right)^{1/n}=(u^n)^{1/n}=u$ because $u>0$. Hence
+\[f(g(u))\,g'(u)=R\left(\frac{u^n-b}a,\,u\right)\frac na\,u^{n-1}.\]
+The tool now gives the formula.
+
+\medskip\emph{Part (1), Step 5: rationality.} Write $R=\frac AB$ with polynomials $A,B$ in two variables. Since $g$ is a polynomial in $u$, both $A(g(u),u)$ and $B(g(u),u)$ are polynomials in $u$, and $B(g(u),u)$ is not zero on $J$ because $f$ is defined on $I$. The factor $\frac na u^{n-1}$ is a polynomial. So the new integrand is a rational function of $u$.
+
+\medskip\emph{Part (2), Step 1: the substitution.} Let $J=\{e^x:x\in I\}$, an open interval of positive numbers, and let $g(u)=\ln u$ on $J$. Then $g$ is differentiable and one-to-one from $J$ onto $I$, with $g'(u)=\frac1u\ne0$ and $g^{-1}(x)=e^x$.
+
+\medskip\emph{Part (2), Step 2: the integrand.} Let $f(x)=R(e^x)$. It is defined on $I$ by hypothesis, hence continuous there (a rational function of a continuous function, with nonzero denominator). Then $f(g(u))\,g'(u)=R(e^{\ln u})\cdot\frac1u=\frac{R(u)}u$, and the tool gives the formula.
+
+\medskip\emph{Part (2), Step 3: rationality.} If $R=\frac AB$ with polynomials $A,B$, then $\frac{R(u)}u=\frac{A(u)}{u\,B(u)}$, a quotient of polynomials.
 \end{proof}
+
+For $u=\sqrt{x+1}$, used in the next example, the picture of Steps~1 and~2 of the proof is the following.
+
+\begin{center}
+\begin{tikzpicture}
+  \begin{scope}[x=1.3cm,y=0.5cm]
+    \draw[->] (-0.2,0) -- (2.9,0) node[right] {$u$};
+    \draw[->] (0,-1.4) -- (0,5.4) node[above] {$x$};
+    \draw[dashed,gray] (0,-1) -- (2.8,-1);
+    \draw[thick,blue!70!black] plot[domain=0:2.45,samples=60,variable=\t] ({\t},{\t*\t-1});
+    \draw[fill=white] (0,-1) circle (2pt);
+    \fill (1,0) circle (2pt);
+%@ f8-a | 1**2-1 == 0 | \fill (1,0) circle (2pt);
+    \fill (2,3) circle (2pt);
+%@ f8-b | 2**2-1 == 3 | \fill (2,3) circle (2pt);
+    \node[left,font=\small] at (0,-1) {$-1$};
+    \node[above left,font=\small] at (2,3) {$(2,3)$};
+    \node[below right,font=\small] at (1,0) {$1$};
+    \node[font=\small\bfseries] at (1.3,-2.5) {(a) $x=g(u)=u^2-1$};
+  \end{scope}
+  \begin{scope}[xshift=6.8cm,x=0.9cm,y=0.9cm]
+    \draw[->] (-1.4,0) -- (4.4,0) node[right] {$x$};
+    \draw[->] (0,-0.5) -- (0,2.8) node[above] {$u$};
+    \draw[thick,red!70!black] plot[domain=0:2.25,samples=60,variable=\t] ({\t*\t-1},{\t});
+    \draw[fill=white] (-1,0) circle (2pt);
+    \fill (0,1) circle (2pt);
+%@ f8-c | sqrt(0+1) == 1 | \fill (0,1) circle (2pt);
+    \fill (3,2) circle (2pt);
+%@ f8-d | sqrt(3+1) == 2 | \fill (3,2) circle (2pt);
+    \node[below,font=\small] at (-1,0) {$-1$};
+    \node[above left,font=\small] at (0,1) {$1$};
+    \node[below right,font=\small] at (3,1.9) {$(3,2)$};
+    \node[font=\small\bfseries] at (1.5,-1.4) {(b) inverse: $u=\surd(x+1)$};
+  \end{scope}
+\end{tikzpicture}\\*[4pt]
+\small The function $g(u)=u^2-1$ maps $u>0$ one-to-one onto $x>-1$; its inverse is $\surd(x+1)$. The open dots are not included.
+\end{center}
 
 \begin{exmp}{A root removed by a substitution}{m7}
 Evaluate $\displaystyle\int\frac{x}{2+\sqrt{x+1}}\,dx$ on $x>-1$.
 
-\textbf{Solution.} The only root is $\sqrt{x+1}$, so let $u=\sqrt{x+1}$ (Theorem~\ref{thm:rational}(1) with $n=2$, $a=1$, $b=1$). Then $x=u^2-1$, $dx=2u\,du$, and
+\textbf{Solution.} \emph{Why this method.} We see a root of a linear expression in the denominator. \emph{Question~1:} no formula. \emph{Question~2:} multiplying by the conjugate gives $\frac{x\left(2-\sqrt{x+1}\right)}{3-x}$; the root moves to the top, but a denominator that vanishes at $x=3$ appears, although the original integrand has no trouble there. \emph{Question~3:} $w=x+1$ gives $\int\frac{w-1}{2+\sqrt w}\,dw$, with the root still there. \emph{Question~4:} the pattern $(ax+b)^{1/n}$ calls for the rationalizing substitution of Theorem~\ref{thm:rational}(1).
+
+\medskip\emph{Step 1: substitute} with $n=2$, $a=1$, $b=1$: $u=\sqrt{x+1}$. Then $u>0$, $x=g(u)=u^2-1$, and $dx=2u\,du$. As $x$ runs over $(-1,\infty)$, $u$ runs over $(0,\infty)$.
 \[\int\frac{x}{2+\sqrt{x+1}}\,dx=\int\frac{u^2-1}{2+u}\cdot2u\,du=2\int\frac{u^3-u}{u+2}\,du .\]
-The integrand is an improper rational function, so divide: $u^3-u=(u+2)(u^2-2u+3)-6$ (check: $(u+2)(u^2-2u+3)=u^3-2u^2+3u+2u^2-4u+6=u^3-u+6$). Hence $\frac{u^3-u}{u+2}=u^2-2u+3-\frac6{u+2}$ and
-\begin{align*}2\int\left(u^2-2u+3-\frac6{u+2}\right)du&=2\left(\frac{u^3}3-u^2+3u-6\ln(u+2)\right)\\&=\frac23u^3-2u^2+6u-12\ln(u+2).\end{align*}
-Return to $x$ with $u=\sqrt{x+1}$, $u^2=x+1$, $u^3=(x+1)^{3/2}$:
+
+\medskip\emph{Step 2: divide} (the fraction is improper, degree $3\ge1$):
+\begin{align*}
+u^3-u&=u^2(u+2)-2u^2-u &&\text{(first quotient term $u^2$)}\\
+-2u^2-u&=-2u(u+2)+3u &&\text{(next term $-2u$)}\\
+3u&=3(u+2)-6 &&\text{(next term $3$; remainder $-6$)}
+\end{align*}
+Hence $u^3-u=(u+2)(u^2-2u+3)-6$, and
+\[\frac{u^3-u}{u+2}=u^2-2u+3-\frac6{u+2}.\]
+%@ m7d | expand((x+2)*(x**2-2*x+3)-6-(x**3-x)) == 0 | \[\frac{u^3-u}{u+2}=u^2-2u+3-\frac6{u+2}.\]
+
+\medskip\emph{Step 3: integrate.} Here $u+2>2>0$, so $\int\frac{du}{u+2}=\ln(u+2)$.
+\begin{align*}
+2\int\left(u^2-2u+3-\frac6{u+2}\right)du&=2\left(\frac{u^3}3-u^2+3u-6\ln(u+2)\right)+C &&\text{(power rule)}\\
+&=\frac23u^3-2u^2+6u-12\ln(u+2)+C &&\text{(distribute)}
+\end{align*}
+
+\medskip\emph{Step 4: return to $x$} with $u=\sqrt{x+1}$, $u^2=x+1$, $u^3=(x+1)^{3/2}$:
 \[\int\frac{x}{2+\sqrt{x+1}}\,dx=\frac23(x+1)^{3/2}-2(x+1)+6\sqrt{x+1}-12\ln\left(2+\sqrt{x+1}\right)+C .\]
-%@ m7 | div(Symbol('u')**3-Symbol('u'),Symbol('u')+2,Symbol('u')) == (Symbol('u')**2-2*Symbol('u')+3,-6) and ANT(Q(2,3)*(x+1)**Q(3,2)-2*(x+1)+6*sqrt(x+1)-12*log(2+sqrt(x+1)),x/(2+sqrt(x+1)),[Q(1,2),Q(3,1),Q(8,1),-Q(1,2)]) == 0 | -12\ln\left(2+\sqrt{x+1}\right)+C .\]
-\emph{Check.} With $u=\sqrt{x+1}$ we have $\frac{du}{dx}=\frac1{2u}$, so by the Chain Rule the derivative of the answer is $\frac1{2u}\left(2u^2-4u+6-\frac{12}{u+2}\right)$. Over a common denominator, $2u^2-4u+6-\frac{12}{u+2}=\frac{(2u^2-4u+6)(u+2)-12}{u+2}=\frac{2u^3-2u}{u+2}$, so the derivative is $\frac1{2u}\cdot\frac{2u(u^2-1)}{u+2}=\frac{u^2-1}{u+2}=\frac{x}{2+\sqrt{x+1}}$, the integrand.
+%@ m7 | ANT(Q(2,3)*(x+1)**Q(3,2)-2*(x+1)+6*sqrt(x+1)-12*log(2+sqrt(x+1)),x/(2+sqrt(x+1)),[Q(1,2),Q(3,1),Q(8,1),-Q(1,2)]) == 0 | (x+1)+6\sqrt{x+1}-12\ln\left(2+\sqrt{x+1}\right)+C .\]
+
+\medskip\emph{Conclusion.} The formula holds for all $x>-1$.
+
+\medskip\emph{Check.} With $u=\sqrt{x+1}$ we have $\frac{du}{dx}=\frac1{2u}$, so by the Chain Rule the derivative of the answer is $\frac1{2u}\left(2u^2-4u+6-\frac{12}{u+2}\right)$. Over a common denominator,
+\[2u^2-4u+6-\frac{12}{u+2}=\frac{(2u^2-4u+6)(u+2)-12}{u+2}=\frac{2u^3-2u}{u+2},\]
+%@ m7c | expand((2*x**2-4*x+6)*(x+2)-12-(2*x**3-2*x)) == 0 | =\frac{(2u^2-4u+6)(u+2)-12}{u+2}=\frac{2u^3-2u}{u+2},\]
+so the derivative is $\frac1{2u}\cdot\frac{2u(u^2-1)}{u+2}=\frac{u^2-1}{u+2}=\frac{x}{2+\sqrt{x+1}}$, the integrand.
 \end{exmp}
 
 \begin{kc}{Which substitution?}{kc2}
@@ -270,84 +782,270 @@ Find a substitution that turns each integral into one of rational type (do not e
 % ---------------------------------------------------------------------
 \subsection*{Patterns: roots, rational functions, definite integrals}
 
+In the next four examples the pattern suggests a method, and we test it against a cheaper one.
+
 \begin{exmp}{Do not overlook a simpler solution}{m8}
 Evaluate $\displaystyle\int\frac{x^3}{\sqrt{4-x^2}}\,dx$ on $\lvert x\rvert<2$ in two ways.
 
-\textbf{Solution.} \emph{Route A: substitution.} The root contains $4-x^2$, whose derivative $-2x$ shares a factor $x$ with the numerator. Write $x^3\,dx=x^2\cdot x\,dx$ and let $u=4-x^2$, so $x^2=4-u$ and $x\,dx=-\frac12\,du$:
-\begin{align*}\int\frac{x^3\,dx}{\sqrt{4-x^2}}&=-\frac12\int\frac{4-u}{\sqrt u}\,du=-\frac12\int\left(4u^{-1/2}-u^{1/2}\right)du\\&=-\frac12\left(8u^{1/2}-\frac23u^{3/2}\right)=-4\sqrt u+\frac13u^{3/2}.\end{align*}
-So the integral is $-4\sqrt{4-x^2}+\frac13(4-x^2)^{3/2}+C$.
-%@ m8a | ANT(-4*sqrt(4-x**2)+(4-x**2)**Q(3,2)/3,x**3/sqrt(4-x**2),[Q(1,2),Q(1,1),Q(3,2),-Q(1,1)]) == 0 | So the integral is $-4\sqrt{4-x^2}+\frac13(4-x^2)^{3/2}+C$.
+\textbf{Solution.} \emph{Why these methods.} We see $\sqrt{4-x^2}$ below an odd power of $x$. \emph{Question~1:} no formula. \emph{Question~2:} write $x^3=x^2\cdot x$. \emph{Question~3:} the radicand $4-x^2$ has derivative $-2x$, and one factor $x$ is available; the remaining $x^2$ can be written in terms of $4-x^2$. This is Route~A. \emph{Question~4:} the pattern $\sqrt{a^2-x^2}$ also allows a sine substitution, Route~B.
 
-\emph{Route B: trigonometric substitution.} The pattern $\sqrt{a^2-x^2}$ with $a=2$ suggests $x=2\sin\theta$, $dx=2\cos\theta\,d\theta$, $\sqrt{4-x^2}=2\cos\theta$ (as $\cos\theta>0$ for $-\frac\pi2<\theta<\frac\pi2$). Then $\frac{x^3\,dx}{\sqrt{4-x^2}}=\frac{8\sin^3\theta\cdot2\cos\theta\,d\theta}{2\cos\theta}=8\sin^3\theta\,d\theta$. This is an odd power of sine (Section~8.3): $8\int(1-\cos^2\theta)\sin\theta\,d\theta=8\left(-\cos\theta+\frac{\cos^3\theta}3\right)$. With $\cos\theta=\frac{\sqrt{4-x^2}}2$ (Theorem~\ref{8.4-thm:back}) this is $-4\sqrt{4-x^2}+\frac83\cdot\frac{(4-x^2)^{3/2}}8$, which is the same function as in Route A.
-%@ m8b | sum(NUM(-4*sqrt(4-v**2)+Q(8,3)*(sqrt(4-v**2)/2)**3,-4*sqrt(4-v**2)+(4-v**2)**Q(3,2)/3) for v in (Q(1,2),Q(1,1),Q(3,2))) == 0 | which is the same function as in Route A.
+\medskip\emph{Route A, Step 1: substitute.} Let $u=4-x^2$, so $du=-2x\,dx$, $x\,dx=-\frac12\,du$ and $x^2=4-u$. For $\lvert x\rvert<2$ we have $0<u\le4$.
+\begin{align*}
+\int\frac{x^3\,dx}{\sqrt{4-x^2}}&=-\frac12\int\frac{4-u}{\sqrt u}\,du &&\text{($x^2=4-u$, $x\,dx=-\frac12\,du$)}\\
+&=-\frac12\int\left(4u^{-1/2}-u^{1/2}\right)du &&\text{(split the fraction)}\\
+&=-\frac12\left(8u^{1/2}-\frac23u^{3/2}\right)+C &&\text{(power rule)}\\
+&=-4\sqrt u+\frac13u^{3/2}+C &&\text{(distribute)}
+\end{align*}
+\emph{Route A, Step 2: return to $x$.} The integral is $-4\sqrt{4-x^2}+\frac13(4-x^2)^{3/2}+C$.
+%@ m8a | ANT(-4*sqrt(4-x**2)+(4-x**2)**Q(3,2)/3,x**3/sqrt(4-x**2),[Q(1,2),Q(1,1),Q(3,2),-Q(1,1)]) == 0 | integral is $-4\sqrt{4-x^2}+\frac13(4-x^2)^{3/2}+C$.
 
-Both routes are correct; Route A is shorter because it uses no inverse function and no second technique. The pattern $\sqrt{a^2-x^2}$ ``suggests'' a trigonometric substitution, but an odd power of $x$ outside the root is the signal to look for $u=a^2-x^2$ first.
+\medskip\emph{Route B, Step 1: substitute.} Let $x=2\sin\theta$ with $-\frac\pi2<\theta<\frac\pi2$, so $\theta=\sin^{-1}\frac x2$ and $dx=2\cos\theta\,d\theta$. Then
+\[\sqrt{4-x^2}=\sqrt{4\cos^2\theta}=2\lvert\cos\theta\rvert=2\cos\theta,\]
+because $\cos\theta>0$ on this interval of $\theta$.
+
+\medskip\emph{Route B, Step 2: simplify.}
+\[\frac{x^3\,dx}{\sqrt{4-x^2}}=\frac{8\sin^3\theta\cdot2\cos\theta\,d\theta}{2\cos\theta}=8\sin^3\theta\,d\theta .\]
+
+\medskip\emph{Route B, Step 3: odd power of sine} (Section~8.3). Use $\sin^2\theta=1-\cos^2\theta$ and put $w=\cos\theta$, $dw=-\sin\theta\,d\theta$:
+\[8\int(1-\cos^2\theta)\sin\theta\,d\theta=-8\int(1-w^2)\,dw=-8\cos\theta+\frac83\cos^3\theta+C .\]
+%@ m8r | ANT(-8*cos(x)+Q(8,3)*cos(x)**3,8*sin(x)**3,[Q(1,2),Q(1,1),-Q(1,1)]) == 0 | \int(1-w^2)\,dw=-8\cos\theta+\frac83\cos^3\theta+C .\]
+
+\medskip\emph{Route B, Step 4: back to $x$.} By Theorem~\ref{8.4-thm:back}, $\cos\theta=\frac{\sqrt{4-x^2}}2$, so the result is
+\[-4\sqrt{4-x^2}+\frac83\cdot\frac{(4-x^2)^{3/2}}8+C,\]
+which is the same function as in Route~A: the constant between the two answers is $0$.
+%@ m8b | sum(NUM(-4*sqrt(4-v**2)+Q(8,3)*(sqrt(4-v**2)/2)**3,-4*sqrt(4-v**2)+(4-v**2)**Q(3,2)/3) for v in (Q(1,2),Q(1,1),Q(3,2))) == 0 | Route~A: the constant between the two answers is $0$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.5cm,y=1.5cm]
+  \draw[thick] (0,0) -- (1.6,0) -- (1.6,1.2) -- cycle;
+  \draw (1.42,0) -- (1.42,0.18) -- (1.6,0.18);
+  \draw (0.45,0) arc (0:36.87:0.45);
+  \node[font=\small] at (0.66,0.18) {$\theta$};
+  \node[below,font=\small] at (0.8,0) {$\surd(4-x^2)$};
+  \node[right,font=\small] at (1.6,0.6) {$x$};
+  \node[font=\small] at (0.62,0.78) {$2$};
+\end{tikzpicture}\\*[4pt]
+\small Reference triangle for $x=2\sin\theta$, drawn for $0<x<2$. For $-2<x<0$ the angle and the side $x$ are negative and the same formulas hold.
+\end{center}
+
+\medskip\emph{Conclusion.} On $(-2,2)$,
+\[\int\frac{x^3}{\sqrt{4-x^2}}\,dx=-4\sqrt{4-x^2}+\frac13\left(4-x^2\right)^{3/2}+C=-\frac{(x^2+8)\sqrt{4-x^2}}3+C .\]
+%@ m8s | sum(NUM(-4*sqrt(4-v**2)+(4-v**2)**Q(3,2)/3,-(v**2+8)*sqrt(4-v**2)/3) for v in (Q(1,2),Q(1,1),Q(3,2))) == 0 | -x^2\right)^{3/2}+C=-\frac{(x^2+8)\sqrt{4-x^2}}3+C .\]
+
+\medskip\emph{Check.} Differentiate Route~A:
+\[\frac{4x}{\sqrt{4-x^2}}-x\sqrt{4-x^2}=\frac{4x-x(4-x^2)}{\sqrt{4-x^2}}=\frac{x^3}{\sqrt{4-x^2}}.\]
+%@ m8c | simplify(4*x-x*(4-x**2)-x**3) == 0 | -x(4-x^2)}{\sqrt{4-x^2}}=\frac{x^3}{\sqrt{4-x^2}}.\]
+
+Both routes are correct; Route~A is shorter because it uses no inverse function and no second technique. The pattern $\sqrt{a^2-x^2}$ ``suggests'' a trigonometric substitution, but an odd power of $x$ outside the root is the signal to look for $u=a^2-x^2$ first.
 \end{exmp}
 
 \begin{exmp}{A rational function: test, then decompose}{m9}
 Evaluate $\displaystyle\int\frac{5x^2-x+7}{(x-1)(x^2+4)}\,dx$.
 
-\textbf{Solution.} \emph{Tests first.} The fraction is proper (degree $2<3$). The derivative of the denominator $x^3-x^2+4x-4$ is $3x^2-2x+4$, which is not a constant multiple of the numerator, so a substitution $u=$ denominator fails. The factor $x^2+4$ is irreducible ($0-16<0$), so partial fractions:
-\[\frac{5x^2-x+7}{(x-1)(x^2+4)}=\frac A{x-1}+\frac{Bx+C}{x^2+4},\qquad 5x^2-x+7=A(x^2+4)+(Bx+C)(x-1).\]
-Cover up $x-1$ at $x=1$: $A=\frac{5-1+7}{1+4}=\frac{11}5$. Compare the $x^2$ coefficients: $5=A+B$, so $B=\frac{14}5$. Compare the constants: $7=4A-C=\frac{44}5-C$, so $C=\frac95$. Check the coefficient of $x$: $-1=C-B=\frac95-\frac{14}5=-1$. Now split the quadratic piece into a logarithm part and an inverse tangent part:
-\[\frac{14x+9}{5(x^2+4)}=\frac75\cdot\frac{2x}{x^2+4}+\frac95\cdot\frac1{x^2+4},\]
-and $\int\frac{dx}{x^2+4}=\frac12\tan^{-1}\frac x2$ (formula (11) with $a=2$). Therefore
+\textbf{Solution.} \emph{Why this method.} We see a rational function. \emph{Question~1:} no formula. \emph{Question~2:} it is proper (degree $2<3$), so no division. \emph{Question~3:} test $u=$ denominator. The denominator is $x^3-x^2+4x-4$ with derivative $3x^2-2x+4$. The ratio of numerator to derivative is $\frac74$ at $x=0$ and $\frac{11}5$ at $x=1$, so the numerator is not a constant multiple of the derivative. The smaller choice $u=x^2+4$ leaves the factor $x-1$ unaccounted for. \emph{Question~4:} partial fractions (Section~8.5).
+%@ m9t | Q(7,4) == Q(5*0-0+7,3*0-0+4) and Q(11,5) == Q(5-1+7,3-2+4) | \emph{Question~4:} partial fractions (Section~8.5).
+
+\medskip\emph{Step 1: form.} The factor $x^2+4$ is irreducible (discriminant $0-16<0$). Hence
+\[\frac{5x^2-x+7}{(x-1)(x^2+4)}=\frac A{x-1}+\frac{Bx+D}{x^2+4}.\]
+\emph{Step 2: clear denominators.}
+\[5x^2-x+7=A(x^2+4)+(Bx+D)(x-1).\]
+\emph{Step 3: the constants.} Putting $x=1$ removes the second term:
+\[5-1+7=5A,\qquad A=\frac{11}5 .\]
+Expanding the right side gives $(A+B)x^2+(D-B)x+(4A-D)$. Compare coefficients:
+\begin{align*}
+x^2:&& 5&=A+B, & B&=5-\tfrac{11}5=\tfrac{14}5;\\
+x^0:&& 7&=4A-D, & D&=\tfrac{44}5-7=\tfrac95;\\
+x^1:&& -1&=D-B, & \tfrac95-\tfrac{14}5&=-1\quad\text{(check)}.
+\end{align*}
+\emph{Step 4: one more test} at $x=2$: the left side is $20-2+7=25$, and the right side is $8A+(2B+D)=\frac{88}5+\frac{37}5=25$.
+%@ m9k | 8*Q(11,5)+(2*Q(14,5)+Q(9,5)) == 5*2**2-2+7 and Q(88,5)+Q(37,5) == 25 | the right side is $8A+(2B+D)=\frac{88}5+\frac{37}5=25$.
+So
+\[\frac{5x^2-x+7}{(x-1)(x^2+4)}=\frac{11/5}{x-1}+\frac{14x+9}{5(x^2+4)}.\]
+%@ m9p | simplify(apart((5*x**2-x+7)/((x-1)*(x**2+4)),x)-(Q(11,5)/(x-1)+(14*x+9)/(5*(x**2+4)))) == 0 | -1)(x^2+4)}=\frac{11/5}{x-1}+\frac{14x+9}{5(x^2+4)}.\]
+
+\medskip\emph{Step 5: split the quadratic piece} into a multiple of the derivative $2x$ and a constant:
+\[\frac{14x+9}{5(x^2+4)}=\frac75\cdot\frac{2x}{x^2+4}+\frac95\cdot\frac1{x^2+4}.\]
+\emph{Step 6: integrate.} In the first piece put $w=x^2+4$, $dw=2x\,dx$, giving $\frac75\ln(x^2+4)$ (no bars: $x^2+4>0$). For the second, formula (11) with $a=2$ gives $\int\frac{dx}{x^2+4}=\frac12\tan^{-1}\frac x2$. The linear piece gives $\frac{11}5\ln\lvert x-1\rvert$. Therefore
 \[\int\frac{5x^2-x+7}{(x-1)(x^2+4)}\,dx=\frac{11}5\ln\lvert x-1\rvert+\frac75\ln\left(x^2+4\right)+\frac9{10}\tan^{-1}\frac x2+C .\]
-%@ m9 | simplify(apart((5*x**2-x+7)/((x-1)*(x**2+4)),x)-(Q(11,5)/(x-1)+(14*x+9)/(5*(x**2+4)))) == 0 and Q(5-1+7,1+4) == Q(11,5) and ANT(Q(11,5)*log(sqrt((x-1)**2))+Q(7,5)*log(x**2+4)+Q(9,10)*atan(x/2),(5*x**2-x+7)/((x-1)*(x**2+4)),[-Q(2,1),Q(1,2),Q(3,1),Q(5,1)]) == 0 | +\frac9{10}\tan^{-1}\frac x2+C .\]
-\emph{Check.} Differentiate term by term. $\frac d{dx}\frac{11}5\ln\lvert x-1\rvert=\frac{11/5}{x-1}$; $\frac d{dx}\frac75\ln(x^2+4)=\frac{14x/5}{x^2+4}$; and by the Chain Rule $\frac d{dx}\frac9{10}\tan^{-1}\frac x2=\frac9{10}\cdot\frac{1/2}{1+x^2/4}=\frac{9/5}{x^2+4}$. The sum is $\frac{11/5}{x-1}+\frac{14x+9}{5(x^2+4)}$, the decomposition found above, which adds up to the integrand.
+%@ m9 | ANT(Q(11,5)*log(sqrt((x-1)**2))+Q(7,5)*log(x**2+4)+Q(9,10)*atan(x/2),(5*x**2-x+7)/((x-1)*(x**2+4)),[-Q(2,1),Q(1,2),Q(3,1),Q(5,1)]) == 0 | \ln\left(x^2+4\right)+\frac9{10}\tan^{-1}\frac x2+C .\]
+
+\medskip\emph{Conclusion.} The formula holds on $(-\infty,1)$ and on $(1,\infty)$, each with its own constant. The bars cannot be dropped on $(-\infty,1)$, where $x-1<0$.
+
+\medskip\emph{Check.} Differentiate term by term:
+\[\frac d{dx}\,\frac{11}5\ln\lvert x-1\rvert=\frac{11/5}{x-1},\qquad\frac d{dx}\,\frac75\ln(x^2+4)=\frac{14x/5}{x^2+4},\]
+\[\frac d{dx}\,\frac9{10}\tan^{-1}\frac x2=\frac9{10}\cdot\frac{1/2}{1+x^2/4}=\frac{9/5}{x^2+4}.\]
+The sum is $\frac{11/5}{x-1}+\frac{14x+9}{5(x^2+4)}$. Over the common denominator its numerator is $\frac15\left[11(x^2+4)+(14x+9)(x-1)\right]=\frac15\left(25x^2-5x+35\right)=5x^2-x+7$.
+%@ m9c | expand((11*(x**2+4)+(14*x+9)*(x-1))/5-(5*x**2-x+7)) == 0 | (x-1)\right]=\frac15\left(25x^2-5x+35\right)=5x^2-x+7$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=0.3cm]
+  \draw[->] (-4.3,0) -- (6.4,0) node[right] {$x$};
+  \draw[->] (0,-9.5) -- (0,12.8) node[above] {$y$};
+  \draw[dashed,gray] (1,-9) -- (1,12);
+  \begin{scope}
+    \clip (-4.2,-9) rectangle (6.2,12);
+    \draw[very thick,blue!70!black] plot[domain=-4.2:0.78,samples=90,variable=\t] ({\t},{(5*\t*\t-\t+7)/((\t-1)*(\t*\t+4))});
+    \draw[very thick,blue!70!black] plot[domain=1.16:6.2,samples=90,variable=\t] ({\t},{(5*\t*\t-\t+7)/((\t-1)*(\t*\t+4))});
+    \draw[thick,red!70!black,dashed] plot[domain=-4.2:0.76,samples=60,variable=\t] ({\t},{2.2/(\t-1)});
+    \draw[thick,red!70!black,dashed] plot[domain=1.17:6.2,samples=60,variable=\t] ({\t},{2.2/(\t-1)});
+    \draw[thick,green!50!black] plot[domain=-4.2:6.2,samples=80,variable=\t] ({\t},{(14*\t+9)/(5*(\t*\t+4))});
+  \end{scope}
+  \fill (0,-1.75) circle (1.7pt);
+%@ f9-a | Q(7,(0-1)*(0+4)) == -Q(7,4) | \fill (0,-1.75) circle (1.7pt);
+  \fill (3,1.885) circle (1.7pt);
+%@ f9-b | RND(Q(5*9-3+7,2*13),3) == Q(1885,1000) | \fill (3,1.885) circle (1.7pt);
+  \node[below,font=\small] at (1,-9) {$x=1$};
+  \node[below left,font=\small] at (-0.05,-2.4) {$-7/4$};
+  \node[above,font=\small] at (3.4,2.9) {$49/26$ at $x=3$};
+  \draw[very thick,blue!70!black] (3.1,11) -- (3.6,11) node[right,font=\small,text=black] {integrand};
+  \draw[thick,red!70!black,dashed] (3.1,9) -- (3.6,9) node[right,font=\small,text=black] {linear piece};
+  \draw[thick,green!50!black] (3.1,7) -- (3.6,7) node[right,font=\small,text=black] {quadratic piece};
+\end{tikzpicture}\\*[4pt]
+\small The integrand of this example is the sum of its two partial fractions. Only the linear piece blows up at $x=1$.
+\end{center}
 \end{exmp}
 
 \begin{exmp}{A definite integral: substitution, then parts}{m10}
 Evaluate $\displaystyle\int_0^{\pi^2/4}\sin\sqrt x\,dx$.
 
-\textbf{Solution.} The only appearance of $x$ is inside the root, but $\frac{du}{dx}=\frac1{2\sqrt x}$ is not in the integrand. Instead solve for $x$: let $u=\sqrt x$, so $x=u^2$ and $dx=2u\,du$ (the idea of Theorem~\ref{thm:rational}, with an integrand that is not rational). The limits change: $x=0$ gives $u=0$ and $x=\frac{\pi^2}4$ gives $u=\frac\pi2$. Then
+\textbf{Solution.} \emph{Why this method.} We see a sine of a square root and no other factor. \emph{Question~1:} no formula. \emph{Question~3:} $u=\sqrt x$ has $du=\frac{dx}{2\sqrt x}$, and $\frac1{\sqrt x}$ is not in the integrand. It can be supplied by solving for $x$: $dx=2\sqrt x\,du=2u\,du$. This is the idea of Theorem~\ref{thm:rational}, applied to an integrand that is not rational. \emph{Question~4} without the substitution (parts with $dv=dx$) gives $x\sin\sqrt x-\int\frac{\sqrt x}2\cos\sqrt x\,dx$, which still contains the root. So substitute first.
+
+\medskip\emph{Step 0: continuity.} $\sin\sqrt x$ is continuous on $\left[0,\frac{\pi^2}4\right]$.
+
+\medskip\emph{Step 1: substitute.} Let $x=g(u)=u^2$ with $0\le u\le\frac\pi2$, so $u=\sqrt x$ and $dx=2u\,du$. The function $g'(u)=2u$ is continuous, $g(0)=0$ and $g\left(\frac\pi2\right)=\frac{\pi^2}4$. Since $u\ge0$, $\sin\sqrt{u^2}=\sin u$. By Theorem~\ref{8.1-thm:subst}(2),
 \[\int_0^{\pi^2/4}\sin\sqrt x\,dx=\int_0^{\pi/2}2u\sin u\,du .\]
-This is a polynomial times a sine, so use parts: $p=2u$, $dv=\sin u\,du$, so $dp=2\,du$ and $v=-\cos u$ (the letter $p$ avoids a clash with the substitution variable):
-\[\int_0^{\pi/2}2u\sin u\,du=\Big[-2u\cos u\Big]_0^{\pi/2}+2\int_0^{\pi/2}\cos u\,du=\left(-\pi\cdot0-0\right)+2\Big[\sin u\Big]_0^{\pi/2}=2 .\]
-%@ m10 | NUM(Integral(sin(sqrt(x)),(x,0,pi**2/4)),2) == 0 and NUM(Integral(2*x*sin(x),(x,0,pi/2)),2) == 0 and sin(pi/2) == 1 | =\left(-\pi\cdot0-0\right)+2\Big[\sin u\Big]_0^{\pi/2}=2 .\]
-\emph{Check.} Going back to $x$ (not to $u$): an antiderivative is $-2\sqrt x\cos\sqrt x+2\sin\sqrt x$. With $\frac d{dx}\sqrt x=\frac1{2\sqrt x}$ and the Chain Rule, $\frac d{dx}\left(-2\sqrt x\cos\sqrt x\right)=-\frac{\cos\sqrt x}{\sqrt x}+\sin\sqrt x$ and $\frac d{dx}\left(2\sin\sqrt x\right)=\frac{\cos\sqrt x}{\sqrt x}$, so the sum is $\sin\sqrt x$. At the limits: $-2\cdot\frac\pi2\cdot0+2\cdot1-(0+0)=2$.
-%@ m10b | ANT(-2*sqrt(x)*cos(sqrt(x))+2*sin(sqrt(x)),sin(sqrt(x)),[Q(1,2),Q(2,1),Q(5,1)]) == 0 | At the limits: $-2\cdot\frac\pi2\cdot0+2\cdot1-(0+0)=2$.
+
+\medskip\emph{Step 2: start again at question~1.} A polynomial times a sine is the pattern for parts with $u$ the polynomial. Since $u$ is already in use, we write
+\[p=2u,\quad dv=\sin u\,du,\qquad dp=2\,du,\quad v=-\cos u .\]
+(The other choice, $p=\sin u$ and $dv=2u\,du$, leads to $\int u^2\cos u\,du$, which is worse.)
+
+\medskip\emph{Step 3: evaluate.}
+\begin{align*}
+\int_0^{\pi/2}2u\sin u\,du&=\Big[-2u\cos u\Big]_0^{\pi/2}+2\int_0^{\pi/2}\cos u\,du &&\text{(parts formula)}\\
+&=\left(-\pi\cdot0-0\right)+2\Big[\sin u\Big]_0^{\pi/2} &&\text{($\cos\frac\pi2=0$)}\\
+&=2\,(1-0)=2 &&\text{($\sin\frac\pi2=1$, $\sin0=0$)}
+\end{align*}
+%@ m10 | NUM(Integral(2*x*sin(x),(x,0,pi/2)),2) == 0 and 2*(sin(pi/2)-sin(0)) == 2 | &=2\,(1-0)=2 &&\text{($\sin\frac\pi2=1$, $\sin0=0$)}
+
+\medskip\emph{Conclusion.} $\displaystyle\int_0^{\pi^2/4}\sin\sqrt x\,dx=2$.
+
+\medskip\emph{Check by differentiation, in $x$.} Going back to $x$, an antiderivative is $F(x)=-2\sqrt x\cos\sqrt x+2\sin\sqrt x$. For $x>0$, with $\frac d{dx}\sqrt x=\frac1{2\sqrt x}$,
+\[\frac d{dx}\left(-2\sqrt x\cos\sqrt x\right)=-\frac{\cos\sqrt x}{\sqrt x}+\sin\sqrt x,\qquad\frac d{dx}\left(2\sin\sqrt x\right)=\frac{\cos\sqrt x}{\sqrt x},\]
+so the sum is $\sin\sqrt x$. Since $F$ is continuous at $0$, the Fundamental Theorem applies on the whole interval: $F\left(\frac{\pi^2}4\right)-F(0)=\left(-\pi\cdot0+2\cdot1\right)-0=2$.
+%@ m10b | ANT(-2*sqrt(x)*cos(sqrt(x))+2*sin(sqrt(x)),sin(sqrt(x)),[Q(1,2),Q(2,1),Q(5,1)]) == 0 and -2*(pi/2)*cos(pi/2)+2*sin(pi/2) == 2 | \right)-F(0)=\left(-\pi\cdot0+2\cdot1\right)-0=2$.
+
+\medskip\emph{Check by proved bounds.} On $\left[0,\frac\pi2\right]$ the sine is concave, so it lies above the chord from $(0,0)$ to $\left(\frac\pi2,1\right)$: $\sin s\ge\frac{2s}\pi$. Also $\sin s\le s$ for $s\ge0$ and $\sin s\le1$. With $s=\sqrt x$,
+\[\int_0^{\pi^2/4}\frac{2\sqrt x}\pi\,dx\le\int_0^{\pi^2/4}\sin\sqrt x\,dx\le\int_0^1\sqrt x\,dx+\int_1^{\pi^2/4}1\,dx .\]
+The left side is $\frac2\pi\cdot\frac23\left(\frac\pi2\right)^3=\frac{\pi^2}6\approx1.6449$, and the right side is $\frac23+\frac{\pi^2}4-1=\frac{\pi^2}4-\frac13\approx2.1341$. The value $2$ lies between them.
+%@ m10c | simplify(integrate(2*sqrt(x)/pi,(x,0,pi**2/4))-pi**2/6) == 0 and RND(pi**2/6,4) == Q(16449,10000) and RND(pi**2/4-Q(1,3),4) == Q(21341,10000) | \frac13\approx2.1341$. The value $2$ lies between them.
 
 \begin{center}
 \begin{tikzpicture}
-  \begin{scope}[x=2.1cm,y=1.9cm]
+  \begin{scope}[x=2.1cm,y=2.3cm]
     \draw[->] (-0.1,0) -- (2.9,0) node[right] {$x$};
-    \draw[->] (0,-0.05) -- (0,1.3) node[above] {$y$};
+    \draw[->] (0,-0.05) -- (0,1.5) node[above] {$y$};
     \fill[blue!15] (0,0) -- plot[domain=0:2.4674,samples=60,variable=\t] ({\t},{sin(deg(sqrt(\t)))}) -- (2.4674,0) -- cycle;
     \draw[very thick,blue!70!black,domain=0:2.4674,samples=80,variable=\t] plot ({\t},{sin(deg(sqrt(\t)))});
-    \fill (2.4674,1) circle (1.5pt) node[above right,font=\small] {$\left(\frac{\pi^2}4,1\right)$};
-%@ f2-a | NUM(sin(sqrt(pi**2/4)),1) == 0 and abs(float(pi**2/4)-2.4674) < 1e-4 | \fill (2.4674,1) circle (1.5pt) node[above right,font=\small] {$\left(\frac{\pi^2}4,1\right)$};
-    \node[below,font=\small] at (2.4674,0) {$\frac{\pi^2}4$};
-    \node[font=\small] at (1.2,0.3) {area $2$};
-    \node[font=\small\bfseries] at (1.3,-0.55) {(a) $\sin\sqrt x$ on $\left[0,\frac{\pi^2}4\right]$};
+    \draw[dashed,red!70!black,domain=0:2.4674,samples=80,variable=\t] plot ({\t},{2*sqrt(\t)/3.14159});
+    \draw[dotted,thick,domain=0:1,samples=50,variable=\t] plot ({\t},{sqrt(\t)});
+    \draw[dotted,thick] (1,1) -- (2.4674,1);
+    \fill (2.4674,1) circle (1.5pt);
+%@ f2-a | NUM(sin(sqrt(pi**2/4)),1) == 0 and RND(pi**2/4,4) == Q(24674,10000) | \fill (2.4674,1) circle (1.5pt);
+    \node[above,font=\small] at (2.4674,1.05) {$(\pi^2/4,1)$};
+    \fill (1,1) circle (1.5pt);
+%@ f2-c | sqrt(1) == 1 | \fill (1,1) circle (1.5pt);
+    \node[above left,font=\small] at (1,1.02) {$(1,1)$};
+    \node[below,font=\small] at (2.4674,0) {$\pi^2/4$};
+    \node[font=\small] at (1.5,0.35) {area $2$};
+    \node[font=\small\bfseries] at (1.3,-0.5) {(a) $\sin\surd x$};
   \end{scope}
-  \begin{scope}[xshift=7.6cm,x=2.0cm,y=0.95cm]
+  \begin{scope}[xshift=7.8cm,x=2.0cm,y=0.95cm]
     \draw[->] (-0.1,0) -- (2.0,0) node[right] {$u$};
-    \draw[->] (0,-0.1) -- (0,3.6) node[above] {$y$};
+    \draw[->] (0,-0.1) -- (0,3.8) node[above] {$y$};
     \fill[blue!15] (0,0) -- plot[domain=0:1.5708,samples=60,variable=\t] ({\t},{2*\t*sin(deg(\t))}) -- (1.5708,0) -- cycle;
     \draw[very thick,blue!70!black,domain=0:1.5708,samples=60,variable=\t] plot ({\t},{2*\t*sin(deg(\t))});
-    \fill (1.5708,3.1416) circle (1.5pt) node[above left,font=\small] {$\left(\frac\pi2,\pi\right)$};
-%@ f2-b | NUM(2*(pi/2)*sin(pi/2),pi) == 0 and abs(float(pi/2)-1.5708) < 1e-4 | \fill (1.5708,3.1416) circle (1.5pt) node[above left,font=\small] {$\left(\frac\pi2,\pi\right)$};
-    \node[below,font=\small] at (1.5708,0) {$\frac\pi2$};
-    \node[font=\small] at (1.0,1.0) {area $2$};
-    \node[font=\small\bfseries] at (1.0,-1.1) {(b) $2u\sin u$ on $\left[0,\frac\pi2\right]$};
+    \draw[gray,dashed] (1.5708,0) -- (1.5708,3.1416);
+    \fill (1.5708,3.1416) circle (1.5pt);
+%@ f2-b | NUM(2*(pi/2)*sin(pi/2),pi) == 0 and RND(pi/2,4) == Q(15708,10000) and RND(pi,4) == Q(31416,10000) | \fill (1.5708,3.1416) circle (1.5pt);
+    \node[above left,font=\small] at (1.55,3.15) {$(\pi/2,\pi)$};
+    \node[below,font=\small] at (1.5708,0) {$\pi/2$};
+    \node[font=\small] at (1.15,0.7) {area $2$};
+    \node[font=\small\bfseries] at (1.0,-1.2) {(b) $2u\sin u$};
   \end{scope}
-\end{tikzpicture}
+\end{tikzpicture}\\*[4pt]
+\small Figure 2. (a) The region under $y=\sin\surd x$ for $0\le x\le\pi^2/4$, with the lower bound $2\surd x/\pi$ (dashed) and the upper bounds $\surd x$ and $1$ (dotted). (b) The region under $y=2u\sin u$ for $0\le u\le\pi/2$ after the substitution $x=u^2$. The regions have different shapes and different scales, but the same area, $2$.
 \end{center}
-\begin{center}\small Figure 2. (a) The region under $y=\sin\sqrt x$ for $0\le x\le\frac{\pi^2}4$. (b) The region under $y=2u\sin u$ for $0\le u\le\frac\pi2$ after the substitution $x=u^2$. The regions have different shapes and different vertical scales ($1.9$ cm per unit in (a), $0.95$ cm per unit in (b)), but the same area, $2$.\end{center}
 \end{exmp}
 
 \begin{exmp}{A challenging rewrite}{m11}
 Evaluate $\displaystyle\int\frac{\sin x}{\sin x+\cos x}\,dx$ on an interval where $\sin x+\cos x\ne0$.
 
-\textbf{Solution.} Nothing in the table fits, no identity simplifies the quotient, and a substitution $u=\sin x+\cos x$ needs $du=(\cos x-\sin x)\,dx$, which is not the numerator. But the denominator and its derivative are related to the numerator: with $s=\sin x$ and $c=\cos x$ we have $2s=(s+c)+(s-c)$, so
-\[\frac{\sin x}{\sin x+\cos x}=\frac12\cdot\frac{(s+c)+(s-c)}{s+c}=\frac12+\frac12\cdot\frac{\sin x-\cos x}{\sin x+\cos x}.\]
-In the last fraction the numerator is \emph{minus} the derivative of the denominator. Let $u=\sin x+\cos x$, $du=(\cos x-\sin x)\,dx$, so $(\sin x-\cos x)\,dx=-du$:
+\textbf{Solution.} \emph{Why this method.} We see sines and cosines to the first power in a quotient. \emph{Question~1:} nothing in the table fits. \emph{Question~2:} multiplying by the conjugate $\cos x-\sin x$ gives $\frac{\sin x\cos x-\sin^2x}{\cos2x}$, which is no simpler and has new zeros below. \emph{Question~3:} for $u=\sin x+\cos x$ we need $du=(\cos x-\sin x)\,dx$, which is not the numerator. \emph{Question~2 again:} but we may write the numerator as a combination of the denominator and its derivative:
+\[\sin x=A\,(\sin x+\cos x)+B\,(\cos x-\sin x).\]
+Comparing the coefficients of $\sin x$ and $\cos x$ gives $A-B=1$ and $A+B=0$, so $A=\frac12$ and $B=-\frac12$.
+%@ m11a | solve([a-b-1,a+b],[a,b]) == {a: Q(1,2), b: -Q(1,2)} | $A-B=1$ and $A+B=0$, so $A=\frac12$ and $B=-\frac12$.
+
+\medskip\emph{Step 1: rewrite.}
+\[\frac{\sin x}{\sin x+\cos x}=\frac12-\frac12\cdot\frac{\cos x-\sin x}{\sin x+\cos x}.\]
+%@ m11r | sum(NUM(sin(v)/(sin(v)+cos(v)),Q(1,2)-(cos(v)-sin(v))/(2*(sin(v)+cos(v)))) for v in (Q(1,2),Q(1,1),Q(2,1))) == 0 | -\frac12\cdot\frac{\cos x-\sin x}{\sin x+\cos x}.\]
+\emph{Step 2: substitute} in the second term: $u=\sin x+\cos x$, $du=(\cos x-\sin x)\,dx$, $u\ne0$.
 \[\int\frac{\sin x}{\sin x+\cos x}\,dx=\frac12\int dx-\frac12\int\frac{du}u=\frac x2-\frac12\ln\lvert\sin x+\cos x\rvert+C .\]
-%@ m11 | ANT(x/2-log(sqrt((sin(x)+cos(x))**2))/2,sin(x)/(sin(x)+cos(x)),[Q(1,2),Q(1,1),Q(2,1),-Q(1,3)]) == 0 | =\frac x2-\frac12\ln\lvert\sin x+\cos x\rvert+C .\]
-\emph{Check.} $\frac d{dx}\left[\frac x2-\frac12\ln\lvert\sin x+\cos x\rvert\right]=\frac12-\frac12\cdot\frac{\cos x-\sin x}{\sin x+\cos x}=\frac{(\sin x+\cos x)-(\cos x-\sin x)}{2(\sin x+\cos x)}=\frac{2\sin x}{2(\sin x+\cos x)}=\frac{\sin x}{\sin x+\cos x}$.
-\emph{A definite integral.} On $\left[0,\frac\pi2\right]$ we have $\sin x+\cos x\ge1>0$, and $\sin 0+\cos0=1=\sin\frac\pi2+\cos\frac\pi2$, so the logarithm terms cancel and $\int_0^{\pi/2}\frac{\sin x}{\sin x+\cos x}\,dx=\frac\pi4$. (Example~\ref{ex:b13} explains this value by symmetry.)
-%@ m11b | NUM(Integral(sin(x)/(sin(x)+cos(x)),(x,0,pi/2)),pi/4) == 0 and log(sin(0)+cos(0)) == 0 | so the logarithm terms cancel and $\int_0^{\pi/2}\frac{\sin x}{\sin x+\cos x}\,dx=\frac\pi4$. (Example~\ref{ex:b13} explains this value by symmetry.)
+%@ m11 | ANT(x/2-log(sqrt((sin(x)+cos(x))**2))/2,sin(x)/(sin(x)+cos(x)),[Q(1,2),Q(1,1),Q(2,1),-Q(1,3),Q(3,1)]) == 0 | =\frac x2-\frac12\ln\lvert\sin x+\cos x\rvert+C .\]
+
+\medskip\emph{Conclusion.} Since $\sin x+\cos x=\sqrt2\,\sin\left(x+\frac\pi4\right)$ (angle-addition formula), the denominator vanishes at $x=k\pi-\frac\pi4$. The formula holds on each interval $\left(k\pi-\frac\pi4,\,k\pi+\frac{3\pi}4\right)$, with its own constant. The bars are needed: the denominator is negative on every other interval.
+
+\medskip\emph{Check.}
+\begin{align*}
+\frac d{dx}\left[\frac x2-\frac12\ln\lvert\sin x+\cos x\rvert\right]&=\frac12-\frac12\cdot\frac{\cos x-\sin x}{\sin x+\cos x} &&\text{(Chain Rule)}\\
+&=\frac{(\sin x+\cos x)-(\cos x-\sin x)}{2(\sin x+\cos x)} &&\text{(common denominator)}\\
+&=\frac{\sin x}{\sin x+\cos x} &&\text{(numerator is $2\sin x$)}
+\end{align*}
+
+\medskip\emph{A second method, and the constant between the answers.} Where $\cos x\ne0$, divide top and bottom by $\cos x$ and put $u=\tan x$, $dx=\frac{du}{1+u^2}$:
+\[\int\frac{\tan x}{\tan x+1}\,dx=\int\frac{u\,du}{(u+1)(u^2+1)} .\]
+Partial fractions give
+\[\frac u{(u+1)(u^2+1)}=-\frac{1/2}{u+1}+\frac12\cdot\frac{u+1}{u^2+1},\]
+%@ m11p | simplify(apart(x/((x+1)*(x**2+1)),x)-(-1/(2*(x+1))+(x+1)/(2*(x**2+1)))) == 0 | +1)}=-\frac{1/2}{u+1}+\frac12\cdot\frac{u+1}{u^2+1},\]
+because $u=-\frac12(u^2+1)+\frac12(u+1)^2$. Integrating,
+\[H=-\frac12\ln\lvert u+1\rvert+\frac14\ln(u^2+1)+\frac12\tan^{-1}u .\]
+%@ m11h | ANT(-log(sqrt((x+1)**2))/2+log(x**2+1)/4+atan(x)/2,x/((x+1)*(x**2+1)),[Q(1,2),Q(2,1),-Q(3,1)]) == 0 | u+1\rvert+\frac14\ln(u^2+1)+\frac12\tan^{-1}u .\]
+Now $u^2+1=\sec^2x$, so $\frac14\ln(u^2+1)=-\frac12\ln\lvert\cos x\rvert$, and $(\tan x+1)\cos x=\sin x+\cos x$. On $\left(m\pi-\frac\pi2,\,m\pi+\frac\pi2\right)$ we have $\tan^{-1}(\tan x)=x-m\pi$. Hence
+\[H=\frac x2-\frac12\ln\lvert\sin x+\cos x\rvert-\frac{m\pi}2 .\]
+%@ m11c | sum(NUM((-log(sqrt((tan(v)+1)**2))/2+log(tan(v)**2+1)/4+atan(tan(v))/2)-(v/2-log(sqrt((sin(v)+cos(v))**2))/2),-j*pi/2) for v,j in ((Q(1,2),0),(Q(3,1),1),(Q(6,1),2))) == 0 | x2-\frac12\ln\lvert\sin x+\cos x\rvert-\frac{m\pi}2 .\]
+The two answers differ by the constant $-\frac{m\pi}2$ on each interval where both are defined. The first method is shorter and holds also where $\cos x=0$.
+
+\medskip\emph{A definite integral.} On $\left[0,\frac\pi2\right]$ both $\sin x$ and $\cos x$ are non-negative and $(\sin x+\cos x)^2=1+2\sin x\cos x\ge1$, so $\sin x+\cos x\ge1>0$ and the integrand is continuous. Since $\sin0+\cos0=1=\sin\frac\pi2+\cos\frac\pi2$, both logarithms vanish and
+\[\int_0^{\pi/2}\frac{\sin x}{\sin x+\cos x}\,dx=\frac\pi4\approx0.7854 .\]
+%@ m11d | NUM(Integral(sin(x)/(sin(x)+cos(x)),(x,0,pi/2)),pi/4) == 0 and RND(pi/4,4) == Q(7854,10000) | \sin x}{\sin x+\cos x}\,dx=\frac\pi4\approx0.7854 .\]
+The integrand increases from $0$ to $1$, because its derivative is $\frac{1}{(\sin x+\cos x)^2}>0$. So the integral lies between $0$ and $\frac\pi2\approx1.5708$, and $\frac\pi4$ is exactly half of the upper bound. (A symmetry argument in the proofs group of the bank explains why.)
+%@ m11e | simplify(diff(sin(x)/(sin(x)+cos(x)),x)-1/(sin(x)+cos(x))**2) == 0 and RND(pi/2,4) == Q(15708,10000) | \pi4$ is exactly half of the upper bound. (A symmetry argument in the proofs group of the bank explains why.)
+
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=1.1cm]
+  \draw[->] (-1,0) -- (5.9,0) node[right] {$x$};
+  \draw[->] (0,-1.7) -- (0,2.9) node[above] {$y$};
+  \draw[dashed,gray] (-0.7854,-1.5) -- (-0.7854,2.7);
+  \draw[dashed,gray] (2.3562,-1.5) -- (2.3562,2.7);
+  \draw[dashed,gray] (5.4978,-1.5) -- (5.4978,2.7);
+  \fill[blue!15] (0,0) -- plot[domain=0:1.5708,samples=40,variable=\t] ({\t},{sin(\t r)/(sin(\t r)+cos(\t r))}) -- (1.5708,0) -- cycle;
+  \begin{scope}
+    \clip (-0.95,-1.5) rectangle (5.65,2.7);
+    \draw[thick,blue!70!black] plot[domain=-0.65:2.22,samples=100,variable=\t] ({\t},{sin(\t r)/(sin(\t r)+cos(\t r))});
+    \draw[thick,blue!70!black] plot[domain=2.5:5.36,samples=100,variable=\t] ({\t},{sin(\t r)/(sin(\t r)+cos(\t r))});
+  \end{scope}
+  \fill (0.7854,0.5) circle (1.7pt);
+%@ f10-a | NUM(sin(pi/4)/(sin(pi/4)+cos(pi/4)),Q(1,2)) == 0 and RND(pi/4,4) == Q(7854,10000) | \fill (0.7854,0.5) circle (1.7pt);
+  \fill (1.5708,1) circle (1.7pt);
+%@ f10-b | NUM(sin(pi/2)/(sin(pi/2)+cos(pi/2)),1) == 0 and RND(3*pi/4,4) == Q(23562,10000) and RND(7*pi/4,4) == Q(54978,10000) | \fill (1.5708,1) circle (1.7pt);
+  \node[right,font=\small] at (0.9,0.35) {$(\pi/4,1/2)$};
+  \node[above left,font=\small] at (1.57,1.05) {$(\pi/2,1)$};
+  \node[below,font=\small] at (-0.79,-1.55) {$-\pi/4$};
+  \node[below,font=\small] at (2.36,-1.55) {$3\pi/4$};
+  \node[below,font=\small] at (5.5,-1.55) {$7\pi/4$};
+  \node[below,font=\small] at (1.57,0) {$\pi/2$};
+\end{tikzpicture}\\*[4pt]
+\small The integrand $\sin x/(\sin x+\cos x)$, its gaps (dashed) and the region for the definite integral over $[0,\pi/2]$, with area $\pi/4$.
+\end{center}
 \end{exmp}
 
 \begin{think}{Two answers}{twoanswers}
@@ -372,7 +1070,9 @@ Let $f$ and $g$ be rational functions with $g$ not constant. If $\int f(x)\,e^{g
 \[R'+g'R=f .\]
 \end{thm}
 %%@omitted liouville
-\emph{We do not prove Theorem~\ref{thm:liouville}.} It is a theorem of Liouville (1830s) whose proof uses differential algebra and is beyond this course; it is the one result of this section that is quoted and not proved, and no appendix section supplies it. The converse is easy and we have already used it: if $R'+g'R=f$ then $\frac d{dx}\left(Re^g\right)=\left(R'+g'R\right)e^g=fe^g$. The next theorem shows that for the integrands of interest the equation $R'+g'R=f$ has \emph{no} rational solution. Its proof uses only Euclid's lemma (Theorem~\ref{8.5-thm:euclid}) and the degrees of polynomials.
+\emph{We do not prove Theorem~\ref{thm:liouville}.} It is a theorem of Liouville (1830s) whose proof uses differential algebra and is beyond this course; it is quoted and not proved, and no appendix section supplies it. The converse is easy and we have already used it: if $R'+g'R=f$ then $\frac d{dx}\left(Re^g\right)=\left(R'+g'R\right)e^g=fe^g$.
+
+\medskip\emph{What rests on what.} Every statement in this section of the form ``this function has \emph{no} elementary antiderivative'' rests on the quoted criterion. What we prove ourselves, with no quoted input, is the algebra: for certain $f$ and $g$ the equation $R'+g'R=f$ has \emph{no} rational solution. The proof uses only Euclid's lemma (Theorem~\ref{8.5-thm:euclid}) and the degrees of polynomials.
 
 \begin{thm}{No rational solution}{norat}
 \begin{enumerate}[label=(\alph*)]
@@ -381,24 +1081,72 @@ Let $f$ and $g$ be rational functions with $g$ not constant. If $\int f(x)\,e^{g
 \end{enumerate}
 \end{thm}
 \begin{proof}
-Write $R=\frac PQ$ in lowest terms ($P$ and $Q$ polynomials with no common nonconstant factor). In case (a) put $s=1$ and in case (b) put $s=x$ and $h=1$. Multiplying the equation by $sQ^2$ turns it, in both cases, into
+
+\medskip\emph{Hypotheses.} $R$ is a rational function that satisfies the equation at every point of some interval on which both sides are defined. We derive a contradiction.
+
+\medskip\emph{Step 0: one polynomial equation for both cases.} Write $R=\frac PQ$ in lowest terms: $P$ and $Q\ne0$ are polynomials with no common nonconstant factor. In case (a) put $s=1$. In case (b) put $s=x$ and $h=1$. By the Quotient Rule $R'=\frac{P'Q-PQ'}{Q^2}$, so both equations read
+\[\frac{P'Q-PQ'+hPQ}{Q^2}=\frac1s .\]
+Multiplying by $sQ^2$ gives
 \[s\left(P'Q-PQ'+hPQ\right)=Q^2 .\tag{$*$}\]
+Both sides are polynomials that agree at infinitely many points, so $(*)$ is an identity of polynomials.
 
-\emph{Step 1: $Q$ is constant.} Suppose not. Let $p$ be an irreducible factor of $Q$ and write $Q=p^mT$ with $m\ge1$ and $p$ not dividing $T$. Then $Q'=mp^{m-1}p'T+p^mT'$, and
-\[P'Q-PQ'+hPQ=p^{m-1}\left[p\,P'T-mPp'T-p\,PT'+p\,hPT\right]=p^{m-1}\,W,\qquad W=p\,U-mPp'T,\]
-where $U=P'T-PT'+hPT$. We claim that $p$ does not divide $W$. If it did, $p$ would divide $mPp'T$. But $p$ does not divide $P$ (otherwise $P$ and $Q$ would have the common factor $p$), $p$ does not divide $T$ (choice of $m$), $p$ does not divide $m$ (a nonzero constant), and $p$ does not divide $p'$ (the polynomial $p'$ is nonzero with degree less than $\deg p$). By Euclid's lemma (Theorem~\ref{8.5-thm:euclid}) applied repeatedly, $p$ does not divide the product $mPp'T$, a contradiction. So $p\nmid W$.
+\medskip\emph{Step 1: $Q$ is constant. Setting up.} Suppose not. A nonconstant polynomial has an irreducible factor $p$. Write $Q=p^mT$, where $m\ge1$ is chosen so that $p$ does not divide $T$. By the Product and Chain Rules, $Q'=mp^{m-1}p'T+p^mT'$.
 
-Now $(*)$ reads $s\,p^{m-1}W=p^{2m}T^2$, and cancelling $p^{m-1}$ gives $sW=p^{m+1}T^2$. Hence $p$ divides $sW$. If $s=1$ then $p$ divides $W$, which is false. If $s=x$, Euclid's lemma gives $p\mid x$ or $p\mid W$; the second is false, so $p$ divides $x$, and since $p$ is not constant, $p=cx$ for a constant $c\ne0$. Then $x=p/c$, and $sW=p^{m+1}T^2$ gives $W=c\,p^mT^2$, which is divisible by $p$ (because $m\ge1$): again a contradiction. So $Q$ is constant, and $R$ is a polynomial (absorb the constant into $P$): $Q=1$.
+\medskip\emph{Step 1, factoring.}
+\begin{align*}
+P'Q-PQ'+hPQ&=p^mP'T-mPp^{m-1}p'T-p^mPT'+p^mhPT &&\text{(insert $Q$, $Q'$)}\\
+&=p^{m-1}\big[p\,P'T-mPp'T-p\,PT'+p\,hPT\big] &&\text{(factor out $p^{m-1}$)}\\
+&=p^{m-1}\,W &&\text{(name the bracket $W$)}
+\end{align*}
+where $W=p\,U-mPp'T$ and $U=P'T-PT'+hPT$.
 
-\emph{Step 2: $R=P$ is not a polynomial solution.} (a) If $P=0$ the equation says $0=1$. If $P\ne0$, then $\deg(hP)=\deg h+\deg P\ge\deg P+1>\deg P'$, so $\deg\left(P'+hP\right)=\deg h+\deg P\ge1$, but the right side $1$ has degree $0$. (b) The equation $P'+P=\frac1x$ gives $x\left(P'+P\right)=1$; at $x=0$ the left side is $0$ and the right side is $1$. In both cases there is no solution.
+\medskip\emph{Step 1, the key claim: $p$ does not divide $W$.} If $p$ divided $W$, then, since $p$ divides $pU$, it would divide $mPp'T$. Look at the factors one at a time.
+\begin{itemize}[nosep]
+  \item $p$ does not divide the nonzero constant $m$.
+  \item $p$ does not divide $P$: otherwise $P$ and $Q$ would have the common factor $p$.
+  \item $p$ does not divide $T$: this was the choice of $m$.
+  \item $p$ does not divide $p'$: the polynomial $p'$ is not zero (as $p$ is not constant) and has degree less than $\deg p$.
+\end{itemize}
+By Euclid's lemma (Theorem~\ref{8.5-thm:euclid}), applied repeatedly, $p$ then does not divide the product $mPp'T$. This contradiction proves the claim.
+
+\medskip\emph{Step 1, the contradiction.} Now $(*)$ reads $s\,p^{m-1}W=p^{2m}T^2$, and cancelling $p^{m-1}$ gives
+\[sW=p^{m+1}T^2 .\]
+Since $m+1\ge1$, the polynomial $p$ divides $sW$.
+\begin{itemize}[nosep]
+  \item \emph{Case $s=1$:} then $p$ divides $W$, which contradicts the claim.
+  \item \emph{Case $s=x$:} by Euclid's lemma $p$ divides $x$ or $p$ divides $W$. The second is false, so $p$ divides $x$. As $p$ is not constant, $p=cx$ for a constant $c\ne0$. Then $x=\frac pc$, and $sW=p^{m+1}T^2$ becomes $\frac pcW=p^{m+1}T^2$, so $W=c\,p^mT^2$. Since $m\ge1$, $p$ divides $W$: again a contradiction.
+\end{itemize}
+So $Q$ is constant. Absorbing the constant into $P$, we may take $Q=1$, and then $R=P$ is a polynomial.
+
+\medskip\emph{Step 2, case (a): $P'+hP=1$ has no polynomial solution.} If $P=0$, the equation says $0=1$. If $P\ne0$, then $\deg(hP)=\deg h+\deg P\ge\deg P+1$, while $P'$ is $0$ or has degree $\deg P-1$. So the leading term of $hP$ cannot cancel:
+\[\deg\left(P'+hP\right)=\deg h+\deg P\ge1 .\]
+But the right side $1$ has degree $0$.
+
+\medskip\emph{Step 2, case (b): $P'+P=\frac1x$ has no polynomial solution.} Here $(*)$ with $s=x$, $h=1$, $Q=1$ says $x\left(P'+P\right)=1$ for all $x$. At $x=0$ the left side is $0$ and the right side is $1$.
+
+\medskip\emph{Conclusion.} In both cases there is no rational solution.
 \end{proof}
 
 \begin{thm}{Consequences}{conseq}
 The functions $e^{x^2}$, $e^{-x^2}$, $e^{x^3}$, $\frac{e^x}x$ and $\frac1{\ln x}$ (for $x>1$) have no elementary antiderivative.
 \end{thm}
 \begin{proof}
-For $e^{g}$ with $g=x^2,-x^2,x^3$ take $f=1$ in Theorem~\ref{thm:liouville}: an elementary antiderivative would give a rational $R$ with $R'+g'R=1$, where $g'=2x,-2x,3x^2$ is a nonconstant polynomial; this contradicts Theorem~\ref{thm:norat}(a). For $\frac{e^x}x$ take $g=x$ and $f=\frac1x$: Theorem~\ref{thm:norat}(b). For $\frac1{\ln x}$: if $G$ were an elementary antiderivative on $x>1$, then $G(e^u)$ (an elementary function of $u$) would satisfy $\frac d{du}G(e^u)=G'(e^u)\,e^u=\frac{e^u}{\ln e^u}=\frac{e^u}u$ for $u>0$, an elementary antiderivative of $\frac{e^u}u$, which does not exist.
+
+\medskip\emph{What is used.} The quoted criterion (Theorem~\ref{thm:liouville}) and the proved algebra (Theorem~\ref{thm:norat}). In each case we suppose that an elementary antiderivative exists on some interval of the domain.
+
+\medskip\emph{Case 1: $e^{x^2}$, $e^{-x^2}$, $e^{x^3}$.} These are $f\,e^g$ with $f=1$ and $g=x^2,\,-x^2,\,x^3$, rational and not constant. The criterion gives a rational $R$ with $R'+g'R=1$. Here $g'=2x,\,-2x,\,3x^2$ is a nonconstant polynomial. This contradicts Theorem~\ref{thm:norat}(a).
+
+\medskip\emph{Case 2: $\frac{e^x}x$.} Take $f=\frac1x$ and $g=x$. The criterion gives a rational $R$ with $R'+R=\frac1x$. This contradicts Theorem~\ref{thm:norat}(b).
+
+\medskip\emph{Case 3: $\frac1{\ln x}$ for $x>1$.} Suppose that $G$ is an elementary antiderivative on an interval $J$ inside $(1,\infty)$. Then $G(e^u)$ is an elementary function of $u$ (a composition) on the interval of those $u>0$ with $e^u\in J$, and
+\begin{align*}
+\frac d{du}G(e^u)&=G'(e^u)\,e^u &&\text{(Chain Rule)}\\
+&=\frac{e^u}{\ln e^u}=\frac{e^u}u &&\text{($G'(x)=1/\ln x$ and $\ln e^u=u$)}
+\end{align*}
+So $\frac{e^u}u$ would have an elementary antiderivative, contrary to Case~2.
 \end{proof}
+
+The next procedure turns these theorems into habits.
 
 \begin{proc}{Recognizing a non-elementary integral}{nonelem}
 \begin{enumerate}[nosep]
@@ -410,54 +1158,94 @@ For $e^{g}$ with $g=x^2,-x^2,x^3$ take $f=1$ in Theorem~\ref{thm:liouville}: an 
 \end{enumerate}
 \end{proc}
 
+\emph{Exactly what is proved and what is quoted.} For $\int e^{\pm x^2}dx$, $\int\frac{e^x}x\,dx$ and $\int\frac{dx}{\ln x}$ the claim follows from Theorem~\ref{thm:conseq}, that is, from the quoted criterion and our algebra. For $\int\frac{\sin x}x\,dx$, $\int\sin(x^2)\,dx$, $\int\cos(x^2)\,dx$ and $\int\sqrt{1+x^3}\,dx$ we prove nothing: these claims are quoted. The criterion as stated here, for rational $f$ and $g$ with real coefficients, does not cover them (the first three need exponentials with imaginary exponents, and the last belongs to the theory of elliptic integrals).
+
+\medskip\emph{The warning sign is only a warning.} In $\int\sin(\ln x)\,dx$ on $x>0$ the argument $\ln x$ is non-linear and its derivative is absent, yet the integral is elementary: two integrations by parts, or the substitution $x=e^u$ followed by a cyclic integral, give
+\[\int\sin(\ln x)\,dx=\frac x2\Big(\sin(\ln x)-\cos(\ln x)\Big)+C .\]
+%@ ne-sl | ANT(x*(sin(log(x))-cos(log(x)))/2,sin(log(x)),[Q(1,2),Q(2,1),Q(5,1)]) == 0 | x)\,dx=\frac x2\Big(\sin(\ln x)-\cos(\ln x)\Big)+C .\]
+
 \begin{exmp}{Elementary or not?}{m12}
 Decide whether each integral has an elementary antiderivative; find it, or give the numerical value and a rough bracket.
 
 (a) $\displaystyle\int xe^{-x^2}\,dx$. \quad (b) $\displaystyle\int e^{-x^2}\,dx$. \quad (c) $\displaystyle\int_0^1e^{-x^2}\,dx$.
 
-\textbf{Solution.} (a) The exponent $-x^2$ has derivative $-2x$, and $x$ is present up to the factor $-2$. Let $u=-x^2$, $du=-2x\,dx$, $x\,dx=-\frac12\,du$:
-\[\int xe^{-x^2}\,dx=-\frac12\int e^u\,du=-\frac12e^{-x^2}+C .\]
-%@ m12a | ANT(-exp(-x**2)/2,x*exp(-x**2),[Q(1,2),Q(1,1),-Q(3,2),Q(2,1)]) == 0 | =-\frac12e^{-x^2}+C .\]
-\emph{Check.} $\frac d{dx}\left(-\frac12e^{-x^2}\right)=-\frac12e^{-x^2}\cdot(-2x)=xe^{-x^2}$.
+\textbf{Solution.} (a) \emph{Why this method.} We see an exponential with exponent $-x^2$ and a factor $x$. \emph{Question~1:} no formula. \emph{Question~3:} the derivative of the exponent is $-2x$, and $x$ is present up to the factor $-2$. So we substitute; no other method is needed.
 
-(b) Here the derivative $-2x$ is missing. Parts with $u=e^{-x^2}$, $dv=dx$ gives $xe^{-x^2}+2\int x^2e^{-x^2}\,dx$, and parts on the new integral (with $p=x$, $dv=xe^{-x^2}\,dx$) brings back exactly $\int e^{-x^2}\,dx$: the two steps together give the empty identity $I=I$. This is the warning sign. By Theorem~\ref{thm:conseq}, $e^{-x^2}$ has \emph{no} elementary antiderivative. It does have the antiderivative $F(x)=\int_0^xe^{-t^2}\,dt=\frac{\sqrt\pi}2\operatorname{erf}x$ (Figure~3), with $F'(x)=e^{-x^2}$, $F(1)\approx0.7468$, and, from a later section on improper integrals, $F(x)\to\frac{\sqrt\pi}2\approx0.8862$ as $x\to\infty$.
-%@ m12b | ANT(sqrt(pi)*erf(x)/2,exp(-x**2),[Q(1,2),Q(1,1),-Q(3,2),Q(2,1)]) == 0 and integrate(exp(-x**2),(x,0,oo)) == sqrt(pi)/2 | $F(x)\to\frac{\sqrt\pi}2\approx0.8862$ as $x\to\infty$.
+\medskip Let $u=-x^2$, $du=-2x\,dx$, $x\,dx=-\frac12\,du$, with $u\le0$.
+\[\int xe^{-x^2}\,dx=-\frac12\int e^u\,du=-\frac12e^u+C=-\frac12e^{-x^2}+C .\]
+%@ m12a | ANT(-exp(-x**2)/2,x*exp(-x**2),[Q(1,2),Q(1,1),-Q(3,2),Q(7,5)]) == 0 | \int e^u\,du=-\frac12e^u+C=-\frac12e^{-x^2}+C .\]
+\emph{Conclusion:} elementary, on all of $\mathbb R$. \emph{Check:} $\frac d{dx}\left(-\frac12e^{-x^2}\right)=-\frac12e^{-x^2}\cdot(-2x)=xe^{-x^2}$.
 
-(c) By the Fundamental Theorem, $\int_0^1e^{-x^2}\,dx=F(1)\approx0.7468$; no antiderivative formula is needed. We can also bracket it by hand with two inequalities from Calculus~I, valid for all $t$: $e^{-t}\ge1-t$ (the graph of $e^{-t}$ lies above its tangent line at $t=0$) and $e^t\ge1+t$ for $t\ge0$, hence $e^{-t}\le\frac1{1+t}$. With $t=x^2$, for $0\le x\le1$,
-\[1-x^2\le e^{-x^2}\le\frac1{1+x^2},\qquad\text{so}\qquad\int_0^1\left(1-x^2\right)dx=\frac23\le\int_0^1e^{-x^2}\,dx\le\int_0^1\frac{dx}{1+x^2}=\frac\pi4 .\]
-Numerically $0.6667\le0.7468\le0.7854$.
-%@ m12c | NUM(Integral(exp(-x**2),(x,0,1)),sqrt(pi)*erf(1)/2) == 0 and Q(2,3) < Integral(exp(-x**2),(x,0,1)).evalf(30) and Integral(exp(-x**2),(x,0,1)).evalf(30) < (pi/4).evalf(30) and abs(float(sqrt(pi)*erf(1)/2)-0.7468) < 1e-4 and integrate(1-x**2,(x,0,1)) == Q(2,3) and integrate(1/(1+x**2),(x,0,1)) == pi/4 | Numerically $0.6667\le0.7468\le0.7854$.
+\medskip (b) \emph{Why a method is not available.} \emph{Question~1:} no formula. \emph{Question~3:} the derivative $-2x$ is missing. With $u=x^2$ and $x>0$ we get $dx=\frac{du}{2\sqrt u}$ and $\int\frac{e^{-u}}{2\sqrt u}\,du$, no simpler. \emph{Question~4:} try parts.
+\[u=e^{-x^2},\ dv=dx,\ du=-2xe^{-x^2}dx,\ v=x:\quad\int e^{-x^2}dx=xe^{-x^2}+2\int x^2e^{-x^2}dx .\]
+For the new integral take
+\[p=x,\ dv=xe^{-x^2}dx,\ dp=dx,\ v=-\frac12e^{-x^2}:\quad\int x^2e^{-x^2}dx=-\frac x2e^{-x^2}+\frac12\int e^{-x^2}dx .\]
+%@ m12p | simplify(diff(-x*exp(-x**2)/2,x)+exp(-x**2)/2-x**2*exp(-x**2)) == 0 | -x^2}dx=-\frac x2e^{-x^2}+\frac12\int e^{-x^2}dx .\]
+Inserting the second line into the first, the terms $xe^{-x^2}$ cancel and we are left with $\int e^{-x^2}dx=\int e^{-x^2}dx$: an empty identity. This is the warning sign, but not a proof.
+
+\medskip\emph{Question~7.} By Theorem~\ref{thm:conseq}, $e^{-x^2}$ has \emph{no} elementary antiderivative. (This uses the quoted criterion: it would give a rational $R$ with $R'-2xR=1$, which Theorem~\ref{thm:norat}(a) excludes.)
+
+\medskip\emph{Conclusion:} not elementary. It does have the antiderivative $F(x)=\int_0^xe^{-t^2}\,dt=\frac{\sqrt\pi}2\operatorname{erf}x$ on all of $\mathbb R$ (Figure~3), with $F'(x)=e^{-x^2}>0$, so $F$ increases; $F(0)=0$ and, computed numerically, $F(1)\approx0.7468$.
+%@ m12b | ANT(sqrt(pi)*erf(x)/2,exp(-x**2),[Q(1,2),Q(1,1),-Q(3,2),Q(7,5)]) == 0 and RND(sqrt(pi)*erf(1)/2,4) == Q(7468,10000) | (0)=0$ and, computed numerically, $F(1)\approx0.7468$.
+We also quote, without proof here, that $F(x)\to\frac{\sqrt\pi}2\approx0.8862$ as $x\to\infty$; a later section on improper integrals explains what such a limit means.
+%@ m12l | limit(sqrt(pi)*erf(x)/2,x,oo) == sqrt(pi)/2 and RND(sqrt(pi)/2,4) == Q(8862,10000) | \approx0.8862$ as $x\to\infty$; a later section on improper integrals explains what such a limit means.
+
+\medskip (c) \emph{Why this method.} The integrand has no elementary antiderivative, by (b). By the Fundamental Theorem the integral is still the number $F(1)$; we pin it down by comparing $e^{-x^2}$ with simpler functions. It is continuous on $[0,1]$ and positive.
+
+\medskip\emph{Step 1: a lower bound for $e^{-s}$.} Let $h(s)=e^{-s}-1+s$. Then $h'(s)=1-e^{-s}$ is negative for $s<0$ and positive for $s>0$, so $h(s)\ge h(0)=0$. Hence $e^{-s}\ge1-s$ for all $s$.
+
+\medskip\emph{Step 2: an upper bound.} In the same way $e^s\ge1+s$ for all $s$ (apply Step~1 with $-s$ in place of $s$). For $s\ge0$ both sides are positive, so $e^{-s}\le\frac1{1+s}$.
+
+\medskip\emph{Step 3: integrate.} With $s=x^2$,
+\[1-x^2\le e^{-x^2}\le\frac1{1+x^2},\qquad\text{so}\qquad\int_0^1\left(1-x^2\right)dx\le\int_0^1e^{-x^2}\,dx\le\int_0^1\frac{dx}{1+x^2}.\]
+The outer integrals are $1-\frac13=\frac23$ and $\tan^{-1}1=\frac\pi4$.
+%@ m12i | integrate(1-x**2,(x,0,1)) == Q(2,3) and atan(1) == pi/4 and 1-Q(1,3) == Q(2,3) | are $1-\frac13=\frac23$ and $\tan^{-1}1=\frac\pi4$.
+
+\medskip\emph{Conclusion.}
+\[0.6666<\frac23\le\int_0^1e^{-x^2}\,dx\le\frac\pi4<0.7854 .\]
+%@ m12c | Q(6666,10000) < Q(2,3) and (pi/4).evalf(30) < Q(7854,10000) and RND(pi/4,4) == Q(7854,10000) | \frac23\le\int_0^1e^{-x^2}\,dx\le\frac\pi4<0.7854 .\]
+
+\medskip\emph{Check.} A numerical value, $0.7468$, lies inside the bracket. The crudest bracket, from the minimum $e^{-1}\approx0.3679$ and the maximum $1$ of the integrand, is much wider.
+%@ m12k | NUM(Integral(exp(-x**2),(x,0,1)),sqrt(pi)*erf(1)/2) == 0 and RND(Integral(exp(-x**2),(x,0,1)),4) == Q(7468,10000) and RND(exp(-1),4) == Q(3679,10000) | $ and the maximum $1$ of the integrand, is much wider.
 
 \begin{center}
 \begin{tikzpicture}
   \begin{scope}[x=1.6cm,y=2.8cm]
     \draw[->] (-0.4,0) -- (2.7,0) node[right] {$x$};
-    \draw[->] (0,-0.05) -- (0,1.25) node[above] {$y$};
+    \draw[->] (0,-0.05) -- (0,1.3) node[above] {$y$};
     \fill[blue!15] (0,0) -- plot[domain=0:1,samples=40,variable=\t] ({\t},{exp(-\t*\t)}) -- (1,0) -- cycle;
     \draw[very thick,blue!70!black,domain=-0.4:2.6,samples=80,variable=\t] plot ({\t},{exp(-\t*\t)});
-    \fill (0,1) circle (1.5pt) node[above left,font=\small] {$(0,1)$};
-%@ f3-a | exp(-0**2) == 1 | \fill (0,1) circle (1.5pt) node[above left,font=\small] {$(0,1)$};
-    \fill (1,0.3679) circle (1.5pt) node[above right,font=\small] {$(1,e^{-1})$};
-%@ f3-b | abs(float(exp(-1))-0.3679) < 1e-4 and exp(-1**2) == exp(-1) | \fill (1,0.3679) circle (1.5pt) node[above right,font=\small] {$(1,e^{-1})$};
+    \draw[dashed,red!70!black,domain=0:1,samples=30,variable=\t] plot ({\t},{1-\t*\t});
+    \draw[dotted,thick,domain=0:1,samples=30,variable=\t] plot ({\t},{1/(1+\t*\t)});
+    \fill (0,1) circle (1.5pt);
+%@ f3-a | exp(-Integer(0)**2) == 1 | \fill (0,1) circle (1.5pt);
+    \node[above left,font=\small] at (0,1) {$(0,1)$};
+    \fill (1,0.3679) circle (1.5pt);
+%@ f3-b | RND(exp(-1),4) == Q(3679,10000) | \fill (1,0.3679) circle (1.5pt);
+    \node[right,font=\small] at (1.06,0.40) {$(1,1/e)$};
+    \node[right,font=\small] at (1.04,0.62) {$(1,1/2)$};
+    \fill (1,0.5) circle (1.5pt);
+%@ f3-e | Q(1,1+1) == Q(1,2) and 1-1**2 == 0 | \fill (1,0.5) circle (1.5pt);
     \node[below,font=\small] at (1,0) {$1$};
-    \node[font=\small] at (0.5,0.22) {area $\approx0.7468$};
-    \node[font=\small\bfseries] at (1.1,-0.4) {(a) $y=e^{-x^2}$};
+    \node[font=\small] at (0.42,0.25) {$0.7468$};
+    \node[font=\small\bfseries] at (1.1,-0.4) {(a) the integrand};
   \end{scope}
-  \begin{scope}[xshift=7.4cm,x=1.4cm,y=3.2cm]
+  \begin{scope}[xshift=7.8cm,x=1.4cm,y=3.2cm]
     \draw[->] (-0.2,0) -- (3.3,0) node[right] {$x$};
-    \draw[->] (0,-0.05) -- (0,1.05) node[above] {$y$};
+    \draw[->] (0,-0.05) -- (0,1.1) node[above] {$y$};
     \draw[dashed,gray] (0,0.8862) -- (3.2,0.8862);
-    \node[left,font=\small] at (0,0.8862) {$\frac{\sqrt\pi}2$};
+    \node[left,font=\small] at (0,0.8862) {$0.886$};
     \draw[very thick,green!50!black] plot[smooth] coordinates {(0,0) (0.25,0.2449) (0.5,0.4613) (0.75,0.6302) (1,0.7468) (1.25,0.8179) (1.5,0.8562) (1.75,0.8744) (2,0.8821) (2.25,0.8849) (2.5,0.8859) (2.75,0.8861) (3,0.8862)};
-%@ f3-c | (lambda L: all(abs(float(sqrt(pi)*erf(Q(i,4))/2)-L[i]) < 1e-4 for i in range(len(L))))((0,0.2449,0.4613,0.6302,0.7468,0.8179,0.8562,0.8744,0.8821,0.8849,0.8859,0.8861,0.8862)) | \draw[very thick,green!50!black] plot[smooth] coordinates {(0,0) (0.25,0.2449) (0.5,0.4613) (0.75,0.6302) (1,0.7468) (1.25,0.8179) (1.5,0.8562) (1.75,0.8744) (2,0.8821) (2.25,0.8849) (2.5,0.8859) (2.75,0.8861) (3,0.8862)};
-    \fill (1,0.7468) circle (1.5pt) node[below right,font=\small] {$(1,F(1))$};
-%@ f3-d | NUM(Integral(exp(-x**2),(x,0,1)),sqrt(pi)*erf(1)/2) == 0 and abs(float(sqrt(pi)/2)-0.8862) < 1e-4 | \fill (1,0.7468) circle (1.5pt) node[below right,font=\small] {$(1,F(1))$};
+%@ f3-c | (lambda L: sum(abs(float(sqrt(pi)*erf(Q(i,4))/2)-L[i]) < 1e-4 for i in range(13)))((0,0.2449,0.4613,0.6302,0.7468,0.8179,0.8562,0.8744,0.8821,0.8849,0.8859,0.8861,0.8862)) == 13 | \draw[very thick,green!50!black] plot[smooth] coordinates {(0,0) (0.25,0.2449) (0.5,0.4613) (0.75,0.6302) (1,0.7468) (1.25,0.8179) (1.5,0.8562) (1.75,0.8744) (2,0.8821) (2.25,0.8849) (2.5,0.8859) (2.75,0.8861) (3,0.8862)};
+    \fill (1,0.7468) circle (1.5pt);
+%@ f3-d | RND(sqrt(pi)*erf(1)/2,4) == Q(7468,10000) and RND(sqrt(pi)/2,3) == Q(886,1000) | \fill (1,0.7468) circle (1.5pt);
+    \node[below right,font=\small] at (1,0.72) {$(1,F(1))$};
     \node[below,font=\small] at (1,0) {$1$};
-    \node[font=\small\bfseries] at (1.5,-0.3) {(b) $F(x)=\int_0^xe^{-t^2}\,dt$};
+    \node[font=\small\bfseries] at (1.5,-0.35) {(b) the area function $F$};
   \end{scope}
-\end{tikzpicture}
+\end{tikzpicture}\\*[4pt]
+\small Figure 3. (a) The graph of $e^{-x^2}$; the shaded area from $0$ to $1$ is $F(1)\approx0.7468$. The dashed curve $1-x^2$ and the dotted curve $1/(1+x^2)$ give the bracket of part (c). (b) The area function $F(x)=\int_0^xe^{-t^2}\,dt$: it is an antiderivative of $e^{-x^2}$, increasing and levelling off at $\surd\pi/2\approx0.886$ (dashed; this limit is quoted), although no elementary formula for it exists. The vertical scales of the panels differ.
 \end{center}
-\begin{center}\small Figure 3. (a) The graph of $e^{-x^2}$; the shaded area from $0$ to $1$ is $F(1)\approx0.7468$. (b) The area function $F(x)=\int_0^xe^{-t^2}\,dt$: it is an antiderivative of $e^{-x^2}$, increasing and levelling off at $\frac{\sqrt\pi}2\approx0.886$ (dashed), although no elementary formula for it exists. The vertical scales are $2.8$ cm and $3.2$ cm per unit.\end{center}
 \end{exmp}
 
 \begin{kc}{Elementary or not?}{kc3}
@@ -470,7 +1258,7 @@ A student tries parts, three substitutions and a table on $\int e^{-x^2}\,dx$, f
 
 \subsection*{Looking ahead}
 
-When an integral cannot be done in closed form, or when the closed form is too long to be useful, the value of a \emph{definite} integral can still be approximated to any accuracy. The next sections introduce the use of tables and computer algebra (a table entry is a claim to be checked by differentiation, as above), numerical integration with error bounds, and improper integrals, which will give the value $\int_0^\infty e^{-x^2}\,dx=\frac{\sqrt\pi}2$ quoted in Example~\ref{ex:m12}. In the chapters on series, a function such as $\int_0^xe^{-t^2}\,dt$ will be computed by integrating the series of $e^{-t^2}$ term by term; that is how calculators evaluate it.
+When an integral cannot be done in closed form, or when the closed form is too long to be useful, the value of a \emph{definite} integral can still be approximated to any accuracy. The next sections introduce the use of tables and computer algebra (a table entry is a claim to be checked by differentiation, as above), numerical integration with error bounds, and improper integrals, which give a precise meaning to the value $\int_0^\infty e^{-x^2}\,dx=\frac{\sqrt\pi}2$ quoted in Example~\ref{ex:m12} (the value itself is proved in a later course). In the chapters on series, a function such as $\int_0^xe^{-t^2}\,dt$ will be computed by integrating the series of $e^{-t^2}$ term by term; that is one practical way to evaluate it.
 
 % =====================================================================
 \subsection*{Example bank}
@@ -488,161 +1276,430 @@ When an integral cannot be done in closed form, or when the closed form is too l
 
 \subsection*{Group 1: Rewrite first}
 
+In both examples of this group the whole difficulty disappears with one algebraic step.
+
 \begin{exmp}{Expand and split}{b1}
 Evaluate $\displaystyle\int\frac{\left(\sqrt x+3\right)^2}x\,dx$ on $x>0$.
 
-\textbf{Solution.} Expand the square: $\left(\sqrt x+3\right)^2=x+6\sqrt x+9$. Divide each term by $x$ (a numerator may be split): $\frac{x}x+\frac{6\sqrt x}x+\frac9x=1+6x^{-1/2}+\frac9x$. Integrate each term with the power rule and $\int\frac{dx}x=\ln x$ (for $x>0$):
+\textbf{Solution.} \emph{Why this method.} We see a square of a sum over a single power of $x$. \emph{Question~1:} no formula. \emph{Question~2:} expanding and splitting turns the integrand into powers of $x$. This is cheaper than question~3 (shown below as a second method).
+
+\medskip\emph{Step 1: expand.} $\left(\sqrt x+3\right)^2=x+6\sqrt x+9$.
+
+\emph{Step 2: split over the denominator.}
+\[\frac{x+6\sqrt x+9}x=1+6x^{-1/2}+\frac9x .\]
+%@ b1s | sum(NUM((sqrt(v)+3)**2/v,1+6/sqrt(v)+9/v) for v in (Q(1,2),Q(4,1))) == 0 | \[\frac{x+6\sqrt x+9}x=1+6x^{-1/2}+\frac9x .\]
+\emph{Step 3: integrate term by term} (power rule, and formula (10) with $\lvert x\rvert=x$ because $x>0$):
 \[\int\left(1+6x^{-1/2}+\frac9x\right)dx=x+6\cdot\frac{x^{1/2}}{1/2}+9\ln x+C=x+12\sqrt x+9\ln x+C .\]
-%@ b1 | ANT(x+12*sqrt(x)+9*log(x),(sqrt(x)+3)**2/x,[Q(1,2),Q(1,1),Q(4,1),Q(9,1)]) == 0 | =x+12\sqrt x+9\ln x+C .\]
-\emph{Check.} $\frac d{dx}\left(x+12\sqrt x+9\ln x\right)=1+\frac6{\sqrt x}+\frac9x=\frac{x+6\sqrt x+9}x=\frac{(\sqrt x+3)^2}x$.
+%@ b1 | ANT(x+12*sqrt(x)+9*log(x),(sqrt(x)+3)**2/x,[Q(1,2),Q(1,1),Q(4,1),Q(9,1)]) == 0 | \frac{x^{1/2}}{1/2}+9\ln x+C=x+12\sqrt x+9\ln x+C .\]
+
+\medskip\emph{Conclusion.} The formula holds on $(0,\infty)$.
+
+\medskip\emph{Check.} $\frac d{dx}\left(x+12\sqrt x+9\ln x\right)=1+\frac6{\sqrt x}+\frac9x=\frac{x+6\sqrt x+9}x=\frac{(\sqrt x+3)^2}x$.
+
+\medskip\emph{A second method, and the constant between the answers.} Question~3: let $u=\sqrt x+3$, so $x=(u-3)^2$ and $dx=2(u-3)\,du$ with $u>3$. Then
+\[\int\frac{u^2\cdot2(u-3)}{(u-3)^2}\,du=\int\frac{2u^2}{u-3}\,du=\int\left(2u+6+\frac{18}{u-3}\right)du=u^2+6u+18\ln(u-3).\]
+%@ b1d | simplify(2*x**2/(x-3)-(2*x+6+18/(x-3))) == 0 | \left(2u+6+\frac{18}{u-3}\right)du=u^2+6u+18\ln(u-3).\]
+With $u=\sqrt x+3$ and $18\ln\sqrt x=9\ln x$ this is $x+12\sqrt x+9\ln x+27$. It needs a division and differs from the first answer by the constant $27$.
+%@ b1c | sum(NUM((sqrt(v)+3)**2+6*(sqrt(v)+3)+18*log(sqrt(v))-(v+12*sqrt(v)+9*log(v)),27) for v in (Q(1,2),Q(4,1),Q(9,1))) == 0 | and differs from the first answer by the constant $27$.
 \end{exmp}
 
 \begin{exmp}{Multiply by a conjugate}{b2}
 Evaluate $\displaystyle\int\frac{dx}{1+\sin x}$ on an interval where $\cos x\ne0$.
 
-\textbf{Solution.} Nothing in the table fits, but $1-\sin^2x=\cos^2x$ makes a product of conjugates useful. Multiply the numerator and denominator by $1-\sin x$:
-\[\frac1{1+\sin x}=\frac{1-\sin x}{(1+\sin x)(1-\sin x)}=\frac{1-\sin x}{1-\sin^2x}=\frac{1-\sin x}{\cos^2x}=\sec^2x-\sec x\tan x .\]
-Both terms are in the table (formulas (5) and (7)):
+\textbf{Solution.} \emph{Why this method.} We see a constant plus a sine in a denominator. \emph{Question~1:} no formula. \emph{Question~3:} $u=\sin x$ gives $dx=\frac{du}{\cos x}$ with $\cos x=\pm\sqrt{1-u^2}$, so $\int\frac{du}{(1+u)(\pm\sqrt{1-u^2})}$: a root and a sign appear. \emph{Question~2:} since $1-\sin^2x=\cos^2x$, multiplying by the conjugate $1-\sin x$ makes the denominator a single square.
+
+\medskip\emph{Step 1: rewrite.} Where $\cos x\ne0$ we have $1-\sin x\ne0$, and
+\begin{align*}
+\frac1{1+\sin x}&=\frac{1-\sin x}{(1+\sin x)(1-\sin x)} &&\text{(multiply by $1$)}\\
+&=\frac{1-\sin x}{1-\sin^2x} &&\text{(difference of squares)}\\
+&=\frac{1-\sin x}{\cos^2x} &&\text{(Pythagorean identity)}\\
+&=\sec^2x-\sec x\tan x &&\text{(split)}
+\end{align*}
+%@ b2s | sum(NUM(1/(1+sin(v)),sec(v)**2-sec(v)*tan(v)) for v in (Q(1,2),Q(2,1),Q(4,1))) == 0 | &=\sec^2x-\sec x\tan x &&\text{(split)}
+\emph{Step 2: integrate} with formulas (5) and (7) of Section~8.1:
 \[\int\frac{dx}{1+\sin x}=\tan x-\sec x+C .\]
-%@ b2 | ANT(tan(x)-sec(x),1/(1+sin(x)),[Q(1,2),Q(1,1),Q(3,2),-Q(1,1)]) == 0 | =\tan x-\sec x+C .\]
-\emph{Check.} $\frac d{dx}(\tan x-\sec x)=\sec^2x-\sec x\tan x=\frac{1-\sin x}{\cos^2x}=\frac{1-\sin x}{(1-\sin x)(1+\sin x)}=\frac1{1+\sin x}$.
+%@ b2 | ANT(tan(x)-sec(x),1/(1+sin(x)),[Q(1,2),Q(1,1),Q(3,1),-Q(1,1)]) == 0 | \[\int\frac{dx}{1+\sin x}=\tan x-\sec x+C .\]
+
+\medskip\emph{Conclusion.} The formula holds on each interval $\left(k\pi-\frac\pi2,\,k\pi+\frac\pi2\right)$.
+
+\medskip\emph{Check.} $\frac d{dx}(\tan x-\sec x)=\sec^2x-\sec x\tan x=\frac{1-\sin x}{\cos^2x}=\frac{1-\sin x}{(1-\sin x)(1+\sin x)}=\frac1{1+\sin x}$.
+
+\medskip\emph{A wider interval.} The integrand is perfectly good at $x=\frac\pi2$, where it equals $\frac12$; only the rewrite needed $\cos x\ne0$. Since $(\sin x-1)(\sin x+1)=-\cos^2x$,
+\[\tan x-\sec x=\frac{\sin x-1}{\cos x}=-\frac{\cos x}{1+\sin x}.\]
+%@ b2e | sum(NUM(tan(v)-sec(v),-cos(v)/(1+sin(v))) for v in (Q(1,2),Q(2,1),Q(4,1))) == 0 | x=\frac{\sin x-1}{\cos x}=-\frac{\cos x}{1+\sin x}.\]
+The last form is differentiable wherever $\sin x\ne-1$, and its derivative is $\frac{\sin x(1+\sin x)+\cos^2x}{(1+\sin x)^2}=\frac1{1+\sin x}$. So it is an antiderivative on the whole of $\left(-\frac\pi2,\frac{3\pi}2\right)$.
+%@ b2w | ANT(-cos(x)/(1+sin(x)),1/(1+sin(x)),[pi/2,Q(2,1),Q(4,1)]) == 0 and Q(1,1+1) == Q(1,2) | on the whole of $\left(-\frac\pi2,\frac{3\pi}2\right)$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=0.65cm]
+  \draw[->] (-2.2,0) -- (5.6,0) node[right] {$x$};
+  \draw[->] (0,-4.4) -- (0,5.2) node[above] {$y$};
+  \draw[dashed,gray] (-1.5708,-4.2) -- (-1.5708,5);
+  \draw[dashed,gray] (4.7124,-4.2) -- (4.7124,5);
+  \begin{scope}
+    \clip (-2,-4.2) rectangle (5.4,5);
+    \draw[thick,blue!70!black] plot[domain=-1.1:4.25,samples=150,variable=\t] ({\t},{1/(1+sin(\t r))});
+    \draw[thick,red!70!black,dashed] plot[domain=-1.1:4.25,samples=150,variable=\t] ({\t},{-cos(\t r)/(1+sin(\t r))});
+  \end{scope}
+  \fill (1.5708,0.5) circle (1.7pt);
+%@ f11-a | Q(1,1+1) == Q(1,2) and sin(pi/2) == 1 and RND(pi/2,4) == Q(15708,10000) | \fill (1.5708,0.5) circle (1.7pt);
+  \fill (1.5708,0) circle (1.7pt);
+%@ f11-b | cos(pi/2)/(1+sin(pi/2)) == 0 and RND(3*pi/2,4) == Q(47124,10000) | \fill (1.5708,0) circle (1.7pt);
+  \node[above,font=\small] at (1.6,0.8) {$(\pi/2,1/2)$};
+  \node[below right,font=\small] at (1.6,-0.1) {$\pi/2$};
+  \node[below,font=\small] at (-1.5708,-4.2) {$-\pi/2$};
+  \node[below,font=\small] at (4.7124,-4.2) {$3\pi/2$};
+  \node[font=\small] at (2.55,3.4) {integrand (solid)};
+  \node[font=\small] at (2.7,-2.6) {antiderivative (dashed)};
+\end{tikzpicture}\\*[4pt]
+\small The integrand $1/(1+\sin x)$ and the antiderivative $-\cos x/(1+\sin x)$. Both pass through $x=\pi/2$ without a gap.
+\end{center}
 \end{exmp}
 
 \subsection*{Group 2: Substitution}
 
+Here an inside function with its derivative is visible, once or twice.
+
 \begin{exmp}{An exponential inside a quadratic}{b3}
 Evaluate $\displaystyle\int\frac{e^x}{e^{2x}+4e^x+13}\,dx$.
 
-\textbf{Solution.} All the $x$ appears in $e^x$, and $e^x\,dx$ is there. Let $u=e^x$, $du=e^x\,dx$, $e^{2x}=u^2$:
+\textbf{Solution.} \emph{Why this method.} We see $x$ only inside $e^x$, and a factor $e^x$ on top. \emph{Question~1:} no formula. \emph{Question~3:} the derivative of the denominator is $2e^{2x}+4e^x$, not a multiple of the numerator; but the inside function $e^x$ has its derivative $e^x$ present. So $u=e^x$.
+
+\medskip\emph{Step 1: substitute.} $u=e^x>0$, $du=e^x\,dx$, $e^{2x}=u^2$, inverse $x=\ln u$:
 \[\int\frac{e^x\,dx}{e^{2x}+4e^x+13}=\int\frac{du}{u^2+4u+13} .\]
-Complete the square: $u^2+4u+13=(u+2)^2+9$ (since $13-4=9>0$, the quadratic has no real root). By formula (11) with $a=3$ and the shift $u+2$ (Theorem~\ref{8.1-thm:quad}(i)),
-\[\int\frac{du}{(u+2)^2+9}=\frac13\tan^{-1}\frac{u+2}3+C=\frac13\tan^{-1}\frac{e^x+2}3+C .\]
-%@ b3 | expand((x+2)**2+9-(x**2+4*x+13)) == 0 and ANT(atan((exp(x)+2)/3)/3,exp(x)/(exp(2*x)+4*exp(x)+13),[0,Q(1,2),Q(1,1),-Q(1,1),Q(2,1)]) == 0 | =\frac13\tan^{-1}\frac{u+2}3+C=\frac13\tan^{-1}\frac{e^x+2}3+C .\]
-\emph{Check.} $\frac d{dx}\frac13\tan^{-1}\frac{e^x+2}3=\frac13\cdot\frac{e^x/3}{1+(e^x+2)^2/9}=\frac{e^x}{9+(e^x+2)^2}=\frac{e^x}{e^{2x}+4e^x+13}$.
+\emph{Step 2: start again.} The new integrand is rational. Its denominator has discriminant $16-52<0$, so there is nothing for partial fractions to split. \emph{Complete the square:}
+\[u^2+4u+13=(u+2)^2-4+13=(u+2)^2+9 .\]
+%@ b3q | expand((x+2)**2+9-(x**2+4*x+13)) == 0 and 4**2-4*13 == -36 | \[u^2+4u+13=(u+2)^2-4+13=(u+2)^2+9 .\]
+\emph{Step 3: integrate.} Put $w=u+2$, $dw=du$, with $w>2$. By formula (11) with $a=3$ (see also Theorem~\ref{8.1-thm:quad}(i)),
+\[\int\frac{dw}{w^2+9}=\frac13\tan^{-1}\frac w3+C .\]
+\emph{Step 4: return,} first to $u$ and then to $x$:
+\[\int\frac{e^x}{e^{2x}+4e^x+13}\,dx=\frac13\tan^{-1}\frac{e^x+2}3+C .\]
+%@ b3 | ANT(atan((exp(x)+2)/3)/3,exp(x)/(exp(2*x)+4*exp(x)+13),[Integer(0),Q(1,2),Q(1,1),-Q(1,1),Q(2,1)]) == 0 | +4e^x+13}\,dx=\frac13\tan^{-1}\frac{e^x+2}3+C .\]
+
+\medskip\emph{Conclusion.} The formula holds for all real $x$.
+
+\medskip\emph{Check.} $\frac d{dx}\,\frac13\tan^{-1}\frac{e^x+2}3=\frac13\cdot\frac{e^x/3}{1+(e^x+2)^2/9}=\frac{e^x}{9+(e^x+2)^2}=\frac{e^x}{e^{2x}+4e^x+13}$.
 \end{exmp}
 
 \begin{exmp}{Two substitutions in a row}{b4}
 Evaluate $\displaystyle\int\frac{\ln(\ln x)}{x\ln x}\,dx$ on $x>1$.
 
-\textbf{Solution.} The factor $\frac1x$ is the derivative of $\ln x$, so let $u=\ln x$, $du=\frac{dx}x$ (here $u>0$):
+\textbf{Solution.} \emph{Why this method.} We see nested logarithms and $\frac1x$. \emph{Question~1:} no formula. \emph{Question~2:} no rewrite helps ($\ln(\ln x)$ cannot be split). \emph{Question~3:} the factor $\frac1x$ is the derivative of the inside function $\ln x$.
+
+\medskip\emph{Step 1: first substitution.} $u=\ln x$, $du=\frac{dx}x$; here $u>0$ because $x>1$, and $x=e^u$.
 \[\int\frac{\ln(\ln x)}{x\ln x}\,dx=\int\frac{\ln u}{u}\,du .\]
-Again the derivative of $\ln u$, which is $\frac1u$, is present. Let $w=\ln u$, $dw=\frac{du}u$:
-\[\int\frac{\ln u}u\,du=\int w\,dw=\frac{w^2}2+C=\frac12\left(\ln u\right)^2+C=\frac12\left(\ln\ln x\right)^2+C .\]
-%@ b4 | ANT(log(log(x))**2/2,log(log(x))/(x*log(x)),[Q(3,1),Q(5,1),Q(10,1),Q(3,2)]) == 0 | =\frac12\left(\ln u\right)^2+C=\frac12\left(\ln\ln x\right)^2+C .\]
-\emph{Check.} $\frac d{dx}\frac12(\ln\ln x)^2=\ln\ln x\cdot\frac1{\ln x}\cdot\frac1x$.
+\emph{Step 2: start again.} Now the derivative of $\ln u$, which is $\frac1u$, is present. Let $w=\ln u$, $dw=\frac{du}u$, with $w$ any real number.
+\[\int\frac{\ln u}u\,du=\int w\,dw=\frac{w^2}2+C .\]
+\emph{Step 3: return,} first to $u$ and then to $x$:
+\[\int\frac{\ln(\ln x)}{x\ln x}\,dx=\frac12\left(\ln u\right)^2+C=\frac12\left(\ln(\ln x)\right)^2+C .\]
+%@ b4 | ANT(log(log(x))**2/2,log(log(x))/(x*log(x)),[Q(3,1),Q(5,1),Q(10,1),Q(3,2)]) == 0 | \ln u\right)^2+C=\frac12\left(\ln(\ln x)\right)^2+C .\]
+
+\medskip\emph{Conclusion.} The formula holds on $(1,\infty)$, where $\ln x>0$ and $\ln(\ln x)$ is defined.
+
+\medskip\emph{Check.} By the Chain Rule twice, $\frac d{dx}\,\frac12(\ln\ln x)^2=\ln(\ln x)\cdot\frac1{\ln x}\cdot\frac1x$, the integrand.
+
+\medskip\emph{Remark.} The single substitution $w=\ln(\ln x)$, $dw=\frac{dx}{x\ln x}$, does both steps at once. It is the same computation; two small steps are easier to find.
 \end{exmp}
 
 \subsection*{Group 3: Products}
 
+Both integrands are products; one needs parts twice, the other a substitution before parts.
+
 \begin{exmp}{A cyclic integral}{b5}
 Evaluate $\displaystyle\int e^{2x}\cos3x\,dx$.
 
-\textbf{Solution.} Let $I=\int e^{2x}\cos3x\,dx$ and $J=\int e^{2x}\sin3x\,dx$. \emph{First parts:} $p=\cos3x$, $dv=e^{2x}dx$, so $dp=-3\sin3x\,dx$ and $v=\frac12e^{2x}$:
+\textbf{Solution.} \emph{Why this method.} We see an exponential times a cosine, both with linear arguments. \emph{Question~1:} no formula. \emph{Question~3:} neither factor is the derivative of the inside of the other; $u=e^{2x}$ gives $\frac12\int\cos\left(\frac32\ln u\right)du$, no simpler. \emph{Question~4:} the pattern $e^{ax}\cos bx$ calls for parts twice and solving (Section~8.2).
+
+\medskip\emph{Notation.} $I=\int e^{2x}\cos3x\,dx$ and $J=\int e^{2x}\sin3x\,dx$.
+
+\medskip\emph{Step 1: first parts.}
+\[p=\cos3x,\quad dv=e^{2x}dx,\qquad dp=-3\sin3x\,dx,\quad v=\frac12e^{2x}:\]
 \[I=\frac12e^{2x}\cos3x+\frac32J .\]
-\emph{Second parts:} $p=\sin3x$, $dv=e^{2x}dx$, $dp=3\cos3x\,dx$, $v=\frac12e^{2x}$:
+\emph{Step 2: second parts,} again with the exponential in $dv$ (the other choice would undo Step~1):
+\[p=\sin3x,\quad dv=e^{2x}dx,\qquad dp=3\cos3x\,dx,\quad v=\frac12e^{2x}:\]
 \[J=\frac12e^{2x}\sin3x-\frac32I .\]
-Substitute $J$ into the first equation: $I=\frac12e^{2x}\cos3x+\frac34e^{2x}\sin3x-\frac94I$. Collect the $I$'s: $\frac{13}4I=e^{2x}\left(\frac12\cos3x+\frac34\sin3x\right)$, so
-\[\int e^{2x}\cos3x\,dx=\frac{e^{2x}\left(2\cos3x+3\sin3x\right)}{13}+C ,\]
-in agreement with Theorem~\ref{8.2-thm:cyc} ($a=2$, $b=3$).
-%@ b5 | Q(1,1)+Q(9,4) == Q(13,4) and ANT(exp(2*x)*(2*cos(3*x)+3*sin(3*x))/13,exp(2*x)*cos(3*x),[Q(1,2),Q(1,1),Q(3,2),-Q(1,1)]) == 0 | in agreement with Theorem~\ref{8.2-thm:cyc} ($a=2$, $b=3$).
+\emph{Step 3: solve for $I$.}
+\begin{align*}
+I&=\frac12e^{2x}\cos3x+\frac34e^{2x}\sin3x-\frac94I &&\text{(insert $J$)}\\
+\frac{13}4I&=e^{2x}\left(\frac12\cos3x+\frac34\sin3x\right) &&\text{(add $\frac94I$; $1+\frac94=\frac{13}4$)}
+\end{align*}
+\emph{Step 4: multiply by $\frac4{13}$} and add the constant:
+\[\int e^{2x}\cos3x\,dx=\frac{e^{2x}\left(2\cos3x+3\sin3x\right)}{13}+C .\]
+%@ b5 | ANT(exp(2*x)*(2*cos(3*x)+3*sin(3*x))/13,exp(2*x)*cos(3*x),[Q(1,2),Q(1,1),Q(3,2),-Q(1,1)]) == 0 and Q(1,1)+Q(9,4) == Q(13,4) | ,dx=\frac{e^{2x}\left(2\cos3x+3\sin3x\right)}{13}+C .\]
+
+\medskip\emph{Conclusion.} The formula holds for all real $x$. It agrees with Theorem~\ref{8.2-thm:cyc} for $a=2$, $b=3$.
+
+\medskip\emph{Check.} By the Product Rule the derivative is $\frac{e^{2x}}{13}\left[4\cos3x+6\sin3x-6\sin3x+9\cos3x\right]=\frac{e^{2x}}{13}\cdot13\cos3x$.
+%@ b5c | expand(2*(2*cos(3*x)+3*sin(3*x))+(-6*sin(3*x)+9*cos(3*x))-13*cos(3*x)) == 0 | \sin3x+9\cos3x\right]=\frac{e^{2x}}{13}\cdot13\cos3x$.
 \end{exmp}
 
 \begin{exmp}{Substitution, then parts}{b6}
 Evaluate $\displaystyle\int x^3e^{-x^2}\,dx$.
 
-\textbf{Solution.} Parts directly would need $\int x^3\,dx$ times $e^{-x^2}$ and gets worse. But $x^3=x^2\cdot x$ and $x\,dx$ is (up to a factor) the derivative of the exponent. Let $u=x^2$, $du=2x\,dx$, $x^3\,dx=u\cdot\frac{du}2$:
+\textbf{Solution.} \emph{Why this method.} We see an odd power of $x$ times $e^{-x^2}$. \emph{Question~1:} no formula. \emph{Question~4} too early: parts with $p=e^{-x^2}$, $dv=x^3dx$ gives
+\[\frac{x^4}4e^{-x^2}+\frac12\int x^5e^{-x^2}\,dx,\]
+%@ b6a | simplify(diff(x**4*exp(-x**2)/4,x)+x**5*exp(-x**2)/2-x**3*exp(-x**2)) == 0 | \[\frac{x^4}4e^{-x^2}+\frac12\int x^5e^{-x^2}\,dx,\]
+a higher power: worse. \emph{Question~3:} $x^3=x^2\cdot x$, and $x$ is, up to a factor, the derivative of the exponent. So substitute first.
+
+\medskip\emph{Step 1: substitute.} $u=x^2\ge0$, $du=2x\,dx$, $x^3\,dx=x^2\cdot x\,dx=u\,\frac{du}2$:
 \[\int x^3e^{-x^2}\,dx=\frac12\int ue^{-u}\,du .\]
-Now parts with $p=u$, $dv=e^{-u}du$, $dp=du$, $v=-e^{-u}$: $\int ue^{-u}\,du=-ue^{-u}+\int e^{-u}\,du=-ue^{-u}-e^{-u}=-(u+1)e^{-u}$. Therefore
+\emph{Step 2: parts.}
+\[p=u,\quad dv=e^{-u}du,\qquad dp=du,\quad v=-e^{-u}.\]
+\[\int ue^{-u}\,du=-ue^{-u}+\int e^{-u}\,du=-ue^{-u}-e^{-u}=-(u+1)e^{-u}.\]
+\emph{Step 3: return to $x$.}
 \[\int x^3e^{-x^2}\,dx=-\frac12\left(x^2+1\right)e^{-x^2}+C .\]
-%@ b6 | ANT(-(x**2+1)*exp(-x**2)/2,x**3*exp(-x**2),[Q(1,2),Q(1,1),-Q(3,2),Q(2,1)]) == 0 | =-\frac12\left(x^2+1\right)e^{-x^2}+C .\]
-\emph{Check.} $\frac d{dx}\left[-\frac12(x^2+1)e^{-x^2}\right]=-\frac12\left[2xe^{-x^2}-2x(x^2+1)e^{-x^2}\right]=-xe^{-x^2}\left[1-x^2-1\right]=x^3e^{-x^2}$.
+%@ b6 | ANT(-(x**2+1)*exp(-x**2)/2,x**3*exp(-x**2),[Q(1,2),Q(1,1),-Q(3,2),Q(7,5)]) == 0 | -x^2}\,dx=-\frac12\left(x^2+1\right)e^{-x^2}+C .\]
+
+\medskip\emph{Conclusion.} The formula holds for all real $x$. Although $e^{-x^2}$ has no elementary antiderivative, $x^3e^{-x^2}$ has one.
+
+\medskip\emph{Check.} By the Product and Chain Rules,
+\[\frac d{dx}\left[-\frac12(x^2+1)e^{-x^2}\right]=-\frac12\left[2xe^{-x^2}-2x(x^2+1)e^{-x^2}\right]=-xe^{-x^2}\left(1-x^2-1\right)=x^3e^{-x^2}.\]
 \end{exmp}
 
 \subsection*{Group 4: Trigonometric integrands}
 
+In both examples one factor is saved to serve as $du$.
+
 \begin{exmp}{An odd power of sine over a power of cosine}{b7}
 Evaluate $\displaystyle\int\frac{\sin^3x}{\cos^2x}\,dx$ on an interval where $\cos x\ne0$.
 
-\textbf{Solution.} The power of sine is odd: save one $\sin x$ and write $\sin^2x=1-\cos^2x$. Let $u=\cos x$, $du=-\sin x\,dx$:
-\[\int\frac{(1-\cos^2x)\sin x}{\cos^2x}\,dx=-\int\frac{1-u^2}{u^2}\,du=-\int\left(u^{-2}-1\right)du=u^{-1}+u+C=\sec x+\cos x+C .\]
-%@ b7 | ANT(sec(x)+cos(x),sin(x)**3/cos(x)**2,[Q(1,2),Q(1,1),Q(3,2),-Q(1,1)]) == 0 | =u^{-1}+u+C=\sec x+\cos x+C .\]
-\emph{Check.} $\frac d{dx}(\sec x+\cos x)=\sec x\tan x-\sin x=\frac{\sin x}{\cos^2x}-\sin x=\frac{\sin x(1-\cos^2x)}{\cos^2x}=\frac{\sin^3x}{\cos^2x}$.
+\textbf{Solution.} \emph{Why this method.} We see $\sin^mx\cos^nx$ with $m=3$ and $n=-2$. \emph{Question~1:} no formula. \emph{Question~3:} $u=\sin x$ leaves $\frac{u^3\,du}{\cos^3x}$, with an odd power of a root. \emph{Question~4:} the power of sine is odd (Section~8.3): save one $\sin x$ and convert the rest.
+
+\medskip\emph{Step 1: identity.} $\sin^3x=\left(1-\cos^2x\right)\sin x$.
+
+\emph{Step 2: substitute} $u=\cos x\ne0$, $du=-\sin x\,dx$:
+\begin{align*}
+\int\frac{(1-\cos^2x)\sin x}{\cos^2x}\,dx&=-\int\frac{1-u^2}{u^2}\,du &&\text{($\sin x\,dx=-du$)}\\
+&=-\int\left(u^{-2}-1\right)du &&\text{(split)}\\
+&=u^{-1}+u+C &&\text{(power rule)}\\
+&=\sec x+\cos x+C &&\text{(return to $x$)}
+\end{align*}
+%@ b7 | ANT(sec(x)+cos(x),sin(x)**3/cos(x)**2,[Q(1,2),Q(1,1),Q(3,1),-Q(1,1)]) == 0 | &=u^{-1}+u+C &&\text{(power rule)}\\
+
+\medskip\emph{Conclusion.} The formula holds on each interval $\left(k\pi-\frac\pi2,\,k\pi+\frac\pi2\right)$.
+
+\medskip\emph{Check.} $\frac d{dx}(\sec x+\cos x)=\sec x\tan x-\sin x=\frac{\sin x}{\cos^2x}-\sin x=\frac{\sin x\,(1-\cos^2x)}{\cos^2x}=\frac{\sin^3x}{\cos^2x}$.
 \end{exmp}
 
 \begin{exmp}{Tangent and secant, odd power of secant}{b8}
 Evaluate $\displaystyle\int\tan^3x\sec^3x\,dx$ on an interval where $\cos x\ne0$.
 
-\textbf{Solution.} The power of tangent is odd, so save $\sec x\tan x$ (the derivative of $\sec x$) and convert the remaining $\tan^2x=\sec^2x-1$ (Section~8.3):
+\textbf{Solution.} \emph{Why this method.} We see the pattern $\tan^mx\sec^nx$ with $m=n=3$. \emph{Question~1:} no formula. \emph{Question~3:} $u=\tan x$ needs $\sec^2x\,dx$ and leaves one factor $\sec x=\pm\sqrt{1+u^2}$, a root with a sign. \emph{Question~4:} the power of tangent is odd (Theorem~\ref{8.3-thm:tansec}), so save $\sec x\tan x$, the derivative of $\sec x$.
+
+\medskip\emph{Step 1: save a factor and use $\tan^2x=\sec^2x-1$:}
 \[\tan^3x\sec^3x=\left(\sec^2x-1\right)\sec^2x\cdot\sec x\tan x .\]
-Let $u=\sec x$, $du=\sec x\tan x\,dx$:
-\[\int\left(u^2-1\right)u^2\,du=\frac{u^5}5-\frac{u^3}3+C=\frac{\sec^5x}5-\frac{\sec^3x}3+C .\]
-%@ b8 | ANT(sec(x)**5/5-sec(x)**3/3,tan(x)**3*sec(x)**3,[Q(1,2),Q(1,1),Q(3,2),-Q(1,1)]) == 0 | =\frac{\sec^5x}5-\frac{\sec^3x}3+C .\]
-\emph{Check.} $\frac d{dx}\left(\frac{\sec^5x}5-\frac{\sec^3x}3\right)=\sec^5x\tan x-\sec^3x\tan x=\sec^3x\tan x\left(\sec^2x-1\right)=\sec^3x\tan^3x$.
+\emph{Step 2: substitute} $u=\sec x$, $du=\sec x\tan x\,dx$, with $\lvert u\rvert\ge1$:
+\[\int\left(u^2-1\right)u^2\,du=\int\left(u^4-u^2\right)du=\frac{u^5}5-\frac{u^3}3+C .\]
+\emph{Step 3: return to $x$.}
+\[\int\tan^3x\sec^3x\,dx=\frac{\sec^5x}5-\frac{\sec^3x}3+C .\]
+%@ b8 | ANT(sec(x)**5/5-sec(x)**3/3,tan(x)**3*sec(x)**3,[Q(1,2),Q(1,1),Q(3,1),-Q(1,1)]) == 0 | \sec^3x\,dx=\frac{\sec^5x}5-\frac{\sec^3x}3+C .\]
+
+\medskip\emph{Conclusion.} The formula holds on each interval $\left(k\pi-\frac\pi2,\,k\pi+\frac\pi2\right)$.
+
+\medskip\emph{Check.} By the Chain Rule, with $\frac d{dx}\sec x=\sec x\tan x$,
+\[\frac d{dx}\left(\frac{\sec^5x}5-\frac{\sec^3x}3\right)=\sec^5x\tan x-\sec^3x\tan x=\sec^3x\tan x\left(\sec^2x-1\right)=\sec^3x\tan^3x.\]
 \end{exmp}
 
 \subsection*{Group 5: Roots and quadratics}
 
+The two integrands have roots of the same kind, but they call for different methods.
+
 \begin{exmp}{A trigonometric substitution}{b9}
 Evaluate $\displaystyle\int\frac{dx}{x^2\sqrt{x^2+9}}$ on $x\ne0$.
 
-\textbf{Solution.} The root $\sqrt{x^2+9}$ has the pattern $\sqrt{a^2+x^2}$ with $a=3$, and no plain substitution is visible. Let $x=3\tan\theta$, $-\frac\pi2<\theta<\frac\pi2$, $dx=3\sec^2\theta\,d\theta$, $\sqrt{x^2+9}=3\sec\theta$:
+\textbf{Solution.} \emph{Why this method.} We see $\sqrt{x^2+9}$ below, with an \emph{even} power of $x$. \emph{Question~1:} no formula. \emph{Question~3:} $w=x^2+9$ needs a factor $x$; supplying it gives $\frac{dw}{2x^3\sqrt w}$ with $x^3=\pm(w-9)^{3/2}$, worse. \emph{Question~4:} the pattern $\sqrt{a^2+x^2}$ with $a=3$ calls for a tangent substitution (Section~8.4).
+
+\medskip\emph{Step 1: substitute.} $x=3\tan\theta$. The domain has two pieces: $x>0$ corresponds to $0<\theta<\frac\pi2$, and $x<0$ to $-\frac\pi2<\theta<0$. On each, $\theta=\tan^{-1}\frac x3$, $dx=3\sec^2\theta\,d\theta$, and
+\[\sqrt{x^2+9}=\sqrt{9\left(\tan^2\theta+1\right)}=3\lvert\sec\theta\rvert=3\sec\theta,\]
+because $\sec\theta>0$ for $-\frac\pi2<\theta<\frac\pi2$.
+
+\medskip\emph{Step 2: simplify.}
 \[\int\frac{3\sec^2\theta\,d\theta}{9\tan^2\theta\cdot3\sec\theta}=\frac19\int\frac{\sec\theta}{\tan^2\theta}\,d\theta=\frac19\int\frac{\cos\theta}{\sin^2\theta}\,d\theta,\]
-since $\frac{\sec\theta}{\tan^2\theta}=\frac1{\cos\theta}\cdot\frac{\cos^2\theta}{\sin^2\theta}=\frac{\cos\theta}{\sin^2\theta}$. With $w=\sin\theta$, $dw=\cos\theta\,d\theta$, this is $\frac19\int w^{-2}\,dw=-\frac1{9\sin\theta}$. By Theorem~\ref{8.4-thm:back}, $\sin\theta=\frac x{\sqrt{x^2+9}}$, so
+since $\frac{\sec\theta}{\tan^2\theta}=\frac1{\cos\theta}\cdot\frac{\cos^2\theta}{\sin^2\theta}$.
+
+\medskip\emph{Step 3: substitute again.} $w=\sin\theta\ne0$, $dw=\cos\theta\,d\theta$:
+\[\frac19\int w^{-2}\,dw=-\frac1{9w}+C=-\frac1{9\sin\theta}+C .\]
+
+\emph{Step 4: return to $x$.} By Theorem~\ref{8.4-thm:back}(2), $\sin\theta=\frac x{\sqrt{x^2+9}}$, for both signs of $x$. So
 \[\int\frac{dx}{x^2\sqrt{x^2+9}}=-\frac{\sqrt{x^2+9}}{9x}+C\qquad(x\ne0).\]
-%@ b9 | ANT(-sqrt(x**2+9)/(9*x),1/(x**2*sqrt(x**2+9)),[Q(1,2),Q(1,1),Q(3,1),-Q(2,1)]) == 0 | =-\frac{\sqrt{x^2+9}}{9x}+C\qquad(x\ne0).\]
-\emph{Check.} $\frac d{dx}\left(-\frac{\sqrt{x^2+9}}{9x}\right)=-\frac19\cdot\frac{\frac{x}{\sqrt{x^2+9}}\cdot x-\sqrt{x^2+9}}{x^2}=-\frac19\cdot\frac{x^2-(x^2+9)}{x^2\sqrt{x^2+9}}=\frac{1}{x^2\sqrt{x^2+9}}$.
+%@ b9 | ANT(-sqrt(x**2+9)/(9*x),1/(x**2*sqrt(x**2+9)),[Q(1,2),Q(1,1),Q(3,1),-Q(2,1)]) == 0 | +9}}=-\frac{\sqrt{x^2+9}}{9x}+C\qquad(x\ne0).\]
+
+\begin{center}
+\begin{tikzpicture}[x=1.3cm,y=1.3cm]
+  \draw[thick] (0,0) -- (2,0) -- (2,1.4) -- cycle;
+  \draw (1.82,0) -- (1.82,0.18) -- (2,0.18);
+  \draw (0.5,0) arc (0:34.99:0.5);
+  \node[font=\small] at (0.72,0.18) {$\theta$};
+  \node[below,font=\small] at (1,0) {$3$};
+  \node[right,font=\small] at (2,0.7) {$x$};
+  \node[font=\small] at (0.65,1.0) {$\surd(x^2+9)$};
+  \node[below,font=\small] at (1,-0.5) {$x>0$};
+  \draw[thick] (4.4,0) -- (6.4,0) -- (6.4,-1.4) -- cycle;
+  \draw (6.22,0) -- (6.22,-0.18) -- (6.4,-0.18);
+  \draw (4.9,0) arc (0:-34.99:0.5);
+  \node[font=\small] at (5.12,-0.18) {$\theta$};
+  \node[above,font=\small] at (5.4,0) {$3$};
+  \node[right,font=\small] at (6.4,-0.7) {$x<0$};
+  \node[font=\small] at (4.95,-1.05) {$\surd(x^2+9)$};
+\end{tikzpicture}\\*[4pt]
+\small Reference triangles for $x=3\tan\theta$. In both, $\sin\theta=x/\surd(x^2+9)$ has the sign of $x$.
+\end{center}
+
+\medskip\emph{Conclusion.} The formula holds on $(-\infty,0)$ and on $(0,\infty)$, each with its own constant.
+
+\medskip\emph{Check.}
+\begin{align*}
+\frac d{dx}\left(-\frac{\sqrt{x^2+9}}{9x}\right)&=-\frac19\cdot\frac{\frac{x}{\sqrt{x^2+9}}\cdot x-\sqrt{x^2+9}}{x^2} &&\text{(Quotient Rule)}\\
+&=-\frac19\cdot\frac{x^2-(x^2+9)}{x^2\sqrt{x^2+9}} &&\text{(common denominator)}\\
+&=\frac{1}{x^2\sqrt{x^2+9}} &&\text{(simplify)}
+\end{align*}
+%@ b9c | sum(NUM(-(v/sqrt(v**2+9)*v-sqrt(v**2+9))/(9*v**2),1/(v**2*sqrt(v**2+9))) for v in (Q(1,2),Q(4,1),-Q(2,1))) == 0 | &=\frac{1}{x^2\sqrt{x^2+9}} &&\text{(simplify)}
 \end{exmp}
 
 \begin{exmp}{A root, but a plain substitution is better}{b10}
 Evaluate $\displaystyle\int x^3\sqrt{x^2+4}\,dx$.
 
-\textbf{Solution.} The root again has the form $\sqrt{x^2+a^2}$, but an \emph{odd} power of $x$ stands outside, so try $u=x^2+4$ first: $du=2x\,dx$, $x^2=u-4$, $x^3\,dx=x^2\cdot x\,dx=(u-4)\frac{du}2$:
-\begin{align*}\int x^3\sqrt{x^2+4}\,dx&=\frac12\int(u-4)\,u^{1/2}\,du=\frac12\int\left(u^{3/2}-4u^{1/2}\right)du\\&=\frac12\left(\frac25u^{5/2}-\frac83u^{3/2}\right)=\frac{u^{5/2}}5-\frac{4u^{3/2}}3 .\end{align*}
-So the integral is $\frac15\left(x^2+4\right)^{5/2}-\frac43\left(x^2+4\right)^{3/2}+C$.
-%@ b10 | ANT((x**2+4)**Q(5,2)/5-4*(x**2+4)**Q(3,2)/3,x**3*sqrt(x**2+4),[Q(1,2),Q(1,1),Q(3,2),-Q(1,1)]) == 0 | So the integral is $\frac15\left(x^2+4\right)^{5/2}-\frac43\left(x^2+4\right)^{3/2}+C$.
-\emph{Check.} $\frac d{dx}\left[\frac15u^{5/2}-\frac43u^{3/2}\right]=\left(\frac12u^{3/2}-2u^{1/2}\right)\cdot2x=x\,u^{1/2}(u-4)=x\cdot x^2\sqrt{x^2+4}$.
+\textbf{Solution.} \emph{Why this method.} We see a root of the form $\sqrt{x^2+a^2}$ and an \emph{odd} power of $x$ outside. \emph{Question~1:} no formula. \emph{Question~3:} $u=x^2+4$ has $du=2x\,dx$, one factor $x$ is available, and the remaining $x^2$ is $u-4$. This is cheaper than question~4 (compared below).
+
+\medskip\emph{Step 1: substitute.} $u=x^2+4\ge4$, $du=2x\,dx$, $x^3\,dx=x^2\cdot x\,dx=(u-4)\,\frac{du}2$:
+\begin{align*}
+\int x^3\sqrt{x^2+4}\,dx&=\frac12\int(u-4)\,u^{1/2}\,du &&\text{(substitute)}\\
+&=\frac12\int\left(u^{3/2}-4u^{1/2}\right)du &&\text{(expand)}\\
+&=\frac12\left(\frac25u^{5/2}-\frac83u^{3/2}\right)+C &&\text{(power rule)}\\
+&=\frac{u^{5/2}}5-\frac{4u^{3/2}}3+C &&\text{(distribute)}
+\end{align*}
+\emph{Step 2: return to $x$.} The integral is $\frac15\left(x^2+4\right)^{5/2}-\frac43\left(x^2+4\right)^{3/2}+C$.
+%@ b10 | ANT((x**2+4)**Q(5,2)/5-4*(x**2+4)**Q(3,2)/3,x**3*sqrt(x**2+4),[Q(1,2),Q(1,1),Q(3,2),-Q(1,1)]) == 0 | (x^2+4\right)^{5/2}-\frac43\left(x^2+4\right)^{3/2}+C$.
+
+\medskip\emph{Conclusion.} The formula holds for all real $x$.
+
+\medskip\emph{Check.} $\frac d{dx}\left[\frac15u^{5/2}-\frac43u^{3/2}\right]=\left(\frac12u^{3/2}-2u^{1/2}\right)\cdot2x=x\,u^{1/2}(u-4)=x^3\sqrt{x^2+4}$.
+
+\medskip\emph{The longer route.} $x=2\tan\theta$, $-\frac\pi2<\theta<\frac\pi2$, gives $x^3=8\tan^3\theta$, $\sqrt{x^2+4}=2\sec\theta$ and $dx=2\sec^2\theta\,d\theta$, so the integral is $32\int\tan^3\theta\sec^3\theta\,d\theta$, the integral of Example~\ref{ex:b8}. With $\sec\theta=\frac{\sqrt u}2$,
+\[32\left(\frac{\sec^5\theta}5-\frac{\sec^3\theta}3\right)=\frac{u^{5/2}}5-\frac{4u^{3/2}}3 .\]
+%@ b10b | sum(NUM(32*((sqrt(v)/2)**5/5-(sqrt(v)/2)**3/3),v**Q(5,2)/5-4*v**Q(3,2)/3) for v in (Q(5,1),Q(7,1),Q(13,1))) == 0 | \theta}3\right)=\frac{u^{5/2}}5-\frac{4u^{3/2}}3 .\]
+It is the same answer after three steps more.
 \end{exmp}
 
 \subsection*{Group 6: Rational integrands and roots}
 
+Before decomposing, look for a substitution; and a substitution can create a rational integrand.
+
 \begin{exmp}{Substitution beats partial fractions}{b11}
 Evaluate $\displaystyle\int\frac{2x^3+3x}{\left(x^2+1\right)^2}\,dx$.
 
-\textbf{Solution.} A repeated irreducible quadratic would need four unknowns. But the numerator is $x(2x^2+3)$, with a factor $x$ (an odd power) in front of a function of $x^2$. Let $u=x^2+1$, $du=2x\,dx$, $x\,dx=\frac{du}2$, $2x^2+3=2(u-1)+3=2u+1$:
-\begin{align*}\int\frac{x(2x^2+3)}{(x^2+1)^2}\,dx&=\int\frac{2u+1}{u^2}\cdot\frac{du}2=\int\left(\frac1u+\frac1{2u^2}\right)du\\&=\ln u-\frac1{2u}+C=\ln\left(x^2+1\right)-\frac1{2(x^2+1)}+C .\end{align*}
-%@ b11 | ANT(log(x**2+1)-1/(2*(x**2+1)),(2*x**3+3*x)/(x**2+1)**2,[Q(1,2),Q(1,1),-Q(3,2),Q(2,1)]) == 0 | =\ln u-\frac1{2u}+C=\ln\left(x^2+1\right)-\frac1{2(x^2+1)}+C .\end{align*}
-\emph{Check.} $\frac d{dx}\left[\ln(x^2+1)-\frac1{2(x^2+1)}\right]=\frac{2x}{x^2+1}+\frac{x}{(x^2+1)^2}=\frac{2x(x^2+1)+x}{(x^2+1)^2}=\frac{2x^3+3x}{(x^2+1)^2}$.
+\textbf{Solution.} \emph{Why this method.} We see a proper rational function with a repeated irreducible quadratic. \emph{Question~1:} no formula. \emph{Question~3:} the derivative of the denominator is $4x(x^2+1)=4x^3+4x$, not a multiple of the numerator. But the numerator is $x(2x^2+3)$: one factor $x$ times a function of $x^2$. So $u=x^2+1$. \emph{Question~4}, partial fractions, would need four unknowns; it is the second method below.
+
+\medskip\emph{Step 1: substitute.} $u=x^2+1\ge1$, $du=2x\,dx$, $x\,dx=\frac{du}2$ and $2x^2+3=2(u-1)+3=2u+1$:
+\begin{align*}
+\int\frac{x(2x^2+3)}{(x^2+1)^2}\,dx&=\int\frac{2u+1}{u^2}\cdot\frac{du}2 &&\text{(substitute)}\\
+&=\int\left(\frac1u+\frac1{2u^2}\right)du &&\text{(split)}\\
+&=\ln u-\frac1{2u}+C &&\text{($u>0$)}
+\end{align*}
+\emph{Step 2: return to $x$.}
+\[\int\frac{2x^3+3x}{(x^2+1)^2}\,dx=\ln\left(x^2+1\right)-\frac1{2(x^2+1)}+C .\]
+%@ b11 | ANT(log(x**2+1)-1/(2*(x**2+1)),(2*x**3+3*x)/(x**2+1)**2,[Q(1,2),Q(1,1),-Q(3,2),Q(7,5)]) == 0 | +1)^2}\,dx=\ln\left(x^2+1\right)-\frac1{2(x^2+1)}+C .\]
+
+\medskip\emph{Conclusion.} The formula holds for all real $x$.
+
+\medskip\emph{Check.} $\frac d{dx}\left[\ln(x^2+1)-\frac1{2(x^2+1)}\right]=\frac{2x}{x^2+1}+\frac{x}{(x^2+1)^2}=\frac{2x(x^2+1)+x}{(x^2+1)^2}=\frac{2x^3+3x}{(x^2+1)^2}$.
+
+\medskip\emph{Second method: partial fractions.} The form is
+\[\frac{2x^3+3x}{(x^2+1)^2}=\frac{Ax+B}{x^2+1}+\frac{Dx+E}{(x^2+1)^2},\qquad2x^3+3x=(Ax+B)(x^2+1)+Dx+E .\]
+The right side is $Ax^3+Bx^2+(A+D)x+(B+E)$. So $A=2$, $B=0$, $A+D=3$ gives $D=1$, and $B+E=0$ gives $E=0$:
+\[\frac{2x^3+3x}{(x^2+1)^2}=\frac{2x}{x^2+1}+\frac x{(x^2+1)^2}.\]
+%@ b11p | simplify(2*x/(x**2+1)+x/(x**2+1)**2-(2*x**3+3*x)/(x**2+1)**2) == 0 | +3x}{(x^2+1)^2}=\frac{2x}{x^2+1}+\frac x{(x^2+1)^2}.\]
+The two terms integrate to $\ln(x^2+1)$ and $-\frac1{2(x^2+1)}$, the same function.
 \end{exmp}
 
 \begin{exmp}{Two roots: a sixth-root substitution}{b12}
 Evaluate $\displaystyle\int\frac{dx}{\sqrt x+\sqrt[3]x}$ on $x>0$.
 
-\textbf{Solution.} The roots have indices $2$ and $3$, so use the least common multiple $6$: let $x=u^6$ with $u=x^{1/6}>0$. Then $dx=6u^5\,du$, $\sqrt x=u^3$ and $\sqrt[3]x=u^2$:
-\[\int\frac{6u^5\,du}{u^3+u^2}=6\int\frac{u^3}{u+1}\,du\qquad\left(\text{cancel }u^2\right).\]
-Divide: $u^3=(u+1)(u^2-u+1)-1$ (check: $(u+1)(u^2-u+1)=u^3+1$), so $\frac{u^3}{u+1}=u^2-u+1-\frac1{u+1}$ and
+\textbf{Solution.} \emph{Why this method.} We see two different roots of $x$. \emph{Question~1:} no formula. \emph{Question~3:} $u=\sqrt x$ gives $dx=2u\,du$ and $\sqrt[3]x=u^{2/3}$, so one root survives; $u=\sqrt[3]x$ leaves $\sqrt x=u^{3/2}$. \emph{Question~4:} rationalize both at once with the least common multiple $6$ of the indices (Theorem~\ref{thm:rational}(1) with $n=6$, $a=1$, $b=0$).
+
+\medskip\emph{Step 1: substitute.} $u=x^{1/6}>0$, $x=u^6$, $dx=6u^5\,du$, $\sqrt x=u^3$, $\sqrt[3]x=u^2$:
+\[\int\frac{6u^5\,du}{u^3+u^2}=6\int\frac{u^3}{u+1}\,du\qquad\left(\text{cancel }u^2\ne0\right).\]
+\emph{Step 2: divide.} Since $(u+1)(u^2-u+1)=u^3+1$, we have $u^3=(u+1)(u^2-u+1)-1$, so
+\[\frac{u^3}{u+1}=u^2-u+1-\frac1{u+1}.\]
+%@ b12d | expand((x+1)*(x**2-x+1)-1-x**3) == 0 | \[\frac{u^3}{u+1}=u^2-u+1-\frac1{u+1}.\]
+\emph{Step 3: integrate} ($u+1>0$):
 \[6\int\left(u^2-u+1-\frac1{u+1}\right)du=2u^3-3u^2+6u-6\ln(u+1)+C .\]
-Back to $x$: $u^3=\sqrt x$, $u^2=\sqrt[3]x$, $u=x^{1/6}$:
+\emph{Step 4: back to $x$} with $u^3=\sqrt x$, $u^2=\sqrt[3]x$, $u=\sqrt[6]x$:
 \[\int\frac{dx}{\sqrt x+\sqrt[3]x}=2\sqrt x-3\sqrt[3]x+6\sqrt[6]x-6\ln\left(1+\sqrt[6]x\right)+C .\]
-%@ b12 | div(Symbol('u')**3,Symbol('u')+1,Symbol('u')) == (Symbol('u')**2-Symbol('u')+1,-1) and ANT(2*sqrt(x)-3*x**Q(1,3)+6*x**Q(1,6)-6*log(1+x**Q(1,6)),1/(sqrt(x)+x**Q(1,3)),[Q(1,1),Q(2,1),Q(5,1),Q(64,1)]) == 0 | =2\sqrt x-3\sqrt[3]x+6\sqrt[6]x-6\ln\left(1+\sqrt[6]x\right)+C .\]
-\emph{Check at $x=64$} ($u=2$): the integrand is $\frac1{8+4}=\frac1{12}$. The derivative of the answer is $\frac{du}{dx}\cdot6\left(u^2-u+1-\frac1{u+1}\right)$ with $\frac{du}{dx}=\frac1{6u^5}=\frac1{192}$ and $6\left(4-2+1-\frac13\right)=16$, giving $\frac{16}{192}=\frac1{12}$.
-%@ b12b | Q(1,6*2**5) == Q(1,192) and 6*(4-2+1-Q(1,3)) == 16 and Q(16,192) == Q(1,12) | giving $\frac{16}{192}=\frac1{12}$.
+%@ b12 | ANT(2*sqrt(x)-3*x**Q(1,3)+6*x**Q(1,6)-6*log(1+x**Q(1,6)),1/(sqrt(x)+x**Q(1,3)),[Q(1,1),Q(2,1),Q(5,1),Q(64,1)]) == 0 | \sqrt[3]x+6\sqrt[6]x-6\ln\left(1+\sqrt[6]x\right)+C .\]
+
+\medskip\emph{Conclusion.} The formula holds on $(0,\infty)$.
+
+\medskip\emph{Check.} The derivative with respect to $u$ of $2u^3-3u^2+6u-6\ln(u+1)$ is $6u^2-6u+6-\frac6{u+1}=\frac{6u^3}{u+1}$. Multiplying by $\frac{du}{dx}=\frac1{6u^5}$ gives $\frac1{u^2(u+1)}=\frac1{u^3+u^2}$, the integrand.
+%@ b12c | simplify((6*x**2-6*x+6-6/(x+1))/(6*x**5)-1/(x**3+x**2)) == 0 | $\frac1{u^2(u+1)}=\frac1{u^3+u^2}$, the integrand.
+\emph{At $x=64$} ($u=2$) the integrand is $\frac1{8+4}=\frac1{12}$, and the derivative of the answer is $\frac1{192}\cdot6\left(4-2+1-\frac13\right)=\frac{16}{192}=\frac1{12}$.
+%@ b12b | Q(1,6*2**5) == Q(1,192) and 6*(4-2+1-Q(1,3)) == 16 and Q(16,192) == Q(1,8+4) | \left(4-2+1-\frac13\right)=\frac{16}{192}=\frac1{12}$.
 \end{exmp}
 
 \subsection*{Group 7: Proofs}
+
+The first proof gives a way to evaluate some definite integrals without any antiderivative; the second reduces a power of a logarithm one step at a time.
 
 \begin{exmp}{A symmetry trick for definite integrals}{b13}
 Prove that if $f$ is continuous on $[0,a]$, then $\int_0^af(x)\,dx=\int_0^af(a-x)\,dx$. Use it to evaluate $\displaystyle\int_0^{\pi/2}\frac{\sin x}{\sin x+\cos x}\,dx$ without finding an antiderivative.
 
 \textbf{Plan.} Substitute $u=a-x$ in the right-hand integral and use Theorem~\ref{8.1-thm:subst}(2), taking care of the limits and the sign of $du$.
 
-\textbf{Proof.} Let $u=g(x)=a-x$; $g$ has the continuous derivative $g'(x)=-1$. The function $u\mapsto f(u)$ is continuous on $[0,a]$, which contains $g([0,a])$. By Theorem~\ref{8.1-thm:subst}(2),
-\[\int_0^af(a-x)\,dx=-\int_0^af(g(x))\,g'(x)\,dx=-\int_{g(0)}^{g(a)}f(u)\,du=-\int_a^0f(u)\,du=\int_0^af(u)\,du .\]
-The last step reverses the limits, which changes the sign; the name of the variable does not matter. $\blacksquare$
+\textbf{Proof.}
 
-\emph{Common mistake:} forgetting the minus sign from $g'(x)=-1$, or keeping the old limits $0$ and $a$ after the substitution (they become $a$ and $0$).
+\medskip\emph{Hypotheses.} $a>0$ and $f$ is continuous on $[0,a]$.
 
-\emph{Application.} Let $I=\int_0^{\pi/2}\frac{\sin x}{\sin x+\cos x}\,dx$ and take $a=\frac\pi2$, $f(x)=\frac{\sin x}{\sin x+\cos x}$. Since $\sin\left(\frac\pi2-x\right)=\cos x$ and $\cos\left(\frac\pi2-x\right)=\sin x$, we have $f\left(\frac\pi2-x\right)=\frac{\cos x}{\cos x+\sin x}$, so $I=\int_0^{\pi/2}\frac{\cos x}{\sin x+\cos x}\,dx$. Add the two expressions for $I$: $2I=\int_0^{\pi/2}\frac{\sin x+\cos x}{\sin x+\cos x}\,dx=\int_0^{\pi/2}1\,dx=\frac\pi2$. Therefore $I=\frac\pi4$, the value found in Example~\ref{ex:m11}.
-%@ b13 | simplify(sin(pi/2-x)/(sin(pi/2-x)+cos(pi/2-x))-cos(x)/(sin(x)+cos(x))) == 0 and NUM(Integral(cos(x)/(sin(x)+cos(x)),(x,0,pi/2)),pi/4) == 0 and NUM(Integral(sin(x)/(sin(x)+cos(x)),(x,0,pi/2)),pi/4) == 0 | Therefore $I=\frac\pi4$, the value found in Example~\ref{ex:m11}.
+\medskip\emph{Step 1: the substitution.} Let $u=g(x)=a-x$ for $0\le x\le a$. Then $g'(x)=-1$ is continuous, and $g$ maps $[0,a]$ onto $[0,a]$, where $f$ is continuous. So Theorem~\ref{8.1-thm:subst}(2) applies.
+
+\medskip\emph{Step 2: the new limits.} $g(0)=a$ and $g(a)=0$.
+
+\medskip\emph{Step 3: compute.}
+\begin{align*}
+\int_0^af(a-x)\,dx&=-\int_0^af(g(x))\,g'(x)\,dx &&\text{($g'=-1$)}\\
+&=-\int_{g(0)}^{g(a)}f(u)\,du &&\text{(substitution rule)}\\
+&=-\int_a^0f(u)\,du &&\text{(Step 2)}\\
+&=\int_0^af(u)\,du &&\text{(reversing the limits)}
+\end{align*}
+
+\medskip\emph{Step 4: the name of the variable} does not matter, so the right side is $\int_0^af(x)\,dx$. $\blacksquare$
+
+\medskip\emph{Common mistake:} forgetting the minus sign from $g'(x)=-1$, or keeping the old limits $0$ and $a$ after the substitution (they become $a$ and $0$).
+
+\medskip\emph{Application: why this method.} Example~\ref{ex:m11} found an antiderivative; here we want the value without one. We see that replacing $x$ by $\frac\pi2-x$ exchanges sine and cosine, and the sum $\sin x+\cos x$ does not change.
+
+\medskip Let $I=\int_0^{\pi/2}\frac{\sin x}{\sin x+\cos x}\,dx$, with $a=\frac\pi2$ and $f(x)=\frac{\sin x}{\sin x+\cos x}$, continuous on $\left[0,\frac\pi2\right]$ because $\sin x+\cos x\ge1$ there. By the cofunction identities $\sin\left(\frac\pi2-x\right)=\cos x$ and $\cos\left(\frac\pi2-x\right)=\sin x$,
+\[f\left(\frac\pi2-x\right)=\frac{\cos x}{\cos x+\sin x},\qquad\text{so by the formula}\qquad I=\int_0^{\pi/2}\frac{\cos x}{\sin x+\cos x}\,dx .\]
+%@ b13r | simplify(sin(pi/2-x)/(sin(pi/2-x)+cos(pi/2-x))-cos(x)/(sin(x)+cos(x))) == 0 | I=\int_0^{\pi/2}\frac{\cos x}{\sin x+\cos x}\,dx .\]
+Add the two expressions for $I$:
+\[2I=\int_0^{\pi/2}\frac{\sin x+\cos x}{\sin x+\cos x}\,dx=\int_0^{\pi/2}1\,dx=\frac\pi2 .\]
+
+\medskip\emph{Conclusion.} $I=\frac\pi4$, the value found in Example~\ref{ex:m11}.
+%@ b13 | NUM(Integral(cos(x)/(sin(x)+cos(x)),(x,0,pi/2)),pi/4) == 0 and NUM(Integral(sin(x)/(sin(x)+cos(x)),(x,0,pi/2)),pi/4) == 0 | $I=\frac\pi4$, the value found in Example~\ref{ex:m11}.
+
+\medskip\emph{Check.} $0\le f\le1$ on the interval, so $0\le I\le\frac\pi2$; the value is the midpoint, as the symmetry $f(x)+f\left(\frac\pi2-x\right)=1$ requires.
+%@ b13c | simplify(sin(x)/(sin(x)+cos(x))+sin(pi/2-x)/(sin(pi/2-x)+cos(pi/2-x))) == 1 | symmetry $f(x)+f\left(\frac\pi2-x\right)=1$ requires.
+
+\begin{center}
+\begin{tikzpicture}[x=3.4cm,y=3cm]
+  \draw[->] (-0.05,0) -- (1.9,0) node[right] {$x$};
+  \draw[->] (0,-0.05) -- (0,1.25) node[above] {$y$};
+  \fill[blue!15] (0,0) -- plot[domain=0:1.5708,samples=50,variable=\t] ({\t},{sin(\t r)/(sin(\t r)+cos(\t r))}) -- (1.5708,0) -- cycle;
+  \fill[orange!20] (0,1) -- plot[domain=0:1.5708,samples=50,variable=\t] ({\t},{sin(\t r)/(sin(\t r)+cos(\t r))}) -- (1.5708,1) -- cycle;
+  \draw[very thick,blue!70!black] plot[domain=0:1.5708,samples=60,variable=\t] ({\t},{sin(\t r)/(sin(\t r)+cos(\t r))});
+  \draw[thick,red!70!black,dashed] plot[domain=0:1.5708,samples=60,variable=\t] ({\t},{cos(\t r)/(sin(\t r)+cos(\t r))});
+  \draw (0,1) -- (1.5708,1) -- (1.5708,0);
+  \fill (0.7854,0.5) circle (1.7pt);
+%@ f12-a | NUM(cos(pi/4)/(sin(pi/4)+cos(pi/4)),Q(1,2)) == 0 and RND(pi/4,4) == Q(7854,10000) and RND(pi/2,4) == Q(15708,10000) | \fill (0.7854,0.5) circle (1.7pt);
+  \node[above,font=\small] at (0.7854,0.6) {$(\pi/4,1/2)$};
+  \node[left,font=\small] at (0,1) {$1$};
+  \node[below,font=\small] at (1.5708,0) {$\pi/2$};
+  \node[font=\small] at (0.85,0.18) {$I=\pi/4$};
+  \node[font=\small] at (1.05,0.86) {$I=\pi/4$};
+  \node[right,font=\small] at (1.62,1) {$f(x)$};
+  \node[right,font=\small] at (1.62,0.12) {$f(\pi/2-x)$};
+\end{tikzpicture}\\*[4pt]
+\small The rectangle of area $\pi/2$ is split by the graph of $f$ (solid) into two congruent pieces. The graph of $f(\pi/2-x)$ (dashed) is its mirror image in the line $x=\pi/4$; at the right edge, $f(x)$ is near $1$ and $f(\pi/2-x)$ near $0$.
+\end{center}
 \end{exmp}
 
 \begin{exmp}{A reduction formula for $\int(\ln x)^n\,dx$}{b14}
@@ -652,37 +1709,118 @@ Then find $\displaystyle\int(\ln x)^3\,dx$.
 
 \textbf{Plan.} Parts with $p=(\ln x)^n$ and $dv=dx$, as for $\ln x$ itself in Section~8.2.
 
-\textbf{Proof.} Let $p=(\ln x)^n$ and $dv=dx$; then $dp=n(\ln x)^{n-1}\cdot\frac1x\,dx$ (Chain Rule) and $v=x$. The parts formula gives
-\[I_n=x(\ln x)^n-\int x\cdot n(\ln x)^{n-1}\frac1x\,dx=x(\ln x)^n-n\int(\ln x)^{n-1}\,dx=x(\ln x)^n-nI_{n-1}.\]
-$I_0=\int1\,dx=x+C$. $\blacksquare$
+\textbf{Proof.}
 
-\emph{Common mistake:} the factor $x$ from $v$ cancels the $\frac1x$ in $dp$; students sometimes lose the factor $n$ from the Chain Rule.
+\medskip\emph{Hypotheses.} $x>0$, and $n\ge1$ is an integer. The integrands are continuous, so all the antiderivatives exist. The formula is an equation between families of antiderivatives, that is, it holds up to a constant.
 
-\emph{Application, $n=3$.} $I_1=x\ln x-I_0=x\ln x-x$. $I_2=x(\ln x)^2-2I_1=x(\ln x)^2-2x\ln x+2x$. $I_3=x(\ln x)^3-3I_2$, so
+\medskip\emph{Step 1: why this choice.} The integrand $(\ln x)^n$ has no inside derivative to substitute with. Differentiating it lowers the power; this suggests that it should be $p$.
+\[p=(\ln x)^n,\quad dv=dx,\qquad dp=n(\ln x)^{n-1}\cdot\frac1x\,dx\ \ \text{(Chain Rule)},\quad v=x .\]
+
+\medskip\emph{Step 2: the parts formula} (Theorem~\ref{8.2-thm:parts}).
+\begin{align*}
+I_n&=x(\ln x)^n-\int x\cdot n(\ln x)^{n-1}\,\frac1x\,dx &&\text{(parts)}\\
+&=x(\ln x)^n-n\int(\ln x)^{n-1}\,dx &&\text{(cancel $x$)}\\
+&=x(\ln x)^n-n\,I_{n-1} &&\text{(definition of $I_{n-1}$)}
+\end{align*}
+
+\medskip\emph{Step 3: the starting value.} $(\ln x)^0=1$, so $I_0=\int1\,dx=x+C$. $\blacksquare$
+
+\medskip\emph{Common mistake:} the factor $x$ from $v$ cancels the $\frac1x$ in $dp$; students sometimes lose the factor $n$ from the Chain Rule.
+
+\medskip\emph{Application, $n=3$: why this method.} A direct computation would need parts three times; the formula has done that once and for all. We apply it from the bottom up, writing no constants until the end.
+\begin{align*}
+I_1&=x\ln x-1\cdot I_0=x\ln x-x &&\text{($n=1$)}\\
+I_2&=x(\ln x)^2-2I_1=x(\ln x)^2-2x\ln x+2x &&\text{($n=2$)}\\
+I_3&=x(\ln x)^3-3I_2 &&\text{($n=3$)}
+\end{align*}
+%@ b14b | ANT(x*log(x)**2-2*x*log(x)+2*x,log(x)**2,[Q(1,2),Q(3,2),Q(5,1)]) == 0 | I_3&=x(\ln x)^3-3I_2 &&\text{($n=3$)}
+
+\medskip\emph{Conclusion.} On $(0,\infty)$,
 \[\int(\ln x)^3\,dx=x(\ln x)^3-3x(\ln x)^2+6x\ln x-6x+C .\]
-%@ b14 | ANT(x*log(x)**3-3*x*log(x)**2+6*x*log(x)-6*x,log(x)**3,[Q(1,2),Q(3,2),Q(5,1),Q(10,1)]) == 0 and ANT(x*log(x)**2-2*x*log(x)+2*x,log(x)**2,[Q(1,2),Q(3,2),Q(5,1)]) == 0 | =x(\ln x)^3-3x(\ln x)^2+6x\ln x-6x+C .\]
+%@ b14 | ANT(x*log(x)**3-3*x*log(x)**2+6*x*log(x)-6*x,log(x)**3,[Q(1,2),Q(3,2),Q(5,1),Q(10,1)]) == 0 | (\ln x)^3\,dx=x(\ln x)^3-3x(\ln x)^2+6x\ln x-6x+C .\]
+
+\medskip\emph{Check.} The derivative is
+\[\left[(\ln x)^3+3(\ln x)^2\right]-3\left[(\ln x)^2+2\ln x\right]+6\left[\ln x+1\right]-6=(\ln x)^3 .\]
+%@ b14c | expand((x**3+3*x**2)-3*(x**2+2*x)+6*(x+1)-6-x**3) == 0 | +2\ln x\right]+6\left[\ln x+1\right]-6=(\ln x)^3 .\]
 \end{exmp}
 
 % =====================================================================
 \subsection*{Answers and discussion}
 
 \begin{description}
-  \item[Knowledge Check \ref{kc:kc1}.] (a) Substitution $u=x^3$: $x^2\,dx=\frac13\,du$, giving $\frac13e^{x^3}+C$ (no parts needed). (b) Parts with $p=x$, $dv=e^{3x}dx$: $\frac x3e^{3x}-\frac13\int e^{3x}dx=\left(\frac x3-\frac19\right)e^{3x}+C$. (c) The numerator is half the derivative of the denominator ($\frac12(2x+2)=x+1$), so $u=x^2+2x+5$ gives $\frac12\ln\left(x^2+2x+5\right)+C$; no trigonometric substitution or partial fractions. (d) The root $\sqrt{x^2+9}$ has the form $\sqrt{a^2+x^2}$ and no plain substitution is visible, so a trigonometric substitution $x=3\tan\theta$ (Example~\ref{ex:b9}).
-%@ ans-kc1 | ANT(exp(x**3)/3,x**2*exp(x**3),[Q(1,2),Q(1,1),-Q(1,1)]) == 0 and ANT((x/3-Q(1,9))*exp(3*x),x*exp(3*x),[Q(1,2),Q(1,1),-Q(1,1)]) == 0 and ANT(log(x**2+2*x+5)/2,(x+1)/(x**2+2*x+5),[Q(1,2),Q(1,1),-Q(3,1)]) == 0 | so a trigonometric substitution $x=3\tan\theta$ (Example~\ref{ex:b9}).
+  \item[Knowledge Check \ref{kc:kc1}.] (a) \emph{Substitution} $u=x^3$. The derivative $3x^2$ of the inside function is present up to a factor: $x^2\,dx=\frac13\,du$, and $\frac13\int e^u\,du$ gives $\frac13e^{x^3}+C$ on $\mathbb R$. No parts are needed.
+%@ ans-kc1a | ANT(exp(x**3)/3,x**2*exp(x**3),[Q(1,2),Q(1,1),-Q(1,1)]) == 0 | $\frac13e^{x^3}+C$ on $\mathbb R$. No parts are needed.
 
-  \item[Knowledge Check \ref{kc:kc2}.] (a) $u=\sqrt{3x+2}$, $x=\frac{u^2-2}3$, $dx=\frac{2u}3\,du$, giving $\int\frac{2u}{3(1+u)}\,du$. (b) $u=e^x$, $dx=\frac{du}u$, giving $\int\frac{u^2}{u+1}\cdot\frac1u\,du=\int\frac u{u+1}\,du$. (c) The roots have indices $2$ and $3$; use $x=u^6$, $dx=6u^5\,du$, $\sqrt x=u^3$, $\sqrt[3]x=u^2$, giving $\int\frac{u^3}{1+u^2}\cdot6u^5\,du=\int\frac{6u^8}{1+u^2}\,du$, an improper rational function.
-%@ ans-kc2 | simplify(diff((Symbol('u')**2-2)/3,Symbol('u'))/(1+Symbol('u'))-2*Symbol('u')/(3*(1+Symbol('u')))) == 0 and simplify(Symbol('u')**2/(Symbol('u')+1)/Symbol('u')-Symbol('u')/(Symbol('u')+1)) == 0 and simplify(Symbol('u')**3/(1+Symbol('u')**2)*6*Symbol('u')**5-6*Symbol('u')**8/(1+Symbol('u')**2)) == 0 | giving $\int\frac{u^3}{1+u^2}\cdot6u^5\,du=\int\frac{6u^8}{1+u^2}\,du$, an improper rational function.
+(b) \emph{Parts.} The derivative of the exponent $3x$ is a constant, so no substitution removes the factor $x$. With $p=x$, $dv=e^{3x}dx$, $dp=dx$, $v=\frac13e^{3x}$ we get $\frac x3e^{3x}-\frac13\int e^{3x}dx=\left(\frac x3-\frac19\right)e^{3x}+C$.
+%@ ans-kc1b | ANT((x/3-Q(1,9))*exp(3*x),x*exp(3*x),[Q(1,2),Q(1,1),-Q(1,1)]) == 0 | \int e^{3x}dx=\left(\frac x3-\frac19\right)e^{3x}+C$.
 
-  \item[Knowledge Check \ref{kc:kc3}.] (a) Yes: $u=x^2$ gives $\frac12e^{x^2}+C$ (the derivative of the exponent is present). (b) No: Theorem~\ref{thm:conseq}. (c) Yes: $u=\sin x$ gives $e^{\sin x}+C$ (again the derivative of the exponent, $\cos x$, is present). (d) No: Theorem~\ref{thm:conseq}, which rests on Theorem~\ref{thm:norat}(b) and the quoted Theorem~\ref{thm:liouville}.
-%@ ans-kc3 | ANT(exp(x**2)/2,x*exp(x**2),[Q(1,2),Q(1,1),-Q(3,2)]) == 0 and ANT(exp(sin(x)),cos(x)*exp(sin(x)),[Q(1,2),Q(1,1),-Q(3,2)]) == 0 | (again the derivative of the exponent, $\cos x$, is present).
+(c) \emph{Substitution.} The numerator is half the derivative of the denominator, $\frac12(2x+2)=x+1$. With $u=x^2+2x+5=(x+1)^2+4>0$ we get $\frac12\ln\left(x^2+2x+5\right)+C$ on $\mathbb R$. Neither a trigonometric substitution nor partial fractions is needed.
+%@ ans-kc1c | ANT(log(x**2+2*x+5)/2,(x+1)/(x**2+2*x+5),[Q(1,2),Q(1,1),-Q(3,1)]) == 0 | +5\right)+C$ on $\mathbb R$. Neither a trigonometric substitution nor partial fractions is needed.
 
-  \item[Pause and think \ref{think:deadend}.] Parts helps when differentiating $u$ and integrating $dv$ make the integrand \emph{simpler}. Here neither does: the derivative of $e^{x^3}$ is $3x^2e^{x^3}$, as complicated as before, and integrating $x^5$ raises the power from $x^5$ to $x^6$, so the new integrand has $x^8$. Before integrating, look for a function and its derivative: $x^5e^{x^3}=x^3\,e^{x^3}\cdot x^2$ contains $g=x^3$ and $g'=3x^2$, so a substitution comes first, and only afterwards is the product $ue^u$ handled by parts. The rule of thumb is to try substitution before parts whenever an inside function with its derivative is visible.
-%@ ans-deadend | simplify(x**5*exp(x**3)-x**3*exp(x**3)*x**2) == 0 and diff(x**3,x) == 3*x**2 | so a substitution comes first, and only afterwards is the product $ue^u$ handled by parts.
+(d) \emph{Trigonometric substitution} $x=3\tan\theta$: the root has the form $\sqrt{a^2+x^2}$, and with $x^2$ (an even power) in the denominator no plain substitution is visible. It is carried out in Example~\ref{ex:b9}.
+%@ ans-kc1d | ANT(-sqrt(x**2+9)/(9*x),1/(x**2*sqrt(x**2+9)),[Q(1,2),Q(3,1),-Q(2,1)]) == 0 | an even power) in the denominator no plain substitution is visible. It is carried out in Example~\ref{ex:b9}.
 
-  \item[Pause and think \ref{think:twoanswers}.] With $u=\sin x$: $\int\sin x\cos x\,dx=\frac{\sin^2x}2+C$. With $u=\cos x$, $du=-\sin x\,dx$: $-\int u\,du=-\frac{\cos^2x}2+C$. Both are antiderivatives of $\sin x\cos x$ on all of $\mathbb R$, and they are not equal as functions; their difference is $\frac{\sin^2x}2-\left(-\frac{\cos^2x}2\right)=\frac{\sin^2x+\cos^2x}2=\frac12$, a constant, exactly as Theorem~\ref{thm:check}(2) says. (A third form, $-\frac14\cos2x$, differs from the first by $\frac14$.)
-%@ ans-twoanswers | ANT(sin(x)**2/2,sin(x)*cos(x),[Q(1,2),Q(1,1),Q(3,1)]) == 0 and ANT(-cos(x)**2/2,sin(x)*cos(x),[Q(1,2),Q(1,1),Q(3,1)]) == 0 and ANT(-cos(2*x)/4,sin(x)*cos(x),[Q(1,2),Q(1,1),Q(3,1)]) == 0 and simplify(sin(x)**2/2-(-cos(2*x)/4)-Q(1,4)) == 0 and simplify(sin(x)**2/2+cos(x)**2/2) == Q(1,2) | differs from the first by $\frac14$.)
+  \item[Knowledge Check \ref{kc:kc2}.] (a) $u=\sqrt{3x+2}$ (Theorem~\ref{thm:rational}(1) with $n=2$): $u>0$, $x=\frac{u^2-2}3$, $dx=\frac{2u}3\,du$, and the integral becomes $\int\frac{2u}{3(1+u)}\,du$, for $x>-\frac23$. To finish, write $\frac u{1+u}=1-\frac1{1+u}$: the result is $\frac23\left(u-\ln(1+u)\right)+C$.
+%@ ans-kc2a | ANT(Q(2,3)*(sqrt(3*x+2)-log(1+sqrt(3*x+2))),1/(1+sqrt(3*x+2)),[Q(1,2),Q(1,1),Q(7,1)]) == 0 | +u}$: the result is $\frac23\left(u-\ln(1+u)\right)+C$.
 
-  \item[Pause and think \ref{think:provenot}.] A failed search proves only that those methods failed; a cleverer substitution might exist, and mathematicians did not know for a long time. What proves the claim is a theorem: Liouville's criterion says that if $e^{-x^2}$ had an elementary antiderivative, there would be a rational $R$ with $R'-2xR=1$, and Theorem~\ref{thm:norat}(a) shows by an algebraic argument (using only Euclid's lemma and degrees) that no such $R$ exists. We proved the algebra in full; we did \emph{not} prove Liouville's criterion (Theorem~\ref{thm:liouville}), which is quoted.
+(b) $u=e^x>0$, $x=\ln u$, $dx=\frac{du}u$ (Theorem~\ref{thm:rational}(2)): $\int\frac{u^2}{u+1}\cdot\frac{du}u=\int\frac u{u+1}\,du$. To finish: $u-\ln(u+1)$, that is, $e^x-\ln\left(e^x+1\right)+C$ on $\mathbb R$.
+%@ ans-kc2b | ANT(exp(x)-log(exp(x)+1),exp(2*x)/(exp(x)+1),[Q(1,2),Q(1,1),-Q(2,1)]) == 0 | that is, $e^x-\ln\left(e^x+1\right)+C$ on $\mathbb R$.
+
+(c) The roots have indices $2$ and $3$, so use $x=u^6$, $u=x^{1/6}>0$: $dx=6u^5\,du$, $\sqrt x=u^3$, $\sqrt[3]x=u^2$. The integral becomes $\int\frac{u^3}{1+u^2}\cdot6u^5\,du=\int\frac{6u^8}{1+u^2}\,du$, an improper rational function. To finish, divide:
+\[\frac{u^8}{u^2+1}=u^6-u^4+u^2-1+\frac1{u^2+1},\]
+%@ ans-kc2d | simplify(x**8/(x**2+1)-(x**6-x**4+x**2-1+1/(x**2+1))) == 0 | \[\frac{u^8}{u^2+1}=u^6-u^4+u^2-1+\frac1{u^2+1},\]
+so the result is $\frac67u^7-\frac65u^5+2u^3-6u+6\tan^{-1}u+C$ with $u=x^{1/6}$, on $x>0$.
+%@ ans-kc2c | ANT(Q(6,7)*x**Q(7,6)-Q(6,5)*x**Q(5,6)+2*sqrt(x)-6*x**Q(1,6)+6*atan(x**Q(1,6)),sqrt(x)/(1+x**Q(1,3)),[Q(1,1),Q(2,1),Q(64,1)]) == 0 | +2u^3-6u+6\tan^{-1}u+C$ with $u=x^{1/6}$, on $x>0$.
+
+  \item[Knowledge Check \ref{kc:kc3}.] (a) \emph{Elementary.} The derivative $2x$ of the exponent is present up to a factor: with $u=x^2$ we get $\frac12e^{x^2}+C$.
+%@ ans-kc3a | ANT(exp(x**2)/2,x*exp(x**2),[Q(1,2),Q(1,1),-Q(3,2)]) == 0 | up to a factor: with $u=x^2$ we get $\frac12e^{x^2}+C$.
+
+(b) \emph{Not elementary,} by Theorem~\ref{thm:conseq}: an elementary antiderivative would give, by the quoted criterion, a rational $R$ with $R'+2xR=1$, and Theorem~\ref{thm:norat}(a) excludes that.
+
+(c) \emph{Elementary.} Here $f=\cos x$ and $g=\sin x$ are not rational, so the criterion does not even apply; the substitution $u=\sin x$, $du=\cos x\,dx$ (question~3), gives $e^{\sin x}+C$.
+%@ ans-kc3c | ANT(exp(sin(x)),cos(x)*exp(sin(x)),[Q(1,2),Q(1,1),-Q(3,2)]) == 0 | x$, $du=\cos x\,dx$ (question~3), gives $e^{\sin x}+C$.
+
+(d) \emph{Not elementary,} by Theorem~\ref{thm:conseq}, which here rests on Theorem~\ref{thm:norat}(b) (proved) and Theorem~\ref{thm:liouville} (quoted). On each of $(-\infty,0)$ and $(0,\infty)$ the function $\frac{e^x}x$ is continuous, so it does have antiderivatives, such as $\int_1^x\frac{e^t}t\,dt$ for $x>0$.
+
+  \item[Pause and think \ref{think:deadend}.] Parts helps when differentiating $u$ and integrating $dv$ make the integrand \emph{simpler}. In the first attempt neither happens: the derivative of $e^{x^3}$ is $3x^2e^{x^3}$, as complicated as before with an extra power, and integrating $x^5$ raises the power to $x^6$. So the new integrand has $x^8$. Nothing false was done: $\int x^8e^{x^3}\,dx$ can still be evaluated with $u=x^3$, since $x^8\,dx=x^6\cdot x^2\,dx=\frac13u^2\,du$. But that substitution works on the original integral too, with a lower power. What to look at before integrating: a function together with its derivative. In $x^5e^{x^3}=x^3\,e^{x^3}\cdot x^2$ we find $g=x^3$ and, up to the factor $3$, $g'=3x^2$. So substitute first, and only afterwards handle the product $ue^u$ by parts.
+%@ ans-deadend | simplify(x**5*exp(x**3)-x**3*exp(x**3)*x**2) == 0 and expand(x**6*x**2-x**8) == 0 | =3x^2$. So substitute first, and only afterwards handle the product $ue^u$ by parts.
+
+  \item[Pause and think \ref{think:twoanswers}.] With $u=\sin x$, $du=\cos x\,dx$: $\int u\,du$ gives $\frac{\sin^2x}2+C$.
+%@ ans-two1 | ANT(sin(x)**2/2,sin(x)*cos(x),[Q(1,2),Q(1,1),Q(3,1)]) == 0 | =\cos x\,dx$: $\int u\,du$ gives $\frac{\sin^2x}2+C$.
+With $u=\cos x$, $du=-\sin x\,dx$: $-\int u\,du$ gives $-\frac{\cos^2x}2+C$.
+%@ ans-two2 | ANT(-cos(x)**2/2,sin(x)*cos(x),[Q(1,2),Q(1,1),Q(3,1)]) == 0 | -\sin x\,dx$: $-\int u\,du$ gives $-\frac{\cos^2x}2+C$.
+Both are right: each has derivative $\sin x\cos x$ on all of $\mathbb R$. They are not equal as functions. Their difference is
+\[\frac{\sin^2x}2-\left(-\frac{\cos^2x}2\right)=\frac{\sin^2x+\cos^2x}2=\frac12,\]
+%@ ans-two3 | simplify(sin(x)**2/2+cos(x)**2/2) == Q(1,2) | \cos^2x}2\right)=\frac{\sin^2x+\cos^2x}2=\frac12,\]
+a constant, exactly as Theorem~\ref{thm:check}(2) says. The double-angle formula $\sin x\cos x=\frac12\sin2x$ gives a third form, $-\frac14\cos2x+C$. Since $\cos2x=1-2\sin^2x$, the first answer exceeds this one by $\frac14$.
+%@ ans-two4 | ANT(-cos(2*x)/4,sin(x)*cos(x),[Q(1,2),Q(1,1),Q(3,1)]) == 0 and simplify(sin(x)**2/2+cos(2*x)/4) == Q(1,4) | $, the first answer exceeds this one by $\frac14$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.5cm,y=2.6cm]
+  \draw[->] (-0.3,0) -- (5.2,0) node[right] {$x$};
+  \draw[->] (0,-0.75) -- (0,0.85) node[above] {$y$};
+  \draw[very thick,blue!70!black] plot[domain=0:4.7,samples=100,variable=\t] ({\t},{sin(\t r)*sin(\t r)/2});
+  \draw[thick,red!70!black,dashed] plot[domain=0:4.7,samples=100,variable=\t] ({\t},{-cos(\t r)*cos(\t r)/2});
+  \draw[thick,green!50!black,dotted] plot[domain=0:4.7,samples=100,variable=\t] ({\t},{-cos(2*\t r)/4});
+  \draw[<->] (3.1416,-0.5) -- (3.1416,0);
+  \fill (1.5708,0.5) circle (1.7pt);
+%@ f13-a | sin(pi/2)**2/2 == Q(1,2) and RND(pi/2,4) == Q(15708,10000) | \fill (1.5708,0.5) circle (1.7pt);
+  \fill (1.5708,0) circle (1.7pt);
+%@ f13-b | cos(pi/2)**2/2 == 0 and -cos(pi)/4 == Q(1,4) | \fill (1.5708,0) circle (1.7pt);
+  \fill (3.1416,-0.5) circle (1.7pt);
+%@ f13-c | -cos(pi)**2/2 == -Q(1,2) and sin(pi)**2/2 == 0 and RND(pi,4) == Q(31416,10000) | \fill (3.1416,-0.5) circle (1.7pt);
+  \node[above,font=\small] at (1.5708,0.53) {$(\pi/2,1/2)$};
+  \node[right,font=\small] at (3.2,-0.62) {difference $1/2$};
+  \node[above,font=\small] at (3.1416,0.02) {$\pi$};
+  \draw[very thick,blue!70!black] (3.5,0.82) -- (3.9,0.82) node[right,font=\small,text=black] {first};
+  \draw[thick,red!70!black,dashed] (3.5,0.68) -- (3.9,0.68) node[right,font=\small,text=black] {second};
+  \draw[thick,green!50!black,dotted] (3.5,0.54) -- (3.9,0.54) node[right,font=\small,text=black] {third};
+\end{tikzpicture}\\*[4pt]
+\small Three antiderivatives of $\sin x\cos x$: $\sin^2x/2$ (first), $-\cos^2x/2$ (second) and $-\cos(2x)/4$ (third). The graphs are vertical shifts of one another.
+\end{center}
+
+  \item[Pause and think \ref{think:provenot}.] A failed search proves only that those particular attempts failed. There are infinitely many substitutions and combinations, and no list of failures covers them all. A proof must exclude \emph{every} elementary function at once. Here it goes as follows. (1)~Suppose $e^{-x^2}$ had an elementary antiderivative. (2)~Liouville's criterion (Theorem~\ref{thm:liouville}) with $f=1$, $g=-x^2$ would then give a rational function $R$ with $R'-2xR=1$. (3)~Theorem~\ref{thm:norat}(a), with the nonconstant polynomial $h=-2x$, shows that no such $R$ exists, by an algebraic argument that uses only Euclid's lemma and degrees. (4)~This contradiction proves Theorem~\ref{thm:conseq}. We proved steps (3) and (4) in full. We did \emph{not} prove Liouville's criterion used in step~(2): it is quoted.
+%@ ans-prove | simplify(diff(-x**2,x)+2*x) == 0 | Liouville's criterion used in step~(2): it is quoted.
 \end{description}
 
 \end{document}
