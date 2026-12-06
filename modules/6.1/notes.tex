@@ -5,6 +5,7 @@
 \calcxdoc{8.9}
 
 \begin{document}
+\setlength{\emergencystretch}{3em}
 
 \section{Velocity and Net Change}
 
@@ -21,6 +22,38 @@ If you know how fast something is changing, can you find out how much it has cha
   \item prove each of the theorems of this section.
 \end{itemize}
 
+\textbf{How to read the worked solutions.} Every solution starts with a line headed \emph{Why this method}: what is asked, what is given, the method we choose, and a method we try and reject, with the reason. The work then goes in named steps. (1) \emph{Set-up:} the unknown, the positive direction, the interval and the integral. (2) \emph{Sign analysis}, whenever a distance (or a total change that ignores direction) is asked: where the rate is $0$, its sign on each interval, the split of the integral, each piece, and the sum of the absolute values. (3) An \emph{antiderivative}, checked by differentiating. (4) \emph{Evaluation}. (5) \emph{Units}. If a time interval is infinite we name the type of the improper integral, write its definition as a limit with the hypotheses, and then evaluate the limit and say whether it converges. Each solution ends with a \emph{Conclusion} and a \emph{Check} (a derivative, a geometric area, a graph or a second method). In a displayed calculation the reason for a line stands in the right-hand column. A rounded number is marked by $\approx$ or by an inequality; we say on which side of the exact value it lies.
+
+\textbf{What is quoted and not proved.} From Calculus~I we use: the Fundamental Theorem of Calculus, the Mean Value Theorem, the Intermediate Value Theorem, the integral's preservation of inequalities, and the fact that a continuous function is integrable (all its Riemann sums approach the integral as the longest piece shrinks to $0$). That last fact rests on foundations beyond this course. Decimal values were computed with SymPy~1.14.0 and mpmath~1.3.0; no program output is printed in this section.
+
+\medskip
+The flowchart below is a map for the problems of this section. Read it from the top: first decide what is asked, then what is given.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \node[draw,rounded corners] (q) at (0,0) {What is asked?};
+  \node[draw,rounded corners,align=center] (d) at (-5,-1.9) {displacement or\\net change};
+  \node[draw,rounded corners,align=center] (s) at (0,-1.9) {distance, or total\\change ignoring sign};
+  \node[draw,rounded corners,align=center] (p) at (5,-1.9) {position, velocity\\or future value};
+  \draw[->] (q) -- (d);
+  \draw[->] (q) -- (s);
+  \draw[->] (q) -- (p);
+  \node[draw,rounded corners,align=center] (d2) at (-5,-4) {integrate the\\signed rate};
+  \node[draw,rounded corners,align=center] (s2) at (0,-4) {zeros, signs, split,\\add absolute values};
+  \node[draw,rounded corners,align=center] (p2) at (5,-4) {initial value plus\\integral of the rate};
+  \draw[->] (d) -- (d2);
+  \draw[->] (s) -- (s2);
+  \draw[->] (p) -- (p2);
+  \node[draw,rounded corners,align=center] (g) at (5,-6.1) {only the acceleration\\is known?};
+  \draw[->] (p2) -- (g);
+  \node[draw,rounded corners,align=center] (c1) at (2.2,-7.9) {constant: use the\\three formulas};
+  \node[draw,rounded corners,align=center] (c2) at (6.4,-7.9) {variable: integrate for $v$,\\then again for $s$};
+  \draw[->] (g) -- (c1);
+  \draw[->] (g) -- (c2);
+\end{tikzpicture}\\*[4pt]
+{\small A map of the problem types. If the time interval is infinite, add one step: take a limit (improper integral).}
+\end{center}
+
 % ---------------------------------------------------------------------
 \subsection*{Position, displacement and distance traveled}
 
@@ -33,10 +66,11 @@ To define the \emph{distance traveled}, cut $[a,b]$ into $n$ pieces by times $a=
 \[
 \sum_{k=1}^n\abs{s(t_k)-s(t_{k-1})}
 \]
-as the longest piece shrinks to $0$ (Theorem~\ref{thm:dist} shows that the limit exists).
+as the longest piece shrinks to $0$ (the theorem on the distance traveled, below, shows that the limit exists).
 \end{defn}
 
 The distance traveled is what the odometer of a car reads: it only increases. The displacement is what you get from the position at the end minus the position at the beginning: it can be positive, negative or zero. If you walk $3$ blocks east and then $3$ blocks west, your displacement is $0$ but you have traveled $6$ blocks.
+%@ i-blocks | 3+(-3) == 0 and abs(3)+abs(-3) == 6 | $6$ blocks.
 
 \begin{thm}{Displacement is the integral of the velocity}{disp}
 If $s$ is differentiable with a continuous derivative $v=s'$ on $[a,b]$, then the displacement is
@@ -45,7 +79,13 @@ s(b)-s(a)=\int_a^bv(t)\,dt .
 \]
 \end{thm}
 \begin{proof}
-By definition $v=s'$, so $s$ is an antiderivative of the continuous function $v$ on $[a,b]$. The Fundamental Theorem of Calculus (Part~2, from Calculus I) says that $\int_a^bv(t)\,dt=s(b)-s(a)$ for every antiderivative $s$ of $v$.
+\emph{Hypotheses.} (H1) $a<b$; (H2) $s$ is differentiable on $[a,b]$ (one-sided derivatives at the ends); (H3) $v=s'$ is continuous on $[a,b]$.
+
+\medskip\emph{Step 1 (an antiderivative).} By (H2) and the definition $v=s'$, the function $s$ is an antiderivative of $v$ on $[a,b]$.
+
+\medskip\emph{Step 2 (the Fundamental Theorem).} By (H3) the integrand is continuous, so Part~2 of the Fundamental Theorem of Calculus applies with the antiderivative of Step~1:
+\[\int_a^bv(t)\,dt=s(b)-s(a).\]
+The right side is the displacement of Definition~\ref{def:disp}.
 \end{proof}
 
 Geometrically, the displacement is the \emph{net area} between the graph of $v$ and the $t$-axis: the area above the axis counts $+$ and the area below counts $-$. The distance traveled counts all the area as positive.
@@ -57,18 +97,44 @@ Under the same assumptions, the sums in Definition~\ref{def:disp} converge as th
 \]
 \end{thm}
 \begin{proof}
-On the $k$th piece $[t_{k-1},t_k]$ the function $s$ is continuous and differentiable, so the Mean Value Theorem (Calculus I) gives a number $t_k^*$ in $(t_{k-1},t_k)$ with
-\[
-s(t_k)-s(t_{k-1})=s'(t_k^*)\,(t_k-t_{k-1})=v(t_k^*)\,\Delta t_k,\qquad \Delta t_k=t_k-t_{k-1}.
-\]
-Take absolute values: $\abs{s(t_k)-s(t_{k-1})}=\abs{v(t_k^*)}\,\Delta t_k$, because $\Delta t_k>0$. Therefore
-\[
-\sum_{k=1}^n\abs{s(t_k)-s(t_{k-1})}=\sum_{k=1}^n\abs{v(t_k^*)}\,\Delta t_k ,
-\]
-which is a Riemann sum for the function $\abs{v}$ on $[a,b]$ (with the sample points $t_k^*$). The function $\abs{v}$ is continuous, because $v$ is, so it is integrable, and its Riemann sums converge to $\int_a^b\abs{v(t)}\,dt$ as the longest piece shrinks to $0$, whatever the sample points are.
+\emph{Hypotheses.} (H1) $a<b$; (H2) $s$ is differentiable on $[a,b]$; (H3) $v=s'$ is continuous on $[a,b]$. Take any times $a=t_0<t_1<\dots<t_n=b$ and write $\Delta t_k=t_k-t_{k-1}>0$.
+
+\medskip\emph{Step 1 (Mean Value Theorem on each piece).} By (H2), $s$ is continuous on $[t_{k-1},t_k]$ and differentiable inside it. So there is a time $t_k^*$ in $(t_{k-1},t_k)$ with
+\[s(t_k)-s(t_{k-1})=s'(t_k^*)\,\Delta t_k=v(t_k^*)\,\Delta t_k.\]
+
+\medskip\emph{Step 2 (absolute values and the sum).} Because $\Delta t_k>0$, $\abs{s(t_k)-s(t_{k-1})}=\abs{v(t_k^*)}\,\Delta t_k$. Adding over $k$,
+\[\sum_{k=1}^n\abs{s(t_k)-s(t_{k-1})}=\sum_{k=1}^n\abs{v(t_k^*)}\,\Delta t_k .\]
+The right side is a Riemann sum of $\abs v$ on $[a,b]$ with sample points $t_k^*$.
+
+\medskip\emph{Step 3 ($\abs v$ is integrable).} For all $t$ and $c$ in $[a,b]$ we have $\bigl\lvert\,\abs{v(t)}-\abs{v(c)}\,\bigr\rvert\le\abs{v(t)-v(c)}$, and the right side tends to $0$ as $t\to c$ by (H3). So $\abs v$ is continuous, hence integrable.
+
+\medskip\emph{Step 4 (the limit).} Let $\varepsilon>0$. By integrability (quoted from Calculus~I) there is $\delta>0$ such that \emph{every} Riemann sum of $\abs v$ whose pieces are all shorter than $\delta$, with \emph{any} sample points, is within $\varepsilon$ of $\int_a^b\abs v$. The points $t_k^*$ depend on the pieces, but any points are allowed. So by Step~2 the sums of Definition~\ref{def:disp} are within $\varepsilon$ of $\int_a^b\abs{v(t)}\,dt$ when the longest piece is shorter than $\delta$. That is the claimed limit.
 \end{proof}
 
-How do we compute $\int_a^b\abs{v}$ when $v$ changes sign? A continuous function can change sign only where it is zero (the Intermediate Value Theorem), so between two consecutive zeros of $v$ it is either always positive or always negative. There $\abs{v}=v$ or $\abs{v}=-v$, and the integral of $\abs v$ over the piece equals $\abs{\text{displacement over that piece}}$.
+\begin{center}
+\begin{tikzpicture}[x=1.5cm,y=0.55cm]
+  \draw[->] (-0.2,0) -- (4.6,0) node[right] {$t$};
+  \draw[->] (0,-0.4) -- (0,5.6) node[above] {$s$};
+  \draw[very thick,blue!70!black,domain=0:4,samples=50,variable=\t] plot ({\t},{1+4*\t-\t*\t});
+  \draw[thick,red!70!black] (0,1) -- (1,4) -- (2,5) -- (3,4) -- (4,1);
+  \fill (0,1) circle (1.8pt) node[left,font=\small] {$1$};
+%@ g-d-0 | 1+4*0-0**2 == 1 | \small] {$1$};
+  \fill (1,4) circle (1.8pt) node[left,font=\small] {$4$};
+%@ g-d-1 | 1+4*1-1**2 == 4 | \small] {$4$};
+  \fill (2,5) circle (1.8pt) node[above,font=\small] {$5$};
+%@ g-d-2 | 1+4*2-2**2 == 5 | \small] {$5$};
+  \fill (3,4) circle (1.8pt) node[right,font=\small] {$4$};
+%@ g-d-3 | 1+4*3-3**2 == 4 and 1+4*4-4**2 == 1 | node[right,font=\small] {$4$};
+  \fill (4,1) circle (1.8pt) node[right,font=\small] {$1$};
+\end{tikzpicture}\\*[4pt]
+{\small The sums of the definition for $s(t)=1+4t-t^2$ with four pieces: add the \emph{vertical} changes of the chords, $3+1+1+3=8$. Here this already equals the distance, because the turning point $t=2$ is one of the cut times.}
+%@ g-d-sum | abs(4-1)+abs(5-4)+abs(4-5)+abs(1-4) == 8 | 2$ is one of the cut times.}
+\end{center}
+
+\medskip
+How do we compute $\int_a^b\abs{v}$ when $v$ changes sign? Suppose $v$ has finitely many zeros in $(a,b)$, and let $a=c_0<c_1<\dots<c_m=b$ be these zeros together with the ends. On an open interval $(c_{j-1},c_j)$ the continuous function $v$ has no zero, so by the Intermediate Value Theorem it cannot take both signs. If $v>0$ there, then $\abs v=v$; if $v<0$ there, then $\abs v=-v$. In both cases
+\[\int_{c_{j-1}}^{c_j}\abs{v}\,dt=\Bigl\lvert\int_{c_{j-1}}^{c_j}v\,dt\Bigr\rvert=\abs{s(c_j)-s(c_{j-1})},\]
+and the integral over $[a,b]$ is the sum over $j$. This is the procedure below.
 
 \begin{proc}{Displacement and distance traveled from a velocity function}{dd}
 Let $v$ be continuous on $[a,b]$.
@@ -77,26 +143,66 @@ Let $v$ be continuous on $[a,b]$.
   \item Find an antiderivative $F$ of $v$ and check it by differentiating.
   \item The displacement is $F(b)-F(a)$.
   \item The distance traveled is $\sum_{j=1}^m\abs{F(c_j)-F(c_{j-1})}$: the absolute value of the displacement over each piece, added.
-  \item Check: the distance is at least the absolute value of the displacement (Theorem~\ref{thm:ineq} below), and the units are units of length.
+  \item Check: the distance is at least the absolute value of the displacement (the inequality between them is proved below), and the units are units of length.
 \end{enumerate}
 \end{proc}
 
 \begin{exmp}{Displacement and distance for a quadratic velocity}{e1}
 A particle moves along a line with velocity $v(t)=3t^2-12t+9$ (in m/s) for $0\le t\le5$ (in s). Find its displacement and the distance it travels, and describe the motion.
 
-\textbf{Solution.} \emph{Step 1: the sign of $v$.} Factor, taking out the $3$ first: $3t^2-12t+9=3(t^2-4t+3)=3(t-1)(t-3)$.
-%@ e1-fac | expand(3*(x-1)*(x-3)-(3*x**2-12*x+9)) == 0 | the $3$ first: $3t^2-12t+9=3(t^2-4t+3)=3(t-1)(t-3)$.
-The zeros are $t=1$ and $t=3$, both in $[0,5]$, so the pieces are $[0,1]$, $[1,3]$ and $[3,5]$. At $t=0$: $v(0)=9>0$. At $t=2$: $v(2)=3\cdot4-24+9=-3<0$. At $t=4$: $v(4)=48-48+9=9>0$. (Each piece has one sign, since $v$ can change sign only at a zero.)
-%@ e1-sg | 3*0**2-12*0+9 == 9 and 3*2**2-12*2+9 == -3 and 3*4**2-12*4+9 == 9 | $v(4)=48-48+9=9>0$. (Each piece has one sign, since $v$ can change sign only at a zero.)
-\emph{Step 2: an antiderivative.} By the power rule, $F(t)=t^3-6t^2+9t$ has $F'(t)=3t^2-12t+9=v(t)$.
-%@ e1-F | ANT(x**3-6*x**2+9*x, 3*x**2-12*x+9, [Q(1,2),Q(2,1),Q(7,3)]) == 0 | rule, $F(t)=t^3-6t^2+9t$ has $F'(t)=3t^2-12t+9=v(t)$.
-\emph{Step 3: values of $F$ at the endpoints and zeros.} $F(0)=0$, $F(1)=1-6+9=4$, $F(3)=27-54+27=0$, $F(5)=125-150+45=20$.
-%@ e1-Fv | 1**3-6*1**2+9*1 == 4 and 3**3-6*3**2+9*3 == 0 and 0 == 0 and 5**3-6*5**2+9*5 == 20 | $F(3)=27-54+27=0$, $F(5)=125-150+45=20$.
-\emph{Step 4: displacement.} $\int_0^5v\,dt=F(5)-F(0)=20-0=20$ m.
-%@ e1-d | (5**3-6*5**2+9*5)-0 == 20 | 4: displacement.} $\int_0^5v\,dt=F(5)-F(0)=20-0=20$ m.
-\emph{Step 5: distance traveled.} On each piece the distance is the absolute value of the displacement: $\abs{F(1)-F(0)}=4$, $\abs{F(3)-F(1)}=\abs{-4}=4$, $\abs{F(5)-F(3)}=20$. The distance is $4+4+20=28$ m.
-%@ e1-s | abs(4-0)+abs(0-4)+abs(20-0) == 28 | $\abs{F(5)-F(3)}=20$. The distance is $4+4+20=28$ m.
-\emph{Conclusion and check.} The particle moves $4$ m in the positive direction, then $4$ m back to where it started, then $20$ m in the positive direction: displacement $20$ m, distance $28$ m. As required, $28\ge\abs{20}$. The figure below shows the net area: the three regions have areas $4$, $4$ and $20$; the middle one counts as $-4$ in the displacement and $+4$ in the distance.
+\medskip
+\textbf{Solution.}
+\textbf{Why this method.} Both a displacement and a distance are asked and $v$ is given as a polynomial. We follow Procedure~\ref{proc:dd}. We reject the shortcut ``distance $=\abs{\int_0^5v\,dt}$'': it is right only if $v$ keeps one sign, and here $v(0)>0$ while $v(2)<0$.
+
+\medskip\emph{Step 1 (zeros of $v$).}
+\begin{align*}
+v(t)&=3t^2-12t+9=3\left(t^2-4t+3\right)&&\text{(take out the factor $3$)}\\
+&=3(t-1)(t-3).&&\text{(factors of $3$ with sum $-4$)}
+\end{align*}
+%@ e1-fac | expand(3*(x-1)*(x-3)-(3*x**2-12*x+9)) == 0 | sum $-4$)}
+So $v=0$ at $t=1$ and $t=3$, both inside $[0,5]$. The intervals are $(0,1)$, $(1,3)$ and $(3,5)$.
+
+\medskip\emph{Step 2 (sign on each interval).} Test one point in each:
+\begin{align*}
+v(0.5)&=3(-0.5)(-2.5)=3.75>0,\\
+v(2)&=3(1)(-1)=-3<0,\\
+v(4)&=3(3)(1)=9>0.
+\end{align*}
+%@ e1-sg1 | 3*(Q(1,2)-1)*(Q(1,2)-3) == Q(375,100) | -2.5)=3.75>0,\\
+%@ e1-sg2 | 3*(2-1)*(2-3) == -3 | -1)=-3<0,\\
+%@ e1-sg3 | 3*(4-1)*(4-3) == 9 | 3)(1)=9>0.
+Hence $v>0$ on $(0,1)$, $v<0$ on $(1,3)$, $v>0$ on $(3,5)$.
+
+\medskip\emph{Step 3 (antiderivative and check).} By the power rule, $F(t)=t^3-6t^2+9t$; differentiating gives $F'(t)=3t^2-12t+9=v(t)$.
+%@ e1-F | ANT(x**3-6*x**2+9*x, 3*x**2-12*x+9, [Q(1,2),Q(2,1),Q(7,3)]) == 0 | 3t^2-12t+9=v(t)$.
+
+\medskip\emph{Step 4 (values of $F$).}
+\begin{align*}
+F(0)&=0, & F(1)&=1-6+9=4,\\
+F(3)&=27-54+27=0, & F(5)&=125-150+45=20.
+\end{align*}
+%@ e1-F1 | (x**3-6*x**2+9*x).subs(x,1) == 4 | 1-6+9=4,\\
+%@ e1-F3 | (x**3-6*x**2+9*x).subs(x,3) == 0 | 125-150+45=20.
+%@ e1-F5 | (x**3-6*x**2+9*x).subs(x,5) == 20 | =125-150+45=20.
+
+\medskip\emph{Step 5 (displacement).}
+\[\int_0^5v\,dt=F(5)-F(0)=20-0=20\text{ m}.\]
+%@ e1-d | integrate(3*x**2-12*x+9,(x,0,5)) == 20 | 20\text{ m}.\]
+
+\medskip\emph{Step 6 (distance: split at the zeros).}
+\begin{align*}
+\int_0^5\abs v\,dt&=\int_0^1v\,dt+\int_1^3(-v)\,dt+\int_3^5v\,dt&&\text{(signs from Step 2)}\\
+&=\abs{4-0}+\abs{0-4}+\abs{20-0}&&\text{(values from Step 4)}\\
+&=4+4+20=28\text{ m}.
+\end{align*}
+%@ e1-p1 | integrate(3*x**2-12*x+9,(x,0,1)) == 4 | Step 4)}\\
+%@ e1-p2 | -integrate(3*x**2-12*x+9,(x,1,3)) == 4 | from Step 4)}\\
+%@ e1-s | 4+4+20 == 28 | 28\text{ m}.
+
+\medskip\textbf{Conclusion.} The particle moves $4$~m forward during the first second, $4$~m back during $1<t<3$ (so at $t=3$ it is where it started), then $20$~m forward. The displacement is $20$~m and the distance traveled is $28$~m.
+
+\medskip\textbf{Check.} First, $28\ge\abs{20}$, as the distance must be at least the size of the displacement. Second, geometry: a parabolic arch has area $\frac23\times$ base $\times$ height. The arch below the axis has base $2$ and height $3$, so its area is $\frac23\cdot2\cdot3=4$, as in Step~6.
+%@ e1-arch | Q(2,3)*2*3 == 4 | in Step~6.
 
 \begin{center}
 \begin{tikzpicture}[x=1.5cm,y=0.19cm]
@@ -122,8 +228,41 @@ The zeros are $t=1$ and $t=3$, both in $[0,5]$, so the pieces are $[0,1]$, $[1,3
 %@ g-e1-a2 | (3**3-6*3**2+9*3)-(1**3-6*1**2+9*1) == -4 |   \node[font=\small] at (2,-1.4) {$-4$};
   \node[font=\small] at (4,4) {$20$};
 %@ g-e1-a3 | (5**3-6*5**2+9*5)-(3**3-6*3**2+9*3) == 20 |   \node[font=\small] at (4,4) {$20$};
-\end{tikzpicture}
-\par\small\emph{Figure.} The graph of $v(t)=3t^2-12t+9$. Displacement $=4-4+20=20$; distance traveled $=4+4+20=28$.
+\end{tikzpicture}\\*[4pt]
+{\small\emph{Figure.} The graph of $v(t)=3t^2-12t+9$ with its zeros $t=1,3$. Blue areas count as positive, the red area as negative in the displacement: $4-4+20=20$; distance $4+4+20=28$.}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[x=1.4cm,y=0.17cm]
+  \draw[->] (-0.3,0) -- (5.6,0) node[right] {$t$};
+  \draw[->] (0,-3) -- (0,24) node[above] {$s$};
+  \draw[very thick,blue!70!black,domain=0:5,samples=70,variable=\t] plot ({\t},{\t*\t*\t-6*\t*\t+9*\t});
+  \fill (1,4) circle (1.8pt) node[above,font=\small] {$(1,4)$};
+%@ g-e1s-1 | 1-6+9 == 4 | {$(1,4)$};
+  \fill (3,0) circle (1.8pt) node[below,font=\small] {$(3,0)$};
+%@ g-e1s-3 | 3**3-6*3**2+9*3 == 0 | {$(3,0)$};
+  \fill (5,20) circle (1.8pt) node[left,font=\small] {$(5,20)$};
+%@ g-e1s-5 | 5**3-6*5**2+9*5 == 20 | $(5,20)$};
+\end{tikzpicture}\\*[4pt]
+{\small The position $s(t)=F(t)$, taking $s(0)=0$. It rises where $v>0$ and falls where $v<0$; it turns at the zeros of $v$.}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[x=0.5cm,y=1cm]
+  \draw[->] (-1,0) -- (22,0) node[right] {$s$};
+  \draw[thick,->,blue!70!black] (0,0.4) -- (4,0.4);
+  \draw[thick,->,red!70!black] (4,0.8) -- (0,0.8);
+  \draw[thick,->,blue!70!black] (0,1.2) -- (20,1.2);
+  \fill (0,0) circle (2pt) node[below,font=\small] {$0$};
+  \fill (4,0) circle (2pt) node[below,font=\small] {$4$};
+%@ g-e1n-4 | integrate(3*x**2-12*x+9,(x,0,1)) == 4 | \small] {$4$};
+  \fill (20,0) circle (2pt) node[below,font=\small] {$20$};
+%@ g-e1n-20 | 4-4+20 == 20 | \small] {$20$};
+  \node[right,font=\small] at (4.2,0.4) {first $4$ m};
+  \node[right,font=\small] at (4.2,0.8) {back $4$ m};
+  \node[above,font=\small] at (12,1.2) {then $20$ m};
+\end{tikzpicture}\\*[4pt]
+{\small Distance against displacement: the odometer adds the three arrows ($28$ m); the displacement is from the start to the end point ($20$ m).}
 \end{center}
 \end{exmp}
 
@@ -139,11 +278,19 @@ If $v$ is continuous on $[a,b]$, then
 with equality if and only if $v\ge0$ on all of $[a,b]$ or $v\le0$ on all of $[a,b]$.
 \end{thm}
 \begin{proof}
-For every $t$ we have $-\abs{v(t)}\le v(t)\le\abs{v(t)}$. Integrating (the integral preserves inequalities) gives $-\int_a^b\abs v\le\int_a^bv\le\int_a^b\abs v$, which is the inequality.
+\emph{Hypotheses.} $a<b$ and $v$ is continuous on $[a,b]$. Then $\abs v$ is continuous too, so both integrals exist.
 
-\emph{If $v\ge0$ on $[a,b]$,} then $\abs v=v$ and both sides are equal. \emph{If $v\le0$,} then $\abs v=-v$ and $\abs{\int v}=\abs{-\int\abs v}=\int\abs v$.
+\medskip\emph{Step 1 (the inequality).} For every $t$ we have $-\abs{v(t)}\le v(t)\le\abs{v(t)}$. Integrating, which preserves inequalities,
+\[-\int_a^b\abs v\,dt\le\int_a^bv\,dt\le\int_a^b\abs v\,dt.\]
+A number $I$ with $-J\le I\le J$ satisfies $\abs I\le J$. This is the inequality.
 
-\emph{Conversely, suppose equality holds.} Then $\int_a^bv=\int_a^b\abs v$ or $\int_a^bv=-\int_a^b\abs v$. In the first case let $g=\abs v-v$. It is continuous, $g\ge0$, and $\int_a^bg=0$. If $g(c)>0$ for some $c$, then by continuity $g>g(c)/2$ on a subinterval of length $\delta>0$, so $\int_a^bg\ge\delta\,g(c)/2>0$, a contradiction. So $g\equiv0$, that is $\abs v=v$ and $v\ge0$. In the second case apply the first case to $-v$ (which has $\abs{-v}=\abs v$): it gives $-v\ge0$, that is $v\le0$.
+\medskip\emph{Step 2 (one sign gives equality).} \emph{Case $v\ge0$:} then $\abs v=v$ and $\int v=\int\abs v\ge0$, so $\abs{\int v}=\int\abs v$. \emph{Case $v\le0$:} then $\abs v=-v$, so $\int v=-\int\abs v\le0$ and again $\abs{\int v}=\int\abs v$.
+
+\medskip\emph{Step 3 (equality forces one sign).} Equality means $\int v=\int\abs v$ or $\int v=-\int\abs v$.
+
+\emph{Case A:} $\int v=\int\abs v$. Put $g=\abs v-v$. Then $g$ is continuous, $g\ge0$ and $\int_a^bg=0$. Suppose $g(c)>0$ for some $c$. By continuity there is a subinterval of $[a,b]$ of some length $\delta>0$ (next to $c$) on which $g>g(c)/2$. Since $g\ge0$ elsewhere, $\int_a^bg\ge\delta\,g(c)/2>0$, a contradiction. So $g=0$ everywhere: $v=\abs v\ge0$.
+
+\emph{Case B:} $\int v=-\int\abs v$. Then $w=-v$ has $\int w=\int\abs w$, so by Case~A $w\ge0$, that is $v\le0$ everywhere.
 \end{proof}
 
 \begin{think}{Zero displacement}{thzero}
@@ -155,13 +302,17 @@ Describe a motion on $[0,4]$ whose displacement is $0$ but whose distance travel
 The displacement needs only the velocity. To say \emph{where} the object is at time $t$, we also need to know where it started.
 
 \begin{thm}{Position from velocity}{pos}
-Let $v=s'$ be continuous on $[0,\infty)$ (or on an interval starting at $0$). Then for every $t\ge0$,
+Let $v=s'$ be continuous on $[0,\infty)$ (or on an interval starting at $0$). Then for every $t\ge0$ in that interval,
 \[
 s(t)=s(0)+\int_0^tv(x)\,dx .
 \]
 \end{thm}
 \begin{proof}
-Apply Theorem~\ref{thm:disp} on the interval $[0,t]$: $\int_0^tv(x)\,dx=s(t)-s(0)$. Add $s(0)$ to both sides.
+\emph{Hypotheses.} $v=s'$ is continuous on an interval that starts at $0$, and $t\ge0$ lies in it.
+
+\medskip\emph{Case $t=0$.} The integral from $0$ to $0$ is $0$, and the formula reads $s(0)=s(0)$.
+
+\medskip\emph{Case $t>0$.} \emph{Step 1:} apply Theorem~\ref{thm:disp} on $[0,t]$, writing the variable of integration as $x$: $\int_0^tv(x)\,dx=s(t)-s(0)$. \emph{Step 2:} add $s(0)$ to both sides.
 \end{proof}
 
 In words: \emph{position at time $t$ = initial position + displacement over $[0,t]$.} The same holds with any starting time $t_0$ in place of $0$.
@@ -175,19 +326,63 @@ There are two ways to find $s(t)$: (1) \emph{the antiderivative method:} $s(t)=\
 \begin{exmp}{Position of an oscillator by two methods}{e2}
 A mass on a spring moves along a line with velocity $v(t)=3\cos2t$ (in cm/s, $t$ in s). At $t=0$ it is at $s(0)=2$ cm. (a) Find $s(t)$ by both methods. (b) Find the greatest and least positions and when they are first reached. (c) When does it first return to its starting position, and in which direction is it then moving?
 
-\textbf{Solution.} (a) \emph{Method 1 (antiderivative).} With $u=2t$, $\int3\cos2t\,dt=\frac32\sin2t+C$ (Theorem~\ref{8.1-thm:subst}). Check: $\frac{d}{dt}\left(\frac32\sin2t\right)=\frac32\cdot2\cos2t=3\cos2t$. The initial condition: $s(0)=\frac32\sin0+C=C=2$. So $s(t)=\frac32\sin2t+2$.
-%@ e2-m1 | ANT(Q(3,2)*sin(2*x)+2, 3*cos(2*x), [Q(1,3),Q(3,2),Q(5,1)]) == 0 and Q(3,2)*sin(0)+2 == 2 | $s(0)=\frac32\sin0+C=C=2$. So $s(t)=\frac32\sin2t+2$.
+\medskip
+\textbf{Solution.}
+\textbf{Why this method.} The velocity and $s(0)$ are known and the position is asked, so we use the antiderivative method and then Theorem~\ref{thm:pos}. We reject $s(t)=v(t)\cdot t$ (distance equals rate times time): it holds only for a constant velocity, and $3\cos2t$ is not constant.
 
-\emph{Method 2 (integral).} By Theorem~\ref{thm:pos}, $s(t)=2+\int_0^t3\cos2x\,dx=2+\left[\frac32\sin2x\right]_0^t=2+\frac32\sin2t-\frac32\sin0=2+\frac32\sin2t$.
-%@ e2-m2 | Q(3,2)*sin(0) == 0 and 2+Q(3,2)*sin(2*x)-Q(3,2)*sin(0)-(Q(3,2)*sin(2*x)+2) == 0 | \emph{Method 2 (integral).} By Theorem~\ref{thm:pos}, $s(t)=2+\int_0^t3\cos2x\,dx=2+\left[\frac32\sin2x\right]_0^t=2+\frac32\sin2t-\frac32\sin0=2+\frac32\sin2t$.
+\medskip\emph{Part (a), Method 1: antiderivative.} Substitute $u=2t$, $du=2\,dt$ (Theorem~\ref{8.1-thm:subst}):
+\begin{align*}
+s(t)&=\int3\cos2t\,dt=\frac32\int\cos u\,du&&\text{($dt=du/2$)}\\
+&=\frac32\sin u+C=\frac32\sin2t+C.&&\text{(back to $t$)}
+\end{align*}
+Check: $\frac{d}{dt}\left(\frac32\sin2t\right)=\frac32\cdot2\cos2t=3\cos2t$.
+%@ e2-ant | ANT(Q(3,2)*sin(2*x), 3*cos(2*x), [Q(1,3),Q(3,2),Q(5,1)]) == 0 | \frac32\cdot2\cos2t=3\cos2t$.
+The initial condition gives $s(0)=\frac32\sin0+C=C=2$, so $s(t)=2+\frac32\sin2t$ (cm).
+%@ e2-m1 | (2+Q(3,2)*sin(2*x)).subs(x,0) == 2 | 2+\frac32\sin2t$ (cm).
 
-The two answers agree: $s(t)=2+\frac32\sin2t$.
+\medskip\emph{Part (a), Method 2: Theorem~\ref{thm:pos}.}
+\begin{align*}
+s(t)&=s(0)+\int_0^t3\cos2x\,dx&&\text{(position from velocity)}\\
+&=2+\left[\frac32\sin2x\right]_0^t&&\text{(antiderivative above)}\\
+&=2+\frac32\sin2t-\frac32\sin0=2+\frac32\sin2t.&&\text{($\sin0=0$)}
+\end{align*}
+%@ e2-m2 | NUM(2+integrate(3*cos(2*x),(x,0,Q(7,5))), 2+Q(3,2)*sin(Q(14,5))) == 0 | $\sin0=0$)}
+Both methods agree.
 
-(b) Because $-1\le\sin2t\le1$, we get $2-\frac32\le s\le2+\frac32$, so $\frac12\le s\le\frac72$. The greatest position $\frac72$ occurs when $\sin2t=1$, first at $2t=\frac\pi2$, that is $t=\frac\pi4$. The least position $\frac12$ occurs when $\sin2t=-1$, first at $2t=\frac{3\pi}2$, that is $t=\frac{3\pi}4$. (Check with $v$: $v(\pi/4)=3\cos\frac\pi2=0$, and $v$ changes from $+$ to $-$ there.) In particular the mass never reaches $s=0$.
-%@ e2-b | 2+Q(3,2) == Q(7,2) and 2-Q(3,2) == Q(1,2) and cos(2*(pi/4)) == 0 and 3*cos(2*(3*pi/4)) == 0 and 2+Q(3,2)*sin(2*(pi/4)) == Q(7,2) | $-$ there.) In particular the mass never reaches $s=0$.
+\medskip\emph{Part (b).} Since $-1\le\sin2t\le1$,
+\[\frac12=2-\frac32\le s(t)\le2+\frac32=\frac72.\]
+%@ e2-rng | 2-Q(3,2) == Q(1,2) and 2+Q(3,2) == Q(7,2) | \frac72.\]
+The greatest value needs $\sin2t=1$; the first such time has $2t=\frac\pi2$, so $t=\frac\pi4$ s. The least value needs $\sin2t=-1$; first $2t=\frac{3\pi}2$, so $t=\frac{3\pi}4$ s.
+%@ e2-t1 | (2+Q(3,2)*sin(2*x)).subs(x,pi/4) == Q(7,2) | 3\pi}4$ s.
+%@ e2-t2 | (2+Q(3,2)*sin(2*x)).subs(x,3*pi/4) == Q(1,2) | \frac{3\pi}4$ s.
 
-(c) It is back at $s=2$ when $\frac32\sin2t=0$, first when $2t=\pi$, that is $t=\frac\pi2$. There $v(\pi/2)=3\cos\pi=-3<0$: the mass is moving in the negative direction (downward in the picture of a vertical spring if positive is up).
-%@ e2-c | 2+Q(3,2)*sin(2*(pi/2)) == 2 and 3*cos(2*(pi/2)) == -3 | $v(\pi/2)=3\cos\pi=-3<0$: the mass is moving in the negative direction (downward in the picture of a vertical spring if positive is up).
+\medskip\emph{Part (c).} $s(t)=2$ means $\sin2t=0$. The first time $t>0$ has $2t=\pi$, so $t=\frac\pi2$ s. The velocity then is $v(\pi/2)=3\cos\pi=-3$ cm/s.
+%@ e2-c | (2+Q(3,2)*sin(2*x)).subs(x,pi/2) == 2 and 3*cos(2*pi/2) == -3 | 3\cos\pi=-3$ cm/s.
+
+\medskip\textbf{Conclusion.} $s(t)=2+\frac32\sin2t$ cm. The greatest position $\frac72$ cm is first reached at $t=\frac\pi4$ s and the least, $\frac12$ cm, at $t=\frac{3\pi}4$ s. The mass first returns to $s=2$ cm at $t=\frac\pi2$ s, moving in the negative direction at $3$ cm/s. It never reaches $s=0$.
+
+\medskip\textbf{Check.} The velocity vanishes at the extreme times, $v(\pi/4)=3\cos\frac\pi2=0$ and $v(3\pi/4)=3\cos\frac{3\pi}2=0$, and its sign changes there, as it should at a maximum or minimum of $s$.
+%@ e2-chk | 3*cos(2*(pi/4)) == 0 and 3*cos(2*(3*pi/4)) == 0 | 0$, and its sign changes there, as it should at a maximum or minimum of $s$.
+
+\begin{center}
+\begin{tikzpicture}[x=2.6cm,y=0.5cm]
+  \draw[->] (-0.2,0) -- (3.5,0) node[right] {$t$};
+  \draw[->] (0,-3.6) -- (0,4.6);
+  \draw[very thick,blue!70!black,domain=0:3.1416,samples=70,variable=\t] plot ({\t},{2+1.5*sin(2*\t r)});
+  \draw[very thick,dashed,red!70!black,domain=0:3.1416,samples=70,variable=\t] plot ({\t},{3*cos(2*\t r)});
+  \fill (0.7854,3.5) circle (1.8pt) node[above,font=\small] {$7/2$};
+%@ g-e2-max | (2+Q(3,2)*sin(2*x)).subs(x,pi/4) == Q(7,2) and abs((pi/4).evalf(20)-Q(7854,10000)) < Q(1,10000) | \small] {$7/2$};
+  \fill (2.3562,0.5) circle (1.8pt) node[above,font=\small] {$1/2$};
+%@ g-e2-min | (2+Q(3,2)*sin(2*x)).subs(x,3*pi/4) == Q(1,2) and abs((3*pi/4).evalf(20)-Q(23562,10000)) < Q(1,10000) | \small] {$1/2$};
+  \fill (1.5708,2) circle (1.8pt) node[above right,font=\small] {$s=2$};
+%@ g-e2-ret | abs((pi/2).evalf(20)-Q(15708,10000)) < Q(1,10000) and (2+Q(3,2)*sin(2*x)).subs(x,pi/2) == 2 | \small] {$s=2$};
+  \fill (1.5708,-3) circle (1.8pt) node[below,font=\small] {$v=-3$};
+%@ g-e2-v | 3*cos(pi) == -3 | \small] {$v=-3$};
+  \draw[very thick,blue!70!black] (2.55,4.4) -- (2.85,4.4) node[right,font=\small,black] {position $s$};
+  \draw[very thick,dashed,red!70!black] (2.55,3.5) -- (2.85,3.5) node[right,font=\small,black] {velocity $v$};
+\end{tikzpicture}\\*[4pt]
+{\small Position and velocity on $[0,\pi]$. The extreme positions occur where $v=0$.}
+\end{center}
 \end{exmp}
 
 \begin{kc}{Displacement or position?}{kcpos}
@@ -205,21 +400,40 @@ v(t)=\begin{cases}4t&0\le t<5,\\20&5\le t<15,\\80-4t&15\le t\le20.\end{cases}
 \]
 Find (a) the distance it flies, (b) its position at $t=12$ s, and (c) its average velocity over $[0,20]$. Assume $s(0)=0$.
 
-\textbf{Solution.} Here $v\ge0$ everywhere (at $t=20$, $v=80-80=0$, and the pieces join: $4\cdot5=20$ and $80-4\cdot15=20$), so the distance equals the displacement, and by Theorem~\ref{thm:disp} we integrate each piece separately, over the interval where its formula holds.
-%@ e3-cont | 4*5 == 20 and 80-4*15 == 20 and 80-4*20 == 0 | $80-4\cdot15=20$), so the distance equals the displacement, and by Theorem~\ref{thm:disp} we integrate each piece separately, over the interval where its formula holds.
-(a) \[\int_0^{5}4t\,dt=\left[2t^2\right]_0^5=50,\qquad\int_5^{15}20\,dt=\left[20t\right]_5^{15}=300-100=200,\]
-%@ e3-a12 | ANT(2*x**2, 4*x, [Q(1,2),Q(3,1)]) == 0 and 2*5**2-2*0**2 == 50 and 20*15-20*5 == 200 | (a) \[\int_0^{5}4t\,dt=\left[2t^2\right]_0^5=50,\qquad\int_5^{15}20\,dt=\left[20t\right]_5^{15}=300-100=200,\]
-and, with $\int(80-4t)\,dt=80t-2t^2$,
-\[\int_{15}^{20}(80-4t)\,dt=\left[80t-2t^2\right]_{15}^{20}=(1600-800)-(1200-450)=800-750=50.\]
-%@ e3-a3 | ANT(80*x-2*x**2, 80-4*x, [Q(1,2),Q(3,1)]) == 0 and (80*20-2*20**2)-(80*15-2*15**2) == 50 | \[\int_{15}^{20}(80-4t)\,dt=\left[80t-2t^2\right]_{15}^{20}=(1600-800)-(1200-450)=800-750=50.\]
-The distance is $50+200+50=300$ m. Check with geometry: the region under the graph is a trapezoid with parallel sides $20$ and $10$ (on the $t$-axis) and height $20$, so its area is $\frac{20+10}2\cdot20=300$. \checkmark
-%@ e3-tot | Q(20+10,2)*20 == 300 and 50+200+50 == 300 | so its area is $\frac{20+10}2\cdot20=300$. \checkmark
+\medskip
+\textbf{Solution.}
+\textbf{Why this method.} The velocity is given by three formulas, so we integrate each formula over its own interval. We reject a single antiderivative formula on $[0,20]$ (for instance of $4t$ throughout): each formula describes $v$ only on its interval.
 
-(b) Position at $t=12$: $s(12)=s(0)+\int_0^{12}v\,dx=0+\int_0^54x\,dx+\int_5^{12}20\,dx=50+20(12-5)=50+140=190$ m.
-%@ e3-b | 50+20*(12-5) == 190 | $s(12)=s(0)+\int_0^{12}v\,dx=0+\int_0^54x\,dx+\int_5^{12}20\,dx=50+20(12-5)=50+140=190$ m.
+\medskip\emph{Step 1 (continuity and sign).} At the breaks $4\cdot5=20$ and $80-4\cdot15=20$, so the pieces join; at the end $80-4\cdot20=0$. So $v$ is continuous. On each piece $v\ge0$ ($4t\ge0$; $20>0$; $80-4t\ge0$ for $t\le20$), so $\abs v=v$: the distance equals the displacement.
+%@ e3-cont | 4*5 == 20 and 80-4*15 == 20 and 80-4*20 == 0 | $t\le20$), so $\abs v=v$: the distance equals the displacement.
 
-(c) The average velocity over $[0,20]$ is the displacement divided by the elapsed time: $\frac{300}{20}=15$ m/s. This is the constant velocity that would cover the same $300$ m in $20$ s.
-%@ e3-c | Q(300,20) == 15 | velocity that would cover the same $300$ m in $20$ s.
+\medskip\emph{Step 2 (antiderivatives with checks).} $\frac d{dt}\,2t^2=4t$, $\frac d{dt}\,20t=20$ and $\frac d{dt}\left(80t-2t^2\right)=80-4t$.
+%@ e3-ant1 | ANT(2*x**2, 4*x, [Q(1,2),Q(3,1)]) == 0 and ANT(20*x, 20+0*x, [Q(1,2),Q(3,1)]) == 0 and ANT(80*x-2*x**2, 80-4*x, [Q(1,2),Q(3,1)]) == 0 | 80t-2t^2\right)=80-4t$.
+
+\medskip\emph{Part (a): the distance.}
+\begin{align*}
+\int_0^54t\,dt&=\Big[2t^2\Big]_0^5=50-0=50,\\
+\int_5^{15}20\,dt&=\Big[20t\Big]_5^{15}=300-100=200,\\
+\int_{15}^{20}(80-4t)\,dt&=\Big[80t-2t^2\Big]_{15}^{20}=(1600-800)-(1200-450)=50.
+\end{align*}
+%@ e3-a1 | integrate(4*x,(x,0,5)) == 50 | 50-0=50,\\
+%@ e3-a2 | integrate(20+0*x,(x,5,15)) == 200 | 300-100=200,\\
+%@ e3-a3 | integrate(80-4*x,(x,15,20)) == 50 | 1200-450)=50.
+The distance is $50+200+50=300$ m.
+%@ e3-tot | 50+200+50 == 300 | $50+200+50=300$ m.
+
+\medskip\emph{Part (b): the position at $t=12$.} The time $12$ lies in the second piece, so we split at $t=5$ only:
+\[s(12)=s(0)+\int_0^54x\,dx+\int_5^{12}20\,dx=0+50+20\cdot7=190\text{ m}.\]
+%@ e3-b | integrate(4*x,(x,0,5))+integrate(20+0*x,(x,5,12)) == 190 | 190\text{ m}.\]
+
+\medskip\emph{Part (c): the average velocity} is the displacement divided by the elapsed time:
+\[\frac{s(20)-s(0)}{20-0}=\frac{300}{20}=15\text{ m/s}.\]
+%@ e3-c | Q(300,20) == 15 | 15\text{ m/s}.\]
+
+\medskip\textbf{Conclusion.} The drone flies $300$ m; it is $190$ m from its start at $t=12$ s; its average velocity is $15$ m/s, the constant velocity that covers $300$ m in $20$ s.
+
+\medskip\textbf{Check.} The region under the graph is a trapezoid with parallel sides $20$ (on the $t$-axis) and $10$ (on top, from $t=5$ to $t=15$) and height $20$, so its area is $\frac{20+10}2\cdot20=300$, as in part~(a). \checkmark
+%@ e3-trap | Q(20+10,2)*20 == 300 | 300$, as in part~(a). \checkmark
 
 \begin{center}
 \begin{tikzpicture}[x=0.38cm,y=0.12cm]
@@ -239,8 +453,8 @@ The distance is $50+200+50=300$ m. Check with geometry: the region under the gra
 %@ g-e3-a2 | 20*15-20*5 == 200 |   \node[font=\small] at (10,10) {$200$};
   \node[font=\small] at (17.6,5.5) {$50$};
 %@ g-e3-a3 | (80*20-2*20**2)-(80*15-2*15**2) == 50 |   \node[font=\small] at (17.6,5.5) {$50$};
-\end{tikzpicture}
-\par\small\emph{Figure.} The velocity of the drone. The area under the graph is the distance, $50+200+50=300$ m.
+\end{tikzpicture}\\*[4pt]
+{\small\emph{Figure.} The velocity of the drone. The areas of the three pieces add to the distance, $50+200+50=300$ m.}
 \end{center}
 \end{exmp}
 
@@ -255,7 +469,11 @@ v(t)=v(0)+\int_0^ta(x)\,dx .
 \]
 \end{thm}
 \begin{proof}
-The function $v$ is an antiderivative of the continuous function $a$, so the Fundamental Theorem of Calculus gives $\int_c^da(x)\,dx=v(d)-v(c)$. Taking $c=0$ and $d=t$ and adding $v(0)$ gives the second formula.
+\emph{Hypotheses.} $a=v'$ is continuous on $[0,\infty)$, and $[c,d]$ lies in $[0,\infty)$.
+
+\medskip\emph{Step 1 (change in velocity).} \emph{Case $c=d$:} both sides are $0$. \emph{Case $c<d$:} $v$ is an antiderivative of the continuous function $a$ on $[c,d]$, so by the Fundamental Theorem of Calculus $\int_c^da(x)\,dx=v(d)-v(c)$.
+
+\medskip\emph{Step 2 (future velocity).} Take $c=0$ and $d=t$ in Step~1: $\int_0^ta(x)\,dx=v(t)-v(0)$. Add $v(0)$ to both sides.
 \end{proof}
 
 To find the position from the acceleration, apply this theorem and then Theorem~\ref{thm:pos}: first $v$ from $a$ and $v(0)$, then $s$ from $v$ and $s(0)$. A very common case is a constant acceleration, such as gravity near the surface of the Earth, $a=-g$ with $g\approx9.8$ m/s$^2$ (taking up as positive).
@@ -268,26 +486,70 @@ v(t)=v_0+\alpha t,\qquad s(t)=s_0+v_0t+\tfrac12\alpha t^2,\qquad v(t)^2=v_0^2+2\
 where $v_0=v(0)$ and $s_0=s(0)$.
 \end{thm}
 \begin{proof}
-By Theorem~\ref{thm:vel}, $v(t)=v_0+\int_0^t\alpha\,dx=v_0+\alpha t$. By Theorem~\ref{thm:pos}, $s(t)=s_0+\int_0^t(v_0+\alpha x)\,dx=s_0+\left[v_0x+\frac12\alpha x^2\right]_0^t=s_0+v_0t+\frac12\alpha t^2$. For the third formula, compute $v^2-v_0^2=(v_0+\alpha t)^2-v_0^2=2v_0\alpha t+\alpha^2t^2=2\alpha\left(v_0t+\tfrac12\alpha t^2\right)=2\alpha(s-s_0)$.
-%@ pr-const | expand((b+a*x)**2-b**2-2*a*(b*x+a*x**2/2)) == 0 | t^2\right)=2\alpha(s-s_0)$.
+\emph{Hypotheses.} $a(t)=\alpha$ for all $t\ge0$ (a constant), $v_0=v(0)$, $s_0=s(0)$.
+
+\medskip\emph{Step 1 (velocity).} By Theorem~\ref{thm:vel}, $v(t)=v_0+\int_0^t\alpha\,dx=v_0+\alpha t$.
+
+\medskip\emph{Step 2 (position).} By Theorem~\ref{thm:pos} and Step~1,
+\begin{align*}
+s(t)&=s_0+\int_0^t(v_0+\alpha x)\,dx=s_0+\left[v_0x+\tfrac12\alpha x^2\right]_0^t\\
+&=s_0+v_0t+\tfrac12\alpha t^2.
+\end{align*}
+
+\medskip\emph{Step 3 (the formula without $t$).}
+\begin{align*}
+v^2-v_0^2&=(v_0+\alpha t)^2-v_0^2&&\text{(Step 1)}\\
+&=2v_0\alpha t+\alpha^2t^2&&\text{(expand the square)}\\
+&=2\alpha\left(v_0t+\tfrac12\alpha t^2\right)&&\text{(factor out $2\alpha$)}\\
+&=2\alpha\,(s-s_0).&&\text{(Step 2)}
+\end{align*}
+%@ pr-const | expand((b+a*x)**2-b**2-2*a*(b*x+a*x**2/2)) == 0 | $2\alpha$)}\\
 \end{proof}
 
 \begin{exmp}{A stone thrown from a bridge}{e4}
 A stone is thrown straight up with velocity $19.6$ m/s from a bridge $24.5$ m above a river. Measure $s$ upward from the river, so $s(0)=24.5$, and take $a=-9.8$ m/s$^2$. Find (a) $v(t)$ and $s(t)$; (b) the greatest height and when it is reached; (c) when and how fast the stone hits the river; (d) the displacement and the distance traveled from launch to impact.
 
-\textbf{Solution.} (a) By Theorem~\ref{thm:const} with $\alpha=-9.8$, $v_0=19.6$, $s_0=24.5$: $v(t)=19.6-9.8t$ and $s(t)=24.5+19.6t-4.9t^2$.
-%@ e4-a | ANT(Q(245,10)+Q(196,10)*x-Q(49,10)*x**2, Q(196,10)-Q(98,10)*x, [Q(1,2),Q(3,1)]) == 0 and Q(98,10)/2 == Q(49,10) | $v(t)=19.6-9.8t$ and $s(t)=24.5+19.6t-4.9t^2$.
+\medskip
+\textbf{Solution.}
+\textbf{Why this method.} The acceleration is constant, so Theorem~\ref{thm:const} gives $v$ and $s$ at once. Integrating twice from the start would also work but repeats that theorem's proof. We reject ``distance $=\abs{s(5)-s(0)}$'' for part~(d): the stone turns around.
 
-(b) The stone is highest when it stops rising, $v(t)=0$: $19.6-9.8t=0$, so $t=2$ s (and $v$ changes from positive to negative there). The height is $s(2)=24.5+39.2-19.6=44.1$ m.
-%@ e4-b | Q(196,10)/Q(98,10) == 2 and Q(245,10)+Q(196,10)*2-Q(49,10)*2**2 == Q(441,10) | there). The height is $s(2)=24.5+39.2-19.6=44.1$ m.
+\medskip\emph{Part (a).} Here $\alpha=-9.8$, $v_0=19.6$, $s_0=24.5$ and $\frac12\alpha=-4.9$, so
+\[v(t)=19.6-9.8t,\qquad s(t)=24.5+19.6t-4.9t^2.\]
+%@ e4-a | ANT(Q(245,10)+Q(196,10)*x-Q(49,10)*x**2, Q(196,10)-Q(98,10)*x, [Q(1,2),Q(3,1)]) == 0 and -Q(98,10)/2 == -Q(49,10) | 24.5+19.6t-4.9t^2.\]
+Check: $s'(t)=19.6-9.8t=v(t)$, $s(0)=24.5$ and $v(0)=19.6$.
+%@ e4-a0 | (Q(196,10)-Q(98,10)*x).subs(x,0) == Q(196,10) | $v(0)=19.6$.
 
-(c) The stone hits the river when $s(t)=0$, with $t>0$: $24.5+19.6t-4.9t^2=0$. Divide by $-4.9$: $t^2-4t-5=0$, that is $(t-5)(t+1)=0$. Only $t=5$ s makes sense. The velocity is $v(5)=19.6-49=-29.4$ m/s, so the stone is moving downward at $29.4$ m/s.
-%@ e4-c | expand((x-5)*(x+1)-(x**2-4*x-5)) == 0 and Q(245,10)+Q(196,10)*5-Q(49,10)*5**2 == 0 and Q(196,10)-Q(98,10)*5 == -Q(294,10) | m/s, so the stone is moving downward at $29.4$ m/s.
-\emph{Check with the third formula of Theorem~\ref{thm:const}:} $v^2=19.6^2+2(-9.8)(0-24.5)=384.16+480.2=864.36$, and $29.4^2=864.36$. \checkmark
-%@ e4-chk | Q(196,10)**2+2*(-Q(98,10))*(0-Q(245,10)) == Q(86436,100) and Q(294,10)**2 == Q(86436,100) | and $29.4^2=864.36$. \checkmark
+\medskip\emph{Part (b): the highest point.} Solve $v(t)=0$: $19.6-9.8t=0$ gives $t=\frac{19.6}{9.8}=2$ s. For $t<2$, $v>0$; for $t>2$, $v<0$; so $t=2$ is the maximum of $s$. The height is
+\[s(2)=24.5+39.2-19.6=44.1\text{ m}.\]
+%@ e4-b | Q(245,10)+Q(196,10)*2-Q(49,10)*2**2 == Q(441,10) | 44.1\text{ m}.\]
 
-(d) The displacement is $s(5)-s(0)=0-24.5=-24.5$ m. For the distance, $v$ changes sign at $t=2$, so we add the two legs: up, $s(2)-s(0)=44.1-24.5=19.6$ m; down, $\abs{s(5)-s(2)}=\abs{0-44.1}=44.1$ m. The distance traveled is $19.6+44.1=63.7$ m. (As expected, $63.7\ge24.5$.)
-%@ e4-d | Q(441,10)-Q(245,10) == Q(196,10) and abs(0-Q(441,10)) == Q(441,10) and Q(196,10)+Q(441,10) == Q(637,10) | is $19.6+44.1=63.7$ m. (As expected, $63.7\ge24.5$.)
+\medskip\emph{Part (c): impact.} Solve $s(t)=0$ with $t>0$:
+\begin{align*}
+24.5+19.6t-4.9t^2&=0\\
+t^2-4t-5&=0&&\text{(divide by $-4.9$)}\\
+(t-5)(t+1)&=0.&&\text{(factor)}
+\end{align*}
+%@ e4-c1 | expand((x-5)*(x+1)-(x**2-4*x-5)) == 0 and expand((Q(245,10)+Q(196,10)*x-Q(49,10)*x**2)/(-Q(49,10))-(x**2-4*x-5)) == 0 | 0.&&\text{(factor)}
+Only $t=5$ s is after the launch. Then $v(5)=19.6-49=-29.4$ m/s: the stone moves downward at $29.4$ m/s.
+%@ e4-c2 | Q(196,10)-Q(98,10)*5 == -Q(294,10) | $29.4$ m/s.
+
+\medskip\emph{Part (d): displacement.} $s(5)-s(0)=0-24.5=-24.5$ m.
+%@ e4-d1 | integrate(Q(196,10)-Q(98,10)*x,(x,0,5)) == -Q(245,10) | 0-24.5=-24.5$ m.
+
+\medskip\emph{Part (d): sign analysis and distance.} $v=0$ only at $t=2$; $v>0$ on $[0,2)$ and $v<0$ on $(2,5]$. So
+\begin{align*}
+\int_0^5\abs v\,dt&=\int_0^2v\,dt+\int_2^5(-v)\,dt\\
+&=\abs{s(2)-s(0)}+\abs{s(5)-s(2)}\\
+&=\abs{44.1-24.5}+\abs{0-44.1}=19.6+44.1=63.7\text{ m}.
+\end{align*}
+%@ e4-d2 | integrate(Q(196,10)-Q(98,10)*x,(x,0,2)) == Q(196,10) | 63.7\text{ m}.
+%@ e4-d3 | -integrate(Q(196,10)-Q(98,10)*x,(x,2,5)) == Q(441,10) and Q(196,10)+Q(441,10) == Q(637,10) | 19.6+44.1=63.7\text{ m}.
+
+\medskip\textbf{Conclusion.} $v(t)=19.6-9.8t$ m/s and $s(t)=24.5+19.6t-4.9t^2$ m. The greatest height is $44.1$ m at $t=2$ s; impact is at $t=5$ s at a speed of $29.4$ m/s; the displacement is $-24.5$ m and the distance is $63.7$ m.
+
+\medskip\textbf{Check.} The third formula of Theorem~\ref{thm:const} gives, at the river,
+\[v^2=19.6^2+2(-9.8)(0-24.5)=384.16+480.2=864.36=29.4^2.\qquad\checkmark\]
+%@ e4-chk | Q(196,10)**2+2*(-Q(98,10))*(0-Q(245,10)) == Q(86436,100) and Q(294,10)**2 == Q(86436,100) | 29.4^2.\qquad\checkmark\]
 
 \begin{center}
 \begin{tikzpicture}[x=1.6cm,y=0.075cm]
@@ -301,25 +563,92 @@ A stone is thrown straight up with velocity $19.6$ m/s from a bridge $24.5$ m ab
 %@ g-e4-top | Q(245,10)+Q(196,10)*2-Q(49,10)*2**2 == Q(441,10) | circle (1.6pt) node[above,font=\small] {$(2,44.1)$};
   \fill (5,0) circle (1.6pt) node[below,font=\small] {$5$};
 %@ g-e4-hit | Q(245,10)+Q(196,10)*5-Q(49,10)*5**2 == 0 | (5,0) circle (1.6pt) node[below,font=\small] {$5$};
-\end{tikzpicture}
-\par\small\emph{Figure.} Height of the stone above the river: $s(t)=24.5+19.6t-4.9t^2$.
+\end{tikzpicture}\\*[4pt]
+{\small\emph{Figure.} Height of the stone above the river, $s(t)=24.5+19.6t-4.9t^2$: highest point $(2,44.1)$, impact at $t=5$.}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[x=1.4cm,y=0.09cm]
+  \fill[blue!15] (0,0) -- (0,19.6) -- (2,0) -- cycle;
+  \fill[red!15] (2,0) -- (5,0) -- (5,-29.4) -- cycle;
+  \draw[->] (-0.3,0) -- (5.7,0) node[right] {$t$};
+  \draw[->] (0,-32) -- (0,26) node[above] {$v$};
+  \draw[very thick,blue!70!black] (0,19.6) -- (5,-29.4);
+  \fill (0,19.6) circle (1.8pt) node[left,font=\small] {$19.6$};
+%@ g-e4v-0 | Q(196,10)-Q(98,10)*0 == Q(196,10) | \small] {$19.6$};
+  \fill (2,0) circle (1.8pt) node[above right,font=\small] {$t=2$};
+%@ g-e4v-2 | Q(196,10)-Q(98,10)*2 == 0 | \small] {$t=2$};
+  \fill (5,-29.4) circle (1.8pt) node[right,font=\small] {$-29.4$};
+%@ g-e4v-5 | Q(196,10)-Q(98,10)*5 == -Q(294,10) | {$-29.4$};
+  \node[font=\small] at (0.6,6) {$19.6$};
+%@ g-e4v-A | Q(1,2)*2*Q(196,10) == Q(196,10) | 0.6,6) {$19.6$};
+  \node[font=\small] at (4,-8) {$44.1$};
+%@ g-e4v-B | Q(1,2)*3*Q(294,10) == Q(441,10) | 4,-8) {$44.1$};
+\end{tikzpicture}\\*[4pt]
+{\small The velocity graph: the two triangle areas are the legs of the trip, up $19.6$ m and down $44.1$ m.}
 \end{center}
 \end{exmp}
 
 \begin{exmp}{A variable acceleration}{e5}
 An object has acceleration $a(t)=\dfrac{12}{(t+2)^2}$ (in m/s$^2$) for $t\ge0$, with $v(0)=3$ m/s and $s(0)=0$. Find $v(t)$ and $s(t)$, the position at $t=4$, and the limit of the velocity as $t\to\infty$.
 
-\textbf{Solution.} \emph{Velocity.} By Theorem~\ref{thm:vel}, $v(t)=3+\int_0^t\frac{12}{(x+2)^2}\,dx$. An antiderivative of $12(x+2)^{-2}$ is $-12(x+2)^{-1}$ (substitute $u=x+2$, Theorem~\ref{8.1-thm:subst}); check: $\frac{d}{dx}\left(-12(x+2)^{-1}\right)=12(x+2)^{-2}$. So
-\[
-v(t)=3+\left[-\frac{12}{x+2}\right]_0^t=3-\frac{12}{t+2}+\frac{12}2=9-\frac{12}{t+2}.
-\]
-%@ e5-v | ANT(-12/(x+2), 12/(x+2)**2, [Q(1,2),Q(3,1)]) == 0 and 3-12/(x+2)+Q(12,2)-(9-12/(x+2)) == 0 | \]
-\emph{Position.} By Theorem~\ref{thm:pos}, $s(t)=0+\int_0^t\left(9-\frac{12}{x+2}\right)dx=\left[9x-12\ln(x+2)\right]_0^t=9t-12\ln(t+2)+12\ln2$, that is $s(t)=9t-12\ln\frac{t+2}2$. (We used $x+2>0$, so no absolute value is needed in the logarithm.)
-%@ e5-s | ANT(9*x-12*log(x+2), 9-12/(x+2), [Q(1,2),Q(3,1)]) == 0 and NUM(9*Q(3,1)-12*log(Q(3,1)+2)+12*log(2), 9*Q(3,1)-12*log((Q(3,1)+2)/2)) + NUM(9*Q(7,2)-12*log(Q(7,2)+2)+12*log(2), 9*Q(7,2)-12*log((Q(7,2)+2)/2)) == 0 | $x+2>0$, so no absolute value is needed in the logarithm.)
-\emph{At $t=4$:} $s(4)=36-12\ln3\approx22.82$ m.
-%@ e5-s4 | abs((36-12*log(3)).evalf(30)-Q(2282,100)) < Q(1,100) and NUM(9*4-12*log(Q(4+2,2)), 36-12*log(3)) == 0 | \emph{At $t=4$:} $s(4)=36-12\ln3\approx22.82$ m.
-\emph{Long-term velocity.} $\lim_{t\to\infty}\left(9-\frac{12}{t+2}\right)=9$ m/s. The object speeds up and levels off at $9$ m/s even though the acceleration is always positive (it tends to $0$ quickly).
-%@ e5-lim | limit(9-12/(x+2), x, oo) == 9 | is always positive (it tends to $0$ quickly).
+\medskip
+\textbf{Solution.}
+\textbf{Why this method.} The acceleration is not constant, so we integrate twice: Theorem~\ref{thm:vel} for $v$, then Theorem~\ref{thm:pos} for $s$. We reject the formulas of Theorem~\ref{thm:const}: they assume a constant $a$ (with $a(0)=3$ they would give $s(4)=3\cdot4+\frac12\cdot3\cdot16=36$, which is wrong).
+%@ e5-wrong | 3*4+Q(1,2)*Q(12,(0+2)**2)*4**2 == 36 | 36$, which is wrong).
+
+\medskip\emph{Step 1 (antiderivative of $a$).} With $u=x+2$, $du=dx$ (Theorem~\ref{8.1-thm:subst}), $\int12u^{-2}\,du=-12u^{-1}+C$. Check: $\frac{d}{dx}\left(-12(x+2)^{-1}\right)=12(x+2)^{-2}$.
+%@ e5-ant1 | ANT(-12/(x+2), 12/(x+2)**2, [Q(1,2),Q(3,1)]) == 0 | x+2)^{-2}$.
+
+\medskip\emph{Step 2 (velocity).}
+\begin{align*}
+v(t)&=v(0)+\int_0^t\frac{12}{(x+2)^2}\,dx&&\text{(velocity from acceleration)}\\
+&=3+\left[-\frac{12}{x+2}\right]_0^t&&\text{(Step 1)}\\
+&=3-\frac{12}{t+2}+\frac{12}2=9-\frac{12}{t+2}.&&\text{(simplify)}
+\end{align*}
+%@ e5-v | NUM(3+integrate(12/(x+2)**2,(x,0,Q(7,5))), 9-12/(Q(7,5)+2)) == 0 | t+2}.&&\text{(simplify)}
+
+\medskip\emph{Step 3 (position).} For $x\ge0$ we have $x+2>0$, so $\int\frac{dx}{x+2}=\ln(x+2)+C$ with no absolute value. Then
+\begin{align*}
+s(t)&=s(0)+\int_0^t\left(9-\frac{12}{x+2}\right)dx&&\text{(position from velocity)}\\
+&=0+\Big[9x-12\ln(x+2)\Big]_0^t&&\text{(antiderivative)}\\
+&=9t-12\ln(t+2)+12\ln2=9t-12\ln\frac{t+2}2.&&\text{(log law)}
+\end{align*}
+%@ e5-ant2 | ANT(9*x-12*log(x+2), 9-12/(x+2), [Q(1,2),Q(3,1)]) == 0 | x+2)\Big]_0^t&&\text{(antiderivative)}\\
+%@ e5-s | NUM(9*Q(7,2)-12*log(Q(7,2)+2)+12*log(2), 9*Q(7,2)-12*log((Q(7,2)+2)/2)) == 0 | t+2}2.&&\text{(log law)}
+Check: $s'(t)=9-\frac{12}{t+2}=v(t)$ and $s(0)=-12\ln1=0$.
+%@ e5-s0 | 9*0-12*log(Q(0+2,2)) == 0 | -12\ln1=0$.
+
+\medskip\emph{Step 4 (at $t=4$).} $s(4)=36-12\ln\frac62=36-12\ln3\approx22.82$ m (the exact value is slightly smaller, $22.816\ldots$).
+%@ e5-s4 | RND(36-12*log(3),2) == Q(2282,100) and floor((36-12*log(3)).evalf(30)*1000) == 22816 | $22.816\ldots$).
+
+\medskip\emph{Step 5 (the limit of the velocity).} This is $3$ plus an improper integral over an infinite interval (Definition~\ref{8.9-def:inf}), whose integrand is continuous on $[0,\infty)$:
+\[\int_0^\infty\frac{12\,dx}{(x+2)^2}=\lim_{t\to\infty}\left(6-\frac{12}{t+2}\right)=6.\]
+%@ e5-imp | integrate(12/(x+2)**2,(x,0,oo)) == 6 | t+2}\right)=6.\]
+The limit uses $\frac{12}{t+2}\to0$. The integral \emph{converges}, and $\lim_{t\to\infty}v(t)=3+6=9$ m/s.
+%@ e5-lim | limit(9-12/(x+2), x, oo) == 9 | 3+6=9$ m/s.
+
+\medskip\textbf{Conclusion.} $v(t)=9-\frac{12}{t+2}$ m/s and $s(t)=9t-12\ln\frac{t+2}2$ m; $s(4)=36-12\ln3\approx22.82$ m. The object keeps speeding up, but its velocity stays below $9$ m/s and tends to $9$ m/s.
+
+\medskip\textbf{Check.} On $[0,4]$ the velocity rises from $v(0)=3$ to $v(4)=7$, so $s(4)$ must lie between $3\cdot4=12$ and $7\cdot4=28$ m, and $22.82$ does.
+%@ e5-chk | 9-Q(12,4+2) == 7 and 3*4 == 12 and 7*4 == 28 | $22.82$ does.
+
+\begin{center}
+\begin{tikzpicture}[x=1.3cm,y=1cm]
+  \fill[blue!15] (0,0) -- plot[domain=0:4,samples=40,variable=\t] ({\t},{12/((\t+2)*(\t+2))}) -- (4,0) -- cycle;
+  \draw[->] (-0.2,0) -- (5.4,0) node[right] {$t$};
+  \draw[->] (0,-0.2) -- (0,3.6) node[above] {$a$};
+  \draw[very thick,blue!70!black,domain=0:5,samples=60,variable=\t] plot ({\t},{12/((\t+2)*(\t+2))});
+  \fill (0,3) circle (1.8pt) node[left,font=\small] {$3$};
+%@ g-e5a-0 | Q(12,(0+2)**2) == 3 | \small] {$3$};
+  \fill (4,0.3333) circle (1.8pt) node[above,font=\small] {$(4,1/3)$};
+%@ g-e5a-4 | Q(12,(4+2)**2) == Q(1,3) | $(4,1/3)$};
+  \node[font=\small] at (0.8,0.5) {area $4$};
+%@ g-e5a-A | integrate(12/(x+2)**2,(x,0,4)) == 4 | area $4$};
+\end{tikzpicture}\\*[4pt]
+{\small The area under the acceleration graph on $[0,4]$ is the change in velocity, $v(4)-v(0)=7-3=4$ m/s.}
+%@ g-e5a-dv | 7-3 == 4 | 7-3=4$ m/s.}
+\end{center}
 \end{exmp}
 
 \begin{kc}{Constant acceleration}{kcacc}
@@ -335,13 +664,17 @@ Let $Q$ be differentiable with a continuous rate of change $Q'$ on $[a,b]$. The 
 \[
 Q(b)-Q(a)=\int_a^bQ'(t)\,dt ,
 \]
-and, given the initial value $Q(0)$, the \emph{future value} at time $t\ge0$ is
+and, given the initial value $Q(0)$, the \emph{future value} at a time $t\ge0$ (with $Q'$ continuous on $[0,t]$) is
 \[
 Q(t)=Q(0)+\int_0^tQ'(x)\,dx .
 \]
 \end{thm}
 \begin{proof}
-$Q$ is an antiderivative of the continuous function $Q'$, so the Fundamental Theorem of Calculus gives the first formula. For $[0,t]$ it says $\int_0^tQ'(x)\,dx=Q(t)-Q(0)$; add $Q(0)$.
+\emph{Hypotheses.} (H1) $Q'$ is continuous on $[a,b]$; (H2) for the future value, $Q'$ is continuous on $[0,t]$.
+
+\medskip\emph{Step 1 (net change).} By (H1), $Q$ is an antiderivative of the continuous function $Q'$ on $[a,b]$, so the Fundamental Theorem of Calculus gives $\int_a^bQ'(t)\,dt=Q(b)-Q(a)$.
+
+\medskip\emph{Step 2 (future value).} \emph{Case $t=0$:} the integral is $0$ and both sides equal $Q(0)$. \emph{Case $t>0$:} by (H2) and Step~1 on $[0,t]$, $\int_0^tQ'(x)\,dx=Q(t)-Q(0)$. Add $Q(0)$.
 \end{proof}
 
 \begin{center}
@@ -357,6 +690,23 @@ future position $s(0)+\int_0^tv\,dx$ & future value $Q(0)+\int_0^tQ'\,dx$\\
 \end{tabular}
 \end{center}
 
+\begin{center}
+\begin{tikzpicture}[x=1.3cm,y=0.9cm]
+  \fill[blue!15] (1,0) -- plot[domain=1:3,samples=30,variable=\t] ({\t},{1+0.5*\t}) -- (3,0) -- cycle;
+  \draw[->] (-0.2,0) -- (4.4,0) node[right] {$t$};
+  \draw[->] (0,-0.2) -- (0,3.4);
+  \node[right,font=\small] at (0.1,3.2) {rate of change};
+  \draw[very thick,blue!70!black,domain=0:4,samples=40,variable=\t] plot ({\t},{1+0.5*\t});
+  \draw[dashed] (1,0) -- (1,1.5);
+  \draw[dashed] (3,0) -- (3,2.5);
+  \node[below,font=\small] at (1,0) {$a=1$};
+  \node[below,font=\small] at (3,0) {$b=3$};
+  \node[font=\small] at (2,0.8) {area $4$};
+%@ g-net-A | integrate(1+x/2,(x,1,3)) == 4 | area $4$};
+\end{tikzpicture}\\*[4pt]
+{\small Net change as an area: for the rate $1+\frac t2$ the net change over $[1,3]$ is the shaded trapezoid, $4$.}
+\end{center}
+
 \begin{warn}[Units]
 The integrand $Q'(x)\,dx$ is (units of $Q$ per unit of time)$\,\times\,$(units of time), which is in the units of $Q$. For instance, a rate in liters per minute integrated over minutes gives liters. Always check that the units of the limits, the rate and the answer are consistent, and write the units in the answer.
 \end{warn}
@@ -364,17 +714,44 @@ The integrand $Q'(x)\,dx$ is (units of $Q$ per unit of time)$\,\times\,$(units o
 \begin{exmp}{A cell culture and its limiting population}{e6}
 A culture has $250$ cells when nutrient is added at $t=0$. The population grows at the rate $P'(t)=60e^{-0.2t}$ cells per hour. (a) Find $P(t)$. (b) How many cells are added between $t=2$ and $t=5$? (c) What happens to $P$ as $t\to\infty$?
 
-\textbf{Solution.} (a) An antiderivative of $60e^{-0.2x}$ is $-300e^{-0.2x}$, because $\frac{d}{dx}\left(-300e^{-0.2x}\right)=-300(-0.2)e^{-0.2x}=60e^{-0.2x}$. By Theorem~\ref{thm:net},
-\[
-P(t)=250+\int_0^t60e^{-0.2x}\,dx=250+\left[-300e^{-0.2x}\right]_0^t=250-300e^{-0.2t}+300=550-300e^{-0.2t}.
-\]
-%@ e6-a | ANT(-300*exp(-Q(1,5)*x), 60*exp(-Q(1,5)*x), [Q(1,2),Q(3,1)]) == 0 and 250-300*exp(-Q(1,5)*x)+300-(550-300*exp(-Q(1,5)*x)) == 0 | \]
-Check: $P(0)=550-300=250$. \checkmark
+\medskip
+\textbf{Solution.}
+\textbf{Why this method.} The rate and the starting value are given, so we use the future value formula of Theorem~\ref{thm:net}. We reject ``rate times time'', $P(t)=250+60e^{-0.2t}\cdot t$: it would be right only for a constant rate.
 
-(b) The number added between $t=2$ and $t=5$ is the net change $P(5)-P(2)=\left(550-300e^{-1}\right)-\left(550-300e^{-0.4}\right)=300\left(e^{-0.4}-e^{-1}\right)\approx90.7$ cells.
-%@ e6-b | NUM((550-300*exp(-1))-(550-300*exp(-Q(2,5))), 300*(exp(-Q(2,5))-exp(-1))) == 0 and abs((300*(exp(-Q(2,5))-exp(-1))).evalf(30)-Q(9073,100)) < Q(1,100) | $P(5)-P(2)=\left(550-300e^{-1}\right)-\left(550-300e^{-0.4}\right)=300\left(e^{-0.4}-e^{-1}\right)\approx90.7$ cells.
-(c) As $t\to\infty$, $e^{-0.2t}\to0$, so $P(t)\to550$: the population levels off at $550$ cells, although the growth rate is positive for every $t$. Equivalently, the improper integral $\int_0^\infty60e^{-0.2x}\,dx=\lim_{t\to\infty}\int_0^t60e^{-0.2x}\,dx$ (Definition~\ref{8.9-def:inf}) converges to $300$, and $250+300=550$.
-%@ e6-c | limit(550-300*exp(-Q(1,5)*x), x, oo) == 550 | converges to $300$, and $250+300=550$.
+\medskip\emph{Step 1 (antiderivative).} With $u=-0.2x$ (Theorem~\ref{8.1-thm:subst}), $\int60e^{-0.2x}\,dx=-300e^{-0.2x}+C$. Check: $\frac d{dx}\left(-300e^{-0.2x}\right)=-300(-0.2)e^{-0.2x}=60e^{-0.2x}$.
+%@ e6-ant | ANT(-300*exp(-Q(1,5)*x), 60*exp(-Q(1,5)*x), [Q(1,2),Q(3,1)]) == 0 | 60e^{-0.2x}$.
+
+\medskip\emph{Part (a).}
+\begin{align*}
+P(t)&=P(0)+\int_0^t60e^{-0.2x}\,dx&&\text{(future value)}\\
+&=250+\Big[-300e^{-0.2x}\Big]_0^t&&\text{(Step 1)}\\
+&=250-300e^{-0.2t}+300=550-300e^{-0.2t}.&&\text{($e^0=1$)}
+\end{align*}
+%@ e6-a | NUM(250+integrate(60*exp(-Q(1,5)*x),(x,0,Q(7,5))), 550-300*exp(-Q(7,25))) == 0 | ($e^0=1$)}
+
+\medskip\emph{Part (b): a net change.}
+\begin{align*}
+P(5)-P(2)&=\left(550-300e^{-1}\right)-\left(550-300e^{-0.4}\right)\\
+&=300\left(e^{-0.4}-e^{-1}\right)\approx90.7\text{ cells}.
+\end{align*}
+%@ e6-b | NUM(integrate(60*exp(-Q(1,5)*x),(x,2,5)), 300*(exp(-Q(2,5))-exp(-1))) == 0 and RND(300*(exp(-Q(2,5))-exp(-1)),1) == Q(907,10) | -1}\right)\approx90.7\text{ cells}.
+The exact value is $90.73\ldots$, a little above $90.7$.
+%@ e6-b2 | floor(300*(exp(-Q(2,5))-exp(-1)).evalf(30)*100) == 9073 | above $90.7$.
+
+\medskip\emph{Part (c): type and definition.} The total number ever added is an improper integral over an infinite interval (Definition~\ref{8.9-def:inf}). The integrand $60e^{-0.2x}$ is continuous on $[0,\infty)$, so by definition it is $\lim_{t\to\infty}\int_0^t60e^{-0.2x}\,dx$.
+
+\medskip\emph{Part (c): the limit.} By part~(a) the integral up to $t$ is $300-300e^{-0.2t}$. Since $-0.2t\to-\infty$, $e^{-0.2t}\to0$. Hence
+\[\int_0^\infty60e^{-0.2x}\,dx=\lim_{t\to\infty}\left(300-300e^{-0.2t}\right)=300.\]
+%@ e6-imp | integrate(60*exp(-Q(1,5)*x),(x,0,oo)) == 300 | -0.2t}\right)=300.\]
+The integral \emph{converges}, so $P(t)\to250+300=550$.
+%@ e6-c | limit(550-300*exp(-Q(1,5)*x), x, oo) == 550 | t)\to250+300=550$.
+
+\medskip\textbf{Conclusion.} $P(t)=550-300e^{-0.2t}$ cells ($t$ in hours); about $90.7$ cells are added between $t=2$ and $t=5$; the population increases for all time but levels off at $550$ cells.
+%@ e6-concl | 250+300 == 550 | $550$ cells.
+
+\medskip\textbf{Check.} $P(0)=550-300=250$. \checkmark{} The rate is decreasing, so over the $3$ hours from $t=2$ to $t=5$ the gain lies between $3P'(5)=180e^{-1}>66.2$ and $3P'(2)=180e^{-0.4}<120.7$; $90.7$ does.
+%@ e6-chk0 | 550-300*exp(0) == 250 | $90.7$ does.
+%@ e6-chk1 | floor(180*exp(-1).evalf(30)*10) == 662 and ceiling(180*exp(-Q(2,5)).evalf(30)*10) == 1207 | -0.4}<120.7$; $90.7$ does.
 
 \begin{center}
 \begin{tikzpicture}[x=0.28cm,y=0.0085cm]
@@ -385,31 +762,89 @@ Check: $P(0)=550-300=250$. \checkmark
   \fill (0,250) circle (1.6pt) node[left,font=\small] {$250$};
 %@ g-e6-p0 | 550-300*exp(0) == 250 | (0,250) circle (1.6pt) node[left,font=\small] {$250$};
   \fill (2,550-300*0.67032) circle (1.6pt) node[below right,font=\small] {$P(2)$};
-%@ g-e6-p2 | abs((550-300*exp(-Q(2,5))).evalf(30)-(550-300*0.67032)) < Q(1,1000) | circle (1.6pt) node[below right,font=\small] {$P(2)$};
+%@ g-e6-p2 | RND(550-300*exp(-Q(2,5)),2) == Q(34890,100) | circle (1.6pt) node[below right,font=\small] {$P(2)$};
   \fill (5,550-300*0.36788) circle (1.6pt) node[below right,font=\small] {$P(5)$};
-%@ g-e6-p5 | abs((550-300*exp(-1)).evalf(30)-(550-300*0.36788)) < Q(1,1000) | circle (1.6pt) node[below right,font=\small] {$P(5)$};
+%@ g-e6-p5 | RND(550-300*exp(-1),2) == Q(43964,100) | circle (1.6pt) node[below right,font=\small] {$P(5)$};
   \node[above,font=\small] at (22,550) {$P=550$};
-\end{tikzpicture}
-\par\small\emph{Figure.} $P(t)=550-300e^{-0.2t}$: increasing, but approaching $550$.
+\end{tikzpicture}\\*[4pt]
+{\small\emph{Figure.} $P(t)=550-300e^{-0.2t}$: increasing, but approaching $550$.}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[x=0.5cm,y=0.055cm]
+  \fill[blue!30] (2,0) -- plot[domain=2:5,samples=30,variable=\t] ({\t},{60*exp(-0.2*\t)}) -- (5,0) -- cycle;
+  \fill[blue!10] (5,0) -- plot[domain=5:20,samples=50,variable=\t] ({\t},{60*exp(-0.2*\t)}) -- (20,0) -- cycle;
+  \draw[->] (-0.5,0) -- (22,0) node[right] {$t$};
+  \draw[->] (0,-3) -- (0,68) node[above] {$P'$};
+  \draw[very thick,blue!70!black,domain=0:21,samples=70,variable=\t] plot ({\t},{60*exp(-0.2*\t)});
+  \fill (0,60) circle (1.8pt) node[left,font=\small] {$60$};
+%@ g-e6r-0 | 60*exp(0) == 60 | \small] {$60$};
+  \node[below,font=\small] at (2,0) {$2$};
+  \node[below,font=\small] at (5,0) {$5$};
+  \node[font=\small] at (8.5,32) {dark area about $90.7$};
+%@ g-e6r-A | RND(integrate(60*exp(-Q(1,5)*x),(x,2,5)),1) == Q(907,10) | about $90.7$};
+  \draw[->] (6,29) -- (3.6,16);
+  \node[font=\small] at (13,12) {the tail goes on forever};
+\end{tikzpicture}\\*[4pt]
+{\small The decaying rate. The whole area under it, over $[0,\infty)$, is finite: $300$.}
+%@ g-e6r-T | integrate(60*exp(-Q(1,5)*x),(x,0,oo)) == 300 | finite: $300$.}
 \end{center}
 \end{exmp}
 
 \begin{exmp}{Marginal cost}{e7}
 A publisher estimates the marginal cost of printing a title as $C'(x)=45-0.003x$ dollars per book, where $x$ is the number of books printed so far ($0\le x\le10000$). Find the cost of printing the $2001$st through the $5000$th book, and compare it with the cost of the $5001$st through the $8000$th.
 
-\textbf{Solution.} The cost of the books numbered $2001$ through $5000$ is $C(5000)-C(2000)=\int_{2000}^{5000}C'(x)\,dx$ by Theorem~\ref{thm:net} (we treat $x$ as continuous). An antiderivative of $45-0.003x$ is $45x-0.0015x^2$. So
-\[
-\begin{aligned}
-\int_{2000}^{5000}(45-0.003x)\,dx&=\Big[45x-0.0015x^2\Big]_{2000}^{5000}=(225000-37500)-(90000-6000)\\
-&=187500-84000=103500
-\end{aligned}
-\]
-dollars. Similarly, for the books numbered $5001$ through $8000$,
-\[
-\Big[45x-0.0015x^2\Big]_{5000}^{8000}=(360000-96000)-(225000-37500)=264000-187500=76500
-\]
-dollars. The cost of the second block of $3000$ books is smaller, because the marginal cost is decreasing: each additional book costs less than the one before.
-%@ e7-ant | ANT(45*x-Q(15,10000)*x**2, 45-Q(3,1000)*x, [Q(1,2),Q(3,1)]) == 0 and (45*5000-Q(15,10000)*5000**2)-(45*2000-Q(15,10000)*2000**2) == 103500 and (45*8000-Q(15,10000)*8000**2)-(45*5000-Q(15,10000)*5000**2) == 76500 | $3000$ books is smaller, because the marginal cost is decreasing: each additional book costs less than the one before.
+\medskip
+\textbf{Solution.}
+\textbf{Why this method.} The cost of a block of books is a net change of $C$, and $C'$ is given: integrate $C'$. We reject ``number of books times one marginal cost'', for example $3000\,C'(2000)$: the marginal cost changes over the block. We treat $x$ as a continuous variable.
+
+\medskip\emph{Step 1 (set-up).} The books numbered $2001$ through $5000$ are those made after the first $2000$ and up to number $5000$, so their cost is $C(5000)-C(2000)=\int_{2000}^{5000}C'(x)\,dx$ (Theorem~\ref{thm:net}). It is not an integral from $2001$.
+
+\medskip\emph{Step 2 (antiderivative).} $\int(45-0.003x)\,dx=45x-0.0015x^2+C_0$, and $\frac d{dx}\left(45x-0.0015x^2\right)=45-0.003x$.
+%@ e7-ant | ANT(45*x-Q(15,10000)*x**2, 45-Q(3,1000)*x, [Q(1,2),Q(3,1)]) == 0 | 45-0.003x$.
+
+\medskip\emph{Step 3 (first block).}
+\begin{align*}
+\Big[45x-0.0015x^2\Big]_{2000}^{5000}&=(225000-37500)-(90000-6000)\\
+&=187500-84000=103500\text{ dollars}.
+\end{align*}
+%@ e7-1 | integrate(45-Q(3,1000)*x,(x,2000,5000)) == 103500 | 103500\text{ dollars}.
+%@ e7-1a | 225000-37500 == 187500 and 90000-6000 == 84000 | 90000-6000)\\
+
+\medskip\emph{Step 4 (second block, books $5001$ through $8000$).}
+\begin{align*}
+\Big[45x-0.0015x^2\Big]_{5000}^{8000}&=(360000-96000)-(225000-37500)\\
+&=264000-187500=76500\text{ dollars}.
+\end{align*}
+%@ e7-2 | integrate(45-Q(3,1000)*x,(x,5000,8000)) == 76500 | 76500\text{ dollars}.
+%@ e7-2a | 360000-96000 == 264000 | 225000-37500)\\
+
+\medskip\textbf{Conclusion.} The books $2001$ to $5000$ cost $103500$ dollars and the books $5001$ to $8000$ cost $76500$ dollars. The second block is cheaper because the marginal cost is decreasing (and still positive: $C'(8000)=21$).
+%@ e7-pos | 45-Q(3,1000)*8000 == 21 | 8000)=21$).
+
+\medskip\textbf{Check.} For a linear rate, the integral is the width times the rate at the midpoint: $3000\cdot C'(3500)=3000\cdot34.5=103500$ and $3000\cdot C'(6500)=3000\cdot25.5=76500$. \checkmark
+%@ e7-mid | 3000*(45-Q(3,1000)*3500) == 103500 and 3000*(45-Q(3,1000)*6500) == 76500 | 76500$. \checkmark
+
+\begin{center}
+\begin{tikzpicture}[x=0.0010cm,y=0.07cm]
+  \fill[blue!20] (2000,0) -- (2000,39) -- (5000,30) -- (5000,0) -- cycle;
+  \fill[red!15] (5000,0) -- (5000,30) -- (8000,21) -- (8000,0) -- cycle;
+  \draw[->] (-200,0) -- (10800,0) node[right] {$x$};
+  \draw[->] (0,-3) -- (0,52);
+  \node[right,font=\small] at (200,51) {marginal cost};
+  \draw[very thick,blue!70!black] (0,45) -- (10000,15);
+  \fill (0,45) circle (1.8pt) node[left,font=\small] {$45$};
+%@ g-e7-0 | (45-Q(3,1000)*x).subs(x,0) == 45 | \small] {$45$};
+  \node[below,font=\small] at (2000,0) {$2000$};
+  \node[below,font=\small] at (5000,0) {$5000$};
+  \node[below,font=\small] at (8000,0) {$8000$};
+  \node[font=\small] at (3500,15) {$103500$};
+%@ g-e7-A | integrate(45-Q(3,1000)*x,(x,2000,5000)) == 103500 | $103500$};
+  \node[font=\small] at (6500,12) {$76500$};
+%@ g-e7-B | integrate(45-Q(3,1000)*x,(x,5000,8000)) == 76500 | {$76500$};
+\end{tikzpicture}\\*[4pt]
+{\small The two blocks as areas under $C'(x)=45-0.003x$.}
+\end{center}
 \end{exmp}
 
 \begin{think}{A positive rate and a bounded total}{thbdd}
@@ -424,35 +859,116 @@ A rate of change can be positive for a while and then negative; the quantity the
 \begin{exmp}{A fish pond whose rate changes sign}{e8}
 The number of fish in a pond changes at the rate $N'(t)=40-10t$ fish per week (hatching minus harvesting and losses), $t$ in weeks, and $N(0)=100$. Find $N(t)$; when is the population greatest, and what is it then; when does the pond run out of fish? What is the net change over $[0,4]$ and over $[4,10]$?
 
-\textbf{Solution.} \emph{Future value.} By Theorem~\ref{thm:net}, $N(t)=100+\int_0^t(40-10x)\,dx=100+\left[40x-5x^2\right]_0^t=100+40t-5t^2$.
-%@ e8-N | ANT(40*x-5*x**2, 40-10*x, [Q(1,2),Q(3,1)]) == 0 and 100+40*x-5*x**2-(100+(40*x-5*x**2)-(40*0-5*0**2)) == 0 | \textbf{Solution.} \emph{Future value.} By Theorem~\ref{thm:net}, $N(t)=100+\int_0^t(40-10x)\,dx=100+\left[40x-5x^2\right]_0^t=100+40t-5t^2$.
-\emph{The maximum.} The rate $40-10t$ is positive for $t<4$, zero at $t=4$ and negative for $t>4$, so $N$ increases until $t=4$ and decreases afterwards: the greatest population is $N(4)=100+160-80=180$ fish at $t=4$ weeks.
-%@ e8-max | 40-10*4 == 0 and 100+40*4-5*4**2 == 180 | is $N(4)=100+160-80=180$ fish at $t=4$ weeks.
-\emph{When the pond is empty.} $N(t)=0$ means $5t^2-40t-100=0$. Divide by $5$: $t^2-8t-20=0$, that is $(t-10)(t+2)=0$. The positive solution is $t=10$ weeks. (The model is meaningful only for $0\le t\le10$, because a population cannot be negative.)
-%@ e8-zero | expand((x-10)*(x+2)-(x**2-8*x-20)) == 0 and 100+40*10-5*10**2 == 0 | t\le10$, because a population cannot be negative.)
-\emph{Net changes.} $N(4)-N(0)=180-100=80$ fish gained over $[0,4]$. $N(10)-N(4)=0-180=-180$, a loss of $180$ over $[4,10]$. Check with the integral: $\int_4^{10}(40-10t)\,dt=\left[40t-5t^2\right]_4^{10}=(400-500)-(160-80)=-100-80=-180$. \checkmark
-%@ e8-net | 180-100 == 80 and (40*10-5*10**2)-(40*4-5*4**2) == -180 | $\int_4^{10}(40-10t)\,dt=\left[40t-5t^2\right]_4^{10}=(400-500)-(160-80)=-100-80=-180$. \checkmark
-The total amount of change in the pond, ignoring direction, is $80+180=260$ fish (the analogue of the distance traveled: $\int_0^{10}\abs{N'(t)}\,dt=260$).
+\medskip
+\textbf{Solution.}
+\textbf{Why this method.} $N(t)$ is a future value, so integrate the rate and add $N(0)$. For the greatest population we use the sign of $N'$; we reject comparing a few values of $N$ at chosen times, which cannot prove that none is larger.
+
+\medskip\emph{Step 1 (future value).} $\int(40-10x)\,dx=40x-5x^2+C$, and $\frac d{dx}\left(40x-5x^2\right)=40-10x$. So by Theorem~\ref{thm:net}
+\[N(t)=100+\Big[40x-5x^2\Big]_0^t=100+40t-5t^2.\]
+%@ e8-N | ANT(40*x-5*x**2, 40-10*x, [Q(1,2),Q(3,1)]) == 0 and expand(100+integrate(40-10*x,(x,0,t))-(100+40*t-5*t**2)) == 0 | 100+40t-5t^2.\]
+
+\medskip\emph{Step 2 (sign analysis of the rate).} $40-10t=0$ at $t=4$. On $[0,4)$ the rate is positive (at $t=0$ it is $40$); for $t>4$ it is negative (at $t=5$ it is $-10$). So $N$ increases up to $t=4$ and decreases after it.
+%@ e8-sg | 40-10*4 == 0 and 40-10*0 == 40 and 40-10*5 == -10 | 4$ and decreases after it.
+
+\medskip\emph{Step 3 (greatest population).} $N(4)=100+160-80=180$ fish.
+%@ e8-max | (100+40*x-5*x**2).subs(x,4) == 180 | 180$ fish.
+
+\medskip\emph{Step 4 (empty pond).} Solve $N(t)=0$:
+\begin{align*}
+100+40t-5t^2&=0\\
+t^2-8t-20&=0&&\text{(divide by $-5$)}\\
+(t-10)(t+2)&=0.&&\text{(factor)}
+\end{align*}
+%@ e8-zero | expand((x-10)*(x+2)-(x**2-8*x-20)) == 0 and (100+40*x-5*x**2).subs(x,10) == 0 | 0.&&\text{(factor)}
+The positive root is $t=10$ weeks. A population cannot be negative, so the model is used only for $0\le t\le10$.
+
+\medskip\emph{Step 5 (net changes).}
+\begin{align*}
+\int_0^4N'\,dt&=N(4)-N(0)=180-100=80,\\
+\int_4^{10}N'\,dt&=N(10)-N(4)=0-180=-180.
+\end{align*}
+%@ e8-n1 | integrate(40-10*x,(x,0,4)) == 80 | 180-100=80,\\
+%@ e8-n2 | integrate(40-10*x,(x,4,10)) == -180 | 0-180=-180.
+
+\medskip\emph{Step 6 (total change ignoring direction).} By the sign analysis of Step~2,
+\[\int_0^{10}\abs{N'}\,dt=\abs{80}+\abs{-180}=260\text{ fish},\]
+the analogue of the distance traveled.
+%@ e8-tot | abs(80)+abs(-180) == 260 | 260\text{ fish},\]
+
+\medskip\textbf{Conclusion.} $N(t)=100+40t-5t^2$; the greatest population is $180$ fish at $t=4$ weeks; the pond is empty at $t=10$ weeks. The net change is a gain of $80$ fish over $[0,4]$ and a loss of $180$ fish over $[4,10]$.
+%@ e8-concl | integrate(40-10*x,(x,0,10)) == -100 and 80-180 == -100 | over $[4,10]$.
+
+\medskip\textbf{Check.} Completing the square, $N(t)=180-5(t-4)^2$, which has its maximum $180$ at $t=4$ and vanishes when $(t-4)^2=36$, that is $t=10$ or $t=-2$. \checkmark
+%@ e8-sq | expand(180-5*(x-4)**2-(100+40*x-5*x**2)) == 0 | -2$. \checkmark
+
+\begin{center}
+\begin{tikzpicture}[x=0.8cm,y=0.05cm]
+  \fill[blue!15] (0,0) -- (0,40) -- (4,0) -- cycle;
+  \fill[red!15] (4,0) -- (10,0) -- (10,-60) -- cycle;
+  \draw[->] (-0.4,0) -- (11,0) node[right] {$t$};
+  \draw[->] (0,-65) -- (0,52) node[above] {$N'$};
+  \draw[very thick,blue!70!black] (0,40) -- (10,-60);
+  \fill (0,40) circle (1.8pt) node[left,font=\small] {$40$};
+%@ g-e8-0 | 40-10*0 == 40 | \small] {$40$};
+  \fill (4,0) circle (1.8pt) node[above right,font=\small] {$4$};
+%@ g-e8-4 | 40-10*4 == 0 | \small] {$4$};
+  \fill (10,-60) circle (1.8pt) node[right,font=\small] {$-60$};
+%@ g-e8-10 | 40-10*10 == -60 | \small] {$-60$};
+  \node[font=\small] at (1.2,12) {$+80$};
+%@ g-e8-A | Q(1,2)*4*40 == 80 | 1.2,12) {$+80$};
+  \node[font=\small] at (7.8,-14) {$-180$};
+%@ g-e8-B | Q(1,2)*6*(-60) == -180 | 7.8,-14) {$-180$};
+\end{tikzpicture}\\*[4pt]
+{\small The rate with its zero at $t=4$ and the two signed areas.}
+\end{center}
 \end{exmp}
 
 \begin{exmp}{Two cyclists approaching each other}{e9}
 Towns A and B are $15$ km apart on a straight road. At noon Ana leaves A for B with speed $v_A(t)=\dfrac{18}{(t+1)^2}$ km/h and Ben leaves B for A with speed $v_B(t)=\dfrac{12}{(t+1)^2}$ km/h ($t$ in hours; both slow down as they tire). (a) Find their positions as functions of time. (b) When and where do they meet? (c) Show that they meet only if the towns are less than $30$ km apart.
 
-\textbf{Solution.} (a) Measure position $x$ from A toward B. Ana starts at $x=0$ and moves in the positive direction, so by Theorem~\ref{thm:pos}
-\[
-x_A(t)=0+\int_0^t\frac{18}{(u+1)^2}\,du=\left[-\frac{18}{u+1}\right]_0^t=18-\frac{18}{t+1}=\frac{18t}{t+1}.
-\]
-%@ e9-A | ANT(-18/(x+1), 18/(x+1)**2, [Q(1,2),Q(3,1)]) == 0 and simplify(18-18/(x+1)-18*x/(x+1)) == 0 | \]
-Ben starts at $x=15$ and moves in the negative direction, so his velocity is $-v_B(t)$ and
-\[
-x_B(t)=15+\int_0^t\left(-\frac{12}{(u+1)^2}\right)du=15-\left(12-\frac{12}{t+1}\right)=3+\frac{12}{t+1}=\frac{3(t+5)}{t+1}.
-%@ e9-B | simplify(15-(12-12/(x+1))-(3+12/(x+1))) == 0 and simplify(3+12/(x+1)-3*(x+5)/(x+1)) == 0 | =\frac{3(t+5)}{t+1}.
-\]
-(b) They meet when $x_A(t)=x_B(t)$: $\frac{18t}{t+1}=15-\frac{12t}{t+1}$, so $\frac{30t}{t+1}=15$, so $30t=15t+15$ and $t=1$ hour (1:00 p.m.). Then $x_A(1)=\frac{18}2=9$ km from A, and $x_B(1)=\frac{3\cdot6}2=9$ km. \checkmark Ana has ridden $9$ km and Ben $6$ km.
-%@ e9-meet | 30*1 == 15*1+15 and Q(18*1,1+1) == 9 and Q(3*(1+5),1+1) == 9 and 15-9 == 6 | km. \checkmark Ana has ridden $9$ km and Ben $6$ km.
+\medskip
+\textbf{Solution.}
+\textbf{Why this method.} Meeting means equal positions, so we need both positions on one common axis (Theorem~\ref{thm:pos}). We reject setting the speeds equal: $v_A=v_B$ would not say where the riders are (here the speeds are never equal, since $18\ne12$).
 
-(c) Let the towns be $D$ km apart. Then $x_A(t)=18p(t)$ and $x_B(t)=D-12p(t)$ with $p(t)=\frac t{t+1}$. They meet when $30p(t)=D$, that is $p(t)=\frac D{30}$. Now $p(t)=1-\frac1{t+1}$ increases from $0$ and stays below $1$, and takes every value in $[0,1)$. So $p(t)=\frac D{30}$ has a solution if and only if $D<30$. (Ana can never ride more than $18$ km and Ben never more than $12$ km.)
-%@ e9-D | simplify(x/(x+1)-(1-1/(x+1))) == 0 | more than $18$ km and Ben never more than $12$ km.)
+\medskip\emph{Part (a): set-up.} Measure position from A toward B. Ana starts at $0$ with velocity $v_A$. Ben starts at $15$ and rides in the negative direction, so his velocity is $-v_B$.
+
+\medskip\emph{Antiderivative.} With $w=u+1$ (Theorem~\ref{8.1-thm:subst}), $\int(u+1)^{-2}\,du=-(u+1)^{-1}+C$, and the derivative of $-(u+1)^{-1}$ is $(u+1)^{-2}$.
+%@ e9-ant | ANT(-1/(x+1), 1/(x+1)**2, [Q(1,2),Q(3,1)]) == 0 | u+1)^{-2}$.
+
+\medskip\emph{The positions.}
+\begin{align*}
+x_A(t)&=0+\left[-\frac{18}{u+1}\right]_0^t=18-\frac{18}{t+1}=\frac{18t}{t+1},\\
+x_B(t)&=15-\left[-\frac{12}{u+1}\right]_0^t=15-12+\frac{12}{t+1}=\frac{3(t+5)}{t+1}.
+\end{align*}
+%@ e9-A | NUM(integrate(18/(x+1)**2,(x,0,Q(7,5))), 18*Q(7,5)/(Q(7,5)+1)) == 0 | 18t}{t+1},\\
+%@ e9-B | simplify(15-(12-12/(x+1))-3*(x+5)/(x+1)) == 0 | t+5)}{t+1}.
+
+\medskip\emph{Part (b).} Solve $x_A=x_B$:
+\begin{align*}
+18t&=3(t+5)&&\text{(multiply by $t+1>0$)}\\
+15t&=15,&&\text{(subtract $3t$)}
+\end{align*}
+%@ e9-t | 18*1 == 3*(1+5) | subtract $3t$)}
+so $t=1$ hour (1:00 p.m.). Then $x_A(1)=\frac{18}2=9$ and $x_B(1)=\frac{3\cdot6}2=9$.
+%@ e9-meet | Q(18,2) == 9 and Q(3*6,2) == 9 | 3\cdot6}2=9$.
+Ana has ridden $9$ km and Ben $15-9=6$ km.
+%@ e9-6 | 15-9 == 6 | $15-9=6$ km.
+
+\medskip\emph{Part (c).} Let the towns be $D$ km apart and put $p(t)=\frac t{t+1}=1-\frac1{t+1}$. Then $x_A=18p$ and $x_B=D-12p$, so they meet exactly when $30p(t)=D$. Now $p(0)=0$, $p$ increases, $p(t)<1$ for all $t$, and $p(t)\to1$. By the Intermediate Value Theorem $p$ takes every value in $[0,1)$ and no other value. So a meeting exists if and only if $\frac D{30}<1$, that is $D<30$.
+%@ e9-p | limit(x/(x+1), x, oo) == 1 | is $D<30$.
+
+\medskip\emph{The distances over all time (improper integrals).} Both integrands are continuous on $[0,\infty)$ (Definition~\ref{8.9-def:inf}). Using the antiderivative above and $\frac1{t+1}\to0$,
+\[\int_0^\infty v_A=\lim_{t\to\infty}\left(18-\frac{18}{t+1}\right)=18,\qquad\int_0^\infty v_B=12.\]
+%@ e9-impA | integrate(18/(x+1)**2,(x,0,oo)) == 18 | 18,\qquad\int_0^\infty v_B=12.\]
+%@ e9-impB | integrate(12/(x+1)**2,(x,0,oo)) == 12 | t+1}\right)=18,\qquad\int_0^\infty v_B=12.\]
+Both \emph{converge}: together the riders can never cover more than $18+12=30$ km.
+%@ e9-30 | 18+12 == 30 | $18+12=30$ km.
+
+\medskip\textbf{Conclusion.} $x_A=\frac{18t}{t+1}$ km and $x_B=\frac{3(t+5)}{t+1}$ km from A; they meet at 1:00 p.m., $9$ km from A; they meet only if the towns are less than $30$ km apart.
+%@ e9-concl | Q(18*1,1+1) == 9 | $30$ km apart.
+
+\medskip\textbf{Check.} At $t=1$ the distances ridden, $9$ and $6$, add to the $15$ km between the towns, and their ratio $9:6$ equals $18:12$, as it should, since $v_A/v_B$ is constant. \checkmark
+%@ e9-ratio | 9+6 == 15 and Q(9,6) == Q(18,12) | $18:12$, as it should, since $v_A/v_B$ is constant. \checkmark
 
 \begin{center}
 \begin{tikzpicture}[x=1.5cm,y=0.2cm]
@@ -464,32 +980,82 @@ x_B(t)=15+\int_0^t\left(-\frac{12}{(u+1)^2}\right)du=15-\left(12-\frac{12}{t+1}\
   \draw[very thick,red!70!black,domain=0:5,samples=60,variable=\t] plot ({\t},{3*(\t+5)/(\t+1)});
   \fill (0,15) circle (1.6pt) node[left,font=\small] {$15$};
 %@ g-e9-B0 | 3*(0+5)/(0+1) == 15 | (0,15) circle (1.6pt) node[left,font=\small] {$15$};
-  \fill (1,9) circle (1.6pt) node[below right,font=\small] {$(1,9)$};
-%@ g-e9-meet | Q(18*1,1+1) == 9 | circle (1.6pt) node[below right,font=\small] {$(1,9)$};
+  \fill (1,9) circle (1.6pt) node[right=14pt,font=\small] {$(1,9)$};
+%@ g-e9-meet | Q(18*1,1+1) == 9 | circle (1.6pt) node[right=14pt,font=\small] {$(1,9)$};
   \node[right,font=\small] at (5,18) {$18$};
-%@ g-e9-asA | 18*Q(1,1) == 18 |   \node[right,font=\small] at (5,18) {$18$};
+%@ g-e9-asA | limit(18*x/(x+1), x, oo) == 18 |   \node[right,font=\small] at (5,18) {$18$};
   \node[right,font=\small] at (5,3) {$3$};
 %@ g-e9-asB | 15-12 == 3 |   \node[right,font=\small] at (5,3) {$3$};
-  \node[font=\small,blue!70!black] at (3.4,13.2) {Ana};
-  \node[font=\small,red!70!black] at (3.4,6.8) {Ben};
-\end{tikzpicture}
-\par\small\emph{Figure.} Positions of Ana (rising to $18$) and Ben (falling to $3$): they meet at $(1,9)$.
+  \node[font=\small,blue!70!black] at (3.4,16) {Ana};
+  \node[font=\small,red!70!black] at (3.4,4.5) {Ben};
+\end{tikzpicture}\\*[4pt]
+{\small\emph{Figure.} Positions of Ana (rising toward $18$) and Ben (falling toward $3$): they meet at $(1,9)$. The dashed lines are the limits.}
 \end{center}
 \end{exmp}
 
 \begin{exmp}{A depleting resource and an improper integral}{e10}
 A mine extracts ore at the rate $r(t)=12e^{-kt}$ thousand tonnes per year, $t$ years from now, where $k>0$ is a constant (the rate of extraction decays). The total reserve is $300$ thousand tonnes. (a) Find the amount $Q(t)$ extracted by time $t$ and its limit as $t\to\infty$. (b) For which $k$ do the reserves last forever? (c) For $k=0.05$, when has $90\%$ of everything that will ever be extracted been taken?
 
-\textbf{Solution.} (a) With $Q(0)=0$, Theorem~\ref{thm:net} gives $Q(t)=\int_0^t12e^{-kx}\,dx=\left[-\frac{12}ke^{-kx}\right]_0^t=\frac{12}k\left(1-e^{-kt}\right)$. Because $k>0$, $e^{-kt}\to0$, so $Q(t)\to\frac{12}k$. This limit is, by definition, the improper integral $\int_0^\infty12e^{-kx}\,dx$ (Definition~\ref{8.9-def:inf}): the total amount that will \emph{ever} be extracted is $\frac{12}k$ thousand tonnes.
-%@ e10-a | simplify(diff(-Integer(12)/Symbol('p')*exp(-Symbol('p')*x), x)-12*exp(-Symbol('p')*x)) == 0 | be extracted is $\frac{12}k$ thousand tonnes.
-(b) The reserves last forever if the total ever extracted does not exceed the reserve: $\frac{12}k\le300$, that is $k\ge\frac{12}{300}=0.04$. For $k=0.04$ exactly, the amount extracted approaches the entire reserve of $300$ but never reaches it. For $k<0.04$ the reserves run out in finite time: solving $Q(t)=300$ is possible because the limit $\frac{12}k$ exceeds $300$.
-%@ e10-b | Q(12,300) == Q(4,100) | possible because the limit $\frac{12}k$ exceeds $300$.
-(c) For $k=0.05$ the total is $\frac{12}{0.05}=240$ thousand tonnes (so the reserve is never used up: $240<300$). We want $Q(t)=0.9\cdot240=216$: $240\left(1-e^{-0.05t}\right)=216$, so $e^{-0.05t}=1-0.9=0.1$, so $-0.05t=\ln0.1=-\ln10$ and $t=\frac{\ln10}{0.05}=20\ln10\approx46.05$ years.
-%@ e10-c | abs((20*log(10)).evalf(30)-Q(4605,100)) < Q(1,100) and NUM(12/Q(5,100)*(1-exp(-Q(5,100)*20*log(10)))-216, 0) == 0 | and $t=\frac{\ln10}{0.05}=20\ln10\approx46.05$ years.
+\medskip
+\textbf{Solution.}
+\textbf{Why this method.} The amount extracted is the future value of $Q$ with $Q(0)=0$, and ``forever'' asks for a limit, which is an improper integral. We reject testing large times numerically: for $k$ near the borderline this decides nothing.
+
+\medskip\emph{Part (a): antiderivative.} With $u=-kx$ and $k>0$ (Theorem~\ref{8.1-thm:subst}), $\int12e^{-kx}\,dx=-\frac{12}ke^{-kx}+C$. Check: $\frac d{dx}\left(-\frac{12}ke^{-kx}\right)=12e^{-kx}$.
+%@ e10-ant | simplify(diff(-12/a*exp(-a*x), x)-12*exp(-a*x)) == 0 | 12e^{-kx}$.
+
+\medskip\emph{The amount by time $t$.}
+\[Q(t)=\int_0^t12e^{-kx}\,dx=\left[-\frac{12}ke^{-kx}\right]_0^t=\frac{12}k\left(1-e^{-kt}\right).\]
+%@ e10-Q | NUM(integrate(12*exp(-Q(1,20)*x),(x,0,7)), 12/Q(1,20)*(1-exp(-Q(7,20)))) == 0 | 1-e^{-kt}\right).\]
+
+\medskip\emph{The limit: type, definition, verdict.} This is an improper integral over an infinite interval with a continuous integrand (Definition~\ref{8.9-def:inf}): $\int_0^\infty12e^{-kx}\,dx=\lim_{t\to\infty}Q(t)$. Since $k>0$, $-kt\to-\infty$ and $e^{-kt}\to0$. So it \emph{converges}, to $\frac{12}k$ thousand tonnes.
+%@ e10-lim | limit(12/Q(1,20)*(1-exp(-Q(1,20)*x)), x, oo) == 12/Q(1,20) | 12}k$ thousand tonnes.
+
+\medskip\emph{Part (b).} $Q$ increases (its rate is positive) toward $\frac{12}k$ and never reaches it. So $Q(t)<300$ for all $t$ exactly when $\frac{12}k\le300$, that is $k\ge\frac{12}{300}=0.04$.
+%@ e10-b | Q(12,300) == Q(4,100) | 300}=0.04$.
+If $k<0.04$ then $\frac{12}k>300$, so by the Intermediate Value Theorem $Q(t)=300$ for some finite $t$: solving $1-e^{-kt}=25k$ gives $t=-\frac{\ln(1-25k)}k$.
+%@ e10-b2 | NUM(12/Q(3,100)*(1-exp(-Q(3,100)*(-log(1-25*Q(3,100))/Q(3,100)))), 300) == 0 | 1-25k)}k$.
+
+\medskip\emph{Part (c).} For $k=0.05$ the total ever extracted is $\frac{12}{0.05}=240<300$.
+%@ e10-240 | 12/Q(5,100) == 240 | 0.05}=240<300$.
+We need $Q(t)=0.9\cdot240=216$:
+\begin{align*}
+240\left(1-e^{-0.05t}\right)&=216\\
+e^{-0.05t}&=1-0.9=0.1&&\text{(divide by $240$, rearrange)}\\
+-0.05t&=\ln0.1=-\ln10&&\text{(take logarithms)}\\
+t&=20\ln10\approx46.05\text{ years}.
+\end{align*}
+%@ e10-216 | Q(9,10)*240 == 216 and 1-Q(216,240) == Q(1,10) | $240$, rearrange)}\\
+%@ e10-c | RND(20*log(10),2) == Q(4605,100) and NUM(240*(1-exp(-Q(5,100)*20*log(10))), 216) == 0 | 20\ln10\approx46.05\text{ years}.
+The exact value $46.0517\ldots$ is slightly more than $46.05$.
+%@ e10-c2 | floor((20*log(10)).evalf(30)*10000) == 460517 | than $46.05$.
+
+\medskip\textbf{Conclusion.} $Q(t)=\frac{12}k\left(1-e^{-kt}\right)$ thousand tonnes, with limit $\frac{12}k$. The reserve lasts forever when $k\ge0.04$ per year (for $k=0.04$ it is approached but never used up). For $k=0.05$, $90\%$ of the eventual $240$ thousand tonnes is out after about $46$ years.
+%@ e10-concl | Q(12,300) == Q(4,100) | $46$ years.
+
+\medskip\textbf{Check.} Substitute back with the rounded time: $0.05\cdot46.05=2.3025$ and $240\left(1-e^{-2.3025}\right)=215.99\ldots$, just below $216$, as it must be since $46.05$ is slightly early. \checkmark
+%@ e10-chk | floor((240*(1-exp(-Q(5,100)*Q(4605,100)))).evalf(30)*100) == 21599 | $46.05$ is slightly early. \checkmark
+
+\begin{center}
+\begin{tikzpicture}[x=0.16cm,y=0.28cm]
+  \fill[blue!20] (0,0) -- plot[domain=0:46.05,samples=60,variable=\t] ({\t},{12*exp(-0.05*\t)}) -- (46.05,0) -- cycle;
+  \fill[red!20] (46.05,0) -- plot[domain=46.05:70,samples=30,variable=\t] ({\t},{12*exp(-0.05*\t)}) -- (70,0) -- cycle;
+  \draw[->] (-1,0) -- (74,0) node[right] {$t$};
+  \draw[->] (0,-0.5) -- (0,14) node[above] {$r$};
+  \draw[very thick,blue!70!black,domain=0:70,samples=80,variable=\t] plot ({\t},{12*exp(-0.05*\t)});
+  \fill (0,12) circle (1.8pt) node[left,font=\small] {$12$};
+%@ g-e10-0 | 12*exp(0) == 12 | \small] {$12$};
+  \node[below,font=\small] at (46.05,0) {$46.05$};
+  \node[font=\small] at (12,2) {$216$};
+%@ g-e10-A | NUM(integrate(12*exp(-Q(1,20)*x),(x,0,20*log(10))), 216) == 0 | 12,2) {$216$};
+  \node[font=\small] at (56,3) {tail $24$};
+%@ g-e10-B | NUM(integrate(12*exp(-Q(1,20)*x),(x,20*log(10),oo)), 24) == 0 | tail $24$};
+\end{tikzpicture}\\*[4pt]
+{\small The case $k=0.05$: the total area is $240=216+24$; the tail beyond $t=20\ln10$ is one tenth of it.}
+%@ g-e10-sum | 216+24 == 240 | 20\ln10$ is one tenth of it.}
+\end{center}
 \end{exmp}
 
 \subsection*{Looking ahead}
-
 Everything in this section is about a rate of change that is a given function of time. In many problems the rate depends on the amount itself (a population grows faster when it is larger, a hot object cools faster when it is hotter); these \emph{differential equations} are the subject of a later chapter. In this chapter the same slice-and-sum idea gives areas between curves, volumes of solids, lengths of curves and areas of surfaces, and then work, mass and the force of water on a dam. For motion in a plane or in space, the position is a vector-valued function and the velocity and acceleration are vectors; the integral formulas of this section then apply to each coordinate separately (vector-valued functions, in a later chapter), and the distance traveled becomes the length of a curve. In Calculus~III and in physics courses the equations of constant acceleration of Theorem~\ref{thm:const} are the starting point for projectile motion.
 
 % ---------------------------------------------------------------------
@@ -506,29 +1072,135 @@ Everything in this section is about a rate of change that is a given function of
   \item \emph{Proofs} (Examples~\ref{ex:b13}--\ref{ex:b14}).
 \end{enumerate}
 
+\newpage
 \subsection*{Group 1: Displacement and distance traveled}
 
 \begin{exmp}{A polynomial velocity}{b1}
 An object moves along a line with velocity $v(t)=2t^2-8t$ (m/s) for $0\le t\le5$. Find the displacement and the distance traveled.
 
-\textbf{Solution.} Factor: $v(t)=2t(t-4)$, so $v=0$ at $t=0$ and $t=4$. On $(0,4)$: $v(2)=8-16=-8<0$. On $(4,5)$: $v(5)=50-40=10>0$. An antiderivative is $F(t)=\frac23t^3-4t^2$ (check: $F'(t)=2t^2-8t$).
-%@ b1-F | ANT(Q(2,3)*x**3-4*x**2, 2*x**2-8*x, [Q(1,2),Q(3,1)]) == 0 and 2*2**2-8*2 == -8 and 2*5**2-8*5 == 10 | is $F(t)=\frac23t^3-4t^2$ (check: $F'(t)=2t^2-8t$).
-Then $F(0)=0$, $F(4)=\frac{128}3-64=-\frac{64}3$ and $F(5)=\frac{250}3-100=-\frac{50}3$. The displacement is $F(5)-F(0)=-\frac{50}3\approx-16.7$ m. The distance is $\abs{F(4)-F(0)}+\abs{F(5)-F(4)}=\frac{64}3+\abs{-\frac{50}3+\frac{64}3}=\frac{64}3+\frac{14}3=\frac{78}3=26$ m.
-%@ b1-d | Q(2,3)*4**3-4*4**2 == -Q(64,3) and Q(2,3)*5**3-4*5**2 == -Q(50,3) and Q(64,3)+(-Q(50,3)+Q(64,3)) == 26 | $\abs{F(4)-F(0)}+\abs{F(5)-F(4)}=\frac{64}3+\abs{-\frac{50}3+\frac{64}3}=\frac{64}3+\frac{14}3=\frac{78}3=26$ m.
-\emph{Check:} $26\ge\frac{50}3$ (Theorem~\ref{thm:ineq}), and the object moves backward $\frac{64}3$ m and then forward $\frac{14}3$ m, ending $\frac{50}3$ m behind its start.
+\medskip
+\textbf{Solution.}
+\textbf{Why this method.} A distance is asked and $v$ is a polynomial, so we use Procedure~\ref{proc:dd}. Integrating $v$ once over $[0,5]$ is tried and rejected for the distance: it lets the backward and forward motions cancel.
+
+\medskip\emph{Step 1 (zeros).} $v(t)=2t(t-4)$, so $v=0$ at $t=0$ and $t=4$.
+%@ b1-fac | expand(2*x*(x-4)-(2*x**2-8*x)) == 0 | and $t=4$.
+
+\medskip\emph{Step 2 (signs).} $v(2)=8-16=-8<0$ on $(0,4)$ and $v(5)=50-40=10>0$ on $(4,5]$.
+%@ b1-sg | 2*2**2-8*2 == -8 and 2*5**2-8*5 == 10 | on $(4,5]$.
+
+\medskip\emph{Step 3 (antiderivative).} $F(t)=\frac23t^3-4t^2$, with $F'(t)=2t^2-8t=v(t)$.
+%@ b1-F | ANT(Q(2,3)*x**3-4*x**2, 2*x**2-8*x, [Q(1,2),Q(3,1)]) == 0 | 2t^2-8t=v(t)$.
+
+\medskip\emph{Step 4 (values).}
+\begin{align*}
+F(0)&=0,\\
+F(4)&=\frac{128}3-64=-\frac{64}3,\\
+F(5)&=\frac{250}3-100=-\frac{50}3.
+\end{align*}
+%@ b1-F4 | Q(2,3)*4**3-4*4**2 == -Q(64,3) | -\frac{64}3,\\
+%@ b1-F5 | Q(2,3)*5**3-4*5**2 == -Q(50,3) | -\frac{50}3.
+
+\medskip\emph{Step 5 (displacement).} $F(5)-F(0)=-\frac{50}3\approx-16.67$ m (just below the exact value $-\frac{50}3$).
+%@ b1-disp | RND(integrate(2*x**2-8*x,(x,0,5)),2) == -Q(1667,100) | $-\frac{50}3$).
+
+\medskip\emph{Step 6 (distance, split at $t=4$).}
+\begin{align*}
+\int_0^5\abs v\,dt&=\int_0^4(-v)\,dt+\int_4^5v\,dt\\
+&=\Bigl\lvert-\frac{64}3\Bigr\rvert+\Bigl\lvert-\frac{50}3+\frac{64}3\Bigr\rvert\\
+&=\frac{64}3+\frac{14}3=\frac{78}3=26\text{ m}.
+\end{align*}
+%@ b1-p2 | integrate(2*x**2-8*x,(x,4,5)) == Q(14,3) | 64}3\Bigr\rvert\\
+%@ b1-d | Q(64,3)+Q(14,3) == 26 | 26\text{ m}.
+
+\medskip\textbf{Conclusion.} The displacement is $-\frac{50}3$ m and the distance traveled is $26$ m: the object moves back $\frac{64}3$ m, then forward $\frac{14}3$ m.
+%@ b1-concl | -Q(64,3)+Q(14,3) == -Q(50,3) | $\frac{14}3$ m.
+
+\medskip\textbf{Check.} $26\ge\frac{50}3$. The arch on $[0,4]$ has base $4$ and height $\abs{v(2)}=8$, so its area is $\frac23\cdot4\cdot8=\frac{64}3$. \checkmark
+%@ b1-arch | Q(2,3)*4*8 == Q(64,3) | 64}3$. \checkmark
+
+\begin{center}
+\begin{tikzpicture}[x=1.2cm,y=0.11cm]
+  \fill[red!15] (0,0) -- plot[domain=0:4,samples=40,variable=\t] ({\t},{2*\t*\t-8*\t}) -- (4,0) -- cycle;
+  \fill[blue!15] (4,0) -- plot[domain=4:5,samples=20,variable=\t] ({\t},{2*\t*\t-8*\t}) -- (5,0) -- cycle;
+  \draw[->] (-0.3,0) -- (5.7,0) node[right] {$t$};
+  \draw[->] (0,-10) -- (0,13) node[above] {$v$};
+  \draw[very thick,blue!70!black,domain=0:5,samples=60,variable=\t] plot ({\t},{2*\t*\t-8*\t});
+  \fill (4,0) circle (1.8pt) node[above left,font=\small] {$4$};
+%@ g-b1-z | 2*4**2-8*4 == 0 | \small] {$4$};
+  \fill (2,-8) circle (1.8pt) node[below,font=\small] {$(2,-8)$};
+%@ g-b1-min | 2*2**2-8*2 == -8 | $(2,-8)$};
+  \fill (5,10) circle (1.8pt) node[left,font=\small] {$(5,10)$};
+%@ g-b1-end | 2*5**2-8*5 == 10 | $(5,10)$};
+  \node[font=\small] at (2,-3.2) {area $64/3$};
+%@ g-b1-A | -integrate(2*x**2-8*x,(x,0,4)) == Q(64,3) | area $64/3$};
+  \node[font=\small] at (5.45,4) {$14/3$};
+%@ g-b1-B | integrate(2*x**2-8*x,(x,4,5)) == Q(14,3) | 5.45,4) {$14/3$};
+\end{tikzpicture}\\*[4pt]
+{\small Signed areas for $v=2t^2-8t$.}
+\end{center}
 \end{exmp}
 
 \begin{exmp}{A trigonometric velocity}{b2}
 The velocity of a particle is $v(t)=6\cos\frac{\pi t}3$ (cm/s) for $0\le t\le4$. Find its displacement and the distance traveled.
 
-\textbf{Solution.} \emph{Sign of $v$.} $\cos\frac{\pi t}3=0$ when $\frac{\pi t}3=\frac\pi2+n\pi$, that is $t=\frac32+3n$. The only zero in $[0,4]$ is $t=\frac32$. $v(0)=6>0$ and $v(4)=6\cos\frac{4\pi}3=-3<0$, so $v>0$ on $[0,\frac32)$ and $v<0$ on $(\frac32,4]$.
-%@ b2-sg | 6*cos(0) == 6 and 6*cos(4*pi/3) == -3 and cos(pi*Q(3,2)/3) == 0 | so $v>0$ on $[0,\frac32)$ and $v<0$ on $(\frac32,4]$.
-\emph{Antiderivative.} With $u=\frac{\pi t}3$, $F(t)=\frac{18}\pi\sin\frac{\pi t}3$ (check: $F'(t)=\frac{18}\pi\cdot\frac\pi3\cos\frac{\pi t}3=6\cos\frac{\pi t}3$; Theorem~\ref{8.1-thm:subst}).
-%@ b2-F | ANT(18/pi*sin(pi*x/3), 6*cos(pi*x/3), [Q(1,2),Q(7,3)]) == 0 | t}3=6\cos\frac{\pi t}3$; Theorem~\ref{8.1-thm:subst}).
-\emph{Values.} $F(0)=0$, $F\left(\frac32\right)=\frac{18}\pi\sin\frac\pi2=\frac{18}\pi$, $F(4)=\frac{18}\pi\sin\frac{4\pi}3=-\frac{18}\pi\cdot\frac{\sqrt3}2=-\frac{9\sqrt3}\pi$.
-%@ b2-v | 18/pi*sin(pi/2) == 18/pi and 18/pi*sin(4*pi/3)+9*sqrt(3)/pi == 0 | \emph{Values.} $F(0)=0$, $F\left(\frac32\right)=\frac{18}\pi\sin\frac\pi2=\frac{18}\pi$, $F(4)=\frac{18}\pi\sin\frac{4\pi}3=-\frac{18}\pi\cdot\frac{\sqrt3}2=-\frac{9\sqrt3}\pi$.
-\emph{Displacement:} $F(4)-F(0)=-\frac{9\sqrt3}\pi\approx-4.96$ cm. \emph{Distance:} $\abs{F(\frac32)-F(0)}+\abs{F(4)-F(\frac32)}=\frac{18}\pi+\left(\frac{18}\pi+\frac{9\sqrt3}\pi\right)=\frac{36+9\sqrt3}\pi\approx16.42$ cm.
-%@ b2-d | abs((-9*sqrt(3)/pi).evalf(30)+Q(496,100)) < Q(1,100) and abs(((36+9*sqrt(3))/pi).evalf(30)-Q(1642,100)) < Q(1,100) and NUM(18/pi+(18/pi+9*sqrt(3)/pi), (36+9*sqrt(3))/pi) == 0 | $\abs{F(\frac32)-F(0)}+\abs{F(4)-F(\frac32)}=\frac{18}\pi+\left(\frac{18}\pi+\frac{9\sqrt3}\pi\right)=\frac{36+9\sqrt3}\pi\approx16.42$ cm.
+\medskip
+\textbf{Solution.}
+\textbf{Why this method.} Distance is asked and $v$ changes sign, so we split. We reject using the period to guess the distance (``four quarter waves''): $[0,4]$ does not consist of whole quarter periods.
+
+\medskip\emph{Step 1 (zeros).} $\cos\frac{\pi t}3=0$ when $\frac{\pi t}3=\frac\pi2+m\pi$ for an integer $m$, that is $t=\frac32+3m$. The only zero in $[0,4]$ is $t=\frac32$ (the next, $\frac92$, is too large).
+%@ b2-z | cos(pi*Q(3,2)/3) == 0 and Q(3,2)+3*1 == Q(9,2) | $\frac92$, is too large).
+
+\medskip\emph{Step 2 (signs).} $v(0)=6>0$ and $v(4)=6\cos\frac{4\pi}3=-3<0$. So $v>0$ on $[0,\frac32)$ and $v<0$ on $(\frac32,4]$.
+%@ b2-sg | 6*cos(0) == 6 and 6*cos(4*pi/3) == -3 | \frac32,4]$.
+
+\medskip\emph{Step 3 (antiderivative).} With $u=\frac{\pi t}3$, $dt=\frac3\pi du$ (Theorem~\ref{8.1-thm:subst}), $F(t)=\frac{18}\pi\sin\frac{\pi t}3$. Check: $F'(t)=\frac{18}\pi\cdot\frac\pi3\cos\frac{\pi t}3=6\cos\frac{\pi t}3$.
+%@ b2-F | ANT(18/pi*sin(pi*x/3), 6*cos(pi*x/3), [Q(1,2),Q(7,3)]) == 0 | 6\cos\frac{\pi t}3$.
+
+\medskip\emph{Step 4 (values).}
+\begin{align*}
+F(0)&=0,\qquad F\left(\tfrac32\right)=\frac{18}\pi\sin\frac\pi2=\frac{18}\pi,\\
+F(4)&=\frac{18}\pi\sin\frac{4\pi}3=\frac{18}\pi\cdot\left(-\frac{\sqrt3}2\right)=-\frac{9\sqrt3}\pi.
+\end{align*}
+%@ b2-v1 | 18/pi*sin(pi/2) == 18/pi | \frac{18}\pi,\\
+%@ b2-v2 | NUM(18/pi*sin(4*pi/3), -9*sqrt(3)/pi) == 0 | 9\sqrt3}\pi.
+
+\medskip\emph{Step 5 (displacement).} $F(4)-F(0)=-\frac{9\sqrt3}\pi\approx-4.96$ cm (just above the exact value).
+%@ b2-disp | RND(-9*sqrt(3)/pi,2) == -Q(496,100) | 9\sqrt3}\pi\approx-4.96$ cm (just above the exact value).
+
+\medskip\emph{Step 6 (distance).}
+\begin{align*}
+\int_0^4\abs v\,dt&=\int_0^{3/2}v\,dt+\int_{3/2}^4(-v)\,dt\\
+&=\frac{18}\pi+\left(\frac{18}\pi+\frac{9\sqrt3}\pi\right)\\
+&=\frac{36+9\sqrt3}\pi\approx16.42\text{ cm}.
+\end{align*}
+%@ b2-d | NUM(18/pi+(18/pi+9*sqrt(3)/pi), (36+9*sqrt(3))/pi) == 0 and RND((36+9*sqrt(3))/pi,2) == Q(1642,100) | 36+9\sqrt3}\pi\approx16.42\text{ cm}.
+
+\medskip\textbf{Conclusion.} The displacement is $-\frac{9\sqrt3}\pi\approx-4.96$ cm (the exact value is about $-4.962$) and the distance traveled is $\frac{36+9\sqrt3}\pi\approx16.42$ cm (just below the exact value).
+%@ b2-concl | floor((9*sqrt(3)/pi).evalf(30)*1000) == 4961 | 36+9\sqrt3}\pi\approx16.42$ cm (just below the exact value).
+
+\medskip\textbf{Check.} $4.96\le16.42\le24$, where $24=6\cdot4$ is the top speed times the time.
+%@ b2-chk | 6*4 == 24 | 6\cdot4$ is the top speed times the time.
+
+\begin{center}
+\begin{tikzpicture}[x=1.7cm,y=0.3cm]
+  \fill[blue!15] (0,0) -- plot[domain=0:1.5,samples=30,variable=\t] ({\t},{6*cos(60*\t)}) -- (1.5,0) -- cycle;
+  \fill[red!15] (1.5,0) -- plot[domain=1.5:4,samples=40,variable=\t] ({\t},{6*cos(60*\t)}) -- (4,0) -- cycle;
+  \draw[->] (-0.2,0) -- (4.5,0) node[right] {$t$};
+  \draw[->] (0,-7.5) -- (0,8) node[above] {$v$};
+  \draw[very thick,blue!70!black,domain=0:4,samples=70,variable=\t] plot ({\t},{6*cos(60*\t)});
+  \fill (1.5,0) circle (1.8pt) node[above right,font=\small] {$3/2$};
+%@ g-b2-z | 6*cos(pi*Q(3,2)/3) == 0 | \small] {$3/2$};
+  \fill (0,6) circle (1.8pt) node[left,font=\small] {$6$};
+%@ g-b2-0 | 6*cos(0) == 6 | \small] {$6$};
+  \fill (3,-6) circle (1.8pt) node[below,font=\small] {$(3,-6)$};
+%@ g-b2-3 | 6*cos(pi*3/3) == -6 | $(3,-6)$};
+  \fill (4,-3) circle (1.8pt) node[right,font=\small] {$(4,-3)$};
+%@ g-b2-4 | 6*cos(4*pi/3) == -3 | $(4,-3)$};
+  \node[font=\small] at (0.55,2) {$18/\pi$};
+%@ g-b2-A | NUM(integrate(6*cos(pi*x/3),(x,0,Q(3,2))), 18/pi) == 0 | $18/\pi$};
+\end{tikzpicture}\\*[4pt]
+{\small The velocity changes sign at $t=\frac32$.}
+\end{center}
 \end{exmp}
 
 \subsection*{Group 2: Position from velocity}
@@ -536,19 +1208,98 @@ The velocity of a particle is $v(t)=6\cos\frac{\pi t}3$ (cm/s) for $0\le t\le4$.
 \begin{exmp}{An exponential velocity}{b3}
 A probe moves along a line with velocity $v(t)=8e^{-2t}$ (m/s) and starts at $s(0)=-3$ m. Find $s(t)$, the time when it passes the origin, and its position as $t\to\infty$.
 
-\textbf{Solution.} By Theorem~\ref{thm:pos}, $s(t)=-3+\int_0^t8e^{-2x}\,dx=-3+\left[-4e^{-2x}\right]_0^t=-3-4e^{-2t}+4=1-4e^{-2t}$ (check: $\frac{d}{dx}\left(-4e^{-2x}\right)=8e^{-2x}$).
-%@ b3-s | ANT(-4*exp(-2*x), 8*exp(-2*x), [Q(1,2),Q(3,1)]) == 0 and -3-4*exp(-2*x)+4-(1-4*exp(-2*x)) == 0 | (check: $\frac{d}{dx}\left(-4e^{-2x}\right)=8e^{-2x}$).
-The probe passes the origin when $s(t)=0$: $4e^{-2t}=1$, so $e^{-2t}=\frac14$, $-2t=\ln\frac14=-\ln4$, and $t=\frac{\ln4}2=\ln2\approx0.693$ s. Since $e^{-2t}\to0$, $s(t)\to1$: the probe approaches $s=1$ m and never passes it ($v>0$ always).
-%@ b3-z | NUM(1-4*exp(-2*log(2)), 0) == 0 and limit(1-4*exp(-2*x), x, oo) == 1 | approaches $s=1$ m and never passes it ($v>0$ always).
+\medskip
+\textbf{Solution.}
+\textbf{Why this method.} $v$ and $s(0)$ are given: use Theorem~\ref{thm:pos}. We reject $s(t)=-3+8e^{-2t}\cdot t$, which would treat the velocity as constant.
+
+\medskip\emph{Step 1 (antiderivative).} With $u=-2x$ (Theorem~\ref{8.1-thm:subst}), $\int8e^{-2x}\,dx=-4e^{-2x}+C$, and $\frac{d}{dx}\left(-4e^{-2x}\right)=8e^{-2x}$.
+%@ b3-ant | ANT(-4*exp(-2*x), 8*exp(-2*x), [Q(1,2),Q(3,1)]) == 0 | 8e^{-2x}$.
+
+\medskip\emph{Step 2 (position).}
+\[s(t)=-3+\Big[-4e^{-2x}\Big]_0^t=-3-4e^{-2t}+4=1-4e^{-2t}.\]
+%@ b3-s | NUM(-3+integrate(8*exp(-2*x),(x,0,Q(7,5))), 1-4*exp(-Q(14,5))) == 0 | 1-4e^{-2t}.\]
+
+\medskip\emph{Step 3 (passing the origin).}
+\begin{align*}
+1-4e^{-2t}&=0\\
+e^{-2t}&=\tfrac14\\
+-2t&=-\ln4\\
+t&=\tfrac12\ln4=\ln2\approx0.693\text{ s}&&\text{(rounded down)}.
+\end{align*}
+%@ b3-z | NUM(1-4*exp(-2*log(2)), 0) == 0 and RND(log(2),3) == Q(693,1000) | \ln2\approx0.693\text{ s}&&\text{(rounded down)}.
+
+\medskip\emph{Step 4 (as $t\to\infty$).} This is $s(0)$ plus an improper integral over an infinite interval with a continuous integrand (Definition~\ref{8.9-def:inf}). Since $e^{-2t}\to0$,
+\[\int_0^\infty8e^{-2x}\,dx=\lim_{t\to\infty}\left(4-4e^{-2t}\right)=4.\]
+%@ b3-imp | integrate(8*exp(-2*x),(x,0,oo)) == 4 | -2t}\right)=4.\]
+It \emph{converges}, so $s(t)\to-3+4=1$ m.
+%@ b3-lim | limit(1-4*exp(-2*x), x, oo) == 1 | t)\to-3+4=1$ m.
+
+\medskip\textbf{Conclusion.} $s(t)=1-4e^{-2t}$ m. The probe passes the origin at $t=\ln2$ s and approaches $s=1$ m without reaching it, since $v>0$ always.
+%@ b3-concl | limit(1-4*exp(-2*x), x, oo) == 1 | $v>0$ always.
+
+\medskip\textbf{Check.} $s(0)=1-4=-3$ and $s'(t)=8e^{-2t}=v(t)$. \checkmark
+%@ b3-chk | (1-4*exp(-2*x)).subs(x,0) == -3 | -2t}=v(t)$. \checkmark
+
+\begin{center}
+\begin{tikzpicture}[x=2cm,y=0.65cm]
+  \draw[->] (-0.2,0) -- (3.3,0) node[right] {$t$};
+  \draw[->] (0,-3.4) -- (0,2) node[above] {$s$};
+  \draw[dashed] (0,1) -- (3,1);
+  \draw[very thick,blue!70!black,domain=0:3,samples=60,variable=\t] plot ({\t},{1-4*exp(-2*\t)});
+  \fill (0,-3) circle (1.8pt) node[left,font=\small] {$-3$};
+%@ g-b3-0 | 1-4*exp(0) == -3 | \small] {$-3$};
+  \fill (0.6931,0) circle (1.8pt) node[below right,font=\small] {$\ln 2$};
+%@ g-b3-z | abs(log(2).evalf(20)-Q(6931,10000)) < Q(1,10000) and NUM(1-4*exp(-2*log(2)),0) == 0 | {$\ln 2$};
+  \node[above,font=\small] at (2.5,1) {$s=1$};
+%@ g-b3-a | limit(1-4*exp(-2*x),x,oo) == 1 | 2.5,1) {$s=1$};
+\end{tikzpicture}\\*[4pt]
+{\small The position approaches the line $s=1$.}
+\end{center}
 \end{exmp}
 
 \begin{exmp}{A velocity that needs a substitution}{b4}
 A cart has velocity $v(t)=\dfrac t{\sqrt{t^2+9}}$ (m/s) and $s(0)=2$ m. Find $s(t)$ and $s(4)$.
 
-\textbf{Solution.} Let $u=t^2+9$, $du=2t\,dt$ (Theorem~\ref{8.1-thm:subst}): $\int\frac t{\sqrt{t^2+9}}\,dt=\frac12\int u^{-1/2}\,du=u^{1/2}+C=\sqrt{t^2+9}+C$. Check: $\frac d{dt}\sqrt{t^2+9}=\frac{2t}{2\sqrt{t^2+9}}=\frac t{\sqrt{t^2+9}}$. The initial condition: $s(0)=\sqrt9+C=3+C=2$, so $C=-1$ and $s(t)=\sqrt{t^2+9}-1$.
-%@ b4-s | ANT(sqrt(x**2+9), x/sqrt(x**2+9), [Q(1,2),Q(3,1)]) == 0 and sqrt(0**2+9)-1 == 2 | so $C=-1$ and $s(t)=\sqrt{t^2+9}-1$.
-At $t=4$: $s(4)=\sqrt{25}-1=4$ m. Since $v>0$ for $t>0$, the distance traveled on $[0,4]$ equals the displacement $s(4)-s(0)=4-2=2$ m.
-%@ b4-4 | sqrt(4**2+9)-1 == 4 and (sqrt(4**2+9)-1)-2 == 2 | on $[0,4]$ equals the displacement $s(4)-s(0)=4-2=2$ m.
+\medskip
+\textbf{Solution.}
+\textbf{Why this method.} The integrand has the derivative of $t^2+9$ (up to a factor) beside a function of $t^2+9$, so we substitute. We reject a trigonometric substitution $t=3\tan\theta$: it works but is longer.
+
+\medskip\emph{Step 1 (substitution).} Let $u=t^2+9$, $du=2t\,dt$ (Theorem~\ref{8.1-thm:subst}):
+\begin{align*}
+\int\frac t{\sqrt{t^2+9}}\,dt&=\frac12\int u^{-1/2}\,du&&\text{($t\,dt=du/2$)}\\
+&=u^{1/2}+C=\sqrt{t^2+9}+C.&&\text{(power rule)}
+\end{align*}
+Check: $\frac d{dt}\sqrt{t^2+9}=\frac{2t}{2\sqrt{t^2+9}}=\frac t{\sqrt{t^2+9}}$.
+%@ b4-ant | ANT(sqrt(x**2+9), x/sqrt(x**2+9), [Q(1,2),Q(3,1)]) == 0 | \sqrt{t^2+9}}$.
+
+\medskip\emph{Step 2 (initial condition).} $s(t)=\sqrt{t^2+9}+C$ and $s(0)=\sqrt9+C=3+C=2$, so $C=-1$:
+\[s(t)=\sqrt{t^2+9}-1.\]
+%@ b4-s0 | sqrt(0**2+9)-1 == 2 | t^2+9}-1.\]
+
+\medskip\emph{Step 3 (value).} $s(4)=\sqrt{25}-1=4$ m.
+%@ b4-4 | sqrt(4**2+9)-1 == 4 | 25}-1=4$ m.
+
+\medskip\textbf{Conclusion.} $s(t)=\sqrt{t^2+9}-1$ m and $s(4)=4$ m. Since $v>0$ for $t>0$, the distance traveled on $[0,4]$ equals the displacement $4-2=2$ m.
+%@ b4-d | integrate(x/sqrt(x**2+9),(x,0,4)) == 2 | $4-2=2$ m.
+
+\medskip\textbf{Check.} $v$ increases from $0$ to $v(4)=\frac45$, so the displacement is between $0$ and $\frac45\cdot4=3.2$; $2$ is.
+%@ b4-chk | Q(4,5)*4 == Q(32,10) and 4/sqrt(4**2+9) == Q(4,5) | 3.2$; $2$ is.
+
+\begin{center}
+\begin{tikzpicture}[x=1.4cm,y=2.6cm]
+  \fill[blue!15] (0,0) -- plot[domain=0:4,samples=40,variable=\t] ({\t},{\t/sqrt(\t*\t+9)}) -- (4,0) -- cycle;
+  \draw[->] (-0.2,0) -- (4.6,0) node[right] {$t$};
+  \draw[->] (0,-0.1) -- (0,1.2) node[above] {$v$};
+  \draw[dashed] (0,1) -- (4.4,1);
+  \draw[very thick,blue!70!black,domain=0:4.4,samples=60,variable=\t] plot ({\t},{\t/sqrt(\t*\t+9)});
+  \fill (4,0.8) circle (1.8pt) node[below right,font=\small] {$(4,4/5)$};
+%@ g-b4-4 | 4/sqrt(4**2+9) == Q(4,5) | $(4,4/5)$};
+  \node[font=\small] at (2.8,0.3) {area $2$};
+%@ g-b4-A | integrate(x/sqrt(x**2+9),(x,0,4)) == 2 | area $2$};
+  \node[left,font=\small] at (0,1) {$1$};
+\end{tikzpicture}\\*[4pt]
+{\small The velocity stays below $1$; the shaded area is the distance.}
+\end{center}
 \end{exmp}
 
 \subsection*{Group 3: Acceleration}
@@ -556,19 +1307,101 @@ At $t=4$: $s(4)=\sqrt{25}-1=4$ m. Since $v>0$ for $t>0$, the distance traveled o
 \begin{exmp}{Stopping distance}{b5}
 A car moving at $88$ ft/s ($60$ mph) brakes with the constant acceleration $-8$ ft/s$^2$. How long does it take to stop, and how far does it travel while stopping?
 
-\textbf{Solution.} Take $s(0)=0$. By Theorem~\ref{thm:const}, $v(t)=88-8t$ and $s(t)=88t-4t^2$. The car stops when $v=0$: $t=\frac{88}8=11$ s. Then $s(11)=968-484=484$ ft.
-%@ b5-s | Q(88,8) == 11 and 88*11-4*11**2 == 484 | $t=\frac{88}8=11$ s. Then $s(11)=968-484=484$ ft.
-\emph{Check with the third formula} $v^2=v_0^2+2\alpha(s-s_0)$: $0=88^2+2(-8)s$, so $s=\frac{7744}{16}=484$ ft. \checkmark
-%@ b5-chk | Q(88**2,16) == 484 | so $s=\frac{7744}{16}=484$ ft. \checkmark
+\medskip
+\textbf{Solution.}
+\textbf{Why this method.} The acceleration is constant, so Theorem~\ref{thm:const} applies. We reject ``distance $=$ initial speed times time'', $88\cdot11=968$ ft: the speed falls during the braking, so this is too large.
+%@ b5-wrong | 88*11 == 968 | 968$ ft: the speed falls during the braking, so this is too large.
+
+\medskip\emph{Step 1 (set-up).} Take $s(0)=0$ and the direction of motion positive. Then $v(t)=88-8t$ and $s(t)=88t-4t^2$ ($\frac12\alpha=-4$). Check: $s'=v$.
+%@ b5-ant | ANT(88*x-4*x**2, 88-8*x, [Q(1,2),Q(3,1)]) == 0 | -4$). Check: $s'=v$.
+
+\medskip\emph{Step 2 (stopping time).} $88-8t=0$ gives $t=11$ s. For $0\le t<11$ the velocity is positive.
+%@ b5-t | Q(88,8) == 11 | t<11$ the velocity is positive.
+
+\medskip\emph{Step 3 (distance).} Since $v\ge0$ on $[0,11]$, the distance is the displacement:
+\[s(11)=88\cdot11-4\cdot121=968-484=484\text{ ft}.\]
+%@ b5-s | integrate(88-8*x,(x,0,11)) == 484 | 484\text{ ft}.\]
+
+\medskip\textbf{Conclusion.} The car needs $11$ s and $484$ ft to stop.
+%@ b5-concl | 88*11-4*11**2 == 484 | $484$ ft to stop.
+
+\medskip\textbf{Check.} The third formula: $0=88^2+2(-8)s$ gives $s=\frac{7744}{16}=484$ ft. Also, the velocity falls linearly from $88$ to $0$, so the average is $44$ ft/s and $44\cdot11=484$. \checkmark
+%@ b5-chk | Q(88**2,16) == 484 and 44*11 == 484 | 484$. \checkmark
+
+\begin{center}
+\begin{tikzpicture}[x=0.55cm,y=0.04cm]
+  \fill[blue!15] (0,0) -- (0,88) -- (11,0) -- cycle;
+  \draw[->] (-0.5,0) -- (12.5,0) node[right] {$t$};
+  \draw[->] (0,-5) -- (0,100) node[above] {$v$};
+  \draw[very thick,blue!70!black] (0,88) -- (11,0);
+  \fill (0,88) circle (1.8pt) node[left,font=\small] {$88$};
+%@ g-b5-0 | 88-8*0 == 88 | \small] {$88$};
+  \fill (11,0) circle (1.8pt) node[above right,font=\small] {$11$};
+%@ g-b5-11 | 88-8*11 == 0 | \small] {$11$};
+  \node[font=\small] at (3.2,24) {area $484$};
+%@ g-b5-A | Q(1,2)*11*88 == 484 | area $484$};
+\end{tikzpicture}\\*[4pt]
+{\small The stopping distance is the area of the triangle.}
+\end{center}
 \end{exmp}
 
 \begin{exmp}{A linear acceleration}{b6}
 An object has acceleration $a(t)=6-4t$ (m/s$^2$), with $v(0)=8$ m/s and $s(0)=5$ m. Find $v(t)$ and $s(t)$, the first time $v=0$, and the position then.
 
-\textbf{Solution.} By Theorem~\ref{thm:vel}, $v(t)=8+\int_0^t(6-4x)\,dx=8+\left[6x-2x^2\right]_0^t=8+6t-2t^2$. By Theorem~\ref{thm:pos}, $s(t)=5+\int_0^t(8+6x-2x^2)\,dx=5+\left[8x+3x^2-\frac23x^3\right]_0^t=5+8t+3t^2-\frac23t^3$.
-%@ b6-vs | ANT(6*x-2*x**2, 6-4*x, [Q(1,2),Q(3,1)]) == 0 and ANT(8*x+3*x**2-Q(2,3)*x**3, 8+6*x-2*x**2, [Q(1,2),Q(3,1)]) == 0 | \textbf{Solution.} By Theorem~\ref{thm:vel}, $v(t)=8+\int_0^t(6-4x)\,dx=8+\left[6x-2x^2\right]_0^t=8+6t-2t^2$. By Theorem~\ref{thm:pos}, $s(t)=5+\int_0^t(8+6x-2x^2)\,dx=5+\left[8x+3x^2-\frac23x^3\right]_0^t=5+8t+3t^2-\frac23t^3$.
-$v(t)=0$: $2t^2-6t-8=0$, so $t^2-3t-4=0$, $(t-4)(t+1)=0$, and $t=4$ s (the root $-1$ is before the start). Since $v(0)=8>0$ and $v$ is a downward parabola crossing $0$ at $t=4$, $v$ changes from positive to negative there, so $s$ is greatest at $t=4$: $s(4)=5+32+48-\frac{128}3=85-\frac{128}3=\frac{127}3\approx42.3$ m.
-%@ b6-t | expand((x-4)*(x+1)-(x**2-3*x-4)) == 0 and 8+6*4-2*4**2 == 0 and 5+8*4+3*4**2-Q(2,3)*4**3 == Q(127,3) | $s(4)=5+32+48-\frac{128}3=85-\frac{128}3=\frac{127}3\approx42.3$ m.
+\medskip
+\textbf{Solution.}
+\textbf{Why this method.} The acceleration varies (it is linear), so we integrate twice. We reject the constant-acceleration formulas: $6-4t$ is not constant.
+
+\medskip\emph{Step 1 (velocity).}
+\[v(t)=8+\int_0^t(6-4x)\,dx=8+\Big[6x-2x^2\Big]_0^t=8+6t-2t^2.\]
+%@ b6-v | ANT(6*x-2*x**2, 6-4*x, [Q(1,2),Q(3,1)]) == 0 and expand(8+integrate(6-4*x,(x,0,t))-(8+6*t-2*t**2)) == 0 | 8+6t-2t^2.\]
+Check: $v'(t)=6-4t$ and $v(0)=8$.
+%@ b6-v0 | 8+6*0-2*0**2 == 8 | and $v(0)=8$.
+
+\medskip\emph{Step 2 (position).}
+\begin{align*}
+s(t)&=5+\int_0^t\left(8+6x-2x^2\right)dx\\
+&=5+\Big[8x+3x^2-\tfrac23x^3\Big]_0^t=5+8t+3t^2-\tfrac23t^3.
+\end{align*}
+%@ b6-s | ANT(8*x+3*x**2-Q(2,3)*x**3, 8+6*x-2*x**2, [Q(1,2),Q(3,1)]) == 0 | 5+8t+3t^2-\tfrac23t^3.
+Check: $s'(t)=8+6t-2t^2=v(t)$ and $s(0)=5$.
+%@ b6-s0 | (5+8*x+3*x**2-Q(2,3)*x**3).subs(x,0) == 5 | and $s(0)=5$.
+
+\medskip\emph{Step 3 (when $v=0$).}
+\begin{align*}
+8+6t-2t^2&=0\\
+t^2-3t-4&=0&&\text{(divide by $-2$)}\\
+(t-4)(t+1)&=0.&&\text{(factor)}
+\end{align*}
+%@ b6-t | expand((x-4)*(x+1)-(x**2-3*x-4)) == 0 and 8+6*4-2*4**2 == 0 | 0.&&\text{(factor)}
+The first time after the start is $t=4$ s.
+
+\medskip\emph{Step 4 (position then).} $s(4)=5+32+48-\frac{128}3=85-\frac{128}3=\frac{127}3\approx42.33$ m.
+%@ b6-s4 | (5+8*x+3*x**2-Q(2,3)*x**3).subs(x,4) == Q(127,3) and RND(Q(127,3),2) == Q(4233,100) | 127}3\approx42.33$ m.
+
+\medskip\textbf{Conclusion.} $v(t)=8+6t-2t^2$ m/s, $s(t)=5+8t+3t^2-\frac23t^3$ m; $v$ is first $0$ at $t=4$ s, where $s=\frac{127}3$ m (the value $42.33$ above is rounded down). Since $v(0)=8>0$ and $v$ changes from positive to negative at $4$, this is the greatest position.
+%@ b6-concl | 8+6*4-2*4**2 == 0 | $4$, this is the greatest position.
+
+\medskip\textbf{Check.} Simpson's formula is exact for the quadratic $v$: with $v(0)=8$, $v(2)=12$, $v(4)=0$ the displacement on $[0,4]$ is $\frac46(8+48+0)=\frac{112}3=\frac{127}3-5$. \checkmark
+%@ b6-simp | Q(4,6)*(8+4*12+0) == Q(127,3)-5 | 127}3-5$. \checkmark
+
+\begin{center}
+\begin{tikzpicture}[x=1.4cm,y=0.18cm]
+  \fill[blue!15] (0,0) -- plot[domain=0:4,samples=40,variable=\t] ({\t},{8+6*\t-2*\t*\t}) -- (4,0) -- cycle;
+  \draw[->] (-0.2,0) -- (5,0) node[right] {$t$};
+  \draw[->] (0,-8) -- (0,16) node[above] {$v$};
+  \draw[very thick,blue!70!black,domain=0:4.4,samples=60,variable=\t] plot ({\t},{8+6*\t-2*\t*\t});
+  \fill (0,8) circle (1.8pt) node[left,font=\small] {$8$};
+%@ g-b6-0 | 8+6*0-2*0**2 == 8 | \small] {$8$};
+  \fill (4,0) circle (1.8pt) node[above right,font=\small] {$4$};
+%@ g-b6-4 | 8+6*4-2*4**2 == 0 | \small] {$4$};
+  \fill (1.5,12.5) circle (1.8pt) node[above,font=\small] {$(3/2,25/2)$};
+%@ g-b6-m | (8+6*x-2*x**2).subs(x,Q(3,2)) == Q(25,2) | 3/2,25/2)$};
+  \node[font=\small] at (1.8,5) {area $112/3$};
+%@ g-b6-A | integrate(8+6*x-2*x**2,(x,0,4)) == Q(112,3) | area $112/3$};
+\end{tikzpicture}\\*[4pt]
+{\small The velocity rises, then falls to $0$ at $t=4$.}
+\end{center}
 \end{exmp}
 
 \subsection*{Group 4: Net change and future value}
@@ -576,15 +1409,94 @@ $v(t)=0$: $2t^2-6t-8=0$, so $t^2-3t-4=0$, $(t-4)(t+1)=0$, and $t=4$ s (the root 
 \begin{exmp}{A tank filling}{b7}
 Water flows into a tank at the rate $V'(t)=12\sqrt t$ liters per minute, and the tank holds $200$ L at $t=0$. When does it hold $1000$ L?
 
-\textbf{Solution.} By Theorem~\ref{thm:net}, $V(t)=200+\int_0^t12x^{1/2}\,dx=200+\left[8x^{3/2}\right]_0^t=200+8t^{3/2}$ (check: $\frac{d}{dx}8x^{3/2}=12x^{1/2}$). Set $V(t)=1000$: $8t^{3/2}=800$, so $t^{3/2}=100$ and $t=100^{2/3}=10^{4/3}\approx21.5$ minutes.
-%@ b7-V | ANT(8*x**Q(3,2), 12*sqrt(x), [Q(1,2),Q(4,1)]) == 0 and abs((100**Q(2,3)).evalf(30)-Q(2154,100)) < Q(1,100) and NUM(8*(100**Q(2,3))**Q(3,2), 800) == 0 | and $t=100^{2/3}=10^{4/3}\approx21.5$ minutes.
+\medskip
+\textbf{Solution.}
+\textbf{Why this method.} We need the future value $V(t)$ and then solve $V(t)=1000$. We reject ``$800$ L divided by a rate'': the rate $12\sqrt t$ keeps changing.
+
+\medskip\emph{Step 1 (antiderivative).} By the power rule $\int12x^{1/2}\,dx=8x^{3/2}+C$, and $\frac{d}{dx}\,8x^{3/2}=12x^{1/2}$.
+%@ b7-ant | ANT(8*x**Q(3,2), 12*sqrt(x), [Q(1,2),Q(4,1)]) == 0 | 12x^{1/2}$.
+
+\medskip\emph{Step 2 (future value).} $V(t)=200+\Big[8x^{3/2}\Big]_0^t=200+8t^{3/2}$ liters.
+%@ b7-V | 200+integrate(12*sqrt(x),(x,0,4)) == 200+8*4**Q(3,2) | 3/2}$ liters.
+
+\medskip\emph{Step 3 (solve).}
+\begin{align*}
+200+8t^{3/2}&=1000\\
+t^{3/2}&=100&&\text{(subtract $200$, divide by $8$)}\\
+t&=100^{2/3}=10^{4/3}\approx21.54.&&\text{(raise to the power $2/3$)}
+\end{align*}
+%@ b7-t | RND(100**Q(2,3),2) == Q(2154,100) and NUM(200+8*(100**Q(2,3))**Q(3,2), 1000) == 0 | power $2/3$)}
+
+\medskip\textbf{Conclusion.} The tank holds $1000$ L after $10^{4/3}\approx21.5$ minutes (the exact time is slightly more than $21.5$).
+%@ b7-concl | floor((100**Q(2,3)).evalf(30)*100) == 2154 | than $21.5$).
+
+\medskip\textbf{Check.} At $t=21.5$: $200+8\cdot21.5^{3/2}\approx997.5$, a little under $1000$. \checkmark
+%@ b7-chk | RND(200+8*Q(215,10)**Q(3,2),1) == Q(9975,10) | $1000$. \checkmark
+
+\begin{center}
+\begin{tikzpicture}[x=0.28cm,y=0.0035cm]
+  \draw[->] (-0.5,0) -- (27,0) node[right] {$t$};
+  \draw[->] (0,-40) -- (0,1350) node[above] {$V$};
+  \draw[dashed] (0,1000) -- (21.54,1000) -- (21.54,0);
+  \draw[very thick,blue!70!black,domain=0:25,samples=60,variable=\t] plot ({\t},{200+8*\t*sqrt(\t)});
+  \fill (0,200) circle (1.8pt) node[left,font=\small] {$200$};
+%@ g-b7-0 | (200+8*x**Q(3,2)).subs(x,0) == 200 | \small] {$200$};
+  \fill (21.54,1000) circle (1.8pt) node[above left,font=\small] {$(21.5,1000)$};
+%@ g-b7-1 | RND(100**Q(2,3),1) == Q(215,10) | 21.5,1000)$};
+\end{tikzpicture}\\*[4pt]
+{\small The amount of water reaches $1000$ L at $t\approx21.5$.}
+\end{center}
 \end{exmp}
 
 \begin{exmp}{A quadratic marginal cost}{b8}
 The marginal cost of making a part is $C'(x)=60-0.04x+0.00001x^2$ dollars per part. Find the cost of making parts number $1001$ through $2000$.
 
-\textbf{Solution.} The cost is $C(2000)-C(1000)=\int_{1000}^{2000}C'(x)\,dx$ (Theorem~\ref{thm:net}). An antiderivative is $60x-0.02x^2+\frac{0.00001}3x^3$. Its values: at $2000$, $120000-80000+\frac{0.00001}3\cdot8\cdot10^9=40000+\frac{80000}3$; at $1000$, $60000-20000+\frac{0.00001}3\cdot10^9=40000+\frac{10000}3$. The difference is $\frac{80000-10000}3=\frac{70000}3\approx\$23333.33$.
-%@ b8 | ANT(60*x-Q(2,100)*x**2+Q(1,300000)*x**3, 60-Q(4,100)*x+Q(1,100000)*x**2, [Q(1,2),Q(3,1)]) == 0 and (60*2000-Q(2,100)*2000**2+Q(1,300000)*2000**3)-(60*1000-Q(2,100)*1000**2+Q(1,300000)*1000**3) == Q(70000,3) | $\frac{80000-10000}3=\frac{70000}3\approx\$23333.33$.
+\medskip
+\textbf{Solution.}
+\textbf{Why this method.} The cost of a block is a net change of $C$. We reject multiplying $1000$ parts by one marginal cost: $C'$ varies over the block.
+
+\medskip\emph{Step 1 (set-up).} Parts $1001$ through $2000$ cost $C(2000)-C(1000)=\int_{1000}^{2000}C'(x)\,dx$ (Theorem~\ref{thm:net}).
+
+\medskip\emph{Step 2 (antiderivative).} $G(x)=60x-0.02x^2+\frac{0.00001}3x^3$ has $G'(x)=60-0.04x+0.00001x^2$.
+%@ b8-ant | ANT(60*x-Q(2,100)*x**2+Q(1,300000)*x**3, 60-Q(4,100)*x+Q(1,100000)*x**2, [Q(1,2),Q(3,1)]) == 0 | 60-0.04x+0.00001x^2$.
+
+\medskip\emph{Step 3 (values).}
+\begin{align*}
+G(2000)&=120000-80000+\frac{80000}3=40000+\frac{80000}3,\\
+G(1000)&=60000-20000+\frac{10000}3=40000+\frac{10000}3.
+\end{align*}
+%@ b8-G2 | (60*x-Q(2,100)*x**2+Q(1,300000)*x**3).subs(x,2000) == 40000+Q(80000,3) | 80000}3,\\
+%@ b8-G1 | (60*x-Q(2,100)*x**2+Q(1,300000)*x**3).subs(x,1000) == 40000+Q(10000,3) | 40000+\frac{10000}3.
+
+\medskip\emph{Step 4 (difference).}
+\[G(2000)-G(1000)=\frac{80000-10000}3=\frac{70000}3\approx\$23333.33.\]
+%@ b8 | integrate(60-Q(4,100)*x+Q(1,100000)*x**2,(x,1000,2000)) == Q(70000,3) | 70000}3\approx\$23333.33.\]
+
+\medskip\textbf{Conclusion.} The cost is $\frac{70000}3$ dollars, about $\$23333.33$ (rounded down by one third of a cent).
+%@ b8-err | Q(70000,3)-Q(2333333,100) == Q(1,300) | $\$23333.33$ (rounded down by one third of a cent).
+
+\medskip\textbf{Check.} $C'$ falls from $C'(1000)=30$ to $C'(2000)=20$ dollars per part, so the cost is between $20000$ and $30000$ dollars. Simpson's formula, exact for a quadratic, gives $\frac{1000}6\left(30+4\cdot22.5+20\right)=\frac{70000}3$. \checkmark
+%@ b8-chk | 60-Q(4,100)*1000+Q(1,100000)*1000**2 == 30 and 60-Q(4,100)*2000+Q(1,100000)*2000**2 == 20 | 70000}3$. \checkmark
+%@ b8-simp | Q(1000,6)*(30+4*Q(225,10)+20) == Q(70000,3) | \frac{70000}3$. \checkmark
+
+\begin{center}
+\begin{tikzpicture}[x=0.0045cm,y=0.07cm]
+  \fill[blue!15] (1000,0) -- plot[domain=1000:2000,samples=30,variable=\t] ({\t},{60-0.04*\t+10*(\t/1000)*(\t/1000)}) -- (2000,0) -- cycle;
+  \draw[->] (-60,0) -- (2350,0) node[right] {$x$};
+  \draw[->] (0,-3) -- (0,68);
+  \node[right,font=\small] at (60,66) {marginal cost};
+  \draw[very thick,blue!70!black,domain=0:2200,samples=60,variable=\t] plot ({\t},{60-0.04*\t+10*(\t/1000)*(\t/1000)});
+  \fill (1000,30) circle (1.8pt) node[above right,font=\small] {$30$};
+%@ g-b8-1 | 60-40+10 == 30 | \small] {$30$};
+  \fill (2000,20) circle (1.8pt) node[above,font=\small] {$20$};
+%@ g-b8-2 | 60-80+40 == 20 | \small] {$20$};
+  \node[below,font=\small] at (1000,0) {$1000$};
+  \node[below,font=\small] at (2000,0) {$2000$};
+  \node[font=\small] at (1500,10) {$70000/3$};
+%@ g-b8-A | integrate(60-Q(4,100)*x+Q(1,100000)*x**2,(x,1000,2000)) == Q(70000,3) | $70000/3$};
+\end{tikzpicture}\\*[4pt]
+{\small The cost as an area under the marginal cost.}
+\end{center}
 \end{exmp}
 
 \subsection*{Group 5: Graphs and piecewise rates}
@@ -615,10 +1527,63 @@ The figure shows the velocity (m/s) of an object on $0\le t\le7$. The three regi
 \end{tikzpicture}
 \end{center}
 
-\textbf{Solution.} The signs: $v>0$ on $(0,2)$, $v<0$ on $(2,5)$ and $v>0$ on $(5,7)$. The displacement over each piece is the signed area: $+6$, $-9$, $+4$. \emph{Displacement:} $6-9+4=1$ m. \emph{Distance:} $6+9+4=19$ m.
-%@ b9-a | 6-9+4 == 1 and 6+9+4 == 19 | $6-9+4=1$ m. \emph{Distance:} $6+9+4=19$ m.
-By Theorem~\ref{thm:pos}, $s(t)=-2+(\text{signed area from }0\text{ to }t)$. So $s(2)=-2+6=4$ m, $s(5)=4-9=-5$ m and $s(7)=-5+4=-1$ m. Since $v$ changes from $+$ to $-$ at $t=2$ and from $-$ to $+$ at $t=5$, the greatest position is $s(2)=4$ m and the least is $s(5)=-5$ m (the other candidates are the endpoints: $s(0)=-2$ and $s(7)=-1$).
-%@ b9-p | -2+6 == 4 and 4-9 == -5 and -5+4 == -1 and -2+6-9+4 == -1 | candidates are the endpoints: $s(0)=-2$ and $s(7)=-1$).
+\medskip
+\textbf{Solution.}
+\textbf{Why this method.} Only the areas are given, so we use the fact that signed area is displacement. We reject first finding a formula for $v$: it is possible here, but the areas already give every integral needed.
+
+\medskip\emph{Step 1 (zeros and signs, from the graph).} $v=0$ at $t=0,2,5,7$; $v>0$ on $(0,2)$, $v<0$ on $(2,5)$, $v>0$ on $(5,7)$.
+
+\medskip\emph{Step 2 (displacement over each piece).}
+\[\int_0^2v=+6,\qquad\int_2^5v=-9,\qquad\int_5^7v=+4.\]
+%@ b9-pc | integrate(6*x,(x,0,1))+integrate(12-6*x,(x,1,2)) == 6 and 2*integrate(-4*(x-2),(x,2,Q(7,2))) == -9 and 2*integrate(4*(x-5),(x,5,6)) == 4 | -9,\qquad\int_5^7v=+4.\]
+
+\medskip\emph{Step 3 (displacement and distance).}
+\begin{align*}
+\text{displacement}&=6-9+4=1\text{ m},\\
+\text{distance}&=\abs6+\abs{-9}+\abs4=19\text{ m}.
+\end{align*}
+%@ b9-disp | 6-9+4 == 1 | 19\text{ m}.
+%@ b9-dist | abs(6)+abs(-9)+abs(4) == 19 | -9}+\abs4=19\text{ m}.
+
+\medskip\emph{Step 4 (positions, by Theorem~\ref{thm:pos}).}
+\begin{align*}
+s(2)&=-2+6=4\text{ m},\\
+s(5)&=4-9=-5\text{ m},\\
+s(7)&=-5+4=-1\text{ m}.
+\end{align*}
+%@ b9-s2 | -2+6 == 4 | 4\text{ m},\\
+%@ b9-s5 | 4-9 == -5 | -5\text{ m},\\
+%@ b9-s7 | -5+4 == -1 | -1\text{ m}.
+
+\medskip\emph{Step 5 (greatest and least).} The candidates are the endpoints and the times where $v$ changes sign: $s(0)=-2$, $s(2)=4$, $s(5)=-5$, $s(7)=-1$.
+%@ b9-cand | max(-2,4,-5,-1) == 4 and min(-2,4,-5,-1) == -5 | $s(7)=-1$.
+
+\medskip\textbf{Conclusion.} Displacement $1$ m, distance $19$ m; $s(2)=4$ m, $s(5)=-5$ m, $s(7)=-1$ m; the greatest position is $4$ m (at $t=2$) and the least is $-5$ m (at $t=5$).
+%@ b9-concl | -2+6 == 4 | at $t=5$).
+
+\medskip\textbf{Check.} $s(7)-s(0)=-1-(-2)=1$, the displacement. \checkmark
+%@ b9-chk | -1-(-2) == 1 | 1$, the displacement. \checkmark
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.4cm]
+  \draw[->] (-0.3,0) -- (7.7,0) node[right] {$t$};
+  \draw[->] (0,-6.5) -- (0,6) node[above] {$s$};
+  \draw[very thick,blue!70!black,domain=0:1,samples=20,variable=\t] plot ({\t},{-2+3*\t*\t});
+  \draw[very thick,blue!70!black,domain=1:2,samples=20,variable=\t] plot ({\t},{4-3*(2-\t)*(2-\t)});
+  \draw[very thick,blue!70!black,domain=2:3.5,samples=20,variable=\t] plot ({\t},{4-2*(\t-2)*(\t-2)});
+  \draw[very thick,blue!70!black,domain=3.5:5,samples=20,variable=\t] plot ({\t},{-5+2*(5-\t)*(5-\t)});
+  \draw[very thick,blue!70!black,domain=5:6,samples=20,variable=\t] plot ({\t},{-5+2*(\t-5)*(\t-5)});
+  \draw[very thick,blue!70!black,domain=6:7,samples=20,variable=\t] plot ({\t},{-1-2*(7-\t)*(7-\t)});
+  \fill (0,-2) circle (1.8pt) node[left,font=\small] {$-2$};
+  \fill (2,4) circle (1.8pt) node[above,font=\small] {$(2,4)$};
+%@ g-b9s-2 | -2+integrate(6*x,(x,0,1))+integrate(12-6*x,(x,1,2)) == 4 | {$(2,4)$};
+  \fill (5,-5) circle (1.8pt) node[below,font=\small] {$(5,-5)$};
+%@ g-b9s-5 | -5+2*(5-5)**2 == -5 and 4-2*(Q(7,2)-2)**2 == -5+2*(5-Q(7,2))**2 | $(5,-5)$};
+  \fill (7,-1) circle (1.8pt) node[below right,font=\small] {$(7,-1)$};
+%@ g-b9s-7 | -1-2*(7-7)**2 == -1 and -5+2*(6-5)**2 == -1-2*(7-6)**2 | $(7,-1)$};
+\end{tikzpicture}\\*[4pt]
+{\small The position graph that belongs to the velocity graph of the statement: its pieces are arcs of parabolas.}
+\end{center}
 \end{exmp}
 
 \begin{exmp}{A piecewise production rate}{b10}
@@ -628,10 +1593,59 @@ Q'(t)=\begin{cases}500&0\le t<10,\\1000-50t&10\le t<20,\\0&t\ge20,\end{cases}
 \]
 with $Q(0)=0$. How many barrels are produced in the first $15$ days? In total? How many between day $30$ and day $40$?
 
-\textbf{Solution.} The rate is continuous (at $t=10$: $1000-500=500$; at $t=20$: $1000-1000=0$). \emph{First $15$ days:} $\int_0^{10}500\,dt=5000$, and $\int_{10}^{15}(1000-50t)\,dt=\left[1000t-25t^2\right]_{10}^{15}=(15000-5625)-(10000-2500)=9375-7500=1875$, so $Q(15)=5000+1875=6875$ barrels.
-%@ b10-15 | 1000-50*10 == 500 and 1000-50*20 == 0 and ANT(1000*x-25*x**2, 1000-50*x, [Q(1,2),Q(3,1)]) == 0 and (1000*15-25*15**2)-(1000*10-25*10**2) == 1875 and 5000+1875 == 6875 | so $Q(15)=5000+1875=6875$ barrels.
-\emph{In total:} $\int_{10}^{20}(1000-50t)\,dt=(20000-10000)-7500=2500$, so the total is $5000+2500=7500$ barrels. \emph{Days $30$ to $40$:} the rate is $0$ there, so no oil is produced (no integration needed).
-%@ b10-t | (1000*20-25*20**2)-(1000*10-25*10**2) == 2500 and 5000+2500 == 7500 | $0$ there, so no oil is produced (no integration needed).
+\medskip
+\textbf{Solution.}
+\textbf{Why this method.} The rate is piecewise, so each formula is integrated on its own interval. We reject using $1000-50t$ beyond $t=20$: there it would be negative, but the true rate is $0$.
+
+\medskip\emph{Step 1 (continuity and sign).} $1000-50\cdot10=500$ and $1000-50\cdot20=0$, so the rate is continuous; it is never negative.
+%@ b10-cont | 1000-50*10 == 500 and 1000-50*20 == 0 | 0$, so the rate is continuous; it is never negative.
+
+\medskip\emph{Step 2 (antiderivative).} $\frac d{dt}\left(1000t-25t^2\right)=1000-50t$.
+%@ b10-ant | ANT(1000*x-25*x**2, 1000-50*x, [Q(1,2),Q(3,1)]) == 0 | 1000-50t$.
+
+\medskip\emph{Step 3 (first $15$ days).}
+\begin{align*}
+\int_0^{10}500\,dt&=5000,\\
+\int_{10}^{15}(1000-50t)\,dt&=(15000-5625)-(10000-2500)=1875,\\
+Q(15)&=0+5000+1875=6875\text{ barrels}.
+\end{align*}
+%@ b10-a | integrate(500+0*x,(x,0,10)) == 5000 | 10}500\,dt&=5000,\\
+%@ b10-b | integrate(1000-50*x,(x,10,15)) == 1875 | 10000-2500)=1875,\\
+%@ b10-15 | 5000+1875 == 6875 | 6875\text{ barrels}.
+
+\medskip\emph{Step 4 (total).} The rate is $0$ from day $20$ on, so the total over $[0,\infty)$ is the integral up to $20$:
+\[\int_{10}^{20}(1000-50t)\,dt=(20000-10000)-7500=2500,\qquad5000+2500=7500.\]
+%@ b10-t | integrate(1000-50*x,(x,10,20)) == 2500 and 5000+2500 == 7500 | 2500,\qquad5000+2500=7500.\]
+
+\medskip\emph{Step 5 (days $30$ to $40$).} $\int_{30}^{40}0\,dt=0$.
+%@ b10-0 | integrate(0*x,(x,30,40)) == 0 | 40}0\,dt=0$.
+
+\medskip\textbf{Conclusion.} $6875$ barrels in the first $15$ days, $7500$ barrels in total, none between day $30$ and day $40$.
+%@ b10-concl | 5000+1875 == 6875 | and day $40$.
+
+\medskip\textbf{Check.} Geometry: a $10\times500$ rectangle ($5000$) and a triangle with base $10$ and height $500$ ($2500$). \checkmark
+%@ b10-geo | 10*500 == 5000 and Q(1,2)*10*500 == 2500 | $2500$). \checkmark
+
+\begin{center}
+\begin{tikzpicture}[x=0.3cm,y=0.006cm]
+  \fill[blue!25] (0,0) -- (0,500) -- (10,500) -- (15,250) -- (15,0) -- cycle;
+  \fill[blue!10] (15,0) -- (15,250) -- (20,0) -- cycle;
+  \draw[->] (-0.5,0) -- (31,0) node[right] {$t$};
+  \draw[->] (0,-30) -- (0,650) node[above] {$Q'$};
+  \draw[very thick,blue!70!black] (0,500) -- (10,500) -- (20,0) -- (30,0);
+  \fill (10,500) circle (1.8pt) node[above right,font=\small] {$(10,500)$};
+%@ g-b10-1 | 1000-50*10 == 500 | 10,500)$};
+  \fill (20,0) circle (1.8pt) node[below,font=\small] {$20$};
+%@ g-b10-2 | 1000-50*20 == 0 | \small] {$20$};
+  \node[below,font=\small] at (15,0) {$15$};
+  \node[font=\small] at (7,200) {$6875$};
+%@ g-b10-A | 5000+integrate(1000-50*x,(x,10,15)) == 6875 | 7,200) {$6875$};
+  \node[above right,font=\small] at (16,200) {$625$};
+%@ g-b10-B | integrate(1000-50*x,(x,15,20)) == 625 | 16,200) {$625$};
+\end{tikzpicture}\\*[4pt]
+{\small The darker area is the production of the first $15$ days; adding the lighter triangle gives $7500$.}
+%@ g-b10-sum | 6875+625 == 7500 | gives $7500$.}
+\end{center}
 \end{exmp}
 
 \subsection*{Group 6: Catching up, and averages}
@@ -639,19 +1653,94 @@ with $Q(0)=0$. How many barrels are produced in the first $15$ days? In total? H
 \begin{exmp}{A car and a runner}{b11}
 At $t=0$ a runner passes a parked car at the constant speed $5$ m/s, and the car starts moving in the same direction from rest with constant acceleration $2$ m/s$^2$. When and where does the car catch the runner, and how fast is the car going then? When are they farthest apart (before the car catches up)?
 
-\textbf{Solution.} Measure position from the starting point. Runner: $s_R(t)=5t$. Car: $v(t)=2t$ and $s_C(t)=t^2$ (Theorem~\ref{thm:const} with $v_0=s_0=0$, $\alpha=2$). They are together when $t^2=5t$, so $t(t-5)=0$: $t=0$ (the start) or $t=5$ s. Position: $5\cdot5=25$ m. The car's speed is $v(5)=10$ m/s.
-%@ b11-m | 5**2 == 5*5 and 5*5 == 25 and 2*5 == 10 | $5\cdot5=25$ m. The car's speed is $v(5)=10$ m/s.
-The gap $g(t)=s_R-s_C=5t-t^2$ is greatest when $g'(t)=5-2t=0$, that is when the velocities are equal, $t=\frac52$ s. The gap is then $g\left(\frac52\right)=\frac{25}2-\frac{25}4=\frac{25}4=6.25$ m.
-%@ b11-g | 5-2*Q(5,2) == 0 and 5*Q(5,2)-Q(5,2)**2 == Q(25,4) | $g\left(\frac52\right)=\frac{25}2-\frac{25}4=\frac{25}4=6.25$ m.
+\medskip
+\textbf{Solution.}
+\textbf{Why this method.} ``Catching up'' means equal positions, so we find both positions. ``Farthest apart'' is a maximum of the gap. We reject equating the velocities to find the catch-up time: equal velocities give the largest gap, not the meeting.
+
+\medskip\emph{Step 1 (positions).} Measure from the starting point, forward positive. Runner: $s_R(t)=\int_0^t5\,dx=5t$. Car (Theorem~\ref{thm:const} with $v_0=s_0=0$, $\alpha=2$): $v(t)=2t$ and $s_C(t)=t^2$.
+%@ b11-pos | ANT(x**2, 2*x, [Q(1,2),Q(3,1)]) == 0 and integrate(5+0*x,(x,0,t)) == 5*t | $s_C(t)=t^2$.
+
+\medskip\emph{Step 2 (catch-up).} $t^2=5t$ gives $t(t-5)=0$, so $t=0$ (the start) or $t=5$ s. The position is $5\cdot5=25$ m and the car's velocity is $v(5)=10$ m/s.
+%@ b11-m | 5**2 == 5*5 and 5*5 == 25 and 2*5 == 10 | 5)=10$ m/s.
+
+\medskip\emph{Step 3 (largest gap).} On $[0,5]$ the gap is $g(t)=s_R-s_C=5t-t^2\ge0$, with $g'(t)=5-2t$: positive for $t<\frac52$, negative for $t>\frac52$. So the maximum is at $t=\frac52$ s:
+\[g\left(\tfrac52\right)=\frac{25}2-\frac{25}4=\frac{25}4=6.25\text{ m}.\]
+%@ b11-g | 5-2*Q(5,2) == 0 and 5*Q(5,2)-Q(5,2)**2 == Q(25,4) | 6.25\text{ m}.\]
+
+\medskip\textbf{Conclusion.} The car catches the runner after $5$ s, $25$ m from the start, moving at $10$ m/s. They are farthest apart, $6.25$ m, at $t=2.5$ s.
+%@ b11-concl | Q(25,4) == Q(625,100) | $t=2.5$ s.
+
+\medskip\textbf{Check.} $g(t)=\frac{25}4-\left(t-\frac52\right)^2$, which confirms the maximum, and $\int_0^{5/2}(5-2t)\,dt=\frac{25}4$: the area between the velocity graphs. \checkmark
+%@ b11-chk | expand(Q(25,4)-(x-Q(5,2))**2-(5*x-x**2)) == 0 and integrate(5-2*x,(x,0,Q(5,2))) == Q(25,4) | 25}4$: the area between the velocity graphs. \checkmark
+
+\begin{center}
+\begin{tikzpicture}[x=1.5cm,y=0.4cm]
+  \fill[blue!15] (0,0) -- (0,5) -- (2.5,5) -- cycle;
+  \fill[red!15] (2.5,5) -- (5,10) -- (5,5) -- cycle;
+  \draw[->] (-0.2,0) -- (5.6,0) node[right] {$t$};
+  \draw[->] (0,-0.5) -- (0,11.5) node[above] {$v$};
+  \draw[very thick,blue!70!black] (0,5) -- (5,5) node[right,font=\small] {runner};
+  \draw[very thick,red!70!black] (0,0) -- (5,10) node[right,font=\small] {car};
+  \fill (2.5,5) circle (1.8pt) node[below right,font=\small] {$(5/2,5)$};
+%@ g-b11-x | 2*Q(5,2) == 5 | $(5/2,5)$};
+  \fill (5,10) circle (1.8pt) node[left,font=\small] {$(5,10)$};
+%@ g-b11-e | 2*5 == 10 | $(5,10)$};
+  \node[font=\small] at (0.8,3.7) {$25/4$};
+%@ g-b11-A | Q(1,2)*Q(5,2)*5 == Q(25,4) | 0.8,3.7) {$25/4$};
+  \node[font=\small] at (4.3,6.4) {$25/4$};
+%@ g-b11-B | integrate(2*x-5,(x,Q(5,2),5)) == Q(25,4) | 4.3,6.4) {$25/4$};
+\end{tikzpicture}\\*[4pt]
+{\small The gap grows while the runner is faster (blue) and shrinks afterwards (red); equal areas bring them together at $t=5$.}
+\end{center}
 \end{exmp}
 
 \begin{exmp}{An average velocity}{b12}
 A piston has velocity $v(t)=t\sqrt{16-t^2}$ (cm/s) for $0\le t\le4$. Find its displacement and its average velocity on $[0,4]$.
 
-\textbf{Solution.} Let $u=16-t^2$, $du=-2t\,dt$; $t=0\mapsto u=16$, $t=4\mapsto u=0$ (Theorem~\ref{8.1-thm:subst}). Then $\int_0^4t\sqrt{16-t^2}\,dt=-\frac12\int_{16}^0u^{1/2}\,du=\frac12\int_0^{16}u^{1/2}\,du=\frac12\cdot\frac23\left[u^{3/2}\right]_0^{16}=\frac13\cdot64=\frac{64}3$. Check: $\frac d{dt}\left(-\frac13(16-t^2)^{3/2}\right)=-\frac13\cdot\frac32(16-t^2)^{1/2}(-2t)=t\sqrt{16-t^2}$.
-%@ b12-d | ANT(-Q(1,3)*(16-x**2)**Q(3,2), x*sqrt(16-x**2), [Q(1,2),Q(3,1)]) == 0 and (-Q(1,3)*(16-4**2)**Q(3,2))-(-Q(1,3)*(16-0**2)**Q(3,2)) == Q(64,3) | \textbf{Solution.} Let $u=16-t^2$, $du=-2t\,dt$; $t=0\mapsto u=16$, $t=4\mapsto u=0$ (Theorem~\ref{8.1-thm:subst}). Then $\int_0^4t\sqrt{16-t^2}\,dt=-\frac12\int_{16}^0u^{1/2}\,du=\frac12\int_0^{16}u^{1/2}\,du=\frac12\cdot\frac23\left[u^{3/2}\right]_0^{16}=\frac13\cdot64=\frac{64}3$. Check: $\frac d{dt}\left(-\frac13(16-t^2)^{3/2}\right)=-\frac13\cdot\frac32(16-t^2)^{1/2}(-2t)=t\sqrt{16-t^2}$.
-The displacement is $\frac{64}3\approx21.3$ cm. The average velocity is $\frac{64/3}{4-0}=\frac{16}3\approx5.33$ cm/s: a piston moving at the constant velocity $\frac{16}3$ cm/s would cover the same distance in $4$ s.
-%@ b12-a | Q(64,3)/4 == Q(16,3) | cm/s would cover the same distance in $4$ s.
+\medskip
+\textbf{Solution.}
+\textbf{Why this method.} The factor $t$ is, up to a constant, the derivative of $16-t^2$: substitute. We reject the trigonometric substitution $t=4\sin\theta$ as longer, and the shortcut ``average of $v(0)$ and $v(4)$'', which would give $0$.
+
+\medskip\emph{Step 1 (substitution with new limits).} Let $u=16-t^2$, $du=-2t\,dt$; $t=0$ gives $u=16$ and $t=4$ gives $u=0$ (Theorem~\ref{8.1-thm:subst}).
+%@ b12-lim | 16-0**2 == 16 and 16-4**2 == 0 | 8.1-thm:subst}).
+
+\medskip\emph{Step 2 (evaluate).}
+\begin{align*}
+\int_0^4t\sqrt{16-t^2}\,dt&=-\frac12\int_{16}^0u^{1/2}\,du&&\text{($t\,dt=-du/2$)}\\
+&=\frac12\int_0^{16}u^{1/2}\,du&&\text{(swap the limits)}\\
+&=\frac13\Big[u^{3/2}\Big]_0^{16}=\frac{64}3.&&\text{($16^{3/2}=64$)}
+\end{align*}
+%@ b12-d | integrate(sqrt(x)/2,(x,0,16)) == Q(64,3) | 1/2}\,du&&\text{(swap the limits)}\\
+%@ b12-64 | Integer(16)**Q(3,2) == 64 | 3/2}=64$)}
+
+\medskip\emph{Step 3 (check of the antiderivative).} $\frac d{dt}\left(-\frac13(16-t^2)^{3/2}\right)=-\frac13\cdot\frac32(16-t^2)^{1/2}(-2t)=t\sqrt{16-t^2}$.
+%@ b12-ant | ANT(-Q(1,3)*(16-x**2)**Q(3,2), x*sqrt(16-x**2), [Q(1,2),Q(3,1)]) == 0 | t\sqrt{16-t^2}$.
+
+\medskip\emph{Step 4 (average velocity).} Displacement divided by time:
+\[\frac{64/3}{4-0}=\frac{16}3\approx5.33\text{ cm/s}.\]
+%@ b12-a | Q(64,3)/4 == Q(16,3) and RND(Q(16,3),2) == Q(533,100) | 16}3\approx5.33\text{ cm/s}.\]
+
+\medskip\textbf{Conclusion.} The displacement is $\frac{64}3\approx21.33$ cm and the average velocity $\frac{16}3\approx5.33$ cm/s (both decimals rounded down from the exact fractions). Since $v\ge0$, a piston at this constant velocity would cover the same distance in $4$ s.
+%@ b12-concl | Q(16,3)*4 == Q(64,3) | distance in $4$ s.
+
+\medskip\textbf{Check.} The largest value of $v$ is at $v'(t)=\frac{16-2t^2}{\sqrt{16-t^2}}=0$, $t=\sqrt8$, where $v=8$. The average $\frac{16}3$ lies between $0$ and $8$. \checkmark
+%@ b12-max | simplify(diff(x*sqrt(16-x**2),x)-(16-2*x**2)/sqrt(16-x**2)) == 0 and sqrt(8)*sqrt(16-8) == 8 | $8$. \checkmark
+
+\begin{center}
+\begin{tikzpicture}[x=1.4cm,y=0.35cm]
+  \fill[blue!15] (0,0) -- plot[domain=0:4,samples=80,variable=\t] ({\t},{\t*sqrt(max(0,16-\t*\t))}) -- (4,0) -- cycle;
+  \draw[->] (-0.2,0) -- (4.7,0) node[right] {$t$};
+  \draw[->] (0,-0.5) -- (0,9.5) node[above] {$v$};
+  \draw[very thick,blue!70!black,domain=0:4,samples=120,variable=\t] plot ({\t},{\t*sqrt(max(0,16-\t*\t))});
+  \draw[dashed] (0,5.3333) -- (4,5.3333) -- (4,0);
+  \fill (2.8284,8) circle (1.8pt) node[above,font=\small] {$8$};
+%@ g-b12-m | abs(sqrt(8).evalf(20)-Q(28284,10000)) < Q(1,10000) and sqrt(8)*sqrt(16-8) == 8 | \small] {$8$};
+  \node[left,font=\small] at (0,5.3333) {$16/3$};
+%@ g-b12-av | Q(64,3)/4 == Q(16,3) | 0,5.3333) {$16/3$};
+  \node[below,font=\small] at (4,0) {$4$};
+\end{tikzpicture}\\*[4pt]
+{\small The rectangle of height $\frac{16}3$ has the same area as the region under the curve.}
+\end{center}
 \end{exmp}
 
 \subsection*{Group 7: Proofs}
@@ -659,19 +1748,86 @@ The displacement is $\frac{64}3\approx21.3$ cm. The average velocity is $\frac{6
 \begin{exmp}{Two runners with the same start and finish}{b13}
 Prove: if two runners start at the same place at time $a$ and are again at the same place at time $b$, with continuous velocities $v_1$ and $v_2$, then $\int_a^bv_1\,dt=\int_a^bv_2\,dt$, whatever the velocities in between. Give an example in which the distances traveled differ.
 
-\textbf{Proof.} Let $s_1$ and $s_2$ be their positions. By assumption $s_1(a)=s_2(a)$ and $s_1(b)=s_2(b)$. By Theorem~\ref{thm:disp} applied to each runner, $\int_a^bv_1\,dt=s_1(b)-s_1(a)$ and $\int_a^bv_2\,dt=s_2(b)-s_2(a)$. The two right-hand sides are equal, because $s_1(b)=s_2(b)$ and $s_1(a)=s_2(a)$. Hence the integrals are equal.
+\medskip
+\textbf{Proof.}
+\textbf{Why this method.} We know nothing about the formulas of $v_1$ and $v_2$, only positions at two times, so we express each integral through positions. We reject computing the integrals: there is nothing to compute them from.
 
-\emph{Example (and a common mistake).} On $[0,1]$ let $v_1(t)=6t(1-t)$ and $v_2(t)=1$. Then $\int_0^1v_1\,dt=\left[3t^2-2t^3\right]_0^1=1$ and $\int_0^1v_2\,dt=1$: equal displacements, as the theorem says. Both distances equal $1$ too, since $v_1,v_2\ge0$. But equal displacements do not force equal distances: the runner with velocity $v_3(t)=\cos2\pi t$ also has displacement $\int_0^1\cos2\pi t\,dt=0$ over $[0,1]$, the same as a runner who stands still, yet $v_3$ changes sign and the distance traveled is $\int_0^1\abs{\cos2\pi t}\,dt=\frac2\pi\ne0$.
-%@ b13 | ANT(3*x**2-2*x**3, 6*x*(1-x), [Q(1,2),Q(3,1)]) == 0 and ANT(sin(2*pi*x)/(2*pi), cos(2*pi*x), [Q(1,3),Q(2,1)]) == 0 and 4*(sin(2*pi*Q(1,4))/(2*pi)) == 2/pi and 3*1**2-2*1**3 == 1 | is $\int_0^1\abs{\cos2\pi t}\,dt=\frac2\pi\ne0$.
+\medskip\emph{Step 1 (hypotheses).} Let $s_1,s_2$ be the positions, with $s_1'=v_1$ and $s_2'=v_2$ continuous on $[a,b]$, $s_1(a)=s_2(a)$ and $s_1(b)=s_2(b)$.
+
+\medskip\emph{Step 2 (displacements).} By Theorem~\ref{thm:disp}, $\int_a^bv_1\,dt=s_1(b)-s_1(a)$ and $\int_a^bv_2\,dt=s_2(b)-s_2(a)$.
+
+\medskip\emph{Step 3 (compare).} By Step~1 the two right sides are equal. Hence $\int_a^bv_1\,dt=\int_a^bv_2\,dt$.
+
+\medskip\emph{Example with equal distances.} On $[0,1]$ let $v_1(t)=6t(1-t)$ and $v_2(t)=1$. Then $\int_0^1v_1\,dt=\Big[3t^2-2t^3\Big]_0^1=1$ and $\int_0^1v_2\,dt=1$. Both are $\ge0$, so the distances are $1$ too.
+%@ b13-v1 | ANT(3*x**2-2*x**3, 6*x*(1-x), [Q(1,2),Q(3,1)]) == 0 and integrate(6*x*(1-x),(x,0,1)) == 1 | are $1$ too.
+
+\medskip\emph{Example with different distances.} Let $v_3(t)=\cos2\pi t$ and $v_4(t)=0$. Both displacements over $[0,1]$ are $0$, since an antiderivative of $v_3$ is $\frac{\sin2\pi t}{2\pi}$, which vanishes at $0$ and $1$.
+%@ b13-v3 | ANT(sin(2*pi*x)/(2*pi), cos(2*pi*x), [Q(1,3),Q(2,1)]) == 0 and integrate(cos(2*pi*x),(x,0,1)) == 0 | $0$ and $1$.
+But $v_3=0$ at $t=\frac14,\frac34$, is positive on $[0,\frac14)$, negative on $(\frac14,\frac34)$ and positive on $(\frac34,1]$. The three pieces have displacements $\frac1{2\pi},-\frac1\pi,\frac1{2\pi}$, so
+\[\int_0^1\abs{\cos2\pi t}\,dt=\frac1{2\pi}+\frac1\pi+\frac1{2\pi}=\frac2\pi,\]
+while the distance for $v_4$ is $0$.
+%@ b13-p | integrate(cos(2*pi*x),(x,0,Q(1,4))) == 1/(2*pi) and integrate(cos(2*pi*x),(x,Q(1,4),Q(3,4))) == -1/pi and integrate(cos(2*pi*x),(x,Q(3,4),1)) == 1/(2*pi) | $v_4$ is $0$.
+%@ b13-d | NUM(1/(2*pi)+1/pi+1/(2*pi), 2/pi) == 0 | \frac2\pi,\]
+
+\medskip\textbf{Conclusion.} Equal start and finish force equal displacements, not equal distances.
+
+\medskip\textbf{A common mistake} is to replace ``displacement'' by ``distance'' in the statement; the last example shows that this is false.
+
+\begin{center}
+\begin{tikzpicture}[x=6cm,y=1.3cm]
+  \fill[blue!15] (0,0) -- plot[domain=0:0.25,samples=20,variable=\t] ({\t},{cos(360*\t)}) -- (0.25,0) -- cycle;
+  \fill[red!15] (0.25,0) -- plot[domain=0.25:0.75,samples=40,variable=\t] ({\t},{cos(360*\t)}) -- (0.75,0) -- cycle;
+  \fill[blue!15] (0.75,0) -- plot[domain=0.75:1,samples=20,variable=\t] ({\t},{cos(360*\t)}) -- (1,0) -- cycle;
+  \draw[->] (-0.05,0) -- (1.15,0) node[right] {$t$};
+  \draw[->] (0,-1.2) -- (0,1.4) node[above] {$v$};
+  \draw[very thick,blue!70!black,domain=0:1,samples=80,variable=\t] plot ({\t},{cos(360*\t)});
+  \fill (0.25,0) circle (1.8pt) node[above right,font=\small] {$1/4$};
+%@ g-b13-1 | cos(2*pi*Q(1,4)) == 0 | \small] {$1/4$};
+  \fill (0.75,0) circle (1.8pt) node[above left,font=\small] {$3/4$};
+%@ g-b13-3 | cos(2*pi*Q(3,4)) == 0 | \small] {$3/4$};
+\end{tikzpicture}\\*[4pt]
+{\small $v_3=\cos2\pi t$: the red area equals the two blue areas together.}
+\end{center}
 \end{exmp}
 
 \begin{exmp}{Nonnegative acceleration}{b14}
 Prove: if $a(t)\ge0$ for all $t\ge0$ and $v(0)\ge0$, then $s(t)\ge s(0)+v(0)\,t$ for all $t\ge0$.
 
-\textbf{Proof.} By Theorem~\ref{thm:vel}, $v(x)=v(0)+\int_0^xa(u)\,du$. Since $a\ge0$, $\int_0^xa(u)\,du\ge0$, so $v(x)\ge v(0)$ for every $x\ge0$. By Theorem~\ref{thm:pos}, $s(t)=s(0)+\int_0^tv(x)\,dx\ge s(0)+\int_0^tv(0)\,dx=s(0)+v(0)\,t$, because the integral preserves inequalities. (We did not need $v(0)\ge0$ for this inequality, only for the object to be moving forward.)
+\medskip
+\textbf{Proof.}
+\textbf{Why this method.} We want an inequality for $s$ from one for $a$, so we integrate the inequality twice. We reject differentiating the inequality to be proved: differentiation does not preserve inequalities.
 
-\emph{Numerical check.} Take $a(t)=2t\ge0$, $v(0)=3$, $s(0)=0$: $v(t)=3+t^2$, $s(t)=3t+\frac{t^3}3$. At $t=3$: $s(3)=9+9=18\ge0+3\cdot3=9$. \checkmark
-%@ b14 | ANT(3*x+x**3/3, 3+x**2, [Q(1,2),Q(3,1)]) == 0 and 3*3+Q(3**3,3) == 18 | At $t=3$: $s(3)=9+9=18\ge0+3\cdot3=9$. \checkmark
+\medskip\emph{Step 1 (hypotheses).} $a=v'$ is continuous on $[0,\infty)$, $a\ge0$, and $v=s'$.
+
+\medskip\emph{Step 2 (velocity).} For $x\ge0$, by Theorem~\ref{thm:vel}, $v(x)=v(0)+\int_0^xa(u)\,du$. The integral of a nonnegative function is nonnegative, so $v(x)\ge v(0)$.
+
+\medskip\emph{Step 3 (position).} For $t\ge0$, by Theorem~\ref{thm:pos} and Step~2,
+\begin{align*}
+s(t)&=s(0)+\int_0^tv(x)\,dx\\
+&\ge s(0)+\int_0^tv(0)\,dx&&\text{(the integral keeps inequalities)}\\
+&=s(0)+v(0)\,t.
+\end{align*}
+
+\medskip\textbf{Conclusion.} $s(t)\ge s(0)+v(0)\,t$ for all $t\ge0$. The hypothesis $v(0)\ge0$ was not needed for the inequality; it only says that the object does not start out moving backward.
+
+\medskip\textbf{Numerical check.} Take $a(t)=2t$, $v(0)=3$, $s(0)=0$: $v(t)=3+t^2$ and $s(t)=3t+\frac{t^3}3$. At $t=3$: $s(3)=9+9=18\ge0+3\cdot3=9$. \checkmark
+%@ b14 | ANT(3*x+x**3/3, 3+x**2, [Q(1,2),Q(3,1)]) == 0 and 3*3+Q(3**3,3) == 18 | 9$. \checkmark
+
+\medskip\textbf{A common mistake} is to assume $a$ constant and use $s=s_0+v_0t+\frac12at^2$; the statement is about any nonnegative $a$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.5cm,y=0.2cm]
+  \draw[->] (-0.2,0) -- (3.5,0) node[right] {$t$};
+  \draw[->] (0,-1) -- (0,21) node[above] {$s$};
+  \draw[very thick,blue!70!black,domain=0:3,samples=40,variable=\t] plot ({\t},{3*\t+\t*\t*\t/3});
+  \draw[thick,dashed,red!70!black] (0,0) -- (3,9);
+  \fill (3,18) circle (1.8pt) node[left,font=\small] {$(3,18)$};
+%@ g-b14-s | 3*3+Q(3**3,3) == 18 | $(3,18)$};
+  \fill (3,9) circle (1.8pt) node[right,font=\small] {$(3,9)$};
+%@ g-b14-l | (0+3*x).subs(x,3) == 9 | {$(3,9)$};
+\end{tikzpicture}\\*[4pt]
+{\small The position (solid) stays above its tangent line $s(0)+v(0)t$ (dashed) in the check.}
+\end{center}
 \end{exmp}
 
 % ---------------------------------------------------------------------
@@ -679,23 +1835,80 @@ Prove: if $a(t)\ge0$ for all $t\ge0$ and $v(0)\ge0$, then $s(t)\ge s(0)+v(0)\,t$
 
 \begin{description}
 
-  \item[Knowledge Check \ref{kc:kcout}.] East is positive, so the trips are $+3$ and $-5$: displacement $3+(-5)=-2$ km (she ends $2$ km west of her start); distance traveled $3+5=8$ km.
-%@ ans-kc1 | 3+(-5) == -2 and 3+5 == 8 | km west of her start); distance traveled $3+5=8$ km.
+  \item[Knowledge Check \ref{kc:kcout}.] East is positive, so the two legs are the signed numbers $+3$ and $-5$ (km). Displacement adds them with signs: $3+(-5)=-2$ km, so she ends $2$ km west of her start.
+%@ ans-kc1a | 3+(-5) == -2 | $2$ km west of her start.
+Distance adds their sizes: $\abs3+\abs{-5}=8$ km.
+%@ ans-kc1b | abs(3)+abs(-5) == 8 | -5}=8$ km.
+Check: on a number line she goes from $0$ to $3$ and then to $3-5=-2$; and $8\ge\abs{-2}$.
+%@ ans-kc1c | 3-5 == -2 | $8\ge\abs{-2}$.
 
-  \item[Knowledge Check \ref{kc:kcpos}.] $s(t)$ is a function of $t$. For fixed $a$ and $b$ the displacement $s(b)-s(a)$ is a number. Over $[0,\pi/2]$ the displacement is $s(\pi/2)-s(0)=2-2=0$ (the mass is back at its starting position), and also $\int_0^{\pi/2}3\cos2t\,dt=\left[\frac32\sin2t\right]_0^{\pi/2}=\frac32\sin\pi-0=0$.
-%@ ans-kc2 | 2-2 == 0 and Q(3,2)*sin(pi)-Q(3,2)*sin(0) == 0 |   \item[Knowledge Check \ref{kc:kcpos}.] $s(t)$ is a function of $t$. For fixed $a$ and $b$ the displacement $s(b)-s(a)$ is a number. Over $[0,\pi/2]$ the displacement is $s(\pi/2)-s(0)=2-2=0$ (the mass is back at its starting position), and also $\int_0^{\pi/2}3\cos2t\,dt=\left[\frac32\sin2t\right]_0^{\pi/2}=\frac32\sin\pi-0=0$.
+  \item[Knowledge Check \ref{kc:kcpos}.] $s(t)$ is a function of $t$: to each time it assigns a position. For fixed $a$ and $b$, the numbers $s(a)$ and $s(b)$ are fixed, so $s(b)-s(a)$ is a number. Over $[0,\pi/2]$ the displacement is $s(\pi/2)-s(0)=2-2=0$ cm: the mass is back at its start.
+%@ ans-kc2a | (2+Q(3,2)*sin(2*x)).subs(x,pi/2)-(2+Q(3,2)*sin(2*x)).subs(x,0) == 0 | 0$ cm: the mass is back at its start.
+Check by the integral: $\int_0^{\pi/2}3\cos2t\,dt=\Big[\frac32\sin2t\Big]_0^{\pi/2}=\frac32\sin\pi-0=0$.
+%@ ans-kc2b | integrate(3*cos(2*x),(x,0,pi/2)) == 0 | \frac32\sin\pi-0=0$.
+The distance over the same interval is not $0$ (see the second Pause-and-think).
 
-  \item[Knowledge Check \ref{kc:kcacc}.] $v(t)=30-6t=0$ gives $t=5$ s. Then $s(5)=30\cdot5-3\cdot5^2=150-75=75$ m. (Check: $v^2=v_0^2+2\alpha s$ gives $0=900-12s$, $s=75$.)
-%@ ans-kc3 | Q(30,6) == 5 and 30*5-Q(6,2)*5**2 == 75 and Q(900,12) == 75 | $v^2=v_0^2+2\alpha s$ gives $0=900-12s$, $s=75$.)
+  \item[Knowledge Check \ref{kc:kcacc}.] The acceleration is constant, so $v(t)=30-6t$. The car stops when $30-6t=0$, at $t=5$ s.
+%@ ans-kc3a | Q(30,6) == 5 | at $t=5$ s.
+Since $v\ge0$ on $[0,5]$, the distance is $s(5)-s(0)=30\cdot5-3\cdot5^2=150-75=75$ m.
+%@ ans-kc3b | integrate(30-6*x,(x,0,5)) == 75 | 150-75=75$ m.
+Check: $v^2=v_0^2+2\alpha s$ gives $0=900-12s$, so $s=75$ m.
+%@ ans-kc3c | Q(900,12) == 75 | so $s=75$ m.
 
-  \item[Pause and think \ref{think:thzero}.] For instance the object moves forward at the velocity $v=3$ for $2$ s (distance $6$) and backward at $v=-3$ for $2$ s (distance $6$): displacement $6-6=0$, distance $6+6=12$. The graph of $v$ has equal areas above and below the $t$-axis. The distance can be $0$ with displacement $0$ only if $\int_0^4\abs v=0$, and by the equality part of Theorem~\ref{thm:ineq}'s proof ($\abs v\ge0$ continuous with integral $0$), $v\equiv0$: the object never moves.
-%@ ans-th1 | 3*2+(-3)*2 == 0 and 3*2+3*2 == 12 | with integral $0$), $v\equiv0$: the object never moves.
+  \item[Pause and think \ref{think:thzero}.] We need a continuous $v$ with equal areas above and below the axis, $6$ each. One example is $v(t)=6-3t$ on $[0,4]$: it is $0$ only at $t=2$, positive before and negative after.
+%@ ans-th1a | 6-3*2 == 0 | 2$, positive before and negative after.
+Then $\int_0^2v=\Big[6t-\frac32t^2\Big]_0^2=6$ and $\int_2^4v=(24-24)-6=-6$.
+%@ ans-th1b | integrate(6-3*x,(x,0,2)) == 6 and integrate(6-3*x,(x,2,4)) == -6 | 24-24)-6=-6$.
+So the displacement is $6-6=0$ and the distance is $6+6=12$. The object moves out $6$ units, slowing down, and comes back.
+%@ ans-th1c | 6+(-6) == 0 and 6+6 == 12 | $6$ units, slowing down, and comes back.
+The distance can be $0$ only if $\int_0^4\abs v=0$. As in Case~A of the proof of Theorem~\ref{thm:ineq}, a continuous nonnegative function with integral $0$ vanishes everywhere, so $v=0$ on $[0,4]$: the object never moves. (Zero displacement allows a zero distance, but only for an object at rest.)
 
-  \item[Pause and think \ref{think:thinit}.] The velocity function is the same, so the displacement and the distance over $[0,\pi/2]$ are the same for both (they depend only on $v$): both $0$ for the displacement, and $\int_0^{\pi/2}\abs{3\cos2t}\,dt=2\cdot\frac32=3$ for the distance, because $3\cos2t$ changes sign at $t=\frac\pi4$ and $\frac32\sin2t$ goes from $0$ to $\frac32$ and back to $0$. The time of the first maximum of $s$ is the same too ($t=\frac\pi4$, where $v$ changes sign), since $s$ differs only by a constant. The \emph{positions} at $t=\pi/2$ are different: $2$ for one and $-5$ for the other. The initial position shifts the whole position curve up or down; it does not change the displacement.
-%@ ans-th2 | Q(3,2)*sin(2*(pi/4))-Q(3,2)*sin(0)+(Q(3,2)*sin(2*(pi/4))-Q(3,2)*sin(2*(pi/2))) == 3 | $-5$ for the other. The initial position shifts the whole position curve up or down; it does not change the displacement.
+\begin{center}
+\begin{tikzpicture}[x=1.3cm,y=0.25cm]
+  \fill[blue!15] (0,0) -- (0,6) -- (2,0) -- cycle;
+  \fill[red!15] (2,0) -- (4,0) -- (4,-6) -- cycle;
+  \draw[->] (-0.2,0) -- (4.6,0) node[right] {$t$};
+  \draw[->] (0,-7) -- (0,8) node[above] {$v$};
+  \draw[very thick,blue!70!black] (0,6) -- (4,-6);
+  \fill (2,0) circle (1.8pt) node[above right,font=\small] {$2$};
+%@ g-th1-z | 6-3*2 == 0 | \small] {$2$};
+  \node[font=\small] at (0.6,1.8) {$+6$};
+%@ g-th1-A | Q(1,2)*2*6 == 6 | 0.6,1.8) {$+6$};
+  \node[font=\small] at (3.4,-1.8) {$-6$};
+%@ g-th1-B | Q(1,2)*2*(-6) == -6 | 3.4,-1.8) {$-6$};
+\end{tikzpicture}
+\end{center}
 
-  \item[Pause and think \ref{think:thbdd}.] The amounts added get smaller and smaller, quickly enough that their sum stays finite: $\int_0^\infty60e^{-0.2x}\,dx=300$ (Definition~\ref{8.9-def:inf}). A positive rate does not by itself make the total unbounded; what matters is how fast the rate dies out. For comparison, the rate $\frac1{x+1}$ is also positive and tends to $0$, but $\int_0^t\frac{dx}{x+1}=\ln(t+1)\to\infty$. To be sure $P$ is bounded, one needs the improper integral $\int_0^\infty P'$ to converge, for instance by comparison with a convergent integral such as that of an exponential.
-%@ ans-th3 | limit(60*exp(-Q(1,5)*x), x, oo) == 0 and Integer(300) == 300 | $\int_0^\infty P'$ to converge, for instance by comparison with a convergent integral such as that of an exponential.
+  \item[Pause and think \ref{think:thinit}.] \emph{Same:} the displacement and the distance, because both are integrals that involve only $v$. The displacement is $0$. For the distance, $v=3\cos2t$ is $0$ at $t=\frac\pi4$, positive before and negative after, and $\frac32\sin2t$ goes from $0$ up to $\frac32$ and back to $0$:
+\[\int_0^{\pi/2}\abs{3\cos2t}\,dt=\frac32+\frac32=3.\]
+%@ ans-th2 | integrate(3*cos(2*x),(x,0,pi/4)) == Q(3,2) and -integrate(3*cos(2*x),(x,pi/4,pi/2)) == Q(3,2) and Q(3,2)+Q(3,2) == 3 | \frac32+\frac32=3.\]
+\emph{Same:} the time of the first maximum, $t=\frac\pi4$, where $v$ changes from positive to negative; the two position functions differ by the constant $2-(-5)=7$.
+%@ ans-th2b | 2-(-5) == 7 | $2-(-5)=7$.
+\emph{Different:} the position at $t=\pi/2$, which is $2$ for one object and $-5$ for the other. The initial position shifts the whole position graph up or down.
+
+  \item[Pause and think \ref{think:thbdd}.] The amounts added get small fast enough that their sum stays finite. The total ever added is an improper integral over an infinite interval (Definition~\ref{8.9-def:inf}):
+\[\int_0^\infty60e^{-0.2x}\,dx=\lim_{t\to\infty}300\left(1-e^{-0.2t}\right)=300.\]
+%@ ans-th3a | limit(300*(1-exp(-Q(1,5)*x)),x,oo) == 300 | -0.2t}\right)=300.\]
+So $P$ never exceeds $250+300=550$.
+%@ ans-th3b | 250+300 == 550 | $250+300=550$.
+A positive rate that tends to $0$ is not enough: for the rate $\frac1{x+1}$ we get $\int_0^t\frac{dx}{x+1}=\ln(t+1)\to\infty$.
+%@ ans-th3c | limit(log(x+1),x,oo) == oo and log(0+1) == 0 | t+1)\to\infty$.
+For a rate $P'\ge0$, the function $P$ increases, so it stays bounded exactly when the improper integral $\int_0^\infty P'$ converges (Theorem~\ref{8.9-thm:bdd}). To prove that it converges, one can compare (Theorem~\ref{8.9-thm:comp}) with a convergent integral, such as that of an exponential. (For a rate that changes sign, $P$ can stay bounded although the integral has no limit, as with $P'=\cos t$.)
+%@ ans-th3d | integrate(cos(x),(x,0,pi)) == 0 | 8.9-thm:comp}) with a convergent integral, such as that of an exponential. (For a rate that changes sign, $P$ can stay bounded although the integral has no limit, as with $P'=\cos t$.)
+
+\begin{center}
+\begin{tikzpicture}[x=0.55cm,y=2.4cm]
+  \draw[->] (-0.3,0) -- (13,0) node[right] {$t$};
+  \draw[->] (0,-0.1) -- (0,1.25);
+  \draw[very thick,blue!70!black,domain=0:12,samples=60,variable=\t] plot ({\t},{exp(-0.2*\t)});
+  \draw[very thick,dashed,red!70!black,domain=0:12,samples=60,variable=\t] plot ({\t},{1/(\t+1)});
+  \draw[very thick,blue!70!black] (7,1.1) -- (8,1.1) node[right,font=\small,black] {exponential};
+  \draw[very thick,dashed,red!70!black] (7,0.9) -- (8,0.9) node[right,font=\small,black] {reciprocal};
+  \fill (0,1) circle (1.8pt) node[left,font=\small] {$1$};
+%@ g-th3-0 | exp(0) == 1 and Q(1,0+1) == 1 | \small] {$1$};
+\end{tikzpicture}\\*[4pt]
+{\small Both rates, $e^{-0.2t}$ and $\frac1{t+1}$, tend to $0$; only the first has a finite total area.}
+\end{center}
 
 \end{description}
 
