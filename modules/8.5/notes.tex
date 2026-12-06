@@ -12,7 +12,7 @@
 \section{Partial Fractions}
 
 \begin{guide}
-A \emph{rational function} is a quotient of two polynomials. The integral $\int\frac{7x+5}{(x-1)(x+2)}\,dx$ cannot be found by a substitution or by parts, yet it is easy once we notice that $\frac{7x+5}{(x-1)(x+2)}=\frac4{x-1}+\frac3{x+2}$: each piece is a logarithm. The method of partial fractions undoes the addition of fractions that you learned in algebra. This section answers three questions. \emph{Can it always be done?} Yes (Theorem~\ref{thm:pfd}), and the decomposition is unique; the proof uses only the division of polynomials, and one fact about real polynomials, proved in Appendix~L (Theorem~\ref{app-thm:realfactor}). \emph{How do we find the numerators?} By equating coefficients, by substituting numbers, and by the cover-up shortcut (Theorem~\ref{thm:coef}). \emph{How do we integrate the pieces?} The linear pieces give powers and logarithms; the quadratic pieces give a logarithm and an inverse tangent, and repeated quadratic factors need the reduction formula of Section~8.4 (Theorem~\ref{thm:pieces}). The last part of the section shows when a substitution turns an integral that is not rational into one that is.
+A \emph{rational function} is a quotient of two polynomials. The integral $\int\frac{7x+5}{(x-1)(x+2)}\,dx$ is not in the table of Section~8.1, and no substitution is in sight, yet it is easy once we notice that $\frac{7x+5}{(x-1)(x+2)}=\frac4{x-1}+\frac3{x+2}$: each piece integrates to a logarithm. The method of partial fractions undoes the addition of fractions that you learned in algebra. This section answers three questions. \emph{Can it always be done?} Yes (Theorem~\ref{thm:pfd}), and the decomposition is unique; the proof uses the division of polynomials, one theorem of linear algebra, and one fact about real polynomials, proved in Appendix~L (Theorem~\ref{app-thm:realfactor}). \emph{How do we find the numerators?} By equating coefficients, by substituting numbers, and by the cover-up shortcut (Theorem~\ref{thm:coef}). \emph{How do we integrate the pieces?} The linear pieces give powers and logarithms; the quadratic pieces give a logarithm and an inverse tangent, and repeated quadratic factors need the reduction formula of Section~8.4 (Theorem~\ref{thm:pieces}). The last part of the section shows when a substitution turns an integral that is not rational into one that is.
 \end{guide}
 
 \textbf{By the end of this section you should be able to:}
@@ -26,24 +26,59 @@ A \emph{rational function} is a quotient of two polynomials. The integral $\int\
   \item check every antiderivative by differentiating it.
 \end{itemize}
 
+\textbf{How to read the worked solutions.} Every solution begins with \emph{Why this method}. A decomposition then makes the same moves in the same order. (1)~\emph{Degrees:} compare the degree of the numerator with that of the denominator. (2)~\emph{Divide} if the fraction is improper, and check that numerator $=$ quotient $\times$ divisor $+$ remainder. (3)~\emph{Factor} the denominator completely; a quadratic factor $x^2+bx+c$ is irreducible when its discriminant $b^2-4c$ is negative. (4)~\emph{Form:} write the unknown fractions and say why each is there. (5)~\emph{Clear denominators.} (6)~\emph{Find the constants,} showing each substitution, coefficient equation and elimination. (7)~\emph{Check} by adding back or by testing one more value of $x$. (8)~\emph{Integrate} term by term; for a quadratic piece complete the square, substitute, split into a logarithm part and an inverse tangent (or reduction) part, and return to $x$. (9)~\emph{Conclude:} the answer, the constant and the intervals on which it holds. An antiderivative of a rational function lives on each interval between the zeros of the denominator, and the constant may be chosen separately on each of these intervals; ``$+C$'' means exactly this. In a definite integral we first check that no zero of the denominator lies in the interval of integration. In a displayed calculation the reason for a line stands in the right-hand column. Decimals are rounded to the nearest unit in the last digit shown.
+
 % ---------------------------------------------------------------------
 \subsection*{The idea}
 
-In algebra, $\frac4{x-1}+\frac3{x+2}=\frac{4(x+2)+3(x-1)}{(x-1)(x+2)}=\frac{7x+5}{(x-1)(x+2)}$. To integrate the right side we must run this backward. Each term on the left is a case of $\int\frac{dx}{x-r}=\ln\lvert x-r\rvert+C$ (the table of Section~8.1), so the whole integral is immediate. Figure~1 shows what the decomposition means: the graph of the rational function is the \emph{sum} of the graphs of its pieces.
+In algebra we add fractions over a common denominator:
+\begin{align*}
+\frac4{x-1}+\frac3{x+2}&=\frac{4(x+2)+3(x-1)}{(x-1)(x+2)} &&\text{(common denominator)}\\
+&=\frac{4x+8+3x-3}{(x-1)(x+2)} &&\text{(expand)}\\
+&=\frac{7x+5}{(x-1)(x+2)} &&\text{(collect like terms)}
+\end{align*}
+%@ i-add | simplify(4/(x-1)+3/(x+2)-(7*x+5)/((x-1)*(x+2))) == 0 | 2)} &&\text{(collect like terms)}
+To integrate the right side we must run this backward. Each term on the left is a case of $\int\frac{dx}{x-r}=\ln\lvert x-r\rvert+C$ (the table of Section~8.1), so the whole integral is immediate. Figure~1 shows what the decomposition means: the graph of the rational function is the \emph{sum} of the graphs of its pieces.
 
 \begin{exmp}{The idea: undoing the addition of fractions}{m1}
 Evaluate $\displaystyle\int\frac{7x+5}{(x-1)(x+2)}\,dx$.
 
-\textbf{Solution.} Look for numbers $A$ and $B$ with
-\[\frac{7x+5}{(x-1)(x+2)}=\frac A{x-1}+\frac B{x+2}.\]
-Multiply both sides by $(x-1)(x+2)$ (allowed for $x\ne1,-2$): $7x+5=A(x+2)+B(x-1)$. This is true for all $x\ne1,-2$, and both sides are polynomials, so it is true for \emph{every} $x$ (both sides have degree at most $1$, and two such polynomials that agree at more than one point are the same polynomial). Put $x=1$: $12=3A$, so $A=4$. Put $x=-2$: $-9=-3B$, so $B=3$. Check by adding back: $4(x+2)+3(x-1)=7x+5$. Then
+\textbf{Solution.} \emph{Why this method.} The integrand is a rational function whose denominator is already a product of two different linear factors, and the numerator is not a multiple of the derivative $2x+1$ of the denominator. So we split the fraction.
+
+\medskip\emph{Step 1: degrees.} The numerator has degree $1$, the denominator $(x-1)(x+2)=x^2+x-2$ has degree $2$. The fraction is proper; no division is needed.
+
+\medskip\emph{Step 2: factors.} The factors $x-1$ and $x+2$ are linear, distinct and each appears once. There is no quadratic factor to test.
+
+\medskip\emph{Step 3: form.} Each simple linear factor contributes one fraction with a constant numerator:
+\[\frac{7x+5}{(x-1)(x+2)}=\frac A{x-1}+\frac B{x+2}\qquad(x\ne1,\,-2).\]
+
+\medskip\emph{Step 4: clear denominators.} Multiply both sides by $(x-1)(x+2)$:
+\[7x+5=A(x+2)+B(x-1).\]
+This holds for all $x\ne1,-2$. Both sides are polynomials of degree at most $1$, and two such polynomials that agree at more than one point are the same polynomial. So the identity holds for \emph{every} $x$, including $x=1$ and $x=-2$.
+
+\medskip\emph{Step 5: the constants.}
+\begin{align*}
+x=1:&& 7\cdot1+5&=A(1+2)+B\cdot0, & 12&=3A, & A&=4;\\
+x=-2:&& 7(-2)+5&=A\cdot0+B(-2-1), & -9&=-3B, & B&=3.
+\end{align*}
+%@ m1k | 7*1+5 == 4*(1+2) and 7*(-2)+5 == 3*(-2-1) | &=-3B, & B&=3.
+
+\medskip\emph{Step 6: check by adding back.}
+\[4(x+2)+3(x-1)=4x+8+3x-3=7x+5.\]
+%@ m1c | expand(4*(x+2)+3*(x-1)-(7*x+5)) == 0 | 8+3x-3=7x+5.\]
+
+\medskip\emph{Step 7: integrate term by term.} In the second integral put $w=x+2$, $dw=dx$, and similarly $w=x-1$ in the first:
 \[\int\frac{7x+5}{(x-1)(x+2)}\,dx=4\int\frac{dx}{x-1}+3\int\frac{dx}{x+2}=4\ln\lvert x-1\rvert+3\ln\lvert x+2\rvert+C .\]
-%@ m1 | expand(4*(x+2)+3*(x-1)-(7*x+5)) == 0 and apart((7*x+5)/((x-1)*(x+2)),x) == 4/(x-1)+3/(x+2) and all(abs((diff(4*log(sqrt((x-1)**2))+3*log(sqrt((x+2)**2)),x)-(7*x+5)/((x-1)*(x+2))).subs(x,v).evalf(30)) < 1e-20 for v in (-Q(5,1),-Q(1,2),Q(3,1))) | =4\ln\lvert x-1\rvert+3\ln\lvert x+2\rvert+C .\]
-\emph{Check.} $\frac d{dx}\left(4\ln\lvert x-1\rvert+3\ln\lvert x+2\rvert\right)=\frac4{x-1}+\frac3{x+2}=\frac{7x+5}{(x-1)(x+2)}$.
+%@ m1 | ANT(4*log(sqrt((x-1)**2))+3*log(sqrt((x+2)**2)),(7*x+5)/((x-1)*(x+2)),[-5,-3,-1,Q(1,2),3,6]) == 0 | x+2\rvert+C .\]
+
+\medskip\emph{Conclusion.} The formula holds on each of the intervals $(-\infty,-2)$, $(-2,1)$ and $(1,\infty)$, with its own constant on each. The bars must stay: on $(-2,1)$, for instance, $x-1<0$ and $x+2>0$.
+
+\medskip\emph{Check.} Differentiate:
+\[\frac d{dx}\Big(4\ln\lvert x-1\rvert+3\ln\lvert x+2\rvert\Big)=\frac4{x-1}+\frac3{x+2}=\frac{7x+5}{(x-1)(x+2)}.\]
+%@ m1d | NUM(diff(4*log(x-1)+3*log(x+2),x).subs(x,3),Q(26,10)) == 0 | (x-1)(x+2)}.\]
 
 \begin{center}
 \begin{tikzpicture}
-  % (a) the function
   \begin{scope}[x=0.7cm,y=0.5cm]
     \draw[->] (-4.3,0) -- (4.3,0) node[right] {$x$};
     \draw[->] (0,-5.3) -- (0,5.6) node[above] {$y$};
@@ -51,18 +86,18 @@ Multiply both sides by $(x-1)(x+2)$ (allowed for $x\ne1,-2$): $7x+5=A(x+2)+B(x-1
     \draw[dashed,gray] (1,-5) -- (1,5);
     \begin{scope}
       \clip (-4.3,-5) rectangle (4.3,5);
-      \draw[thick,blue!70!black] plot[domain=-4:-2.06,samples=60] (\x,{(7*\x+5)/((\x-1)*(\x+2))});
+      \draw[thick,blue!70!black] plot[domain=-4.2:-2.06,samples=60] (\x,{(7*\x+5)/((\x-1)*(\x+2))});
       \draw[thick,blue!70!black] plot[domain=-1.94:0.94,samples=80] (\x,{(7*\x+5)/((\x-1)*(\x+2))});
-      \draw[thick,blue!70!black] plot[domain=1.06:4,samples=60] (\x,{(7*\x+5)/((\x-1)*(\x+2))});
+      \draw[thick,blue!70!black] plot[domain=1.06:4.2,samples=60] (\x,{(7*\x+5)/((\x-1)*(\x+2))});
     \end{scope}
-    \fill (0,-2.5) circle (1.5pt) node[right=3pt,font=\small] {$(0,\,-\frac52)$};
-%@ f1-a | Q(7*0+5,(0-1)*(0+2)) == -Q(5,2) and Q(4,0-1)+Q(3,0+2) == -Q(5,2) | \fill (0,-2.5) circle (1.5pt) node[right=3pt,font=\small] {$(0,\,-\frac52)$};
+    \fill (0,-2.5) circle (1.5pt);
+%@ f1-a | Q(7*0+5,(0-1)*(0+2)) == -Q(5,2) | circle (1.5pt);
+    \node[font=\small] at (-1.0,-3.4) {$(0,\,-5/2)$};
     \node[below,font=\small] at (-2,-5) {$x=-2$};
     \node[below,font=\small] at (1,-5) {$x=1$};
-    \node[font=\small,blue!70!black,anchor=south west] at (2.4,4.2) {$f(x)$};
-    \node[font=\small\bfseries] at (0,-6.7) {(a) the function $f(x)=\frac{7x+5}{(x-1)(x+2)}$};
+    \node[font=\small,blue!70!black] at (3.3,4.4) {$f(x)$};
+    \node[font=\small\bfseries] at (0,-6.9) {(a) the function};
   \end{scope}
-  % (b) the pieces, for x > 1
   \begin{scope}[xshift=6.6cm,yshift=-2.5cm,x=0.9cm,y=0.8cm]
     \draw[->] (0.4,0) -- (5.4,0) node[right] {$x$};
     \draw[->] (0.4,0) -- (0.4,5.4) node[above] {$y$};
@@ -71,41 +106,87 @@ Multiply both sides by $(x-1)(x+2)$ (allowed for $x\ne1,-2$): $7x+5=A(x+2)+B(x-1
     \begin{scope}
       \clip (0.4,0) rectangle (5.3,5);
       \draw[thick,blue!70!black] plot[domain=1.05:5,samples=80] (\x,{(7*\x+5)/((\x-1)*(\x+2))});
-      \draw[thick,red!70!black] plot[domain=1.05:5,samples=80] (\x,{4/(\x-1)});
+      \draw[thick,red!70!black,dashed] plot[domain=1.05:5,samples=80] (\x,{4/(\x-1)});
       \draw[thick,green!50!black] plot[domain=1.05:5,samples=40] (\x,{3/(\x+2)});
     \end{scope}
     \draw[dotted] (3,0) -- (3,2.6);
-    \fill (3,2.6) circle (1.5pt) node[above right,font=\small,blue!70!black] {$\frac{13}5$};
-%@ f1-b | Q(7*3+5,(3-1)*(3+2)) == Q(13,5) and Q(4,3-1)+Q(3,3+2) == Q(13,5) | \fill (3,2.6) circle (1.5pt) node[above right,font=\small,blue!70!black] {$\frac{13}5$};
-    \fill (3,2) circle (1.5pt) node[below left,font=\small,red!70!black] {$2$};
-%@ f1-c | Q(4,3-1) == 2 and 2 == 2 | \fill (3,2) circle (1.5pt) node[below left,font=\small,red!70!black] {$2$};
-    \fill (3,0.6) circle (1.5pt) node[above right,font=\small,green!50!black] {$\frac35$};
-%@ f1-d | Q(3,3+2) == Q(3,5) and Q(4,3-1)+Q(3,3+2) == Q(13,5) | \fill (3,0.6) circle (1.5pt) node[above right,font=\small,green!50!black] {$\frac35$};
+    \fill (3,2.6) circle (1.5pt);
+%@ f1-b | Q(7*3+5,(3-1)*(3+2)) == Q(13,5) | circle (1.5pt);
+    \node[font=\small,blue!70!black] at (3.5,3.05) {$13/5$};
+    \fill (3,2) circle (1.5pt);
+%@ f1-c | Q(4,3-1) == 2 | 2) circle (1.5pt);
+    \node[font=\small,red!70!black] at (2.65,1.65) {$2$};
+    \fill (3,0.6) circle (1.5pt);
+%@ f1-d | Q(3,3+2) == Q(3,5) | 0.6) circle (1.5pt);
+    \node[font=\small,green!50!black] at (3.35,0.95) {$3/5$};
     \node[below,font=\small] at (3,0) {$3$};
-    % legend above the panel
-    \node[font=\small,blue!70!black,anchor=west] at (0.7,5.8) {$f(x)$};
-    \node[font=\small,red!70!black,anchor=west] at (2.1,5.8) {$\frac{4}{x-1}$};
-    \node[font=\small,green!50!black,anchor=west] at (3.5,5.8) {$\frac3{x+2}$};
+    \draw[thick,blue!70!black] (2.4,4.9) -- (2.9,4.9) node[right,font=\small,text=black] {$f(x)$};
+    \draw[thick,red!70!black,dashed] (2.4,4.35) -- (2.9,4.35) node[right,font=\small,text=black] {$4/(x-1)$};
+    \draw[thick,green!50!black] (2.4,3.8) -- (2.9,3.8) node[right,font=\small,text=black] {$3/(x+2)$};
     \node[font=\small\bfseries] at (2.9,-1.1) {(b) the pieces, for $x>1$};
   \end{scope}
-\end{tikzpicture}
+\end{tikzpicture}\\*[4pt]
+\small Figure 1. (a) The function $f(x)=\frac{7x+5}{(x-1)(x+2)}$ with its vertical asymptotes $x=-2$ and $x=1$ (dashed); the graph is cut off at $y=\pm5$. (b) For $x>1$ the graph of $f$ is the sum of the graphs of its partial fractions $\frac4{x-1}$ and $\frac3{x+2}$; at $x=3$ the heights are $2$ and $\frac35$, and $2+\frac35=\frac{13}5$. Near $x=1$ the first piece blows up and the second stays small; near $x=-2$ the roles are reversed. That is why each numerator can be found by looking at one asymptote at a time.\end{center}
+
+The antiderivative has the same two gaps. In the picture below each of the three branches could be moved up or down on its own and still have the right slope.
+
+\begin{center}
+\begin{tikzpicture}[x=0.85cm,y=0.22cm]
+  \draw[->] (-5.3,0) -- (4.6,0) node[right] {$x$};
+  \draw[->] (0,-9) -- (0,12.8) node[above] {$y$};
+  \draw[dashed,gray] (-2,-8.5) -- (-2,12);
+  \draw[dashed,gray] (1,-8.5) -- (1,12);
+  \begin{scope}
+    \clip (-5.2,-8.5) rectangle (4.3,12);
+    \draw[thick,blue!70!black] plot[domain=-5:-2.02,samples=80] (\x,{4*ln(abs(\x-1))+3*ln(abs(\x+2))});
+    \draw[thick,blue!70!black] plot[domain=-1.98:0.98,samples=100] (\x,{4*ln(abs(\x-1))+3*ln(abs(\x+2))});
+    \draw[thick,blue!70!black] plot[domain=1.02:4.2,samples=80] (\x,{4*ln(abs(\x-1))+3*ln(abs(\x+2))});
+  \end{scope}
+  \fill (-3,5.545) circle (2pt);
+%@ fF-a | RND(4*log(4),3) == Q(5545,1000) | ) circle (2pt);
+  \fill (0,2.079) circle (2pt);
+%@ fF-b | RND(3*log(2),3) == Q(2079,1000) | 9) circle (2pt);
+  \fill (2,4.159) circle (2pt);
+%@ fF-c | RND(3*log(4),3) == Q(4159,1000) | 59) circle (2pt);
+  \node[font=\small] at (-3.9,2.6) {$(-3,\,4\ln4)$};
+  \node[font=\small] at (0.75,3.9) {$3\ln2$};
+  \node[font=\small] at (2.75,2.4) {$(2,\,3\ln4)$};
+  \node[below,font=\small] at (-2,-8.6) {$x=-2$};
+  \node[below,font=\small] at (1,-8.6) {$x=1$};
+\end{tikzpicture}\\*[4pt]
+\small The antiderivative $y=4\ln\lvert x-1\rvert+3\ln\lvert x+2\rvert$ (the case $C=0$): three separate branches.
 \end{center}
-\begin{center}\small Figure 1. (a) The function $f(x)=\frac{7x+5}{(x-1)(x+2)}$ (blue) with its vertical asymptotes $x=-2$ and $x=1$ (dashed); the graph is cut off at $y=\pm5$. (b) For $x>1$, the graph of $f$ (blue) is the sum of the graphs of its partial fractions $\frac4{x-1}$ (red) and $\frac3{x+2}$ (green); at $x=3$ the heights are $2$ and $\frac35$, and $\frac42+\frac35=\frac{13}5$. Near $x=1$ the red piece blows up and the green one stays small; near $x=-2$ the roles are reversed. That is why each numerator can be found by looking at one asymptote at a time.\end{center}
 \end{exmp}
 
 % ---------------------------------------------------------------------
 \subsection*{Step 0: divide when the numerator is too large}
 
-A \emph{proper} rational function $\frac PD$ has $\deg P<\deg D$; otherwise it is \emph{improper}. Adding fractions never produces an improper term out of proper ones, so an improper function must first be split into a polynomial plus a proper function. That is the division of polynomials.
+A rational function $\frac PD$ is \emph{proper} if $P=0$ or $\deg P<\deg D$; otherwise it is \emph{improper}. A sum of proper fractions is again proper, so a sum of partial fractions can never equal an improper function. An improper function must first be split into a polynomial plus a proper function. That is the division of polynomials.
 
 \begin{thm}{Division of polynomials}{div}
-Let $N$ and $D$ be polynomials with $D\ne0$. There are polynomials $Q$ and $R$, with $\deg R<\deg D$ (or $R=0$), such that $N=QD+R$. They are unique. In particular, if $\deg N\ge\deg D$ then $\deg Q=\deg N-\deg D$, and
+Let $N$ and $D$ be polynomials with $D\ne0$. There are polynomials $Q$ and $R$, with $\deg R<\deg D$ (or $R=0$), such that $N=QD+R$. They are unique. In particular, if $N\ne0$ and $\deg N\ge\deg D$ then $\deg Q=\deg N-\deg D$, and
 \[\frac ND=Q+\frac RD .\]
 \end{thm}
 \begin{proof}
-\emph{Existence,} by induction on $\deg N$. If $N=0$ or $\deg N<\deg D$, take $Q=0$ and $R=N$. Suppose $\deg N=n\ge d=\deg D$ and that the claim holds for all numerators of smaller degree. Let $\alpha x^n$ and $\delta x^d$ be the leading terms of $N$ and $D$ ($\delta\ne0$). The polynomial $N_1=N-\frac\alpha\delta x^{n-d}D$ has no $x^n$ term (the two leading terms cancel), so $\deg N_1<n$. By the induction hypothesis $N_1=Q_1D+R$ with $\deg R<d$. Then $N=\left(Q_1+\frac\alpha\delta x^{n-d}\right)D+R$.
 
-\emph{Uniqueness.} If $N=QD+R=Q'D+R'$ with $\deg R,\deg R'<d$, then $(Q-Q')D=R'-R$. The right side has degree less than $d$. If $Q\ne Q'$ the left side has degree $\deg(Q-Q')+d\ge d$, which is impossible. So $Q=Q'$, and then $R=R'$. The degree of $Q$ follows from the construction (each step lowers the degree of the numerator, and the first step contributes the term $\frac\alpha\delta x^{n-d}$ of highest degree). Dividing $N=QD+R$ by $D$ gives $\frac ND=Q+\frac RD$.
+\medskip\emph{Hypotheses.} $N$ and $D$ are polynomials, $D\ne0$, $d=\deg D$, and $\delta x^d$ is the leading term of $D$, so $\delta\ne0$.
+
+\medskip\emph{Existence, base case.} If $N=0$ or $\deg N<d$, take $Q=0$ and $R=N$. Then $N=0\cdot D+N$.
+
+\medskip\emph{Existence, induction step.} Suppose $\deg N=n\ge d$ and that the claim holds for every numerator that is $0$ or has degree less than $n$. Let $\alpha x^n$ be the leading term of $N$ and put $N_1=N-\frac\alpha\delta x^{n-d}D$. The leading term of $\frac\alpha\delta x^{n-d}D$ is
+\[\frac\alpha\delta x^{n-d}\cdot\delta x^d=\alpha x^n,\]
+so the terms in $x^n$ cancel and $N_1=0$ or $\deg N_1<n$. By the induction hypothesis, $N_1=Q_1D+R$ with $R=0$ or $\deg R<d$. Therefore
+\begin{align*}
+N&=N_1+\frac\alpha\delta x^{n-d}D &&\text{(definition of $N_1$)}\\
+&=Q_1D+R+\frac\alpha\delta x^{n-d}D &&\text{(induction hypothesis)}\\
+&=\Big(Q_1+\frac\alpha\delta x^{n-d}\Big)D+R &&\text{(factor out $D$)}
+\end{align*}
+
+\medskip\emph{Uniqueness.} Let $N=QD+R=Q'D+R'$ with both remainders $0$ or of degree less than $d$. Subtracting gives $(Q-Q')D=R'-R$. The right side is $0$ or has degree less than $d$. If $Q\ne Q'$, the left side is nonzero of degree $\deg(Q-Q')+d\ge d$, which is impossible. So $Q=Q'$, and then $R'-R=0$.
+
+\medskip\emph{The degree of $Q$.} Let $N\ne0$ with $\deg N=n\ge d$. In $N=QD+R$ the term $R$ has degree less than $d\le n$, so $QD$ has degree exactly $n$. Hence $Q\ne0$ and $\deg Q+d=n$.
+
+\medskip\emph{The quotient form.} Divide $N=QD+R$ by $D$ at every $x$ with $D(x)\ne0$.
 \end{proof}
 
 The algorithm in the proof is long division: at each step remove the leading term. A quotient polynomial integrates term by term, so only $\frac RD$ needs partial fractions.
@@ -113,13 +194,79 @@ The algorithm in the proof is long division: at each step remove the leading ter
 \begin{exmp}{Division first}{m2}
 Evaluate $\displaystyle\int\frac{x^3+2x^2-6}{x^2-x-2}\,dx$.
 
-\textbf{Solution.} The numerator has degree $3\ge2$, so divide. First term: $x^3\div x^2=x$, and $x\,(x^2-x-2)=x^3-x^2-2x$. Subtract: $(x^3+2x^2-6)-(x^3-x^2-2x)=3x^2+2x-6$. Next term: $3x^2\div x^2=3$, and $3(x^2-x-2)=3x^2-3x-6$. Subtract: $(3x^2+2x-6)-(3x^2-3x-6)=5x$. The degree of $5x$ is less than $2$, so we stop:
+\textbf{Solution.} \emph{Why this method.} The numerator has degree $3$ and the denominator degree $2$. The fraction is improper, so we divide before anything else.
+
+\medskip\emph{Step 1: long division.}
+\begin{align*}
+x^3\div x^2&=x &&\text{(first quotient term)}\\
+x\,(x^2-x-2)&=x^3-x^2-2x &&\text{(multiply back)}\\
+(x^3+2x^2+0x-6)-(x^3-x^2-2x)&=3x^2+2x-6 &&\text{(subtract)}\\
+3x^2\div x^2&=3 &&\text{(second quotient term)}\\
+3\,(x^2-x-2)&=3x^2-3x-6 &&\text{(multiply back)}\\
+(3x^2+2x-6)-(3x^2-3x-6)&=5x &&\text{(subtract; degree $1<2$, stop)}
+\end{align*}
+So the quotient is $x+3$ and the remainder is $5x$.
+
+\medskip\emph{Step 2: check quotient $\times$ divisor $+$ remainder.}
+\begin{align*}
+(x+3)(x^2-x-2)+5x&=x^3-x^2-2x+3x^2-3x-6+5x &&\text{(expand)}\\
+&=x^3+2x^2-6 &&\text{(collect; the numerator)}
+\end{align*}
+Hence
 \[\frac{x^3+2x^2-6}{x^2-x-2}=x+3+\frac{5x}{x^2-x-2}.\]
-%@ m2a | expand((x+3)*(x**2-x-2)+5*x-(x**3+2*x**2-6)) == 0 and div(x**3+2*x**2-6,x**2-x-2,x) == (x+3,5*x) | \frac{x^3+2x^2-6}{x^2-x-2}=x+3+\frac{5x}{x^2-x-2}.\]
-Factor $x^2-x-2=(x-2)(x+1)$ and write $\frac{5x}{(x-2)(x+1)}=\frac A{x-2}+\frac B{x+1}$, so $5x=A(x+1)+B(x-2)$. At $x=2$: $10=3A$, $A=\frac{10}3$. At $x=-1$: $-5=-3B$, $B=\frac53$. Therefore
-\[\int\frac{x^3+2x^2-6}{x^2-x-2}\,dx=\int\left(x+3+\frac{10/3}{x-2}+\frac{5/3}{x+1}\right)dx=\frac{x^2}2+3x+\frac{10}3\ln\lvert x-2\rvert+\frac53\ln\lvert x+1\rvert+C .\]
-%@ m2b | apart((x**3+2*x**2-6)/(x**2-x-2),x) == x+3+Q(10,3)/(x-2)+Q(5,3)/(x+1) and all(abs((diff(x**2/2+3*x+Q(10,3)*log(sqrt((x-2)**2))+Q(5,3)*log(sqrt((x+1)**2)),x)-(x**3+2*x**2-6)/(x**2-x-2)).subs(x,v).evalf(30)) < 1e-20 for v in (-Q(3,1),Q(1,2),Q(5,1))) | =\frac{x^2}2+3x+\frac{10}3\ln\lvert x-2\rvert+\frac53\ln\lvert x+1\rvert+C .\]
-\emph{Check.} The derivative of the right side is $x+3+\frac{10/3}{x-2}+\frac{5/3}{x+1}$, which is $x+3+\frac{5x}{x^2-x-2}$ by the partial fractions above, and that equals the integrand by the division.
+%@ m2a | expand((x+3)*(x**2-x-2)+5*x-(x**3+2*x**2-6)) == 0 | x}{x^2-x-2}.\]
+
+\medskip\emph{Step 3: factor.} Two numbers with product $-2$ and sum $-1$ are $-2$ and $1$: $x^2-x-2=(x-2)(x+1)$. Both factors are linear and distinct.
+
+\medskip\emph{Step 4: form.} One constant over each simple linear factor:
+\[\frac{5x}{(x-2)(x+1)}=\frac A{x-2}+\frac B{x+1}.\]
+
+\medskip\emph{Step 5: clear denominators.}
+\[5x=A(x+1)+B(x-2).\]
+
+\medskip\emph{Step 6: the constants.}
+\begin{align*}
+x=2:&& 10&=3A, & A&=\tfrac{10}3;\\
+x=-1:&& -5&=-3B, & B&=\tfrac53.
+\end{align*}
+\emph{Check at $x=0$:} the left side is $0$; the right side is $\frac{10}3\cdot1+\frac53\cdot(-2)=\frac{10}3-\frac{10}3=0$.
+%@ m2k | Q(10,3)*(2+1) == 5*2 and Q(5,3)*(-1-2) == 5*(-1) and Q(10,3)*1+Q(5,3)*(-2) == 0 | \frac{10}3=0$.
+
+\medskip\emph{Step 7: integrate term by term.}
+\begin{align*}
+\int\frac{x^3+2x^2-6}{x^2-x-2}\,dx&=\int\Big(x+3+\frac{10/3}{x-2}+\frac{5/3}{x+1}\Big)dx\\
+&=\frac{x^2}2+3x+\frac{10}3\ln\lvert x-2\rvert+\frac53\ln\lvert x+1\rvert+C .
+\end{align*}
+%@ m2b | ANT(x**2/2+3*x+Q(10,3)*log(sqrt((x-2)**2))+Q(5,3)*log(sqrt((x+1)**2)),(x**3+2*x**2-6)/(x**2-x-2),[-4,-2,0,1,3,5]) == 0 | \ln\lvert x+1\rvert+C .
+
+\medskip\emph{Conclusion.} This holds on each of $(-\infty,-1)$, $(-1,2)$ and $(2,\infty)$.
+
+\medskip\emph{Check.} The derivative of the answer is $x+3+\frac{10/3}{x-2}+\frac{5/3}{x+1}$. Its last two terms add to $\frac{\frac{10}3(x+1)+\frac53(x-2)}{(x-2)(x+1)}=\frac{5x}{x^2-x-2}$, and the division in Step 2 gives back the integrand.
+%@ m2d | expand(Q(10,3)*(x+1)+Q(5,3)*(x-2)-5*x) == 0 | 2 gives back the integrand.
+
+\begin{center}
+\begin{tikzpicture}[x=0.75cm,y=0.2cm]
+  \draw[->] (-5.3,0) -- (7.4,0) node[right] {$x$};
+  \draw[->] (0,-12) -- (0,17.5) node[above] {$y$};
+  \draw[dashed,gray] (-1,-11.5) -- (-1,17);
+  \draw[dashed,gray] (2,-11.5) -- (2,17);
+  \begin{scope}
+    \clip (-5.2,-11.5) rectangle (7,17);
+    \draw[thick,red!70!black,dashed] plot[domain=-5.2:7,samples=2] (\x,{\x+3});
+    \draw[thick,blue!70!black] plot[domain=-5.2:-1.05,samples=80] (\x,{\x+3+5*\x/((\x-2)*(\x+1))});
+    \draw[thick,blue!70!black] plot[domain=-0.95:1.95,samples=100] (\x,{\x+3+5*\x/((\x-2)*(\x+1))});
+    \draw[thick,blue!70!black] plot[domain=2.05:7,samples=80] (\x,{\x+3+5*\x/((\x-2)*(\x+1))});
+  \end{scope}
+  \fill (0,3) circle (2pt);
+%@ f-div | (0+3+Q(5*0,(0-2)*(0+1))) == 3 | ) circle (2pt);
+  \node[font=\small] at (0.8,5) {$(0,\,3)$};
+  \node[below,font=\small] at (-1,-11.6) {$x=-1$};
+  \node[below,font=\small] at (2,-11.6) {$x=2$};
+  \draw[thick,blue!70!black] (3.4,-5) -- (4,-5) node[right,font=\small,text=black] {$y=f(x)$};
+  \draw[thick,red!70!black,dashed] (3.4,-8) -- (4,-8) node[right,font=\small,text=black] {$y=x+3$};
+\end{tikzpicture}\\*[4pt]
+\small Long division as polynomial part plus remainder: far from the origin the remainder $5x/(x^2-x-2)$ tends to $0$, so the graph approaches the slant asymptote $y=x+3$. It crosses that line at $(0,3)$, where the remainder is $0$.
+\end{center}
 \end{exmp}
 
 \begin{kc}{Is division needed?}{kcdiv}
@@ -131,37 +278,86 @@ For each integrand say whether to divide first, and if so find the quotient and 
 
 Which fractions do we add up? The denominator tells us. By Theorem~\ref{app-thm:realfactor} every real polynomial is a constant times a product of real linear factors and real quadratic factors with no real root; collecting equal factors, a monic denominator is
 \[D(x)=(x-r_1)^{m_1}\cdots(x-r_s)^{m_s}\,\left(x^2+b_1x+c_1\right)^{n_1}\cdots\left(x^2+b_tx+c_t\right)^{n_t},\]
-with the $r_i$ distinct, the quadratics distinct, and $b_j^2-4c_j<0$. The linear factors are of two kinds: appearing once ($m=1$) or repeated. The same is true of the quadratic factors. Each prime factor $p$ of power $m$ contributes $m$ fractions, with denominators $p,p^2,\dots,p^m$, and the numerators have degree less than that of $p$: a constant over a linear factor, and $Bx+C$ over a quadratic one.
+with the $r_i$ distinct, the quadratics distinct, and $b_j^2-4c_j<0$. (A leading coefficient can always be moved into the numerator.) The linear factors are of two kinds: appearing once ($m=1$) or repeated. The same is true of the quadratic factors. Each prime factor $p$ of power $m$ contributes $m$ fractions, with denominators $p,p^2,\dots,p^m$, and the numerators have degree less than that of $p$: a constant over a linear factor, and $Bx+C$ over a quadratic one.
 
-The proof of the next theorem needs one property of irreducible factors: they behave like prime numbers. Call a nonconstant polynomial $p$ \emph{irreducible} if its only divisors are constants and constant multiples of $p$. A linear polynomial is irreducible (a divisor has degree $0$ or $1$). A quadratic $x^2+bx+c$ with $b^2-4c<0$ is irreducible, since a divisor of degree $1$ would give a real root.
+The proof of the decomposition theorem needs one property of irreducible factors: they behave like prime numbers. Call a nonconstant polynomial $p$ \emph{irreducible} if its only divisors are nonzero constants and nonzero constant multiples of $p$. A linear polynomial is irreducible (a divisor has degree $0$ or $1$). A quadratic $x^2+bx+c$ with $b^2-4c<0$ is irreducible, since a divisor of degree $1$ would give a real root.
 
 \begin{thm}{Euclid's lemma for polynomials}{euclid}
 Let $p$ be an irreducible polynomial and $A,B$ polynomials. If $p$ divides $AB$, then $p$ divides $A$ or $p$ divides $B$.
 \end{thm}
 \begin{proof}
-Suppose $p$ does not divide $A$; we show that $p$ divides $B$. Among all nonzero polynomials of the form $Up+VA$ ($U,V$ polynomials) choose one, $g$, of least degree. Divide $p$ by $g$ (Theorem~\ref{thm:div}): $p=Qg+R$ with $\deg R<\deg g$. Then $R=p-Qg=p-Q(Up+VA)=(1-QU)p+(-QV)A$ is of the same form, and has smaller degree than $g$, so $R=0$ by the choice of $g$. Thus $g$ divides $p$. In the same way $g$ divides $A$. Since $p$ is irreducible, $g$ is a constant or a constant multiple of $p$; the second would make $p$ divide $A$, which is excluded. So $g$ is a nonzero constant, and, dividing by it, $1=U_1p+V_1A$ for some polynomials $U_1,V_1$. Multiply by $B$: $B=U_1pB+V_1AB$. Both terms on the right are divisible by $p$ (the second because $p$ divides $AB$). Hence $p$ divides $B$.
+
+\medskip\emph{Hypotheses.} $p$ is irreducible and $p$ divides $AB$. It is enough to show: if $p$ does not divide $A$, then $p$ divides $B$.
+
+\medskip\emph{Step 1: a smallest combination.} Look at all nonzero polynomials of the form $Up+VA$, where $U$ and $V$ are polynomials. There are some ($p$ itself, with $U=1$, $V=0$). Choose one, $g=Up+VA$, of least degree.
+
+\medskip\emph{Step 2: $g$ divides $p$.} By Theorem~\ref{thm:div}, $p=Qg+R$ with $R=0$ or $\deg R<\deg g$. Then
+\begin{align*}
+R&=p-Qg &&\text{(solve for $R$)}\\
+&=p-Q(Up+VA) &&\text{(insert $g$)}\\
+&=(1-QU)\,p+(-QV)\,A &&\text{(collect $p$ and $A$)}
+\end{align*}
+So $R$ has the same form as $g$ and a smaller degree. By the choice of $g$ this forces $R=0$.
+
+\medskip\emph{Step 3: $g$ divides $A$.} Write $A=Q_2g+R_2$. In the same way $R_2=(-Q_2U)\,p+(1-Q_2V)\,A$, so again $R_2=0$.
+
+\medskip\emph{Step 4: $g$ is a constant.} Since $g$ divides the irreducible $p$, either $g$ is a nonzero constant or $g=kp$ with a constant $k\ne0$. In the second case $p$ divides $g$, and $g$ divides $A$ (Step 3), so $p$ divides $A$, which is excluded. So $g$ is a nonzero constant.
+
+\medskip\emph{Step 5: conclusion.} Dividing $g=Up+VA$ by the constant $g$ gives $1=U_1p+V_1A$ for some polynomials $U_1,V_1$. Multiply by $B$:
+\[B=U_1B\,p+V_1\,AB.\]
+The first term on the right is divisible by $p$, and so is the second, because $p$ divides $AB$. Hence $p$ divides $B$.
 \end{proof}
 
 \begin{thm}{The partial fraction decomposition}{pfd}
-Let $D$ be as above and let $P$ be a polynomial with $\deg P<\deg D$. Then there are real numbers $A_{ik}$ $(1\le i\le s,\ 1\le k\le m_i)$ and $B_{jk},C_{jk}$ $(1\le j\le t,\ 1\le k\le n_j)$ such that
+Let $D$ be as above and let $P$ be a polynomial with $P=0$ or $\deg P<\deg D$. Then there are real numbers $A_{ik}$ $(1\le i\le s,\ 1\le k\le m_i)$ and $B_{jk},C_{jk}$ $(1\le j\le t,\ 1\le k\le n_j)$ such that
 \[\frac{P(x)}{D(x)}=\sum_{i=1}^s\sum_{k=1}^{m_i}\frac{A_{ik}}{(x-r_i)^k}+\sum_{j=1}^t\sum_{k=1}^{n_j}\frac{B_{jk}x+C_{jk}}{\left(x^2+b_jx+c_j\right)^k}\]
 for all $x$ where $D(x)\ne0$, and these numbers are unique. The number of unknowns is $\sum m_i+2\sum n_j=\deg D$.
 \end{thm}
 
 \begin{proof}
-Let $\mathcal V$ be the set of all lists of real coefficients as in the theorem; it is a vector space of dimension $\sum m_i+2\sum n_j=\deg D$ (each linear factor power $m_i$ contributes $m_i$ numbers, each quadratic $2n_j$). Let $\mathcal W$ be the vector space of polynomials of degree less than $\deg D$ (together with $0$); its dimension is also $\deg D$ (the coefficients of $1,x,\dots,x^{\deg D-1}$). Given a list $c\in\mathcal V$, multiply the right side of the decomposition by $D$. A term $\frac{N}{p^k}$ with $\deg N<\deg p$ becomes $N\cdot\frac D{p^k}$, a polynomial (because $p^k$ divides $D$ for $k\le$ the power of $p$ in $D$) of degree less than $\deg p+\deg D-k\deg p\le\deg D$. So $c\mapsto\Phi(c)=$ (sum of these polynomials) is a linear map $\Phi:\mathcal V\to\mathcal W$. The theorem says: for every $P\in\mathcal W$ there is exactly one $c$ with $\Phi(c)=P$. Since $\dim\mathcal V=\dim\mathcal W$, it is enough to show that $\Phi$ is one-to-one, that is, that $\Phi(c)=0$ forces $c=0$ (a one-to-one linear map between spaces of the same finite dimension is onto, by the rank--nullity theorem of linear algebra).
 
-Suppose $\Phi(c)=0$, so $\sum_p\sum_k\frac{N_{p,k}}{p^k}=0$ for all $x$ with $D(x)\ne0$, where $p$ runs through the distinct irreducible factors of $D$ and $N_{p,k}$ is the numerator over $p^k$ ($\deg N_{p,k}<\deg p$). Assume not all $N_{p,k}$ are $0$. Choose a factor $p$ and the largest $k_0$ with $N_{p,k_0}\ne0$ (and, for the other factors, nothing is claimed). Let $E$ be the product of all the \emph{other} prime powers $q^{n_q}$ in $D$. Multiply the identity by $p^{k_0}E$:
-\[0=\sum_{k\le k_0}p^{k_0-k}E\,N_{p,k}+\sum_{q\ne p}\sum_k p^{k_0}\,\frac{E}{q^k}\,N_{q,k}.\]
-(Terms with $k>k_0$ have $N_{p,k}=0$.) Every term of the first sum with $k<k_0$ contains the factor $p$ because $k_0-k\ge1$; every term of the second sum contains $p^{k_0}$ and $k_0\ge1$, and $\frac E{q^k}$ is a polynomial. The only term without an evident factor $p$ is $EN_{p,k_0}$. Hence $p$ divides $EN_{p,k_0}$. By Theorem~\ref{thm:euclid}, $p$ divides $N_{p,k_0}$ or $p$ divides $E$. The first is impossible: $N_{p,k_0}\ne0$ has degree less than $\deg p$. For the second, $E$ is a product of irreducible polynomials $q\ne p$; applying Theorem~\ref{thm:euclid} again and again, $p$ would divide one of them, say $q$; then $q$ is a constant multiple of $p$ (the divisors of the irreducible $q$ are only constants and its own multiples), and since both are monic, $q=p$, contradicting $q\ne p$. This contradiction shows that all $N_{p,k}$ vanish, so $c=0$ and $\Phi$ is one-to-one.
+\medskip\emph{Step 1: count the unknowns.} The linear factor $x-r_i$ contributes the $m_i$ numbers $A_{ik}$. The quadratic number $j$ contributes the $2n_j$ numbers $B_{jk},C_{jk}$. Adding degrees in the factorization of $D$ gives $\deg D=\sum m_i+2\sum n_j$. So the number of unknowns is $\deg D$.
+
+\medskip\emph{Step 2: two vector spaces.} Let $\mathcal V$ be the set of all lists $c$ of real coefficients as in the theorem, a vector space of dimension $\deg D$. Let $\mathcal W$ be the vector space of polynomials that are $0$ or have degree less than $\deg D$. It also has dimension $\deg D$ (the coefficients of $1,x,\dots,x^{\deg D-1}$).
+
+\medskip\emph{Step 3: a linear map.} Multiply the right side of the decomposition by $D$. Consider one term $\frac N{p^k}$, where $p$ is one of the irreducible factors, $k$ is at most the power of $p$ in $D$, and $\deg N<\deg p$ (or $N=0$). It becomes $N\cdot\frac D{p^k}$. This is a polynomial, because $p^k$ divides $D$, and if $N\ne0$ its degree is
+\begin{align*}
+\deg N+\deg D-k\deg p&<\deg p+\deg D-k\deg p &&\text{($\deg N<\deg p$)}\\
+&\le\deg D &&\text{($k\ge1$)}
+\end{align*}
+So adding these polynomials gives a map $\Phi:\mathcal V\to\mathcal W$, and $\Phi$ is linear because each coefficient enters only to the first power.
+
+\medskip\emph{Step 4: what must be shown.} The decomposition with coefficients $c$ holds for all $x$ with $D(x)\ne0$ exactly when $\Phi(c)(x)=P(x)$ for all such $x$. These are all but finitely many $x$, so it holds exactly when $\Phi(c)=P$ as polynomials. Thus the theorem says: for every $P\in\mathcal W$ there is exactly one $c$ with $\Phi(c)=P$.
+
+\medskip\emph{Step 5: the quoted theorem.} Since $\dim\mathcal V=\dim\mathcal W$, it is enough to show that $\Phi$ is one-to-one, that is, that $\Phi(c)=0$ forces $c=0$. A one-to-one linear map between spaces of the same finite dimension is onto. This is a consequence of the rank--nullity theorem of linear algebra, which we quote and do not prove here.
+
+\medskip\emph{Step 6: set up a contradiction.} Suppose $\Phi(c)=0$. Dividing by $D$,
+\[\sum_p\sum_k\frac{N_{p,k}}{p^k}=0\qquad(D(x)\ne0),\]
+where $p$ runs through the distinct irreducible factors of $D$ and $N_{p,k}$ is the numerator over $p^k$. Assume that not all $N_{p,k}$ are $0$. Choose a factor $p$ that has a nonzero numerator, and let $k_0$ be the largest $k$ with $N_{p,k}\ne0$.
+
+\medskip\emph{Step 7: multiply.} Let $E$ be the product of the full powers $q^{n_q}$ in $D$ of all the \emph{other} irreducible factors $q$ (here $n_q$ is the power of $q$ in $D$; if there are none, $E=1$). Multiply the identity by $p^{k_0}E$:
+\[0=\sum_{k\le k_0}p^{k_0-k}\,E\,N_{p,k}+\sum_{q\ne p}\sum_k p^{k_0}\,\frac{E}{q^k}\,N_{q,k}.\]
+The terms with $k>k_0$ are absent because their numerators are $0$. Both sides are polynomials that agree at all but finitely many points, so the identity holds as polynomials.
+
+\medskip\emph{Step 8: divisibility by $p$.} In the first sum every term with $k<k_0$ contains the factor $p$, because $k_0-k\ge1$. In the second sum every term contains $p^{k_0}$ with $k_0\ge1$, and $\frac E{q^k}$ is a polynomial. The only term left is $EN_{p,k_0}$ (the term $k=k_0$). It equals minus the sum of the others, so $p$ divides $EN_{p,k_0}$.
+
+\medskip\emph{Step 9: contradiction.} By Theorem~\ref{thm:euclid}, $p$ divides $N_{p,k_0}$ or $p$ divides $E$.
+
+\medskip\emph{Case (a): $p$ divides $N_{p,k_0}$.} Impossible, since $N_{p,k_0}\ne0$ has degree less than $\deg p$.
+
+\medskip\emph{Case (b): $p$ divides $E$.} Here $E$ is a product of irreducible polynomials $q\ne p$. Applying Theorem~\ref{thm:euclid} repeatedly, $p$ divides one of them, say $q$. The divisors of the irreducible $q$ are only constants and constant multiples of $q$, so $p=kq$. Both $p$ and $q$ are monic, so $k=1$ and $p=q$, a contradiction.
+
+\medskip\emph{Conclusion.} All $N_{p,k}$ vanish, so $c=0$. Therefore $\Phi$ is one-to-one, hence onto, and every proper $\frac PD$ has exactly one decomposition.
 \end{proof}
 
-\begin{center}\small\renewcommand{\arraystretch}{1.3}
-\begin{tabular}{p{0.2\textwidth}p{0.3\textwidth}p{0.4\textwidth}}
+The table collects the four kinds of factor.
+
+\begin{center}\small\renewcommand{\arraystretch}{2.6}\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{0.19\textwidth}p{0.35\textwidth}p{0.41\textwidth}}
 \textbf{Factor of $D$} & \textbf{Terms to include} & \textbf{Example}\\ \hline
 $x-r$ & $\dfrac A{x-r}$ & $\dfrac{A}{x-3}$\\
 $(x-r)^m$ & $\dfrac A{x-r}+\dfrac B{(x-r)^2}+\cdots+\dfrac Z{(x-r)^m}$ & $(x+1)^3$: $\dfrac A{x+1}+\dfrac B{(x+1)^2}+\dfrac C{(x+1)^3}$\\
-$x^2+bx+c$, $b^2-4c<0$ & $\dfrac{Bx+C}{x^2+bx+c}$ & $\dfrac{Bx+C}{x^2+4}$\\
+$x^2+bx+c$,\newline $b^2-4c<0$ & $\dfrac{Bx+C}{x^2+bx+c}$ & $\dfrac{Bx+C}{x^2+4}$\\
 $(x^2+bx+c)^n$ & $\dfrac{B_1x+C_1}{x^2+bx+c}+\cdots+\dfrac{B_nx+C_n}{(x^2+bx+c)^n}$ & $(x^2+1)^2$: $\dfrac{Bx+C}{x^2+1}+\dfrac{Dx+E}{(x^2+1)^2}$\\
 \end{tabular}
 \end{center}
@@ -185,57 +381,173 @@ Let $\frac PD$ be proper, let $D=(x-r)^m E$ with $E(r)\ne0$, and put $G(x)=\dfra
 In particular, for a simple root ($m=1$), $A_1=\dfrac{P(r)}{E(r)}=\dfrac{P(r)}{D'(r)}$: \emph{cover up} the factor $x-r$ in $D$ and evaluate the rest of the fraction at $r$.
 \end{thm}
 \begin{proof}
-Multiply the decomposition by $(x-r)^m$. The terms over powers of $x-r$ become $A_m+A_{m-1}(x-r)+\dots+A_1(x-r)^{m-1}$. Every other term of the decomposition has a denominator that is a power of a different irreducible factor, so after multiplication it has the form $(x-r)^m\times$ (a fraction whose denominator does not vanish at $r$). Collecting these terms into one fraction $H$, whose denominator does not vanish at $r$ (so $H$ has derivatives of all orders near $r$), we get, for $x$ near $r$ and $x\ne r$,
-\[G(x)=\frac{P(x)}{E(x)}=A_m+A_{m-1}(x-r)+\dots+A_1(x-r)^{m-1}+(x-r)^mH(x).\]
-Differentiate $j$ times, $0\le j\le m-1$, and put $x=r$. The polynomial part gives $j!\,A_{m-j}$. By the product rule every term of the $j$-th derivative of $(x-r)^mH(x)$ contains a factor $(x-r)^{m-i}$ with $i\le j<m$, so it is $0$ at $r$. Hence $G^{(j)}(r)=j!\,A_{m-j}$. For $m=1$: $D=(x-r)E$ gives $D'=E+(x-r)E'$, so $D'(r)=E(r)$.
+
+\medskip\emph{Hypotheses.} $\frac PD$ is proper, $r$ is a root of $D$ of multiplicity exactly $m$ (that is the meaning of $E(r)\ne0$), and $A_k$ denotes the numerator over $(x-r)^k$.
+
+\medskip\emph{Step 1: multiply by $(x-r)^m$.} The term $\frac{A_k}{(x-r)^k}$ becomes $A_k(x-r)^{m-k}$. So the terms over powers of $x-r$ become
+\[A_m+A_{m-1}(x-r)+\dots+A_1(x-r)^{m-1}.\]
+
+\medskip\emph{Step 2: all other terms.} Every other term of the decomposition has a denominator that is a power of a different irreducible factor, and that factor is not $0$ at $r$. Let $H$ be the sum of these terms. Its denominator does not vanish at $r$, so $H$ has derivatives of all orders near $r$. After multiplication these terms give $(x-r)^mH(x)$.
+
+\medskip\emph{Step 3: the identity.} The left side becomes $(x-r)^m\frac{P}{D}=\frac PE$. Hence, for $x$ near $r$ and $x\ne r$,
+\[G(x)=A_m+A_{m-1}(x-r)+\dots+A_1(x-r)^{m-1}+(x-r)^mH(x).\]
+Both sides are continuous at $r$, as are all their derivatives, so the identity and its derivatives also hold at $x=r$.
+
+\medskip\emph{Step 4: the value.} Put $x=r$. All terms containing $x-r$ vanish, and $G(r)=A_m$.
+
+\medskip\emph{Step 5: the derivatives.} Differentiate $j$ times, $1\le j\le m-1$, and put $x=r$.
+
+\medskip\emph{The polynomial part.} The $j$-th derivative of $(x-r)^i$ at $r$ is $0$ if $i<j$ (the power has been differentiated away), is $j!$ if $i=j$, and is $0$ if $i>j$ (a factor $x-r$ remains). So only the term $A_{m-j}(x-r)^j$ survives, and it gives $j!\,A_{m-j}$.
+
+\medskip\emph{The last term.} By the product rule, applied $j$ times, every term of the $j$-th derivative of $(x-r)^mH(x)$ contains a factor $(x-r)^{m-i}$ with $i\le j<m$. So it is $0$ at $r$.
+
+\medskip Hence $G^{(j)}(r)=j!\,A_{m-j}$, which is the formula.
+
+\medskip\emph{Step 6: the simple root.} For $m=1$, $A_1=G(r)=\frac{P(r)}{E(r)}$. Differentiate $D=(x-r)E$ by the product rule: $D'=E+(x-r)E'$. At $x=r$ this gives $D'(r)=E(r)$.
 \end{proof}
+
+Two cautions. The cover-up value $G(r)$ gives only the numerator over the \emph{highest} power of $x-r$; the lower ones need the derivatives, or other equations. And the theorem is about real roots: it does not apply to an irreducible quadratic factor.
 
 \begin{exmp}{Three distinct linear factors, the cover-up method, and a definite integral}{m3}
 Evaluate $\displaystyle\int_0^2\frac{5x+7}{(x+1)(x+2)(x+3)}\,dx$ and check the sign and size of the answer.
 
-\textbf{Solution.} The degree $1$ of the numerator is less than $3$, so no division is needed. Write
+\textbf{Solution.} \emph{Why this method.} The denominator is a product of three different linear factors, so every numerator can be read off by cover-up.
+
+\medskip\emph{Step 0: is the integral proper?} The denominator vanishes only at $-1,-2,-3$. None of these lies in $[0,2]$, so the integrand is continuous there and this is an ordinary definite integral.
+
+\medskip\emph{Step 1: degrees.} The numerator has degree $1$, the denominator degree $3$. No division.
+
+\medskip\emph{Step 2: form.} One constant over each of the three simple linear factors:
 \[\frac{5x+7}{(x+1)(x+2)(x+3)}=\frac A{x+1}+\frac B{x+2}+\frac C{x+3}.\]
-Cover-up (Theorem~\ref{thm:coef}, $m=1$): $A$ is the fraction with $x+1$ covered up, evaluated at $x=-1$: $A=\frac{5(-1)+7}{(1)(2)}=1$. For $B$ cover up $x+2$ and put $x=-2$: $B=\frac{5(-2)+7}{(-1)(1)}=3$. For $C$ cover up $x+3$ and put $x=-3$: $C=\frac{5(-3)+7}{(-2)(-1)}=-4$. Check at $x=0$: the left side is $\frac76$, the right side is $1+\frac32-\frac43=\frac{6+9-8}6=\frac76$. An antiderivative is $\ln\lvert x+1\rvert+3\ln\lvert x+2\rvert-4\ln\lvert x+3\rvert$, and on $[0,2]$ all three arguments are positive, so
-\[\int_0^2\ldots\,dx=\Big[\ln(x+1)+3\ln(x+2)-4\ln(x+3)\Big]_0^2=\big(\ln3+3\ln4-4\ln5\big)-\big(0+3\ln2-4\ln3\big).\]
-%@ m3a | apart((5*x+7)/((x+1)*(x+2)*(x+3)),x) == 1/(x+1)+3/(x+2)-4/(x+3) and Q(5*(-1)+7,1*2) == 1 and Q(5*(-2)+7,(-1)*1) == 3 and Q(5*(-3)+7,(-2)*(-1)) == -4 and Q(7,6) == 1+Q(3,2)-Q(4,3) | =\big(\ln3+3\ln4-4\ln5\big)-\big(0+3\ln2-4\ln3\big).\]
-With $3\ln4=6\ln2$ this is $5\ln3+3\ln2-4\ln5=\ln\dfrac{3^5\cdot2^3}{5^4}=\ln\dfrac{1944}{625}\approx1.1348$.
-%@ m3b | simplify((log(3)+3*log(4)-4*log(5))-(3*log(2)-4*log(3))-(5*log(3)+3*log(2)-4*log(5))) == 0 and simplify(5*log(3)+3*log(2)-4*log(5)-log(Q(1944,625))) == 0 and abs(Integral((5*x+7)/((x+1)*(x+2)*(x+3)),(x,0,2)).evalf(30)-log(Q(1944,625)).evalf(30)) < 1e-20 and abs(log(Q(1944,625)).evalf()-1.1348) < 1e-4 | \ln\dfrac{1944}{625}\approx1.1348$.
-\emph{Sign and size.} The integrand is positive on $[0,2]$ (every factor is positive), so the integral must be positive. At $x=0$ it equals $\frac76\approx1.17$ and at $x=2$ it equals $\frac{17}{60}\approx0.28$, and it decreases between them, so the area is between $2\cdot0.28=0.57$ and $2\cdot1.17=2.33$; the value $1.13$ is in that range (the trapezoid with these end heights has area $1.45$, and the curve is bowed below its chord). Figure~2 shows the region.
+
+\medskip\emph{Step 3: clear denominators.}
+\[5x+7=A(x+2)(x+3)+B(x+1)(x+3)+C(x+1)(x+2).\]
+
+\medskip\emph{Step 4: cover-up.} Each root is simple ($m=1$ in Theorem~\ref{thm:coef}) and the factor left over is not $0$ there. Cover up one factor and put its root into the rest:
+\begin{align*}
+A&=\frac{5(-1)+7}{(-1+2)(-1+3)}=\frac{2}{1\cdot2}=1 &&\text{($x+1$ covered, $x=-1$)}\\
+B&=\frac{5(-2)+7}{(-2+1)(-2+3)}=\frac{-3}{(-1)\cdot1}=3 &&\text{($x+2$ covered, $x=-2$)}\\
+C&=\frac{5(-3)+7}{(-3+1)(-3+2)}=\frac{-8}{(-2)(-1)}=-4 &&\text{($x+3$ covered, $x=-3$)}
+\end{align*}
+%@ m3k | Q(5*(-1)+7,(-1+2)*(-1+3)) == 1 and Q(5*(-2)+7,(-2+1)*(-2+3)) == 3 and Q(5*(-3)+7,(-3+1)*(-3+2)) == -4 | covered, $x=-3$)}
+
+\medskip\emph{Step 5: check at $x=0$.} The left side is $\frac76$. The right side is $1+\frac32-\frac43=\frac{6+9-8}6=\frac76$.
+%@ m3c | simplify(apart((5*x+7)/((x+1)*(x+2)*(x+3)),x)-(1/(x+1)+3/(x+2)-4/(x+3))) == 0 and 1+Q(3,2)-Q(4,3) == Q(7,6) | -8}6=\frac76$.
+
+\medskip\emph{Step 6: integrate.} An antiderivative is $\ln\lvert x+1\rvert+3\ln\lvert x+2\rvert-4\ln\lvert x+3\rvert$. On $[0,2]$ we have $x+1\ge1$, $x+2\ge2$ and $x+3\ge3$, all positive, so the bars may be dropped:
+\[\int_0^2\frac{5x+7}{(x+1)(x+2)(x+3)}\,dx=\Big[\ln(x+1)+3\ln(x+2)-4\ln(x+3)\Big]_0^2 .\]
+
+\medskip\emph{Step 7: evaluate and combine.}
+\begin{align*}
+\text{at }2:&\quad \ln3+3\ln4-4\ln5\\
+\text{at }0:&\quad \ln1+3\ln2-4\ln3=3\ln2-4\ln3\\
+\text{difference}:&\quad \ln3+3\ln4-4\ln5-3\ln2+4\ln3\\
+&\quad =5\ln3+(6\ln2-3\ln2)-4\ln5 &&\text{($\ln4=2\ln2$)}\\
+&\quad =5\ln3+3\ln2-4\ln5\\
+&\quad =\ln\frac{3^5\cdot2^3}{5^4}=\ln\frac{1944}{625}\approx1.1348 &&\text{(laws of logarithms)}
+\end{align*}
+%@ m3b | NUM(Integral((5*x+7)/((x+1)*(x+2)*(x+3)),(x,0,2)),log(Q(1944,625))) == 0 and RND(log(Q(1944,625)),4) == Q(11348,10000) | 8 &&\text{(laws of logarithms)}
+
+\medskip\emph{Conclusion.} The integral equals $\ln\frac{1944}{625}\approx1.1348$.
+
+\medskip\emph{Check: sign and size.} The integrand is positive on $[0,2]$, so the integral must be positive. Its derivative is $-\frac1{(x+1)^2}-\frac3{(x+2)^2}+\frac4{(x+3)^2}$, which is negative because $(x+3)^2>(x+2)^2$ makes $\frac4{(x+3)^2}<\frac4{(x+2)^2}$, and $\frac4{(x+2)^2}\le\frac1{(x+1)^2}+\frac3{(x+2)^2}$ since $x+1<x+2$. So the integrand decreases from $\frac76$ to $\frac{17}{60}$, and the integral lies between $2\cdot\frac{17}{60}\approx0.57$ and $2\cdot\frac76\approx2.33$. The second derivative $\frac2{(x+1)^3}+\frac6{(x+2)^3}-\frac8{(x+3)^3}$ is positive (the first two terms exceed $\frac8{(x+2)^3}>\frac8{(x+3)^3}$), so the curve lies below its chord and the integral is less than the trapezoid area $\frac76+\frac{17}{60}=1.45$. Figure~2 shows the region.
+%@ m3s | RND(2*Q(17,60),2) == Q(57,100) and RND(2*Q(7,6),2) == Q(233,100) and Q(7,6)+Q(17,60) == Q(145,100) | 2 shows the region.
 
 \begin{center}
-\begin{tikzpicture}[x=2.2cm,y=1.6cm]
-  \draw[->] (-1.4,0) -- (2.8,0) node[right] {$x$};
+\begin{tikzpicture}[x=2.6cm,y=2cm]
+  \fill[blue!15] (0,0) -- plot[domain=0:2,samples=40] (\x,{(5*\x+7)/((\x+1)*(\x+2)*(\x+3))}) -- (2,0) -- cycle;
+  \draw[->] (-1.4,0) -- (2.9,0) node[right] {$x$};
   \draw[->] (0,-0.2) -- (0,2.3) node[above] {$y$};
   \draw[dashed] (-1,0) -- (-1,2.2);
-  \fill[blue!15] (0,0) -- plot[domain=0:2,samples=40] (\x,{(5*\x+7)/((\x+1)*(\x+2)*(\x+3))}) -- (2,0) -- cycle;
-  \draw[thick,blue!70!black] plot[domain=-0.6:2.6,samples=50] (\x,{(5*\x+7)/((\x+1)*(\x+2)*(\x+3))});
-  \fill (0,1.1667) circle (1.5pt) node[above right,font=\small] {$(0,\,\frac76)$};
-%@ f2-a | Q(5*0+7,(0+1)*(0+2)*(0+3)) == Q(7,6) and abs(Q(7,6).evalf()-1.1667) < 1e-4 | \fill (0,1.1667) circle (1.5pt) node[above right,font=\small] {$(0,\,\frac76)$};
-  \fill (2,0.2833) circle (1.5pt) node[above right,font=\small] {$(2,\,\frac{17}{60})$};
-%@ f2-b | Q(5*2+7,(2+1)*(2+2)*(2+3)) == Q(17,60) and abs(Q(17,60).evalf()-0.2833) < 1e-4 | \fill (2,0.2833) circle (1.5pt) node[above right,font=\small] {$(2,\,\frac{17}{60})$};
-  \fill (-1,0) circle (1.5pt) node[below,font=\small] {$-1$};
-%@ f2-c | (x+1).subs(x,-1) == 0 | \fill (-1,0) circle (1.5pt) node[below,font=\small] {$-1$};
-  \fill (2,0) circle (1.5pt) node[below,font=\small] {$2$};
-%@ f2-d | (x-2).subs(x,2) == 0 | \fill (2,0) circle (1.5pt) node[below,font=\small] {$2$};
-  \node[font=\small] at (0.9,0.45) {area $=\ln\frac{1944}{625}$};
-  \node[font=\small,anchor=west] at (0.2,1.9) {$y=\frac{5x+7}{(x+1)(x+2)(x+3)}$};
-  \node[font=\small,anchor=east] at (-1.05,1.0) {$x=-1$};
-\end{tikzpicture}
-\end{center}
-\begin{center}\small Figure 2. The region under $y=\frac{5x+7}{(x+1)(x+2)(x+3)}$ for $0\le x\le2$. It has area $\ln\frac{1944}{625}\approx1.135$. The dashed line $x=-1$ is a vertical asymptote of the graph, where the factor $x+1$ vanishes; the region stays to its right.\end{center}
+  \draw[thick,blue!70!black] plot[domain=-0.6:2.6,samples=60] (\x,{(5*\x+7)/((\x+1)*(\x+2)*(\x+3))});
+  \draw[dashed,red!70!black] (0,1.1667) -- (2,0.2833);
+  \draw (2,0) -- (2,0.2833);
+  \fill (0,1.1667) circle (1.5pt);
+%@ f2-a | RND(Q(5*0+7,(0+1)*(0+2)*(0+3)),4) == Q(11667,10000) | circle (1.5pt);
+  \node[font=\small,anchor=east] at (-0.05,1.15) {$7/6$};
+  \fill (2,0.2833) circle (1.5pt);
+%@ f2-b | RND(Q(5*2+7,(2+1)*(2+2)*(2+3)),4) == Q(2833,10000) | 3) circle (1.5pt);
+  \node[font=\small] at (2.15,0.55) {$(2,\,17/60)$};
+  \fill (-1,0) circle (1.5pt);
+%@ f2-c | (x+1).subs(x,-1) == 0 | 0) circle (1.5pt);
+  \node[below,font=\small] at (-1,-0.03) {$-1$};
+  \fill (2,0) circle (1.5pt);
+%@ f2-d | (x-2).subs(x,2) == 0 | 2,0) circle (1.5pt);
+  \node[below,font=\small] at (2,-0.03) {$2$};
+  \node[font=\small] at (0.6,0.3) {area $=\ln(1944/625)$};
+  \node[font=\small,anchor=west] at (0.2,1.9) {$y=f(x)$};
+  \node[font=\small,anchor=east] at (-1.05,1.7) {$x=-1$};
+  \node[font=\small,red!70!black,anchor=west] at (1.05,0.9) {chord};
+\end{tikzpicture}\\*[4pt]
+\small Figure 2. The region under $y=\frac{5x+7}{(x+1)(x+2)(x+3)}$ for $0\le x\le2$. It has area $\ln\frac{1944}{625}\approx1.135$. The dashed line $x=-1$ is a vertical asymptote of the graph, where the factor $x+1$ vanishes; the region stays to its right. The curve lies below the chord.\end{center}
 \end{exmp}
 
 \begin{exmp}{A repeated linear factor and the derivative trick}{m4}
 Evaluate $\displaystyle\int\frac{x^2+7x+1}{(x-1)^2(x+2)}\,dx$.
 
-\textbf{Solution.} The form is
+\textbf{Solution.} \emph{Why this method.} The factor $x-1$ is repeated, so cover-up alone gives only part of the answer; the derivative trick gives the rest.
+
+\medskip\emph{Step 1: degrees.} The numerator has degree $2$, the denominator degree $3$. No division.
+
+\medskip\emph{Step 2: form.} The factor $(x-1)^2$ contributes one fraction for \emph{each} power, $1$ and $2$; the simple factor $x+2$ contributes one:
 \[\frac{x^2+7x+1}{(x-1)^2(x+2)}=\frac A{x-1}+\frac B{(x-1)^2}+\frac C{x+2}.\]
-Use Theorem~\ref{thm:coef}. For the simple root $-2$ cover up $x+2$: $C=\frac{4-14+1}{(-3)^2}=\frac{-9}9=-1$. For the double root $1$, $E=x+2$ and $G(x)=\frac{x^2+7x+1}{x+2}$. Then $B=G(1)=\frac93=3$, and $A=G'(1)$ with
-\[G'(x)=\frac{(2x+7)(x+2)-(x^2+7x+1)\cdot1}{(x+2)^2},\qquad G'(1)=\frac{9\cdot3-9}{9}=2 .\]
-So $A=2$, $B=3$, $C=-1$. Check at $x=0$: left $\frac1{(1)(2)}=\frac12$; right $\frac2{-1}+\frac3{1}+\frac{-1}2=-2+3-\frac12=\frac12$. Integrate each piece (Theorem~\ref{thm:pieces}(1)):
-\[\int\left(\frac2{x-1}+\frac3{(x-1)^2}-\frac1{x+2}\right)dx=2\ln\lvert x-1\rvert-\frac3{x-1}-\ln\lvert x+2\rvert+C .\]
-%@ m4 | apart((x**2+7*x+1)/((x-1)**2*(x+2)),x) == 2/(x-1)+3/(x-1)**2-1/(x+2) and diff((x**2+7*x+1)/(x+2),x).subs(x,1) == 2 and ((x**2+7*x+1)/(x+2)).subs(x,1) == 3 and ((x**2+7*x+1)/(x-1)**2).subs(x,-2) == -1 and Q(1,2) == Q(2,-1)+3-Q(1,2) and all(abs((diff(2*log(sqrt((x-1)**2))-3/(x-1)-log(sqrt((x+2)**2)),x)-(x**2+7*x+1)/((x-1)**2*(x+2))).subs(x,v).evalf(30)) < 1e-20 for v in (-Q(4,1),Q(1,2),Q(3,1))) | =2\ln\lvert x-1\rvert-\frac3{x-1}-\ln\lvert x+2\rvert+C .\]
-\emph{Check.} $\frac d{dx}\left(-\frac3{x-1}\right)=\frac3{(x-1)^2}$, and the other two terms differentiate to $\frac2{x-1}$ and $-\frac1{x+2}$, which are the pieces.
+
+\medskip\emph{Step 3: clear denominators.}
+\[x^2+7x+1=A(x-1)(x+2)+B(x+2)+C(x-1)^2.\]
+
+\medskip\emph{Step 4: the simple root $-2$.} Cover up $x+2$; the rest $(x-1)^2$ is $9\ne0$ at $-2$:
+\[C=\frac{(-2)^2+7(-2)+1}{(-2-1)^2}=\frac{4-14+1}{9}=\frac{-9}9=-1.\]
+
+\medskip\emph{Step 5: the double root $1$.} Here $m=2$, $E=x+2$ with $E(1)=3\ne0$, and $G(x)=\frac{x^2+7x+1}{x+2}$. By Theorem~\ref{thm:coef}, $B=G(1)$ and $A=G'(1)$:
+\begin{align*}
+B&=G(1)=\frac{1+7+1}{1+2}=\frac93=3\\
+G'(x)&=\frac{(2x+7)(x+2)-(x^2+7x+1)\cdot1}{(x+2)^2} &&\text{(quotient rule)}\\
+A&=G'(1)=\frac{9\cdot3-9}{3^2}=\frac{18}9=2 &&\text{(put $x=1$)}
+\end{align*}
+%@ m4k | ((x**2+7*x+1)/(x-1)**2).subs(x,-2) == -1 and ((x**2+7*x+1)/(x+2)).subs(x,1) == 3 and diff((x**2+7*x+1)/(x+2),x).subs(x,1) == 2 | \text{(put $x=1$)}
+
+\medskip\emph{Step 6: check at $x=0$.} The left side is $\frac1{(-1)^2\cdot2}=\frac12$. The right side is $\frac2{-1}+\frac3{1}+\frac{-1}2=-2+3-\frac12=\frac12$.
+%@ m4c | simplify(apart((x**2+7*x+1)/((x-1)**2*(x+2)),x)-(2/(x-1)+3/(x-1)**2-1/(x+2))) == 0 and -2+3-Q(1,2) == Q(1,2) | \frac12=\frac12$.
+
+\medskip\emph{Step 7: integrate} (Theorem~\ref{thm:pieces}(1), which is the table formula and the power rule):
+\[\int\Big(\frac2{x-1}+\frac3{(x-1)^2}-\frac1{x+2}\Big)dx=2\ln\lvert x-1\rvert-\frac3{x-1}-\ln\lvert x+2\rvert+C .\]
+%@ m4 | ANT(2*log(sqrt((x-1)**2))-3/(x-1)-log(sqrt((x+2)**2)),(x**2+7*x+1)/((x-1)**2*(x+2)),[-5,-3,-1,0,2,4]) == 0 | x+2\rvert+C .\]
+
+\medskip\emph{Conclusion.} The formula holds on each of $(-\infty,-2)$, $(-2,1)$ and $(1,\infty)$. The two logarithms may be combined into $\ln\frac{(x-1)^2}{\lvert x+2\rvert}$, because $2\ln\lvert x-1\rvert=\ln(x-1)^2$.
+
+\medskip\emph{Check.} $\frac d{dx}\Big(-\frac3{x-1}\Big)=\frac3{(x-1)^2}$, and the other two terms differentiate to $\frac2{x-1}$ and $-\frac1{x+2}$: these are the three pieces.
+%@ m4d | NUM(diff(-3/(x-1),x).subs(x,4),Q(3,9)) == 0 | 2}$: these are the three pieces.
+
+\begin{center}
+\begin{tikzpicture}[x=0.85cm,y=0.3cm]
+  \draw[->] (-5.3,0) -- (5.4,0) node[right] {$x$};
+  \draw[->] (0,-8) -- (0,11) node[above] {$y$};
+  \draw[dashed,gray] (-2,-7.5) -- (-2,10);
+  \draw[dashed,gray] (1,-7.5) -- (1,10);
+  \begin{scope}
+    \clip (-5.2,-7.5) rectangle (5.1,10);
+    \draw[thick,blue!70!black] plot[domain=-5.2:-2.05,samples=60] (\x,{(\x*\x+7*\x+1)/((\x-1)*(\x-1)*(\x+2))});
+    \draw[thick,blue!70!black] plot[domain=-1.95:0.75,samples=90] (\x,{(\x*\x+7*\x+1)/((\x-1)*(\x-1)*(\x+2))});
+    \draw[thick,blue!70!black] plot[domain=1.4:5.1,samples=80] (\x,{(\x*\x+7*\x+1)/((\x-1)*(\x-1)*(\x+2))});
+    \draw[thick,red!70!black,dashed] plot[domain=1.2:5.1,samples=60] (\x,{3/((\x-1)*(\x-1))});
+  \end{scope}
+  \fill (-1,-1.25) circle (2pt);
+%@ f4-a | Q((-1)**2+7*(-1)+1,(-1-1)**2*(-1+2)) == -Q(125,100) | ) circle (2pt);
+  \fill (0,0.5) circle (2pt);
+%@ f4-b | Q(1,(0-1)**2*(0+2)) == Q(5,10) | .5) circle (2pt);
+  \fill (2,4.75) circle (2pt);
+%@ f4-c | Q(2**2+7*2+1,(2-1)**2*(2+2)) == Q(475,100) | 75) circle (2pt);
+  \draw[gray,thin] (-0.93,-1.4) -- (0.15,-2.7);
+  \node[right,font=\small] at (0.15,-2.9) {$(-1,\,-5/4)$};
+  \node[font=\small] at (-0.55,1.7) {$1/2$};
+  \node[font=\small] at (2.9,5.6) {$(2,\,19/4)$};
+  \node[below,font=\small] at (-2,-7.6) {$x=-2$};
+  \node[below,font=\small] at (1,-7.6) {$x=1$};
+  \draw[thick,blue!70!black] (2.2,-5) -- (2.8,-5) node[right,font=\small,text=black] {$y=f(x)$};
+  \draw[thick,red!70!black,dashed] (2.2,-6.8) -- (2.8,-6.8) node[right,font=\small,text=black] {$y=3/(x-1)^2$};
+\end{tikzpicture}\\*[4pt]
+\small At the double root $x=1$ the graph goes to $+\infty$ on both sides, as the dominant piece $3/(x-1)^2$ does; at the simple root $x=-2$ it changes sign.
+\end{center}
 \end{exmp}
 
 \begin{kc}{Cover-up}{kccover}
@@ -245,7 +557,7 @@ Use the cover-up method to find $A$, $B$, $C$ in $\dfrac{3x^2+x+2}{x(x-1)(x+2)}=
 % ---------------------------------------------------------------------
 \subsection*{Integrating the pieces}
 
-Theorem~\ref{thm:pfd} reduces every rational integral to two kinds of integrals: $\int\frac{dx}{(x-r)^n}$ and $\int\frac{Bx+C}{(x^2+bx+c)^n}\,dx$. The first is a power or a logarithm. For the second, complete the square as in Section~8.4 (Theorem~\ref{8.4-thm:square}): with $u=x+\frac b2$ and $a^2=c-\frac{b^2}4>0$ we have $x^2+bx+c=u^2+a^2$, and $Bx+C=Bu+K$ with $K=C-\frac{Bb}2$. Split into the part with $u$ (a logarithm or a power) and the part with $K$ (an inverse tangent or its reduction).
+Theorem~\ref{thm:pfd} reduces every rational integral to a polynomial and two kinds of integrals: $\int\frac{dx}{(x-r)^n}$ and $\int\frac{Bx+C}{(x^2+bx+c)^n}\,dx$. The first is a power or a logarithm. For the second, complete the square as in Section~8.4 (Theorem~\ref{8.4-thm:square}): with $u=x+\frac b2$ and $a^2=c-\frac{b^2}4>0$ we have $x^2+bx+c=u^2+a^2$, and $Bx+C=Bu+K$ with $K=C-\frac{Bb}2$. Then split into the part with $u$ (a logarithm or a power) and the part with $K$ (an inverse tangent or its reduction).
 
 \begin{thm}{Integrals of the pieces}{pieces}
 \begin{enumerate}[label=(\arabic*)]
@@ -259,26 +571,138 @@ Theorem~\ref{thm:pfd} reduces every rational integral to two kinds of integrals:
 \end{enumerate}
 \end{thm}
 \begin{proof}
-(1) The first formula is in the table of Section~8.1; the second is the power rule, since $\frac d{dx}\left[-\frac1{(n-1)(x-r)^{n-1}}\right]=(x-r)^{-n}$.
 
-(2) With $u=x+\frac b2$, $du=dx$, $x^2+bx+c=u^2+a^2$ and $Bx+C=Bu+K$ (indeed $Bu+K=Bx+\frac{Bb}2+C-\frac{Bb}2$):
+\medskip\emph{Part (1), case $n=1$.} This is the logarithm formula of the table in Section~8.1, after the substitution $w=x-r$, $dw=dx$.
+
+\medskip\emph{Part (1), case $n\ge2$.} By the power rule and the chain rule,
+\begin{align*}
+\frac d{dx}\Big[-\frac{(x-r)^{1-n}}{n-1}\Big]&=-\frac{(1-n)(x-r)^{-n}}{n-1} &&\text{(power rule)}\\
+&=(x-r)^{-n} &&\text{($-(1-n)=n-1$)}
+\end{align*}
+
+\medskip\emph{Part (2), Step 1: complete the square.}
+\begin{align*}
+u^2+a^2&=\Big(x+\frac b2\Big)^2+c-\frac{b^2}4 &&\text{(definitions of $u$ and $a$)}\\
+&=x^2+bx+c &&\text{(expand; $b^2/4$ cancels)}\\
+Bu+K&=Bx+\frac{Bb}2+C-\frac{Bb}2=Bx+C &&\text{(definition of $K$)}
+\end{align*}
+%@ pr-sq | expand((x+b/2)**2+c-b**2/4-(x**2+b*x+c)) == 0 and expand(a*(x+b/2)+c-a*b/2-(a*x+c)) == 0 | 2=Bx+C &&\text{(definition of $K$)}
+
+\medskip\emph{Part (2), Step 2: substitute and split.} Here $du=dx$, so
 \[\int\frac{Bx+C}{x^2+bx+c}\,dx=B\int\frac{u\,du}{u^2+a^2}+K\int\frac{du}{u^2+a^2}.\]
-For the first integral put $w=u^2+a^2$, $dw=2u\,du$: $\int\frac{u\,du}{u^2+a^2}=\frac12\ln(u^2+a^2)$, with no absolute value because $u^2+a^2>0$. The second is $\frac1a\tan^{-1}\frac ua$ (Theorem~\ref{8.1-thm:invtrig}, or Theorem~\ref{8.1-thm:quad}(i)).
 
-(3) In the same way the first integral is, for $n\ge2$, $\int\frac{u\,du}{(u^2+a^2)^n}=\frac12\int w^{-n}\,dw=-\frac{1}{2(n-1)\,w^{n-1}}$. The reduction formula for $I_n$ is Example~\ref{8.4-ex:b14} (proved there by the tangent substitution and the reduction formula for $\cos^{2n}\theta$ of Theorem~\ref{8.2-thm:redtrig}), applied with the variable $u$ in place of $x$.
+\medskip\emph{Step 3: the logarithm part.} Put $w=u^2+a^2$, $dw=2u\,du$. Then
+\[\int\frac{u\,du}{u^2+a^2}=\frac12\int\frac{dw}w=\frac12\ln(u^2+a^2),\]
+with no absolute value, because $w=u^2+a^2\ge a^2>0$.
+
+\medskip\emph{Step 4: the inverse tangent part.} By Theorem~\ref{8.1-thm:invtrig} (or Theorem~\ref{8.1-thm:quad}(i)), $\int\frac{du}{u^2+a^2}=\frac1a\tan^{-1}\frac ua$.
+
+\medskip\emph{Step 5: return to $x$.} Add $B$ times Step 3 and $K$ times Step 4, and use $u^2+a^2=x^2+bx+c$. The result holds for all $x$.
+
+\medskip\emph{Part (3), Step 1: split.} In the same way,
+\[\int\frac{Bx+C}{(x^2+bx+c)^n}\,dx=B\int\frac{u\,du}{(u^2+a^2)^n}+K\int\frac{du}{(u^2+a^2)^n}.\]
+
+\medskip\emph{Step 2: the power part.} With $w=u^2+a^2$ and $n\ge2$,
+\[\int\frac{u\,du}{(u^2+a^2)^n}=\frac12\int w^{-n}\,dw=\frac12\cdot\frac{w^{1-n}}{1-n}=-\frac{1}{2(n-1)\,w^{n-1}}.\]
+
+\medskip\emph{Step 3: the reduction formula.} The formula $I_1(u)=\frac1a\tan^{-1}\frac ua$ is Part (2), Step 4. For the recursion, let $n\ge1$ and $w=u^2+a^2$, and differentiate $\frac u{w^n}$:
+\begin{align*}
+\frac d{du}\Big[\frac u{w^n}\Big]&=\frac1{w^n}-\frac{n\,u\cdot2u}{w^{n+1}} &&\text{(product and chain rules)}\\
+&=\frac1{w^n}-\frac{2n\,(w-a^2)}{w^{n+1}} &&\text{($u^2=w-a^2$)}\\
+&=\frac{1-2n}{w^n}+\frac{2na^2}{w^{n+1}} &&\text{(split the fraction)}
+\end{align*}
+%@ pr-red | all(simplify(diff(x/(x**2+a**2)**j,x)-((1-2*j)/(x**2+a**2)**j+2*j*a**2/(x**2+a**2)**(j+1))) == 0 for j in (1,2,3)) and 1-2*3 == -5 | 1}} &&\text{(split the fraction)}
+Integrate both sides with respect to $u$:
+\[\frac u{w^n}=(1-2n)\,I_n(u)+2na^2\,I_{n+1}(u).\]
+Solving for $I_{n+1}$ (allowed since $2na^2\ne0$) gives the recursion. (The same formula was found in Example~\ref{8.4-ex:b14} by a tangent substitution.)
+
+\medskip\emph{Step 4: return to $x$.} Add $B$ times Step 2 and $K$ times $I_n(u)$, and replace $w$ by $x^2+bx+c$.
 \end{proof}
+
+Notice the two shapes: about the point $u=0$, the part $\frac{Bu}{u^2+a^2}$ is odd and integrates to a logarithm; the part $\frac K{u^2+a^2}$ is even and integrates to an inverse tangent.
 
 \begin{exmp}{An irreducible quadratic factor}{m5}
 Evaluate $\displaystyle\int\frac{5x^2+5x+6}{(x-1)(x^2+2x+5)}\,dx$.
 
-\textbf{Solution.} The quadratic has $b^2-4c=4-20=-16<0$, so it is irreducible. The form is $\dfrac A{x-1}+\dfrac{Bx+C}{x^2+2x+5}$. Cover up $x-1$ and put $x=1$: $A=\frac{5+5+6}{1+2+5}=\frac{16}8=2$. Multiply out: $5x^2+5x+6=2(x^2+2x+5)+(Bx+C)(x-1)$. Compare the coefficients of $x^2$: $5=2+B$, so $B=3$. Compare the constants: $6=10-C$, so $C=4$. Check with the coefficients of $x$: $5=4+(C-B)=4+1$. So
+\textbf{Solution.} \emph{Why this method.} The denominator has a linear factor and a quadratic factor, and the numerator is not a multiple of the derivative of the denominator.
+
+\medskip\emph{Step 1: degrees.} The numerator has degree $2$, the denominator degree $3$. No division.
+
+\medskip\emph{Step 2: factors.} For $x^2+2x+5$ the discriminant is $b^2-4c=2^2-4\cdot5=-16<0$, so it has no real root and is irreducible.
+%@ m5q | 2**2-4*5 == -16 | 0$, so it has no real root and is irreducible.
+
+\medskip\emph{Step 3: form.} A constant over the linear factor, and $Bx+C$ over the quadratic, because a numerator over a quadratic may have degree $1$:
+\[\frac{5x^2+5x+6}{(x-1)(x^2+2x+5)}=\frac A{x-1}+\frac{Bx+C}{x^2+2x+5}.\]
+
+\medskip\emph{Step 4: clear denominators.}
+\[5x^2+5x+6=A(x^2+2x+5)+(Bx+C)(x-1).\]
+
+\medskip\emph{Step 5: the constants.} Cover up $x-1$ (a simple real root; the rest is $1+2+5=8\ne0$):
+\[A=\frac{5+5+6}{1+2+5}=\frac{16}8=2.\]
+Expand the right side:
+\[5x^2+5x+6=(A+B)x^2+(2A-B+C)x+(5A-C).\]
+\begin{align*}
+x^2:&& 5&=A+B=2+B, & B&=3;\\
+x^0:&& 6&=5A-C=10-C, & C&=4.
+\end{align*}
+%@ m5k | Q(5+5+6,1+2+5) == 2 and 5-2 == 3 and 5*2-6 == 4 | C=10-C, & C&=4.
+
+\medskip\emph{Step 6: check with the unused coefficient of $x$.} $2A-B+C=4-3+4=5$, as required. So
 \[\frac{5x^2+5x+6}{(x-1)(x^2+2x+5)}=\frac2{x-1}+\frac{3x+4}{x^2+2x+5}.\]
-For the second term, $u=x+1$, $a^2=5-1=4$, $a=2$, and $3x+4=3u+1$, so $K=C-\frac{Bb}2=4-3=1$. By Theorem~\ref{thm:pieces}(2),
-\[\int\frac{3x+4}{x^2+2x+5}\,dx=\frac32\ln\left(x^2+2x+5\right)+\frac12\tan^{-1}\frac{x+1}2+C_0 .\]
-Altogether
+%@ m5a | simplify((5*x**2+5*x+6)/((x-1)*(x**2+2*x+5))-(2/(x-1)+(3*x+4)/(x**2+2*x+5))) == 0 and 2*2-3+4 == 5 | }{x^2+2x+5}.\]
+
+\medskip\emph{Step 7: complete the square.}
+\begin{align*}
+x^2+2x+5&=(x^2+2x+1)-1+5 &&\text{(add and subtract $(2/2)^2$)}\\
+&=(x+1)^2+4 &&\text{(perfect square)}
+\end{align*}
+%@ m5s | expand((x+1)**2+4-(x**2+2*x+5)) == 0 | 4 &&\text{(perfect square)}
+
+\medskip\emph{Step 8: substitute.} Put $u=x+1$, so $x=u-1$, $du=dx$, $a=2$, and $3x+4=3(u-1)+4=3u+1$.
+
+\medskip\emph{Step 9: split.}
+\begin{align*}
+\int\frac{3x+4}{x^2+2x+5}\,dx&=3\int\frac{u\,du}{u^2+4}+\int\frac{du}{u^2+4} &&\text{(split $3u+1$)}\\
+&=\frac32\ln(u^2+4)+\frac12\tan^{-1}\frac u2+C_0 &&\text{($w=u^2+4$; table formula)}
+\end{align*}
+This agrees with Theorem~\ref{thm:pieces}(2) with $B=3$ and $K=C-\frac{Bb}2=4-3=1$.
+
+\medskip\emph{Step 10: return to $x$} and add the linear piece $\int\frac{2\,dx}{x-1}=2\ln\lvert x-1\rvert$:
 \[\int\frac{5x^2+5x+6}{(x-1)(x^2+2x+5)}\,dx=2\ln\lvert x-1\rvert+\frac32\ln\left(x^2+2x+5\right)+\frac12\tan^{-1}\frac{x+1}2+C .\]
-%@ m5 | apart((5*x**2+5*x+6)/((x-1)*(x**2+2*x+5)),x) == 2/(x-1)+(3*x+4)/(x**2+2*x+5) and Q(5+5+6,1+2+5) == 2 and expand(2*(x**2+2*x+5)+(3*x+4)*(x-1)-(5*x**2+5*x+6)) == 0 and 4-4*5 == -16 and all(abs((diff(2*log(sqrt((x-1)**2))+Q(3,2)*log(x**2+2*x+5)+atan((x+1)/2)/2,x)-(5*x**2+5*x+6)/((x-1)*(x**2+2*x+5))).subs(x,v).evalf(30)) < 1e-20 for v in (-Q(3,1),Q(1,2),Q(4,1))) | +\frac12\tan^{-1}\frac{x+1}2+C .\]
-\emph{Check.} Differentiate: $\frac2{x-1}+\frac32\cdot\frac{2x+2}{x^2+2x+5}+\frac12\cdot\frac{1/2}{1+\left(\frac{x+1}2\right)^2}=\frac2{x-1}+\frac{3x+3}{x^2+2x+5}+\frac{1}{x^2+2x+5}$, because $\frac14\cdot\frac{1}{1+(x+1)^2/4}=\frac1{4+(x+1)^2}=\frac1{x^2+2x+5}$. The last two terms add to $\frac{3x+4}{x^2+2x+5}$.
+%@ m5 | ANT(2*log(sqrt((x-1)**2))+Q(3,2)*log(x**2+2*x+5)+atan((x+1)/2)/2,(5*x**2+5*x+6)/((x-1)*(x**2+2*x+5)),[-5,-3,0,Q(1,2),2,4]) == 0 | \frac{x+1}2+C .\]
+
+\medskip\emph{Conclusion.} The formula holds on $(-\infty,1)$ and on $(1,\infty)$. The second logarithm needs no bars, since $x^2+2x+5\ge4$.
+
+\medskip\emph{Check.} Differentiate:
+\begin{align*}
+\frac d{dx}\Big[\frac32\ln(x^2+2x+5)\Big]&=\frac32\cdot\frac{2x+2}{x^2+2x+5}=\frac{3x+3}{x^2+2x+5}\\
+\frac d{dx}\Big[\frac12\tan^{-1}\frac{x+1}2\Big]&=\frac12\cdot\frac{1/2}{1+(x+1)^2/4}=\frac1{4+(x+1)^2}=\frac1{x^2+2x+5}
+\end{align*}
+Their sum is $\frac{3x+4}{x^2+2x+5}$, and the first term of the answer gives $\frac2{x-1}$.
+%@ m5d | simplify(diff(Q(3,2)*log(x**2+2*x+5)+atan((x+1)/2)/2,x)-(3*x+4)/(x**2+2*x+5)) == 0 | $\frac2{x-1}$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.8cm,y=3.2cm]
+  \draw[->] (-7.3,0) -- (5.8,0) node[right] {$x$};
+  \draw[->] (0,-0.9) -- (0,1.05) node[above] {$y$};
+  \draw[dashed,gray] (-1,-0.85) -- (-1,0.95);
+  \draw[thick,red!70!black] plot[domain=-7:5,samples=120] (\x,{3*(\x+1)/((\x+1)*(\x+1)+4)});
+  \draw[thick,blue!70!black,dashed] plot[domain=-7:5,samples=120] (\x,{1/((\x+1)*(\x+1)+4)});
+  \fill (1,0.75) circle (2pt);
+%@ f5-a | Q(3*(1+1),(1+1)**2+4) == Q(75,100) | ) circle (2pt);
+  \fill (-3,-0.75) circle (2pt);
+%@ f5-b | Q(3*(-3+1),(-3+1)**2+4) == -Q(75,100) | -0.75) circle (2pt);
+  \fill (-1,0.25) circle (2pt);
+%@ f5-c | Q(1,(-1+1)**2+4) == Q(25,100) | 25) circle (2pt);
+  \node[font=\small] at (1.4,0.9) {$(1,\,3/4)$};
+  \node[font=\small] at (-3.4,-0.9) {$(-3,\,-3/4)$};
+  \node[font=\small] at (-1.75,0.42) {$1/4$};
+  \node[font=\small] at (-1,-1) {$x=-1$};
+  \draw[thick,red!70!black] (1.9,-0.4) -- (2.5,-0.4) node[right,font=\small,text=black] {$3(x+1)/q$};
+  \draw[thick,blue!70!black,dashed] (1.9,-0.6) -- (2.5,-0.6) node[right,font=\small,text=black] {$1/q$};
+\end{tikzpicture}\\*[4pt]
+\small The two parts of the quadratic piece, with $q=x^2+2x+5$. About $x=-1$ the first is odd (it integrates to $\frac32\ln q$) and the second is even (it integrates to $\frac12\tan^{-1}\frac{x+1}2$).
+\end{center}
 \end{exmp}
 
 \begin{think}{Why every power?}{allpowers}
@@ -288,31 +712,74 @@ Why does the decomposition of $\frac P{(x-1)^2}$ need both $\frac A{x-1}$ and $\
 \begin{exmp}{A repeated irreducible quadratic factor}{m6}
 Evaluate $\displaystyle\int\frac{2x^3+4x^2+3x+1}{x\,(x^2+1)^2}\,dx$.
 
-\textbf{Solution.} The degree $3$ is less than $5$. The form (Theorem~\ref{thm:pfd}; the quadratic $x^2+1$ is repeated, so both powers appear) is
+\textbf{Solution.} \emph{Why this method.} The factor $x^2+1$ appears twice, so both of its powers occur in the decomposition, and the second one will need the reduction formula.
+
+\medskip\emph{Step 1: degrees.} The numerator has degree $3$, the denominator degree $5$. No division.
+
+\medskip\emph{Step 2: factors.} $x$ is linear. For $x^2+1$, $b^2-4c=0-4=-4<0$: irreducible.
+
+\medskip\emph{Step 3: form.}
 \[\frac{2x^3+4x^2+3x+1}{x(x^2+1)^2}=\frac Ax+\frac{Bx+C}{x^2+1}+\frac{Dx+E}{(x^2+1)^2}.\]
-Multiply by $x(x^2+1)^2$ and expand:
+There are five unknowns, equal to the degree of the denominator.
+
+\medskip\emph{Step 4: clear denominators.}
 \[2x^3+4x^2+3x+1=A(x^2+1)^2+(Bx+C)\,x\,(x^2+1)+(Dx+E)\,x .\]
-Put $x=0$: $1=A$. Now compare coefficients, with $A=1$, since $A(x^2+1)^2=x^4+2x^2+1$ and $(Bx+C)x(x^2+1)=Bx^4+Cx^3+Bx^2+Cx$ and $(Dx+E)x=Dx^2+Ex$:
-\[x^4:\ 0=1+B;\quad x^3:\ 2=C;\quad x^2:\ 4=2+B+D;\quad x:\ 3=C+E;\quad x^0:\ 1=A.\]
-So $B=-1$, $C=2$, $D=4-2-B=3$, $E=3-C=1$. Thus
-\[\frac{2x^3+4x^2+3x+1}{x(x^2+1)^2}=\frac1x-\frac{x-2}{x^2+1}+\frac{3x+1}{(x^2+1)^2}.\]
-%@ m6a | apart((2*x**3+4*x**2+3*x+1)/(x*(x**2+1)**2),x) == 1/x-(x-2)/(x**2+1)+(3*x+1)/(x**2+1)**2 and expand((x**2+1)**2+(-x+2)*x*(x**2+1)+(3*x+1)*x-(2*x**3+4*x**2+3*x+1)) == 0 | =\frac1x-\frac{x-2}{x^2+1}+\frac{3x+1}{(x^2+1)^2}.\]
-Integrate each piece. The first is $\ln\lvert x\rvert$. For the second, $-\frac{x-2}{x^2+1}=-\frac x{x^2+1}+\frac2{x^2+1}$ gives $-\frac12\ln(x^2+1)+2\tan^{-1}x$. For the third, here $b=0$, $c=1$, $a=1$, $u=x$, $B=3$, $K=1$, $n=2$. By Theorem~\ref{thm:pieces}(3), $\int\frac{3x\,dx}{(x^2+1)^2}=-\frac3{2(x^2+1)}$ and, with the reduction formula for $n=1$ ($a=1$),
+
+\medskip\emph{Step 5: substitute the real root.} At $x=0$ the last two terms vanish: $1=A$.
+
+\medskip\emph{Step 6: expand each product.}
+\begin{align*}
+A(x^2+1)^2&=x^4+2x^2+1 &&\text{(with $A=1$)}\\
+(Bx+C)\,x\,(x^2+1)&=Bx^4+Cx^3+Bx^2+Cx\\
+(Dx+E)\,x&=Dx^2+Ex
+\end{align*}
+
+\medskip\emph{Step 7: equate coefficients and eliminate.}
+\begin{align*}
+x^4:&& 0&=1+B, & B&=-1;\\
+x^3:&& 2&=C, & C&=2;\\
+x^2:&& 4&=2+B+D, & D&=4-2-(-1)=3;\\
+x^1:&& 3&=C+E, & E&=3-2=1;\\
+x^0:&& 1&=1 &&\text{(consistent)}
+\end{align*}
+%@ m6k | 4-2-(-1) == 3 and 3-2 == 1 | 1 &&\text{(consistent)}
+
+\medskip\emph{Step 8: check at $x=1$.} The left side is $\frac{10}4$. The right side is $1+\frac{-1+2}2+\frac{3+1}4=1+\frac12+1=\frac52$. So
+\[\frac{2x^3+4x^2+3x+1}{x(x^2+1)^2}=\frac1x+\frac{-x+2}{x^2+1}+\frac{3x+1}{(x^2+1)^2}.\]
+%@ m6a | Q(10,4) == 1+Q(-1+2,2)+Q(3+1,4) and simplify((2*x**3+4*x**2+3*x+1)/(x*(x**2+1)**2)-(1/x+(-x+2)/(x**2+1)+(3*x+1)/(x**2+1)**2)) == 0 | {(x^2+1)^2}.\]
+
+\medskip\emph{Step 9: the first two pieces.} $\int\frac{dx}x=\ln\lvert x\rvert$. The quadratic $x^2+1$ is already a completed square ($u=x$, $a=1$), so
+\[\int\frac{-x+2}{x^2+1}\,dx=-\int\frac{x\,dx}{x^2+1}+2\int\frac{dx}{x^2+1}=-\frac12\ln(x^2+1)+2\tan^{-1}x .\]
+%@ m6p | ANT(-log(x**2+1)/2+2*atan(x),(-x+2)/(x**2+1),[-3,0,2]) == 0 | \tan^{-1}x .\]
+
+\medskip\emph{Step 10: the repeated piece, logarithm-type part.} With $w=x^2+1$, $dw=2x\,dx$:
+\[\int\frac{3x\,dx}{(x^2+1)^2}=\frac32\int w^{-2}\,dw=-\frac3{2w}=-\frac3{2(x^2+1)} .\]
+%@ m6q | ANT(-Q(3,2)/(x**2+1),3*x/(x**2+1)**2,[-3,1,2]) == 0 | {2(x^2+1)} .\]
+
+\medskip\emph{Step 11: the reduction part.} The reduction formula of Theorem~\ref{thm:pieces}(3) with $n=1$ and $a=1$ gives
 \[I_2(x)=\frac{x}{2(x^2+1)}+\frac12\,I_1(x)=\frac x{2(x^2+1)}+\frac12\tan^{-1}x .\]
-Adding the pieces,
-\[\int\ldots\,dx=\ln\lvert x\rvert-\frac12\ln(x^2+1)+2\tan^{-1}x-\frac3{2(x^2+1)}+\frac x{2(x^2+1)}+\frac12\tan^{-1}x+C ,\]
-that is
-\[\ln\lvert x\rvert-\frac12\ln\left(x^2+1\right)+\frac52\tan^{-1}x+\frac{x-3}{2(x^2+1)}+C .\]
-%@ m6b | all(abs((diff(log(sqrt((x)**2))-log(x**2+1)/2+Q(5,2)*atan(x)+(x-3)/(2*(x**2+1)),x)-(2*x**3+4*x**2+3*x+1)/(x*(x**2+1)**2)).subs(x,v).evalf(30)) < 1e-20 for v in (-Q(2,1),Q(1,3),Q(3,1))) and simplify(diff(x/(2*(x**2+1))+atan(x)/2,x)-1/(x**2+1)**2) == 0 | \frac52\tan^{-1}x+\frac{x-3}{2(x^2+1)}+C .\]
-\emph{Check.} Differentiate the answer. The quotient rule gives $\frac{d}{dx}\frac{x-3}{2(x^2+1)}=\frac{(x^2+1)-2x(x-3)}{2(x^2+1)^2}=\frac{-x^2+6x+1}{2(x^2+1)^2}$. The other terms give $\frac1x-\frac x{x^2+1}+\frac5{2(x^2+1)}$. Over the common denominator $2(x^2+1)^2$ the last term and the quotient-rule term add to $\frac{5(x^2+1)-x^2+6x+1}{2(x^2+1)^2}=\frac{2x^2+3x+3}{(x^2+1)^2}$, which equals $\frac2{x^2+1}+\frac{3x+1}{(x^2+1)^2}$. So the derivative is $\frac1x-\frac x{x^2+1}+\frac2{x^2+1}+\frac{3x+1}{(x^2+1)^2}$, the three pieces.
-%@ m6c | simplify(diff((x-3)/(2*(x**2+1)),x)-(-x**2+6*x+1)/(2*(x**2+1)**2)) == 0 and simplify(5*(x**2+1)/(2*(x**2+1)**2)+(-x**2+6*x+1)/(2*(x**2+1)**2)-(2*x**2+3*x+3)/(x**2+1)**2) == 0 and simplify(2/(x**2+1)+(3*x+1)/(x**2+1)**2-(2*x**2+3*x+3)/(x**2+1)**2) == 0 | which equals $\frac2{x^2+1}+\frac{3x+1}{(x^2+1)^2}$.
+%@ m6r | ANT(x/(2*(x**2+1))+atan(x)/2,1/(x**2+1)**2,[-3,0,2]) == 0 | \tan^{-1}x .\]
+
+\medskip\emph{Step 12: add the pieces.} The inverse tangents give $2+\frac12=\frac52$, and the two rational terms give $-\frac3{2(x^2+1)}+\frac x{2(x^2+1)}=\frac{x-3}{2(x^2+1)}$. Hence
+\[\int\frac{2x^3+4x^2+3x+1}{x(x^2+1)^2}\,dx=\ln\lvert x\rvert-\frac12\ln\left(x^2+1\right)+\frac52\tan^{-1}x+\frac{x-3}{2(x^2+1)}+C .\]
+%@ m6b | ANT(log(sqrt((x)**2))-log(x**2+1)/2+Q(5,2)*atan(x)+(x-3)/(2*(x**2+1)),(2*x**3+4*x**2+3*x+1)/(x*(x**2+1)**2),[-2,-1,Q(1,3),1,3]) == 0 | (x^2+1)}+C .\]
+
+\medskip\emph{Conclusion.} This holds on $(-\infty,0)$ and on $(0,\infty)$. The two logarithms combine to $\ln\frac{\lvert x\rvert}{\sqrt{x^2+1}}$.
+
+\medskip\emph{Check.} Differentiate the answer. By the quotient rule,
+\[\frac{d}{dx}\frac{x-3}{2(x^2+1)}=\frac{(x^2+1)-2x(x-3)}{2(x^2+1)^2}=\frac{-x^2+6x+1}{2(x^2+1)^2}.\]
+%@ m6c1 | simplify(diff((x-3)/(2*(x**2+1)),x)-(-x**2+6*x+1)/(2*(x**2+1)**2)) == 0 | 2(x^2+1)^2}.\]
+The term $\frac52\tan^{-1}x$ gives $\frac{5}{2(x^2+1)}=\frac{5x^2+5}{2(x^2+1)^2}$. These two add to
+\[\frac{4x^2+6x+6}{2(x^2+1)^2}=\frac{2x^2+3x+3}{(x^2+1)^2}=\frac{2}{x^2+1}+\frac{3x+1}{(x^2+1)^2}.\]
+%@ m6c2 | simplify((4*x**2+6*x+6)/(2*(x**2+1)**2)-(2/(x**2+1)+(3*x+1)/(x**2+1)**2)) == 0 | {(x^2+1)^2}.\]
+With $\frac1x-\frac x{x^2+1}$ from the logarithms, this is the decomposition of Step 8.
 \end{exmp}
 
 \begin{proc}{Integrating a rational function}{pfproc}
 To evaluate $\int\frac{N(x)}{D(x)}\,dx$:
 \begin{enumerate}[nosep]
   \item If $\deg N\ge\deg D$, divide (Theorem~\ref{thm:div}): $\frac ND=Q+\frac RD$ with $\deg R<\deg D$.
-  \item Factor $D$ into linear factors and irreducible quadratics (find a root by trying the divisors of the constant term, then divide it out; a quadratic with $b^2-4c<0$ stays). If $D$ is already a derivative-of-the-bottom situation, stop and use a substitution (Example~\ref{ex:m10}).
+  \item Factor $D$ into linear factors and irreducible quadratics (find a root by trying the divisors of the constant term, then divide it out; a quadratic with $b^2-4c<0$ stays). If the numerator is a constant multiple of $D'$, or another substitution finishes the integral, stop and substitute (Example~\ref{ex:m10}).
   \item Write the form of Theorem~\ref{thm:pfd}: one fraction for each power of each factor, a constant over a linear factor, $Bx+C$ over a quadratic.
   \item Find the numerators: cover-up and the derivative trick for the linear factors (Theorem~\ref{thm:coef}), then equate coefficients or substitute for the rest. Check by adding back, or at one more value of $x$.
   \item Integrate the pieces with Theorem~\ref{thm:pieces}, and integrate $Q$ term by term.
@@ -323,75 +790,228 @@ To evaluate $\int\frac{N(x)}{D(x)}\,dx$:
 \begin{exmp}{Equating coefficients and substituting values: three ways, one answer}{m7}
 Decompose $\dfrac{x^2+3x+7}{(x+1)(x^2+4)}$ and integrate it.
 
-\textbf{Solution.} The form is $\frac A{x+1}+\frac{Bx+C}{x^2+4}$, so $x^2+3x+7=A(x^2+4)+(Bx+C)(x+1)$.
+\textbf{Solution.} \emph{Why this method.} One simple linear and one irreducible quadratic factor is the smallest case in which all three ways of finding constants can be compared.
 
-\emph{Method 1: equate all coefficients.} Expanding, $A(x^2+4)+(Bx+C)(x+1)=(A+B)x^2+(B+C)x+(4A+C)$. So
+\medskip\emph{Setting up.} The degrees are $2<3$: no division. For $x^2+4$, $b^2-4c=-16<0$. So the form has a constant over $x+1$ and $Bx+C$ over $x^2+4$:
+\[\frac{x^2+3x+7}{(x+1)(x^2+4)}=\frac A{x+1}+\frac{Bx+C}{x^2+4}.\]
+Clearing denominators,
+\[x^2+3x+7=A(x^2+4)+(Bx+C)(x+1).\]
+
+\medskip\emph{Method 1: equate all coefficients.} Expanding the right side gives $(A+B)x^2+(B+C)x+(4A+C)$. So
 \[x^2:\ A+B=1,\qquad x:\ B+C=3,\qquad x^0:\ 4A+C=7.\]
-From the first, $B=1-A$. The second gives $C=3-B=2+A$. The third becomes $4A+2+A=7$, so $A=1$, $B=0$, $C=3$.
+\begin{align*}
+B&=1-A &&\text{(first equation)}\\
+C&=3-B=2+A &&\text{(second equation)}\\
+4A+(2+A)&=7 &&\text{(third equation)}\\
+A&=1,\quad B=0,\quad C=3 &&\text{(back-substitute)}
+\end{align*}
+%@ m7a | solve([a+b-1,b+c-3,4*a+c-7],[a,b,c])[a] == 1 and solve([a+b-1,b+c-3,4*a+c-7],[a,b,c])[c] == 3 | 3 &&\text{(back-substitute)}
 
-\emph{Method 2: substitute values.} Put $x=-1$: $1-3+7=5=5A$, so $A=1$. Put $x=0$: $7=4A+C=4+C$, so $C=3$. Put $x=1$: $11=5A+2(B+C)=5+2B+6$, so $B=0$.
+\medskip\emph{Method 2: substitute values.}
+\begin{align*}
+x=-1:&& 1-3+7&=5A, & A&=1;\\
+x=0:&& 7&=4A+C=4+C, & C&=3;\\
+x=1:&& 11&=5A+2(B+C)=5+2B+6, & B&=0.
+\end{align*}
+%@ m7b | 1-3+7 == 5*1 and 7-4*1 == 3 and Q(11-5-6,2) == 0 | +2B+6, & B&=0.
 
-\emph{Method 3: cover-up and one coefficient.} $A=\frac{(-1)^2+3(-1)+7}{(-1)^2+4}=\frac55=1$ by Theorem~\ref{thm:coef}; then $x^2+3x+7-(x^2+4)=3x+3=(Bx+C)(x+1)$, so $Bx+C=3$.
+\medskip\emph{Method 3: cover-up and subtraction.} By Theorem~\ref{thm:coef} (the root $-1$ is simple),
+\[A=\frac{(-1)^2+3(-1)+7}{(-1)^2+4}=\frac55=1 .\]
+Move the known term to the left:
+\[x^2+3x+7-(x^2+4)=3x+3=3(x+1)=(Bx+C)(x+1),\]
+so $Bx+C=3$.
+%@ m7c | expand(x**2+3*x+7-(x**2+4)-3*(x+1)) == 0 | so $Bx+C=3$.
 
-All three agree: $\dfrac{x^2+3x+7}{(x+1)(x^2+4)}=\dfrac1{x+1}+\dfrac3{x^2+4}$. Check at $x=0$: $\frac74=1+\frac34$. By Theorem~\ref{thm:pieces}(2) with $B=0$, $a=2$, $K=3$:
+\medskip\emph{Check.} All three agree: $\dfrac{x^2+3x+7}{(x+1)(x^2+4)}=\dfrac1{x+1}+\dfrac3{x^2+4}$. At $x=0$: $\frac74=1+\frac34$.
+%@ m7d | simplify((x**2+3*x+7)/((x+1)*(x**2+4))-(1/(x+1)+3/(x**2+4))) == 0 and 1+Q(3,4) == Q(7,4) | \frac74=1+\frac34$.
+
+\medskip\emph{Integrate.} In the second piece $x^2+4$ is already a completed square ($u=x$, $a=2$), and there is no logarithm part because $B=0$:
 \[\int\frac{x^2+3x+7}{(x+1)(x^2+4)}\,dx=\ln\lvert x+1\rvert+\frac32\tan^{-1}\frac x2+C .\]
-%@ m7 | apart((x**2+3*x+7)/((x+1)*(x**2+4)),x) == 1/(x+1)+3/(x**2+4) and expand((1+0)*(x**2+4)+(0*x+3)*(x+1)-(x**2+3*x+7)) == 0 and 1-3+7 == 5*1 and 7 == 4*1+3 and 11 == 5*1+2*(0+3) and Q(7,4) == 1+Q(3,4) and all(abs((diff(log(sqrt((x+1)**2))+Q(3,2)*atan(x/2),x)-(x**2+3*x+7)/((x+1)*(x**2+4))).subs(x,v).evalf(30)) < 1e-20 for v in (-Q(3,1),Q(1,2),Q(5,1))) | =\ln\lvert x+1\rvert+\frac32\tan^{-1}\frac x2+C .\]
-Equating all the coefficients always works, because Theorem~\ref{thm:pfd} says the system has exactly one solution. Substituting the roots of $D$ and the cover-up method are shortcuts that usually need less algebra.
+%@ m7 | ANT(log(sqrt((x+1)**2))+Q(3,2)*atan(x/2),(x**2+3*x+7)/((x+1)*(x**2+4)),[-5,-3,-2,0,Q(1,2),5]) == 0 | \frac x2+C .\]
+
+\medskip\emph{Conclusion.} The formula holds on $(-\infty,-1)$ and on $(-1,\infty)$. Equating all the coefficients always works, because Theorem~\ref{thm:pfd} says the system has exactly one solution. Substituting the roots of $D$ and the cover-up method are shortcuts that usually need less algebra.
+
+\begin{center}
+\begin{tikzpicture}[x=0.65cm,y=0.65cm]
+  \draw[->] (-7.4,0) -- (7.5,0) node[right] {$x$};
+  \draw[->] (0,-4.3) -- (0,4.8) node[above] {$y$};
+  \draw[dashed,gray] (-1,-4) -- (-1,4.5);
+  \begin{scope}
+    \clip (-7.2,-4) rectangle (7.2,4.5);
+    \draw[thick,blue!70!black] plot[domain=-7.2:-1.01,samples=120] (\x,{ln(abs(\x+1))+1.5*atan(\x/2)*3.14159265/180});
+    \draw[thick,blue!70!black] plot[domain=-0.99:7.2,samples=140] (\x,{ln(abs(\x+1))+1.5*atan(\x/2)*3.14159265/180});
+  \end{scope}
+  \fill (0,0) circle (2pt);
+%@ f7-a | log(1)+Q(3,2)*atan(0) == 0 | ) circle (2pt);
+  \fill (2,2.277) circle (2pt);
+%@ f7-b | RND(log(3)+Q(3,2)*atan(1),3) == Q(2277,1000) | 7) circle (2pt);
+  \fill (-2,-1.178) circle (2pt);
+%@ f7-c | RND(log(1)+Q(3,2)*atan(-1),3) == -Q(1178,1000) | 8) circle (2pt);
+  \node[font=\small] at (1.9,3.5) {$(2,\,2.277)$};
+  \node[font=\small] at (-3.4,-1.9) {$(-2,\,-1.178)$};
+  \node[font=\small] at (-1,-4.4) {$x=-1$};
+\end{tikzpicture}\\*[4pt]
+\small The antiderivative $y=\ln\lvert x+1\rvert+\frac32\tan^{-1}\frac x2$: a logarithm and an inverse tangent, on the two intervals separated by $x=-1$.
+\end{center}
 \end{exmp}
 
 \begin{exmp}{Two forms of the same antiderivative}{m8}
 Evaluate $\displaystyle\int\frac{3}{(x-1)(2x+1)}\,dx$ on $x>1$, in two ways, and compare.
 
-\textbf{Solution.} \emph{First way.} The form is $\frac A{x-1}+\frac B{2x+1}$. Cover up $x-1$ at $x=1$: $A=\frac3{3}=1$. Cover up $2x+1$ at $x=-\frac12$: $B=\frac3{-3/2}=-2$. Then $\frac1{x-1}-\frac2{2x+1}$ (check at $x=2$: $\frac3{5}$ and $1-\frac25=\frac35$), and
-\[\int\left(\frac1{x-1}-\frac2{2x+1}\right)dx=\ln(x-1)-\ln(2x+1)+C_1 .\]
-(Use $u=2x+1$ for the second term: $\int\frac{2\,dx}{2x+1}=\ln\lvert2x+1\rvert$.)
+\textbf{Solution.} \emph{Why this method.} Two distinct linear factors; one of them has leading coefficient $2$, and there are two natural ways to treat it. The degrees are $0<2$, so there is no division.
 
-\emph{Second way.} Factor the $2$ out of the second factor: $\frac3{(x-1)(2x+1)}=\frac{3/2}{(x-1)(x+\frac12)}$, and $\frac1{(x-1)(x+\frac12)}=\frac{2/3}{x-1}-\frac{2/3}{x+\frac12}$ by cover-up. So the integrand is $\frac1{x-1}-\frac1{x+1/2}$ and
+\medskip\emph{First way.} The form is
+\[\frac{3}{(x-1)(2x+1)}=\frac A{x-1}+\frac B{2x+1},\]
+and clearing denominators gives $3=A(2x+1)+B(x-1)$.
+\begin{align*}
+x=1:&& 3&=3A, & A&=1;\\
+x=-\tfrac12:&& 3&=-\tfrac32B, & B&=-2.
+\end{align*}
+\emph{Check at $x=2$:} $\frac3{1\cdot5}=\frac35$ and $1-\frac25=\frac35$.
+%@ m8k | Q(3,2*1+1) == 1 and Q(3,1)/(-Q(1,2)-1) == -2 and 1-Q(2,5) == Q(3,5) | \frac25=\frac35$.
+For the second term put $w=2x+1$, $dw=2\,dx$: $\int\frac{2\,dx}{2x+1}=\int\frac{dw}w=\ln\lvert w\rvert$. On $x>1$ both $x-1$ and $2x+1$ are positive, so
+\[\int\left(\frac1{x-1}-\frac2{2x+1}\right)dx=\ln(x-1)-\ln(2x+1)+C_1 .\]
+%@ m8a | ANT(log(x-1)-log(2*x+1),3/((x-1)*(2*x+1)),[2,3,Q(7,2)]) == 0 | \ln(2x+1)+C_1 .\]
+
+\medskip\emph{Second way.} Factor the $2$ out of the second factor, $2x+1=2\big(x+\frac12\big)$:
+\[\frac3{(x-1)(2x+1)}=\frac{3/2}{(x-1)(x+\frac12)}.\]
+By cover-up, $\frac{3/2}{(x-1)(x+1/2)}$ has numerator $\frac{3/2}{1+1/2}=1$ over $x-1$ and $\frac{3/2}{-1/2-1}=-1$ over $x+\frac12$. Since $x+\frac12>0$,
 \[\int\left(\frac1{x-1}-\frac1{x+1/2}\right)dx=\ln(x-1)-\ln\left(x+\tfrac12\right)+C_2 .\]
-\emph{Comparison.} The two answers look different. Since $\ln(2x+1)=\ln2+\ln\left(x+\frac12\right)$, the first answer is $\ln(x-1)-\ln\left(x+\frac12\right)-\ln2+C_1$. They are both antiderivatives of the same function on an interval, so they differ by a constant, and they do: $C_2=C_1-\ln2$. Neither is wrong. (For $x<-\frac12$ or other intervals the absolute values must be restored.)
-%@ m8 | simplify(apart(3/((x-1)*(2*x+1)),x)-(1/(x-1)-2/(2*x+1))) == 0 and Q(3,3) == 1 and Q(3,1)/(-Q(3,2)) == -2 and Q(3,5) == 1-Q(2,5) and simplify(3/((x-1)*(2*x+1))-(1/(x-1)-1/(x+Q(1,2)))) == 0 and all(abs((log(v+Q(1,2))-log(2*v+1)+log(2)).evalf(30)) < 1e-20 for v in (Q(2,1),Q(5,1),Q(7,3))) | $C_2=C_1-\ln2$. Neither is wrong.
+%@ m8b | Q(3,2)/(1+Q(1,2)) == 1 and Q(3,2)/(-Q(1,2)-1) == -1 and ANT(log(x-1)-log(x+Q(1,2)),3/((x-1)*(2*x+1)),[2,3,5]) == 0 | \right)+C_2 .\]
+
+\medskip\emph{Comparison.} The two answers look different. For $x>1$,
+\begin{align*}
+\ln(2x+1)&=\ln\Big(2\big(x+\tfrac12\big)\Big)=\ln2+\ln\big(x+\tfrac12\big) &&\text{(logarithm of a product)}\\
+\ln(x-1)-\ln(2x+1)&=\Big[\ln(x-1)-\ln\big(x+\tfrac12\big)\Big]-\ln2
+\end{align*}
+%@ m8c | NUM((log(2-1)-log(2*2+1)),(log(2-1)-log(2+Q(1,2)))-log(2)) == 0 | \big)\Big]-\ln2
+So the first function is the second one minus $\ln2$, and the two families are the same when $C_2=C_1-\ln2$. Neither is wrong. On the other intervals, $(-\infty,-\frac12)$ and $(-\frac12,1)$, the absolute values must be restored; the same difference $\ln2$ appears there.
+
+\begin{center}
+\begin{tikzpicture}[x=1.7cm,y=1.1cm]
+  \draw[->] (0.7,0) -- (5.6,0) node[right] {$x$};
+  \draw[->] (1,-3.6) -- (1,0.9) node[above] {$y$};
+  \begin{scope}
+    \clip (1,-3.5) rectangle (5.4,0.7);
+    \draw[thick,blue!70!black] plot[domain=1.02:5.3,samples=100] (\x,{ln(\x-1)-ln(2*\x+1)});
+    \draw[thick,red!70!black,dashed] plot[domain=1.02:5.3,samples=100] (\x,{ln(\x-1)-ln(\x+0.5)});
+  \end{scope}
+  \draw[<->] (2,-1.57) -- (2,-0.96);
+  \fill (2,-1.609) circle (2pt);
+%@ f8-a | RND(log(1)-log(5),3) == -Q(1609,1000) | ) circle (2pt);
+  \fill (2,-0.916) circle (2pt);
+%@ f8-b | RND(log(1)-log(Q(5,2)),3) == -Q(916,1000) | 6) circle (2pt);
+  \node[font=\small] at (2.3,-1.9) {$-1.609$};
+  \node[font=\small] at (1.65,-0.6) {$-0.916$};
+  \node[font=\small] at (2.35,-1.3) {$\ln2$};
+  \node[above,font=\small] at (5,0) {$5$};
+  \draw (5,0) -- (5,0.08);
+  \node[above,font=\small] at (2,0) {$2$};
+  \draw (2,-0.08) -- (2,0.08);
+  \draw[thick,red!70!black,dashed] (3.4,-2.2) -- (3.8,-2.2) node[right,font=\small,text=black] {second form};
+  \draw[thick,blue!70!black] (3.4,-2.8) -- (3.8,-2.8) node[right,font=\small,text=black] {first form};
+\end{tikzpicture}\\*[4pt]
+\small The two antiderivatives with $C_1=C_2=0$ on $x>1$: at every $x$ their vertical distance is $\ln2\approx0.693$.
+\end{center}
 \end{exmp}
 
 \begin{exmp}{An application: logistic growth}{m9}
 A population $P(t)$ (in thousands) grows according to $\dfrac{dP}{dt}=\dfrac{P(50-P)}{500}$ with $P(0)=5$. Find $P(t)$ and the time at which $P=25$.
 
-\textbf{Solution.} Separate: $\dfrac{dP}{P(50-P)}=\dfrac{dt}{500}$ (for $0<P<50$). Partial fractions: $\frac1{P(50-P)}=\frac AP+\frac B{50-P}$ gives $1=A(50-P)+BP$; at $P=0$: $A=\frac1{50}$; at $P=50$: $B=\frac1{50}$. So
-\[\frac1{50}\int\left(\frac1P+\frac1{50-P}\right)dP=\frac1{50}\Big(\ln P-\ln(50-P)\Big)=\frac1{50}\ln\frac P{50-P}=\frac t{500}+C .\]
-(The integral of $\frac1{50-P}$ is $-\ln\lvert50-P\rvert$, by the substitution $w=50-P$.) Multiply by $50$: $\ln\frac P{50-P}=\frac t{10}+C_1$. At $t=0$, $P=5$: $\ln\frac5{45}=C_1=-\ln9$. So $\frac P{50-P}=\frac{e^{t/10}}9$; solving, $9P=(50-P)e^{t/10}$, $P\,(9+e^{t/10})=50e^{t/10}$, and
-\[P(t)=\frac{50\,e^{t/10}}{9+e^{t/10}}=\frac{50}{1+9e^{-t/10}} .\]
-%@ m9a | apart(1/(Symbol('P')*(50-Symbol('P'))),Symbol('P')) == Q(1,50)/Symbol('P')-Q(1,50)/(Symbol('P')-50) and simplify(diff(50/(1+9*exp(-t/10)),t)-(50/(1+9*exp(-t/10)))*(50-50/(1+9*exp(-t/10)))/500) == 0 and (50/(1+9*exp(-t/10))).subs(t,0) == 5 | P(t)=\frac{50\,e^{t/10}}{9+e^{t/10}}=\frac{50}{1+9e^{-t/10}} .\]
-Check the differential equation: with $P=\frac{50}{1+9e^{-t/10}}$ we get $50-P=\frac{450e^{-t/10}}{1+9e^{-t/10}}$ and $\frac{dP}{dt}=\frac{45e^{-t/10}}{(1+9e^{-t/10})^2}=\frac{P(50-P)}{500}$. Now $P=25$ means $\frac P{50-P}=1$, so $e^{t/10}=9$ and $t=10\ln9\approx21.97$.
-%@ m9b | simplify(50-50/(1+9*exp(-t/10))-450*exp(-t/10)/(1+9*exp(-t/10))) == 0 and simplify(diff(50/(1+9*exp(-t/10)),t)-45*exp(-t/10)/(1+9*exp(-t/10))**2) == 0 and (50/(1+9*exp(-t/10))).subs(t,10*log(9)) == 25 and abs((10*log(9)).evalf()-21.97) < 0.01 | $t=10\ln9\approx21.97$.
-The population grows slowly at first, fastest when it is half of the limit $50$, and then levels off at $50$ thousand (the limit of $P$ as $t\to\infty$ is $50$). Figure~3 shows the curve.
+\textbf{Solution.} \emph{Why this method.} The right side depends only on $P$, so we separate the variables, and the integral in $P$ is a rational function.
+
+\medskip\emph{Step 1: separate.} We look for the solution while $0<P<50$ (it starts at $5$), and check at the end that it stays there. Dividing by $P(50-P)>0$,
+\[\frac{dP}{P(50-P)}=\frac{dt}{500}.\]
+
+\medskip\emph{Step 2: decompose.} The degrees are $0<2$, and the factors $P$ and $50-P$ are distinct and linear:
+\[\frac1{P(50-P)}=\frac AP+\frac B{50-P},\qquad 1=A(50-P)+BP.\]
+\begin{align*}
+P=0:&& 1&=50A, & A&=\tfrac1{50};\\
+P=50:&& 1&=50B, & B&=\tfrac1{50}.
+\end{align*}
+\emph{Check at $P=25$:} $\frac1{625}$ on the left, $\frac1{50}\big(\frac1{25}+\frac1{25}\big)=\frac1{625}$ on the right.
+%@ m9k | Q(1,50)*(Q(1,25)+Q(1,25)) == Q(1,625) | 5}$ on the right.
+
+\medskip\emph{Step 3: integrate.} With $w=50-P$, $dw=-dP$, we get $\int\frac{dP}{50-P}=-\ln\lvert50-P\rvert$. Since $0<P<50$, both $P$ and $50-P$ are positive:
+\[\frac1{50}\Big(\ln P-\ln(50-P)\Big)=\frac t{500}+C,\qquad\text{that is}\qquad\frac1{50}\ln\frac P{50-P}=\frac t{500}+C .\]
+%@ m9i | ANT((log(x)-log(50-x))/50,1/(x*(50-x)),[5,10,40]) == 0 | \frac t{500}+C .\]
+
+\medskip\emph{Step 4: the constant.} Multiply by $50$ and write $C_1=50C$: $\ln\frac P{50-P}=\frac t{10}+C_1$. At $t=0$, $P=5$:
+\[C_1=\ln\frac5{45}=\ln\frac19=-\ln9 .\]
+%@ m9c | NUM(log(Q(5,45)),-log(9)) == 0 | \ln\frac19=-\ln9 .\]
+
+\medskip\emph{Step 5: solve for $P$.}
+\begin{align*}
+\frac P{50-P}&=e^{t/10-\ln9}=\frac{e^{t/10}}9 &&\text{(exponentiate)}\\
+9P&=(50-P)\,e^{t/10} &&\text{(clear denominators)}\\
+P\,\big(9+e^{t/10}\big)&=50\,e^{t/10} &&\text{(collect $P$)}\\
+P(t)&=\frac{50\,e^{t/10}}{9+e^{t/10}}=\frac{50}{1+9e^{-t/10}} &&\text{(divide by $e^{t/10}$)}
+\end{align*}
+%@ m9a | (50/(1+9*exp(-t/10))).subs(t,0) == 5 and simplify(50*exp(t/10)/(9+exp(t/10))-50/(1+9*exp(-t/10))) == 0 | by $e^{t/10}$)}
+
+\medskip\emph{Step 6: check the equation and the range.} The denominator exceeds $1$, so $0<P<50$ for all $t$, as assumed. Also
+\[50-P=\frac{450\,e^{-t/10}}{1+9e^{-t/10}},\qquad\frac{dP}{dt}=\frac{45\,e^{-t/10}}{(1+9e^{-t/10})^2},\]
+%@ m9d | simplify(50-50/(1+9*exp(-t/10))-450*exp(-t/10)/(1+9*exp(-t/10))) == 0 and simplify(diff(50/(1+9*exp(-t/10)),t)-45*exp(-t/10)/(1+9*exp(-t/10))**2) == 0 | {-t/10})^2},\]
+and the product $\frac{P(50-P)}{500}$ equals $\frac{50\cdot450\,e^{-t/10}}{500\,(1+9e^{-t/10})^2}=\frac{45\,e^{-t/10}}{(1+9e^{-t/10})^2}$.
+%@ m9e | Q(50*450,500) == 45 | e^{-t/10})^2}$.
+
+\medskip\emph{Step 7: when is $P=25$?} Then $\frac P{50-P}=1$, so $e^{t/10}=9$ and $t=10\ln9\approx21.97$.
+%@ m9b | NUM((50/(1+9*exp(-t/10))).subs(t,10*log(9)),25) == 0 and RND(10*log(9),2) == Q(2197,100) | \approx21.97$.
+
+\medskip\emph{Conclusion.} $P(t)=\frac{50}{1+9e^{-t/10}}$ thousand for $t\ge0$, and $P=25$ at $t=10\ln9\approx21.97$. Since $P(50-P)=625-(P-25)^2$, the growth rate is largest when $P=25$, where it equals $\frac{625}{500}=1.25$ thousand per unit of time. The population grows slowly at first, fastest at half the limit $50$, and then levels off at $50$ thousand. Figure~3 shows the curve.
+%@ m9f | expand(625-(x-25)**2-x*(50-x)) == 0 and Q(625,500) == Q(125,100) | 3 shows the curve.
 
 \begin{center}
-\begin{tikzpicture}[x=0.16cm,y=0.075cm]
-  \draw[->] (-1,0) -- (52,0) node[right] {$t$};
-  \draw[->] (0,-3) -- (0,58) node[above] {$P$};
-  \draw[dashed] (0,50) -- (50,50);
-  \draw[dashed] (0,25) -- (21.97,25);
-  \draw[dashed] (21.97,0) -- (21.97,25);
-  \draw[thick,blue!70!black] plot[domain=0:50,samples=60] (\x,{50/(1+9*exp(-\x/10)});
-  \fill (0,5) circle (1.5pt) node[left,font=\small] {$5$};
-%@ f3-a | (50/(1+9*exp(-t/10))).subs(t,0) == 5 | \fill (0,5) circle (1.5pt) node[left,font=\small] {$5$};
-  \fill (21.97,25) circle (1.5pt) node[above left,font=\small] {$(21.97,\,25)$};
-%@ f3-b | (50/(1+9*exp(-t/10))).subs(t,10*log(9)) == 25 and abs((10*log(9)).evalf()-21.97) < 0.01 | \fill (21.97,25) circle (1.5pt) node[above left,font=\small] {$(21.97,\,25)$};
-  \node[font=\small,anchor=south east] at (50,50) {$P=50$};
-  \node[font=\small,anchor=north west] at (30,20) {$P=\frac{50}{1+9e^{-t/10}}$};
-\end{tikzpicture}
-\end{center}
-\begin{center}\small Figure 3. The solution $P(t)=\frac{50}{1+9e^{-t/10}}$ starts at $P(0)=5$, passes through $(10\ln9,\,25)\approx(21.97,\,25)$, where growth is fastest, and approaches the dashed horizontal asymptote $P=50$.\end{center}
+\begin{tikzpicture}[x=0.16cm,y=0.085cm]
+  \draw[->] (-1,0) -- (64,0) node[right] {$t$};
+  \draw[->] (0,-3) -- (0,60) node[above] {$P$};
+  \draw[dashed] (0,50) -- (62,50);
+  \draw[dashed,gray] (0,25) -- (21.97,25);
+  \draw[dashed,gray] (21.97,0) -- (21.97,25);
+  \draw[thick,blue!70!black] plot[domain=0:62,samples=80] (\x,{50/(1+9*exp(-\x/10))});
+  \draw[red!70!black] (13.97,15) -- (29.97,35);
+  \fill (0,5) circle (2pt);
+%@ f3-a | (50/(1+9*exp(-t/10))).subs(t,0) == 5 | ) circle (2pt);
+  \node[left,font=\small] at (0,6) {$5$};
+  \fill (21.97,25) circle (2pt);
+%@ f3-b | RND(10*log(9),2) == Q(2197,100) and Q(25*25,500) == Q(125,100) | 25) circle (2pt);
+  \node[font=\small] at (14,28) {$(21.97,\,25)$};
+  \node[left,font=\small] at (0,25) {$25$};
+  \node[left,font=\small] at (0,50) {$50$};
+  \node[below,font=\small] at (21.97,0) {$10\ln9$};
+  \node[font=\small] at (55,55) {$P=50$};
+  \node[font=\small,red!70!black] at (38,29) {slope $1.25$};
+  \node[font=\small] at (52,38) {$P(t)$};
+\end{tikzpicture}\\*[4pt]
+\small Figure 3. The solution $P(t)=\frac{50}{1+9e^{-t/10}}$ starts at $P(0)=5$, passes through $(10\ln9,\,25)\approx(21.97,\,25)$, where growth is fastest (the tangent line there has slope $1.25$), and approaches the dashed horizontal asymptote $P=50$.\end{center}
 \end{exmp}
 
 \begin{exmp}{When partial fractions are not needed}{m10}
 Evaluate (a) $\displaystyle\int\frac{6x^2}{x^3+5}\,dx$; (b) $\displaystyle\int\frac{dx}{x^2+6x+13}$; (c) $\displaystyle\int\frac{x\,dx}{x^2-9}$ on $x>3$.
 
-\textbf{Solution.} (a) The numerator is a multiple of the derivative of the denominator: $\frac d{dx}(x^3+5)=3x^2$. Put $u=x^3+5$, $du=3x^2\,dx$, so $6x^2\,dx=2\,du$ and $\int\frac{2\,du}u=2\ln\lvert u\rvert=2\ln\lvert x^3+5\rvert+C$. Partial fractions would factor $x^3+5$ into a linear and a quadratic factor with ugly roots and give the same answer with much more work.
+\textbf{Solution.} \emph{Why this method.} All three integrands are rational and proper, but each has a feature that allows a shorter route.
 
-(b) The denominator is irreducible ($36-52<0$) and the numerator is constant, so complete the square: $x^2+6x+13=(x+3)^2+4$, and by Theorem~\ref{8.1-thm:quad}(i) with $D=13-9=4$, the integral is $\frac12\tan^{-1}\frac{x+3}2+C$.
+\medskip\emph{(a)} The numerator is a multiple of the derivative of the denominator: $\frac d{dx}(x^3+5)=3x^2$. Put $u=x^3+5$, $du=3x^2\,dx$, so $6x^2\,dx=2\,du$:
+\[\int\frac{6x^2}{x^3+5}\,dx=\int\frac{2\,du}u=2\ln\lvert u\rvert+C=2\ln\lvert x^3+5\rvert+C .\]
+%@ m10a | ANT(2*log(sqrt((x**3+5)**2)),6*x**2/(x**3+5),[-3,-2,-1,1,2]) == 0 | +5\rvert+C .\]
+This holds on each side of $x=-\sqrt[3]5$, the only zero of the denominator. Partial fractions would need that cube root and give the same answer with much more work.
 
-(c) Here $u=x^2-9$, $du=2x\,dx$ gives $\frac12\ln(x^2-9)+C$. Partial fractions give the same result in a different form: $\frac x{(x-3)(x+3)}=\frac{1/2}{x-3}+\frac{1/2}{x+3}$ (cover-up: $\frac3{6}$ and $\frac{-3}{-6}$), so $\frac12\ln(x-3)+\frac12\ln(x+3)=\frac12\ln\left((x-3)(x+3)\right)=\frac12\ln(x^2-9)$, the same function exactly.
-%@ m10 | all(abs((diff(2*log(sqrt((x**3+5)**2)),x)-6*x**2/(x**3+5)).subs(x,v).evalf(30)) < 1e-20 for v in (-Q(1,2),Q(1,1),Q(2,1))) and 36-52 == -16 and 13-9 == 4 and all(abs((diff(atan((x+3)/2)/2,x)-1/(x**2+6*x+13)).subs(x,v).evalf(30)) < 1e-20 for v in (-Q(5,1),Q(0,1),Q(2,1))) and apart(x/(x**2-9),x) == Q(1,2)/(x-3)+Q(1,2)/(x+3) and all(abs((diff(log(x**2-9)/2,x)-x/(x**2-9)).subs(x,v).evalf(30)) < 1e-20 for v in (Q(4,1),Q(7,2),Q(5,1))) and all(abs((log(v-3)/2+log(v+3)/2-log(v**2-9)/2).evalf(30)) < 1e-20 for v in (Q(4,1),Q(7,2),Q(5,1))) | the same function exactly.
+\medskip\emph{(b)} The discriminant is $36-52=-16<0$: the denominator is irreducible and the numerator is constant, so there is nothing to decompose. Complete the square:
+\[x^2+6x+13=(x^2+6x+9)+4=(x+3)^2+4 .\]
+With $u=x+3$, $du=dx$, $a=2$,
+\[\int\frac{dx}{x^2+6x+13}=\int\frac{du}{u^2+4}=\frac12\tan^{-1}\frac{x+3}2+C\qquad\text{for all }x.\]
+%@ m10b | 36-4*13 == -16 and ANT(atan((x+3)/2)/2,1/(x**2+6*x+13),[-5,0,2]) == 0 | 2+C\qquad\text{for all }x.\]
+
+\medskip\emph{(c), by substitution.} Here $u=x^2-9$, $du=2x\,dx$, and $u>0$ for $x>3$:
+\[\int\frac{x\,dx}{x^2-9}=\frac12\int\frac{du}u=\frac12\ln(x^2-9)+C .\]
+%@ m10c | ANT(log(x**2-9)/2,x/(x**2-9),[4,5,7]) == 0 | \ln(x^2-9)+C .\]
+
+\medskip\emph{(c), by partial fractions.} By cover-up the numerator over $x-3$ is $\frac3{3+3}=\frac12$ and over $x+3$ it is $\frac{-3}{-3-3}=\frac12$:
+\[\frac x{(x-3)(x+3)}=\frac{1/2}{x-3}+\frac{1/2}{x+3}.\]
+%@ m10d | Q(3,3+3) == Q(1,2) and Q(-3,-3-3) == Q(1,2) and simplify(x/(x**2-9)-(1/(x-3)+1/(x+3))/2) == 0 | \frac{1/2}{x+3}.\]
+So the integral is $\frac12\ln(x-3)+\frac12\ln(x+3)+C=\frac12\ln\big((x-3)(x+3)\big)+C=\frac12\ln(x^2-9)+C$: the same function exactly.
+
+\medskip\emph{Conclusion.} Look for a substitution before decomposing.
 \end{exmp}
 
 \begin{think}{Always decompose?}{when}
@@ -400,41 +1020,154 @@ Before using partial fractions, what two questions can you ask about an integran
 
 \subsection*{Making an integrand rational}
 
-Not every integrand that leads to partial fractions starts as a rational function. A substitution may turn it into one. If $e^x$ is the only appearance of $x$, put $u=e^x$ ($dx=\frac{du}u$). If the integrand is a rational function of $\sin x$ and $\cos x$, the substitution $t=\tan\frac x2$ makes it a rational function of $t$ (Example~\ref{ex:b14}), and so every such integral can in principle be done by partial fractions; it is often not the shortest route, and the section on integration strategies compares the methods. For $\sqrt[n]{ax+b}$, put $u=\sqrt[n]{ax+b}$.
+Not every integrand that leads to partial fractions starts as a rational function. A substitution may turn it into one. If $e^x$ is the only way in which $x$ appears, put $u=e^x$ ($dx=\frac{du}u$). If the integrand is a rational function of $\sin x$ and $\cos x$, the substitution $t=\tan\frac x2$ makes it a rational function of $t$ (Example~\ref{ex:b14}), and so every such integral can in principle be done by partial fractions; it is often not the shortest route, and the section on integration strategies compares the methods. For $\sqrt[n]{ax+b}$, put $u=\sqrt[n]{ax+b}$.
 
 \begin{exmp}{A substitution that produces a rational function}{m11}
 Evaluate $\displaystyle\int\frac{dx}{1+e^x}$.
 
-\textbf{Solution.} Let $u=e^x$, so $du=e^x\,dx=u\,dx$ and $dx=\frac{du}u$. Then
+\textbf{Solution.} \emph{Why this method.} The variable appears only through $e^x$, so $u=e^x$ makes the integrand rational.
+
+\medskip\emph{Step 1: substitute.} Let $u=e^x>0$, so $du=e^x\,dx=u\,dx$ and $dx=\frac{du}u$:
 \[\int\frac{dx}{1+e^x}=\int\frac{du}{u(1+u)} .\]
-This is rational and proper. Cover-up: $\frac1{u(1+u)}=\frac Au+\frac B{1+u}$, $A=\frac11=1$ (at $u=0$), $B=\frac1{-1}=-1$ (at $u=-1$). So $\int\left(\frac1u-\frac1{1+u}\right)du=\ln u-\ln(1+u)=\ln\frac u{1+u}$, since $u>0$. Back in $x$: $\ln\frac{e^x}{1+e^x}=x-\ln(1+e^x)$. Therefore
-\[\int\frac{dx}{1+e^x}=x-\ln\left(1+e^x\right)+C .\]
-%@ m11 | apart(1/(Symbol('u')*(1+Symbol('u'))),Symbol('u')) == 1/Symbol('u')-1/(1+Symbol('u')) and all(abs((log(exp(v)/(1+exp(v)))-(v-log(1+exp(v)))).evalf(30)) < 1e-20 for v in (-Q(3,1),Q(0,1),Q(2,1))) and all(abs((diff(x-log(1+exp(x)),x)-1/(1+exp(x))).subs(x,v).evalf(30)) < 1e-20 for v in (-Q(2,1),Q(1,2),Q(3,1))) | \int\frac{dx}{1+e^x}=x-\ln\left(1+e^x\right)+C .\]
-\emph{Check.} $\frac d{dx}\left(x-\ln(1+e^x)\right)=1-\frac{e^x}{1+e^x}=\frac1{1+e^x}$.
+
+\medskip\emph{Step 2: decompose.} The degrees are $0<2$; the factors $u$ and $1+u$ are distinct and linear:
+\[\frac1{u(1+u)}=\frac Au+\frac B{1+u},\qquad1=A(1+u)+Bu .\]
+At $u=0$: $A=1$. At $u=-1$: $1=-B$, so $B=-1$. Check at $u=1$: $\frac12=1-\frac12$.
+%@ m11k | 1-Q(1,2) == Q(1,2) | \frac12=1-\frac12$.
+
+\medskip\emph{Step 3: integrate.} Since $u>0$, both $u$ and $1+u$ are positive:
+\[\int\Big(\frac1u-\frac1{1+u}\Big)du=\ln u-\ln(1+u)+C .\]
+
+\medskip\emph{Step 4: return to $x$.} $\ln e^x-\ln(1+e^x)=x-\ln(1+e^x)$. Therefore
+\[\int\frac{dx}{1+e^x}=x-\ln\left(1+e^x\right)+C\qquad\text{for all }x.\]
+%@ m11 | ANT(x-log(1+exp(x)),1/(1+exp(x)),[-3,0,2]) == 0 | 1+e^x\right)+C\qquad\text{for all }x.\]
+
+\medskip\emph{Check.} $\frac d{dx}\big(x-\ln(1+e^x)\big)=1-\frac{e^x}{1+e^x}=\frac1{1+e^x}$.
+%@ m11d | NUM(1-exp(2)/(1+exp(2)),1/(1+exp(2))) == 0 | \frac1{1+e^x}$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.9cm,y=0.9cm]
+  \draw[->] (-4.4,0) -- (4.6,0) node[right] {$x$};
+  \draw[->] (0,-4.2) -- (0,1.5) node[above] {$y$};
+  \draw[dashed,gray] (-4,-4) -- (1,1);
+  \draw[thick,blue!70!black] plot[domain=-4:4.3,samples=100] (\x,{\x-ln(1+exp(\x))});
+  \fill (0,-0.693) circle (2pt);
+%@ f11-a | RND(0-log(1+1),3) == -Q(693,1000) | ) circle (2pt);
+  \node[font=\small] at (0.9,-1.05) {$(0,\,-\ln2)$};
+  \node[font=\small] at (-1.4,0.7) {$y=x$};
+  \node[font=\small] at (2.9,0.45) {$y\to0$};
+\end{tikzpicture}\\*[4pt]
+\small The antiderivative $y=x-\ln(1+e^x)$. Its slope $1/(1+e^x)$ tends to $1$ on the left, where the graph approaches the line $y=x$, and to $0$ on the right, where it levels off at $0$.
+\end{center}
 \end{exmp}
 
 \begin{exmp}{A challenging example: division, a repeated factor and a quadratic}{m12}
 Evaluate $\displaystyle\int\frac{x^5+x^4+3x^3+3x^2+10}{x^4-4x+3}\,dx$.
 
-\textbf{Solution.} \emph{Divide.} The numerator has degree $5>4$. $x^5\div x^4=x$ and $x(x^4-4x+3)=x^5-4x^2+3x$; the difference is $x^4+3x^3+7x^2-3x+10$. Then $x^4\div x^4=1$ and $1\cdot(x^4-4x+3)$; the difference is $3x^3+7x^2+x+7$. So the quotient is $x+1$ and the remainder is $R=3x^3+7x^2+x+7$ (degree $3<4$).
+\textbf{Solution.} \emph{Why this method.} The fraction is improper and the denominator is not yet factored: every step of the procedure is needed.
 
-\emph{Factor the denominator.} $D(1)=1-4+3=0$, so $x-1$ is a factor; $D=(x-1)(x^3+x^2+x-3)$ by division. The cubic is again $0$ at $x=1$: $x^3+x^2+x-3=(x-1)(x^2+2x+3)$. So $D=(x-1)^2(x^2+2x+3)$, and $x^2+2x+3$ has $b^2-4c=4-12=-8<0$.
+\medskip\emph{Step 1: long division.} The degrees are $5>4$. Write $D=x^4-4x+3$.
+\begin{align*}
+x^5\div x^4&=x &&\text{(first quotient term)}\\
+x\cdot D&=x^5-4x^2+3x &&\text{(multiply back)}\\
+\text{difference}&=x^4+3x^3+7x^2-3x+10 &&\text{(subtract from numerator)}\\
+x^4\div x^4&=1 &&\text{(second quotient term)}\\
+1\cdot D&=x^4-4x+3 &&\text{(multiply back)}\\
+\text{difference}&=3x^3+7x^2+x+7 &&\text{(subtract; degree $3<4$)}
+\end{align*}
+The quotient is $x+1$, the remainder $R=3x^3+7x^2+x+7$.
 
-\emph{Form.} $\dfrac R D=\dfrac A{x-1}+\dfrac B{(x-1)^2}+\dfrac{Fx+H}{x^2+2x+3}$.
+\medskip\emph{Step 2: check.}
+\begin{align*}
+(x+1)D+R&=x^5+x^4-4x^2-x+3+3x^3+7x^2+x+7\\
+&=x^5+x^4+3x^3+3x^2+10
+\end{align*}
+%@ m12v | expand((x+1)*(x**4-4*x+3)+3*x**3+7*x**2+x+7-(x**5+x**4+3*x**3+3*x**2+10)) == 0 | 4+3x^3+3x^2+10
 
-\emph{Numerators.} With $E=x^2+2x+3$ and $G=\frac RE$ (Theorem~\ref{thm:coef}): $B=G(1)=\frac{3+7+1+7}{6}=3$, and $G'(x)=\frac{R'E-RE'}{E^2}$ with $R'=9x^2+14x+1$, $E'=2x+2$, so $G'(1)=\frac{24\cdot6-18\cdot4}{36}=\frac{72}{36}=2=A$. Equate the $x^3$ coefficients in $R=A(x-1)E+BE+(Fx+H)(x-1)^2$: $3=A+F$, so $F=1$. Equate the constants: $7=-3A+3B+H=-6+9+H$, so $H=4$. Check at $x=0$: $R(0)=7$ and $A(-1)(3)+B(3)+H(1)=-6+9+4=7$. So
+\medskip\emph{Step 3: factor $D$.} $D(1)=1-4+3=0$, so $x-1$ is a factor. Division gives $D=(x-1)(x^3+x^2+x-3)$. The cubic is again $0$ at $x=1$ ($1+1+1-3=0$), and $x^3+x^2+x-3=(x-1)(x^2+2x+3)$. So
+\[x^4-4x+3=(x-1)^2(x^2+2x+3).\]
+For $x^2+2x+3$, $b^2-4c=4-12=-8<0$: irreducible.
+%@ m12f | expand((x-1)**2*(x**2+2*x+3)-(x**4-4*x+3)) == 0 and 4-4*3 == -8 | 0$: irreducible.
+
+\medskip\emph{Step 4: form.} Both powers of $x-1$, and a linear numerator over the quadratic:
+\[\frac RD=\frac A{x-1}+\frac B{(x-1)^2}+\frac{Fx+H}{x^2+2x+3}.\]
+
+\medskip\emph{Step 5: clear denominators,} with $E=x^2+2x+3$:
+\[R=A(x-1)E+BE+(Fx+H)(x-1)^2 .\]
+
+\medskip\emph{Step 6: $B$ and $A$ by the derivative trick.} Here $r=1$, $m=2$, $E(1)=6\ne0$, $G=\frac RE$ (Theorem~\ref{thm:coef}).
+\begin{align*}
+B&=G(1)=\frac{3+7+1+7}{6}=3\\
+G'&=\frac{R'E-RE'}{E^2},\quad R'=9x^2+14x+1,\quad E'=2x+2 &&\text{(quotient rule)}\\
+A&=G'(1)=\frac{24\cdot6-18\cdot4}{36}=\frac{72}{36}=2 &&\text{($R'(1)=24$, $R(1)=18$)}
+\end{align*}
+%@ m12g | Q(3+7+1+7,6) == 3 and diff((3*x**3+7*x**2+x+7)/(x**2+2*x+3),x).subs(x,1) == 2 | $, $R(1)=18$)}
+
+\medskip\emph{Step 7: $F$ and $H$ from coefficients.} The coefficient of $x^3$ in $R=A(x-1)E+BE+(Fx+H)(x-1)^2$ gives $3=A+F$, so $F=3-2=1$. The constant terms give $7=-3A+3B+H=-6+9+H$, so $H=4$.
+%@ m12h | 3-2 == 1 and 7-(-3*2+3*3) == 4 | +H$, so $H=4$.
+
+\medskip\emph{Step 8: check at $x=-1$.} $R(-1)=-3+7-1+7=10$. The right side is $2(-2)(2)+3\cdot2+3\cdot4=-8+6+12=10$. So
 \[\frac{x^5+x^4+3x^3+3x^2+10}{x^4-4x+3}=x+1+\frac2{x-1}+\frac3{(x-1)^2}+\frac{x+4}{x^2+2x+3}.\]
-%@ m12a | div(x**5+x**4+3*x**3+3*x**2+10,x**4-4*x+3,x) == (x+1,3*x**3+7*x**2+x+7) and expand((x-1)**2*(x**2+2*x+3)-(x**4-4*x+3)) == 0 and 4-12 == -8 and (3*x**3+7*x**2+x+7).subs(x,1)/(x**2+2*x+3).subs(x,1) == 3 and diff((3*x**3+7*x**2+x+7)/(x**2+2*x+3),x).subs(x,1) == 2 and expand(2*(x-1)*(x**2+2*x+3)+3*(x**2+2*x+3)+(x+4)*(x-1)**2-(3*x**3+7*x**2+x+7)) == 0 and apart((x**5+x**4+3*x**3+3*x**2+10)/(x**4-4*x+3),x) == x+1+2/(x-1)+3/(x-1)**2+(x+4)/(x**2+2*x+3) | +\frac{x+4}{x^2+2x+3}.\]
-\emph{Integrate.} The polynomial part gives $\frac{x^2}2+x$. The two linear pieces give $2\ln\lvert x-1\rvert-\frac3{x-1}$. For the quadratic piece, $u=x+1$, $a^2=3-1=2$, $x+4=u+3$, so $B=1$, $K=4-\frac12\cdot2=3$, and Theorem~\ref{thm:pieces}(2) gives $\frac12\ln(x^2+2x+3)+\frac3{\sqrt2}\tan^{-1}\frac{x+1}{\sqrt2}$. So
-\[\int\ldots\,dx=\frac{x^2}2+x+2\ln\lvert x-1\rvert-\frac3{x-1}+\frac12\ln\left(x^2+2x+3\right)+\frac3{\sqrt2}\tan^{-1}\frac{x+1}{\sqrt2}+C .\]
-%@ m12b | all(abs((diff(x**2/2+x+2*log(sqrt((x-1)**2))-3/(x-1)+log(x**2+2*x+3)/2+3*atan((x+1)/sqrt(2))/sqrt(2),x)-(x**5+x**4+3*x**3+3*x**2+10)/(x**4-4*x+3)).subs(x,v).evalf(30)) < 1e-20 for v in (-Q(3,1),Q(1,2),Q(3,1),Q(5,1))) | +\frac3{\sqrt2}\tan^{-1}\frac{x+1}{\sqrt2}+C .\]
-\emph{Check.} The derivative of the quadratic piece's antiderivative is $\frac{x+1}{x^2+2x+3}+\frac3{\sqrt2}\cdot\frac{1/\sqrt2}{1+(x+1)^2/2}=\frac{x+1}{x^2+2x+3}+\frac{3}{x^2+2x+3}=\frac{x+4}{x^2+2x+3}$, because $\frac32\cdot\frac{1}{1+(x+1)^2/2}=\frac{3}{2+(x+1)^2}$. The other terms differentiate to $x+1$, $\frac2{x-1}$ and $\frac3{(x-1)^2}$.
+%@ m12a | -8+6+12 == 10 and simplify((x**5+x**4+3*x**3+3*x**2+10)/(x**4-4*x+3)-(x+1+2/(x-1)+3/(x-1)**2+(x+4)/(x**2+2*x+3))) == 0 | }{x^2+2x+3}.\]
+
+\medskip\emph{Step 9: the polynomial and linear pieces.}
+\[\int\Big(x+1+\frac2{x-1}+\frac3{(x-1)^2}\Big)dx=\frac{x^2}2+x+2\ln\lvert x-1\rvert-\frac3{x-1}.\]
+%@ m12p | ANT(x**2/2+x+2*log(sqrt((x-1)**2))-3/(x-1),x+1+2/(x-1)+3/(x-1)**2,[-2,0,3]) == 0 | \frac3{x-1}.\]
+
+\medskip\emph{Step 10: the quadratic piece.}
+\begin{align*}
+x^2+2x+3&=(x^2+2x+1)+2=(x+1)^2+2 &&\text{(complete the square)}\\
+u&=x+1,\quad du=dx,\quad a=\sqrt2 &&\text{(substitution)}\\
+x+4&=u+3 &&\text{(since $x=u-1$)}\\
+\int\frac{u+3}{u^2+2}\,du&=\int\frac{u\,du}{u^2+2}+3\int\frac{du}{u^2+2} &&\text{(split)}\\
+&=\frac12\ln(u^2+2)+\frac3{\sqrt2}\tan^{-1}\frac u{\sqrt2} &&\text{(logarithm; inverse tangent)}
+\end{align*}
+Returning to $x$ gives $\frac12\ln(x^2+2x+3)+\frac3{\sqrt2}\tan^{-1}\frac{x+1}{\sqrt2}$.
+%@ m12q | ANT(log(x**2+2*x+3)/2+3*atan((x+1)/sqrt(2))/sqrt(2),(x+4)/(x**2+2*x+3),[-3,0,2]) == 0 | x+1}{\sqrt2}$.
+
+\medskip\emph{Step 11: assemble.}
+\begin{align*}
+\int\frac{x^5+x^4+3x^3+3x^2+10}{x^4-4x+3}\,dx={}&\frac{x^2}2+x+2\ln\lvert x-1\rvert-\frac3{x-1}\\
+&+\frac12\ln\left(x^2+2x+3\right)+\frac3{\sqrt2}\tan^{-1}\frac{x+1}{\sqrt2}+C .
+\end{align*}
+%@ m12b | ANT(x**2/2+x+2*log(sqrt((x-1)**2))-3/(x-1)+log(x**2+2*x+3)/2+3*atan((x+1)/sqrt(2))/sqrt(2),(x**5+x**4+3*x**3+3*x**2+10)/(x**4-4*x+3),[-3,-1,0,Q(1,2),3,5]) == 0 | 1}{\sqrt2}+C .
+
+\medskip\emph{Conclusion.} The formula holds on $(-\infty,1)$ and on $(1,\infty)$.
+
+\medskip\emph{Check.} The derivative of the last two terms is
+\[\frac{x+1}{x^2+2x+3}+\frac3{\sqrt2}\cdot\frac{1/\sqrt2}{1+(x+1)^2/2}=\frac{x+1}{x^2+2x+3}+\frac{3}{x^2+2x+3}=\frac{x+4}{x^2+2x+3},\]
+%@ m12d | NUM(Q(3,2)/(1+Q((2+1)**2,2)),Q(3,2**2+2*2+3)) == 0 | }{x^2+2x+3},\]
+and the other terms differentiate to $x+1$, $\frac2{x-1}$ and $\frac3{(x-1)^2}$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.22cm]
+  \draw[->] (-4.4,0) -- (4.5,0) node[right] {$x$};
+  \draw[->] (0,-8) -- (0,18) node[above] {$y$};
+  \draw[dashed,gray] (1,-7.5) -- (1,17);
+  \begin{scope}
+    \clip (-4.2,-7.5) rectangle (4.2,17);
+    \draw[thick,red!70!black,dashed] plot[domain=-4.2:4.2,samples=2] (\x,{\x+1});
+    \draw[thick,blue!70!black] plot[domain=-4.2:0.62,samples=90] (\x,{\x+1+2/(\x-1)+3/((\x-1)*(\x-1))+(\x+4)/(\x*\x+2*\x+3)});
+    \draw[thick,blue!70!black] plot[domain=1.42:4.2,samples=80] (\x,{\x+1+2/(\x-1)+3/((\x-1)*(\x-1))+(\x+4)/(\x*\x+2*\x+3)});
+  \end{scope}
+  \fill (0,3.333) circle (2pt);
+%@ f12-a | RND(Q(10,3),3) == Q(3333,1000) | ) circle (2pt);
+  \fill (-1,1.25) circle (2pt);
+%@ f12-b | Q(-1+1-3+3+10,1+4+3) == Q(125,100) | 5) circle (2pt);
+  \node[font=\small] at (-0.55,5.2) {$10/3$};
+  \node[font=\small] at (-1.3,4) {$5/4$};
+  \node[font=\small] at (1,-9) {$x=1$};
+  \draw[thick,blue!70!black] (1.8,-3) -- (2.3,-3) node[right,font=\small,text=black] {$y=f(x)$};
+  \draw[thick,red!70!black,dashed] (1.8,-5.5) -- (2.3,-5.5) node[right,font=\small,text=black] {$y=x+1$};
+\end{tikzpicture}\\*[4pt]
+\small The integrand: far out it follows the quotient line $y=x+1$; at the double zero $x=1$ of the denominator it goes to $+\infty$ on both sides.
+\end{center}
 \end{exmp}
 
 % ---------------------------------------------------------------------
 \subsection*{Looking ahead}
 
-Partial fractions complete the toolkit for rational functions: \emph{every} rational function has an elementary antiderivative made of a polynomial, logarithms, inverse tangents and rational functions. The next section, on integration strategies, asks which method to try first, and the questions of Procedure~\ref{proc:pfproc} (is it already a substitution? is it improper?) are the first on that list. The decomposition is also the tool for improper integrals of rational functions in the section on improper integrals, where the logarithms decide convergence. In the chapters on series, the geometric series is a rational function expanded in powers of $x$, and the Taylor series of $\tan^{-1}x$ comes from integrating $\frac1{1+x^2}$ term by term; partial fractions help to expand rational functions in power series, and they are also the main tool for the Laplace transform in a later course on differential equations. For repeated factors, the cover-up and the derivative trick are the beginning of the theory of residues in complex analysis.
+Partial fractions complete the toolkit for rational functions: \emph{every} rational function has an elementary antiderivative made of a polynomial, logarithms, inverse tangents and rational functions. The next section, on integration strategies, asks which method to try first, and the questions of Procedure~\ref{proc:pfproc} (is it improper? is it already a substitution?) are the first on that list. The decomposition is also the tool for improper integrals of rational functions in the section on improper integrals, where the logarithms decide convergence. In the chapters on series, the geometric series is a rational function expanded in powers of $x$, and the Taylor series of $\tan^{-1}x$ comes from integrating $\frac1{1+x^2}$ term by term; partial fractions help to expand rational functions in power series, and they are also a main tool for the Laplace transform in a later course on differential equations. For repeated factors, the cover-up and the derivative trick are the beginning of the theory of residues in complex analysis.
 
 % =====================================================================
 \subsection*{Example bank}
@@ -452,129 +1185,530 @@ Partial fractions complete the toolkit for rational functions: \emph{every} rati
 
 \subsection*{Group 1: Distinct linear factors}
 
+In this group every constant comes from the cover-up method.
+
 \begin{exmp}{A quadratic denominator}{b1}
 Find $\displaystyle\int\frac{7x-7}{x^2+x-12}\,dx$.
 
-\textbf{Solution.} Factor: $x^2+x-12=(x-3)(x+4)$ (the numbers $4$ and $-3$ have product $-12$ and sum $1$). The numerator has degree $1<2$. Write $\frac{7x-7}{(x-3)(x+4)}=\frac A{x-3}+\frac B{x+4}$. Cover-up: $A=\frac{7\cdot3-7}{3+4}=\frac{14}7=2$ and $B=\frac{7(-4)-7}{-4-3}=\frac{-35}{-7}=5$. Check by adding back: $2(x+4)+5(x-3)=7x-7$. Then
+\textbf{Solution.} \emph{Why this method.} The numerator is not a multiple of the derivative $2x+1$, and the denominator factors.
+
+\medskip\emph{Degrees and factors.} The degrees are $1<2$: no division. The numbers $4$ and $-3$ have product $-12$ and sum $1$, so $x^2+x-12=(x-3)(x+4)$, two distinct linear factors.
+
+\medskip\emph{Form} (one constant over each factor) and \emph{cleared form:}
+\[\frac{7x-7}{(x-3)(x+4)}=\frac A{x-3}+\frac B{x+4},\]
+\[7x-7=A(x+4)+B(x-3).\]
+
+\medskip\emph{Constants} (cover-up; both roots are simple):
+\begin{align*}
+x=3:&& 14&=7A, & A&=2;\\
+x=-4:&& -35&=-7B, & B&=5.
+\end{align*}
+\emph{Check by adding back:} $2(x+4)+5(x-3)=7x-7$.
+%@ b1k | 7*3-7 == 2*(3+4) and 7*(-4)-7 == 5*(-4-3) and expand(2*(x+4)+5*(x-3)-(7*x-7)) == 0 | +5(x-3)=7x-7$.
+
+\medskip\emph{Integrate:}
 \[\int\frac{7x-7}{x^2+x-12}\,dx=2\ln\lvert x-3\rvert+5\ln\lvert x+4\rvert+C .\]
-%@ b1 | apart((7*x-7)/(x**2+x-12),x) == 2/(x-3)+5/(x+4) and factor(x**2+x-12) == (x-3)*(x+4) and expand(2*(x+4)+5*(x-3)-(7*x-7)) == 0 and all(abs((diff(2*log(sqrt((x-3)**2))+5*log(sqrt((x+4)**2)),x)-(7*x-7)/(x**2+x-12)).subs(x,v).evalf(30)) < 1e-20 for v in (-Q(6,1),Q(1,1),Q(5,1))) | =2\ln\lvert x-3\rvert+5\ln\lvert x+4\rvert+C .\]
+%@ b1 | ANT(2*log(sqrt((x-3)**2))+5*log(sqrt((x+4)**2)),(7*x-7)/(x**2+x-12),[-6,-5,-1,0,4,6]) == 0 | x+4\rvert+C .\]
+
+\medskip\emph{Conclusion.} The formula holds on $(-\infty,-4)$, $(-4,3)$ and $(3,\infty)$. It may also be written $\ln\big((x-3)^2\,\lvert x+4\rvert^5\big)+C$.
+
+\medskip\emph{Check.} At $x=0$ the derivative is $\frac2{-3}+\frac54=\frac7{12}$, and the integrand is $\frac{-7}{-12}=\frac7{12}$.
+%@ b1c | Q(2,-3)+Q(5,4) == Q(7,12) and Q(-7,-12) == Q(7,12) | }=\frac7{12}$.
 \end{exmp}
 
 \begin{exmp}{Three factors and a definite integral}{b2}
 Evaluate $\displaystyle\int_1^3\frac{4x+2}{x(x+1)(x+2)}\,dx$.
 
-\textbf{Solution.} Write $\frac{4x+2}{x(x+1)(x+2)}=\frac Ax+\frac B{x+1}+\frac C{x+2}$. Cover-up: $A=\frac{2}{(1)(2)}=1$ at $x=0$; $B=\frac{-4+2}{(-1)(1)}=2$ at $x=-1$; $C=\frac{-8+2}{(-2)(-1)}=-3$ at $x=-2$. Check at $x=1$: $\frac66=1$ and $1+\frac22-\frac33=1$. On $[1,3]$ all arguments are positive:
-\begin{align*}\Big[\ln x+2\ln(x+1)-3\ln(x+2)\Big]_1^3&=(\ln3+2\ln4-3\ln5)-(0+2\ln2-3\ln3)\\&=4\ln3+2\ln2-3\ln5=\ln\frac{324}{125}\approx0.9524 .\end{align*}
-%@ b2 | simplify(apart((4*x+2)/(x*(x+1)*(x+2)),x)-(1/x+2/(x+1)-3/(x+2))) == 0 and simplify((log(3)+2*log(4)-3*log(5))-(2*log(2)-3*log(3))-(4*log(3)+2*log(2)-3*log(5))) == 0 and simplify(4*log(3)+2*log(2)-3*log(5)-log(Q(324,125))) == 0 and abs(Integral((4*x+2)/(x*(x+1)*(x+2)),(x,1,3)).evalf(30)-log(Q(324,125)).evalf(30)) < 1e-20 and abs(log(Q(324,125)).evalf()-0.9524) < 1e-4 | \ln\frac{324}{125}\approx0.9524 .\end{align*}
-\emph{Sign and size.} The integrand is positive; it equals $1$ at $x=1$ and $\frac{14}{60}\approx0.23$ at $x=3$ and decreases, so the integral lies between $2\cdot0.23=0.47$ and $2\cdot1=2$; $0.95$ is plausible.
+\textbf{Solution.} \emph{Why this method.} Three distinct linear factors: cover-up gives all constants at once.
+
+\medskip\emph{Is it proper?} The zeros $0,-1,-2$ of the denominator lie outside $[1,3]$, so this is an ordinary definite integral. The degrees are $1<3$: no division.
+
+\medskip\emph{Form and cleared form:}
+\[\frac{4x+2}{x(x+1)(x+2)}=\frac Ax+\frac B{x+1}+\frac C{x+2},\]
+\[4x+2=A(x+1)(x+2)+Bx(x+2)+Cx(x+1).\]
+
+\medskip\emph{Constants:}
+\begin{align*}
+x=0:&& 2&=A\cdot(1)(2), & A&=1;\\
+x=-1:&& -2&=B\cdot(-1)(1), & B&=2;\\
+x=-2:&& -6&=C\cdot(-2)(-1), & C&=-3.
+\end{align*}
+\emph{Check at $x=1$:} $\frac6{1\cdot2\cdot3}=1$ and $1+\frac22-\frac33=1$.
+%@ b2k | Q(2,1*2) == 1 and Q(-2,(-1)*1) == 2 and Q(-6,(-2)*(-1)) == -3 and 1+Q(2,2)-Q(3,3) == 1 | \frac22-\frac33=1$.
+
+\medskip\emph{Integrate.} On $[1,3]$ the numbers $x$, $x+1$, $x+2$ are positive, so no bars are needed:
+\begin{align*}
+\int_1^3\frac{4x+2}{x(x+1)(x+2)}\,dx&=\Big[\ln x+2\ln(x+1)-3\ln(x+2)\Big]_1^3\\
+&=(\ln3+2\ln4-3\ln5)-(0+2\ln2-3\ln3) &&\text{(evaluate)}\\
+&=4\ln3+2\ln2-3\ln5 &&\text{($2\ln4=4\ln2$)}\\
+&=\ln\frac{324}{125}\approx0.9524 &&\text{($3^4\cdot2^2=324$)}
+\end{align*}
+%@ b2 | NUM(Integral((4*x+2)/(x*(x+1)*(x+2)),(x,1,3)),log(Q(324,125))) == 0 and RND(log(Q(324,125)),4) == Q(9524,10000) | \cdot2^2=324$)}
+
+\medskip\emph{Conclusion.} The value is $\ln\frac{324}{125}\approx0.9524$.
+
+\medskip\emph{Check: sign and size.} The derivative of $\frac1x+\frac2{x+1}-\frac3{x+2}$ is $-\frac1{x^2}-\frac2{(x+1)^2}+\frac3{(x+2)^2}<0$ (each of $\frac1{x^2}$, $\frac1{(x+1)^2}$ exceeds $\frac1{(x+2)^2}$). So the integrand decreases from $1$ at $x=1$ to $\frac{14}{60}\approx0.23$ at $x=3$, and the integral lies between $2\cdot0.23=0.46$ and $2\cdot1=2$.
+%@ b2c | Q(14,3*4*5) == Q(14,60) and RND(Q(14,60),2) == Q(23,100) and 2*Q(23,100) == Q(46,100) | and $2\cdot1=2$.
+
+\begin{center}
+\begin{tikzpicture}[x=2cm,y=2.4cm]
+  \fill[blue!15] (1,0) -- plot[domain=1:3,samples=40] (\x,{(4*\x+2)/(\x*(\x+1)*(\x+2))}) -- (3,0) -- cycle;
+  \draw[->] (-0.2,0) -- (4,0) node[right] {$x$};
+  \draw[->] (0,-0.1) -- (0,2.1) node[above] {$y$};
+  \begin{scope}
+    \clip (0,0) rectangle (3.8,2);
+    \draw[thick,blue!70!black] plot[domain=0.4:3.8,samples=80] (\x,{(4*\x+2)/(\x*(\x+1)*(\x+2))});
+  \end{scope}
+  \draw (1,0) -- (1,1);
+  \draw (3,0) -- (3,0.2333);
+  \fill (1,1) circle (2pt);
+%@ fb2-a | Q(4*1+2,1*2*3) == 1 | ) circle (2pt);
+  \node[font=\small] at (1.35,1.1) {$(1,\,1)$};
+  \fill (3,0.2333) circle (2pt);
+%@ fb2-b | RND(Q(14,60),4) == Q(2333,10000) | 3) circle (2pt);
+  \node[font=\small] at (3.15,0.5) {$(3,\,7/30)$};
+  \node[below,font=\small] at (1,0) {$1$};
+  \node[below,font=\small] at (3,0) {$3$};
+  \node[font=\small] at (1.7,0.22) {area $\approx0.9524$};
+\end{tikzpicture}\\*[4pt]
+\small The region for the integral from $1$ to $3$.
+\end{center}
 \end{exmp}
 
 \subsection*{Group 2: Repeated linear factors}
 
+A repeated factor needs one fraction for every power.
+
 \begin{exmp}{A single repeated factor}{b3}
 Find $\displaystyle\int\frac{3x-1}{(x-2)^2}\,dx$.
 
-\textbf{Solution.} Form: $\frac A{x-2}+\frac B{(x-2)^2}$, so $3x-1=A(x-2)+B$. At $x=2$: $5=B$. The coefficient of $x$: $3=A$. So $\frac{3x-1}{(x-2)^2}=\frac3{x-2}+\frac5{(x-2)^2}$. (Equivalently, $u=x-2$ gives $3u+5$ in the numerator.) Then
+\textbf{Solution.} \emph{Why this method.} The denominator is the square of one linear factor.
+
+\medskip\emph{Degrees, form, cleared form.} The degrees are $1<2$. Both powers of $x-2$ appear:
+\[\frac{3x-1}{(x-2)^2}=\frac A{x-2}+\frac B{(x-2)^2},\]
+\[3x-1=A(x-2)+B.\]
+
+\medskip\emph{Constants.} At $x=2$: $5=B$. The coefficient of $x$: $3=A$. \emph{Check at $x=0$:} $-1=3(-2)+5$.
+%@ b3k | 3*2-1 == 5 and 3*(-2)+5 == -1 | } $-1=3(-2)+5$.
+So
+\[\frac{3x-1}{(x-2)^2}=\frac3{x-2}+\frac5{(x-2)^2}.\]
+(Equivalently, $u=x-2$ turns the numerator into $3(u+2)-1=3u+5$.)
+
+\medskip\emph{Integrate} the logarithm term and the power term:
 \[\int\frac{3x-1}{(x-2)^2}\,dx=3\ln\lvert x-2\rvert-\frac5{x-2}+C .\]
-%@ b3 | apart((3*x-1)/(x-2)**2,x) == 3/(x-2)+5/(x-2)**2 and all(abs((diff(3*log(sqrt((x-2)**2))-5/(x-2),x)-(3*x-1)/(x-2)**2).subs(x,v).evalf(30)) < 1e-20 for v in (-Q(1,1),Q(1,2),Q(5,1))) | =3\ln\lvert x-2\rvert-\frac5{x-2}+C .\]
+%@ b3 | ANT(3*log(sqrt((x-2)**2))-5/(x-2),(3*x-1)/(x-2)**2,[-1,0,1,3,5]) == 0 | \frac5{x-2}+C .\]
+
+\medskip\emph{Conclusion.} The formula holds on $(-\infty,2)$ and on $(2,\infty)$.
+
+\medskip\emph{Check.} $\frac d{dx}\Big(3\ln\lvert x-2\rvert-\frac5{x-2}\Big)=\frac3{x-2}+\frac5{(x-2)^2}=\frac{3(x-2)+5}{(x-2)^2}=\frac{3x-1}{(x-2)^2}$.
+%@ b3c | expand(3*(x-2)+5-(3*x-1)) == 0 | x-1}{(x-2)^2}$.
 \end{exmp}
 
 \begin{exmp}{A double root at $0$ and a simple root}{b4}
 Find $\displaystyle\int\frac{4x^2-5x+2}{x^2(x-1)}\,dx$.
 
-\textbf{Solution.} Form: $\frac Ax+\frac B{x^2}+\frac C{x-1}$. For $C$ cover up $x-1$ and put $x=1$: $C=\frac{4-5+2}{1}=1$. For the double root $0$, $E=x-1$ and $G=\frac{4x^2-5x+2}{x-1}$ (Theorem~\ref{thm:coef}): $B=G(0)=\frac2{-1}=-2$, and $G'(x)=\frac{(8x-5)(x-1)-(4x^2-5x+2)}{(x-1)^2}$, so $A=G'(0)=\frac{(-5)(-1)-2}{1}=3$. Check at $x=2$: left $\frac{16-10+2}{4}=2$; right $\frac32-\frac24+1=2$. Then $\int\left(\frac3x-\frac2{x^2}+\frac1{x-1}\right)dx$:
+\textbf{Solution.} \emph{Why this method.} A repeated and a simple linear factor: cover-up and the derivative trick give all three constants.
+
+\medskip\emph{Degrees, form, cleared form.} The degrees are $2<3$. Then
+\[\frac{4x^2-5x+2}{x^2(x-1)}=\frac Ax+\frac B{x^2}+\frac C{x-1},\]
+\[4x^2-5x+2=Ax(x-1)+B(x-1)+Cx^2.\]
+
+\medskip\emph{The simple root $1$:} cover up $x-1$; the rest $x^2$ is $1\ne0$: $C=\frac{4-5+2}1=1$.
+
+\medskip\emph{The double root $0$:} here $m=2$, $E=x-1$ with $E(0)=-1\ne0$, and $G=\frac{4x^2-5x+2}{x-1}$ (Theorem~\ref{thm:coef}).
+\begin{align*}
+B&=G(0)=\frac2{-1}=-2\\
+G'(x)&=\frac{(8x-5)(x-1)-(4x^2-5x+2)}{(x-1)^2} &&\text{(quotient rule)}\\
+A&=G'(0)=\frac{(-5)(-1)-2}{1}=3 &&\text{(put $x=0$)}
+\end{align*}
+%@ b4k | diff((4*x**2-5*x+2)/(x-1),x).subs(x,0) == 3 and ((4*x**2-5*x+2)/(x-1)).subs(x,0) == -2 and 4-5+2 == 1 | \text{(put $x=0$)}
+
+\medskip\emph{Check at $x=2$:} left $\frac{16-10+2}{4\cdot1}=2$; right $\frac32-\frac24+1=2$.
+%@ b4v | Q(16-10+2,4) == 2 and Q(3,2)-Q(2,4)+1 == 2 | -\frac24+1=2$.
+
+\medskip\emph{Integrate} $\frac3x-\frac2{x^2}+\frac1{x-1}$ term by term, using $\int x^{-2}\,dx=-x^{-1}$:
 \[\int\frac{4x^2-5x+2}{x^2(x-1)}\,dx=3\ln\lvert x\rvert+\frac2x+\ln\lvert x-1\rvert+C .\]
-%@ b4 | apart((4*x**2-5*x+2)/(x**2*(x-1)),x) == 3/x-2/x**2+1/(x-1) and diff((4*x**2-5*x+2)/(x-1),x).subs(x,0) == 3 and ((4*x**2-5*x+2)/(x-1)).subs(x,0) == -2 and Q(8,4) == 2 and all(abs((diff(3*log(sqrt((x)**2))+2/x+log(sqrt((x-1)**2)),x)-(4*x**2-5*x+2)/(x**2*(x-1))).subs(x,v).evalf(30)) < 1e-20 for v in (-Q(2,1),Q(1,2),Q(3,1))) and Q(3,2)-Q(2,4)+1 == 2 | =3\ln\lvert x\rvert+\frac2x+\ln\lvert x-1\rvert+C .\]
+%@ b4 | ANT(3*log(sqrt((x)**2))+2/x+log(sqrt((x-1)**2)),(4*x**2-5*x+2)/(x**2*(x-1)),[-2,-1,Q(1,2),Q(1,4),2,3]) == 0 | x-1\rvert+C .\]
+
+\medskip\emph{Conclusion.} The formula holds on $(-\infty,0)$, $(0,1)$ and $(1,\infty)$.
+
+\medskip\emph{Check.} Differentiating gives $\frac3x-\frac2{x^2}+\frac1{x-1}$, and the numerator over $x^2(x-1)$ is $3x(x-1)-2(x-1)+x^2=4x^2-5x+2$.
+%@ b4c | expand(3*x*(x-1)-2*(x-1)+x**2-(4*x**2-5*x+2)) == 0 | x^2=4x^2-5x+2$.
 \end{exmp}
 
 \subsection*{Group 3: Quadratic factors}
 
+Check the discriminant before writing the form.
+
 \begin{exmp}{A linear factor and an irreducible quadratic}{b5}
 Find $\displaystyle\int\frac{x^2+x+12}{x(x^2+4)}\,dx$.
 
-\textbf{Solution.} Form: $\frac Ax+\frac{Bx+C}{x^2+4}$. Cover-up at $x=0$: $A=\frac{12}4=3$. Then $x^2+x+12=3(x^2+4)+(Bx+C)x$; compare $x^2$: $1=3+B$, so $B=-2$; compare $x$: $1=C$. Check at $x=1$: left $\frac{14}5$; right $3+\frac{-2+1}5=\frac{14}5$. So the integrand is $\frac3x+\frac{-2x+1}{x^2+4}$. With $b=0$, $a=2$, $B=-2$, $K=1$, Theorem~\ref{thm:pieces}(2) gives $-\ln(x^2+4)+\frac12\tan^{-1}\frac x2$ for the second term:
+\textbf{Solution.} \emph{Why this method.} The denominator has a linear factor and a quadratic with no real root.
+
+\medskip\emph{Degrees and factors.} The degrees are $2<3$. For $x^2+4$, $b^2-4c=-16<0$.
+
+\medskip\emph{Form and cleared form:}
+\[\frac{x^2+x+12}{x(x^2+4)}=\frac Ax+\frac{Bx+C}{x^2+4},\]
+\[x^2+x+12=A(x^2+4)+(Bx+C)\,x .\]
+
+\medskip\emph{Constants.} At $x=0$: $12=4A$, so $A=3$. The right side is $(A+B)x^2+Cx+4A$.
+\begin{align*}
+x^2:&& 1&=3+B, & B&=-2;\\
+x^1:&& 1&=C.
+\end{align*}
+\emph{Check at $x=1$:} left $\frac{14}5$; right $3+\frac{-2+1}5=\frac{14}5$.
+%@ b5k | Q(12,4) == 3 and 1-3 == -2 and 3+Q(-2+1,5) == Q(14,5) | 5=\frac{14}5$.
+
+\medskip\emph{Integrate.} The quadratic is already a completed square ($u=x$, $a=2$):
+\begin{align*}
+\int\frac{-2x+1}{x^2+4}\,dx&=-\int\frac{2x\,dx}{x^2+4}+\int\frac{dx}{x^2+4} &&\text{(split)}\\
+&=-\ln(x^2+4)+\frac12\tan^{-1}\frac x2 &&\text{($w=x^2+4$; table formula)}
+\end{align*}
+Adding $\int\frac{3\,dx}x=3\ln\lvert x\rvert$,
 \[\int\frac{x^2+x+12}{x(x^2+4)}\,dx=3\ln\lvert x\rvert-\ln\left(x^2+4\right)+\frac12\tan^{-1}\frac x2+C .\]
-%@ b5 | simplify(apart((x**2+x+12)/(x*(x**2+4)),x)-(3/x+(-2*x+1)/(x**2+4))) == 0 and expand(3*(x**2+4)+(-2*x+1)*x-(x**2+x+12)) == 0 and Q(14,5) == 3+Q(-2+1,5) and all(abs((diff(3*log(sqrt((x)**2))-log(x**2+4)+atan(x/2)/2,x)-(x**2+x+12)/(x*(x**2+4))).subs(x,v).evalf(30)) < 1e-20 for v in (-Q(3,1),Q(1,2),Q(5,1))) | =3\ln\lvert x\rvert-\ln\left(x^2+4\right)+\frac12\tan^{-1}\frac x2+C .\]
+%@ b5 | ANT(3*log(sqrt((x)**2))-log(x**2+4)+atan(x/2)/2,(x**2+x+12)/(x*(x**2+4)),[-3,-1,Q(1,2),2,5]) == 0 | \frac x2+C .\]
+
+\medskip\emph{Conclusion.} The formula holds on $(-\infty,0)$ and on $(0,\infty)$; it can be written $\ln\frac{\lvert x\rvert^3}{x^2+4}+\frac12\tan^{-1}\frac x2+C$.
+
+\medskip\emph{Check.} At $x=2$ the derivative is $\frac32-\frac4{8}+\frac18=\frac98$, and the integrand is $\frac{18}{16}=\frac98$.
+%@ b5c | Q(3,2)-Q(4,8)+Q(1,8) == Q(9,8) and Q(4+2+12,2*8) == Q(9,8) | {16}=\frac98$.
 \end{exmp}
 
 \begin{exmp}{A repeated shifted quadratic, no decomposition needed}{b6}
 Find $\displaystyle\int\frac{x+3}{(x^2+2x+2)^2}\,dx$.
 
-\textbf{Solution.} The integrand is already a single term of the form in Theorem~\ref{thm:pfd}, so no decomposition is needed: $b=2$, $c=2$, $a^2=c-\frac{b^2}4=1$, $u=x+1$, and $x+3=u+2$, so $B=1$, $K=2$, $n=2$. By Theorem~\ref{thm:pieces}(3): $\int\frac{u\,du}{(u^2+1)^2}=-\frac1{2(u^2+1)}$ and, by the reduction formula with $n=1$, $a=1$: $I_2=\frac u{2(u^2+1)}+\frac12\tan^{-1}u$. So the integral is $-\frac1{2(u^2+1)}+2I_2=-\frac1{2(u^2+1)}+\frac u{u^2+1}+\tan^{-1}u$, and with $u=x+1$, $u^2+1=x^2+2x+2$:
+\textbf{Solution.} \emph{Why this method.} The discriminant is $2^2-4\cdot2=-4<0$ and the numerator has degree $1$: the integrand is already a single term of the form in Theorem~\ref{thm:pfd}. There is nothing to decompose.
+%@ b6q | 2**2-4*2 == -4 | 1$: the integrand is already a single term of the form in Theorem~\ref{thm:pfd}. There is nothing to decompose.
+
+\medskip\emph{Step 1: complete the square.}
+\[x^2+2x+2=(x^2+2x+1)+1=(x+1)^2+1 .\]
+
+\medskip\emph{Step 2: substitute} $u=x+1$, $du=dx$, $a=1$, and $x+3=u+2$.
+
+\medskip\emph{Step 3: split.}
+\[\int\frac{x+3}{(x^2+2x+2)^2}\,dx=\int\frac{u\,du}{(u^2+1)^2}+2\int\frac{du}{(u^2+1)^2}.\]
+
+\medskip\emph{Step 4: the power part} ($w=u^2+1$, $dw=2u\,du$):
+\[\int\frac{u\,du}{(u^2+1)^2}=\frac12\int w^{-2}\,dw=-\frac1{2(u^2+1)}.\]
+
+\medskip\emph{Step 5: the reduction part} (Theorem~\ref{thm:pieces}(3) with $n=1$, $a=1$):
+\[\int\frac{du}{(u^2+1)^2}=\frac u{2(u^2+1)}+\frac12\tan^{-1}u .\]
+%@ b6r | ANT(x/(2*(x**2+1))+atan(x)/2,1/(x**2+1)**2,[-2,1,3]) == 0 | \tan^{-1}u .\]
+
+\medskip\emph{Step 6: combine.} Twice Step 5 plus Step 4 is
+\[-\frac1{2(u^2+1)}+\frac u{u^2+1}+\tan^{-1}u=\frac{2u-1}{2(u^2+1)}+\tan^{-1}u .\]
+
+\medskip\emph{Step 7: return to $x$:} $2u-1=2x+1$ and $u^2+1=x^2+2x+2$. So
 \[\int\frac{x+3}{(x^2+2x+2)^2}\,dx=\frac{2x+1}{2\,(x^2+2x+2)}+\tan^{-1}(x+1)+C .\]
-%@ b6 | all(abs((diff((2*x+1)/(2*(x**2+2*x+2))+atan(x+1),x)-(x+3)/(x**2+2*x+2)**2).subs(x,v).evalf(30)) < 1e-20 for v in (-Q(3,1),Q(0,1),Q(2,1))) and simplify((-1/(2*((x+1)**2+1))+(x+1)/((x+1)**2+1))-(2*x+1)/(2*(x**2+2*x+2))) == 0 and expand((x+1)**2+1-(x**2+2*x+2)) == 0 | =\frac{2x+1}{2\,(x^2+2x+2)}+\tan^{-1}(x+1)+C .\]
-\emph{Check.} Write $q=x^2+2x+2$, $q'=2x+2$. By the quotient rule $\frac d{dx}\frac{2x+1}{2q}=\frac{4q-2(2x+1)q'}{4q^2}=\frac{2q-(2x+1)(2x+2)}{2q^2}=\frac{(2x^2+4x+4)-(4x^2+6x+2)}{2q^2}=\frac{1-x-x^2}{q^2}$. Also $\frac d{dx}\tan^{-1}(x+1)=\frac1{1+(x+1)^2}=\frac1q=\frac{q}{q^2}=\frac{x^2+2x+2}{q^2}$. The sum is $\frac{(1-x-x^2)+(x^2+2x+2)}{q^2}=\frac{x+3}{q^2}$.
-%@ b6c | simplify(diff((2*x+1)/(2*(x**2+2*x+2)),x)-(1-x-x**2)/(x**2+2*x+2)**2) == 0 and expand((2*(x**2+2*x+2)-(2*x+1)*(2*x+2))-(2*(1-x-x**2))) == 0 and simplify((1-x-x**2)+(x**2+2*x+2)-(x+3)) == 0 | The sum is $\frac{(1-x-x^2)+(x^2+2x+2)}{q^2}=\frac{x+3}{q^2}$.
+%@ b6 | ANT((2*x+1)/(2*(x**2+2*x+2))+atan(x+1),(x+3)/(x**2+2*x+2)**2,[-3,0,2]) == 0 | -1}(x+1)+C .\]
+
+\medskip\emph{Conclusion.} The formula holds for all $x$.
+
+\medskip\emph{Check.} Write $q=x^2+2x+2$, $q'=2x+2$. By the quotient rule,
+\begin{align*}
+\frac d{dx}\frac{2x+1}{2q}&=\frac{4q-2(2x+1)q'}{4q^2}=\frac{2q-(2x+1)(2x+2)}{2q^2}\\
+&=\frac{(2x^2+4x+4)-(4x^2+6x+2)}{2q^2}=\frac{1-x-x^2}{q^2}
+\end{align*}
+%@ b6c | simplify(diff((2*x+1)/(2*(x**2+2*x+2)),x)-(1-x-x**2)/(x**2+2*x+2)**2) == 0 | \frac{1-x-x^2}{q^2}
+Also $\frac d{dx}\tan^{-1}(x+1)=\frac1q=\frac{x^2+2x+2}{q^2}$. The sum is $\frac{(1-x-x^2)+(x^2+2x+2)}{q^2}=\frac{x+3}{q^2}$.
+%@ b6d | expand((1-x-x**2)+(x**2+2*x+2)-(x+3)) == 0 | \frac{x+3}{q^2}$.
 \end{exmp}
 
 \subsection*{Group 4: Division first}
 
+Both integrands below are improper.
+
 \begin{exmp}{Equal degrees}{b7}
 Find $\displaystyle\int\frac{x^4+1}{x^2-1}\,dx$ on each interval not containing $\pm1$.
 
-\textbf{Solution.} Divide: $x^4\div x^2=x^2$ and $x^2(x^2-1)=x^4-x^2$; the difference is $x^2+1$; then $x^2\div x^2=1$ and $1\cdot(x^2-1)$ leaves $2$. So $\frac{x^4+1}{x^2-1}=x^2+1+\frac2{x^2-1}$. Cover-up for $\frac2{(x-1)(x+1)}$: the coefficient of $\frac1{x-1}$ is $\frac2{1+1}=1$ (at $x=1$) and that of $\frac1{x+1}$ is $\frac2{-1-1}=-1$ (at $x=-1$), so $\frac2{x^2-1}=\frac1{x-1}-\frac1{x+1}$. Therefore
+\textbf{Solution.} \emph{Why this method.} The numerator has degree $4$, larger than $2$, so divide first.
+
+\medskip\emph{Long division:}
+\begin{align*}
+x^4\div x^2&=x^2, & x^2(x^2-1)&=x^4-x^2, & (x^4+1)-(x^4-x^2)&=x^2+1;\\
+x^2\div x^2&=1, & 1\cdot(x^2-1)&=x^2-1, & (x^2+1)-(x^2-1)&=2.
+\end{align*}
+\emph{Check:} $(x^2+1)(x^2-1)+2=x^4-1+2=x^4+1$. So
+\[\frac{x^4+1}{x^2-1}=x^2+1+\frac2{x^2-1}.\]
+%@ b7d | expand((x**2+1)*(x**2-1)+2-(x**4+1)) == 0 | \frac2{x^2-1}.\]
+
+\medskip\emph{Factor and decompose:} $x^2-1=(x-1)(x+1)$,
+\[\frac2{(x-1)(x+1)}=\frac A{x-1}+\frac B{x+1},\qquad 2=A(x+1)+B(x-1).\]
+At $x=1$: $2=2A$, $A=1$. At $x=-1$: $2=-2B$, $B=-1$. \emph{Check at $x=0$:} $-2=-1-1$.
+%@ b7k | Q(2,1+1) == 1 and Q(2,-1-1) == -1 and Q(2,0-1) == -1-1 | $:} $-2=-1-1$.
+
+\medskip\emph{Integrate and combine} ($\ln\lvert p\rvert-\ln\lvert q\rvert=\ln\lvert p/q\rvert$):
 \[\int\frac{x^4+1}{x^2-1}\,dx=\frac{x^3}3+x+\ln\left\lvert\frac{x-1}{x+1}\right\rvert+C .\]
-%@ b7 | div(x**4+1,x**2-1,x) == (x**2+1,2) and apart((x**4+1)/(x**2-1),x) == x**2+1+1/(x-1)-1/(x+1) and Q(2,1+1) == 1 and Q(2,-1-1) == -1 and all(abs((diff(x**3/3+x+log(sqrt(((x-1)/(x+1))**2)),x)-(x**4+1)/(x**2-1)).subs(x,v).evalf(30)) < 1e-20 for v in (-Q(3,1),Q(1,2),Q(4,1))) | \int\frac{x^4+1}{x^2-1}\,dx=\frac{x^3}3+x+\ln\left\lvert\frac{x-1}{x+1}\right\rvert+C .\]
+%@ b7 | ANT(x**3/3+x+log(sqrt(((x-1)/(x+1))**2)),(x**4+1)/(x**2-1),[-3,-2,0,Q(1,2),2,4]) == 0 | 1}\right\rvert+C .\]
+
+\medskip\emph{Conclusion.} This holds on $(-\infty,-1)$, $(-1,1)$ and $(1,\infty)$. On $(-1,1)$ the quotient $\frac{x-1}{x+1}$ is negative, so the bars are essential there.
+
+\medskip\emph{Check.} The logarithm differentiates to $\frac1{x-1}-\frac1{x+1}=\frac2{x^2-1}$.
+%@ b7c | NUM(Q(1,3-1)-Q(1,3+1),Q(2,3**2-1)) == 0 | \frac2{x^2-1}$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.3cm,y=0.3cm]
+  \draw[->] (-3.4,0) -- (3.5,0) node[right] {$x$};
+  \draw[->] (0,-9) -- (0,13) node[above] {$y$};
+  \draw[dashed,gray] (-1,-8.5) -- (-1,12);
+  \draw[dashed,gray] (1,-8.5) -- (1,12);
+  \begin{scope}
+    \clip (-3.2,-8.5) rectangle (3.2,12);
+    \draw[thick,red!70!black,dashed] plot[domain=-3.2:3.2,samples=80] (\x,{\x*\x+1});
+    \draw[thick,blue!70!black] plot[domain=-3.2:-1.05,samples=70] (\x,{(\x*\x*\x*\x+1)/(\x*\x-1)});
+    \draw[thick,blue!70!black] plot[domain=-0.95:0.95,samples=80] (\x,{(\x*\x*\x*\x+1)/(\x*\x-1)});
+    \draw[thick,blue!70!black] plot[domain=1.05:3.2,samples=70] (\x,{(\x*\x*\x*\x+1)/(\x*\x-1)});
+  \end{scope}
+  \fill (0,-1) circle (2pt);
+%@ fb7-a | Q(0**4+1,0**2-1) == -1 | ) circle (2pt);
+  \node[font=\small] at (0.3,-2.8) {$-1$};
+  \node[font=\small] at (-1,-9.8) {$x=-1$};
+  \node[font=\small] at (1,-9.8) {$x=1$};
+  \draw[thick,blue!70!black] (1.6,-3.5) -- (2,-3.5) node[right,font=\small,text=black] {$y=f(x)$};
+  \draw[thick,red!70!black,dashed] (1.6,-6) -- (2,-6) node[right,font=\small,text=black] {$y=x^2+1$};
+\end{tikzpicture}\\*[4pt]
+\small The graph of $y=(x^4+1)/(x^2-1)$ and its quotient parabola $y=x^2+1$.
+\end{center}
 \end{exmp}
 
 \begin{exmp}{Division, then a substitution}{b8}
 Find $\displaystyle\int\frac{x^3}{x^2+4}\,dx$.
 
-\textbf{Solution.} Divide: $x^3=x\,(x^2+4)-4x$, so $\frac{x^3}{x^2+4}=x-\frac{4x}{x^2+4}$. The remainder $\frac{4x}{x^2+4}$ is already in the form of Theorem~\ref{thm:pieces}(2) with $B=4$, $K=0$, so no decomposition is needed (or $u=x^2+4$, $du=2x\,dx$): its integral is $2\ln(x^2+4)$. Therefore
+\textbf{Solution.} \emph{Why this method.} Improper, so divide; the remainder then needs only a substitution.
+
+\medskip\emph{Long division:} $x^3\div x^2=x$, $x(x^2+4)=x^3+4x$, and $x^3-(x^3+4x)=-4x$, of degree $1<2$. \emph{Check:} $x(x^2+4)-4x=x^3$. So
+\[\frac{x^3}{x^2+4}=x-\frac{4x}{x^2+4}.\]
+%@ b8d | expand(x*(x**2+4)-4*x-x**3) == 0 | \frac{4x}{x^2+4}.\]
+
+\medskip\emph{The remainder.} The quadratic is irreducible ($b^2-4c=-16<0$), so $\frac{4x}{x^2+4}$ is already a partial fraction, with $K=0$. With $w=x^2+4$, $dw=2x\,dx$:
+\[\int\frac{4x\,dx}{x^2+4}=2\int\frac{dw}w=2\ln(x^2+4),\]
+without bars since $w\ge4$. Therefore
 \[\int\frac{x^3}{x^2+4}\,dx=\frac{x^2}2-2\ln\left(x^2+4\right)+C .\]
-%@ b8 | div(x**3,x**2+4,x) == (x,-4*x) and all(abs((diff(x**2/2-2*log(x**2+4),x)-x**3/(x**2+4)).subs(x,v).evalf(30)) < 1e-20 for v in (-Q(3,1),Q(1,2),Q(5,1))) | \int\frac{x^3}{x^2+4}\,dx=\frac{x^2}2-2\ln\left(x^2+4\right)+C .\]
+%@ b8 | ANT(x**2/2-2*log(x**2+4),x**3/(x**2+4),[-3,0,2,5]) == 0 | 4\right)+C .\]
+
+\medskip\emph{Conclusion.} The formula holds for all $x$.
+
+\medskip\emph{Check.} The derivative is $x-\frac{4x}{x^2+4}=\frac{x^3+4x-4x}{x^2+4}=\frac{x^3}{x^2+4}$.
+%@ b8c | NUM(3-Q(4*3,3**2+4),Q(27,13)) == 0 | \frac{x^3}{x^2+4}$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.65cm,y=0.5cm]
+  \draw[->] (-7.4,0) -- (7.5,0) node[right] {$x$};
+  \draw[->] (0,-6) -- (0,6.4) node[above] {$y$};
+  \draw[thick,red!70!black,dashed] (-5.8,-5.8) -- (5.8,5.8);
+  \draw[thick,blue!70!black] plot[domain=-7:7,samples=100] (\x,{\x*\x*\x/(\x*\x+4)});
+  \fill (2,1) circle (2pt);
+%@ fb8-a | Q(2**3,2**2+4) == 1 | ) circle (2pt);
+  \node[font=\small] at (2.9,0.6) {$(2,\,1)$};
+  \node[font=\small] at (4.3,5.6) {$y=x$};
+  \node[font=\small] at (6.2,3.9) {$y=f(x)$};
+\end{tikzpicture}\\*[4pt]
+\small The graph of $y=x^3/(x^2+4)$ and its slant asymptote $y=x$: the vertical distance is the remainder term $4x/(x^2+4)$.
+\end{center}
 \end{exmp}
 
 \subsection*{Group 5: Definite integrals and applications}
 
+Before evaluating, check that no zero of the denominator lies in the interval.
+
 \begin{exmp}{A definite integral with a quadratic factor}{b9}
 Evaluate $\displaystyle\int_0^1\frac{dx}{(x+1)(x^2+1)}$.
 
-\textbf{Solution.} Form: $\frac A{x+1}+\frac{Bx+C}{x^2+1}$, so $1=A(x^2+1)+(Bx+C)(x+1)$. At $x=-1$: $1=2A$, $A=\frac12$. Compare $x^2$: $0=A+B$, so $B=-\frac12$. Compare the constants: $1=A+C$, so $C=\frac12$. Check at $x=1$: $\frac14$ and $\frac14+\frac{-\frac12+\frac12}{2}=\frac14$. So the integrand is $\frac{1/2}{x+1}+\frac{-\frac12x+\frac12}{x^2+1}$, with antiderivative $\frac12\ln(x+1)-\frac14\ln(x^2+1)+\frac12\tan^{-1}x$ (here $a=1$, $K=\frac12$). Then
-\[\int_0^1\ldots\,dx=\left(\frac12\ln2-\frac14\ln2+\frac12\cdot\frac\pi4\right)-0=\frac14\ln2+\frac\pi8\approx0.5660 .\]
-%@ b9 | simplify(apart(1/((x+1)*(x**2+1)),x)-(Q(1,2)/(x+1)+(-x/2+Q(1,2))/(x**2+1))) == 0 and Q(1,4) == Q(1,4)+Q(-1+1,4) and abs(Integral(1/((x+1)*(x**2+1)),(x,0,1)).evalf(30)-(log(2)/4+pi/8).evalf(30)) < 1e-20 and abs((log(2)/4+pi/8).evalf()-0.5660) < 1e-4 | \frac14\ln2+\frac\pi8\approx0.5660 .\]
-\emph{Sign and size.} The integrand is positive, equals $1$ at $0$ and $\frac14$ at $1$, and is convex-decreasing in between, so the area is less than that of the trapezoid, $\frac12\left(1+\frac14\right)=0.625$, and more than $\frac14$. The value $0.566$ fits.
+\textbf{Solution.} \emph{Why this method.} A linear and an irreducible quadratic factor ($b^2-4c=-4<0$).
+
+\medskip\emph{Is it proper?} The only real zero of the denominator is $-1$, outside $[0,1]$: an ordinary integral. Degrees $0<3$.
+
+\medskip\emph{Form and cleared form:}
+\[\frac1{(x+1)(x^2+1)}=\frac A{x+1}+\frac{Bx+C}{x^2+1},\]
+\[1=A(x^2+1)+(Bx+C)(x+1).\]
+
+\medskip\emph{Constants.}
+\begin{align*}
+x=-1:&& 1&=2A, & A&=\tfrac12;\\
+x^2:&& 0&=A+B, & B&=-\tfrac12;\\
+x^0:&& 1&=A+C, & C&=\tfrac12.
+\end{align*}
+\emph{Check at $x=1$:} $\frac14$ on the left, $\frac14+\frac{-1/2+1/2}2=\frac14$ on the right.
+%@ b9k | Q(1,2)+Q(-1,2) == 0 and Q(1,2)+Q(1,2) == 1 and Q(1,4)+(-Q(1,2)+Q(1,2))/2 == Q(1,4) | 4$ on the right.
+
+\medskip\emph{Antiderivative.} $\int\frac{-\frac12x+\frac12}{x^2+1}\,dx=-\frac14\ln(x^2+1)+\frac12\tan^{-1}x$. On $[0,1]$, $x+1>0$, so
+\[F(x)=\frac12\ln(x+1)-\frac14\ln(x^2+1)+\frac12\tan^{-1}x .\]
+%@ b9a | ANT(log(x+1)/2-log(x**2+1)/4+atan(x)/2,1/((x+1)*(x**2+1)),[0,Q(1,2),1]) == 0 | \tan^{-1}x .\]
+
+\medskip\emph{Evaluate.}
+\begin{align*}
+F(1)&=\frac12\ln2-\frac14\ln2+\frac12\cdot\frac\pi4\\
+F(0)&=0-0+0=0\\
+\int_0^1\frac{dx}{(x+1)(x^2+1)}&=\frac14\ln2+\frac\pi8\approx0.5660
+\end{align*}
+%@ b9 | NUM(Integral(1/((x+1)*(x**2+1)),(x,0,1)),log(2)/4+pi/8) == 0 and RND(log(2)/4+pi/8,4) == Q(5660,10000) | \frac\pi8\approx0.5660
+
+\medskip\emph{Conclusion.} The value is $\frac14\ln2+\frac\pi8\approx0.5660$.
+
+\medskip\emph{Check: sign and size.} The integrand $f$ is positive and decreasing from $1$ to $\frac14$. A computation gives $f''(x)=\frac{4x^2(3x^2+4x+3)}{(x+1)^3(x^2+1)^3}\ge0$, so $f$ is convex and lies below its chord: the integral is less than the trapezoid area $\frac12\big(1+\frac14\big)=0.625$, and more than $1\cdot\frac14$.
+%@ b9c | simplify(diff(1/((x+1)*(x**2+1)),x,2)-4*x**2*(3*x**2+4*x+3)/((x+1)**3*(x**2+1)**3)) == 0 and (1+Q(1,4))/2 == Q(625,1000) | \cdot\frac14$.
+
+\begin{center}
+\begin{tikzpicture}[x=4cm,y=3cm]
+  \fill[blue!15] (0,0) -- plot[domain=0:1,samples=40] (\x,{1/((\x+1)*(\x*\x+1))}) -- (1,0) -- cycle;
+  \draw[->] (-0.2,0) -- (1.7,0) node[right] {$x$};
+  \draw[->] (0,-0.1) -- (0,1.35) node[above] {$y$};
+  \draw[thick,blue!70!black] plot[domain=-0.15:1.6,samples=70] (\x,{1/((\x+1)*(\x*\x+1))});
+  \draw[dashed,red!70!black] (0,1) -- (1,0.25);
+  \draw (1,0) -- (1,0.25);
+  \fill (0,1) circle (2pt);
+%@ fb9-a | Q(1,(0+1)*(0**2+1)) == 1 | ) circle (2pt);
+  \node[font=\small] at (-0.08,0.92) {$1$};
+  \fill (1,0.25) circle (2pt);
+%@ fb9-b | Q(1,(1+1)*(1**2+1)) == Q(25,100) | 5) circle (2pt);
+  \node[font=\small] at (1.12,0.43) {$(1,\,1/4)$};
+  \node[below,font=\small] at (1,0) {$1$};
+  \node[font=\small] at (0.42,0.25) {area $\approx0.5660$};
+  \node[font=\small,red!70!black] at (0.72,0.7) {chord};
+\end{tikzpicture}\\*[4pt]
+\small The region under $y=1/((x+1)(x^2+1))$ on $0\le x\le1$.
+\end{center}
 \end{exmp}
 
 \begin{exmp}{A second-order reaction}{b10}
 In a reaction $A+B\to$ product the amount $x(t)$ of product satisfies $\dfrac{dx}{dt}=0.02\,(10-x)(5-x)$ with $x(0)=0$ (units: moles per litre, and $t$ in minutes). Find the time at which $x=4$.
 
-\textbf{Solution.} Separate: $\frac{dx}{(10-x)(5-x)}=0.02\,dt$ for $0\le x<5$. Partial fractions: $\frac1{(10-x)(5-x)}=\frac A{10-x}+\frac B{5-x}$, so $1=A(5-x)+B(10-x)$. At $x=5$: $1=5B$, $B=\frac15$. At $x=10$: $1=-5A$, $A=-\frac15$. Check: $\frac15\left(\frac1{5-x}-\frac1{10-x}\right)=\frac15\cdot\frac{5}{(5-x)(10-x)}$. The integral over $0\to4$ is
-\[\frac15\Big[-\ln(5-x)+\ln(10-x)\Big]_0^4=\frac15\Big[\ln\frac{10-x}{5-x}\Big]_0^4=\frac15\left(\ln6-\ln2\right)=\frac{\ln3}5 .\]
-So $0.02\,t=\frac{\ln3}5$ and $t=\frac{\ln3}{5\cdot0.02}=10\ln3\approx10.99$ minutes.
-%@ b10 | simplify(apart(1/((10-x)*(5-x)),x)-(Q(1,5)/(5-x)-Q(1,5)/(10-x))) == 0 and abs(Integral(1/((10-x)*(5-x)),(x,0,4)).evalf(30)-(log(3)/5).evalf(30)) < 1e-20 and simplify(log(6)-log(2)-log(3)) == 0 and log(3)/5/Q(2,100) == 10*log(3) and abs((10*log(3)).evalf()-10.99) < 0.01 | $t=\frac{\ln3}{5\cdot0.02}=10\ln3\approx10.99$ minutes.
+\textbf{Solution.} \emph{Why this method.} The rate depends only on $x$, so we separate; the integral in $x$ has two distinct linear factors.
+
+\medskip\emph{Step 1: separate.} For $0\le x<5$ both factors are positive:
+\[\frac{dx}{(10-x)(5-x)}=0.02\,dt .\]
+Integrating from $t=0$ ($x=0$) to the unknown time ($x=4$) gives $\int_0^4\frac{dx}{(10-x)(5-x)}=0.02\,t$. The zeros $5$ and $10$ lie outside $[0,4]$.
+
+\medskip\emph{Step 2: decompose.}
+\[\frac1{(10-x)(5-x)}=\frac A{10-x}+\frac B{5-x},\qquad 1=A(5-x)+B(10-x).\]
+At $x=5$: $1=5B$, $B=\frac15$. At $x=10$: $1=-5A$, $A=-\frac15$. \emph{Check:} $\frac15\Big(\frac1{5-x}-\frac1{10-x}\Big)=\frac15\cdot\frac{5}{(5-x)(10-x)}$.
+%@ b10k | simplify(1/((10-x)*(5-x))-(Q(1,5)/(5-x)-Q(1,5)/(10-x))) == 0 and Q(1,5)*5 == 1 | (5-x)(10-x)}$.
+
+\medskip\emph{Step 3: integrate.} Each substitution $w=5-x$ or $w=10-x$ brings a minus sign:
+\begin{align*}
+\int_0^4\frac{dx}{(10-x)(5-x)}&=\frac15\Big[-\ln(5-x)+\ln(10-x)\Big]_0^4\\
+&=\frac15\Big[\ln\frac{10-x}{5-x}\Big]_0^4 &&\text{(difference of logarithms)}\\
+&=\frac15\left(\ln6-\ln2\right)=\frac{\ln3}5 &&\text{($\ln(6/1)-\ln(10/5)$)}
+\end{align*}
+%@ b10a | NUM(Integral(1/((10-x)*(5-x)),(x,0,4)),log(3)/5) == 0 and Q(10-4,5-4) == 6 and Q(10,5) == 2 | )-\ln(10/5)$)}
+
+\medskip\emph{Step 4: solve for $t$.} $0.02\,t=\frac{\ln3}5$, so
+\[t=\frac{\ln3}{5\cdot0.02}=10\ln3\approx10.99\text{ minutes.}\]
+%@ b10 | NUM(log(3)/5/Q(2,100),10*log(3)) == 0 and RND(10*log(3),2) == Q(1099,100) | 9\text{ minutes.}\]
+
+\medskip\emph{Conclusion.} The amount of product reaches $4$ moles per litre after about $10.99$ minutes.
+
+\medskip\emph{Check.} Solving $\frac15\ln\frac{10-x}{5-x}-\frac15\ln2=0.02\,t$ for $x$ gives
+\[x(t)=\frac{10\,(e^{t/10}-1)}{2e^{t/10}-1},\]
+which has $x(0)=0$, satisfies the differential equation, equals $4$ when $e^{t/10}=3$, and tends to $5$.
+%@ b10c | simplify(diff(10*(exp(t/10)-1)/(2*exp(t/10)-1),t)-Q(2,100)*(10-10*(exp(t/10)-1)/(2*exp(t/10)-1))*(5-10*(exp(t/10)-1)/(2*exp(t/10)-1))) == 0 and limit(10*(exp(t/10)-1)/(2*exp(t/10)-1),t,oo) == 5 and Q(10*(3-1),2*3-1) == 4 | and tends to $5$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.2cm,y=0.75cm]
+  \draw[->] (-1,0) -- (44,0) node[right] {$t$};
+  \draw[->] (0,-0.3) -- (0,6.2) node[above] {$x$};
+  \draw[dashed] (0,5) -- (42,5);
+  \draw[dashed,gray] (0,4) -- (10.99,4) -- (10.99,0);
+  \draw[thick,blue!70!black] plot[domain=0:42,samples=80] (\x,{10*(exp(\x/10)-1)/(2*exp(\x/10)-1)});
+  \fill (10.99,4) circle (2pt);
+%@ fb10-a | RND(10*log(3),2) == Q(1099,100) | ) circle (2pt);
+  \node[font=\small] at (16,3.4) {$(10.99,\,4)$};
+  \node[left,font=\small] at (0,4) {$4$};
+  \node[left,font=\small] at (0,5) {$5$};
+  \node[below,font=\small] at (10.99,0) {$10\ln3$};
+  \node[font=\small] at (36,5.4) {$x=5$};
+\end{tikzpicture}\\*[4pt]
+\small The amount of product $x(t)$ approaches $5$, the supply of the scarcer reactant.
+\end{center}
 \end{exmp}
 
 \subsection*{Group 6: Substitutions that produce a rational function}
 
+Here a substitution comes first and partial fractions second.
+
 \begin{exmp}{An exponential}{b11}
 Find $\displaystyle\int\frac{e^x}{e^{2x}-3e^x+2}\,dx$.
 
-\textbf{Solution.} Let $u=e^x$, $du=e^x\,dx$. Then the integral is $\int\frac{du}{u^2-3u+2}=\int\frac{du}{(u-1)(u-2)}$. Cover-up: $\frac1{(u-1)(u-2)}=\frac A{u-2}+\frac B{u-1}$ with $A=\frac1{2-1}=1$ and $B=\frac1{1-2}=-1$. So the integral is $\ln\lvert u-2\rvert-\ln\lvert u-1\rvert$, and in terms of $x$,
+\textbf{Solution.} \emph{Why this method.} Everything is expressed through $e^x$, and the numerator $e^x\,dx$ is exactly $du$.
+
+\medskip\emph{Substitute} $u=e^x$, $du=e^x\,dx$:
+\[\int\frac{e^x\,dx}{e^{2x}-3e^x+2}=\int\frac{du}{u^2-3u+2}=\int\frac{du}{(u-1)(u-2)} .\]
+
+\medskip\emph{Decompose} (degrees $0<2$, distinct linear factors):
+\[\frac1{(u-1)(u-2)}=\frac A{u-2}+\frac B{u-1},\qquad 1=A(u-1)+B(u-2).\]
+At $u=2$: $A=1$. At $u=1$: $1=-B$, $B=-1$. \emph{Check at $u=0$:} $\frac12=-\frac12+1$.
+%@ b11k | Q(1,(-1)*(-2)) == Q(1,0-2)-Q(1,0-1) | 2=-\frac12+1$.
+
+\medskip\emph{Integrate:} $\ln\lvert u-2\rvert-\ln\lvert u-1\rvert=\ln\big\lvert\frac{u-2}{u-1}\big\rvert$. The bars stay, because $u-1$ and $u-2$ change sign.
+
+\medskip\emph{Return to $x$:}
 \[\int\frac{e^x}{e^{2x}-3e^x+2}\,dx=\ln\left\lvert\frac{e^x-2}{e^x-1}\right\rvert+C\quad(x\ne0,\ x\ne\ln2).\]
-%@ b11 | apart(1/((Symbol('u')-1)*(Symbol('u')-2)),Symbol('u')) == 1/(Symbol('u')-2)-1/(Symbol('u')-1) and all(abs((diff(log(sqrt(((exp(x)-2)/(exp(x)-1))**2)),x)-exp(x)/(exp(2*x)-3*exp(x)+2)).subs(x,v).evalf(30)) < 1e-20 for v in (-Q(1,1),Q(1,2),Q(2,1))) | \ln\left\lvert\frac{e^x-2}{e^x-1}\right\rvert+C\quad(x\ne0,\ x\ne\ln2).\]
+%@ b11 | ANT(log(sqrt(((exp(x)-2)/(exp(x)-1))**2)),exp(x)/(exp(2*x)-3*exp(x)+2),[-2,-1,Q(1,2),1,2]) == 0 | \ x\ne\ln2).\]
+
+\medskip\emph{Conclusion.} The formula holds on $(-\infty,0)$, $(0,\ln2)$ and $(\ln2,\infty)$.
+
+\medskip\emph{Check.} By the chain rule the derivative is $\frac{e^x}{e^x-2}-\frac{e^x}{e^x-1}=\frac{e^x}{(e^x-2)(e^x-1)}$.
+%@ b11c | NUM(Q(3,3-2)-Q(3,3-1),Q(3,(3-2)*(3-1))) == 0 | x-2)(e^x-1)}$.
 \end{exmp}
 
 \begin{exmp}{A sine and a cosine}{b12}
 Find $\displaystyle\int\frac{\cos x}{\sin^2x+\sin x-2}\,dx$ on an interval where $\sin x\ne1$.
 
-\textbf{Solution.} Let $u=\sin x$, $du=\cos x\,dx$. Then $\int\frac{du}{u^2+u-2}=\int\frac{du}{(u+2)(u-1)}$. Cover-up: $\frac1{(u+2)(u-1)}=\frac A{u+2}+\frac B{u-1}$, $A=\frac1{-3}$ at $u=-2$ and $B=\frac13$ at $u=1$. So the integral is $\frac13\left(\ln\lvert u-1\rvert-\ln\lvert u+2\rvert\right)$. Since $-1\le u\le1$, $u+2>0$ and $u-1\le0$, so $\lvert u-1\rvert=1-u$:
+\textbf{Solution.} \emph{Why this method.} The factor $\cos x\,dx$ is the differential of $\sin x$, and the rest is a rational function of $\sin x$.
+
+\medskip\emph{Substitute} $u=\sin x$, $du=\cos x\,dx$:
+\[\int\frac{du}{u^2+u-2}=\int\frac{du}{(u+2)(u-1)} .\]
+
+\medskip\emph{Decompose:}
+\[\frac1{(u+2)(u-1)}=\frac A{u+2}+\frac B{u-1},\qquad1=A(u-1)+B(u+2).\]
+At $u=-2$: $1=-3A$, $A=-\frac13$. At $u=1$: $1=3B$, $B=\frac13$. \emph{Check at $u=0$:} $-\frac12=-\frac16-\frac13$.
+%@ b12k | -Q(1,6)-Q(1,3) == -Q(1,2) | \frac16-\frac13$.
+
+\medskip\emph{Integrate:} $\frac13\big(\ln\lvert u-1\rvert-\ln\lvert u+2\rvert\big)$.
+
+\medskip\emph{Signs.} Since $-1\le u\le1$ and $u\ne1$, we have $u+2\ge1>0$ and $u-1<0$. So $\lvert u+2\rvert=u+2$ and $\lvert u-1\rvert=1-u$:
 \[\int\frac{\cos x}{\sin^2x+\sin x-2}\,dx=\frac13\ln\frac{1-\sin x}{\sin x+2}+C .\]
-%@ b12 | apart(1/((Symbol('u')+2)*(Symbol('u')-1)),Symbol('u')) == -Q(1,3)/(Symbol('u')+2)+Q(1,3)/(Symbol('u')-1) and all(abs((diff(log((1-sin(x))/(sin(x)+2))/3,x)-cos(x)/(sin(x)**2+sin(x)-2)).subs(x,v).evalf(30)) < 1e-20 for v in (Q(1,2),Q(7,10),-Q(1,1),Q(5,2))) | =\frac13\ln\frac{1-\sin x}{\sin x+2}+C .\]
+%@ b12 | ANT(log((1-sin(x))/(sin(x)+2))/3,cos(x)/(sin(x)**2+sin(x)-2),[-1,Q(1,2),Q(7,10),Q(5,2),4]) == 0 | \sin x+2}+C .\]
+
+\medskip\emph{Conclusion.} The formula holds on each interval between consecutive points $x=\frac\pi2+2\pi k$ ($k$ an integer).
+
+\medskip\emph{Check.} The derivative is $\frac13\Big(\frac{-\cos x}{1-\sin x}-\frac{\cos x}{\sin x+2}\Big)=\frac{-\cos x}{(1-\sin x)(\sin x+2)}$, and $-(1-u)(u+2)=u^2+u-2$.
+%@ b12c | expand(-(1-x)*(x+2)-(x**2+x-2)) == 0 | u+2)=u^2+u-2$.
 \end{exmp}
 
 \subsection*{Group 7: Proofs}
+
+The first proof gives a formula for all the numerators at once; the second justifies a useful substitution.
 
 \begin{exmp}{Distinct real roots: a formula for every numerator}{b13}
 Let $D=(x-r_1)\cdots(x-r_n)$ with distinct real $r_i$ and let $\deg P<n$. Prove that
 \[\frac{P(x)}{D(x)}=\sum_{i=1}^n\frac{P(r_i)}{D'(r_i)}\cdot\frac1{x-r_i},\qquad\int\frac PD\,dx=\sum_{i=1}^n\frac{P(r_i)}{D'(r_i)}\ln\lvert x-r_i\rvert+C .\]
 Then evaluate $\displaystyle\int\frac{x^2+2}{x^3-x}\,dx$.
 
-\textbf{Proof.} All the factors are linear and distinct, so by Theorem~\ref{thm:pfd}, $\frac PD=\sum_i\frac{A_i}{x-r_i}$ for unique numbers $A_i$. By Theorem~\ref{thm:coef} with $m=1$, $A_i=\frac{P(r_i)}{D'(r_i)}$. This is the first formula; integrating each term with Theorem~\ref{thm:pieces}(1) gives the second. $\blacksquare$
+\textbf{Plan.} Existence of the constants comes from the decomposition theorem, their values from the cover-up theorem.
 
-\emph{Application.} $D=x^3-x=x(x-1)(x+1)$, $D'=3x^2-1$, $P=x^2+2$. The roots $0,1,-1$ give $\frac{P(0)}{D'(0)}=\frac2{-1}=-2$, $\frac{P(1)}{D'(1)}=\frac32$, $\frac{P(-1)}{D'(-1)}=\frac32$. So
+\medskip\textbf{Proof.} \emph{Step 1: the form.} All the factors of $D$ are linear and distinct, so by Theorem~\ref{thm:pfd} there are unique numbers $A_i$ with $\frac PD=\sum_i\frac{A_i}{x-r_i}$.
+
+\medskip\emph{Step 2: the numbers.} Fix $i$ and write $D=(x-r_i)E_i$, where $E_i$ is the product of the other factors. Then $E_i(r_i)\ne0$ because the roots are distinct. By Theorem~\ref{thm:coef} with $m=1$, $A_i=\frac{P(r_i)}{D'(r_i)}$; in particular $D'(r_i)=E_i(r_i)\ne0$.
+
+\medskip\emph{Step 3: integrate.} Apply Theorem~\ref{thm:pieces}(1) to each term. The result holds on each interval containing none of the $r_i$. $\blacksquare$
+
+\medskip\emph{A common mistake} is to use this formula when a root is repeated: then $D'(r_i)=0$.
+
+\medskip\emph{Application.} \emph{Why this method.} $D=x^3-x=x(x-1)(x+1)$ has three distinct real roots, and the degrees are $2<3$. Here $D'=3x^2-1$ and $P=x^2+2$:
+\begin{align*}
+r=0:&\quad\frac{P(0)}{D'(0)}=\frac2{-1}=-2\\
+r=1:&\quad\frac{P(1)}{D'(1)}=\frac32\\
+r=-1:&\quad\frac{P(-1)}{D'(-1)}=\frac32
+\end{align*}
+%@ b13k | Q(0**2+2,3*0**2-1) == -2 and Q(1**2+2,3*1**2-1) == Q(3,2) and Q((-1)**2+2,3*(-1)**2-1) == Q(3,2) | D'(-1)}=\frac32
+
+\emph{Check at $x=2$:} $\frac{6}{6}=1$ and $-\frac22+\frac32+\frac{3}{2\cdot3}=1$. So
 \[\int\frac{x^2+2}{x^3-x}\,dx=-2\ln\lvert x\rvert+\frac32\ln\lvert x-1\rvert+\frac32\ln\lvert x+1\rvert+C .\]
-%@ b13 | apart((x**2+2)/(x**3-x),x) == -2/x+Q(3,2)/(x-1)+Q(3,2)/(x+1) and all(((x**2+2)/diff(x**3-x,x)).subs(x,rr) == vv for rr,vv in ((0,-2),(1,Q(3,2)),(-1,Q(3,2)))) and all(abs((diff(-2*log(sqrt((x)**2))+Q(3,2)*log(sqrt((x-1)**2))+Q(3,2)*log(sqrt((x+1)**2)),x)-(x**2+2)/(x**3-x)).subs(x,v).evalf(30)) < 1e-20 for v in (-Q(3,1),Q(1,2),Q(3,1))) | +\frac32\ln\lvert x-1\rvert+\frac32\ln\lvert x+1\rvert+C .\]
+%@ b13 | -Q(2,2)+Q(3,2)+Q(3,2*3) == 1 and ANT(-2*log(sqrt((x)**2))+Q(3,2)*log(sqrt((x-1)**2))+Q(3,2)*log(sqrt((x+1)**2)),(x**2+2)/(x**3-x),[-3,-Q(1,2),Q(1,2),3]) == 0 | x+1\rvert+C .\]
+
+\medskip\emph{Conclusion.} This holds on $(-\infty,-1)$, $(-1,0)$, $(0,1)$ and $(1,\infty)$; combined, it reads $\ln\frac{\lvert x^2-1\rvert^{3/2}}{x^2}+C$.
+%@ b13c | NUM(-2*log(3)+Q(3,2)*log(2)+Q(3,2)*log(4),log(8**Q(3,2)/9)) == 0 | 3/2}}{x^2}+C$.
 \end{exmp}
 
 \begin{exmp}{The substitution $t=\tan\frac x2$}{b14}
@@ -582,34 +1716,125 @@ Prove that for $-\pi<x<\pi$ and $t=\tan\frac x2$,
 \[\cos x=\frac{1-t^2}{1+t^2},\qquad\sin x=\frac{2t}{1+t^2},\qquad dx=\frac{2\,dt}{1+t^2}.\]
 Then evaluate $\displaystyle\int\frac{dx}{2+\cos x}$.
 
-\textbf{Proof.} Since $\frac x2\in\left(-\frac\pi2,\frac\pi2\right)$, $\cos\frac x2>0$ and $\sec^2\frac x2=1+t^2$, so $\cos^2\frac x2=\frac1{1+t^2}$ and $\sin^2\frac x2=t^2\cos^2\frac x2=\frac{t^2}{1+t^2}$. The double-angle formulas give $\cos x=\cos^2\frac x2-\sin^2\frac x2=\frac{1-t^2}{1+t^2}$ and $\sin x=2\sin\frac x2\cos\frac x2=2t\cos^2\frac x2=\frac{2t}{1+t^2}$. Finally $x=2\tan^{-1}t$ (the inverse of $t=\tan\frac x2$ on this interval), so $dx=\frac{2\,dt}{1+t^2}$. $\blacksquare$
+\textbf{Plan.} Express the sine and cosine of the half angle through $t$, then use the double-angle formulas.
 
-\emph{Application.} $2+\cos x=\frac{2(1+t^2)+1-t^2}{1+t^2}=\frac{t^2+3}{1+t^2}$, so
-\begin{align*}\int\frac{dx}{2+\cos x}&=\int\frac{1+t^2}{t^2+3}\cdot\frac{2\,dt}{1+t^2}=\int\frac{2\,dt}{t^2+3}\\&=\frac2{\sqrt3}\tan^{-1}\frac t{\sqrt3}+C=\frac2{\sqrt3}\tan^{-1}\left(\frac{\tan(x/2)}{\sqrt3}\right)+C\quad(-\pi<x<\pi).\end{align*}
-%@ b14 | all(abs((cos(v)-(1-tan(v/2)**2)/(1+tan(v/2)**2)).evalf(30)) < 1e-20 and abs((sin(v)-2*tan(v/2)/(1+tan(v/2)**2)).evalf(30)) < 1e-20 and abs((2+cos(v)-(tan(v/2)**2+3)/(1+tan(v/2)**2)).evalf(30)) < 1e-20 and abs((diff(2*atan(tan(x/2)/sqrt(3))/sqrt(3),x)-1/(2+cos(x))).subs(x,v).evalf(30)) < 1e-20 for v in (-Q(5,2),-Q(1,1),Q(1,2),Q(3,1))) | \frac2{\sqrt3}\tan^{-1}\left(\frac{\tan(x/2)}{\sqrt3}\right)+C\quad(-\pi<x<\pi).\end{align*}
+\medskip\textbf{Proof.} \emph{Step 1: the half angle.} Since $\frac x2\in\left(-\frac\pi2,\frac\pi2\right)$, $\cos\frac x2>0$. From $\sec^2\frac x2=1+\tan^2\frac x2=1+t^2$,
+\[\cos^2\frac x2=\frac1{1+t^2},\qquad\sin^2\frac x2=t^2\cos^2\frac x2=\frac{t^2}{1+t^2}.\]
+
+\medskip\emph{Step 2: cosine.} $\cos x=\cos^2\frac x2-\sin^2\frac x2=\frac{1-t^2}{1+t^2}$.
+
+\medskip\emph{Step 3: sine.} $\sin x=2\sin\frac x2\cos\frac x2=2\tan\frac x2\cos^2\frac x2=\frac{2t}{1+t^2}$.
+
+\medskip\emph{Step 4: the differential.} On this interval $t=\tan\frac x2$ is increasing and takes every real value, with inverse $x=2\tan^{-1}t$. Differentiating, $dx=\frac{2\,dt}{1+t^2}$. $\blacksquare$
+%@ b14p | all(NUM(cos(v),(1-tan(v/2)**2)/(1+tan(v/2)**2))+NUM(sin(v),2*tan(v/2)/(1+tan(v/2)**2)) == 0 for v in (-Q(5,2),Q(1,2),Q(3,1))) and diff(2*atan(x),x).subs(x,3) == Q(2,10) | 2}$. $\blacksquare$
+
+\medskip\emph{A common mistake} is to forget the factor $2$ in $dx$.
+
+\begin{center}
+\begin{tikzpicture}[x=2.4cm,y=2.4cm]
+  \draw[->] (-1.4,0) -- (1.5,0) node[right] {$X$};
+  \draw[->] (0,-1.2) -- (0,1.35) node[above] {$Y$};
+  \draw (0,0) circle (2.4cm);
+  \draw[thick,blue!70!black] (-1,0) -- (0.6,0.8);
+  \draw (0,0) -- (0.6,0.8);
+  \draw (0.25,0) arc (0:53.13:0.6cm);
+  \draw (-0.7,0) arc (0:26.57:0.72cm);
+  \fill (-1,0) circle (2pt);
+%@ fb14-a | (-1)**2+0**2 == 1 | ) circle (2pt);
+  \fill (0,0.5) circle (2pt);
+%@ fb14-b | Q(1,2)*(0-(-1)) == Q(5,10) | 5) circle (2pt);
+  \fill (0.6,0.8) circle (2pt);
+%@ fb14-c | Q(1-Q(1,4),1+Q(1,4)) == Q(6,10) and Q(1,1+Q(1,4)) == Q(8,10) | 8) circle (2pt);
+  \node[font=\small] at (-1.3,-0.14) {$(-1,\,0)$};
+  \node[font=\small] at (-0.14,0.62) {$t$};
+  \node[font=\small] at (1.05,0.93) {$(\cos x,\,\sin x)$};
+  \node[font=\small] at (0.36,0.16) {$x$};
+  \node[font=\small] at (-0.55,0.09) {$x/2$};
+\end{tikzpicture}\\*[4pt]
+\small Geometry of the substitution, drawn for $t=1/2$: the line from $(-1,0)$ with slope $t$ makes the angle $x/2$ with the axis, meets the vertical axis at height $t$, and meets the unit circle again at $(\cos x,\sin x)=(0.6,\,0.8)$. (The axes are called $X$ and $Y$ here.)
+\end{center}
+
+\medskip\emph{Application.} \emph{Why this method.} The integrand is a rational function of $\cos x$. First,
+\[2+\cos x=\frac{2(1+t^2)+1-t^2}{1+t^2}=\frac{t^2+3}{1+t^2}.\]
+Then
+\begin{align*}
+\int\frac{dx}{2+\cos x}&=\int\frac{1+t^2}{t^2+3}\cdot\frac{2\,dt}{1+t^2} &&\text{(substitute)}\\
+&=\int\frac{2\,dt}{t^2+3} &&\text{(cancel; already a partial fraction)}\\
+&=\frac2{\sqrt3}\tan^{-1}\frac t{\sqrt3}+C &&\text{(table formula, $a^2=3$)}\\
+&=\frac2{\sqrt3}\tan^{-1}\left(\frac{\tan(x/2)}{\sqrt3}\right)+C &&\text{(return to $x$)}
+\end{align*}
+%@ b14 | ANT(2*atan(tan(x/2)/sqrt(3))/sqrt(3),1/(2+cos(x)),[-Q(5,2),-1,Q(1,2),3]) == 0 | \sqrt3}\right)+C &&\text{(return to $x$)}
+
+\medskip\emph{Conclusion.} The formula holds for $-\pi<x<\pi$.
+
+\medskip\emph{Check.} At $x=0$ the integrand is $\frac13$; the derivative of the answer there is $\frac2{\sqrt3}\cdot\frac{1/(2\sqrt3)}{1}=\frac13$.
+%@ b14c | NUM(2/sqrt(3)*(1/(2*sqrt(3))),Q(1,3)) == 0 | }{1}=\frac13$.
 \end{exmp}
 
 % =====================================================================
 \subsection*{Answers and discussion}
 
 \begin{description}
-  \item[Knowledge Check \ref{kc:kcdiv}.] (a) Yes, the degrees are equal: $\frac{x^2+1}{x^2-4}=1+\frac5{x^2-4}$ (since $x^2+1=(x^2-4)+5$). (b) No: the numerator has degree $1<2$. (c) Yes: $x^3=x\,(x^2+1)-x$, so $\frac{x^3}{x^2+1}=x-\frac x{x^2+1}$.
-%@ ans-kcdiv | apart((x**2+1)/(x**2-4),x) == 1+Q(5,4)/(x-2)-Q(5,4)/(x+2) and expand((x**2-4)+5-(x**2+1)) == 0 and div(x**3,x**2+1,x) == (x,-x) | so $\frac{x^3}{x^2+1}=x-\frac x{x^2+1}$.
+  \item[Knowledge Check \ref{kc:kcdiv}.] Compare the degree of the numerator with that of the denominator.
 
-  \item[Knowledge Check \ref{kc:kcform}.] (a) $\frac Ax+\frac B{x-3}+\frac C{x+5}$. (b) $\frac Ax+\frac B{x^2}+\frac{Cx+D}{x^2+1}$. (c) $\frac A{x-1}+\frac B{(x-1)^2}+\frac C{(x-1)^3}+\frac{Dx+E}{x^2+x+1}+\frac{Fx+G}{(x^2+x+1)^2}$. The numbers of unknowns are $3$, $4$ and $7$, equal to the degrees $3$, $4$ and $3+4=7$ of the denominators, as Theorem~\ref{thm:pfd} says ($x^2+x+1$ has $b^2-4c=-3<0$).
-%@ ans-kcform | 1+1+1 == 3 and 1+1+2 == 4 and 3+2*2 == 7 and 1-4*1 == -3 | $x^2+x+1$ has $b^2-4c=-3<0$).
+\medskip (a) Yes: the degrees are both $2$. Since $x^2+1=1\cdot(x^2-4)+5$, the quotient is $1$ and the remainder is $5$:
+\[\frac{x^2+1}{x^2-4}=1+\frac5{x^2-4}.\]
+%@ ans-kcdiv-a | expand((x**2-4)+5-(x**2+1)) == 0 and div(x**2+1,x**2-4,x)[1] == 5 | \frac5{x^2-4}.\]
 
-  \item[Knowledge Check \ref{kc:kccover}.] Cover up $x$ at $x=0$: $A=\frac{2}{(-1)(2)}=-1$. Cover up $x-1$ at $x=1$: $B=\frac{3+1+2}{(1)(3)}=2$. Cover up $x+2$ at $x=-2$: $C=\frac{12-2+2}{(-2)(-3)}=2$. Check at $x=2$: left $\frac{12+2+2}{2\cdot1\cdot4}=2$; right $-\frac12+2+\frac24=2$.
-%@ ans-kccover | apart((3*x**2+x+2)/(x*(x-1)*(x+2)),x) == -1/x+2/(x-1)+2/(x+2) and Q(2,(-1)*2) == -1 and Q(3+1+2,1*3) == 2 and Q(12-2+2,(-2)*(-3)) == 2 and Q(12+2+2,2*1*4) == 2 and -Q(1,2)+2+Q(2,4) == 2 | right $-\frac12+2+\frac24=2$.
+\medskip (b) No: the numerator has degree $1<2$, so the fraction is already proper.
 
-  \item[Pause and think \ref{think:numer}.] With constant numerators $1=A(x^2+1)+Bx$. At $x=0$ this gives $A=1$; comparing the coefficients of $x^2$ gives $A=0$, a contradiction. The denominator $x(x^2+1)$ has degree $3$, so Theorem~\ref{thm:pfd} gives three unknowns ($\frac Ax+\frac{Bx+C}{x^2+1}$), and the numerators $1\cdot$ (any polynomial of degree $<3$) form a space of dimension $3$; the student's form has only two unknowns and cannot reach every such polynomial. The correct decomposition is $\frac1x-\frac x{x^2+1}$.
-%@ ans-numer | apart(1/(x*(x**2+1)),x) == 1/x-x/(x**2+1) and expand(1*(x**2+1)+(-1)*x*x-1) == 0 | The correct decomposition is $\frac1x-\frac x{x^2+1}$.
+\medskip (c) Yes: the degrees are $3>2$. Long division: $x^3\div x^2=x$, and $x^3-x\,(x^2+1)=-x$. The quotient is $x$ and the remainder $-x$:
+\[\frac{x^3}{x^2+1}=x-\frac x{x^2+1}.\]
+%@ ans-kcdiv-c | expand(x*(x**2+1)-x-x**3) == 0 | \frac x{x^2+1}.\]
 
-  \item[Pause and think \ref{think:allpowers}.] Using only $\frac B{(x-1)^2}$ gives $\frac{x}{(x-1)^2}=\frac B{(x-1)^2}$, so $x=B$: a constant cannot equal $x$ for all $x$. The denominator has degree $2$, so there are $2$ unknowns, and the polynomials of degree $<2$ (such as $x$) form a space of dimension $2$; one unknown cannot reach all of them. With both terms, $x=A(x-1)+B$ gives $A=1$, $B=1$: $\frac x{(x-1)^2}=\frac1{x-1}+\frac1{(x-1)^2}$.
-%@ ans-allpowers | apart(x/(x-1)**2,x) == 1/(x-1)+1/(x-1)**2 and expand(1*(x-1)+1-x) == 0 | $\frac x{(x-1)^2}=\frac1{x-1}+\frac1{(x-1)^2}$.
+  \item[Knowledge Check \ref{kc:kcform}.] (a) Three distinct linear factors, one constant each:
+\[\frac Ax+\frac B{x-3}+\frac C{x+5}.\]
+(b) The factor $x$ is repeated, so both $x$ and $x^2$ appear; $x^2+1$ is irreducible ($b^2-4c=-4<0$) and takes a linear numerator:
+\[\frac Ax+\frac B{x^2}+\frac{Cx+D}{x^2+1}.\]
+(c) Three powers of $x-1$ and two powers of $x^2+x+1$, which has $b^2-4c=-3<0$:
+\[\frac A{x-1}+\frac B{(x-1)^2}+\frac C{(x-1)^3}+\frac{Dx+E}{x^2+x+1}+\frac{Fx+G}{(x^2+x+1)^2}.\]
+The numbers of unknowns are $3$, $4$ and $7$, equal to the degrees $3$, $4$ and $3+4=7$ of the denominators, as Theorem~\ref{thm:pfd} says.
+%@ ans-kcform | 1-4*1 == -3 and 1+1+1 == 3 and 2+2 == 4 and 3+2*2 == 7 | 7$ of the denominators, as Theorem~\ref{thm:pfd} says.
 
-  \item[Pause and think \ref{think:when}.] Ask: (1) Is it improper (then divide)? (2) Is the numerator the derivative of the denominator, or can a substitution simplify it, or is the denominator a single irreducible quadratic (then complete the square)? For $\frac{2x+3}{x^2+3x+5}$ the numerator is exactly the derivative $2x+3$ of the denominator, so the integral is $\ln(x^2+3x+5)+C$, with no decomposition. For $\frac x{x^4+1}$, $u=x^2$, $du=2x\,dx$ gives $\frac12\int\frac{du}{u^2+1}=\frac12\tan^{-1}(x^2)+C$ (factoring $x^4+1$ into real quadratics would be much harder).
-%@ ans-when | all(abs((diff(log(x**2+3*x+5),x)-(2*x+3)/(x**2+3*x+5)).subs(x,v).evalf(30)) < 1e-20 for v in (-Q(2,1),Q(1,2),Q(3,1))) and all(abs((diff(atan(x**2)/2,x)-x/(x**4+1)).subs(x,v).evalf(30)) < 1e-20 for v in (-Q(2,1),Q(1,2),Q(3,1))) | would be much harder).
+  \item[Knowledge Check \ref{kc:kccover}.] The degrees are $2<3$ and the three roots $0$, $1$, $-2$ are simple.
+\begin{align*}
+x=0:&\quad A=\frac{0+0+2}{(0-1)(0+2)}=\frac2{-2}=-1\\
+x=1:&\quad B=\frac{3+1+2}{1\cdot(1+2)}=\frac63=2\\
+x=-2:&\quad C=\frac{12-2+2}{(-2)(-2-1)}=\frac{12}6=2
+\end{align*}
+%@ ans-kccover-k | Q(2,(-1)*2) == -1 and Q(3+1+2,1*3) == 2 and Q(12-2+2,(-2)*(-3)) == 2 | }=\frac{12}6=2
+
+Check at $x=2$: the left side is $\frac{12+2+2}{2\cdot1\cdot4}=2$; the right side is $-\frac12+2+\frac24=2$.
+%@ ans-kccover | simplify((3*x**2+x+2)/(x*(x-1)*(x+2))-(-1/x+2/(x-1)+2/(x+2))) == 0 and -Q(1,2)+2+Q(2,4) == 2 | +2+\frac24=2$.
+
+  \item[Pause and think \ref{think:numer}.] With constant numerators, clearing denominators gives
+\[1=A(x^2+1)+Bx .\]
+At $x=0$ this gives $A=1$. Comparing the coefficients of $x^2$ gives $A=0$: a contradiction. So no such $A$ and $B$ exist.
+
+\medskip The denominator $x(x^2+1)$ has degree $3$, so Theorem~\ref{thm:pfd} gives three unknowns, in the form $\frac Ax+\frac{Bx+C}{x^2+1}$. The possible numerators (all polynomials of degree less than $3$) form a space of dimension $3$. The student's form has only two unknowns and cannot produce all of them. With three:
+\[1=A(x^2+1)+(Bx+C)x,\]
+so $A=1$ (constants), $C=0$ (coefficient of $x$) and $B=-A=-1$ (coefficient of $x^2$). The correct decomposition is
+\[\frac1{x(x^2+1)}=\frac1x-\frac x{x^2+1}.\]
+%@ ans-numer | simplify(1/(x*(x**2+1))-(1/x-x/(x**2+1))) == 0 and expand(1*(x**2+1)+(-1)*x*x-1) == 0 | \frac x{x^2+1}.\]
+
+  \item[Pause and think \ref{think:allpowers}.] Using only $\frac B{(x-1)^2}$ with $P(x)=x$ gives
+\[\frac{x}{(x-1)^2}=\frac B{(x-1)^2},\]
+so $x=B$: a constant cannot equal $x$ for all $x$. The denominator has degree $2$, so there must be $2$ unknowns: the polynomials of degree less than $2$ form a space of dimension $2$, and one unknown cannot reach all of them. With both terms, clearing denominators gives $x=A(x-1)+B$. At $x=1$: $B=1$. Coefficient of $x$: $A=1$. Hence
+\[\frac x{(x-1)^2}=\frac1{x-1}+\frac1{(x-1)^2}.\]
+%@ ans-allpowers | simplify(x/(x-1)**2-(1/(x-1)+1/(x-1)**2)) == 0 and expand(1*(x-1)+1-x) == 0 | \frac1{(x-1)^2}.\]
+Equivalently, $x=(x-1)+1$: the lower power records the part of the numerator that is divisible by $x-1$.
+
+  \item[Pause and think \ref{think:when}.] Ask two questions. (1) Is the fraction improper? Then divide first. (2) Is there a shortcut: is the numerator a multiple of the derivative of the denominator, or does another substitution simplify the integral, or is the denominator a single irreducible quadratic (then complete the square)?
+
+\medskip For $\frac{2x+3}{x^2+3x+5}$ the numerator is exactly the derivative of the denominator. With $w=x^2+3x+5$,
+\[\int\frac{2x+3}{x^2+3x+5}\,dx=\ln\left(x^2+3x+5\right)+C,\]
+with no bars, since the discriminant $9-20=-11<0$ shows that $w>0$.
+%@ ans-when-a | 3**2-4*5 == -11 and ANT(log(x**2+3*x+5),(2*x+3)/(x**2+3*x+5),[-2,0,3]) == 0 | shows that $w>0$.
+
+\medskip For $\frac x{x^4+1}$ put $u=x^2$, $du=2x\,dx$:
+\[\int\frac{x\,dx}{x^4+1}=\frac12\int\frac{du}{u^2+1}=\frac12\tan^{-1}\left(x^2\right)+C .\]
+%@ ans-when | ANT(atan(x**2)/2,x/(x**4+1),[-2,0,3]) == 0 | 2\right)+C .\]
+Factoring $x^4+1$ into two real quadratics and decomposing would be much longer.
 \end{description}
 
 \end{document}
