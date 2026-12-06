@@ -22,9 +22,11 @@ In practice an integral is often not done by hand at all: it is looked up in a t
   \item prepare an integral for a table by a substitution, by completing the square, or by one or more steps of a reduction formula;
   \item decide whether your answer and the answer of a table or a computer algebra system are the same, and find the constant by which they differ;
   \item read the output of a computer algebra system critically: a missing constant, a missing absolute value, a formula valid on only part of the interval, a form that is undefined at a point where the integrand is fine;
-  \item evaluate a definite integral from a formula whose graph has a jump (Theorem~\ref{thm:break}), and recognize a definite integral that cannot be evaluated by the Fundamental Theorem of Calculus at all;
+  \item evaluate a definite integral from a formula whose graph has a jump (the theorem on breaks, stated below), and recognize a definite integral that cannot be evaluated by the Fundamental Theorem of Calculus at all;
   \item say plainly that a table entry or a computer result is a claim and not a proof, and check it by differentiating.
 \end{itemize}
+
+\textbf{How to read the worked solutions.} Every solution begins with a line headed \emph{Why this method}. It says what we see in the integrand, which table entry or method we consider first, and why the others fail or are longer; a method that fails is actually tried for a few lines, so that you see where it goes wrong. Then the chosen method is carried out with every step and its reason. When a table is used we always do five things: name the entry, match every constant ($a$, $b$, $n$) with the entry, check the conditions that the entry states, carry out the substitution that leads to the entry (the new variable, its differential $du$, its range and its inverse when one is used), and return to $x$. When we complete the square or apply a reduction formula, every line of algebra and every application of the formula is written out, down to the base case. When a computer algebra system is quoted we say which system and version produced the output (here always SymPy~1.14.0, run again for this edition; if an output differs from an older printing, we say so), and then we differentiate it, name the intervals on which it is valid, and add the missing constant and the missing absolute values. When two answers look different we prove that they differ by a constant on each interval and find that constant. For a definite integral we locate every break or unbounded point of the integrand and of the formula, show the one-sided limits, apply the theorem on breaks step by step, evaluate every value, and compare the sign and size of the answer with bounds that we prove. For a special function or a numerical value we say exactly what the symbol means, prove the bracket, and say plainly what is only quoted. Each solution ends with a \emph{conclusion} (the answer, with the interval on which it holds) and a \emph{check}. In a displayed calculation the reason for a line stands in the right-hand column, in parentheses. Decimals are rounded to the nearest unit in the last digit shown.
 
 % ---------------------------------------------------------------------
 \subsection*{Three families of methods}
@@ -44,8 +46,47 @@ numerical integration & a number (for a definite integral) & no formula at all; 
 
 A table and a computer algebra system are both ways of \emph{finding a candidate} $F$. They differ from the methods of the earlier sections only in that someone else did the work. The next section takes up numerical integration; Calculus~I and the earlier sections are all that is needed here.
 
+The chart below says when to use which method. Read it from the top. Whatever route produces the answer, the last box is the same: differentiate it, and for a definite integral look at the formula's breaks.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[draw,rounded corners,text width=5.4cm,align=center,font=\small] at (0,0) {1. Can you do it by hand in a few lines (Sections 8.1 to 8.6)?};
+  \node[draw,rounded corners,text width=5.4cm,align=center,font=\small] at (0,-1.9) {2. Is the form in a table, perhaps after a substitution or completing the square?};
+  \node[draw,rounded corners,text width=5.4cm,align=center,font=\small] at (0,-3.8) {3. Is the work long, or the form unfamiliar?};
+  \node[draw,rounded corners,text width=5.4cm,align=center,font=\small] at (0,-5.5) {4. Is it a definite integral?};
+  \node[draw,rounded corners,text width=5.4cm,align=center,font=\small] at (0,-7.1) {5. Is there no formula at all?};
+  \node[draw,rounded corners,fill=blue!8,text width=6cm,align=center,font=\small] at (8.4,0) {Do it by hand, then check};
+  \node[draw,rounded corners,fill=blue!8,text width=6cm,align=center,font=\small] at (8.4,-1.9) {Name the entry, match $a$ and $b$, check its conditions, substitute, return to $x$};
+  \node[draw,rounded corners,fill=blue!8,text width=6cm,align=center,font=\small] at (8.4,-3.8) {Ask a computer algebra system, then add $C$, absolute values and the domain};
+  \node[draw,rounded corners,fill=blue!8,text width=6cm,align=center,font=\small] at (8.4,-5.5) {Is $f$ continuous on $[a,b]$? Where does $F$ break? Use the break theorem};
+  \node[draw,rounded corners,fill=orange!12,text width=6cm,align=center,font=\small] at (8.4,-7.1) {A number with an error bound (next section)};
+  \node[draw,rounded corners,fill=green!10,text width=5.4cm,align=center,font=\small] at (0,-8.7) {Always: differentiate the answer};
+  \draw[->] (2.7,0) -- (5.4,0);
+  \draw[->] (2.7,-1.9) -- (5.4,-1.9);
+  \draw[->] (2.7,-3.8) -- (5.4,-3.8);
+  \draw[->] (2.7,-5.5) -- (5.4,-5.5);
+  \draw[->] (2.7,-7.1) -- (5.4,-7.1);
+  \node[above,font=\footnotesize] at (4.05,0) {yes};
+  \node[above,font=\footnotesize] at (4.05,-1.9) {yes};
+  \node[above,font=\footnotesize] at (4.05,-3.8) {yes};
+  \node[above,font=\footnotesize] at (4.05,-5.5) {yes};
+  \node[above,font=\footnotesize] at (4.05,-7.1) {yes};
+  \draw[->] (0,-0.45) -- (0,-1.4);
+  \draw[->] (0,-2.4) -- (0,-3.3);
+  \draw[->] (0,-4.2) -- (0,-5.05);
+  \draw[->] (0,-5.95) -- (0,-6.65);
+  \draw[->] (0,-7.55) -- (0,-8.3);
+  \node[right,font=\footnotesize] at (0,-0.92) {no};
+  \node[right,font=\footnotesize] at (0,-2.85) {no};
+  \node[right,font=\footnotesize] at (0,-4.65) {then};
+  \node[right,font=\footnotesize] at (0,-6.3) {if no formula};
+  \node[right,font=\footnotesize] at (0,-7.9) {always};
+\end{tikzpicture}\\*[4pt]
+\small Table, computer or by hand. A yes leads to the method on the right; every route ends with the check.
+\end{center}
+
 \begin{warn}[A table or a computer result is not a proof]
-Looking up an integral, or asking a program, produces a \emph{claim}: ``$F$ is an antiderivative of $f$ on this interval''. The claim becomes a fact when you differentiate $F$ and obtain $f$ (Theorem~\ref{8.6-thm:check}(1)). A table is written by people and may contain a misprint, may state its conditions in a footnote, or may be copied with a constant interchanged; a program may print a form valid on only part of the domain. In this section every table entry is proved by differentiation (Theorem~\ref{thm:table}), and every integral in an example, whatever its source, is checked by differentiating the answer. Where a definite integral comes from a formula, we also check that the formula is continuous on the interval (Theorem~\ref{thm:break}) and that the number has the right sign and size.
+Looking up an integral, or asking a program, produces a \emph{claim}: ``$F$ is an antiderivative of $f$ on this interval''. The claim becomes a fact when you differentiate $F$ and obtain $f$ (Theorem~\ref{8.6-thm:check}(1)). A table is written by people and may contain a misprint, may state its conditions in a footnote, or may be copied with a constant interchanged; a program may print a form valid on only part of the domain. In this section every table entry is proved by differentiation (the table theorem below), and every integral in an example, whatever its source, is checked by differentiating the answer. Where a definite integral comes from a formula, we also check that the formula is continuous on the interval (the theorem on breaks, below) and that the number has the right sign and size.
 \end{warn}
 
 % ---------------------------------------------------------------------
@@ -58,7 +99,7 @@ Write $s=\sqrt{ax+b}$ in (T1)--(T4) and $s=\sqrt{x^2+a^2}$ in (T6), (T7). Then
 \begin{enumerate}[label=(T\arabic*),leftmargin=*]
   \item $\displaystyle\int\frac{x}{ax+b}\,dx=\frac xa-\frac b{a^2}\ln\lvert ax+b\rvert+C$, where $a\ne0$;
   \item $\displaystyle\int\frac{x}{\sqrt{ax+b}}\,dx=\frac{2(ax-2b)}{3a^2}\,\sqrt{ax+b}+C$, where $a\ne0$ and $ax+b>0$;
-  \item $\displaystyle\int\frac{dx}{x\sqrt{ax+b}}=\frac1{\sqrt b}\ln\left\lvert\frac{s-\sqrt b}{s+\sqrt b}\right\rvert+C$, where $b>0$, $x\ne0$ and $ax+b>0$;
+  \item $\displaystyle\int\frac{dx}{x\sqrt{ax+b}}=\frac1{\sqrt b}\ln\left\lvert\frac{s-\sqrt b}{s+\sqrt b}\right\rvert+C$, where $a\ne0$, $b>0$, $x\ne0$ and $ax+b>0$;
   \item $\displaystyle\int\frac{dx}{x\sqrt{ax+b}}=\frac2{\sqrt{-b}}\tan^{-1}\frac{s}{\sqrt{-b}}+C$, where $b<0$ and $ax+b>0$;
   \item $\displaystyle\int\frac{dx}{1+\sin ax}=-\frac1a\tan\left(\frac\pi4-\frac{ax}2\right)+C$, where $a\ne0$, on any interval on which $\sin ax\ne-1$;
   \item $\displaystyle\int\sqrt{x^2+a^2}\,dx=\frac x2\sqrt{x^2+a^2}+\frac{a^2}2\ln\left(x+\sqrt{x^2+a^2}\right)+C$, where $a>0$;
@@ -66,38 +107,123 @@ Write $s=\sqrt{ax+b}$ in (T1)--(T4) and $s=\sqrt{x^2+a^2}$ in (T6), (T7). Then
 \end{enumerate}
 \end{thm}
 \begin{proof}
-In each case we differentiate the right side and obtain the integrand, which proves the entry (Theorem~\ref{8.6-thm:check}(1)).
 
-(T1) By the Chain Rule, $\frac d{dx}\ln\lvert ax+b\rvert=\frac a{ax+b}$, so
-\[\frac d{dx}\left[\frac xa-\frac b{a^2}\ln\lvert ax+b\rvert\right]=\frac1a-\frac b{a(ax+b)}=\frac{(ax+b)-b}{a(ax+b)}=\frac x{ax+b}.\]
-%@ t1 | all(ANT(x/a0-Q(b0)/a0**2*log(sqrt((a0*x+b0)**2)),x/(a0*x+b0),[Q(1,3),2,-1]) == 0 for a0,b0 in ((2,7),(-3,5),(Q(1,2),4))) | =\frac{(ax+b)-b}{a(ax+b)}=\frac x{ax+b}.\]
+\medskip\emph{Plan.} By Theorem~\ref{8.6-thm:check}(1), a differentiable function $F$ is an antiderivative of $f$ on an interval $I$ exactly when $F'=f$ at every point of $I$. So for each entry we fix an interval $I$ on which both sides are defined, differentiate the right-hand side (without $C$), and show that the result is the integrand. Nothing is quoted. The tools are the Sum, Product and Chain Rules and the derivatives $\frac d{dw}\ln\lvert w\rvert=\frac1w$ for $w\ne0$ (formula (10) of Section~8.1), $\frac d{dw}\tan^{-1}w=\frac1{1+w^2}$ and $\frac d{dw}\tan w=\sec^2w$ where $\cos w\ne0$. Each entry is a separate case.
 
-(T2) Here $s=\sqrt{ax+b}$, $s^2=ax+b$ and $s'=\frac a{2s}$. By the Product Rule,
-\[\frac d{dx}\left[\frac{2(ax-2b)}{3a^2}\,s\right]=\frac{2a}{3a^2}\,s+\frac{2(ax-2b)}{3a^2}\cdot\frac a{2s}=\frac{2s^2+(ax-2b)}{3as}=\frac{2(ax+b)+ax-2b}{3as}=\frac{3ax}{3as}=\frac xs.\]
-%@ t2 | all(ANT(2*(a0*x-2*b0)/(3*a0**2)*sqrt(a0*x+b0),x/sqrt(a0*x+b0),pts) == 0 for a0,b0,pts in ((3,2,[1,2,5]),(-3,4,[-1,0,1]),(Q(1,2),1,[1,3,7]))) | =\frac{3ax}{3as}=\frac xs.\]
+\medskip\emph{Entry (T1).} \emph{Hypotheses:} (H1) $a\ne0$. (H2) $I$ is an interval on which $ax+b\ne0$.
 
-(T3) Let $b>0$. Since $s^2=ax+b$, we have $s^2-b=ax$ and $x\ne0$ means $s\ne\sqrt b$. Also $s+\sqrt b>0$. For the logarithm of a quotient, $\ln\left\lvert\frac{s-\sqrt b}{s+\sqrt b}\right\rvert=\ln\lvert s-\sqrt b\rvert-\ln(s+\sqrt b)$, and $\frac d{dx}\ln\lvert w\rvert=\frac{w'}w$ for $w\ne0$ of either sign (Section~8.1). With $s'=\frac a{2s}$,
-\[\frac d{dx}\ln\left\lvert\frac{s-\sqrt b}{s+\sqrt b}\right\rvert=\frac{s'}{s-\sqrt b}-\frac{s'}{s+\sqrt b}=s'\cdot\frac{2\sqrt b}{s^2-b}=\frac a{2s}\cdot\frac{2\sqrt b}{ax}=\frac{\sqrt b}{xs}.\]
-Multiplying by $\frac1{\sqrt b}$ gives $\frac1{xs}$.
-%@ t3 | all(ANT(log(sqrt(((sqrt(a0*x+b0)-sqrt(b0))/(sqrt(a0*x+b0)+sqrt(b0)))**2))/sqrt(b0),1/(x*sqrt(a0*x+b0)),pts) == 0 for a0,b0,pts in ((4,9,[1,2,5]),(3,4,[Q(1,2),2,6]),(-2,9,[-3,-1,2]))) | Multiplying by $\frac1{\sqrt b}$ gives $\frac1{xs}$.
+\medskip\emph{Step 1: the logarithm.} By (H2), $\ln\lvert ax+b\rvert$ is differentiable on $I$, and the Chain Rule gives $\frac d{dx}\ln\lvert ax+b\rvert=\frac a{ax+b}$.
 
-(T4) Let $b<0$ and $\beta=\sqrt{-b}>0$, so $s^2=ax-\beta^2$; $ax+b>0$ gives $ax>\beta^2>0$, so $x\ne0$ and $s^2+\beta^2=ax$. By the Chain Rule and $\frac d{du}\tan^{-1}u=\frac1{1+u^2}$,
-\[\frac d{dx}\tan^{-1}\frac s\beta=\frac1{1+s^2/\beta^2}\cdot\frac{s'}\beta=\frac{\beta^2}{\beta^2+s^2}\cdot\frac{a}{2s\beta}=\frac{\beta a}{2s\cdot ax}=\frac\beta{2xs}.\]
-Multiplying by $\frac2\beta$ gives $\frac1{xs}$.
-%@ t4 | all(ANT(2*atan(sqrt(a0*x+b0)/sqrt(-b0))/sqrt(-b0),1/(x*sqrt(a0*x+b0)),pts) == 0 for a0,b0,pts in ((5,-4,[1,2,5]),(3,-8,[3,4,9]),(-2,-9,[-6,-7,-20]))) | Multiplying by $\frac2\beta$ gives $\frac1{xs}$.
+\medskip\emph{Step 2: the whole right side.}
+\begin{align*}
+\frac d{dx}\left[\frac xa-\frac b{a^2}\ln\lvert ax+b\rvert\right]&=\frac1a-\frac b{a^2}\cdot\frac a{ax+b} &&\text{(Sum Rule and Step 1)}\\
+&=\frac1a-\frac b{a(ax+b)} &&\text{(cancel one factor $a$)}\\
+&=\frac{(ax+b)-b}{a(ax+b)} &&\text{(common denominator)}\\
+&=\frac{ax}{a(ax+b)}=\frac x{ax+b} &&\text{(simplify; cancel $a\ne0$)}
+\end{align*}
+%@ t1 | all(ANT(x/a0-Q(b0)/a0**2*log(sqrt((a0*x+b0)**2)),x/(a0*x+b0),[Q(1,3),2,-1]) == 0 for a0,b0 in ((2,7),(-3,5),(Q(1,2),4))) == True | 1a-\frac b{a(ax+b)}
+\emph{Conclusion.} The derivative is the integrand on $I$, which proves (T1).
 
-(T5) The identity $\cos^2\phi=\frac{1+\cos2\phi}2$ (Theorem~\ref{8.3-thm:ident}(3)) with $2\phi=\frac\pi2-ax$ and $\cos\left(\frac\pi2-ax\right)=\sin ax$ gives $1+\sin ax=2\cos^2\left(\frac\pi4-\frac{ax}2\right)$. This is $0$ exactly when $\cos\left(\frac\pi4-\frac{ax}2\right)=0$, so on an interval where $\sin ax\ne-1$ the tangent is defined, and
-\[\frac d{dx}\left[-\frac1a\tan\left(\frac\pi4-\frac{ax}2\right)\right]=-\frac1a\sec^2\left(\frac\pi4-\frac{ax}2\right)\cdot\left(-\frac a2\right)=\frac1{2\cos^2\left(\frac\pi4-\frac{ax}2\right)}=\frac1{1+\sin ax}.\]
-%@ t5 | all(ANT(-tan(pi/4-a0*x/2)/a0,1/(1+sin(a0*x)),pts) == 0 for a0,pts in ((1,[Q(1,2),1,2]),(2,[Q(1,2),1,Q(3,2)]),(-3,[Q(1,4),Q(1,2),1]))) | =\frac1{2\cos^2\left(\frac\pi4-\frac{ax}2\right)}=\frac1{1+\sin ax}.\]
+\medskip\emph{Entry (T2).} \emph{Hypotheses:} (H1) $a\ne0$. (H2) $I$ is an interval on which $ax+b>0$.
 
-(T6) Let $s=\sqrt{x^2+a^2}$, so $s^2=x^2+a^2$, $s'=\frac xs$ and $s>\lvert x\rvert$, hence $x+s>0$. By the Product Rule $\frac d{dx}\left(\frac x2s\right)=\frac s2+\frac{x^2}{2s}$, and $\frac d{dx}\ln(x+s)=\frac{1+x/s}{x+s}=\frac{(s+x)/s}{x+s}=\frac1s$. Therefore
-\[\frac d{dx}\left[\frac x2s+\frac{a^2}2\ln(x+s)\right]=\frac s2+\frac{x^2}{2s}+\frac{a^2}{2s}=\frac{s^2+x^2+a^2}{2s}=\frac{2s^2}{2s}=s.\]
-%@ t6 | all(ANT(x*sqrt(x**2+a0**2)/2+a0**2*log(x+sqrt(x**2+a0**2))/2,sqrt(x**2+a0**2),[-3,0,1,4]) == 0 for a0 in (1,2,Q(5,2))) | =\frac{s^2+x^2+a^2}{2s}=\frac{2s^2}{2s}=s.\]
+\medskip\emph{Step 1: the root.} Put $s=\sqrt{ax+b}$. By (H2), $s>0$, $s^2=ax+b$, and by the Chain Rule $s'=\frac a{2s}$.
 
-(T7) With $s=\sqrt{x^2+a^2}$ again, $a+s>0$, so $\ln\frac{a+s}{\lvert x\rvert}=\ln(a+s)-\ln\lvert x\rvert$ and
-\[\frac d{dx}\left[\ln(a+s)-\ln\lvert x\rvert\right]=\frac{x/s}{a+s}-\frac1x=\frac{x^2-s(a+s)}{xs(a+s)}=\frac{x^2-as-s^2}{xs(a+s)}=\frac{-a^2-as}{xs(a+s)}=-\frac a{xs},\]
-because $x^2-s^2=-a^2$. Multiplying by $-\frac1a$ gives $\frac1{xs}$.
-%@ t7 | all(ANT(-log((a0+sqrt(x**2+a0**2))/sqrt(x**2))/a0,1/(x*sqrt(x**2+a0**2)),[-3,-1,1,4]) == 0 for a0 in (1,2,Q(5,2))) | Multiplying by $-\frac1a$ gives $\frac1{xs}$.
+\medskip\emph{Step 2: the Product Rule.}
+\begin{align*}
+\frac d{dx}\left[\frac{2(ax-2b)}{3a^2}\,s\right]&=\frac{2a}{3a^2}\,s+\frac{2(ax-2b)}{3a^2}\cdot\frac a{2s} &&\text{(Product Rule, Step 1)}\\
+&=\frac{2s}{3a}+\frac{ax-2b}{3as} &&\text{(cancel $a$ and $2$)}\\
+&=\frac{2s^2+(ax-2b)}{3as} &&\text{(common denominator $3as$)}\\
+&=\frac{2(ax+b)+ax-2b}{3as} &&\text{(use $s^2=ax+b$)}\\
+&=\frac{3ax}{3as}=\frac xs &&\text{(simplify)}
+\end{align*}
+%@ t2 | all(ANT(2*(a0*x-2*b0)/(3*a0**2)*sqrt(a0*x+b0),x/sqrt(a0*x+b0),pts) == 0 for a0,b0,pts in ((3,2,[1,2,5]),(-3,4,[-1,0,1]),(Q(1,2),1,[1,3,7]))) == True | {3as}=\frac xs
+\emph{Conclusion.} The derivative is $\frac x{\sqrt{ax+b}}$ on $I$, which proves (T2).
+
+\medskip\emph{Entry (T3), the case $b>0$.} \emph{Hypotheses:} (H1) $a\ne0$ and $b>0$. (H2) $I$ is an interval on which $x\ne0$ and $ax+b>0$. (The condition $a\ne0$ is needed: for $a=0$ we have $s=\sqrt b$ and the formula would contain $\ln0$.) Put $s=\sqrt{ax+b}$, so $s>0$, $s^2=ax+b$ and $s'=\frac a{2s}$.
+
+\medskip\emph{Step 1: the quotient has no zero and no pole.} We have $s^2-b=ax$, which is not $0$ on $I$ because $a\ne0$ and $x\ne0$. So $s\ne\sqrt b$, and $s-\sqrt b\ne0$ on $I$. Also $s+\sqrt b>0$. So $\frac{s-\sqrt b}{s+\sqrt b}$ is defined and not $0$ on $I$.
+
+\medskip\emph{Step 2: split the logarithm.} Because $s+\sqrt b>0$, the logarithm of a quotient is a difference: $\ln\left\lvert\frac{s-\sqrt b}{s+\sqrt b}\right\rvert=\ln\lvert s-\sqrt b\rvert-\ln(s+\sqrt b)$.
+
+\medskip\emph{Step 3: differentiate.}
+\begin{align*}
+\frac d{dx}\Big[\ln\lvert s-\sqrt b\rvert-\ln(s+\sqrt b)\Big]&=\frac{s'}{s-\sqrt b}-\frac{s'}{s+\sqrt b} &&\text{(Chain Rule, Step 1)}\\
+&=s'\cdot\frac{(s+\sqrt b)-(s-\sqrt b)}{(s-\sqrt b)(s+\sqrt b)} &&\text{(common denominator)}\\
+&=s'\cdot\frac{2\sqrt b}{s^2-b} &&\text{(difference of squares)}\\
+&=\frac a{2s}\cdot\frac{2\sqrt b}{ax} &&\text{(use $s'=\frac a{2s}$ and $s^2-b=ax$)}\\
+&=\frac{\sqrt b}{xs} &&\text{(cancel $2$ and $a\ne0$)}
+\end{align*}
+
+\medskip\emph{Step 4: the constant factor.} Multiplying by $\frac1{\sqrt b}$ gives $\frac1{xs}$.
+%@ t3 | all(ANT(log(sqrt(((sqrt(a0*x+b0)-sqrt(b0))/(sqrt(a0*x+b0)+sqrt(b0)))**2))/sqrt(b0),1/(x*sqrt(a0*x+b0)),pts) == 0 for a0,b0,pts in ((4,9,[1,2,5]),(3,4,[Q(1,2),2,6]),(-2,9,[-3,-1,2]))) == True | gives $\frac1{xs}$.
+\emph{Conclusion.} The derivative is $\frac1{x\sqrt{ax+b}}$ on $I$, which proves (T3).
+
+\medskip\emph{Entry (T4), the case $b<0$.} \emph{Hypotheses:} (H1) $b<0$; put $\beta=\sqrt{-b}>0$. (H2) $I$ is an interval on which $ax+b>0$. With $s=\sqrt{ax+b}$ we have $s>0$, $s^2=ax-\beta^2$ and $s'=\frac a{2s}$.
+
+\medskip\emph{Step 1: signs.} From $s^2=ax-\beta^2$ we get $ax=s^2+\beta^2>0$. So $x\ne0$ and $a\ne0$ on $I$ (the conditions that $ax+b>0$ forces), and $s^2+\beta^2=ax$.
+
+\medskip\emph{Step 2: differentiate.}
+\begin{align*}
+\frac d{dx}\tan^{-1}\frac s\beta&=\frac1{1+s^2/\beta^2}\cdot\frac{s'}\beta &&\text{(Chain Rule)}\\
+&=\frac{\beta^2}{\beta^2+s^2}\cdot\frac a{2s\beta} &&\text{(clear $\beta^2$; $s'=\frac a{2s}$)}\\
+&=\frac{\beta a}{2s\,(\beta^2+s^2)} &&\text{(multiply, cancel one $\beta$)}\\
+&=\frac{\beta a}{2s\cdot ax}=\frac\beta{2xs} &&\text{(Step 1; cancel $a\ne0$)}
+\end{align*}
+
+\medskip\emph{Step 3: the constant factor.} Multiplying by $\frac2\beta$ gives $\frac1{xs}$.
+%@ t4 | all(ANT(2*atan(sqrt(a0*x+b0)/sqrt(-b0))/sqrt(-b0),1/(x*sqrt(a0*x+b0)),pts) == 0 for a0,b0,pts in ((5,-4,[1,2,5]),(3,-8,[3,4,9]),(-2,-9,[-6,-7,-20]))) == True | gives $\frac1{xs}$.
+\emph{Conclusion.} The derivative is $\frac1{x\sqrt{ax+b}}$ on $I$, which proves (T4).
+
+\medskip\emph{Entry (T5).} \emph{Hypotheses:} (H1) $a\ne0$. (H2) $I$ is an interval on which $\sin ax\ne-1$. Put $\varphi=\frac\pi4-\frac{ax}2$.
+
+\medskip\emph{Step 1: an identity.} The identity $\cos^2\varphi=\frac{1+\cos2\varphi}2$ (Theorem~\ref{8.3-thm:ident}(3)) with $2\varphi=\frac\pi2-ax$ and $\cos\left(\frac\pi2-ax\right)=\sin ax$ gives
+\[1+\sin ax=2\cos^2\varphi .\]
+%@ t5a | all(NUM(1+sin(a0*v),2*cos(pi/4-a0*v/2)**2) == 0 for a0,v in ((1,Q(1,3)),(2,Q(1,2)),(-3,Q(3,2)),(5,Q(7,5)))) == True | cos^2\varphi .\]
+
+\medskip\emph{Step 2: the tangent is defined.} By (H2) and Step 1, $2\cos^2\varphi=1+\sin ax\ne0$ on $I$, so $\cos\varphi\ne0$ and $\tan\varphi$ is differentiable on $I$.
+
+\medskip\emph{Step 3: differentiate.} Here $\frac{d\varphi}{dx}=-\frac a2$.
+\begin{align*}
+\frac d{dx}\left[-\frac1a\tan\varphi\right]&=-\frac1a\sec^2\varphi\cdot\left(-\frac a2\right) &&\text{(Chain Rule)}\\
+&=\frac1{2\cos^2\varphi} &&\text{($\sec\varphi=\frac1{\cos\varphi}$; cancel $a\ne0$)}\\
+&=\frac1{1+\sin ax} &&\text{(Step 1)}
+\end{align*}
+%@ t5 | all(ANT(-tan(pi/4-a0*x/2)/a0,1/(1+sin(a0*x)),pts) == 0 for a0,pts in ((1,[Q(1,2),1,2]),(2,[Q(1,2),1,Q(3,2)]),(-3,[Q(1,4),Q(1,2),1]))) == True | frac1{1+\sin ax}
+\emph{Conclusion.} The derivative is the integrand on $I$, which proves (T5).
+
+\medskip\emph{Entry (T6).} \emph{Hypotheses:} (H1) $a>0$. (H2) $I$ is any interval (here $x^2+a^2\ge a^2>0$ for all $x$). Put $s=\sqrt{x^2+a^2}$. Then $s>0$, $s^2=x^2+a^2$ and $s'=\frac xs$.
+
+\medskip\emph{Step 1: the logarithm.} Since $s^2=x^2+a^2>x^2$, we have $s>\lvert x\rvert\ge-x$, so $x+s>0$. Then
+\begin{align*}
+\frac d{dx}\ln(x+s)&=\frac{1+x/s}{x+s} &&\text{(Chain Rule; $x+s>0$)}\\
+&=\frac{(s+x)/s}{x+s}=\frac1s &&\text{(common denominator, cancel $x+s$)}
+\end{align*}
+
+\medskip\emph{Step 2: the whole right side.}
+\begin{align*}
+\frac d{dx}\left[\frac x2s+\frac{a^2}2\ln(x+s)\right]&=\frac s2+\frac x2\cdot\frac xs+\frac{a^2}{2s} &&\text{(Product Rule, Step 1)}\\
+&=\frac{s^2+x^2+a^2}{2s} &&\text{(common denominator $2s$)}\\
+&=\frac{2s^2}{2s}=s &&\text{($x^2+a^2=s^2$)}
+\end{align*}
+%@ t6 | all(ANT(x*sqrt(x**2+a0**2)/2+a0**2*log(x+sqrt(x**2+a0**2))/2,sqrt(x**2+a0**2),[-3,0,1,4]) == 0 for a0 in (1,2,Q(5,2))) == True | frac{2s^2}{2s}=s
+\emph{Conclusion.} The derivative is $\sqrt{x^2+a^2}$ on every interval, which proves (T6).
+
+\medskip\emph{Entry (T7).} \emph{Hypotheses:} (H1) $a>0$. (H2) $I$ is an interval on which $x\ne0$ (so $I$ lies in $x>0$ or in $x<0$). Put $s=\sqrt{x^2+a^2}$, so $s'=\frac xs$ and $s^2-x^2=a^2$.
+
+\medskip\emph{Step 1: split the logarithm.} Since $a+s>0$ and $\lvert x\rvert>0$ on $I$, $\ln\frac{a+s}{\lvert x\rvert}=\ln(a+s)-\ln\lvert x\rvert$.
+
+\medskip\emph{Step 2: differentiate.}
+\begin{align*}
+\frac d{dx}\Big[\ln(a+s)-\ln\lvert x\rvert\Big]&=\frac{x/s}{a+s}-\frac1x &&\text{(Chain Rule; formula (10))}\\
+&=\frac{x^2-s(a+s)}{x\,s\,(a+s)} &&\text{(common denominator)}\\
+&=\frac{x^2-as-s^2}{x\,s\,(a+s)} &&\text{(expand)}\\
+&=\frac{-a^2-as}{x\,s\,(a+s)} &&\text{($x^2-s^2=-a^2$)}\\
+&=-\frac{a(a+s)}{x\,s\,(a+s)}=-\frac a{xs} &&\text{(factor $-a$, cancel $a+s>0$)}
+\end{align*}
+
+\medskip\emph{Step 3: the constant factor.} Multiplying by $-\frac1a$ gives $\frac1{xs}$.
+%@ t7 | all(ANT(-log((a0+sqrt(x**2+a0**2))/sqrt(x**2))/a0,1/(x*sqrt(x**2+a0**2)),[-3,-1,1,4]) == 0 for a0 in (1,2,Q(5,2))) == True | gives $\frac1{xs}$.
+\emph{Conclusion.} The derivative is $\frac1{x\sqrt{x^2+a^2}}$ on $I$, which proves (T7).
 \end{proof}
 
 \begin{think}{Why differentiate a table?}{why}
@@ -110,32 +236,106 @@ The seven entries are typical. (T1) and (T2) are integrals of $x$ over a linear 
 \begin{enumerate}[nosep]
   \item \emph{Find the form.} Classify the integrand: root of a linear function, root of $x^2\pm a^2$, trigonometric function of a linear argument, power times exponential, sine or cosine, and so on. Look for that form.
   \item \emph{Match the constants} literally: write the integrand next to the entry and read off $a$, $b$, $n$. Check the conditions (sign of $b$, $a>0$, the interval). If the signs differ from the entry, there may be another entry (for instance (T3) and (T4)) or the entry may not apply.
-  \item \emph{If no entry matches, prepare the integral:} a substitution $u=g(x)$ so that the integrand becomes $f(u)\,du$ (Theorem~\ref{8.1-thm:subst}); completing the square when $ax^2+bx+c$ occurs (Theorem~\ref{thm:square}); a rewrite from Procedure~\ref{8.1-proc:rewrite}; or, for powers, a reduction formula, used repeatedly until the exponent reaches the base case (Theorem~\ref{thm:redxn} and the reduction formulas of Sections~8.2 to 8.6).
+  \item \emph{If no entry matches, prepare the integral:} a substitution $u=g(x)$ so that the integrand becomes $f(u)\,du$ (Theorem~\ref{8.1-thm:subst}); completing the square when $ax^2+bx+c$ occurs (the theorem on completing the square, below); a rewrite from Procedure~\ref{8.1-proc:rewrite}; or, for powers, a reduction formula, used repeatedly until the exponent reaches the base case (the reduction-formula theorem below and the reduction formulas of Sections~8.2 to 8.6).
   \item \emph{Return to the original variable.}
-  \item \emph{Check} by differentiating. For a definite integral, check that the formula is defined and continuous on the whole interval (Theorem~\ref{thm:break}) and compare with a rough estimate.
+  \item \emph{Check} by differentiating. For a definite integral, check that the formula is defined and continuous on the whole interval (the theorem on breaks, below) and compare with a rough estimate.
 \end{enumerate}
 \end{proc}
 
 % ---------------------------------------------------------------------
 \subsection*{Fitting an integral to a table entry}
 
+The first skill is to see which entry an integrand matches. Constants are matched literally, and the conditions of the entry are checked before it is used.
+
 \begin{exmp}{Matching the constants}{m1}
 Evaluate (a) $\displaystyle\int\frac{dx}{x\sqrt{5x-4}}$ for $x>\frac45$; (b) $\displaystyle\int\frac{x\,dx}{\sqrt{4-3x}}$ for $x<\frac43$, and find $\displaystyle\int_0^1\frac{x\,dx}{\sqrt{4-3x}}$.
 
-\textbf{Solution.} (a) The integrand is $\frac1{x\sqrt{ax+b}}$ with $ax+b=5x-4$, so $a=5$ and $b=-4$. Because $b<0$, the matching entry is (T4), not (T3) (which needs $b>0$ and would require $\sqrt{-4}$). With $\sqrt{-b}=2$,
-\[\int\frac{dx}{x\sqrt{5x-4}}=\frac2{2}\tan^{-1}\frac{\sqrt{5x-4}}2+C=\tan^{-1}\frac{\sqrt{5x-4}}2+C .\]
-%@ m1a | ANT(atan(sqrt(5*x-4)/2),1/(x*sqrt(5*x-4)),[1,2,5]) == 0 | =\tan^{-1}\frac{\sqrt{5x-4}}2+C .\]
-\emph{Check.} Let $s=\sqrt{5x-4}$, $s'=\frac5{2s}$. Then $\frac d{dx}\tan^{-1}\frac s2=\frac1{1+s^2/4}\cdot\frac{s'}2=\frac4{4+s^2}\cdot\frac5{4s}=\frac5{5x\,s}=\frac1{xs}$, because $4+s^2=5x$.
+\textbf{Solution.} (a) \emph{Why this method.} We see $x$ times a square root of a linear function in the denominator: the form $\frac1{x\sqrt{ax+b}}$. \emph{Considered first:} entries (T3) and (T4), which differ by the sign of $b$. \emph{Why not by hand:} a substitution $u=\sqrt{5x-4}$ works (it is how (T4) is proved), but it takes about five lines; the table gives the answer after matching two constants. We use the table and keep the substitution as the check.
 
-(b) The integrand is $\frac x{\sqrt{ax+b}}$ with $a=-3$ and $b=4$, and $ax+b=4-3x>0$ for $x<\frac43$: entry (T2). Then $\frac{2(ax-2b)}{3a^2}=\frac{2(-3x-8)}{27}=-\frac{2(3x+8)}{27}$, so
+\medskip\emph{Step 1: name the entry and match the constants.} Compare $\frac1{x\sqrt{5x-4}}$ with $\frac1{x\sqrt{ax+b}}$: $a=5$ and $b=-4$.
+
+\medskip\emph{Step 2: check the conditions.} Since $b=-4<0$, the entry is (T4), not (T3) (which needs $b>0$ and would require $\sqrt{-4}$). (T4) also needs $ax+b=5x-4>0$, that is $x>\frac45$, which is the stated interval. Here $\sqrt{-b}=\sqrt4=2$.
+
+\medskip\emph{Step 3: write the answer.} With $s=\sqrt{5x-4}$, (T4) gives $\frac2{\sqrt{-b}}\tan^{-1}\frac s{\sqrt{-b}}=\frac22\tan^{-1}\frac s2$:
+\[\int\frac{dx}{x\sqrt{5x-4}}=\tan^{-1}\frac{\sqrt{5x-4}}2+C .\]
+%@ m1a | ANT(atan(sqrt(5*x-4)/2),1/(x*sqrt(5*x-4)),[1,2,5]) == 0 | {5x-4}}2+C .\]
+
+\medskip\emph{Conclusion.} The formula holds for $x>\frac45$ (no absolute value is needed).
+
+\medskip\emph{Check by differentiating.} Let $s=\sqrt{5x-4}$, so $s'=\frac5{2s}$ and $s^2+4=5x$.
+\begin{align*}
+\frac d{dx}\tan^{-1}\frac s2&=\frac1{1+s^2/4}\cdot\frac{s'}2 &&\text{(Chain Rule)}\\
+&=\frac4{4+s^2}\cdot\frac5{4s} &&\text{($s'=\frac5{2s}$)}\\
+&=\frac5{5x\cdot s}=\frac1{xs} &&\text{($4+s^2=5x$)}
+\end{align*}
+\emph{Check by the substitution.} Let $u=\sqrt{5x-4}$ (range $u>0$, inverse $x=\frac{u^2+4}5$), so $dx=\frac{2u}5\,du$ and
+\[\int\frac{dx}{x\sqrt{5x-4}}=\int\frac{5}{u^2+4}\cdot\frac1u\cdot\frac{2u}5\,du=\int\frac{2\,du}{u^2+4}=\tan^{-1}\frac u2+C,\]
+by formula (11) of Section~8.1 with $a=2$. Replacing $u$ by $\sqrt{5x-4}$ gives the same answer.
+%@ m1a2 | simplify(5/((t**2+4)*t)*2*t/5-2/(t**2+4)) == 0 and ANT(atan(sqrt(5*x-4)/2),1/(x*sqrt(5*x-4)),[Q(9,10),Q(3,2),4]) == 0 | 4}$ gives the same answer.
+
+\medskip (b) \emph{Why this method.} We see $x$ over the square root of a linear function: the form $\frac x{\sqrt{ax+b}}$. \emph{Considered first:} entry (T2). \emph{Why not by hand:} the substitution $u=\sqrt{4-3x}$ also works, but it needs $x=\frac{4-u^2}3$ and a polynomial in $u$; again the table is shorter, and the substitution is the check.
+
+\medskip\emph{Step 1: name the entry and match the constants.} The integrand is $\frac x{\sqrt{ax+b}}$ with $a=-3$ and $b=4$. So (T2) applies.
+
+\medskip\emph{Step 2: check the conditions.} (T2) needs $a\ne0$ (true) and $ax+b=4-3x>0$, that is $x<\frac43$ (the stated interval).
+
+\medskip\emph{Step 3: write the answer.} Here $\frac{2(ax-2b)}{3a^2}=\frac{2(-3x-8)}{27}=-\frac{2(3x+8)}{27}$, so
 \[\int\frac{x\,dx}{\sqrt{4-3x}}=-\frac{2(3x+8)}{27}\sqrt{4-3x}+C .\]
-%@ m1b | ANT(-2*(3*x+8)*sqrt(4-3*x)/27,x/sqrt(4-3*x),[-2,0,1]) == 0 | =-\frac{2(3x+8)}{27}\sqrt{4-3x}+C .\]
-\emph{Check.} With $s=\sqrt{4-3x}$, $s'=-\frac3{2s}$ and $s^2=4-3x$: $\frac d{dx}\left[-\frac2{27}(3x+8)s\right]=-\frac2{27}\left[3s-\frac{3(3x+8)}{2s}\right]=-\frac2{27}\cdot\frac{6s^2-9x-24}{2s}=-\frac2{27}\cdot\frac{24-18x-9x-24}{2s}=\frac{x}{s}$.
+%@ m1b | ANT(-2*(3*x+8)*sqrt(4-3*x)/27,x/sqrt(4-3*x),[-2,0,1])==0 | sqrt{4-3x}+C .\]
 
-\emph{The definite integral.} The integrand is defined and continuous on $[0,1]$ (as $4-3x\ge1$), and the antiderivative is too, so by the Fundamental Theorem of Calculus
-\[\int_0^1\frac{x\,dx}{\sqrt{4-3x}}=\left[-\frac{2(3x+8)}{27}\sqrt{4-3x}\right]_0^1=-\frac{2\cdot11}{27}\cdot1+\frac{2\cdot8}{27}\cdot2=\frac{-22+32}{27}=\frac{10}{27}\approx0.370 .\]
-%@ m1c | NUM(Integral(x/sqrt(4-3*x),(x,0,1)),Q(10,27)) == 0 and Q(-22+32,27) == Q(10,27) | =\frac{-22+32}{27}=\frac{10}{27}\approx0.370 .\]
-\emph{Rough check.} The integrand is $0$ at $x=0$, $\frac{0.5}{\sqrt{2.5}}\approx0.32$ at $x=\frac12$ and $1$ at $x=1$, so an average near $0.37$ on an interval of length $1$ is reasonable.
+\medskip\emph{Conclusion.} The formula holds for $x<\frac43$.
+
+\medskip\emph{Check by the substitution.} Let $u=\sqrt{4-3x}$ (range $u>0$, inverse $x=\frac{4-u^2}3$), so $dx=-\frac{2u}3\,du$.
+\begin{align*}
+\int\frac{x\,dx}{\sqrt{4-3x}}&=\int\frac{(4-u^2)/3}{u}\cdot\left(-\frac{2u}3\right)du &&\text{(substitute $x$, $dx$)}\\
+&=-\frac29\int\left(4-u^2\right)du &&\text{(cancel $u$)}\\
+&=-\frac29\left(4u-\frac{u^3}3\right)=-\frac{2u}{27}\left(12-u^2\right) &&\text{(integrate, factor)}\\
+&=-\frac{2\sqrt{4-3x}}{27}\,(8+3x) &&\text{($12-u^2=8+3x$)}
+\end{align*}
+%@ m1b2 | simplify(-Q(2,9)*(4*t-t**3/3)+2*t*(12-t**2)/27) == 0 and simplify(-Q(2,27)*(12-(4-3*x))+2*(3*x+8)/27) == 0 | }}{27}\,(8+3x)
+This is the same function.
+
+\medskip\emph{The definite integral.} \emph{Step 1: breaks.} The integrand $\frac x{\sqrt{4-3x}}$ is continuous on $[0,1]$, because $4-3x\ge1>0$ there. The antiderivative above is continuous on $[0,1]$ too, so the Fundamental Theorem of Calculus applies without any correction.
+
+\medskip\emph{Step 2: the values.}
+\begin{align*}
+F(1)&=-\frac{2(3+8)}{27}\sqrt{4-3}=-\frac{22}{27} &&\text{($x=1$)}\\
+F(0)&=-\frac{2\cdot8}{27}\sqrt4=-\frac{32}{27} &&\text{($x=0$)}\\
+F(1)-F(0)&=\frac{-22+32}{27}=\frac{10}{27}\approx0.370 &&\text{(Fundamental Theorem)}
+\end{align*}
+%@ m1c | NUM(Integral(x/sqrt(4-3*x),(x,0,1)),Q(10,27)) == 0 and Q(-22+32,27) == Q(10,27) and NUM(-Q(2*11,27)*sqrt(4-3)+Q(2*8,27)*sqrt(4),Q(10,27)) == 0 | 7}\approx0.370
+
+\medskip\emph{Step 3: sign and size, with bounds.} For $0\le x\le1$ we have $1\le4-3x\le4$, so $1\le\sqrt{4-3x}\le2$ and therefore $\frac x2\le\frac x{\sqrt{4-3x}}\le x$. Integrating over $[0,1]$,
+\[\frac14=\int_0^1\frac x2\,dx\le\int_0^1\frac{x\,dx}{\sqrt{4-3x}}\le\int_0^1x\,dx=\frac12 .\]
+%@ m1d | NUM(Integral(x/2,(x,0,1)),Q(1,4)) == 0 and NUM(Integral(x,(x,0,1)),Q(1,2)) == 0 and Q(1,4) < Q(10,27) and Q(10,27) < Q(1,2) and NUM(Integral(x,(x,0,1)),Q(1,2)) == 0 | dx=\frac12 .\]
+The value $\frac{10}{27}\approx0.370$ lies between $0.25$ and $0.5$, and it is positive, as it must be for a positive integrand.
+
+\medskip\emph{Conclusion.} $\displaystyle\int_0^1\frac{x\,dx}{\sqrt{4-3x}}=\frac{10}{27}$.
+
+\begin{center}
+\begin{tikzpicture}[x=4.2cm,y=3.2cm]
+  \draw[->] (-0.05,0) -- (1.35,0) node[right] {$x$};
+  \draw[->] (0,-0.05) -- (0,1.25) node[above] {$y$};
+  \fill[blue!12] (0,0) -- plot[domain=0:1,samples=60,variable=\t] ({\t},{\t/sqrt(4-3*\t)}) -- (1,0) -- cycle;
+  \draw[thick,red!70!black,dashed] (0,0) -- (1,1);
+  \draw[thick,green!50!black,dashed] (0,0) -- (1,0.5);
+  \draw[very thick,blue!70!black,domain=0:1,samples=60,variable=\t] plot ({\t},{\t/sqrt(4-3*\t)});
+  \fill (1,1) circle (2pt) node[above,font=\small] {$(1,1)$};
+%@ f-m1a | NUM(1/sqrt(4-3*1),1) == 0 | small] {$(1,1)$};
+  \fill (1,0.5) circle (2pt) node[right,font=\small] {$\left(1,\frac12\right)$};
+%@ f-m1b | NUM(Q(1,2)*1,Q(1,2)) == 0 | frac12\right)$};
+  \node[font=\small] at (1,-0.1) {$1$};
+  \draw[very thick,blue!70!black] (0.04,1.16) -- (0.16,1.16);
+  \node[right,font=\small] at (0.17,1.16) {$y=x/\surd(4-3x)$};
+  \draw[thick,red!70!black,dashed] (0.04,1.02) -- (0.16,1.02);
+  \node[right,font=\small] at (0.17,1.02) {$y=x$};
+  \draw[thick,green!50!black,dashed] (0.04,0.88) -- (0.16,0.88);
+  \node[right,font=\small] at (0.17,0.88) {$y=x/2$};
+  \node[font=\small] at (0.7,0.16) {area $10/27$};
+%@ f-m1c | NUM(Integral(x/sqrt(4-3*x),(x,0,1)),Q(10,27)) == 0 | area $10/27$};
+\end{tikzpicture}\\*[4pt]
+\small Part (b). The integrand (blue) lies between the lines $y=\frac x2$ and $y=x$ on $[0,1]$; the shaded area is $\frac{10}{27}$, between $\frac14$ and $\frac12$, the areas under the two lines.
+\end{center}
 \end{exmp}
 
 \begin{kc}{Which entry?}{kc1}
@@ -145,15 +345,29 @@ For each integral, name the entry of Theorem~\ref{thm:table} that fits and the v
 \begin{exmp}{A substitution to reach the table}{m2}
 Evaluate $\displaystyle\int\frac{dx}{\sqrt{1+e^{2x}}}$.
 
-\textbf{Solution.} No entry contains $e^{2x}$, but $x$ appears only through $e^x$, so put $u=e^x$ (Section~8.6, Theorem~\ref{8.6-thm:rational}): $du=e^x\,dx$, so $dx=\frac{du}u$, and $e^{2x}=u^2$. Then
-\[\int\frac{dx}{\sqrt{1+e^{2x}}}=\int\frac{1}{\sqrt{1+u^2}}\cdot\frac{du}u=\int\frac{du}{u\sqrt{u^2+1}} .\]
-This is entry (T7) with $a=1$ (and $u>0$, so $\lvert u\rvert=u$):
-\[\int\frac{du}{u\sqrt{u^2+1}}=-\ln\frac{1+\sqrt{u^2+1}}{u}+C=-\ln\left(1+\sqrt{u^2+1}\right)+\ln u+C .\]
-Replace $u$ by $e^x$, so $\ln u=x$ and $u^2+1=e^{2x}+1$:
+\textbf{Solution.} \emph{Why this method.} We see a root of $1+e^{2x}$, and $x$ appears only through $e^x$, since $e^{2x}=(e^x)^2$. \emph{Considered first:} the table. No entry contains $e^{2x}$, so none matches directly. \emph{Next:} the substitution $u=e^x$ (Section~8.6, Theorem~\ref{8.6-thm:rational}) turns $e^{2x}$ into $u^2$ and leaves a root of $u^2+1$, which is the form of (T7). \emph{Another substitution:} $u=\sqrt{1+e^{2x}}$ removes the root, but leads to a partial-fraction problem; we use it only as a check.
+
+\medskip\emph{Step 1: the substitution.} Let $u=e^x$. Then $u>0$ (range $(0,\infty)$), the inverse is $x=\ln u$, and $du=e^x\,dx=u\,dx$, so $dx=\frac{du}u$. Also $e^{2x}=u^2$. In the form of Theorem~\ref{8.1-thm:subst}: $\frac1{\sqrt{1+e^{2x}}}=\frac1{e^x\sqrt{1+e^{2x}}}\cdot e^x=f(g(x))\,g'(x)$ with $g(x)=e^x$ and $f(u)=\frac1{u\sqrt{u^2+1}}$, which is continuous for $u>0$. So
+\[\int\frac{dx}{\sqrt{1+e^{2x}}}=\int\frac1{\sqrt{1+u^2}}\cdot\frac{du}u=\int\frac{du}{u\sqrt{u^2+1}} .\]
+
+\medskip\emph{Step 2: the table.} The integral is $\int\frac{du}{u\sqrt{u^2+a^2}}$ with $a=1$: entry (T7). Its conditions are $a>0$ (true) and $u\ne0$ (true, $u>0$, so $\lvert u\rvert=u$). With $s=\sqrt{u^2+1}$,
+\[\int\frac{du}{u\sqrt{u^2+1}}=-\ln\frac{1+\sqrt{u^2+1}}u+C=-\ln\left(1+\sqrt{u^2+1}\right)+\ln u+C .\]
+
+\medskip\emph{Step 3: return to $x$.} Since $\ln u=x$ and $u^2+1=e^{2x}+1$,
 \[\int\frac{dx}{\sqrt{1+e^{2x}}}=x-\ln\left(1+\sqrt{1+e^{2x}}\right)+C .\]
-%@ m2 | ANT(x-log(1+sqrt(1+exp(2*x))),1/sqrt(1+exp(2*x)),[-2,0,1,3]) == 0 | =x-\ln\left(1+\sqrt{1+e^{2x}}\right)+C .\]
-\emph{Check.} Let $s=\sqrt{1+e^{2x}}$, so $s'=\frac{e^{2x}}s$ and $s^2-1=e^{2x}$. Then $\frac d{dx}\ln(1+s)=\frac{s'}{1+s}=\frac{s^2-1}{s(1+s)}=\frac{(s-1)(s+1)}{s(1+s)}=\frac{s-1}s$, so the derivative of the answer is $1-\frac{s-1}s=\frac1s$, the integrand.
-%@ m2b | simplify(1-((Symbol('s')**2-1)/(Symbol('s')*(1+Symbol('s'))))-1/Symbol('s')) == 0 | so the derivative of the answer is $1-\frac{s-1}s=\frac1s$, the integrand.
+%@ m2 | ANT(x-log(1+sqrt(1+exp(2*x))),1/sqrt(1+exp(2*x)),[-2,0,1,3]) == 0 | 2x}}\right)+C .\]
+
+\medskip\emph{Conclusion.} The formula holds for all real $x$ (the substitution covers every $x$, because $e^x$ takes every positive value exactly once).
+
+\medskip\emph{Check by differentiating.} Let $s=\sqrt{1+e^{2x}}$, so $s'=\frac{e^{2x}}s$ and $s^2-1=e^{2x}$.
+\begin{align*}
+\frac d{dx}\ln(1+s)&=\frac{s'}{1+s}=\frac{s^2-1}{s(1+s)} &&\text{(Chain Rule; $s'=\frac{e^{2x}}s$)}\\
+&=\frac{(s-1)(s+1)}{s(1+s)}=\frac{s-1}s &&\text{(difference of squares)}\\
+\frac d{dx}\Big[x-\ln(1+s)\Big]&=1-\frac{s-1}s=\frac1s &&\text{(combine)}
+\end{align*}
+%@ m2b | simplify(1-((Symbol('s')**2-1)/(Symbol('s')*(1+Symbol('s'))))-1/Symbol('s')) == 0 | {s-1}s=\frac1s
+\emph{Check by the other substitution.} Let $s=\sqrt{1+e^{2x}}>1$, so $s^2-1=e^{2x}$ and $s\,ds=e^{2x}dx$, that is $dx=\frac{s\,ds}{s^2-1}$. Then $\int\frac{dx}{s}=\int\frac{ds}{s^2-1}=\frac12\ln\frac{s-1}{s+1}$ by partial fractions (Section~8.5, $\frac1{s^2-1}=\frac12\left(\frac1{s-1}-\frac1{s+1}\right)$). This is what SymPy~1.14.0 prints: $\frac12\ln\left(\sqrt{e^{2x}+1}-1\right)-\frac12\ln\left(\sqrt{e^{2x}+1}+1\right)$. The two answers are equal, not only equal up to a constant: since $(s-1)(s+1)=e^{2x}$, $\frac12\ln\frac{s-1}{s+1}=\frac12\ln\frac{(s-1)^2}{e^{2x}}=\ln(s-1)-x$, and $x-\ln(s+1)-[\ln(s-1)-x]=2x-\ln\left[(s+1)(s-1)\right]=2x-\ln e^{2x}=0$.
+%@ m2c | all(NUM(v-log(1+sqrt(1+exp(2*v))),log(sqrt(1+exp(2*v))-1)/2-log(sqrt(1+exp(2*v))+1)/2) == 0 for v in (-3,-Q(1,2),0,2)) == True | \ln e^{2x}=0$.
 \end{exmp}
 
 The next entry usually needed is a root of a quadratic. A table lists $\sqrt{x^2\pm a^2}$ and $\sqrt{a^2-x^2}$; a general quadratic $ax^2+bx+c$ is brought to that form by completing the square, which we state once and prove.
@@ -165,23 +379,56 @@ For constants $a\ne0$, $b$, $c$ and all $x$,
 Consequently, with $u=x+\frac b{2a}$ (so $du=dx$), an integrand containing $ax^2+bx+c$ becomes one containing $au^2+k$, where $k=\frac{4ac-b^2}{4a}$.
 \end{thm}
 \begin{proof}
-Expand the right side: $a\left(x^2+\frac bax+\frac{b^2}{4a^2}\right)+\frac{4ac-b^2}{4a}=ax^2+bx+\frac{b^2}{4a}+c-\frac{b^2}{4a}=ax^2+bx+c$. The substitution $u=x+\frac b{2a}$ has $du=dx$ (Theorem~\ref{8.1-thm:subst}). $\blacksquare$
+
+\medskip\emph{Hypotheses.} (H1) $a\ne0$, so that $\frac b{2a}$ and $\frac{4ac-b^2}{4a}$ are defined. $b$ and $c$ are any constants.
+
+\medskip\emph{Step 1: expand the square.} We start from the right side.
+\begin{align*}
+a\left(x+\frac b{2a}\right)^2+\frac{4ac-b^2}{4a}&=a\left(x^2+\frac bax+\frac{b^2}{4a^2}\right)+\frac{4ac-b^2}{4a} &&\text{(square of a sum)}\\
+&=ax^2+bx+\frac{b^2}{4a}+\frac{4ac-b^2}{4a} &&\text{(distribute $a$)}\\
+&=ax^2+bx+\frac{b^2+4ac-b^2}{4a} &&\text{(common denominator)}\\
+&=ax^2+bx+c &&\text{(cancel $b^2$; $\frac{4ac}{4a}=c$)}
+\end{align*}
+This is the first statement.
+
+\medskip\emph{Step 2: the substitution.} Let $u=x+\frac b{2a}$. Then $\frac{du}{dx}=1$, so $du=dx$, and $x=u-\frac b{2a}$ is the inverse; $u$ runs over every real number as $x$ does. By Step 1, $ax^2+bx+c=au^2+k$ with $k=\frac{4ac-b^2}{4a}$. Theorem~\ref{8.1-thm:subst} (with $g(x)=x+\frac b{2a}$ and $g'=1$) allows the replacement of $dx$ by $du$ and of the quadratic by $au^2+k$.
 \end{proof}
 
 \begin{exmp}{Complete the square, substitute, use the table}{m3}
 Evaluate $\displaystyle\int\sqrt{x^2+6x+13}\,dx$.
 
-\textbf{Solution.} No entry has $x^2+6x+13$ under the root, so complete the square (Theorem~\ref{thm:square} with $a=1$, $b=6$, $c=13$): $x^2+6x+13=(x+3)^2+4$. Put $u=x+3$, $du=dx$:
-\[\int\sqrt{x^2+6x+13}\,dx=\int\sqrt{u^2+2^2}\,du .\]
-This is entry (T6) with $a=2$, so
-\[\int\sqrt{u^2+4}\,du=\frac u2\sqrt{u^2+4}+2\ln\left(u+\sqrt{u^2+4}\right)+C .\]
-Return to $x$ with $u=x+3$ and $u^2+4=x^2+6x+13$:
-\[\int\sqrt{x^2+6x+13}\,dx=\frac{x+3}2\sqrt{x^2+6x+13}+2\ln\left(x+3+\sqrt{x^2+6x+13}\right)+C .\]
-%@ m3 | ANT((x+3)*sqrt(x**2+6*x+13)/2+2*log(x+3+sqrt(x**2+6*x+13)),sqrt(x**2+6*x+13),[-5,-3,0,2]) == 0 and expand((x+3)**2+4-(x**2+6*x+13)) == 0 | +2\ln\left(x+3+\sqrt{x^2+6x+13}\right)+C .\]
-\emph{Check.} The entry (T6) was proved by differentiation, and the Chain Rule with $\frac{du}{dx}=1$ transfers it to $x$; numerically at $x=0$, the derivative of the answer is $\sqrt{13}\approx3.606$, the value of the integrand.
+\textbf{Solution.} \emph{Why this method.} We see a root of a quadratic that has an $x$-term. \emph{Considered first:} the table has (T6) for $\sqrt{x^2+a^2}$, but there is no $x$-term in it, so no entry matches directly. \emph{Why not a trigonometric substitution at once} (Section~8.4): the rule needs the form $u^2+a^2$ too, so the square must be completed first in any case, and the table then finishes in one line. \emph{Chosen:} complete the square, shift by $u=x+3$, use (T6).
 
-\emph{Another form.} A computer algebra system may print $2\sinh^{-1}\frac{x+3}2$ for the logarithm. Since $\sinh^{-1}w=\ln\left(w+\sqrt{w^2+1}\right)$ (Example~\ref{ex:b10}), $2\sinh^{-1}\frac{x+3}2=2\ln\frac{x+3+\sqrt{x^2+6x+13}}2=2\ln\left(x+3+\sqrt{x^2+6x+13}\right)-2\ln2$: the same answer with a different constant.
-%@ m3b | all(NUM(2*asinh(Q(v+3,2))-2*log(v+3+sqrt(v**2+6*v+13))+2*log(2),0) == 0 for v in (-5,-Q(1,2),0,3)) | $2\sinh^{-1}\frac{x+3}2=2\ln\frac{x+3+\sqrt{x^2+6x+13}}2=2\ln\left(x+3+\sqrt{x^2+6x+13}\right)-2\ln2$: the same answer with a different constant.
+\medskip\emph{Step 1: complete the square.} Add and subtract $\left(\frac62\right)^2=9$:
+\begin{align*}
+x^2+6x+13&=\left(x^2+6x+9\right)+13-9 &&\text{(add and subtract $9$)}\\
+&=(x+3)^2+4 &&\text{(perfect square)}
+\end{align*}
+By Theorem~\ref{thm:square} with $a=1$, $b=6$, $c=13$: $\frac b{2a}=3$ and $\frac{4ac-b^2}{4a}=\frac{52-36}4=4$, the same.
+%@ m3a | expand((x+3)**2+4-(x**2+6*x+13)) == 0 and Q(4*13-36,4) == 4 | =4$, the same.
+
+\medskip\emph{Step 2: the substitution.} Let $u=x+3$ (range: all real $u$; inverse $x=u-3$), so $du=dx$ and
+\[\int\sqrt{x^2+6x+13}\,dx=\int\sqrt{u^2+2^2}\,du .\]
+
+\medskip\emph{Step 3: the table.} The integral is $\int\sqrt{u^2+a^2}\,du$ with $a=2$: entry (T6). Its only condition is $a>0$, which holds.
+\[\int\sqrt{u^2+4}\,du=\frac u2\sqrt{u^2+4}+2\ln\left(u+\sqrt{u^2+4}\right)+C .\]
+
+\medskip\emph{Step 4: return to $x$.} Replace $u$ by $x+3$, and $u^2+4$ by $x^2+6x+13$ (Step 1):
+\[\int\sqrt{x^2+6x+13}\,dx=\frac{x+3}2\sqrt{x^2+6x+13}+2\ln\left(x+3+\sqrt{x^2+6x+13}\right)+C .\]
+%@ m3 | ANT((x+3)*sqrt(x**2+6*x+13)/2+2*log(x+3+sqrt(x**2+6*x+13)),sqrt(x**2+6*x+13),[-5,-3,0,2]) == 0 | 3}\right)+C .\]
+
+\medskip\emph{Conclusion.} The formula holds for every real $x$, because $x^2+6x+13=(x+3)^2+4>0$ and $x+3+\sqrt{(x+3)^2+4}>0$.
+
+\medskip\emph{Check.} Let $G(u)=\frac u2\sqrt{u^2+4}+2\ln\left(u+\sqrt{u^2+4}\right)$. Entry (T6) was proved by differentiation, so $G'(u)=\sqrt{u^2+4}$. With $u=x+3$ the Chain Rule gives $\frac d{dx}G(x+3)=G'(x+3)\cdot1=\sqrt{(x+3)^2+4}=\sqrt{x^2+6x+13}$. Numerically at $x=0$ the derivative of the answer is $\sqrt{13}\approx3.606$, the value of the integrand.
+%@ m3c | RND(sqrt(13),3) == Q(3606,1000) and NUM(diff((x+3)*sqrt(x**2+6*x+13)/2+2*log(x+3+sqrt(x**2+6*x+13)),x).subs(x,0),sqrt(13)) == 0 | 6$, the value of the integrand.
+
+\medskip\emph{Another form, from a computer algebra system.} SymPy~1.14.0 prints $\left(\frac x2+\frac32\right)\sqrt{x^2+6x+13}+2\sinh^{-1}\left(\frac x2+\frac32\right)$. The first term is ours. For the second we need $\sinh^{-1}w=\ln\left(w+\sqrt{w^2+1}\right)$. \emph{Proof:} $y=\sinh^{-1}w$ means $w=\frac{e^y-e^{-y}}2$; multiplying by $2e^y$ gives $\left(e^y\right)^2-2w\,e^y-1=0$, whose roots are $w\pm\sqrt{w^2+1}$; only the root with $+$ is positive, and $e^y>0$, so $e^y=w+\sqrt{w^2+1}$. With $w=\frac{x+3}2$ we have $w^2+1=\frac{(x+3)^2+4}4=\frac{x^2+6x+13}4$, so
+\begin{align*}
+2\sinh^{-1}\frac{x+3}2&=2\ln\frac{x+3+\sqrt{x^2+6x+13}}2 &&\text{(common denominator $2$)}\\
+&=2\ln\left(x+3+\sqrt{x^2+6x+13}\right)-2\ln2 &&\text{(logarithm of a quotient)}
+\end{align*}
+%@ m3b | all(NUM(2*asinh(Q(v+3,2))-2*log(v+3+sqrt(v**2+6*v+13))+2*log(2),0) == 0 for v in (-5,-Q(1,2),0,3)) == True | }\right)-2\ln2
+So the computer's answer and ours are antiderivatives on all of $\mathbb R$ and differ by the constant $-2\ln2\approx-1.386$.
 \end{exmp}
 
 A \emph{reduction formula} does not give the answer in one step; it replaces an integral with a power $n$ by a similar integral with $n-1$, and it is used repeatedly until the base case is reached. We met such formulas in Sections~8.2, 8.3, 8.4 and~8.6 (for $\sin^nx$ and $\cos^nx$, $\tan^nx$ and $\sec^nx$, $(x^2+a^2)^{-n}$ and $(\ln x)^n$). Tables list many more; here is the one needed for polynomials times sines and cosines.
@@ -193,28 +440,93 @@ For $a\ne0$ and every integer $n\ge1$,
 The base cases are $\int\sin ax\,dx=-\frac{\cos ax}a$ and $\int\cos ax\,dx=\frac{\sin ax}a$ (formulas (3), (4) of Section~8.1).
 \end{thm}
 \begin{proof}
-Integrate by parts (Theorem~\ref{8.2-thm:parts}). For the first formula let $p=x^n$ and $dv=\sin ax\,dx$, so $dp=nx^{n-1}\,dx$ and $v=-\frac{\cos ax}a$:
-\[\int x^n\sin ax\,dx=-\frac{x^n\cos ax}a-\int\left(-\frac{\cos ax}a\right)nx^{n-1}\,dx=-\frac{x^n\cos ax}a+\frac na\int x^{n-1}\cos ax\,dx.\]
-For the second let $p=x^n$ and $dv=\cos ax\,dx$, so $v=\frac{\sin ax}a$ and the same steps give $\frac{x^n\sin ax}a-\frac na\int x^{n-1}\sin ax\,dx$. $\blacksquare$
+
+\medskip\emph{Hypotheses.} (H1) $a\ne0$. (H2) $n$ is an integer with $n\ge1$. All functions involved are continuous on $\mathbb R$, so no interval needs to be excluded. Integration by parts (Theorem~\ref{8.2-thm:parts}) is used with $p$ as the name of the part that is differentiated, because $u$ is often used for substitutions.
+
+\medskip\emph{First formula, Step 1: the parts.} Let $p=x^n$ and $dv=\sin ax\,dx$. Then $dp=nx^{n-1}\,dx$ and $v=-\frac{\cos ax}a$ (formula (4) of Section~8.1).
+
+\medskip\emph{First formula, Step 2: apply the rule.}
+\begin{align*}
+\int x^n\sin ax\,dx&=pv-\int v\,dp &&\text{(integration by parts)}\\
+&=-\frac{x^n\cos ax}a-\int\left(-\frac{\cos ax}a\right)nx^{n-1}\,dx &&\text{(insert $p$, $v$, $dp$)}\\
+&=-\frac{x^n\cos ax}a+\frac na\int x^{n-1}\cos ax\,dx &&\text{(move the constant $-\frac1a$ out)}
+\end{align*}
+%@ rx1 | simplify(diff(-x**n*cos(a*x)/a,x)-(x**n*sin(a*x)-n*x**(n-1)*cos(a*x)/a)) == 0 | -1}\cos ax\,dx
+
+\medskip\emph{Second formula, Step 1: the parts.} Let $p=x^n$ and $dv=\cos ax\,dx$. Then $dp=nx^{n-1}\,dx$ and $v=\frac{\sin ax}a$ (formula (3)).
+
+\medskip\emph{Second formula, Step 2: apply the rule.}
+\begin{align*}
+\int x^n\cos ax\,dx&=\frac{x^n\sin ax}a-\int\frac{\sin ax}a\,nx^{n-1}\,dx &&\text{(integration by parts)}\\
+&=\frac{x^n\sin ax}a-\frac na\int x^{n-1}\sin ax\,dx &&\text{(move the constant out)}
+\end{align*}
+%@ rx2 | simplify(diff(x**n*sin(a*x)/a,x)-(x**n*cos(a*x)+n*x**(n-1)*sin(a*x)/a)) == 0 | -1}\sin ax\,dx
+
+\medskip\emph{The base cases.} They are formulas (3) and (4) of Section~8.1, each proved there by differentiation. For $n=1$ the integral on the right of each formula has $x^0=1$ and is a base case; so a repeated use of the formulas ends after exactly $n$ steps.
 \end{proof}
 
 \begin{exmp}{A reduction formula used three times}{m4}
 Evaluate $\displaystyle\int x^3\sin2x\,dx$.
 
-\textbf{Solution.} The formulas alternate between sine and cosine and lower the power of $x$ by one each time (Theorem~\ref{thm:redxn} with $a=2$). We write $J_n=\int x^n\sin2x\,dx$ and $K_n=\int x^n\cos2x\,dx$.
+\textbf{Solution.} \emph{Why this method.} We see a polynomial times a sine. \emph{Considered first:} integration by parts with $p=x^3$ (Section~8.2); it has to be repeated three times, once for each power. A reduction formula packages those repeated steps, and the table lists it: Theorem~\ref{thm:redxn}. \emph{The alternative} is the tabular method (Section~8.2, Theorem~\ref{8.2-thm:tab}), which gives the same result and serves as our check. No substitution is useful, since $\sin2x$ and $x^3$ are not related by a derivative.
+
+\medskip\emph{Step 1: the plan.} The two formulas of Theorem~\ref{thm:redxn} with $a=2$ alternate between sine and cosine and lower the power of $x$ by one each time. Write $J_n=\int x^n\sin2x\,dx$ and $K_n=\int x^n\cos2x\,dx$. We need $J_3$, which needs $K_2$, which needs $J_1$, which needs $K_0$ (the base case):
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[draw,rounded corners,minimum width=1.5cm,font=\small] (j3) at (0,0) {$J_3$};
+  \node[draw,rounded corners,minimum width=1.5cm,font=\small] (k2) at (3.4,0) {$K_2$};
+  \node[draw,rounded corners,minimum width=1.5cm,font=\small] (j1) at (6.8,0) {$J_1$};
+  \node[draw,rounded corners,fill=green!10,minimum width=1.5cm,font=\small] (k0) at (10.2,0) {$K_0$};
+  \draw[->] (j3) -- (k2);
+  \draw[->] (k2) -- (j1);
+  \draw[->] (j1) -- (k0);
+  \node[above,font=\footnotesize] at (1.7,0.1) {first, $n=3$};
+  \node[above,font=\footnotesize] at (5.1,0.1) {second, $n=2$};
+  \node[above,font=\footnotesize] at (8.5,0.1) {first, $n=1$};
+  \node[below,font=\footnotesize] at (10.2,-0.4) {base case};
+\end{tikzpicture}\\*[4pt]
+\small Each arrow is one application of a reduction formula; the last box is a base case.
+\end{center}
+
+\medskip\emph{Step 2: apply the formulas.} Constants of integration are left out until the end.
 \begin{align*}
-J_3&=-\frac{x^3\cos2x}2+\frac32K_2, &\text{(first formula, $n=3$)}\\
-K_2&=\frac{x^2\sin2x}2-\frac22J_1=\frac{x^2\sin2x}2-J_1, &\text{(second formula, $n=2$)}\\
-J_1&=-\frac{x\cos2x}2+\frac12K_0=-\frac{x\cos2x}2+\frac{\sin2x}4. &\text{(first formula, $n=1$)}
+J_3&=-\frac{x^3\cos2x}2+\frac32K_2 &&\text{(first formula, $n=3$, $a=2$)}\\
+K_2&=\frac{x^2\sin2x}2-\frac22J_1=\frac{x^2\sin2x}2-J_1 &&\text{(second formula, $n=2$)}\\
+J_1&=-\frac{x\cos2x}2+\frac12K_0 &&\text{(first formula, $n=1$)}\\
+K_0&=\int\cos2x\,dx=\frac{\sin2x}2 &&\text{(base case, formula (3), $a=2$)}
 \end{align*}
-Here $K_0=\int\cos2x\,dx=\frac{\sin2x}2$ is the base case. Substitute from the bottom up. First $K_2=\frac{x^2\sin2x}2+\frac{x\cos2x}2-\frac{\sin2x}4$. Then
-\begin{align*}J_3&=-\frac{x^3\cos2x}2+\frac32\left(\frac{x^2\sin2x}2+\frac{x\cos2x}2-\frac{\sin2x}4\right)\\&=-\frac{x^3\cos2x}2+\frac{3x^2\sin2x}4+\frac{3x\cos2x}4-\frac{3\sin2x}8 .\end{align*}
-So $\displaystyle\int x^3\sin2x\,dx=-\frac{x^3\cos2x}2+\frac{3x^2\sin2x}4+\frac{3x\cos2x}4-\frac{3\sin2x}8+C$.
-%@ m4 | ANT(-x**3*cos(2*x)/2+3*x**2*sin(2*x)/4+3*x*cos(2*x)/4-3*sin(2*x)/8,x**3*sin(2*x),[Q(1,2),1,2,-3]) == 0 and expand(Q(3,2)*(x**2*sin(2*x)/2+x*cos(2*x)/2-sin(2*x)/4)-(3*x**2*sin(2*x)/4+3*x*cos(2*x)/4-3*sin(2*x)/8)) == 0 | \frac{3x\cos2x}4-\frac{3\sin2x}8+C$.
-\emph{Check by the tabular method} (Theorem~\ref{8.2-thm:tab}). Differentiate $x^3$ repeatedly ($x^3,3x^2,6x,6,0$) and integrate $\sin2x$ repeatedly ($-\frac{\cos2x}2,-\frac{\sin2x}4,\frac{\cos2x}8,\frac{\sin2x}{16}$), with alternating signs $+,-,+,-$:
-\begin{align*}&x^3\left(-\frac{\cos2x}2\right)-3x^2\left(-\frac{\sin2x}4\right)+6x\left(\frac{\cos2x}8\right)-6\left(\frac{\sin2x}{16}\right)\\&\quad=-\frac{x^3\cos2x}2+\frac{3x^2\sin2x}4+\frac{3x\cos2x}4-\frac{3\sin2x}8,\end{align*}
-the same function. \emph{Check by differentiating.} Term by term, $\frac d{dx}\left(-\frac{x^3\cos2x}2\right)=-\frac{3x^2\cos2x}2+x^3\sin2x$; $\frac d{dx}\frac{3x^2\sin2x}4=\frac{3x\sin2x}2+\frac{3x^2\cos2x}2$; $\frac d{dx}\frac{3x\cos2x}4=\frac{3\cos2x}4-\frac{3x\sin2x}2$; $\frac d{dx}\left(-\frac{3\sin2x}8\right)=-\frac{3\cos2x}4$. In the sum, every term cancels except $x^3\sin2x$.
-%@ m4b | simplify(diff(-x**3*cos(2*x)/2,x)+diff(3*x**2*sin(2*x)/4,x)+diff(3*x*cos(2*x)/4,x)+diff(-3*sin(2*x)/8,x)-x**3*sin(2*x)) == 0 | In the sum, every term cancels except $x^3\sin2x$.
+
+\medskip\emph{Step 3: substitute from the bottom up.}
+\begin{align*}
+J_1&=-\frac{x\cos2x}2+\frac12\cdot\frac{\sin2x}2=-\frac{x\cos2x}2+\frac{\sin2x}4 &&\text{(insert $K_0$)}\\
+K_2&=\frac{x^2\sin2x}2-J_1=\frac{x^2\sin2x}2+\frac{x\cos2x}2-\frac{\sin2x}4 &&\text{(insert $J_1$)}\\
+J_3&=-\frac{x^3\cos2x}2+\frac32\left(\frac{x^2\sin2x}2+\frac{x\cos2x}2-\frac{\sin2x}4\right) &&\text{(insert $K_2$)}\\
+&=-\frac{x^3\cos2x}2+\frac{3x^2\sin2x}4+\frac{3x\cos2x}4-\frac{3\sin2x}8 &&\text{(distribute $\frac32$)}
+\end{align*}
+%@ m4a | expand(Q(3,2)*(x**2*sin(2*x)/2+x*cos(2*x)/2-sin(2*x)/4)-(3*x**2*sin(2*x)/4+3*x*cos(2*x)/4-3*sin(2*x)/8)) == 0 | frac{3\sin2x}8
+So
+\[\int x^3\sin2x\,dx=-\frac{x^3\cos2x}2+\frac{3x^2\sin2x}4+\frac{3x\cos2x}4-\frac{3\sin2x}8+C .\]
+%@ m4 | ANT(-x**3*cos(2*x)/2+3*x**2*sin(2*x)/4+3*x*cos(2*x)/4-3*sin(2*x)/8,x**3*sin(2*x),[Q(1,2),1,2,-3]) == 0 | \sin2x}8+C .\]
+
+\medskip\emph{Conclusion.} The formula holds for every real $x$.
+
+\medskip\emph{Check 1: the tabular method} (Theorem~\ref{8.2-thm:tab}). Differentiate $x^3$ repeatedly ($x^3$, $3x^2$, $6x$, $6$, $0$), integrate $\sin2x$ repeatedly ($-\frac{\cos2x}2$, $-\frac{\sin2x}4$, $\frac{\cos2x}8$, $\frac{\sin2x}{16}$), and use the signs $+,-,+,-$:
+\begin{align*}
+&x^3\left(-\frac{\cos2x}2\right)-3x^2\left(-\frac{\sin2x}4\right)+6x\left(\frac{\cos2x}8\right)-6\left(\frac{\sin2x}{16}\right)\\
+&\quad=-\frac{x^3\cos2x}2+\frac{3x^2\sin2x}4+\frac{3x\cos2x}4-\frac{3\sin2x}8
+\end{align*}
+%@ m4t | simplify(x**3*(-cos(2*x)/2)-3*x**2*(-sin(2*x)/4)+6*x*(cos(2*x)/8)-6*(sin(2*x)/16)-(-x**3*cos(2*x)/2+3*x**2*sin(2*x)/4+3*x*cos(2*x)/4-3*sin(2*x)/8)) == 0 | frac{3\sin2x}8
+This is the same function.
+
+\medskip\emph{Check 2: differentiate term by term.}
+\begin{align*}
+\frac d{dx}\left(-\frac{x^3\cos2x}2\right)&=-\frac{3x^2\cos2x}2+x^3\sin2x &&\text{(Product Rule)}\\
+\frac d{dx}\left(\frac{3x^2\sin2x}4\right)&=\frac{3x\sin2x}2+\frac{3x^2\cos2x}2 &&\text{(Product Rule)}\\
+\frac d{dx}\left(\frac{3x\cos2x}4\right)&=\frac{3\cos2x}4-\frac{3x\sin2x}2 &&\text{(Product Rule)}\\
+\frac d{dx}\left(-\frac{3\sin2x}8\right)&=-\frac{3\cos2x}4 &&\text{(Chain Rule)}
+\end{align*}
+In the sum, the $x^2\cos2x$ terms cancel, the $x\sin2x$ terms cancel and the $\cos2x$ terms cancel; only $x^3\sin2x$ is left.
+%@ m4b | simplify(diff(-x**3*cos(2*x)/2,x)+diff(3*x**2*sin(2*x)/4,x)+diff(3*x*cos(2*x)/4,x)+diff(-3*sin(2*x)/8,x)-x**3*sin(2*x)) == 0 | sin2x$ is left.
 \end{exmp}
 
 % ---------------------------------------------------------------------
@@ -225,19 +537,47 @@ Two people who integrate the same function may print different formulas, and so 
 \begin{exmp}{A table form and a computer form that differ by a constant}{m5}
 Evaluate $\displaystyle\int_0^{\pi/2}\frac{dx}{1+\sin2x}$ with the table, and compare the table's antiderivative with the one printed by a computer algebra system.
 
-\textbf{Solution.} Entry (T5) with $a=2$ gives $F_T(x)=-\frac12\tan\left(\frac\pi4-x\right)$, valid where $\sin2x\ne-1$. On $[0,\frac\pi2]$ we have $2x\in[0,\pi]$ and $\sin2x\ge0$, so $F_T$ and the integrand are continuous on the whole interval. Then $F_T\left(\frac\pi2\right)=-\frac12\tan\left(-\frac\pi4\right)=\frac12$ and $F_T(0)=-\frac12\tan\frac\pi4=-\frac12$, so
-\[\int_0^{\pi/2}\frac{dx}{1+\sin2x}=\frac12-\left(-\frac12\right)=1 .\]
-%@ m5a | NUM(Integral(1/(1+sin(2*x)),(x,0,pi/2)),1) == 0 and NUM(-tan(-pi/4)/2+tan(pi/4)/2,1) == 0 | =\frac12-\left(-\frac12\right)=1 .\]
-\emph{Rough check.} The integrand is $1$ at $x=0$ and at $x=\frac\pi2$ and $\frac12$ at $x=\frac\pi4$, so it lies between $\frac12$ and $1$ on an interval of length $\frac\pi2\approx1.57$: the integral lies between $0.79$ and $1.57$, and $1$ does.
+\textbf{Solution.} \emph{Why this method.} We see $\frac1{1+\sin(\text{linear})}$, which is the form of entry (T5) with $a=2$. \emph{Considered first:} the table, because no basic formula, substitution or identity from Sections~8.1 to 8.3 turns this into a one-line integral. \emph{By hand} one needs a trick: $1+\sin2x=(\sin x+\cos x)^2$ and then a division by $\cos^2x$ (shown below); that is exactly how a program may reach its form. The table is shorter, so we use it, and keep the by-hand route to explain the program's answer.
 
-\emph{The computer's form.} SymPy~1.14 prints $F_C(x)=-\dfrac1{\tan x+1}$. To check it we differentiate, using $\frac d{dx}\tan x=\sec^2x$:
-\begin{align*}F_C'(x)&=\frac{\sec^2x}{(1+\tan x)^2}=\frac{1/\cos^2x}{(\cos x+\sin x)^2/\cos^2x}\\&=\frac1{(\cos x+\sin x)^2}=\frac1{1+2\sin x\cos x}=\frac1{1+\sin2x}.\end{align*}
-%@ m5b | ANT(-1/(tan(x)+1),1/(1+sin(2*x)),[Q(1,2),1,Q(5,4),-Q(1,4)]) == 0 and simplify(1/(cos(x)+sin(x))**2-1/(1+sin(2*x))) == 0 | &=\frac1{(\cos x+\sin x)^2}=\frac1{1+2\sin x\cos x}=\frac1{1+\sin2x}.\end{align*}
-So both are antiderivatives. They must differ by a constant, and we can find it exactly. From the angle-subtraction formulas, $\sin\left(\frac\pi4-x\right)=\frac{\sqrt2}2(\cos x-\sin x)$ and $\cos\left(\frac\pi4-x\right)=\frac{\sqrt2}2(\cos x+\sin x)$; dividing and then dividing top and bottom by $\cos x$,
-\[\tan\left(\frac\pi4-x\right)=\frac{\cos x-\sin x}{\cos x+\sin x}=\frac{1-\tan x}{1+\tan x},\]
-\[F_T=-\frac12\cdot\frac{1-\tan x}{1+\tan x}=\frac12\cdot\frac{(\tan x+1)-2}{\tan x+1}=\frac12-\frac1{\tan x+1}=\frac12+F_C .\]
-%@ m5c | all(NUM(-tan(pi/4-v)/2,Q(1,2)-1/(tan(v)+1)) == 0 and NUM(tan(pi/4-v),(1-tan(v))/(1+tan(v))) == 0 for v in (-Q(1,5),Q(1,3),Q(1,2),1,Q(5,4))) | =\frac12-\frac1{\tan x+1}=\frac12+F_C .\]
-The two forms differ by $\frac12$ (Figure~1(a)), and the constant cancels in $F(b)-F(a)$. One more point: $F_C$ is undefined at $x=\frac\pi2$ because $\tan\frac\pi2$ is, although the integrand is perfectly continuous there. As $x\to\frac\pi2^-$, $\tan x\to\infty$ and $F_C\to0$, so the break is removable: with $F_C\left(\frac\pi2\right):=0$ we get $F_C\left(\frac\pi2\right)-F_C(0)=0-(-1)=1$ again (Theorem~\ref{thm:break}(1) below).
+\medskip\emph{Step 1: name the entry, match the constants, check the conditions.} The integrand is $\frac1{1+\sin ax}$ with $a=2$, entry (T5). Its conditions are $a\ne0$ (true) and $\sin2x\ne-1$ on the interval. For $0\le x\le\frac\pi2$ we have $0\le2x\le\pi$, so $\sin2x\ge0$ and the condition holds on all of $\left[0,\frac\pi2\right]$. The entry gives
+\[F_T(x)=-\frac12\tan\left(\frac\pi4-x\right).\]
+
+\medskip\emph{Step 2: breaks.} For $x\in\left[0,\frac\pi2\right]$ the angle $\frac\pi4-x$ lies in $\left[-\frac\pi4,\frac\pi4\right]$, where $\tan$ is defined and continuous. So $F_T$ is an antiderivative on the whole interval, and the integrand $\frac1{1+\sin2x}$ is continuous there (its denominator is at least $1$). No correction is needed.
+
+\medskip\emph{Step 3: the values.}
+\begin{align*}
+F_T\left(\frac\pi2\right)&=-\frac12\tan\left(-\frac\pi4\right)=\frac12 &&\text{($\tan\left(-\frac\pi4\right)=-1$)}\\
+F_T(0)&=-\frac12\tan\frac\pi4=-\frac12 &&\text{($\tan\frac\pi4=1$)}\\
+F_T\left(\frac\pi2\right)-F_T(0)&=\frac12-\left(-\frac12\right)=1 &&\text{(Fundamental Theorem)}
+\end{align*}
+%@ m5a | NUM(Integral(1/(1+sin(2*x)),(x,0,pi/2)),1) == 0 and NUM(-tan(-pi/4)/2+tan(pi/4)/2,1) == 0 | frac12\right)=1
+
+\medskip\emph{Step 4: sign and size, with bounds.} On $\left[0,\frac\pi2\right]$, $\sin2x$ takes every value from $0$ to $1$ (it is $0$ at $x=0$ and $\frac\pi2$, and $1$ at $x=\frac\pi4$). So the integrand $\frac1{1+\sin2x}$ has the maximum $1$ and the minimum $\frac12$, and
+\[\frac\pi4=\frac12\cdot\frac\pi2\le\int_0^{\pi/2}\frac{dx}{1+\sin2x}\le1\cdot\frac\pi2,\qquad 0.785\le1\le1.571 .\]
+%@ m5d | RND(min(float(1/(1+sin(2*Q(j,200)*pi))) for j in range(101)),3) == Q(1,2) and RND(max(float(1/(1+sin(2*Q(j,200)*pi))) for j in range(101)),3) == 1 and RND(pi/4,3) == Q(785,1000) and RND(pi/2,3) == Q(1571,1000) | le1\le1.571 .\]
+
+\medskip\emph{Conclusion.} $\displaystyle\int_0^{\pi/2}\frac{dx}{1+\sin2x}=1$, and an antiderivative on $\left[0,\frac\pi2\right]$ is $-\frac12\tan\left(\frac\pi4-x\right)$.
+
+\medskip\emph{The computer's form.} SymPy~1.14.0 returns $F_C(x)=-\dfrac1{\tan x+1}$ for the indefinite integral, and $1$ for the definite one (the same value as ours). To check $F_C$ we differentiate, for $x$ with $\cos x\ne0$ and $\tan x\ne-1$:
+\begin{align*}
+F_C'(x)&=\frac{\sec^2x}{(1+\tan x)^2} &&\text{(Chain Rule; $\frac d{dx}\tan x=\sec^2x$)}\\
+&=\frac{1/\cos^2x}{(\cos x+\sin x)^2/\cos^2x} &&\text{($\tan x=\frac{\sin x}{\cos x}$, common denominator)}\\
+&=\frac1{(\cos x+\sin x)^2} &&\text{(cancel $\frac1{\cos^2x}$)}\\
+&=\frac1{\cos^2x+\sin^2x+2\sin x\cos x} &&\text{(expand the square)}\\
+&=\frac1{1+\sin2x} &&\text{(Pythagorean identity; $\sin2x=2\sin x\cos x$)}
+\end{align*}
+%@ m5b | ANT(-1/(tan(x)+1),1/(1+sin(2*x)),[Q(1,2),1,Q(5,4),-Q(1,4)]) == 0 and simplify(1/(cos(x)+sin(x))**2-1/(1+sin(2*x))) == 0 | frac1{1+\sin2x}
+So $F_C$ is an antiderivative too. The same lines read backward show how a program finds it: $1+\sin2x=(\sin x+\cos x)^2$; dividing numerator and denominator by $\cos^2x$ gives $\int\frac{\sec^2x\,dx}{(1+\tan x)^2}$; and $w=1+\tan x$, $dw=\sec^2x\,dx$ gives $\int\frac{dw}{w^2}=-\frac1w$.
+
+\medskip\emph{The constant between them.} On every interval where both $F_T$ and $F_C$ are defined (that is, $\cos x\ne0$ and $\tan x\ne-1$), Theorem~\ref{8.6-thm:check}(2) says that $F_T-F_C$ is constant. To find it, write $t=\tan x$. The tangent subtraction formula $\tan(\alpha-\beta)=\frac{\tan\alpha-\tan\beta}{1+\tan\alpha\tan\beta}$ with $\alpha=\frac\pi4$ (where $\tan\alpha=1$) gives $\tan\left(\frac\pi4-x\right)=\frac{1-t}{1+t}$, and $\frac{1-t}{1+t}=\frac2{1+t}-1$ because $2-(1+t)=1-t$. Hence
+\begin{align*}
+F_T&=-\frac12\left(\frac2{1+t}-1\right) &&\text{(the two facts above)}\\
+&=\frac12-\frac1{1+t}=\frac12+F_C &&\text{($F_C=-\frac1{1+\tan x}$)}
+\end{align*}
+%@ m5c | all(NUM(-tan(pi/4-v)/2,Q(1,2)-1/(tan(v)+1)) == 0 and NUM(tan(pi/4-v),(1-tan(v))/(1+tan(v))) == 0 for v in (-Q(1,5),Q(1,3),Q(1,2),1,Q(5,4))) == True | t}=\frac12+F_C
+The forms differ by the constant $\frac12$ on each such interval (Figure~1(a)), and it cancels in $F(b)-F(a)$. At $x=0$: $F_T(0)=-\frac12$ and $F_C(0)=-1$, so $F_T-F_C=\frac12$ there too.
+
+\medskip\emph{One more point.} $F_C$ is undefined at $x=\frac\pi2$, where $\tan x$ is undefined, although the integrand is continuous there. As $x\to\frac\pi2^-$, $\tan x\to+\infty$ and $F_C\to0$, so the break is removable: with $F_C\left(\frac\pi2\right):=0$ we get $F_C\left(\frac\pi2\right)-F_C(0)=0-(-1)=1$, the same value (the theorem on breaks, stated below, covers removable breaks).
 
 \begin{center}
 \begin{tikzpicture}
@@ -260,7 +600,7 @@ The two forms differ by $\frac12$ (Figure~1(a)), and the constant cancels in $F(
     \node[right,font=\small] at (0.3,-0.51) {$\frac12$};
     \node[blue!70!black,font=\small] at (1.5,0.68) {$F_T$};
     \node[red!70!black,font=\small] at (1.45,-0.38) {$F_C$};
-    \node[font=\small\bfseries] at (0.6,-2.65) {(a) the two forms of $\int\frac{dx}{1+\sin2x}$};
+    \node[font=\small\bfseries] at (0.6,-2.65) {(a) two forms of $\int dx/(1+\sin2x)$};
   \end{scope}
   \begin{scope}[xshift=9.8cm,x=1.0cm,y=1.1cm]
     \draw[->] (-3.5,0) -- (3.7,0) node[right] {$x$};
@@ -284,73 +624,222 @@ The two forms differ by $\frac12$ (Figure~1(a)), and the constant cancels in $F(
     \fill[red!70!black] (-1,0.785398) circle (1.5pt);
     \node[below,font=\scriptsize] at (-0.55,0.55) {$\left(-1,\frac\pi4\right)$};
 %@ f1-h | NUM(-atan(Q(1,-1)),pi/4) == 0 | \fill[red!70!black] (-1,0.785398) circle (1.5pt);
-    \node[blue!70!black,font=\small,anchor=west] at (-3.3,-0.45) {blue: $\tan^{-1}x$};
-    \node[red!70!black,font=\small,anchor=west] at (0.5,1.85) {red: $-\tan^{-1}\frac1x$};
-    \node[font=\small\bfseries] at (0,-2.55) {(b) two forms of $\int\frac{dx}{1+x^2}$};
+    \draw[<->,thick] (2.4,-0.3948) -- (2.4,1.1760);
+%@ f1-i | NUM(atan(Q(12,5))+atan(Q(5,12)),pi/2) == 0 | - (2.4,1.1760);
+    \node[right,font=\small] at (2.4,0.39) {$\frac\pi2$};
+    \draw[<->,thick] (-2.4,-1.1760) -- (-2.4,0.3948);
+%@ f1-j | NUM(atan(Q(12,5))+atan(Q(5,12)),pi/2) == 0 | (-2.4,0.3948);
+    \node[right,font=\small] at (-2.4,-0.39) {$\frac\pi2$};
+    \node[blue!70!black,font=\small,anchor=west] at (-3.3,-1.8) {blue: $\arctan x$};
+    \node[red!70!black,font=\small,anchor=west] at (0.5,1.85) {red: $-\arctan(1/x)$};
+    \node[font=\small\bfseries] at (0,-2.55) {(b) two forms of $\int dx/(1+x^2)$};
   \end{scope}
-\end{tikzpicture}
+\end{tikzpicture}\\*[4pt]
+\small Figure 1. (a) $F_T=-\frac12\tan\left(\frac\pi4-x\right)$ (blue) and $F_C=-\frac1{\tan x+1}$ (red): the same shape, a constant vertical distance $\frac12$ apart. (b) $\tan^{-1}x$ (blue) and $-\tan^{-1}\frac1x$ (red, undefined at $x=0$): the red curve lies $\frac\pi2$ \emph{below} the blue one for $x>0$ and $\frac\pi2$ \emph{above} it for $x<0$.
 \end{center}
-\begin{center}\small Figure 1. (a) $F_T=-\frac12\tan\left(\frac\pi4-x\right)$ (blue) and $F_C=-\frac1{\tan x+1}$ (red): the same shape, a constant vertical distance $\frac12$ apart. (b) $\tan^{-1}x$ (blue) and $-\tan^{-1}\frac1x$ (red, undefined at $x=0$): the red curve lies $\frac\pi2$ \emph{below} the blue one for $x>0$ and $\frac\pi2$ \emph{above} it for $x<0$.\end{center}
 \end{exmp}
 
 \begin{exmp}{A constant that changes from one interval to the next}{m6}
 Find $\displaystyle\int\frac{dx}{1+x^2}$ in two ways and compare the answers.
 
-\textbf{Solution.} \emph{Way 1.} Formula (11) of Section~8.1 with $a=1$ gives $F_1(x)=\tan^{-1}x$, an antiderivative on all of $\mathbb R$.
+\textbf{Solution.} \emph{Why this method.} We see $\frac1{1+x^2}$, which is a basic formula, so the answer is immediate (Way 1). A second way, a substitution, is used on purpose: its answer looks different, and the comparison shows something that matters for definite integrals.
 
-\emph{Way 2.} For $x\ne0$ put $u=\frac1x$, so $x=\frac1u$ and $dx=-\frac{du}{u^2}$, and $1+x^2=1+\frac1{u^2}=\frac{u^2+1}{u^2}$. Then
-\[\int\frac{dx}{1+x^2}=\int\frac{u^2}{u^2+1}\cdot\left(-\frac{du}{u^2}\right)=-\int\frac{du}{1+u^2}=-\tan^{-1}u+C=-\tan^{-1}\frac1x+C .\]
-So $F_2(x)=-\tan^{-1}\frac1x$ on $x>0$ and on $x<0$. \emph{Check:} $\frac d{dx}\left[-\tan^{-1}\frac1x\right]=-\frac1{1+1/x^2}\cdot\left(-\frac1{x^2}\right)=\frac1{x^2+1}$.
-%@ m6a | ANT(-atan(1/x),1/(1+x**2),[-3,-Q(1,2),Q(1,2),2]) == 0 | =\frac1{x^2+1}$.
+\medskip\emph{Way 1, the formula.} Formula (11) of Section~8.1 with $a=1$ gives $F_1(x)=\tan^{-1}x$. It is an antiderivative on all of $\mathbb R$, because $\frac d{dx}\tan^{-1}x=\frac1{1+x^2}$ everywhere.
 
-\emph{Both are right, so how do they differ?} By Theorem~\ref{8.6-thm:check}(2) they differ by a constant on each interval $x>0$ and $x<0$. For $x>0$ let $\theta=\tan^{-1}x\in\left(0,\frac\pi2\right)$. Then $\frac\pi2-\theta\in\left(0,\frac\pi2\right)$ and $\tan\left(\frac\pi2-\theta\right)=\cot\theta=\frac1x$, so $\tan^{-1}\frac1x=\frac\pi2-\theta$, that is $\tan^{-1}x+\tan^{-1}\frac1x=\frac\pi2$ for $x>0$. Since $\tan^{-1}$ is an odd function, for $x<0$ we get $\tan^{-1}x+\tan^{-1}\frac1x=-\left[\tan^{-1}(-x)+\tan^{-1}\frac1{-x}\right]=-\frac\pi2$. Hence
-\[F_2(x)-F_1(x)=-\left[\tan^{-1}x+\tan^{-1}\frac1x\right]=\begin{cases}-\frac\pi2,&x>0,\\[2pt]+\frac\pi2,&x<0.\end{cases}\]
-%@ m6b | NUM(atan(2)+atan(Q(1,2)),pi/2) == 0 and NUM(atan(-3)+atan(-Q(1,3)),-pi/2) == 0 and NUM(atan(5)+atan(Q(1,5)),pi/2) == 0 | \begin{cases}-\frac\pi2,&x>0,\\[2pt]+\frac\pi2,&x<0.\end{cases}\]
-The two answers differ by $-\frac\pi2$ on one side of $0$ and by $+\frac\pi2$ on the other (Figure~1(b)). The usual ``$+C$'' stands for one constant \emph{per interval} on which the integrand is defined, and a formula that is undefined at a point (here $F_2$ at $0$) may carry different constants on the two sides. This is harmless for an indefinite integral on one interval, and dangerous for a definite integral that crosses $0$: see Example~\ref{ex:m9} below.
+\medskip\emph{Way 2, the substitution $u=\frac1x$} (so $x\ne0$, and the range of $u$ is also $u\ne0$; the inverse is $x=\frac1u$).
+\begin{align*}
+dx&=-\frac{du}{u^2} &&\text{($x=u^{-1}$, so $dx=-u^{-2}du$)}\\
+1+x^2&=1+\frac1{u^2}=\frac{u^2+1}{u^2} &&\text{(common denominator)}\\
+\int\frac{dx}{1+x^2}&=\int\frac{u^2}{u^2+1}\cdot\left(-\frac{du}{u^2}\right) &&\text{(substitute both)}\\
+&=-\int\frac{du}{1+u^2}=-\tan^{-1}u+C &&\text{(cancel $u^2$; formula (11))}
+\end{align*}
+So $F_2(x)=-\tan^{-1}\frac1x$, on $x>0$ and on $x<0$ separately.
+
+\medskip\emph{Conclusion of Way 2, and check.} $F_2$ is defined for $x\ne0$. Derivative: $\frac d{dx}\left[-\tan^{-1}\frac1x\right]=-\frac1{1+1/x^2}\cdot\left(-\frac1{x^2}\right)=\frac{x^2}{x^2+1}\cdot\frac1{x^2}=\frac1{x^2+1}$.
+%@ m6a | ANT(-atan(1/x),1/(1+x**2),[-3,-Q(1,2),Q(1,2),2]) == 0 | frac1{x^2+1}$.
+
+\medskip\emph{Both are right, so how do they differ?} They are antiderivatives of the same function on $x>0$ and on $x<0$, so by Theorem~\ref{8.6-thm:check}(2) they differ by a constant on each of the two intervals. To find the constants, let $S(x)=\tan^{-1}x+\tan^{-1}\frac1x$ for $x\ne0$ (so $F_2-F_1=-S$).
+\begin{align*}
+S'(x)&=\frac1{1+x^2}+\frac1{1+1/x^2}\cdot\left(-\frac1{x^2}\right) &&\text{(Chain Rule)}\\
+&=\frac1{1+x^2}-\frac1{x^2+1}=0 &&\text{(second term as above)}
+\end{align*}
+So $S$ is constant on $x>0$ and constant on $x<0$. We evaluate it at one point of each: $S(1)=\frac\pi4+\frac\pi4=\frac\pi2$, and $S(-1)=-\frac\pi4-\frac\pi4=-\frac\pi2$ (the function $\tan^{-1}$ is odd). Therefore
+\[F_2(x)-F_1(x)=-S(x)=\begin{cases}-\frac\pi2,&x>0,\\[2pt]+\frac\pi2,&x<0.\end{cases}\]
+%@ m6b | NUM(atan(2)+atan(Q(1,2)),pi/2) == 0 and NUM(atan(-3)+atan(-Q(1,3)),-pi/2) == 0 and NUM(atan(5)+atan(Q(1,5)),pi/2) == 0 | 0.\end{cases}\]
+
+\medskip\emph{What this shows} (Figure~1(b)). The two answers differ by $-\frac\pi2$ on one side of $0$ and by $+\frac\pi2$ on the other. The usual ``$+C$'' stands for one constant \emph{per interval} on which the integrand is defined, and a formula that is undefined at a point ($F_2$ at $0$) may carry different constants on the two sides.
+
+\medskip\emph{Why it matters: a check on $[-1,1]$.} The integrand $\frac1{1+x^2}$ is positive and continuous on $[-1,1]$, so $\int_{-1}^1\frac{dx}{1+x^2}>0$. With $F_1$ the value is $\tan^{-1}1-\tan^{-1}(-1)=\frac\pi4+\frac\pi4=\frac\pi2$. If we wrongly used $F_2$ over $[-1,1]$, which crosses its break at $0$, we would get $F_2(1)-F_2(-1)=-\frac\pi4-\frac\pi4=-\frac\pi2<0$, impossible for a positive integrand. The correction is the jump of $F_2$ at $0$, namely $F_2(0^+)-F_2(0^-)=-\frac\pi2-\frac\pi2=-\pi$, and $-\frac\pi2-(-\pi)=\frac\pi2$ (the theorem on breaks, below).
+%@ m6c | NUM(atan(1)-atan(-1),pi/2) == 0 and NUM(-atan(1)-(-atan(-1)),-pi/2) == 0 and NUM(-pi/2-(-pi),pi/2) == 0 | 2$ (the theorem on breaks, below).
 \end{exmp}
 
 % ---------------------------------------------------------------------
 \subsection*{Reading computer algebra output}
 
-Computer algebra systems differ in the form they print, but certain habits recur. They often omit the constant. They may write a logarithm without absolute values, which is correct only for positive arguments. They may print an inverse hyperbolic function, or a special function, where you expect elementary functions. They may produce a formula with a break. Procedure~\ref{proc:cas} turns these observations into a routine; the examples that follow use outputs of SymPy~1.14, and other systems differ in form but not in kind.
+Computer algebra systems differ in the form they print, but certain habits recur. They often omit the constant. They may write a logarithm without absolute values, which is correct only for positive arguments. They may print an inverse hyperbolic function, or a special function, where you expect elementary functions. They may produce a formula with a break. The procedure below turns these observations into a routine; the examples that follow use outputs of SymPy~1.14.0 (Python's computer algebra library, run again for this edition), and other systems differ in form but not in kind.
 
 \begin{proc}{Reading the output of a computer algebra system}{cas}
 \begin{enumerate}[nosep]
   \item \emph{Add the constant.} An answer to an indefinite integral is $F(x)+C$, with one constant per interval of the domain (Theorem~\ref{8.6-thm:check}).
   \item \emph{Compare the form.} If it differs from yours, subtract, or differentiate both, or evaluate the difference at two points. A nonzero constant difference is fine (Examples~\ref{ex:m5} and~\ref{ex:m6}).
-  \item \emph{Check the domain.} Is each logarithm of a quantity that can be negative? Each root, each $\tan^{-1}$ of a quotient, each place where a tangent or a denominator is undefined? On which interval is the formula valid? (Example~\ref{ex:m7}.)
+  \item \emph{Check the domain.} Is each logarithm of a quantity that can be negative? Each root, each $\tan^{-1}$ of a quotient, each place where a tangent or a denominator is undefined? On which interval is the formula valid? (The next example does this.)
   \item \emph{Differentiate.} The derivative must be the integrand wherever the formula is defined. This step is the proof.
-  \item \emph{For a definite integral,} test the sign and the size of the answer against the integrand (a positive integrand cannot have a negative integral), look for points of $[a,b]$ where the formula or the integrand is undefined (Theorem~\ref{thm:break}, Examples~\ref{ex:m8} to~\ref{ex:m10}), and compare with a numerical value.
-  \item \emph{If the answer contains a special function or the system returns the integral unevaluated,} see Example~\ref{ex:m11}: the integral may have no elementary antiderivative (Section~8.6), or the system may need a rewrite by hand (Example~\ref{ex:m8}).
+  \item \emph{For a definite integral,} test the sign and the size of the answer against the integrand (a positive integrand cannot have a negative integral), look for points of $[a,b]$ where the formula or the integrand is undefined (the theorem on breaks and the examples after it), and compare with a numerical value.
+  \item \emph{If the answer contains a special function or the system returns the integral unevaluated,} the integral may have no elementary antiderivative (Section~8.6), or the system may need a rewrite by hand (the second example below, and the one on special functions later).
 \end{enumerate}
 \end{proc}
 
 \begin{exmp}{A logarithm without absolute values}{m7}
 A computer algebra system prints $\displaystyle\int\frac{dx}{x^2+3x}=\frac13\ln x-\frac13\ln(x+3)$. Is this an antiderivative? On which intervals? Evaluate $\displaystyle\int_{-2}^{-1}\frac{dx}{x^2+3x}$.
 
-\textbf{Solution.} \emph{Differentiate} (step 4 of Procedure~\ref{proc:cas}). Wherever the formula is defined, $\frac d{dx}\left[\frac13\ln x-\frac13\ln(x+3)\right]=\frac13\left(\frac1x-\frac1{x+3}\right)=\frac13\cdot\frac{3}{x(x+3)}=\frac1{x^2+3x}$. So it is an antiderivative, but only where $\ln x$ and $\ln(x+3)$ are real numbers, that is for $x>0$. The integrand is defined on three intervals, $x<-3$, $-3<x<0$ and $x>0$.
+\textbf{Solution.} \emph{Why this method.} SymPy~1.14.0 prints exactly $\frac13\ln x-\frac13\ln(x+3)$ (in its notation $\log(x)/3-\log(x+3)/3$), so we follow Procedure~\ref{proc:cas}: differentiate it (step~4), find where it is valid (step~3), and repair it. The repair is partial fractions (Section~8.5), because the integrand is a rational function with two distinct linear factors, $x$ and $x+3$.
 
-\emph{The complete answer.} The same partial fractions (Section~8.5, $\frac1{x(x+3)}=\frac13\left(\frac1x-\frac1{x+3}\right)$) and the rule $\frac d{dx}\ln\lvert w\rvert=\frac{w'}w$ for $w\ne0$ of either sign (Section~8.1) give
-\[\int\frac{dx}{x^2+3x}=\frac13\ln\lvert x\rvert-\frac13\ln\lvert x+3\rvert+C=\frac13\ln\left\lvert\frac x{x+3}\right\rvert+C,\]
-valid on each of the three intervals (with a possibly different $C$ on each).
-%@ m7a | ANT(log(sqrt(x**2))/3-log(sqrt((x+3)**2))/3,1/(x**2+3*x),[-5,-2,-Q(1,2),1,4]) == 0 | =\frac13\ln\left\lvert\frac x{x+3}\right\rvert+C,\]
-\emph{The definite integral.} The interval $[-2,-1]$ lies inside $(-3,0)$, where the integrand $\frac1{x(x+3)}$ is continuous. The formula with absolute values is continuous there, so
-\[\int_{-2}^{-1}\frac{dx}{x^2+3x}=\frac13\left[\ln\left\lvert\frac x{x+3}\right\rvert\right]_{-2}^{-1}=\frac13\left[\ln\frac12-\ln2\right]=-\frac23\ln2\approx-0.462 .\]
-%@ m7b | NUM(Integral(1/(x**2+3*x),(x,-2,-1)),-2*log(2)/3) == 0 and NUM(log(Q(1,2))-log(2),-2*log(2)) == 0 | =\frac13\left[\ln\frac12-\ln2\right]=-\frac23\ln2\approx-0.462 .\]
-\emph{Rough check.} On $(-3,0)$ the product $x(x+3)$ is negative, so the integrand and the integral are negative; at $x=-1.5$ the integrand is $\frac1{-2.25}\approx-0.44$ and the interval has length $1$, so about $-0.46$ is right. The formula without absolute values cannot even be evaluated here: $\ln(-1)$ and $\ln(-2)$ are not real numbers.
+\medskip\emph{Step 1: differentiate the printed formula.} Wherever it is defined, that is where $\ln x$ and $\ln(x+3)$ are real numbers,
+\begin{align*}
+\frac d{dx}\left[\frac13\ln x-\frac13\ln(x+3)\right]&=\frac13\left(\frac1x-\frac1{x+3}\right) &&\text{(derivative of $\ln$, Chain Rule)}\\
+&=\frac13\cdot\frac{(x+3)-x}{x(x+3)} &&\text{(common denominator)}\\
+&=\frac13\cdot\frac3{x(x+3)}=\frac1{x^2+3x} &&\text{(simplify)}
+\end{align*}
+So it is an antiderivative on every interval where it is defined.
+
+\medskip\emph{Step 2: where is it defined?} $\ln x$ needs $x>0$, and $\ln(x+3)$ needs $x>-3$; both hold exactly for $x>0$. The integrand is defined on three intervals, $x<-3$, $-3<x<0$ and $x>0$. So the printed formula covers only one of them (second figure below).
+
+\medskip\emph{Step 3: the complete answer by partial fractions.} We write $\frac1{x(x+3)}=\frac Ax+\frac B{x+3}$, so $1=A(x+3)+Bx$. At $x=0$: $1=3A$, $A=\frac13$. At $x=-3$: $1=-3B$, $B=-\frac13$. Check: $\frac13\left(\frac1x-\frac1{x+3}\right)=\frac13\cdot\frac3{x(x+3)}$ (Step 1). The formula $\int\frac{dw}w=\ln\lvert w\rvert+C$ (formula (10) of Section~8.1, with $w=x$ and $w=x+3$) gives
+\[\int\frac{dx}{x^2+3x}=\frac13\ln\lvert x\rvert-\frac13\ln\lvert x+3\rvert+C=\frac13\ln\left\lvert\frac x{x+3}\right\rvert+C .\]
+%@ m7a | ANT(log(sqrt(x**2))/3-log(sqrt((x+3)**2))/3,1/(x**2+3*x),[-5,-2,-Q(1,2),1,4]) == 0 and simplify(Q(1,3)*(1/x-1/(x+3))-1/(x**2+3*x)) == 0 | 3}\right\rvert+C .\]
+
+\medskip\emph{Conclusion of the indefinite integral.} The formula is valid on each of the three intervals $x<-3$, $-3<x<0$ and $x>0$, with a possibly different constant $C$ on each. On $x>0$ it agrees with the printed formula; on the other two the printed formula is not real.
+
+\medskip\emph{The definite integral.}
+
+\medskip\emph{Step 1: breaks.} The interval $[-2,-1]$ lies inside $(-3,0)$, where $x(x+3)\ne0$. So the integrand is continuous on $[-2,-1]$ and the formula with absolute values is continuous there too. No correction is needed.
+
+\medskip\emph{Step 2: the value.}
+\begin{align*}
+\int_{-2}^{-1}\frac{dx}{x^2+3x}&=\frac13\left[\ln\left\lvert\frac x{x+3}\right\rvert\right]_{-2}^{-1} &&\text{(Fundamental Theorem)}\\
+&=\frac13\left[\ln\left\lvert\frac{-1}2\right\rvert-\ln\left\lvert\frac{-2}1\right\rvert\right] &&\text{(insert $x=-1$ and $x=-2$)}\\
+&=\frac13\left[\ln\frac12-\ln2\right]=-\frac23\ln2\approx-0.462 &&\text{($\ln\frac12=-\ln2$)}
+\end{align*}
+%@ m7b | NUM(Integral(1/(x**2+3*x),(x,-2,-1)),-2*log(2)/3) == 0 and NUM(log(Q(1,2))-log(2),-2*log(2)) == 0 and RND(-2*log(2)/3,3) == -Q(462,1000) | 2\approx-0.462
+
+\medskip\emph{Step 3: sign and size, with bounds.} For $x\in[-2,-1]$, $x^2+3x=x(x+3)$ has its largest value $-2$ at $x=-2$ and $x=-1$ and its smallest value $-\frac94$ at the vertex $x=-\frac32$. So the integrand $\frac1{x^2+3x}$ lies between $-\frac12$ (its minimum, at the ends) and $-\frac49$ (its maximum, at $x=-\frac32$), and the interval has length $1$:
+\[-\frac12\le\int_{-2}^{-1}\frac{dx}{x^2+3x}\le-\frac49,\qquad -0.5\le-0.462\le-0.444 .\]
+%@ m7c | NUM(1/((-Q(3,2))**2+3*(-Q(3,2))),-Q(4,9)) == 0 and NUM(Q(1,(-2)**2+3*(-2)),-Q(1,2)) == 0 and RND(-Q(4,9),3) == -Q(444,1000) and RND(min(float(1/((-2+Q(j,100))**2+3*(-2+Q(j,100)))) for j in range(101)),3) == -Q(500,1000) | 2\le-0.444 .\]
+
+\medskip\emph{Conclusion.} $\displaystyle\int_{-2}^{-1}\frac{dx}{x^2+3x}=-\frac23\ln2\approx-0.462$. The printed formula alone is not real at $x=-2$ and $x=-1$, so it cannot give this value in real arithmetic. (SymPy~1.14.0 evaluates the definite integral correctly. With complex logarithms, $\ln x=\ln\lvert x\rvert+i\pi$ for every $x\in(-3,0)$, so the same imaginary part occurs at both limits and cancels. This works only because $[-2,-1]$ stays inside one interval, and it is not a rule to rely on.)
+
+\begin{center}
+\begin{tikzpicture}[x=1.25cm,y=1.55cm]
+  \draw[->] (-4.6,0) -- (2.3,0) node[right] {$x$};
+  \draw[->] (0,-1.5) -- (0,1.55) node[above] {$y$};
+  \draw[dashed,gray] (-3,-1.4) -- (-3,1.4);
+  \draw[dashed,gray] (0,-1.4) -- (0,1.4);
+  \node[below,font=\small] at (-3,-1.4) {$-3$};
+  \fill[blue!15] (-2,0) -- plot[domain=-2:-1,samples=20,variable=\t] ({\t},{1/(\t*\t+3*\t)}) -- (-1,0) -- cycle;
+  \begin{scope}
+    \clip (-4.5,-1.4) rectangle (2.2,1.4);
+    \draw[very thick,blue!70!black,domain=-4.5:-3.08,samples=60,variable=\t] plot ({\t},{1/(\t*\t+3*\t)});
+    \draw[very thick,blue!70!black,domain=-2.92:-0.08,samples=80,variable=\t] plot ({\t},{1/(\t*\t+3*\t)});
+    \draw[very thick,blue!70!black,domain=0.08:2.2,samples=60,variable=\t] plot ({\t},{1/(\t*\t+3*\t)});
+  \end{scope}
+  \fill (-2,-0.5) circle (2pt);
+  \fill (-1,-0.5) circle (2pt);
+  \fill (-1.5,-0.444444) circle (2pt);
+%@ f-m7a | NUM(Q(1,(-2)**2+3*(-2)),-Q(1,2)) == 0 and NUM(Q(1,(-1)**2+3*(-1)),-Q(1,2)) == 0 and NUM(1/((-Q(3,2))**2+3*(-Q(3,2))),-Q(4,9)) == 0 | 4) circle (2pt);
+  \draw[dotted] (-2,0) -- (-2,-0.5);
+  \draw[dotted] (-1,0) -- (-1,-0.5);
+  \draw[dotted] (-1.5,0) -- (-1.5,-0.444444);
+  \node[below left,font=\scriptsize] at (-2,0) {$-2$};
+  \node[below right,font=\scriptsize] at (-1,0) {$-1$};
+  \node[above,font=\scriptsize] at (-1.5,0) {$-\frac32$};
+  \node[font=\small] at (-1.5,1.3) {$-\frac12\le y\le-\frac49$};
+  \node[font=\small] at (-1.5,1.0) {on $[-2,-1]$};
+  \node[font=\small] at (-1.5,0.7) {area $-\frac23\ln2$};
+  \node[font=\small,anchor=west] at (0.6,1.0) {$y=1/(x^2+3x)$};
+\end{tikzpicture}\\*[4pt]
+\small The integrand $\frac1{x^2+3x}$ has vertical asymptotes at $x=-3$ and $x=0$, so it lives on three intervals. On $[-2,-1]$ it is between $-\frac12$ (at the ends) and $-\frac49$ (at $x=-\frac32$), so the shaded area is between $-\frac12$ and $-\frac49$; it equals $-\frac23\ln2$.
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[x=1.25cm,y=1.55cm]
+  \draw[->] (-4.6,0) -- (2.3,0) node[right] {$x$};
+  \draw[->] (0,-1.5) -- (0,1.55) node[above] {$y$};
+  \draw[dashed,gray] (-3,-1.4) -- (-3,1.4);
+  \node[below,font=\small] at (-3,-1.4) {$-3$};
+  \begin{scope}
+    \clip (-4.5,-1.4) rectangle (2.2,1.4);
+    \draw[very thick,blue!70!black,domain=-4.5:-3.08,samples=60,variable=\t] plot ({\t},{ln(abs(\t/(\t+3)))/3});
+    \draw[very thick,blue!70!black,domain=-2.92:-0.08,samples=80,variable=\t] plot ({\t},{ln(abs(\t/(\t+3)))/3});
+    \draw[ultra thick,red!70!black,domain=0.04:2.2,samples=60,variable=\t] plot ({\t},{ln(abs(\t/(\t+3)))/3});
+  \end{scope}
+  \fill (-2,0.231049) circle (2pt);
+  \fill (-1,-0.231049) circle (2pt);
+%@ f-m7b | RND(-log(2)/3,6) == -Q(231049,1000000) and RND(log(2)/3,6) == Q(231049,1000000) and NUM(log(Q(1,2))/3,-log(2)/3) == 0 | -0.231049) circle (2pt);
+  \node[above right,font=\small] at (-2,0.23) {$\frac13\ln2$};
+  \node[below left,font=\small] at (-1,-0.23) {$-\frac13\ln2$};
+  \node[red!70!black,font=\small,anchor=west] at (0.3,0.85) {red: the printed form, $x>0$ only};
+  \node[blue!70!black,font=\small,anchor=west,align=left] at (-2.7,-1.05) {blue: needs\\ absolute values};
+  \node[font=\small,anchor=west] at (0.3,1.25) {$y=\frac13\ln\lvert x/(x+3)\rvert$};
+\end{tikzpicture}\\*[4pt]
+\small The antiderivative $\frac13\ln\left\lvert\frac x{x+3}\right\rvert$ on the three intervals. The printed formula (red) is real only for $x>0$; on $(-3,0)$ and $x<-3$ the absolute values are needed.
+\end{center}
 \end{exmp}
 
 \begin{exmp}{When the system returns nothing: rewrite by hand}{m8}
 Evaluate $\displaystyle\int_{-\pi}^{\pi}\sqrt{1-\cos x}\,dx$.
 
-\textbf{Solution.} SymPy~1.14 returns this integral unevaluated. A system may fail on a root of a trigonometric expression, so we rewrite by hand (step 6 of Procedure~\ref{proc:cas}). The power-reducing identity (Theorem~\ref{8.3-thm:ident}(3)) $\sin^2\frac x2=\frac{1-\cos x}2$ gives $1-\cos x=2\sin^2\frac x2$, and $\sqrt{w^2}=\lvert w\rvert$, so
-\[\sqrt{1-\cos x}=\sqrt2\,\sqrt{\sin^2\frac x2}=\sqrt2\,\left\lvert\sin\frac x2\right\rvert .\]
-\emph{The tempting error} is $\sqrt{\sin^2\frac x2}=\sin\frac x2$, which is false when $\sin\frac x2<0$, that is for $-\pi\le x<0$. It would give $\int_{-\pi}^{\pi}\sqrt2\sin\frac x2\,dx=\left[-2\sqrt2\cos\frac x2\right]_{-\pi}^{\pi}=-2\sqrt2(0-0)=0$, which cannot be right: the integrand is continuous and positive except at $x=0$, so the integral is positive.
+\textbf{Solution.} \emph{Why this method.} We see the root of $1-\cos x$, which is not a pattern of any table entry, and SymPy~1.14.0 returns this integral unevaluated (it prints the integral sign back, for the definite and for the indefinite integral). A system may fail on a root of a trigonometric expression, so we rewrite by hand (step~6 of Procedure~\ref{proc:cas}). \emph{Considered:} a substitution $u=\cos x$ leaves $\sqrt{1-u}\,\frac{du}{-\sin x}$ with $\sin x=\pm\sqrt{1-u^2}$, a sign problem; the power-reducing identity (Section~8.3) removes the root.
 
-\emph{The correct computation.} The integrand $\sqrt2\left\lvert\sin\frac x2\right\rvert$ is an even function, and $\sin\frac x2\ge0$ on $[0,\pi]$, so
-\[\int_{-\pi}^{\pi}\sqrt{1-\cos x}\,dx=2\int_0^\pi\sqrt2\sin\frac x2\,dx=2\sqrt2\left[-2\cos\frac x2\right]_0^\pi=2\sqrt2\,(0+2)=4\sqrt2\approx5.657 .\]
-%@ m8a | abs(2*Integral(sqrt(1-cos(x)),(x,0,pi)).evalf(15)-5.65685424949238) < 1e-9 and ANT(-2*sqrt(2)*cos(x/2),sqrt(1-cos(x)),[Q(1,2),1,2,3]) == 0 and NUM(2*integrate(sqrt(2)*sin(x/2),(x,0,pi)),4*sqrt(2)) == 0 | =2\sqrt2\,(0+2)=4\sqrt2\approx5.657 .\]
-\emph{Rough check.} The integrand is $0$ at $x=0$, $1$ at $x=\pm\frac\pi2$ and $\sqrt2\approx1.41$ at $x=\pm\pi$; an average near $0.9$ over an interval of length $2\pi\approx6.28$ gives about $5.7$.
+\medskip\emph{Step 1: the identity.} The power-reducing identity (Theorem~\ref{8.3-thm:ident}(3)) $\sin^2\theta=\frac{1-\cos2\theta}2$ with $\theta=\frac x2$ gives $1-\cos x=2\sin^2\frac x2$.
+
+\medskip\emph{Step 2: the root.} Since $\sqrt{w^2}=\lvert w\rvert$ for every real $w$,
+\[\sqrt{1-\cos x}=\sqrt2\,\sqrt{\sin^2\frac x2}=\sqrt2\,\left\lvert\sin\frac x2\right\rvert .\]
+The tempting error is $\sqrt{\sin^2\frac x2}=\sin\frac x2$, which is false where $\sin\frac x2<0$, that is for $-\pi\le x<0$. It would give $\int_{-\pi}^{\pi}\sqrt2\sin\frac x2\,dx=\left[-2\sqrt2\cos\frac x2\right]_{-\pi}^{\pi}=-2\sqrt2(0-0)=0$, which cannot be right: the integrand $\sqrt{1-\cos x}$ is continuous and is zero only at $x=0$, so the integral is positive.
+
+\medskip\emph{Step 3: use the symmetry.} The function $\sqrt2\left\lvert\sin\frac x2\right\rvert$ is even (the sine is odd and the absolute value removes the sign), so $\int_{-\pi}^{\pi}=2\int_0^{\pi}$. On $[0,\pi]$ we have $0\le\frac x2\le\frac\pi2$, so $\sin\frac x2\ge0$ and $\left\lvert\sin\frac x2\right\rvert=\sin\frac x2$.
+
+\medskip\emph{Step 4: integrate.}
+\begin{align*}
+\int_{-\pi}^{\pi}\sqrt{1-\cos x}\,dx&=2\int_0^\pi\sqrt2\sin\frac x2\,dx &&\text{(Steps 2 and 3)}\\
+&=2\sqrt2\left[-2\cos\frac x2\right]_0^\pi &&\text{(formula (4) with $a=\frac12$)}\\
+&=2\sqrt2\,\bigl(-2\cos\tfrac\pi2+2\cos0\bigr) &&\text{(insert the limits)}\\
+&=2\sqrt2\,(0+2)=4\sqrt2\approx5.657 &&\text{($\cos\frac\pi2=0$, $\cos0=1$)}
+\end{align*}
+%@ m8a | abs(2*Integral(sqrt(1-cos(x)),(x,0,pi)).evalf(15)-5.65685424949238) < 1e-9 and ANT(-2*sqrt(2)*cos(x/2),sqrt(1-cos(x)),[Q(1,2),1,2,3]) == 0 and NUM(2*integrate(sqrt(2)*sin(x/2),(x,0,pi)),4*sqrt(2)) == 0 and RND(4*sqrt(2),3) == Q(5657,1000) | sqrt2\approx5.657
+
+\medskip\emph{Step 5: sign and size, with bounds.} On $[0,\pi]$ we have $0\le\frac x2\le\frac\pi2$. There the sine is concave, so it lies above its chord from $(0,0)$ to $\left(\frac\pi2,1\right)$: $\sin\theta\ge\frac{2\theta}\pi$; and $\sin\theta\le\theta$ for $\theta\ge0$ (the function $\theta-\sin\theta$ is $0$ at $0$ and has derivative $1-\cos\theta\ge0$). With $\theta=\frac x2$: $\frac x\pi\le\sin\frac x2\le\frac x2$. Multiplying by $2\sqrt2$ and integrating over $[0,\pi]$,
+\[\sqrt2\,\pi=\int_0^\pi\frac{2\sqrt2\,x}\pi\,dx\le\int_{-\pi}^{\pi}\sqrt{1-\cos x}\,dx\le\int_0^\pi\sqrt2\,x\,dx=\frac{\sqrt2\,\pi^2}2,\qquad 4.44\le5.657\le6.98 .\]
+%@ m8b | NUM(Integral(2*sqrt(2)*x/pi,(x,0,pi)),sqrt(2)*pi) == 0 and NUM(Integral(sqrt(2)*x,(x,0,pi)),sqrt(2)*pi**2/2) == 0 and RND(sqrt(2)*pi,2) == Q(444,100) and RND(sqrt(2)*pi**2/2,2) == Q(698,100) | 657\le6.98 .\]
+
+\medskip\emph{Conclusion.} $\displaystyle\int_{-\pi}^{\pi}\sqrt{1-\cos x}\,dx=4\sqrt2\approx5.657$.
+
+\medskip\emph{Check by a continuous antiderivative.} On $[0,\pi]$ an antiderivative is $-2\sqrt2\cos\frac x2$, and on $[-\pi,0]$, where $\sqrt{1-\cos x}=-\sqrt2\sin\frac x2$, an antiderivative is $2\sqrt2\cos\frac x2-4\sqrt2$ (the constant $-4\sqrt2$ makes the two pieces agree at $x=0$, where both equal $-2\sqrt2$). The value at $\pi$ is $0$ and at $-\pi$ it is $-4\sqrt2$, so the integral is $0-(-4\sqrt2)=4\sqrt2$ again. The single formula $-2\sqrt2\cos\frac x2$ alone is \emph{not} an antiderivative on $[-\pi,0]$, which is why the tempting error fails.
+%@ m8c | ANT(-2*sqrt(2)*cos(x/2),sqrt(1-cos(x)),[Q(1,2),2,3]) == 0 and ANT(2*sqrt(2)*cos(x/2)-4*sqrt(2),sqrt(1-cos(x)),[-Q(1,2),-2,-3]) == 0 and NUM(-2*sqrt(2)*cos(0),2*sqrt(2)*cos(0)-4*sqrt(2)) == 0 | 0]$, which is why the tempting error fails.
+
+\begin{center}
+\begin{tikzpicture}[x=1.5cm,y=2.1cm]
+  \draw[->] (-3.5,0) -- (3.6,0) node[right] {$x$};
+  \draw[->] (0,-1.55) -- (0,1.65) node[above] {$y$};
+  \fill[blue!12] plot[domain=-3.14159:3.14159,samples=60,variable=\t] ({\t},{1.414214*abs(sin(deg(\t/2)))}) -- (3.14159,0) -- (-3.14159,0) -- cycle;
+  \draw[very thick,blue!70!black,domain=-3.14159:3.14159,samples=80,variable=\t] plot ({\t},{1.414214*abs(sin(deg(\t/2)))});
+  \draw[very thick,red!70!black,dashed,domain=-3.14159:0,samples=40,variable=\t] plot ({\t},{1.414214*sin(deg(\t/2))});
+  \fill (3.14159,1.414214) circle (2pt);
+  \fill (-3.14159,1.414214) circle (2pt);
+%@ f-m8a | NUM(sqrt(1-cos(pi)),sqrt(2)) == 0 and NUM(sqrt(1-cos(-pi)),sqrt(2)) == 0 | -3.14159,1.414214) circle (2pt);
+  \fill (1.570796,1) circle (2pt);
+  \fill (-1.570796,1) circle (2pt);
+%@ f-m8b | NUM(sqrt(1-cos(pi/2)),1) == 0 and NUM(sqrt(1-cos(-pi/2)),1) == 0 | -1.570796,1) circle (2pt);
+  \node[above left,font=\small] at (3.14159,1.414214) {$(\pi,\surd2)$};
+  \node[above right,font=\small] at (-3.14159,1.414214) {$(-\pi,\surd2)$};
+  \node[below right,font=\small] at (1.570796,1) {$\left(\frac\pi2,1\right)$};
+  \node[below left,font=\small] at (-1.570796,1) {$\left(-\frac\pi2,1\right)$};
+  \node[below,font=\small] at (3.14159,-0.02) {$\pi$};
+  \node[below,font=\small] at (-3.14159,-0.02) {$-\pi$};
+  \node[red!70!black,font=\small] at (1.9,-0.75) {wrong: $\sqrt2\sin\frac x2<0$};
+  \node[blue!70!black,font=\small] at (1.9,0.45) {area $4\sqrt2$};
+\end{tikzpicture}\\*[4pt]
+\small The integrand $\sqrt{1-\cos x}=\sqrt2\left\lvert\sin\frac x2\right\rvert$ (blue) on $[-\pi,\pi]$; the dashed red curve $\sqrt2\sin\frac x2$ is what the tempting error integrates, and it is negative on $[-\pi,0]$.
+\end{center}
 \end{exmp}
 
 \begin{kc}{Read the output}{kc2}
@@ -360,35 +849,100 @@ A program prints $\displaystyle\int\frac{dx}{x^2-4}=\frac14\ln(x-2)-\frac14\ln(x
 % ---------------------------------------------------------------------
 \subsection*{Definite integrals and breaks in the formula}
 
-The Fundamental Theorem of Calculus says $\int_a^bf=F(b)-F(a)$ when $f$ is continuous on $[a,b]$ and $F$ is an antiderivative \emph{on all of} $[a,b]$. A formula for $F$ that has a break inside $[a,b]$ is not an antiderivative on $[a,b]$. A break can be removable (the formula is undefined at a point but has a limit, as with $F_C$ in Example~\ref{ex:m5}), a \emph{jump} (the one-sided limits exist but differ), or an infinite one. The theorem says what to do in the first two cases; the third is a different problem (Example~\ref{ex:m10}).
+The Fundamental Theorem of Calculus says $\int_a^bf=F(b)-F(a)$ when $f$ is continuous on $[a,b]$ and $F$ is an antiderivative \emph{on all of} $[a,b]$. A formula for $F$ that has a break inside $[a,b]$ is not an antiderivative on $[a,b]$. A break can be removable (the formula is undefined at a point but has a limit, as with $F_C$ in Example~\ref{ex:m5}), a \emph{jump} (the one-sided limits exist but differ), or an infinite one. The theorem says what to do in the first two cases; the third is a different problem (a later example in this section shows it).
 
 \begin{thm}{Definite integrals when the formula has breaks}{break}
 Let $f$ be continuous on $[a,b]$ and let $a=c_0<c_1<\dots<c_m<c_{m+1}=b$. Suppose that on each open interval $(c_j,c_{j+1})$ the function $F$ is differentiable with $F'=f$, and that the one-sided limits $F(c_j^+)=\lim_{x\to c_j^+}F(x)$ (for $j=0,\dots,m$) and $F(c_{j+1}^-)=\lim_{x\to c_{j+1}^-}F(x)$ exist as real numbers. Then
 \[\int_a^bf(x)\,dx=\sum_{j=0}^{m}\Big[F(c_{j+1}^-)-F(c_j^+)\Big].\]
-In particular: (1) if there are no breaks, or each limit $F(c^-)$ equals $F(c^+)$ (a removable break), the value is $F(b^-)-F(a^+)$, that is $F(b)-F(a)$ with $F$ defined at the break points by its limits; (2) for a single break at $c$,
+In particular: (1) if there are no breaks, or each limit $F(c^-)$ equals $F(c^+)$ (a removable break), the value is $F(b^-)-F(a^+)$, that is $F(b)-F(a)$ with $F$ defined at the break points by its limits; (2) for a single break at $c$, and $F(a)=F(a^+)$, $F(b)=F(b^-)$,
 \[\int_a^bf(x)\,dx=F(b)-F(a)-\Big[F(c^+)-F(c^-)\Big],\]
 so the naive value $F(b)-F(a)$ is wrong by exactly the jump $F(c^+)-F(c^-)$.
 \end{thm}
 \begin{proof}
-Fix $j$ and numbers $s<t$ in $(c_j,c_{j+1})$. The function $f$ is continuous on $[s,t]$ and $F$ is differentiable on $(s,t)$ and continuous on $[s,t]$ (differentiable at every point of $[s,t]$), with $F'=f$, so by the Fundamental Theorem of Calculus $\int_s^tf=F(t)-F(s)$. Let $M$ be the maximum of $\lvert f\rvert$ on $[a,b]$ (Extreme Value Theorem). Then $\left\lvert\int_{c_j}^sf\right\rvert\le M(s-c_j)\to0$ as $s\to c_j^+$ and $\left\lvert\int_t^{c_{j+1}}f\right\rvert\le M(c_{j+1}-t)\to0$ as $t\to c_{j+1}^-$, so $\int_s^tf\to\int_{c_j}^{c_{j+1}}f$, while $F(t)-F(s)\to F(c_{j+1}^-)-F(c_j^+)$. Hence $\int_{c_j}^{c_{j+1}}f=F(c_{j+1}^-)-F(c_j^+)$. Adding over $j=0,\dots,m$ (additivity of the integral over intervals) gives the formula. For (1), if $F(c_j^-)=F(c_j^+)$ for $j=1,\dots,m$ the sum telescopes to $F(c_{m+1}^-)-F(c_0^+)$. For (2) with $m=1$, $c=c_1$: the sum is $F(c^-)-F(a)+F(b)-F(c^+)=F(b)-F(a)-\big[F(c^+)-F(c^-)\big]$. $\blacksquare$
+
+\medskip\emph{Hypotheses.} (H1) $f$ is continuous on $[a,b]$. (H2) $a=c_0<c_1<\dots<c_{m+1}=b$. (H3) On each interval $I_j=(c_j,c_{j+1})$, $F$ is differentiable and $F'=f$. (H4) The limits $F(c_j^+)$ ($0\le j\le m$) and $F(c_{j+1}^-)$ ($0\le j\le m$) exist and are real numbers.
+
+\medskip\emph{Step 1: a closed piece inside one interval.} Fix $j$ and numbers $s<t$ in $I_j$. By (H3), $F$ is differentiable at every point of $[s,t]$, hence continuous on $[s,t]$, and $F'=f$ is continuous there by (H1). So the Fundamental Theorem of Calculus applies on $[s,t]$:
+\[\int_s^tf(x)\,dx=F(t)-F(s).\]
+
+\medskip\emph{Step 2: let $s$ and $t$ approach the ends.} By (H1) and the Extreme Value Theorem, $\lvert f\rvert$ has a maximum $M$ on $[a,b]$. Then, by the bound $\left\lvert\int_p^qf\right\rvert\le M\,(q-p)$ for $p<q$,
+\begin{align*}
+\left\lvert\int_{c_j}^sf\right\rvert&\le M\,(s-c_j)\to0\quad(s\to c_j^+),\\
+\left\lvert\int_t^{c_{j+1}}f\right\rvert&\le M\,(c_{j+1}-t)\to0\quad(t\to c_{j+1}^-).
+\end{align*}
+Since $\int_s^tf=\int_{c_j}^{c_{j+1}}f-\int_{c_j}^sf-\int_t^{c_{j+1}}f$ (additivity of the integral over intervals), $\int_s^tf\to\int_{c_j}^{c_{j+1}}f$. By (H4) and Step 1, $F(t)-F(s)\to F(c_{j+1}^-)-F(c_j^+)$. A quantity that is equal to $\int_s^tf$ and to $F(t)-F(s)$ has one limit, so
+\[\int_{c_j}^{c_{j+1}}f(x)\,dx=F(c_{j+1}^-)-F(c_j^+).\]
+
+\medskip\emph{Step 3: add the pieces.} By additivity, $\int_a^bf=\sum_{j=0}^m\int_{c_j}^{c_{j+1}}f$. Insert Step 2 in each term. This is the displayed formula.
+
+\medskip\emph{Part (1), case of removable breaks.} Suppose $F(c_j^-)=F(c_j^+)$ for $j=1,\dots,m$. In the sum $\left[F(c_1^-)-F(c_0^+)\right]+\left[F(c_2^-)-F(c_1^+)\right]+\dots+\left[F(c_{m+1}^-)-F(c_m^+)\right]$ each $F(c_j^+)$ cancels against $F(c_j^-)$ for $1\le j\le m$. What remains is $F(c_{m+1}^-)-F(c_0^+)=F(b^-)-F(a^+)$. If $m=0$ there is nothing to cancel.
+
+\medskip\emph{Part (2), case of one jump.} Let $m=1$ and $c=c_1$. The sum has two terms:
+\begin{align*}
+\int_a^bf&=\left[F(c^-)-F(a^+)\right]+\left[F(b^-)-F(c^+)\right] &&\text{(Step 3 with $m=1$)}\\
+&=F(b^-)-F(a^+)-\left[F(c^+)-F(c^-)\right] &&\text{(regroup)}\\
+&=F(b)-F(a)-\left[F(c^+)-F(c^-)\right] &&\text{(since $F(a)=F(a^+)$, $F(b)=F(b^-)$)}
+\end{align*}
+So the naive value $F(b)-F(a)$ differs from the integral by exactly the jump $F(c^+)-F(c^-)$.
 \end{proof}
 
 \begin{exmp}{An antiderivative with a jump}{m9}
 Evaluate $\displaystyle\int_0^{2\pi}\frac{dx}{3+\cos x}$.
 
-\textbf{Solution.} The integrand is continuous on $[0,2\pi]$ ($3+\cos x\ge2$), so the integral exists. Use the substitution $t=\tan\frac x2$ of Example~\ref{8.5-ex:b14} (valid for $-\pi<x<\pi$; the formulas $\cos x=\frac{1-t^2}{1+t^2}$ and $dx=\frac{2\,dt}{1+t^2}$ hold on every interval where $\tan\frac x2$ is defined). Then $3+\cos x=\frac{3(1+t^2)+1-t^2}{1+t^2}=\frac{2t^2+4}{1+t^2}$ and
-\[\int\frac{dx}{3+\cos x}=\int\frac{1+t^2}{2t^2+4}\cdot\frac{2\,dt}{1+t^2}=\int\frac{dt}{t^2+2}=\frac1{\sqrt2}\tan^{-1}\frac t{\sqrt2}+C .\]
-Back to $x$: $F(x)=\frac1{\sqrt2}\tan^{-1}\left(\frac{\tan(x/2)}{\sqrt2}\right)$, an antiderivative on every interval where $\tan\frac x2$ is defined, that is for $x\ne\pi$ on $[0,2\pi]$.
-%@ m9a | ANT(atan(tan(x/2)/sqrt(2))/sqrt(2),1/(3+cos(x)),[Q(1,2),1,2,4,5,6]) == 0 | $F(x)=\frac1{\sqrt2}\tan^{-1}\left(\frac{\tan(x/2)}{\sqrt2}\right)$, an antiderivative on every interval where $\tan\frac x2$ is defined, that is for $x\ne\pi$ on $[0,2\pi]$.
+\textbf{Solution.} \emph{Why this method.} We see $\frac1{a+\cos x}$, a rational function of $\cos x$. \emph{Considered first:} the table has no entry for it. \emph{Rewrites:} no identity or substitution of Sections~8.1 to 8.3 simplifies $3+\cos x$. \emph{Next:} the substitution $t=\tan\frac x2$ of Section~8.5 (Example~\ref{8.5-ex:b14}) turns every rational function of $\cos x$ into a rational function of $t$. It works, but $\tan\frac x2$ is undefined at $x=\pi$, inside $[0,2\pi]$. So we expect a break and plan to use the theorem on breaks.
 
-\emph{The naive evaluation} is $F(2\pi)-F(0)=\frac1{\sqrt2}\tan^{-1}0-\frac1{\sqrt2}\tan^{-1}0=0$. This is impossible: since $2\le3+\cos x\le4$, the integrand lies between $\frac14$ and $\frac12$, so the integral lies between $\frac{2\pi}4\approx1.57$ and $\frac{2\pi}2\approx3.14$.
+\medskip\emph{Step 1: the integral exists.} Since $2\le3+\cos x\le4$, the integrand is continuous on $[0,2\pi]$, with $\frac14\le\frac1{3+\cos x}\le\frac12$.
 
-\emph{The error.} At $x=\pi$, $\tan\frac x2$ is undefined. As $x\to\pi^-$, $\tan\frac x2\to+\infty$ and $F\to\frac1{\sqrt2}\cdot\frac\pi2$; as $x\to\pi^+$, $\tan\frac x2\to-\infty$ and $F\to-\frac1{\sqrt2}\cdot\frac\pi2$. So $F$ has a jump at $\pi$ (Figure~2): $F(\pi^+)-F(\pi^-)=-\frac\pi{\sqrt2}$.
+\medskip\emph{Step 2: the substitution on an interval where $\tan\frac x2$ is defined.} Let $t=\tan\frac x2$, with $x\ne\pi$ (and $x\ne\pi+2k\pi$). On each such interval $t$ increases through all real values, and the inverse is $x=2\tan^{-1}t+2k\pi$. We need $\cos x$ and $dx$ in terms of $t$ (the triangle below shows $\cos\frac x2=\frac1{\sqrt{1+t^2}}$ and $\sin\frac x2=\frac t{\sqrt{1+t^2}}$ for $-\pi<x<\pi$):
+\begin{align*}
+\cos x&=\cos^2\tfrac x2-\sin^2\tfrac x2=\frac{1-t^2}{1+t^2} &&\text{(double angle; $\cos^2\frac x2=\frac1{1+t^2}$)}\\
+dt&=\frac12\sec^2\tfrac x2\,dx=\frac{1+t^2}2\,dx &&\text{($1+\tan^2=\sec^2$)}\\
+dx&=\frac{2\,dt}{1+t^2} &&\text{(solve for $dx$)}\\
+3+\cos x&=\frac{3(1+t^2)+1-t^2}{1+t^2}=\frac{2t^2+4}{1+t^2} &&\text{(common denominator)}
+\end{align*}
+Then
+\begin{align*}
+\int\frac{dx}{3+\cos x}&=\int\frac{1+t^2}{2t^2+4}\cdot\frac{2\,dt}{1+t^2} &&\text{(substitute)}\\
+&=\int\frac{dt}{t^2+2} &&\text{(cancel $1+t^2$; $\frac2{2t^2+4}=\frac1{t^2+2}$)}\\
+&=\frac1{\sqrt2}\tan^{-1}\frac t{\sqrt2}+C &&\text{(formula (11), $a=\sqrt2$)}
+\end{align*}
+%@ m9s | simplify((1+t**2)/(2*t**2+4)*2/(1+t**2)-1/(t**2+2)) == 0 and simplify((3*(1+t**2)+1-t**2)-(2*t**2+4)) == 0 and all(NUM(cos(2*atan(Q(v,3))),(1-Q(v,3)**2)/(1+Q(v,3)**2)) == 0 for v in (-4,1,5)) == True | frac t{\sqrt2}+C
+So an antiderivative on every interval where $\tan\frac x2$ is defined is
+\[F(x)=\frac1{\sqrt2}\tan^{-1}\left(\frac{\tan(x/2)}{\sqrt2}\right),\qquad x\ne\pi\text{ in }[0,2\pi].\]
+%@ m9a | ANT(atan(tan(x/2)/sqrt(2))/sqrt(2),1/(3+cos(x)),[Q(1,2),1,2,4,5,6]) == 0 | in }[0,2\pi].\]
 
-\emph{The correct evaluation} by Theorem~\ref{thm:break}(2) with $c=\pi$:
-\[\int_0^{2\pi}\frac{dx}{3+\cos x}=\big[F(\pi^-)-F(0)\big]+\big[F(2\pi)-F(\pi^+)\big]=\frac\pi{2\sqrt2}-0+0+\frac\pi{2\sqrt2}=\frac\pi{\sqrt2}\approx2.221 .\]
-%@ m9b | NUM(Integral(1/(3+cos(x)),(x,0,2*pi)),pi/sqrt(2)) == 0 and NUM(pi/(2*sqrt(2))+pi/(2*sqrt(2)),pi/sqrt(2)) == 0 | =\frac\pi{2\sqrt2}-0+0+\frac\pi{2\sqrt2}=\frac\pi{\sqrt2}\approx2.221 .\]
-This lies between $1.57$ and $3.14$, as it must. Equivalently, $G(x)=F(x)$ for $x<\pi$ and $G(x)=F(x)+\frac\pi{\sqrt2}$ for $x>\pi$ is an antiderivative that is continuous on all of $[0,2\pi]$, with $G(2\pi)-G(0)=\frac\pi{\sqrt2}$.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[thick] (0,0) -- (4,0) -- (4,2.4) -- cycle;
+  \draw (3.7,0) -- (3.7,0.3) -- (4,0.3);
+  \node[below,font=\small] at (2,0) {$1$};
+  \node[right,font=\small] at (4,1.2) {$t$};
+  \node[above left,font=\small] at (1.9,1.3) {$\surd(1+t^2)$};
+  \node[font=\small] at (0.9,0.28) {$\frac x2$};
+\end{tikzpicture}\\*[4pt]
+\small The triangle for $t=\tan\frac x2$ ($-\pi<x<\pi$): the angle is $\frac x2$, the leg next to it is $1$, the opposite leg is $t$ and the hypotenuse is $\sqrt{1+t^2}$.
+\end{center}
+
+\medskip\emph{Step 3: the naive evaluation fails.} Because $F(2\pi)=\frac1{\sqrt2}\tan^{-1}0=0$ and $F(0)=0$, the naive value is $F(2\pi)-F(0)=0$. This is impossible: by Step 1 the integral lies between $\frac14\cdot2\pi=\frac\pi2\approx1.571$ and $\frac12\cdot2\pi=\pi\approx3.142$ (these bounds use the true minimum $\frac14$ and maximum $\frac12$ of the integrand).
+%@ m9c | NUM(Q(1,3+1),Q(1,4)) == 0 and NUM(Q(1,3-1),Q(1,2)) == 0 and RND(pi/2,3) == Q(1571,1000) and RND(pi,3) == Q(3142,1000) and RND(min(float(1/(3+cos(2*Q(j,100)*pi))) for j in range(101)),3) == Q(1,4) | 2$ of the integrand).
+
+\medskip\emph{Step 4: locate the break and its one-sided limits.} The formula $F$ is undefined only at $x=\pi$ (inside $[0,2\pi]$), because $\tan\frac x2$ is. As $x\to\pi^-$, $\frac x2\to\frac\pi2^-$, so $\tan\frac x2\to+\infty$ and $\tan^{-1}\frac{\tan(x/2)}{\sqrt2}\to\frac\pi2$. As $x\to\pi^+$, $\frac x2\to\frac\pi2^+$, so $\tan\frac x2\to-\infty$ and $\tan^{-1}\to-\frac\pi2$. Hence
+\[F(\pi^-)=\frac\pi{2\sqrt2},\qquad F(\pi^+)=-\frac\pi{2\sqrt2},\qquad F(\pi^+)-F(\pi^-)=-\frac\pi{\sqrt2}.\]
+%@ m9l | NUM(atan(oo)/sqrt(2),pi/(2*sqrt(2))) == 0 and NUM(atan(-oo)/sqrt(2),-pi/(2*sqrt(2))) == 0 and NUM(-pi/(2*sqrt(2))-pi/(2*sqrt(2)),-pi/sqrt(2)) == 0 | \pi{\sqrt2}.\]
+
+\medskip\emph{Step 5: apply the theorem on breaks.} The hypotheses hold: the integrand is continuous on $[0,2\pi]$, $F'=f$ on $(0,\pi)$ and on $(\pi,2\pi)$, the one-sided limits exist, and $F(0)=F(2\pi)=0$. Part~(2) of the theorem, or the formula in the sum, with $c=\pi$ gives
+\begin{align*}
+\int_0^{2\pi}\frac{dx}{3+\cos x}&=\bigl[F(\pi^-)-F(0)\bigr]+\bigl[F(2\pi)-F(\pi^+)\bigr] &&\text{(sum over the two pieces)}\\
+&=\frac\pi{2\sqrt2}-0+0+\frac\pi{2\sqrt2} &&\text{(Step 4)}\\
+&=\frac\pi{\sqrt2}\approx2.221 &&\text{(add)}
+\end{align*}
+%@ m9b | NUM(Integral(1/(3+cos(x)),(x,0,2*pi)),pi/sqrt(2)) == 0 and NUM(pi/(2*sqrt(2))+pi/(2*sqrt(2)),pi/sqrt(2)) == 0 and RND(pi/sqrt(2),3) == Q(2221,1000) | 2}\approx2.221
+The value lies between $1.571$ and $3.142$, as it must.
+
+\medskip\emph{Conclusion.} $\displaystyle\int_0^{2\pi}\frac{dx}{3+\cos x}=\frac\pi{\sqrt2}\approx2.221$.
+
+\medskip\emph{Check by a continuous antiderivative.} Let $G(x)=F(x)$ for $x<\pi$ and $G(x)=F(x)+\frac\pi{\sqrt2}$ for $x>\pi$, with $G(\pi)=\frac\pi{2\sqrt2}$. Then $G'=f$ on both sides, and $G$ is continuous at $\pi$, since $G(\pi^+)=-\frac\pi{2\sqrt2}+\frac\pi{\sqrt2}=\frac\pi{2\sqrt2}=G(\pi^-)$. So $G$ is an antiderivative on all of $[0,2\pi]$, and $G(2\pi)-G(0)=\frac\pi{\sqrt2}-0$ (Figure~2).
+%@ m9d | NUM(-pi/(2*sqrt(2))+pi/sqrt(2),pi/(2*sqrt(2))) == 0 and NUM(pi/sqrt(2)-0,pi/sqrt(2)) == 0 | 0$ (Figure~2).
 
 \begin{center}
 \begin{tikzpicture}[x=1.15cm,y=1.35cm]
@@ -399,34 +953,64 @@ This lies between $1.57$ and $3.14$, as it must. Equivalently, $G(x)=F(x)$ for $
   \draw[very thick,red!70!black,dashed,domain=3.205:6.2832,samples=80,variable=\t] plot ({\t},{rad(atan(tan(deg(\t/2))/1.414214))/1.414214+2.221441});
   \draw[dotted] (3.141593,-1.2) -- (3.141593,2.4);
   \draw[<->,thick] (3.4,-1.1107) -- (3.4,1.1107);
-  \node[right,font=\small] at (3.4,0.45) {jump $-\frac\pi{\sqrt2}$};
-  \fill (3.141593,1.110721) circle (1.5pt) node[above left,font=\small] {$\left(\pi,\frac\pi{2\sqrt2}\right)$};
-%@ f2-a | NUM(atan(oo)/sqrt(2),pi/(2*sqrt(2))) == 0 | \fill (3.141593,1.110721) circle (1.5pt) node[above left,font=\small] {$\left(\pi,\frac\pi{2\sqrt2}\right)$};
-  \fill (3.141593,-1.110721) circle (1.5pt) node[below right,font=\small] {$\left(\pi,-\frac\pi{2\sqrt2}\right)$};
-%@ f2-b | NUM(atan(-oo)/sqrt(2),-pi/(2*sqrt(2))) == 0 | \fill (3.141593,-1.110721) circle (1.5pt) node[below right,font=\small] {$\left(\pi,-\frac\pi{2\sqrt2}\right)$};
+  \node[right,font=\small] at (3.4,0.45) {jump $-\pi/\surd2$};
+  \fill (3.141593,1.110721) circle (1.5pt) node[above left,font=\small] {$\left(\pi,\pi/(2\surd2)\right)$};
+%@ f2-a | NUM(atan(oo)/sqrt(2),pi/(2*sqrt(2))) == 0 | \fill (3.141593,1.110721) circle (1.5pt) node[above left,font=\small] {$\left(\pi,\pi/(2\surd2)\right)$};
+  \fill (3.141593,-1.110721) circle (1.5pt) node[below right,font=\small] {$\left(\pi,-\pi/(2\surd2)\right)$};
+%@ f2-b | NUM(atan(-oo)/sqrt(2),-pi/(2*sqrt(2))) == 0 | \fill (3.141593,-1.110721) circle (1.5pt) node[below right,font=\small] {$\left(\pi,-\pi/(2\surd2)\right)$};
   \fill (6.283185,0) circle (1.5pt) node[above right,font=\small] {$(2\pi,0)$};
 %@ f2-c | NUM(atan(tan(pi)/sqrt(2))/sqrt(2),0) == 0 | \fill (6.283185,0) circle (1.5pt) node[above right,font=\small] {$(2\pi,0)$};
-  \fill (6.283185,2.221441) circle (1.5pt) node[above left,font=\small] {$\left(2\pi,\frac\pi{\sqrt2}\right)$};
-%@ f2-d | NUM(atan(tan(pi)/sqrt(2))/sqrt(2)+pi/sqrt(2),pi/sqrt(2)) == 0 | \fill (6.283185,2.221441) circle (1.5pt) node[above left,font=\small] {$\left(2\pi,\frac\pi{\sqrt2}\right)$};
+  \fill (6.283185,2.221441) circle (1.5pt) node[above left,font=\small] {$\left(2\pi,\pi/\surd2\right)$};
+%@ f2-d | NUM(atan(tan(pi)/sqrt(2))/sqrt(2)+pi/sqrt(2),pi/sqrt(2)) == 0 | \fill (6.283185,2.221441) circle (1.5pt) node[above left,font=\small] {$\left(2\pi,\pi/\surd2\right)$};
   \node[blue!70!black,font=\small] at (1.3,0.95) {$F$};
-  \node[red!70!black,font=\small] at (5.3,1.95) {$G$};
-  \node[below,font=\small] at (3.141593,-1.25) {$\pi$};
-\end{tikzpicture}
+  \node[red!70!black,font=\small] at (5.3,1.5) {$G$};
+  \node[above left,font=\small] at (3.141593,0) {$\pi$};
+\end{tikzpicture}\\*[4pt]
+\small Figure 2. $F(x)=\frac1{\sqrt2}\tan^{-1}\left(\frac{\tan(x/2)}{\sqrt2}\right)$ (blue) has a jump at $x=\pi$. Adding $\frac\pi{\sqrt2}$ to the right branch (red, dashed) gives a continuous antiderivative $G$; the integral is $G(2\pi)-G(0)=\frac\pi{\sqrt2}$, not $F(2\pi)-F(0)=0$.
 \end{center}
-\begin{center}\small Figure 2. $F(x)=\frac1{\sqrt2}\tan^{-1}\left(\frac{\tan(x/2)}{\sqrt2}\right)$ (blue) has a jump at $x=\pi$. Adding $\frac\pi{\sqrt2}$ to the right branch (red, dashed) gives a continuous antiderivative $G$; the integral is $G(2\pi)-G(0)=\frac\pi{\sqrt2}$, not $F(2\pi)-F(0)=0$.\end{center}
 
-\emph{What a good system does.} SymPy~1.14 returns the correct value $\frac{\sqrt2\,\pi}2=\frac\pi{\sqrt2}$ for this integral, and an antiderivative that contains a term with $\lfloor\cdot\rfloor$: the term that adds the jump. A program or a hand computation that reports only the formula $F$ and subtracts $F(0)$ from $F(2\pi)$ would give $0$. The sign and size check is what catches the error.
+\medskip\emph{What a computer algebra system does.} SymPy~1.14.0 returns the correct value $\frac{\sqrt2\,\pi}2=\frac\pi{\sqrt2}$ for this integral. Its antiderivative is $\frac{\sqrt2}2\left[\tan^{-1}\frac{\sqrt2\tan(x/2)}2+\pi\left\lfloor\frac{x/2-\pi/2}\pi\right\rfloor\right]$; since $\frac{\sqrt2}2\tan^{-1}\frac{\sqrt2\tan(x/2)}2=F(x)$, the floor term equals $-\frac\pi{\sqrt2}$ for $-\pi\le x<\pi$ and $0$ for $\pi\le x<3\pi$, so it adds the jump and makes the antiderivative continuous. A program or a hand computation that reports only $F$ and subtracts $F(0)$ from $F(2\pi)$ would give $0$. The sign and size check is what catches the error.
+
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=5.2cm]
+  \draw[->] (-0.2,0) -- (6.8,0) node[right] {$x$};
+  \draw[->] (0,-0.05) -- (0,0.62) node[above] {$y$};
+  \fill[blue!12] (0,0) -- plot[domain=0:6.2832,samples=80,variable=\t] ({\t},{1/(3+cos(deg(\t)))}) -- (6.2832,0) -- cycle;
+  \draw[very thick,blue!70!black,domain=0:6.2832,samples=80,variable=\t] plot ({\t},{1/(3+cos(deg(\t)))});
+  \fill (0,0.25) circle (2pt) node[above right,font=\small] {$\left(0,\frac14\right)$};
+%@ f-m9a | NUM(Q(1,3+1),Q(1,4)) == 0 | frac14\right)$};
+  \fill (3.141593,0.5) circle (2pt) node[above,font=\small] {$\left(\pi,\frac12\right)$};
+%@ f-m9b | NUM(1/(3+cos(pi)),Q(1,2)) == 0 | frac12\right)$};
+  \fill (6.283185,0.25) circle (2pt) node[above left,font=\small] {$\left(2\pi,\frac14\right)$};
+%@ f-m9c | NUM(1/(3+cos(2*pi)),Q(1,4)) == 0 | pi,\frac14\right)$};
+  \node[font=\small] at (3.14,0.13) {area $\pi/\surd2\approx2.221$};
+  \node[below,font=\small] at (3.141593,0) {$\pi$};
+  \node[below,font=\small] at (6.283185,0) {$2\pi$};
+\end{tikzpicture}\\*[4pt]
+\small The integrand $\frac1{3+\cos x}$ on $[0,2\pi]$ stays between $\frac14$ and $\frac12$; the shaded area is $\frac\pi{\sqrt2}$, between $\frac\pi2$ and $\pi$.
+\end{center}
 \end{exmp}
 
 \begin{exmp}{An integrand that is unbounded: the formula is not the problem}{m10}
 A student computes $\displaystyle\int_{-1}^{3}\frac{dx}{(x-1)^2}$ from $F(x)=-\frac1{x-1}$: $F(3)-F(-1)=-\frac12-\frac12=-1$. Is this correct?
 
-\textbf{Solution.} $F'(x)=\frac1{(x-1)^2}$, so $F$ is an antiderivative on each of $x<1$ and $x>1$. But the answer cannot be right: the integrand is positive, so the integral would be positive. This time the formula's break is not a jump. The integrand itself is undefined at $x=1$ and grows without bound near it (Figure~3), so $f$ is \emph{not continuous} on $[-1,3]$, and Theorem~\ref{thm:break} does not apply: its proof used a bound $M$ for $\lvert f\rvert$.
+\textbf{Solution.} \emph{Why this method.} The antiderivative is correct, so the table or system is not at fault; the question is whether the Fundamental Theorem applies. We test its hypothesis: is the integrand continuous on $[-1,3]$? \emph{Considered:} the theorem on breaks, which handles a jump in $F$; but it needs $f$ continuous on $[a,b]$, and here that fails.
 
-What is true is that the area to the left of $x=1$ is already infinite. For $t<1$,
+\medskip\emph{Step 1: $F$ is an antiderivative on each side of $1$.} Since $F(x)=-(x-1)^{-1}$,
+\[F'(x)=(x-1)^{-2}=\frac1{(x-1)^2}\qquad(x\ne1),\]
+so $F$ is an antiderivative on $x<1$ and on $x>1$ separately.
+
+\medskip\emph{Step 2: the answer cannot be right.} The integrand $\frac1{(x-1)^2}$ is positive wherever it is defined, so an integral of it would be positive. The student's value $-1$ is negative.
+
+\medskip\emph{Step 3: locate the problem.} The integrand is undefined at $x=1$, which lies inside $[-1,3]$, and it grows without bound near $1$ (Figure~3). So $f$ is \emph{not continuous} on $[-1,3]$, and the theorem on breaks does not apply: its proof used a bound $M$ for $\lvert f\rvert$.
+
+\medskip\emph{Step 4: one-sided limits of the integral.} For $-1\le t<1$,
 \[\int_{-1}^{t}\frac{dx}{(x-1)^2}=\left[-\frac1{x-1}\right]_{-1}^{t}=-\frac1{t-1}-\frac12=\frac1{1-t}-\frac12\longrightarrow\infty\quad(t\to1^-).\]
-%@ m10 | NUM(-1/(3-1)-(-1/(-1-1)),-1) == 0 and NUM(1/(1-Q(99,100))-Q(1,2),Q(199,2)) == 0 | =\frac1{1-t}-\frac12\longrightarrow\infty\quad(t\to1^-).\]
-So $\int_{-1}^3\frac{dx}{(x-1)^2}$ is not a number; it is a divergent \emph{improper} integral, a topic for a later section of this chapter. A system correctly reports $\infty$ for it. The warning is the general one: before using $F(b)-F(a)$, check that $f$ is continuous on $[a,b]$, and that $F$ is too (or has only the breaks that Theorem~\ref{thm:break} handles).
+%@ m10 | NUM(-1/(3-1)-(-1/(-1-1)),-1) == 0 and NUM(1/(1-Q(99,100))-Q(1,2),Q(199,2)) == 0 | quad(t\to1^-).\]
+For $1<s\le3$, $\int_s^3\frac{dx}{(x-1)^2}=\left[-\frac1{x-1}\right]_s^3=-\frac12+\frac1{s-1}\to\infty$ as $s\to1^+$. So each side alone is already infinite.
+%@ m10b | NUM(-Q(1,3-1)+1/(Q(1001,1000)-1),Q(1999,2)) == 0 | 1^+$. So each side alone is already infinite.
+
+\medskip\emph{Conclusion.} $\int_{-1}^3\frac{dx}{(x-1)^2}$ is not a number: it is a divergent \emph{improper} integral (a later section of this chapter defines it as a limit of the integrals above). The student's $-1$ is wrong. SymPy~1.14.0 reports $\infty$ for it. The warning is general: before using $F(b)-F(a)$, check that $f$ is continuous on $[a,b]$, and that $F$ is too (or has only the breaks that the theorem on breaks handles).
 
 \begin{center}
 \begin{tikzpicture}[x=1.45cm,y=0.95cm]
@@ -446,10 +1030,10 @@ So $\int_{-1}^3\frac{dx}{(x-1)^2}$ is not a number; it is a divergent \emph{impr
 %@ f3-c | NUM(1/(2-1)**2,1) == 0 | \fill (2,1) circle (1.5pt) node[above right,font=\small] {$(2,1)$};
   \fill (3,0.25) circle (1.5pt) node[above,font=\small] {$\left(3,\frac14\right)$};
 %@ f3-d | NUM(1/(3-1)**2,Q(1,4)) == 0 | \fill (3,0.25) circle (1.5pt) node[above,font=\small] {$\left(3,\frac14\right)$};
-  \node[font=\small] at (2.3,3.2) {$y=\frac1{(x-1)^2}$};
-\end{tikzpicture}
+  \node[font=\small] at (2.3,3.2) {$y=1/(x-1)^2$};
+\end{tikzpicture}\\*[4pt]
+\small Figure 3. The integrand $\frac1{(x-1)^2}$ has a vertical asymptote at $x=1$. The shaded area to the left of the asymptote is unbounded as the right-hand end moves toward $1$, so there is no number $\int_{-1}^3\frac{dx}{(x-1)^2}$.
 \end{center}
-\begin{center}\small Figure 3. The integrand $\frac1{(x-1)^2}$ has a vertical asymptote at $x=1$. The shaded area to the left of the asymptote is unbounded as the right-hand end moves toward $1$, so there is no number $\int_{-1}^3\frac{dx}{(x-1)^2}$.\end{center}
 \end{exmp}
 
 \begin{kc}{Is the answer possible?}{kc3}
@@ -465,18 +1049,78 @@ Substituting $u=\tan x$ in $\displaystyle\int\frac{\sec^2x}{1+\tan^2x}\,dx$ give
 
 Sometimes a computer algebra system returns an answer in terms of a function that is not on your list of elementary functions. The most common are the error function $\operatorname{erf}(y)=\frac2{\sqrt\pi}\int_0^ye^{-t^2}\,dt$ and the Fresnel function $S(y)=\int_0^y\sin\frac{\pi t^2}2\,dt$. These are \emph{defined as integrals}. By the Fundamental Theorem of Calculus, $\frac d{dy}\int_0^yg(t)\,dt=g(y)$ for continuous $g$, so a function defined this way is an antiderivative of $g$ by definition. A special-function answer is therefore a new name for the same integral. It is not wrong, and it is not an elementary closed form (Section~8.6 explains why none exists for $e^{-x^2}$).
 
+Exactly what the symbols mean: $y$ is the upper limit of the integral, $t$ is the dummy variable, and $\operatorname{erf}(1)$ and $S(y)$ are \emph{numbers} once $y$ is given. We prove brackets for the values below. The decimal values themselves are quoted from the program; we do not prove them.
+
 \begin{exmp}{A special function, and what to do with it}{m11}
 A computer algebra system returns $\displaystyle\int_0^1e^{-x^2}\,dx=\frac{\sqrt\pi}2\operatorname{erf}(1)\approx0.7468241328$ and $\displaystyle\int_0^1\sin\left(x^2\right)dx=\sqrt{\frac\pi2}\,S\left(\sqrt{\frac2\pi}\right)\approx0.3102683017$. Check both answers with elementary means.
 
-\textbf{Solution.} \emph{The first answer is a restatement.} By the definition of $\operatorname{erf}$, $\frac{\sqrt\pi}2\operatorname{erf}(1)=\int_0^1e^{-x^2}\,dx$ exactly. \emph{The second} follows from a substitution: with $t=x\sqrt{2/\pi}$, $dt=\sqrt{2/\pi}\,dx$ and $\frac{\pi t^2}2=x^2$, so $S(y)=\sqrt{\frac2\pi}\int_0^{y\sqrt{\pi/2}}\sin\left(x^2\right)dx$; for $y=\sqrt{2/\pi}$ the upper limit is $1$, and $\int_0^1\sin\left(x^2\right)dx=\sqrt{\frac\pi2}\,S\left(\sqrt{\frac2\pi}\right)$.
+\textbf{Solution.} \emph{Why this method.} Neither integrand has an elementary antiderivative (Section~8.6), so no table entry or substitution can finish the job, and we cannot check the answers by differentiating an elementary formula. What we can do is (a) check that each special-function form is the integral, by the definition, and (b) squeeze the value between two integrals that we can do, using inequalities that we prove.
 
-\emph{Bracket the first integral.} Let $g(s)=e^s-1-s$. Then $g(0)=0$ and $g'(s)=e^s-1$ is negative for $s<0$ and positive for $s>0$, so $g(s)\ge0$ for all $s$, that is $e^s\ge1+s$. With $s=-x^2$ this gives $e^{-x^2}\ge1-x^2$, and with $s=x^2$ it gives $e^{x^2}\ge1+x^2$, so $e^{-x^2}\le\frac1{1+x^2}$. Integrating over $[0,1]$,
-\[\frac23=\int_0^1\left(1-x^2\right)dx\le\int_0^1e^{-x^2}\,dx\le\int_0^1\frac{dx}{1+x^2}=\frac\pi4,\qquad 0.667\le0.7468\le0.785 .\]
-%@ m11a | abs((sqrt(pi)*erf(1)/2).evalf(15)-Q(7468241328,10**10)) < 1e-9 and NUM(Integral(1-x**2,(x,0,1)),Q(2,3)) == 0 and NUM(Integral(1/(1+x**2),(x,0,1)),pi/4) == 0 and NUM(Integral(exp(-x**2),(x,0,1)),sqrt(pi)*erf(1)/2) == 0 | 0.667\le0.7468\le0.785 .
-\emph{Bracket the second.} For $0\le s\le1$, the graph of the concave function $\sin s$ lies above its chord from $(0,0)$ to $\left(\frac\pi2,1\right)$, so $\sin s\ge\frac{2s}\pi$ on $\left[0,\frac\pi2\right]\supset[0,1]$, and $\sin s\le s$ for $s\ge0$ (the function $s-\sin s$ is $0$ at $0$ and has derivative $1-\cos s\ge0$). With $s=x^2$,
+\medskip\emph{Step 1: the first answer is a restatement.} By the definition of $\operatorname{erf}$,
+\[\frac{\sqrt\pi}2\operatorname{erf}(1)=\frac{\sqrt\pi}2\cdot\frac2{\sqrt\pi}\int_0^1e^{-t^2}\,dt=\int_0^1e^{-x^2}\,dx\]
+(the name of the dummy variable does not matter). It says nothing new.
+
+\medskip\emph{Step 2: the second answer follows from a substitution.} Let $t=x\sqrt{2/\pi}$, so $x=t\sqrt{\pi/2}$.
+\begin{align*}
+dt&=\sqrt{\tfrac2\pi}\,dx &&\text{(differentiate)}\\
+\tfrac{\pi t^2}2&=\tfrac\pi2\cdot\tfrac{2x^2}\pi=x^2 &&\text{(square and simplify)}\\
+S(y)&=\sqrt{\tfrac2\pi}\int_0^{y\sqrt{\pi/2}}\sin\left(x^2\right)dx &&\text{(substitute; $t=y\Rightarrow x=y\sqrt{\pi/2}$)}
+\end{align*}
+For $y=\sqrt{2/\pi}$ the upper limit is $\sqrt{2/\pi}\cdot\sqrt{\pi/2}=1$. Multiplying by $\sqrt{\pi/2}$,
+\[\int_0^1\sin\left(x^2\right)dx=\sqrt{\frac\pi2}\,S\left(\sqrt{\frac2\pi}\right).\]
+%@ m11s | NUM(sqrt(2/pi)*sqrt(pi/2),1) == 0 and NUM(pi*(a*sqrt(2/pi))**2/2,a**2) == 0 | 2\pi}\right).\]
+
+\medskip\emph{Step 3: bracket the first integral.} Let $g(s)=e^s-1-s$. Then $g(0)=0$ and $g'(s)=e^s-1$ is negative for $s<0$ and positive for $s>0$, so $g$ decreases on $(-\infty,0]$ and increases on $[0,\infty)$, and $g(s)\ge g(0)=0$ for all $s$, that is $e^s\ge1+s$. With $s=-x^2$ this gives $e^{-x^2}\ge1-x^2$; with $s=x^2$ it gives $e^{x^2}\ge1+x^2>0$, so $e^{-x^2}\le\frac1{1+x^2}$. Integrating over $[0,1]$, with $\int_0^1(1-x^2)\,dx=1-\frac13=\frac23$ and $\int_0^1\frac{dx}{1+x^2}=\tan^{-1}1-\tan^{-1}0=\frac\pi4$,
+\[\frac23\le\int_0^1e^{-x^2}\,dx\le\frac\pi4,\qquad 0.667\le0.7468\le0.785 .\]
+%@ m11a | abs((sqrt(pi)*erf(1)/2).evalf(15)-Q(7468241328,10**10)) < 1e-9 and NUM(Integral(1-x**2,(x,0,1)),Q(2,3)) == 0 and NUM(Integral(1/(1+x**2),(x,0,1)),pi/4) == 0 and NUM(Integral(exp(-x**2),(x,0,1)),sqrt(pi)*erf(1)/2) == 0 and RND(Q(2,3),3) == Q(667,1000) and RND(pi/4,3) == Q(785,1000) | 68\le0.785 .\]
+
+\medskip\emph{Step 4: bracket the second.} For $0\le s\le1$ two facts hold. (i) $\sin s\le s$: the function $s-\sin s$ is $0$ at $0$ and has derivative $1-\cos s\ge0$. (ii) $\sin s\ge\frac{2s}\pi$ on $\left[0,\frac\pi2\right]\supset[0,1]$: the function $\sin s$ is concave there ($\sin''=-\sin\le0$), so its graph lies above its chord from $(0,0)$ to $\left(\frac\pi2,1\right)$, and that chord is $y=\frac{2s}\pi$. With $s=x^2\in[0,1]$,
 \[\frac2{3\pi}=\int_0^1\frac{2x^2}\pi\,dx\le\int_0^1\sin\left(x^2\right)dx\le\int_0^1x^2\,dx=\frac13,\qquad 0.212\le0.3103\le0.333 .\]
-%@ m11b | abs((sqrt(pi/2)*fresnels(sqrt(2/pi))).evalf(15)-Q(3102683017,10**10)) < 1e-9 and NUM(Integral(2*x**2/pi,(x,0,1)),2/(3*pi)) == 0 and NUM(Integral(x**2,(x,0,1)),Q(1,3)) == 0 and NUM(Integral(sin(x**2),(x,0,1)),sqrt(pi/2)*fresnels(sqrt(2/pi))) == 0 | 0.212\le0.3103\le0.333 .
-Both numerical values lie in their brackets. In practice, one more step is natural: to compute the number to as many digits as needed, which is the subject of the next section on numerical integration, and which a later chapter on Taylor series also provides, because the series of $e^{-x^2}$ can be integrated term by term.
+%@ m11b | abs((sqrt(pi/2)*fresnels(sqrt(2/pi))).evalf(15)-Q(3102683017,10**10)) < 1e-9 and NUM(Integral(2*x**2/pi,(x,0,1)),2/(3*pi)) == 0 and NUM(Integral(x**2,(x,0,1)),Q(1,3)) == 0 and NUM(Integral(sin(x**2),(x,0,1)),sqrt(pi/2)*fresnels(sqrt(2/pi))) == 0 and RND(2/(3*pi),3) == Q(212,1000) and RND(Q(1,3),3) == Q(333,1000) | 03\le0.333 .\]
+
+\medskip\emph{Step 5: a different printed form.} SymPy~1.14.0 prints the second integral as $\frac{3\sqrt2\sqrt\pi\,S\left(\sqrt2/\sqrt\pi\right)\Gamma(3/4)}{8\,\Gamma(7/4)}$. It is the same number: the recursion $\Gamma(z+1)=z\,\Gamma(z)$ with $z=\frac34$ gives $\Gamma\left(\frac74\right)=\frac34\Gamma\left(\frac34\right)$, so the Gamma factors reduce to $\frac{\Gamma(3/4)}{\Gamma(7/4)}=\frac43$ and the expression is $\frac{3\sqrt2\sqrt\pi}8\cdot\frac43\,S=\frac{\sqrt2\sqrt\pi}2\,S=\sqrt{\frac\pi2}\,S\left(\sqrt{\frac2\pi}\right)$. (The recursion for $\Gamma$ is quoted, not proved here.)
+%@ m11g | NUM(gamma(Q(7,4)),Q(3,4)*gamma(Q(3,4))) == 0 and NUM(3*sqrt(2)*sqrt(pi)*fresnels(sqrt(2)/sqrt(pi))*gamma(Q(3,4))/(8*gamma(Q(7,4))),sqrt(pi/2)*fresnels(sqrt(2/pi))) == 0 | $\Gamma\left(\frac74\right)=\frac34\Gamma\left(\frac34\right)$
+
+\medskip\emph{Conclusion.} Both numerical values lie in their proved brackets, and each special-function form is the integral. What is proved here: the brackets $\frac23\le\int_0^1e^{-x^2}dx\le\frac\pi4$ and $\frac2{3\pi}\le\int_0^1\sin(x^2)dx\le\frac13$, and the identity in Steps 2 and 5. What is quoted: the two decimals, $0.7468241328$ and $0.3102683017$, and the recursion for $\Gamma$. In practice one more step is natural: to compute the number to as many digits as needed, which is the subject of the next section on numerical integration, and which a later chapter on Taylor series also provides, because the series of $e^{-x^2}$ can be integrated term by term.
+
+\begin{center}
+\begin{tikzpicture}[x=5cm,y=4cm]
+  \draw[->] (-0.05,0) -- (1.12,0) node[right] {$x$};
+  \draw[->] (0,-0.03) -- (0,1.2) node[above] {$y$};
+  \draw[very thick,blue!70!black,domain=0:1,samples=60,variable=\t] plot ({\t},{exp(-\t*\t)});
+  \draw[thick,red!70!black,dashed,domain=0:1,samples=40,variable=\t] plot ({\t},{1-\t*\t});
+  \draw[thick,green!50!black,dotted,domain=0:1,samples=40,variable=\t] plot ({\t},{1/(1+\t*\t)});
+  \fill (1,0.367879) circle (2pt) node[below right,font=\small] {$(1,1/e)$};
+%@ f-m11a | RND(exp(-1),6) == Q(367879,10**6) | ] {$(1,1/e)$};
+  \fill (1,0) circle (2pt) node[below,font=\small] {$1$};
+  \fill (1,0.5) circle (2pt) node[above right,font=\small] {$\left(1,\frac12\right)$};
+%@ f-m11b | NUM(1/(1+1**2),Q(1,2)) == 0 | frac12\right)$};
+  \node[blue!70!black,anchor=west,font=\small] at (0.04,0.55) {solid: $\exp(-x^2)$};
+  \node[green!50!black,anchor=west,font=\small] at (0.04,0.43) {dotted: $1/(1+x^2)$};
+  \node[red!70!black,anchor=west,font=\small] at (0.04,0.31) {dashed: $1-x^2$};
+\end{tikzpicture}\\*[4pt]
+\small The proved bracket for $e^{-x^2}$ on $[0,1]$: $1-x^2\le e^{-x^2}\le\frac1{1+x^2}$ (dashed and dotted).
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[x=5cm,y=8cm]
+  \draw[->] (-0.05,0) -- (1.12,0) node[right] {$x$};
+  \draw[->] (0,-0.02) -- (0,1.05) node[above] {$y$};
+  \draw[very thick,blue!70!black,domain=0:1,samples=60,variable=\t] plot ({\t},{sin(deg(\t*\t))});
+  \draw[thick,red!70!black,dashed,domain=0:1,samples=40,variable=\t] plot ({\t},{\t*\t});
+  \draw[thick,green!50!black,dotted,domain=0:1,samples=40,variable=\t] plot ({\t},{2*\t*\t/pi});
+  \fill (1,0.841471) circle (2pt) node[right,font=\small] {$(1,\sin1)$};
+%@ f-m11c | RND(sin(1),6) == Q(841471,10**6) | {$(1,\sin1)$};
+  \fill (1,1) circle (2pt) node[right,font=\small] {$(1,1)$};
+%@ f-m11d | NUM(1**2,1) == 0 | small] {$(1,1)$};
+  \fill (1,0.636620) circle (2pt) node[right,font=\small] {$\left(1,2/\pi\right)$};
+%@ f-m11e | RND(2/pi,6) == Q(636620,10**6) | 2/\pi\right)$};
+  \node[red!70!black,anchor=west,font=\small] at (0.04,0.92) {dashed: $x^2$};
+  \node[blue!70!black,anchor=west,font=\small] at (0.04,0.82) {solid: $\sin x^2$};
+  \node[green!50!black,anchor=west,font=\small] at (0.04,0.72) {dotted: $2x^2/\pi$};
+\end{tikzpicture}\\*[4pt]
+\small The proved bracket for $\sin x^2$ on $[0,1]$: $\frac{2x^2}\pi\le\sin x^2\le x^2$ (dotted and dashed).
+\end{center}
 \end{exmp}
 
 \begin{think}{What does a special-function answer tell you?}{special}
@@ -500,34 +1144,73 @@ When no formula exists or the formula is too long to use, the value of a definit
   \item Group 6: definite integrals and breaks (a jump on an interval of length $2\pi$, an integrand that is unbounded).
   \item Group 7: proofs (a reduction formula for $\int\frac{x^m}{\sqrt{1-x^2}}\,dx$, and $\int_0^{2\pi}\frac{dx}{a+\cos x}$).
 \end{itemize}
+In every example the first paragraph says what is seen in the integrand and why the method was chosen; the last lines give the conclusion and a quick check.
 
 \subsection*{Group 1: Match the entry}
 
 \begin{exmp}{A linear denominator}{b1}
 Evaluate $\displaystyle\int\frac{x}{2x+7}\,dx$, and then $\displaystyle\int_0^1\frac{x}{2x+7}\,dx$.
 
-\textbf{Solution.} The integrand is $\frac x{ax+b}$ with $a=2$ and $b=7$: entry (T1). Then $\frac xa=\frac x2$ and $\frac b{a^2}=\frac74$, so
+\textbf{Solution.} \emph{Why this method.} The integrand is a rational function with a linear denominator and a numerator of the same degree. \emph{Considered:} (T1) matches it directly. \emph{The longer way:} substitute $u=2x+7$, so $x=\frac{u-7}2$ and $dx=\frac{du}2$:
+\begin{align*}
+\int\frac{x}{2x+7}\,dx&=\int\frac{(u-7)/2}{u}\cdot\frac{du}2=\frac14\int\left(1-\frac7u\right)du &&\text{(split the fraction)}\\
+&=\frac14\left(u-7\ln\lvert u\rvert\right)+C &&\text{(integrate)}\\
+&=\frac{2x+7}4-\frac74\ln\lvert2x+7\rvert+C &&\text{(back to $x$)}
+\end{align*}
+This is correct but needs three conversions. (T1) is shorter, and the two answers differ only by the constant $\frac74$ (see below).
+
+\medskip\emph{Step 1: match (T1).} The integrand is $\frac x{ax+b}$ with $a=2$ and $b=7$. The condition of (T1) is $a\ne0$, which holds. The constants are $\frac1a=\frac12$ (in $\frac xa$) and $\frac b{a^2}=\frac74$. The formula is valid on each interval where $2x+7\ne0$, that is on $x<-\frac72$ and on $x>-\frac72$. So
 \[\int\frac{x}{2x+7}\,dx=\frac x2-\frac74\ln\lvert2x+7\rvert+C .\]
-\emph{Check.} $\frac d{dx}\left[\frac x2-\frac74\ln\lvert2x+7\rvert\right]=\frac12-\frac74\cdot\frac2{2x+7}=\frac{(2x+7)-7}{2(2x+7)}=\frac x{2x+7}$.
-%@ b1a | ANT(x/2-Q(7,4)*log(sqrt((2*x+7)**2)),x/(2*x+7),[-5,-Q(7,2)+1,0,1,3]) == 0 | =\frac12-\frac74\cdot\frac2{2x+7}=\frac{(2x+7)-7}{2(2x+7)}=\frac x{2x+7}$.
-On $[0,1]$ we have $2x+7\ge7$, so the integrand and the antiderivative are continuous, and
-\[\int_0^1\frac{x}{2x+7}\,dx=\left[\frac x2-\frac74\ln(2x+7)\right]_0^1=\frac12-\frac74\ln9+\frac74\ln7=\frac12-\frac74\ln\frac97\approx0.0602 .\]
-%@ b1b | NUM(Integral(x/(2*x+7),(x,0,1)),Q(1,2)-Q(7,4)*log(Q(9,7))) == 0 | =\frac12-\frac74\ln\frac97\approx0.0602 .\]
-\emph{Rough check.} The integrand rises from $0$ to $\frac19\approx0.11$, so the integral is between $0$ and $0.11$; $0.06$ is the right size.
+%@ b1a | ANT(x/2-Q(7,4)*log(sqrt((2*x+7)**2)),x/(2*x+7),[-5,-3,0,1,3]) == 0 | +7\rvert+C .\]
+
+\medskip\emph{Step 2: the two answers.} $\frac{2x+7}4-\frac74\ln\lvert2x+7\rvert=\frac x2+\frac74-\frac74\ln\lvert2x+7\rvert$, so the substitution answer is the (T1) answer plus $\frac74$, a constant.
+%@ b1c | simplify((2*x+7)/4-(x/2)-Q(7,4)) == 0 | 4$, a constant.
+
+\medskip\emph{Check by differentiation.} Since $\frac d{dx}\ln\lvert2x+7\rvert=\frac2{2x+7}$,
+\[\frac d{dx}\left[\frac x2-\frac74\ln\lvert2x+7\rvert\right]=\frac12-\frac74\cdot\frac2{2x+7}=\frac{(2x+7)-7}{2(2x+7)}=\frac x{2x+7}.\]
+
+\medskip\emph{Step 3: the definite integral.} On $[0,1]$, $2x+7\ge7>0$: the integrand and the antiderivative are continuous, with no break. So
+\begin{align*}
+\int_0^1\frac{x}{2x+7}\,dx&=\left[\frac x2-\frac74\ln(2x+7)\right]_0^1 &&\text{(FTC; $2x+7>0$)}\\
+&=\left(\frac12-\frac74\ln9\right)-\left(0-\frac74\ln7\right) &&\text{(evaluate)}\\
+&=\frac12-\frac74\ln\frac97\approx0.0602 &&\text{($\ln9-\ln7=\ln\frac97$)}
+\end{align*}
+%@ b1b | NUM(Integral(x/(2*x+7),(x,0,1)),Q(1,2)-Q(7,4)*log(Q(9,7))) == 0 and RND(Q(1,2)-Q(7,4)*log(Q(9,7)),4) == Q(602,10000) | 7\approx0.0602
+
+\medskip\emph{Conclusion.} $\int_0^1\frac{x}{2x+7}\,dx=\frac12-\frac74\ln\frac97\approx0.0602$.
+
+\medskip\emph{Quick check of size.} The integrand has derivative $\frac7{(2x+7)^2}>0$, so it rises from $0$ to $\frac19\approx0.111$ on $[0,1]$. Hence $0\le I\le\frac19$, and $0.0602$ is in range.
+%@ b1d | RND(Q(1,9),3) == Q(111,1000) | 2$ is in range.
 \end{exmp}
 
 \begin{exmp}{A root of a linear function, with $b>0$}{b2}
 Evaluate $\displaystyle\int\frac{dx}{x\sqrt{4x+9}}$ for $x>0$, and then $\displaystyle\int_1^4\frac{dx}{x\sqrt{4x+9}}$.
 
-\textbf{Solution.} The integrand is $\frac1{x\sqrt{ax+b}}$ with $a=4$ and $b=9>0$: entry (T3), with $\sqrt b=3$ and $s=\sqrt{4x+9}$:
-\[\int\frac{dx}{x\sqrt{4x+9}}=\frac13\ln\left\lvert\frac{\sqrt{4x+9}-3}{\sqrt{4x+9}+3}\right\rvert+C .\]
-For $x>0$ we have $s>3$, so the quotient is positive and the absolute value may be dropped.
-%@ b2a | ANT(log(sqrt(((sqrt(4*x+9)-3)/(sqrt(4*x+9)+3))**2))/3,1/(x*sqrt(4*x+9)),[Q(1,2),1,2,5]) == 0 | =\frac13\ln\left\lvert\frac{\sqrt{4x+9}-3}{\sqrt{4x+9}+3}\right\rvert+C .\]
-\emph{Check.} In (T3) the derivative of the logarithm is $\frac{\sqrt b}{xs}=\frac3{xs}$; multiplying by $\frac13$ gives $\frac1{xs}$. For the definite integral, $s(4)=\sqrt{25}=5$ and $s(1)=\sqrt{13}$, so
-\[\int_1^4\frac{dx}{x\sqrt{4x+9}}=\frac13\left[\ln\frac{5-3}{5+3}-\ln\frac{\sqrt{13}-3}{\sqrt{13}+3}\right]=\frac13\ln\left[\frac14\cdot\frac{\sqrt{13}+3}{\sqrt{13}-3}\right]=\frac23\ln\frac{3+\sqrt{13}}4\approx0.3344 .\]
-For the last step multiply top and bottom of $\frac{\sqrt{13}+3}{\sqrt{13}-3}$ by $\sqrt{13}+3$: the result is $\frac{(\sqrt{13}+3)^2}{13-9}=\frac{(\sqrt{13}+3)^2}4$, so the quantity in brackets is $\frac{(\sqrt{13}+3)^2}{16}$, whose logarithm is $2\ln\frac{\sqrt{13}+3}4$.
-%@ b2b | NUM(Integral(1/(x*sqrt(4*x+9)),(x,1,4)),2*log((3+sqrt(13))/4)/3) == 0 and simplify((sqrt(13)+3)/(sqrt(13)-3)-(sqrt(13)+3)**2/4) == 0 | $2\ln\frac{\sqrt{13}+3}4$.
-\emph{Rough check.} At $x=1$ the integrand is $\frac1{\sqrt{13}}\approx0.28$ and at $x=4$ it is $\frac1{20}=0.05$; the average over an interval of length $3$ is about $0.11$, giving about $0.33$.
+\textbf{Solution.} \emph{Why this method.} The integrand has the form $\frac1{x\sqrt{ax+b}}$. \emph{Considered:} (T3) needs $b>0$ and (T4) needs $b<0$; here $b=9>0$, so (T4) does \emph{not} apply, and (T3) does. \emph{The longer way:} $u=\sqrt{4x+9}$ gives $x=\frac{u^2-9}4$ and $dx=\frac u2\,du$, so
+\[\int\frac{dx}{x\sqrt{4x+9}}=\int\frac{(u/2)\,du}{\frac{u^2-9}4\cdot u}=\int\frac{2\,du}{u^2-9}=\frac13\int\left(\frac1{u-3}-\frac1{u+3}\right)du=\frac13\ln\left\lvert\frac{u-3}{u+3}\right\rvert+C,\]
+by partial fractions ($\frac2{u^2-9}=\frac13\cdot\frac6{u^2-9}$ and $\frac1{u-3}-\frac1{u+3}=\frac6{u^2-9}$). This is the same as (T3), which saves the work.
+%@ b2s | simplify(2/(t**2-9)-(1/(t-3)-1/(t+3))/3) == 0 | 3), which saves the work.
+
+\medskip\emph{Step 1: match (T3).} $a=4$, $b=9$, $\sqrt b=3$, $s=\sqrt{4x+9}$. The conditions are $a\ne0$, $b>0$, $x\ne0$ and $4x+9>0$: all hold for $x>0$. For $x>0$, $s>\sqrt9=3$, so $\frac{s-3}{s+3}>0$ and the absolute value can be dropped:
+\[\int\frac{dx}{x\sqrt{4x+9}}=\frac13\ln\frac{\sqrt{4x+9}-3}{\sqrt{4x+9}+3}+C\qquad(x>0).\]
+%@ b2a | ANT(log((sqrt(4*x+9)-3)/(sqrt(4*x+9)+3))/3,1/(x*sqrt(4*x+9)),[Q(1,2),1,2,5]) == 0 | \qquad(x>0).\]
+
+\medskip\emph{Check by differentiation.} With $s'=\frac2s$ and $s^2-9=4x$,
+\[\frac d{dx}\,\frac13\left[\ln(s-3)-\ln(s+3)\right]=\frac13\cdot\frac2s\left[\frac1{s-3}-\frac1{s+3}\right]=\frac2{3s}\cdot\frac6{s^2-9}=\frac4{s\cdot4x}=\frac1{xs}.\]
+
+\medskip\emph{Step 2: the definite integral.} The interval $[1,4]$ lies in $x>0$, so the antiderivative is continuous on it. With $s(4)=\sqrt{25}=5$ and $s(1)=\sqrt{13}$,
+\begin{align*}
+\int_1^4\frac{dx}{x\sqrt{4x+9}}&=\frac13\left[\ln\frac{5-3}{5+3}-\ln\frac{\sqrt{13}-3}{\sqrt{13}+3}\right] &&\text{(evaluate)}\\
+&=\frac13\ln\left[\frac14\cdot\frac{\sqrt{13}+3}{\sqrt{13}-3}\right] &&\text{(difference of logs)}\\
+&=\frac13\ln\left[\frac14\cdot\frac{(\sqrt{13}+3)^2}{13-9}\right] &&\text{(rationalize the denominator)}\\
+&=\frac13\ln\frac{(\sqrt{13}+3)^2}{16}=\frac23\ln\frac{3+\sqrt{13}}4\approx0.3344 &&\text{($\ln A^2=2\ln A$)}
+\end{align*}
+%@ b2b | NUM(Integral(1/(x*sqrt(4*x+9)),(x,1,4)),2*log((3+sqrt(13))/4)/3) == 0 and simplify((sqrt(13)+3)/(sqrt(13)-3)-(sqrt(13)+3)**2/4) == 0 and RND(2*log((3+sqrt(13))/4)/3,4) == Q(3344,10000) | 4\approx0.3344
+
+\medskip\emph{Conclusion.} $\int_1^4\frac{dx}{x\sqrt{4x+9}}=\frac23\ln\frac{3+\sqrt{13}}4\approx0.3344$.
+
+\medskip\emph{Quick check of size.} The integrand decreases (the denominator $x\sqrt{4x+9}$ increases) from $\frac1{\sqrt{13}}\approx0.277$ to $\frac1{20}=0.05$, so $3\cdot0.05=0.15\le I\le3\cdot0.277\approx0.832$. The value $0.334$ is inside; the average height $0.11$ is near the middle of the integrand's values at the two ends.
+%@ b2c | RND(Q(3,20),2) == Q(15,100) and RND(3/sqrt(13),3) == Q(832,1000) | 3\cdot0.05=0.15\le I\le3\cdot0.277\approx0.832
 \end{exmp}
 
 \subsection*{Group 2: Substitute first}
@@ -535,28 +1218,57 @@ For the last step multiply top and bottom of $\frac{\sqrt{13}+3}{\sqrt{13}-3}$ b
 \begin{exmp}{A trigonometric function inside a root}{b3}
 Evaluate $\displaystyle\int\cos x\,\sqrt{\sin^2x+4}\,dx$.
 
-\textbf{Solution.} The derivative of $\sin x$ is present, so put $u=\sin x$, $du=\cos x\,dx$ (Theorem~\ref{8.1-thm:subst}):
+\textbf{Solution.} \emph{Why this method.} The integrand is $\cos x$ times a function of $\sin x$, and $\cos x\,dx$ is exactly $d(\sin x)$. \emph{Considered:} no table entry contains $\sin x$ inside a root, so a substitution must come first. Trying to expand $\sin^2x+4$ with an identity does not help, because $\sqrt{\sin^2x+4}$ is not a perfect square. After $u=\sin x$ the root is $\sqrt{u^2+4}$, which is (T6).
+
+\medskip\emph{Step 1: substitute.} Put $u=\sin x$, $du=\cos x\,dx$ (Theorem~\ref{8.1-thm:subst}). The range of $u$ is $[-1,1]$, and no inverse is needed for an indefinite integral: we return with $u=\sin x$.
 \[\int\cos x\,\sqrt{\sin^2x+4}\,dx=\int\sqrt{u^2+4}\,du .\]
-Entry (T6) with $a=2$ gives $\frac u2\sqrt{u^2+4}+2\ln\left(u+\sqrt{u^2+4}\right)$. Replacing $u$ by $\sin x$,
+
+\medskip\emph{Step 2: match (T6).} With $a=2$ ($a>0$ holds), $\int\sqrt{u^2+4}\,du=\frac u2\sqrt{u^2+4}+2\ln\left(u+\sqrt{u^2+4}\right)$; the factor $\frac{a^2}2=2$. Since $u+\sqrt{u^2+4}>0$, the logarithm needs no absolute value, and the formula is valid for all $u$, so for all $x$.
+
+\medskip\emph{Step 3: return to $x$.}
 \[\int\cos x\,\sqrt{\sin^2x+4}\,dx=\frac{\sin x}2\sqrt{\sin^2x+4}+2\ln\left(\sin x+\sqrt{\sin^2x+4}\right)+C .\]
-%@ b3 | ANT(sin(x)*sqrt(sin(x)**2+4)/2+2*log(sin(x)+sqrt(sin(x)**2+4)),cos(x)*sqrt(sin(x)**2+4),[Q(3,10),1,2,4]) == 0 | +2\ln\left(\sin x+\sqrt{\sin^2x+4}\right)+C .\]
-\emph{Check by the Chain Rule.} If $G(u)=\frac u2\sqrt{u^2+4}+2\ln\left(u+\sqrt{u^2+4}\right)$, then $G'(u)=\sqrt{u^2+4}$ (entry (T6)), so $\frac d{dx}G(\sin x)=\sqrt{\sin^2x+4}\cdot\cos x$.
+%@ b3 | ANT(sin(x)*sqrt(sin(x)**2+4)/2+2*log(sin(x)+sqrt(sin(x)**2+4)),cos(x)*sqrt(sin(x)**2+4),[Q(3,10),1,2,4]) == 0 | 4}\right)+C .\]
+
+\medskip\emph{Check by the Chain Rule.} Let $s=\sqrt{u^2+4}$, so $s'=\frac us$ and $s^2=u^2+4$. For $G(u)=\frac u2s+2\ln(u+s)$,
+\[G'(u)=\frac s2+\frac{u^2}{2s}+\frac{2(1+u/s)}{u+s}=\frac s2+\frac{u^2}{2s}+\frac2s=\frac{s^2+u^2+4}{2s}=\frac{2u^2+8}{2s}=\frac{u^2+4}s=s,\]
+so $\frac d{dx}G(\sin x)=G'(\sin x)\cos x=\sqrt{\sin^2x+4}\cos x$.
+%@ b3b | simplify((t**2+4+t**2+4)/(2*sqrt(t**2+4))-sqrt(t**2+4)) == 0 | ^2x+4}\cos x$.
+
+\medskip\emph{Conclusion.} The antiderivative above is valid for every real $x$.
 \end{exmp}
 
 \begin{exmp}{A square root removed by $u=\sqrt x$}{b4}
 Evaluate $\displaystyle\int\frac{dx}{1+\sqrt x}$ for $x>0$, and then $\displaystyle\int_1^9\frac{dx}{1+\sqrt x}$.
 
-\textbf{Solution.} Let $u=\sqrt x$, so $x=u^2$ and $dx=2u\,du$ (Theorem~\ref{8.6-thm:rational}). Then
-\[\int\frac{dx}{1+\sqrt x}=\int\frac{2u}{1+u}\,du=2\int\frac{u}{u+1}\,du .\]
-Entry (T1) with $a=1$ and $b=1$ gives $\int\frac u{u+1}\,du=u-\ln\lvert u+1\rvert$, and $u+1>0$. Therefore
-\[\int\frac{dx}{1+\sqrt x}=2\sqrt x-2\ln\left(1+\sqrt x\right)+C .\]
-%@ b4a | ANT(2*sqrt(x)-2*log(1+sqrt(x)),1/(1+sqrt(x)),[Q(1,2),1,4,9]) == 0 | =2\sqrt x-2\ln\left(1+\sqrt x\right)+C .\]
-\emph{Check.} $\frac d{dx}\left[2\sqrt x-2\ln\left(1+\sqrt x\right)\right]=\frac1{\sqrt x}-\frac2{1+\sqrt x}\cdot\frac1{2\sqrt x}=\frac1{\sqrt x}\left(1-\frac1{1+\sqrt x}\right)=\frac1{\sqrt x}\cdot\frac{\sqrt x}{1+\sqrt x}=\frac1{1+\sqrt x}$.
+\textbf{Solution.} \emph{Why this method.} The only irrationality is $\sqrt x$. \emph{Considered:} no table entry has $\sqrt x$ in a sum in the denominator. Multiplying by the conjugate gives $\frac{1-\sqrt x}{1-x}$, which is no simpler. The substitution $u=\sqrt x$ turns the integrand into a rational function (Theorem~\ref{8.6-thm:rational}), and then (T1) applies.
 
-\emph{The definite integral.} The antiderivative is continuous on $[1,9]$, so
-\[\int_1^9\frac{dx}{1+\sqrt x}=\left[2\sqrt x-2\ln\left(1+\sqrt x\right)\right]_1^9=(6-2\ln4)-(2-2\ln2)=4-2\ln2\approx2.614 .\]
-%@ b4b | NUM(Integral(1/(1+sqrt(x)),(x,1,9)),4-2*log(2)) == 0 and NUM(2*log(4)-2*log(2),2*log(2)) == 0 | =(6-2\ln4)-(2-2\ln2)=4-2\ln2\approx2.614 .\]
-The integrand falls from $\frac12$ to $\frac14$ over an interval of length $8$, so the integral lies between $2$ and $4$.
+\medskip\emph{Step 1: substitute.} Let $u=\sqrt x$ ($u>0$), so $x=u^2$ and $dx=2u\,du$; the inverse is $x=u^2$ on $u>0$.
+\[\int\frac{dx}{1+\sqrt x}=\int\frac{2u}{1+u}\,du=2\int\frac{u}{u+1}\,du .\]
+
+\medskip\emph{Step 2: match (T1).} $\frac u{u+1}$ has $a=1$, $b=1$, so $\int\frac u{u+1}\,du=u-\ln\lvert u+1\rvert=u-\ln(u+1)$, since $u+1>0$. (Long division gives the same: $\frac u{u+1}=1-\frac1{u+1}$.)
+
+\medskip\emph{Step 3: return to $x$.} Multiplying by $2$ and putting $u=\sqrt x$,
+\[\int\frac{dx}{1+\sqrt x}=2\sqrt x-2\ln\left(1+\sqrt x\right)+C .\]
+%@ b4a | ANT(2*sqrt(x)-2*log(1+sqrt(x)),1/(1+sqrt(x)),[Q(1,2),1,4,9]) == 0 | 1+\sqrt x\right)+C .\]
+
+\medskip\emph{Check by differentiation.}
+\begin{align*}
+\frac d{dx}\left[2\sqrt x-2\ln\left(1+\sqrt x\right)\right]&=\frac1{\sqrt x}-\frac2{1+\sqrt x}\cdot\frac1{2\sqrt x} &&\text{(Chain Rule)}\\
+&=\frac1{\sqrt x}\left(1-\frac1{1+\sqrt x}\right) &&\text{(factor $\frac1{\sqrt x}$)}\\
+&=\frac1{\sqrt x}\cdot\frac{\sqrt x}{1+\sqrt x}=\frac1{1+\sqrt x} &&\text{(common denominator)}
+\end{align*}
+
+\medskip\emph{Step 4: the definite integral.} The integrand and antiderivative are continuous on $[1,9]\subset(0,\infty)$:
+\begin{align*}
+\int_1^9\frac{dx}{1+\sqrt x}&=\left[2\sqrt x-2\ln\left(1+\sqrt x\right)\right]_1^9 &&\text{(FTC)}\\
+&=(6-2\ln4)-(2-2\ln2) &&\text{($\sqrt9=3$, $\sqrt1=1$)}\\
+&=4-2\cdot2\ln2+2\ln2=4-2\ln2\approx2.614 &&\text{($\ln4=2\ln2$)}
+\end{align*}
+%@ b4b | NUM(Integral(1/(1+sqrt(x)),(x,1,9)),4-2*log(2)) == 0 and NUM(2*log(4)-2*log(2),2*log(2)) == 0 and RND(4-2*log(2),3) == Q(2614,1000) | ln2\approx2.614
+
+\medskip\emph{Conclusion.} $\int_1^9\frac{dx}{1+\sqrt x}=4-2\ln2\approx2.614$.
+
+\medskip\emph{Quick check of size.} The integrand decreases from $\frac12$ (at $x=1$) to $\frac14$ (at $x=9$), so $8\cdot\frac14=2\le I\le8\cdot\frac12=4$, and $2.614$ is inside.
 \end{exmp}
 
 \subsection*{Group 3: Complete the square}
@@ -564,25 +1276,74 @@ The integrand falls from $\frac12$ to $\frac14$ over an interval of length $8$, 
 \begin{exmp}{A power of a quadratic in the denominator}{b5}
 Evaluate $\displaystyle\int\frac{dx}{(x^2-4x+13)^2}$, and then $\displaystyle\int_2^5\frac{dx}{(x^2-4x+13)^2}$.
 
-\textbf{Solution.} Complete the square (Theorem~\ref{thm:square}): $x^2-4x+13=(x-2)^2+9$. Put $u=x-2$, $du=dx$, so the integral is $\int\frac{du}{(u^2+3^2)^2}$. The reduction formula of Example~\ref{8.4-ex:b14} with $a=3$ and $n=1$ gives $I_2=\frac{u}{2\cdot9\,(u^2+9)}+\frac{1}{2\cdot9}I_1$, and $I_1=\int\frac{du}{u^2+9}=\frac13\tan^{-1}\frac u3$ (formula (11) of Section~8.1). So
-\[\int\frac{du}{(u^2+9)^2}=\frac u{18(u^2+9)}+\frac1{54}\tan^{-1}\frac u3+C,\]
+\textbf{Solution.} \emph{Why this method.} The denominator is the square of a quadratic. \emph{Considered:} partial fractions need real factors, but the discriminant is $(-4)^2-4\cdot13=-36<0$, so $x^2-4x+13$ has none. No table entry has a squared quadratic. Completing the square (Theorem~\ref{thm:square}) gives a sum of squares, and then the reduction formula for $\int\frac{du}{(u^2+a^2)^n}$ (Example~\ref{8.4-ex:b14}) finishes.
+
+\medskip\emph{Step 1: complete the square.} By Theorem~\ref{thm:square} with $a=1$, $b=-4$, $c=13$: $x^2-4x+13=(x-2)^2+\frac{4\cdot13-16}4=(x-2)^2+9$. Put $u=x-2$, $du=dx$:
+\[\int\frac{dx}{(x^2-4x+13)^2}=\int\frac{du}{(u^2+3^2)^2}=I_2,\qquad I_n=\int\frac{du}{(u^2+9)^n}.\]
+%@ b5s | expand((x-2)**2+9-(x**2-4*x+13)) == 0 | {(u^2+9)^n}.\]
+
+\medskip\emph{Step 2: the reduction formula, once.} With $a=3$ and $n=1$ it reads $I_2=\frac{u}{2a^2n\,(u^2+a^2)}+\frac{2n-1}{2a^2n}I_1=\frac u{18(u^2+9)}+\frac1{18}I_1$. The base case is $I_1=\frac13\tan^{-1}\frac u3$ (formula (11) of Section~8.1). So
+\[I_2=\frac u{18(u^2+9)}+\frac1{54}\tan^{-1}\frac u3+C,\]
 \[\int\frac{dx}{(x^2-4x+13)^2}=\frac{x-2}{18\left(x^2-4x+13\right)}+\frac1{54}\tan^{-1}\frac{x-2}3+C .\]
-%@ b5a | ANT((x-2)/(18*(x**2-4*x+13))+atan((x-2)/3)/54,1/(x**2-4*x+13)**2,[0,1,3,5]) == 0 and expand((x-2)**2+9-(x**2-4*x+13)) == 0 | +\frac1{54}\tan^{-1}\frac{x-2}3+C .\]
-For $x$ from $2$ to $5$, $u$ goes from $0$ to $3$, and
-\begin{align*}\int_2^5\frac{dx}{(x^2-4x+13)^2}&=\left[\frac u{18(u^2+9)}+\frac1{54}\tan^{-1}\frac u3\right]_0^3\\&=\frac3{18\cdot18}+\frac1{54}\cdot\frac\pi4=\frac1{108}+\frac\pi{216}=\frac{2+\pi}{216}\approx0.0238 .\end{align*}
-%@ b5b | NUM(Integral(1/(x**2-4*x+13)**2,(x,2,5)),(2+pi)/216) == 0 and Q(3,18*18) == Q(1,108) | &=\frac3{18\cdot18}+\frac1{54}\cdot\frac\pi4=\frac1{108}+\frac\pi{216}=\frac{2+\pi}{216}\approx0.0238 .\end{align*}
-\emph{Rough check.} At $x=2$ the integrand is $\frac1{81}\approx0.012$; it decreases to $\frac1{324}\approx0.003$ at $x=5$, so on an interval of length $3$ the integral is at most $0.037$ and at least $0.009$.
+%@ b5a | ANT((x-2)/(18*(x**2-4*x+13))+atan((x-2)/3)/54,1/(x**2-4*x+13)**2,[0,1,3,5]) == 0 | frac{x-2}3+C .\]
+
+\medskip\emph{Check by differentiation} (in $u$). $\frac d{du}\frac u{18(u^2+9)}=\frac{(u^2+9)-2u^2}{18(u^2+9)^2}=\frac{9-u^2}{18(u^2+9)^2}$ and $\frac d{du}\frac1{54}\tan^{-1}\frac u3=\frac1{54}\cdot\frac3{u^2+9}=\frac{u^2+9}{18(u^2+9)^2}$; the sum is $\frac{18}{18(u^2+9)^2}=\frac1{(u^2+9)^2}$.
+
+\medskip\emph{Step 3: the definite integral.} $x=2\Rightarrow u=0$ and $x=5\Rightarrow u=3$. The integrand is continuous (the denominator is at least $81$), so
+\begin{align*}
+\int_2^5\frac{dx}{(x^2-4x+13)^2}&=\left[\frac u{18(u^2+9)}+\frac1{54}\tan^{-1}\frac u3\right]_0^3 &&\text{(limits in $u$)}\\
+&=\frac3{18\cdot18}+\frac1{54}\cdot\frac\pi4-0 &&\text{($\tan^{-1}1=\frac\pi4$)}\\
+&=\frac1{108}+\frac\pi{216}=\frac{2+\pi}{216}\approx0.0238 &&\text{(common denominator $216$)}
+\end{align*}
+%@ b5b | NUM(Integral(1/(x**2-4*x+13)**2,(x,2,5)),(2+pi)/216) == 0 and Q(3,18*18) == Q(1,108) and RND((2+pi)/216,4) == Q(238,10000) | }\approx0.0238
+
+\medskip\emph{Conclusion.} $\int_2^5\frac{dx}{(x^2-4x+13)^2}=\frac{2+\pi}{216}\approx0.0238$.
+
+\medskip\emph{Quick check of size.} For $x\ge2$ the integrand decreases, from $\frac1{81}$ at $x=2$ to $\frac1{18^2}=\frac1{324}$ at $x=5$. So $3\cdot\frac1{324}=\frac1{108}\approx0.0093\le I\le\frac3{81}=\frac1{27}\approx0.037$, and $0.0238$ is inside.
+%@ b5c | RND(Q(1,108),4) == Q(93,10000) and RND(Q(1,27),3) == Q(37,1000) | 38$ is inside.
 \end{exmp}
 
 \begin{exmp}{A root of a quadratic on an interval}{b6}
 Evaluate $\displaystyle\int_0^2\sqrt{x^2-2x+5}\,dx$.
 
-\textbf{Solution.} Complete the square: $x^2-2x+5=(x-1)^2+4$. With $u=x-1$, $du=dx$, the limits become $u=-1$ and $u=1$, and the integral is $\int_{-1}^{1}\sqrt{u^2+4}\,du$. By entry (T6) with $a=2$, an antiderivative is $G(u)=\frac u2\sqrt{u^2+4}+2\ln\left(u+\sqrt{u^2+4}\right)$, continuous on $[-1,1]$ (note $u+\sqrt{u^2+4}>0$). Then $G(1)=\frac{\sqrt5}2+2\ln\left(1+\sqrt5\right)$ and $G(-1)=-\frac{\sqrt5}2+2\ln\left(-1+\sqrt5\right)$, so
-\[\int_{-1}^1\sqrt{u^2+4}\,du=\sqrt5+2\ln\frac{\sqrt5+1}{\sqrt5-1}.\]
-Multiplying top and bottom by $\sqrt5+1$: $\frac{\sqrt5+1}{\sqrt5-1}=\frac{(\sqrt5+1)^2}{4}=\frac{6+2\sqrt5}4=\frac{3+\sqrt5}2=\left(\frac{1+\sqrt5}2\right)^2$. Hence
+\textbf{Solution.} \emph{Why this method.} A root of a quadratic with no linear factor to cancel: not in the table as it stands. \emph{Considered:} the trigonometric substitution of Section~8.4 would work on $\sqrt{u^2+4}$ but is longer than (T6). Completing the square (Theorem~\ref{thm:square}) puts the root in the form $\sqrt{u^2+a^2}$ of (T6).
+
+\medskip\emph{Step 1: complete the square.} $x^2-2x+5=(x-1)^2+\frac{4\cdot5-4}4=(x-1)^2+4$. Put $u=x-1$, $du=dx$. The limits: $x=0\Rightarrow u=-1$ and $x=2\Rightarrow u=1$. So $I=\int_{-1}^1\sqrt{u^2+4}\,du$.
+
+\medskip\emph{Step 2: (T6) with $a=2$.} $G(u)=\frac u2\sqrt{u^2+4}+2\ln\left(u+\sqrt{u^2+4}\right)$, continuous for all $u$ (and $u+\sqrt{u^2+4}>0$). Then
+\begin{align*}
+G(1)&=\frac{\sqrt5}2+2\ln\left(1+\sqrt5\right) &&\text{($\sqrt{1+4}=\sqrt5$)}\\
+G(-1)&=-\frac{\sqrt5}2+2\ln\left(-1+\sqrt5\right) &&\text{($\sqrt{1+4}=\sqrt5$)}\\
+G(1)-G(-1)&=\sqrt5+2\ln\frac{\sqrt5+1}{\sqrt5-1} &&\text{(difference of logs)}
+\end{align*}
+
+\medskip\emph{Step 3: simplify the logarithm.} Multiply top and bottom by $\sqrt5+1$: $\frac{\sqrt5+1}{\sqrt5-1}=\frac{(\sqrt5+1)^2}{5-1}=\frac{6+2\sqrt5}4=\left(\frac{1+\sqrt5}2\right)^2$. Then $2\ln\left(\frac{1+\sqrt5}2\right)^2=4\ln\frac{1+\sqrt5}2$, and
 \[\int_0^2\sqrt{x^2-2x+5}\,dx=\sqrt5+4\ln\frac{1+\sqrt5}2\approx4.161 .\]
-%@ b6 | NUM(Integral(sqrt(x**2-2*x+5),(x,0,2)),sqrt(5)+4*log((1+sqrt(5))/2)) == 0 and simplify((sqrt(5)+1)/(sqrt(5)-1)-((1+sqrt(5))/2)**2) == 0 | =\sqrt5+4\ln\frac{1+\sqrt5}2\approx4.161 .\]
-\emph{Rough check.} The integrand is $\sqrt5\approx2.24$ at both ends and $2$ at $x=1$; an average of about $2.08$ on an interval of length $2$ gives $4.16$.
+%@ b6 | NUM(Integral(sqrt(x**2-2*x+5),(x,0,2)),sqrt(5)+4*log((1+sqrt(5))/2)) == 0 and simplify((sqrt(5)+1)/(sqrt(5)-1)-((1+sqrt(5))/2)**2) == 0 and RND(sqrt(5)+4*log((1+sqrt(5))/2),3) == Q(4161,1000) | approx4.161 .\]
+
+\medskip\emph{Conclusion.} $\int_0^2\sqrt{x^2-2x+5}\,dx=\sqrt5+4\ln\frac{1+\sqrt5}2\approx4.161$.
+
+\medskip\emph{Quick check of size.} The integrand $\sqrt{(x-1)^2+4}$ has minimum $2$ (at $x=1$) and maximum $\sqrt5\approx2.236$ (at both ends), so $2\cdot2=4\le I\le2\sqrt5\approx4.472$ and $4.161$ is inside (Figure below).
+%@ b6c | NUM(sqrt((1-1)**2+4),2) == 0 and RND(2*sqrt(5),3) == Q(4472,1000) | 1$ is inside (Figure below).
+
+\begin{center}
+\begin{tikzpicture}[x=2.4cm,y=1.3cm]
+  \draw[->] (-0.2,0) -- (2.4,0) node[right] {$x$};
+  \draw[->] (0,-0.2) -- (0,3.0) node[above] {$y$};
+  \fill[blue!12] (0,0) -- plot[domain=0:2,samples=40,variable=\t] ({\t},{sqrt((\t-1)*(\t-1)+4)}) -- (2,0) -- cycle;
+  \draw[very thick,blue!70!black,domain=0:2,samples=40,variable=\t] plot ({\t},{sqrt((\t-1)*(\t-1)+4)});
+  \fill (0,2.236068) circle (2pt) node[above right,font=\small] {$(0,\surd5)$};
+%@ f-b6a | RND(sqrt((0-1)**2+4),6) == Q(2236068,10**6) | $(0,\surd5)$};
+  \fill (1,2) circle (2pt) node[below,font=\small] {$(1,2)$};
+%@ f-b6b | NUM(sqrt((1-1)**2+4),2) == 0 | small] {$(1,2)$};
+  \fill (2,2.236068) circle (2pt) node[above left,font=\small] {$(2,\surd5)$};
+%@ f-b6c | RND(sqrt((2-1)**2+4),6) == Q(2236068,10**6) | $(2,\surd5)$};
+  \node[font=\small] at (1,1.0) {area $\approx4.161$};
+  \node[below,font=\small] at (1,0) {$1$};
+  \node[below,font=\small] at (2,0) {$2$};
+\end{tikzpicture}\\*[4pt]
+\small The region under $y=\sqrt{x^2-2x+5}=\sqrt{(x-1)^2+4}$ on $[0,2]$; its height stays between $2$ and $\sqrt5$.
+\end{center}
 \end{exmp}
 
 \subsection*{Group 4: Reduction formulas}
@@ -590,26 +1351,70 @@ Multiplying top and bottom by $\sqrt5+1$: $\frac{\sqrt5+1}{\sqrt5-1}=\frac{(\sqr
 \begin{exmp}{A polynomial times a cosine}{b7}
 Evaluate $\displaystyle\int x^2\cos3x\,dx$.
 
-\textbf{Solution.} Use Theorem~\ref{thm:redxn} with $a=3$, going down from $n=2$:
+\textbf{Solution.} \emph{Why this method.} A polynomial times $\cos3x$. \emph{Considered:} no table entry; a substitution does not remove the $x^2$. Integration by parts (Section~8.2) with $p=x^2$ lowers the power of $x$ by one each time, and Theorem~\ref{thm:redxn} packages exactly that step. Two applications reach the base case.
+
+\medskip\emph{Step 1: the second formula with $a=3$, $n=2$.} The theorem says $\int x^n\cos ax\,dx=\frac{x^n\sin ax}a-\frac na\int x^{n-1}\sin ax\,dx$, so
+\[\int x^2\cos3x\,dx=\frac{x^2\sin3x}3-\frac23\int x\sin3x\,dx. \tag{$*$}\]
+
+\medskip\emph{Step 2: the first formula with $a=3$, $n=1$,} $\int x^n\sin ax\,dx=-\frac{x^n\cos ax}a+\frac na\int x^{n-1}\cos ax\,dx$:
 \begin{align*}
-\int x^2\cos3x\,dx&=\frac{x^2\sin3x}3-\frac23\int x\sin3x\,dx, &\text{(second formula, $n=2$)}\\
-\int x\sin3x\,dx&=-\frac{x\cos3x}3+\frac13\int\cos3x\,dx=-\frac{x\cos3x}3+\frac{\sin3x}9. &\text{(first formula, $n=1$)}
+\int x\sin3x\,dx&=-\frac{x\cos3x}3+\frac13\int\cos3x\,dx &&\text{(first formula, $n=1$)}\\
+&=-\frac{x\cos3x}3+\frac13\cdot\frac{\sin3x}3 &&\text{(base case $\int\cos ax\,dx=\frac{\sin ax}a$)}\\
+&=-\frac{x\cos3x}3+\frac{\sin3x}9 &&\text{(multiply)}
 \end{align*}
-Substituting the second line into the first,
-\[\int x^2\cos3x\,dx=\frac{x^2\sin3x}3-\frac23\left(-\frac{x\cos3x}3+\frac{\sin3x}9\right)=\frac{x^2\sin3x}3+\frac{2x\cos3x}9-\frac{2\sin3x}{27}+C .\]
-%@ b7 | ANT(x**2*sin(3*x)/3+2*x*cos(3*x)/9-2*sin(3*x)/27,x**2*cos(3*x),[Q(1,2),1,2,-3]) == 0 | =\frac{x^2\sin3x}3+\frac{2x\cos3x}9-\frac{2\sin3x}{27}+C .\]
-\emph{Check.} Term by term, $\frac d{dx}\frac{x^2\sin3x}3=\frac{2x\sin3x}3+x^2\cos3x$, $\frac d{dx}\frac{2x\cos3x}9=\frac{2\cos3x}9-\frac{2x\sin3x}3$ and $\frac d{dx}\left(-\frac{2\sin3x}{27}\right)=-\frac{2\cos3x}9$; the sum is $x^2\cos3x$.
+
+\medskip\emph{Step 3: substitute into $(*)$.}
+\begin{align*}
+\int x^2\cos3x\,dx&=\frac{x^2\sin3x}3-\frac23\left(-\frac{x\cos3x}3+\frac{\sin3x}9\right) &&\text{(Step 2 into $(*)$)}\\
+&=\frac{x^2\sin3x}3+\frac{2x\cos3x}9-\frac{2\sin3x}{27}+C &&\text{(distribute $-\frac23$)}
+\end{align*}
+%@ b7 | ANT(x**2*sin(3*x)/3+2*x*cos(3*x)/9-2*sin(3*x)/27,x**2*cos(3*x),[Q(1,2),1,2,-3]) == 0 | 2\sin3x}{27}+C
+
+\medskip\emph{Check by differentiation, term by term.} $\frac d{dx}\frac{x^2\sin3x}3=\frac{2x\sin3x}3+x^2\cos3x$; $\frac d{dx}\frac{2x\cos3x}9=\frac{2\cos3x}9-\frac{2x\sin3x}3$; $\frac d{dx}\left(-\frac{2\sin3x}{27}\right)=-\frac{2\cos3x}9$. The terms in $x\sin3x$ and $\cos3x$ cancel in pairs, leaving $x^2\cos3x$.
+
+\medskip\emph{Conclusion.} $\int x^2\cos3x\,dx=\frac{x^2\sin3x}3+\frac{2x\cos3x}9-\frac{2\sin3x}{27}+C$, valid for all real $x$.
 \end{exmp}
 
 \begin{exmp}{A power of the tangent on an interval}{b8}
 Evaluate $\displaystyle\int_0^{\pi/3}\tan^4x\,dx$.
 
-\textbf{Solution.} The reduction formula $\int\tan^nx\,dx=\frac{\tan^{n-1}x}{n-1}-\int\tan^{n-2}x\,dx$ (Theorem~\ref{8.3-thm:redtan}) used twice:
-\[\int\tan^4x\,dx=\frac{\tan^3x}3-\int\tan^2x\,dx,\qquad\int\tan^2x\,dx=\tan x-\int1\,dx=\tan x-x .\]
-Hence $\int\tan^4x\,dx=\frac{\tan^3x}3-\tan x+x+C$. The function $\tan x$ is continuous on $\left[0,\frac\pi3\right]$, so with $\tan\frac\pi3=\sqrt3$ and $\left(\sqrt3\right)^3=3\sqrt3$,
-\[\int_0^{\pi/3}\tan^4x\,dx=\left[\frac{\tan^3x}3-\tan x+x\right]_0^{\pi/3}=\frac{3\sqrt3}3-\sqrt3+\frac\pi3-0=\frac\pi3\approx1.047 .\]
-%@ b8 | ANT(tan(x)**3/3-tan(x)+x,tan(x)**4,[Q(1,5),Q(1,2),1]) == 0 and NUM(Integral(tan(x)**4,(x,0,pi/3)),pi/3) == 0 | =\frac{3\sqrt3}3-\sqrt3+\frac\pi3-0=\frac\pi3\approx1.047 .\]
-\emph{Rough check.} The integrand is $0$ at $x=0$, $1$ at $x=\frac\pi4\approx0.785$ and $9$ at $x=\frac\pi3\approx1.047$; since it stays small until $x$ is near $\frac\pi4$, an integral near $1$ is plausible.
+\textbf{Solution.} \emph{Why this method.} An even power of the tangent. \emph{Considered:} the identity $\tan^2x=\sec^2x-1$ (Section~8.3). The attempt: $\tan^4x=\tan^2x\,(\sec^2x-1)=\tan^2x\sec^2x-\tan^2x$, and $\int\tan^2x\sec^2x\,dx=\frac{\tan^3x}3$ (with $u=\tan x$), $\int\tan^2x\,dx=\tan x-x$; this works. The reduction formula (Theorem~\ref{8.3-thm:redtan}) does the same steps in order, so we use it.
+
+\medskip\emph{Step 1: the reduction formula, twice.} $\int\tan^nx\,dx=\frac{\tan^{n-1}x}{n-1}-\int\tan^{n-2}x\,dx$ for $n\ge2$:
+\begin{align*}
+\int\tan^4x\,dx&=\frac{\tan^3x}3-\int\tan^2x\,dx &&\text{($n=4$)}\\
+\int\tan^2x\,dx&=\tan x-\int1\,dx=\tan x-x &&\text{($n=2$, and $\tan^0=1$)}\\
+\int\tan^4x\,dx&=\frac{\tan^3x}3-\tan x+x+C &&\text{(combine)}
+\end{align*}
+
+\medskip\emph{Step 2: the interval.} $\tan x$ is continuous on $\left[0,\frac\pi3\right]$ because $\frac\pi3<\frac\pi2$, so there is no break. With $\tan\frac\pi3=\sqrt3$ and $\left(\sqrt3\right)^3=3\sqrt3$,
+\begin{align*}
+\int_0^{\pi/3}\tan^4x\,dx&=\left[\frac{\tan^3x}3-\tan x+x\right]_0^{\pi/3} &&\text{(FTC)}\\
+&=\frac{3\sqrt3}3-\sqrt3+\frac\pi3-0 &&\text{(evaluate; all terms vanish at $0$)}\\
+&=\sqrt3-\sqrt3+\frac\pi3=\frac\pi3\approx1.047 &&\text{(simplify)}
+\end{align*}
+%@ b8 | ANT(tan(x)**3/3-tan(x)+x,tan(x)**4,[Q(1,5),Q(1,2),1]) == 0 and NUM(Integral(tan(x)**4,(x,0,pi/3)),pi/3) == 0 and RND(pi/3,3) == Q(1047,1000) | pi3\approx1.047
+
+\medskip\emph{Conclusion.} $\int_0^{\pi/3}\tan^4x\,dx=\frac\pi3\approx1.047$.
+
+\medskip\emph{Quick check of size, with proved bounds.} Lower: $\tan x\ge x$ on $\left[0,\frac\pi2\right)$ (the function $\tan x-x$ is $0$ at $0$ with derivative $\sec^2x-1\ge0$), so $\tan^4x\ge x^4$ and $I\ge\int_0^{\pi/3}x^4\,dx=\frac{(\pi/3)^5}5\approx0.252$. Upper: $\tan^4x$ increases, so it is at most $1$ on $\left[0,\frac\pi4\right]$ and at most $9$ on $\left[\frac\pi4,\frac\pi3\right]$; hence $I\le\frac\pi4\cdot1+\frac\pi{12}\cdot9=\pi$. The value $1.047$ lies in $[0.252,3.142]$.
+%@ b8b | RND((pi/3)**5/5,3) == Q(252,1000) and NUM(pi/4+9*(pi/3-pi/4),pi) == 0 | $I\le\frac\pi4\cdot1+\frac\pi{12}\cdot9=\pi$
+
+\begin{center}
+\begin{tikzpicture}[x=3.4cm,y=0.4cm]
+  \draw[->] (-0.1,0) -- (1.3,0) node[right] {$x$};
+  \draw[->] (0,-0.5) -- (0,10) node[above] {$y$};
+  \fill[blue!12] (0,0) -- plot[domain=0:1.0472,samples=50,variable=\t] ({\t},{tan(deg(\t))^4}) -- (1.0472,0) -- cycle;
+  \draw[very thick,blue!70!black,domain=0:1.0472,samples=50,variable=\t] plot ({\t},{tan(deg(\t))^4});
+  \fill (0.785398,1) circle (2pt) node[above left,font=\small] {$(\pi/4,1)$};
+%@ f-b8a | NUM(tan(pi/4)**4,1) == 0 | {$(\pi/4,1)$};
+  \fill (1.047198,9) circle (2pt) node[left,font=\small] {$(\pi/3,9)$};
+%@ f-b8b | NUM(tan(pi/3)**4,9) == 0 | {$(\pi/3,9)$};
+  \node[font=\small] at (0.45,6) {area $\pi/3\approx1.047$};
+  \node[below,font=\small] at (1.047198,0) {$\pi/3$};
+\end{tikzpicture}\\*[4pt]
+\small The graph of $\tan^4x$ on $\left[0,\frac\pi3\right]$: it stays small until $x$ is near $\frac\pi4$ and then climbs to $9$; the shaded area is $\frac\pi3$.
+\end{center}
 \end{exmp}
 
 \subsection*{Group 5: When the table's answer is not yours}
@@ -617,22 +1422,43 @@ Hence $\int\tan^4x\,dx=\frac{\tan^3x}3-\tan x+x+C$. The function $\tan x$ is con
 \begin{exmp}{Two substitutions, two answers}{b9}
 Evaluate $\displaystyle\int\tan x\sec^2x\,dx$ in two ways and find how the answers differ.
 
-\textbf{Solution.} \emph{With $u=\tan x$:} $du=\sec^2x\,dx$, so $\int u\,du=\frac{u^2}2$ and the answer is $F_1=\frac12\tan^2x$. \emph{With $u=\sec x$:} $du=\sec x\tan x\,dx$, and $\tan x\sec^2x\,dx=\sec x\cdot(\sec x\tan x\,dx)=u\,du$, so the answer is $F_2=\frac12\sec^2x$. Both are antiderivatives on every interval where $\cos x\ne0$, so by Theorem~\ref{8.6-thm:check}(2) they differ by a constant, and
-\[F_2-F_1=\frac12\left(\sec^2x-\tan^2x\right)=\frac12 ,\]
-by the identity $1+\tan^2x=\sec^2x$ (Theorem~\ref{8.3-thm:ident}(1)). \emph{Check on an interval:} $\int_0^{\pi/4}\tan x\sec^2x\,dx=\frac12\tan^2\frac\pi4-0=\frac12$ and $\frac12\sec^2\frac\pi4-\frac12\sec^20=\frac12\cdot2-\frac12=\frac12$.
-%@ b9 | ANT(tan(x)**2/2,tan(x)*sec(x)**2,[Q(1,5),Q(1,2),1]) == 0 and ANT(sec(x)**2/2,tan(x)*sec(x)**2,[Q(1,5),Q(1,2),1]) == 0 and simplify(sec(x)**2/2-tan(x)**2/2-Q(1,2)) == 0 | $\frac12\sec^2\frac\pi4-\frac12\sec^20=\frac12\cdot2-\frac12=\frac12$.
+\textbf{Solution.} \emph{Why this method.} The integrand contains both $\tan x$ and $\sec^2x$, which is the derivative of $\tan x$, and also $\sec x\tan x$ (the derivative of $\sec x$) hidden in it: $\tan x\sec^2x=\sec x\cdot(\sec x\tan x)$. Both substitutions are natural, so we do both and compare.
+
+\medskip\emph{Way 1: $u=\tan x$.} $du=\sec^2x\,dx$, so $\int\tan x\sec^2x\,dx=\int u\,du=\frac{u^2}2$, and $F_1=\frac12\tan^2x$.
+
+\medskip\emph{Way 2: $u=\sec x$.} $du=\sec x\tan x\,dx$, and $\tan x\sec^2x\,dx=\sec x\cdot(\sec x\tan x\,dx)=u\,du$, so $F_2=\frac12\sec^2x$.
+
+\medskip\emph{Check of both by differentiation.} $F_1'=\tan x\sec^2x$ (Chain Rule, $\frac d{dx}\tan x=\sec^2x$); $F_2'=\sec x\cdot\sec x\tan x=\tan x\sec^2x$. Both are antiderivatives on every interval where $\cos x\ne0$, for example $\left(-\frac\pi2,\frac\pi2\right)$.
+
+\medskip\emph{The difference.} On such an interval $(F_2-F_1)'=0$, so by Theorem~\ref{8.6-thm:check}(2) the difference is a constant, and by the identity $1+\tan^2x=\sec^2x$ (Theorem~\ref{8.3-thm:ident}(1)),
+\[F_2-F_1=\frac12\left(\sec^2x-\tan^2x\right)=\frac12 .\]
+\emph{Check on an interval.} $\int_0^{\pi/4}\tan x\sec^2x\,dx=\frac12\tan^2\frac\pi4-0=\frac12$, and $\frac12\sec^2\frac\pi4-\frac12\sec^20=\frac12\cdot2-\frac12=\frac12$: the same number, because the constant cancels in $F(b)-F(a)$.
+%@ b9 | ANT(tan(x)**2/2,tan(x)*sec(x)**2,[Q(1,5),Q(1,2),1]) == 0 and ANT(sec(x)**2/2,tan(x)*sec(x)**2,[Q(1,5),Q(1,2),1]) == 0 and simplify(sec(x)**2/2-tan(x)**2/2-Q(1,2)) == 0 | $\frac12\sec^2\frac\pi4-\frac12\sec^20=\frac12\cdot2-\frac12=\frac12$
+
+\medskip\emph{Conclusion.} $F_1=\frac12\tan^2x$ and $F_2=\frac12\sec^2x=F_1+\frac12$ are both correct; they differ by the constant $\frac12$ on each interval where $\cos x\ne0$.
 \end{exmp}
 
 \begin{exmp}{A logarithm and an inverse hyperbolic sine}{b10}
 A table gives $\displaystyle\int\frac{dx}{\sqrt{x^2+9}}=\ln\left(x+\sqrt{x^2+9}\right)$ and a computer algebra system prints $\sinh^{-1}\frac x3$. Show that both are antiderivatives and find the constant by which they differ.
 
-\textbf{Solution.} \emph{The logarithm.} With $s=\sqrt{x^2+9}$, $s'=\frac xs$ and $x+s>0$: $\frac d{dx}\ln(x+s)=\frac{1+x/s}{x+s}=\frac{(s+x)/s}{x+s}=\frac1s$.
+\textbf{Solution.} \emph{Why this method.} Two printed forms of one integral. We prove each is an antiderivative by differentiation, then convert $\sinh^{-1}$ to a logarithm from its definition, so that the constant can be read off.
 
-\emph{The inverse hyperbolic sine.} By definition $y=\sinh^{-1}w$ means $w=\sinh y=\frac{e^y-e^{-y}}2$. Multiply by $2e^y$: $2we^y=e^{2y}-1$, that is $\left(e^y\right)^2-2w\,e^y-1=0$, a quadratic equation for $e^y$ with roots $w\pm\sqrt{w^2+1}$. Since $e^y>0$ and $\sqrt{w^2+1}>\lvert w\rvert$, only the root with the plus sign is positive, so $e^y=w+\sqrt{w^2+1}$ and
+\medskip\emph{Step 1: the logarithm.} With $s=\sqrt{x^2+9}$, $s'=\frac xs$ and $x+s>0$ (because $s>\lvert x\rvert$):
+\[\frac d{dx}\ln(x+s)=\frac{1+x/s}{x+s}=\frac{(s+x)/s}{x+s}=\frac1s .\]
+
+\medskip\emph{Step 2: the inverse hyperbolic sine as a logarithm.} By definition $y=\sinh^{-1}w$ means $w=\sinh y=\frac{e^y-e^{-y}}2$. Multiply by $2e^y$: $2we^y=e^{2y}-1$, that is $\left(e^y\right)^2-2w\,e^y-1=0$, a quadratic equation for $e^y$ with roots $w\pm\sqrt{w^2+1}$. Since $e^y>0$ and $\sqrt{w^2+1}>\lvert w\rvert$, only the root with the plus sign is positive, so $e^y=w+\sqrt{w^2+1}$ and
 \[\sinh^{-1}w=\ln\left(w+\sqrt{w^2+1}\right).\]
-With $w=\frac x3$: $\sinh^{-1}\frac x3=\ln\left(\frac x3+\sqrt{\frac{x^2}9+1}\right)=\ln\frac{x+\sqrt{x^2+9}}3=\ln\left(x+\sqrt{x^2+9}\right)-\ln3$.
-%@ b10 | all(NUM(asinh(Q(v,3))-log(v+sqrt(v**2+9))+log(3),0) == 0 for v in (-4,-Q(1,2),0,2,7)) and ANT(asinh(x/3),1/sqrt(x**2+9),[-3,0,1,4]) == 0 | $\sinh^{-1}\frac x3=\ln\left(\frac x3+\sqrt{\frac{x^2}9+1}\right)=\ln\frac{x+\sqrt{x^2+9}}3=\ln\left(x+\sqrt{x^2+9}\right)-\ln3$.
-So the two forms differ by $\ln3\approx1.099$, and each is an antiderivative (the second differs from the first by a constant, whose derivative is $0$). \emph{Moral:} a constant such as $\ln3$ is easy to miss when two answers ``look different''.
+
+\medskip\emph{Step 3: $w=\frac x3$.}
+\begin{align*}
+\sinh^{-1}\frac x3&=\ln\left(\frac x3+\sqrt{\frac{x^2}9+1}\right) &&\text{(Step 2)}\\
+&=\ln\frac{x+\sqrt{x^2+9}}3 &&\text{(common denominator $3$ under the root)}\\
+&=\ln\left(x+\sqrt{x^2+9}\right)-\ln3 &&\text{($\ln\frac AB=\ln A-\ln B$)}
+\end{align*}
+%@ b10 | all(NUM(asinh(Q(v,3))-log(v+sqrt(v**2+9))+log(3),0) == 0 for v in (-4,-Q(1,2),0,2,7)) and ANT(asinh(x/3),1/sqrt(x**2+9),[-3,0,1,4]) == 0 | \ln\left(x+\sqrt{x^2+9}\right)-\ln3
+
+\medskip\emph{Conclusion.} So $\sinh^{-1}\frac x3$ is the logarithm minus $\ln3$: it is also an antiderivative (a constant has derivative $0$), and the two forms differ by $\ln3\approx1.099$ for every real $x$. \emph{Quick check:} at $x=0$ the logarithm is $\ln3\approx1.099$ and $\sinh^{-1}0=0$. \emph{Moral:} a constant such as $\ln3$ is easy to miss when two answers ``look different''.
+%@ b10b | RND(log(3),3) == Q(1099,1000) and NUM(log(0+sqrt(0**2+9))-asinh(0),log(3)) == 0 | 3$ is easy to miss when two answers ``look different''.
 \end{exmp}
 
 \subsection*{Group 6: Definite integrals and breaks}
@@ -640,25 +1466,79 @@ So the two forms differ by $\ln3\approx1.099$, and each is an antiderivative (th
 \begin{exmp}{A jump in the middle of the interval}{b11}
 Evaluate $\displaystyle\int_{\pi/2}^{5\pi/2}\frac{dx}{2+\cos x}$.
 
-\textbf{Solution.} By Example~\ref{8.5-ex:b14} and the same steps as in Example~\ref{ex:m9}, $F(x)=\frac2{\sqrt3}\tan^{-1}\frac{\tan(x/2)}{\sqrt3}$ is an antiderivative wherever $\tan\frac x2$ is defined. For $x\in\left(\frac\pi2,\frac{5\pi}2\right)$ we have $\frac x2\in\left(\frac\pi4,\frac{5\pi}4\right)$, and $\tan\frac x2$ is undefined only at $\frac x2=\frac\pi2$, that is $x=\pi$. This is the one break (the next one, $x=3\pi$, is outside the interval). The limits are $F(\pi^-)=\frac2{\sqrt3}\cdot\frac\pi2=\frac\pi{\sqrt3}$ and $F(\pi^+)=-\frac\pi{\sqrt3}$. At the ends, $F\left(\frac\pi2\right)=\frac2{\sqrt3}\tan^{-1}\frac{\tan(\pi/4)}{\sqrt3}=\frac2{\sqrt3}\cdot\frac\pi6=\frac\pi{3\sqrt3}$ and $F\left(\frac{5\pi}2\right)=\frac2{\sqrt3}\tan^{-1}\frac{\tan(5\pi/4)}{\sqrt3}=\frac\pi{3\sqrt3}$ (because $\tan\frac{5\pi}4=\tan\frac\pi4=1$). The naive value $F\left(\frac{5\pi}2\right)-F\left(\frac\pi2\right)=0$ is wrong, since the integrand is at least $\frac13$. By Theorem~\ref{thm:break},
-\[\int_{\pi/2}^{5\pi/2}\frac{dx}{2+\cos x}=\left[\frac\pi{\sqrt3}-\frac\pi{3\sqrt3}\right]+\left[\frac\pi{3\sqrt3}+\frac\pi{\sqrt3}\right]=\frac{2\pi}{\sqrt3}\approx3.628 .\]
-%@ b11 | NUM(Integral(1/(2+cos(x)),(x,pi/2,5*pi/2)),2*pi/sqrt(3)) == 0 and ANT(2*atan(tan(x/2)/sqrt(3))/sqrt(3),1/(2+cos(x)),[Q(3,2),2,4,5,6]) == 0 and NUM(2*atan(tan(pi/4)/sqrt(3))/sqrt(3),pi/(3*sqrt(3))) == 0 | =\frac{2\pi}{\sqrt3}\approx3.628 .\]
-This is the integral over one full period of $\frac1{2+\cos x}$, as it should be, and it lies between $\frac13\cdot2\pi\approx2.09$ and $2\pi\approx6.28$, since $\frac13\le\frac1{2+\cos x}\le1$.
+\textbf{Solution.} \emph{Why this method.} A rational function of $\cos x$: the substitution $t=\tan\frac x2$ of Section~8.5 (Example~\ref{8.5-ex:b14}) is the method, as in Example~\ref{ex:m9}. It fails at $x=\pi$, inside the interval, so we must use Theorem~\ref{thm:break}.
+
+\medskip\emph{Step 1: the integral exists.} $1\le2+\cos x\le3$, so the integrand is continuous on the interval, with $\frac13\le f\le1$.
+
+\medskip\emph{Step 2: the antiderivative.} With $t=\tan\frac x2$, $\cos x=\frac{1-t^2}{1+t^2}$ and $dx=\frac{2\,dt}{1+t^2}$, we get $2+\cos x=\frac{2(1+t^2)+1-t^2}{1+t^2}=\frac{3+t^2}{1+t^2}$ and
+\[\int\frac{dx}{2+\cos x}=\int\frac{2\,dt}{3+t^2}=\frac2{\sqrt3}\tan^{-1}\frac t{\sqrt3}+C,\]
+(formula (11) with $a=\sqrt3$). So $F(x)=\frac2{\sqrt3}\tan^{-1}\frac{\tan(x/2)}{\sqrt3}$ is an antiderivative wherever $\tan\frac x2$ is defined.
+%@ b11s | simplify((2*(1+t**2)+1-t**2)-(3+t**2)) == 0 and ANT(2*atan(tan(x/2)/sqrt(3))/sqrt(3),1/(2+cos(x)),[Q(3,2),2,4,5,6]) == 0 | 2$ is defined.
+
+\medskip\emph{Step 3: locate the break.} For $x\in\left(\frac\pi2,\frac{5\pi}2\right)$, $\frac x2\in\left(\frac\pi4,\frac{5\pi}4\right)$, and $\tan\frac x2$ is undefined only at $\frac x2=\frac\pi2$, that is $x=\pi$. (The next one, $x=3\pi$, is outside.) The one-sided limits: $F(\pi^-)=\frac2{\sqrt3}\cdot\frac\pi2=\frac\pi{\sqrt3}$ (as $\tan\frac x2\to+\infty$) and $F(\pi^+)=-\frac\pi{\sqrt3}$ (as $\tan\frac x2\to-\infty$).
+
+\medskip\emph{Step 4: the end values.} $F\left(\frac\pi2\right)=\frac2{\sqrt3}\tan^{-1}\frac{\tan(\pi/4)}{\sqrt3}=\frac2{\sqrt3}\tan^{-1}\frac1{\sqrt3}=\frac2{\sqrt3}\cdot\frac\pi6=\frac\pi{3\sqrt3}$, and, since $\tan\frac{5\pi}4=\tan\frac\pi4=1$ (period $\pi$), $F\left(\frac{5\pi}2\right)=\frac\pi{3\sqrt3}$ as well. The naive value $F\left(\frac{5\pi}2\right)-F\left(\frac\pi2\right)=0$ is wrong, since $f\ge\frac13$ gives $I\ge\frac13\cdot2\pi\approx2.09$.
+%@ b11a | NUM(2*atan(tan(pi/4)/sqrt(3))/sqrt(3),pi/(3*sqrt(3))) == 0 and NUM(2*atan(tan(5*pi/4)/sqrt(3))/sqrt(3),pi/(3*sqrt(3))) == 0 and RND(2*pi/3,2) == Q(209,100) | pi\approx2.09$.
+
+\medskip\emph{Step 5: Theorem~\ref{thm:break}.}
+\begin{align*}
+\int_{\pi/2}^{5\pi/2}\frac{dx}{2+\cos x}&=\left[F(\pi^-)-F\left(\tfrac\pi2\right)\right]+\left[F\left(\tfrac{5\pi}2\right)-F(\pi^+)\right] &&\text{(two pieces)}\\
+&=\left[\frac\pi{\sqrt3}-\frac\pi{3\sqrt3}\right]+\left[\frac\pi{3\sqrt3}+\frac\pi{\sqrt3}\right] &&\text{(Steps 3, 4)}\\
+&=\frac{2\pi}{\sqrt3}\approx3.628 &&\text{(the $\frac\pi{3\sqrt3}$ terms cancel)}
+\end{align*}
+%@ b11 | NUM(Integral(1/(2+cos(x)),(x,pi/2,5*pi/2)),2*pi/sqrt(3)) == 0 and RND(2*pi/sqrt(3),3) == Q(3628,1000) | 3}\approx3.628
+
+\medskip\emph{Conclusion.} $\int_{\pi/2}^{5\pi/2}\frac{dx}{2+\cos x}=\frac{2\pi}{\sqrt3}\approx3.628$.
+
+\medskip\emph{Quick check.} The interval has length $2\pi$, one full period of $\cos x$, and $\frac13\le f\le1$ gives $2.09\le I\le6.28$; $3.628$ is inside. It also agrees with the formula proved in the last example of this bank, with $a=2$.
 \end{exmp}
 
 \begin{exmp}{A table form on an interval where it breaks}{b12}
 A student uses entry (T5) with $a=1$ to compute $\displaystyle\int_\pi^{2\pi}\frac{dx}{1+\sin x}$. Show that the result is wrong and explain what is true.
 
-\textbf{Solution.} (T5) gives $F(x)=-\tan\left(\frac\pi4-\frac x2\right)$, valid where $\sin x\ne-1$. Then $F(2\pi)=-\tan\left(-\frac{3\pi}4\right)=-1$ (since $\tan\left(-\frac{3\pi}4\right)=\tan\frac\pi4=1$, as the tangent has period $\pi$) and $F(\pi)=-\tan\left(-\frac\pi4\right)=1$. The naive value is $F(2\pi)-F(\pi)=-2$. This is impossible because the integrand is positive.
-%@ b12a | NUM(-tan(-3*pi/4)-(-tan(-pi/4)),-2) == 0 and ANT(-tan(pi/4-x/2),1/(1+sin(x)),[Q(7,2),4,5,6]) == 0 | The naive value is $F(2\pi)-F(\pi)=-2$.
+\textbf{Solution.} \emph{Why this method.} We test the entry's condition before trusting it: (T5) is valid only on an interval on which $\sin ax\ne-1$. Here $\sin x=-1$ at $x=\frac{3\pi}2$, which is inside $[\pi,2\pi]$.
 
-\emph{What went wrong.} $1+\sin x=0$ at $x=\frac{3\pi}2\in(\pi,2\pi)$. There the integrand is unbounded (near $\frac{3\pi}2$, $1+\sin x\approx\frac12\left(x-\frac{3\pi}2\right)^2$), so $f$ is not continuous on $[\pi,2\pi]$ and Theorem~\ref{thm:break} does not apply. The tangent in $F$ is undefined at $x=\frac{3\pi}2$ for the same reason. For $\pi<t<\frac{3\pi}2$,
+\medskip\emph{Step 1: the student's computation.} (T5) with $a=1$ gives $F(x)=-\tan\left(\frac\pi4-\frac x2\right)$. Then
+\begin{align*}
+F(2\pi)&=-\tan\left(\frac\pi4-\pi\right)=-\tan\left(-\frac{3\pi}4\right)=-1 &&\text{(period $\pi$: $\tan\left(-\frac{3\pi}4\right)=1$)}\\
+F(\pi)&=-\tan\left(\frac\pi4-\frac\pi2\right)=-\tan\left(-\frac\pi4\right)=1 &&\text{($\tan$ is odd)}
+\end{align*}
+so the naive value is $F(2\pi)-F(\pi)=-2$. This is impossible: on $[\pi,2\pi]$, $\sin x\in[-1,0]$, so $1+\sin x\in[0,1]$ and the integrand is at least $1$ wherever it is defined; no integral of it can be negative.
+%@ b12a | NUM(-tan(-3*pi/4)-(-tan(-pi/4)),-2) == 0 and ANT(-tan(pi/4-x/2),1/(1+sin(x)),[Q(7,2),4,5,6]) == 0 | so the naive value is $F(2\pi)-F(\pi)=-2$
+
+\medskip\emph{Step 2: what went wrong.} $1+\sin x=0$ at $x=\frac{3\pi}2\in(\pi,2\pi)$, and near it $1+\sin x\approx\frac12\left(x-\frac{3\pi}2\right)^2$, so the integrand is unbounded there (Figure below). So $f$ is not continuous on $[\pi,2\pi]$, and Theorem~\ref{thm:break} does not apply. The tangent in $F$ is undefined at $\frac{3\pi}2$ for the same reason.
+
+\medskip\emph{Step 3: one-sided limits of the integral.} For $\pi<t<\frac{3\pi}2$,
 \[\int_\pi^t\frac{dx}{1+\sin x}=F(t)-F(\pi)=-\tan\left(\frac\pi4-\frac t2\right)-1\longrightarrow+\infty\quad\left(t\to\tfrac{3\pi}2^-\right),\]
 %@ b12b | NUM(Integral(1/(1+sin(x)),(x,pi,Q(3,2)*pi-Q(1,100))),-tan(pi/4-(Q(3,2)*pi-Q(1,100))/2)-1) == 0 | \longrightarrow+\infty\quad\left(t\to\tfrac{3\pi}2^-\right),\]
-because $\frac\pi4-\frac t2$ decreases to $-\frac\pi2$ and $\tan$ tends to $-\infty$ there. So $\int_\pi^{2\pi}\frac{dx}{1+\sin x}$ diverges (as an improper integral, in a later section). A table entry has a domain, and the interval of integration must lie inside it.
+because $\frac\pi4-\frac t2$ decreases to $\frac\pi4-\frac{3\pi}4=-\frac\pi2$ from above, and $\tan\to-\infty$ there. On the other side, for $\frac{3\pi}2<s<2\pi$, $\int_s^{2\pi}\frac{dx}{1+\sin x}=F(2\pi)-F(s)=-1+\tan\left(\frac\pi4-\frac s2\right)\to+\infty$ as $s\to\frac{3\pi}2^+$ (the argument tends to $-\frac\pi2$ from below, where $\tan\to+\infty$).
+
+\medskip\emph{Conclusion.} Each half is infinite, so $\int_\pi^{2\pi}\frac{dx}{1+\sin x}$ is not a number: it diverges (as an improper integral, in a later section). A table entry has a domain, and the interval of integration must lie inside it.
+
+\begin{center}
+\begin{tikzpicture}[x=1.3cm,y=0.65cm]
+  \draw[->] (2.8,0) -- (6.7,0) node[right] {$x$};
+  \draw[->] (3.0,-0.3) -- (3.0,5.6) node[above] {$y$};
+  \draw[dashed,gray] (4.712389,0) -- (4.712389,5.2);
+  \begin{scope}
+    \clip (3.1,0) rectangle (6.4,5);
+    \draw[very thick,blue!70!black,domain=3.1416:4.2,samples=40,variable=\t] plot ({\t},{1/(1+sin(deg(\t)))});
+    \draw[very thick,blue!70!black,domain=5.2:6.2832,samples=40,variable=\t] plot ({\t},{1/(1+sin(deg(\t)))});
+  \end{scope}
+  \fill (3.141593,1) circle (2pt) node[above right,font=\small] {$(\pi,1)$};
+%@ f-b12a | NUM(1/(1+sin(pi)),1) == 0 | ] {$(\pi,1)$};
+  \fill (6.283185,1) circle (2pt) node[above left,font=\small] {$(2\pi,1)$};
+%@ f-b12b | NUM(1/(1+sin(2*pi)),1) == 0 | ] {$(2\pi,1)$};
+  \node[below,font=\small] at (4.712389,0) {$3\pi/2$};
+  \node[font=\small] at (5.75,0.62) {$y=1/(1+\sin x)$};
+\end{tikzpicture}\\*[4pt]
+\small The integrand $\frac1{1+\sin x}$ on $[\pi,2\pi]$ is at least $1$ and has a vertical asymptote at $x=\frac{3\pi}2$ (dashed); the curve is cut off at height $5$.
+\end{center}
 \end{exmp}
 
 \subsection*{Group 7: Proofs}
+
+Each proof below is written in named steps. The plan says what will be differentiated or computed; the proof then follows the plan.
 
 \begin{exmp}{A reduction formula for $\int\frac{x^m}{\sqrt{1-x^2}}\,dx$}{b13}
 Prove that for every integer $m\ge2$ and $-1<x<1$,
@@ -667,19 +1547,38 @@ Then find $\displaystyle\int\frac{x^2}{\sqrt{1-x^2}}\,dx$ and $\displaystyle\int
 
 \textbf{Plan.} Differentiate $-\frac{x^{m-1}\sqrt{1-x^2}}m$ and show that the result is the integrand of the left side minus $\frac{m-1}m$ times the integrand of the last integral.
 
-\textbf{Proof.} Let $s=\sqrt{1-x^2}$, so $s'=-\frac xs$ and $s=\frac{1-x^2}s$. By the Product Rule
-\[\frac d{dx}\left[-\frac{x^{m-1}s}m\right]=-\frac{(m-1)x^{m-2}s}m+\frac{x^{m-1}}m\cdot\frac xs=\frac{-(m-1)x^{m-2}(1-x^2)+x^m}{ms},\]
-where we wrote $s=\frac{1-x^2}s$ in the first term. The numerator is $-(m-1)x^{m-2}+(m-1)x^m+x^m=-(m-1)x^{m-2}+mx^m$, so
-\[\frac d{dx}\left[-\frac{x^{m-1}s}m\right]=\frac{x^m}s-\frac{m-1}m\cdot\frac{x^{m-2}}s .\]
-Rearranging, $\frac{x^m}s=\frac d{dx}\left[-\frac{x^{m-1}s}m\right]+\frac{m-1}m\cdot\frac{x^{m-2}}s$. Integrating both sides gives the formula. $\blacksquare$
-%@ b13a | all(ANT(-x**(m0-1)*sqrt(1-x**2)/m0,x**m0/sqrt(1-x**2)-Q(m0-1,m0)*x**(m0-2)/sqrt(1-x**2),[Q(1,10),Q(1,2),-Q(7,10)]) == 0 for m0 in (2,3,4,5)) | Rearranging, $\frac{x^m}s=\frac d{dx}\left[-\frac{x^{m-1}s}m\right]+\frac{m-1}m\cdot\frac{x^{m-2}}s$. Integrating both sides gives the formula. $\blacksquare$
+\textbf{Proof.}
 
-\emph{Applications.} For $m=2$, with $\int\frac{dx}{\sqrt{1-x^2}}=\sin^{-1}x$,
+\medskip\emph{Hypotheses.} $m\ge2$ is an integer and $-1<x<1$, so $s=\sqrt{1-x^2}>0$ and every function below is differentiable.
+
+\medskip\emph{Step 1: derivative of $s$.} $s'=\frac{-2x}{2\sqrt{1-x^2}}=-\frac xs$, and $s=\frac{s^2}s=\frac{1-x^2}s$.
+
+\medskip\emph{Step 2: Product Rule.}
+\begin{align*}
+\frac d{dx}\left[-\frac{x^{m-1}s}m\right]&=-\frac{(m-1)x^{m-2}s}m-\frac{x^{m-1}}m\cdot\left(-\frac xs\right) &&\text{(Product Rule, Step 1)}\\
+&=\frac{-(m-1)x^{m-2}(1-x^2)+x^m}{ms} &&\text{(common denominator $ms$)}
+\end{align*}
+where the first term was written with $s=\frac{1-x^2}s$.
+
+\medskip\emph{Step 3: simplify the numerator.} $-(m-1)x^{m-2}(1-x^2)+x^m=-(m-1)x^{m-2}+(m-1)x^m+x^m=-(m-1)x^{m-2}+mx^m$. Therefore
+\[\frac d{dx}\left[-\frac{x^{m-1}s}m\right]=\frac{mx^m-(m-1)x^{m-2}}{ms}=\frac{x^m}s-\frac{m-1}m\cdot\frac{x^{m-2}}s .\]
+
+\medskip\emph{Step 4: integrate.} Rearranging, $\frac{x^m}s=\frac d{dx}\left[-\frac{x^{m-1}s}m\right]+\frac{m-1}m\cdot\frac{x^{m-2}}s$. Integrating both sides over an interval inside $(-1,1)$ gives the formula (the constants of integration are absorbed in $C$).
+%@ b13a | all(ANT(-x**(m0-1)*sqrt(1-x**2)/m0,x**m0/sqrt(1-x**2)-Q(m0-1,m0)*x**(m0-2)/sqrt(1-x**2),[Q(1,10),Q(1,2),-Q(7,10)]) == 0 for m0 in (2,3,4,5)) == True | \frac{x^m}s=\frac d{dx}\left[-\frac{x^{m-1}s}m\right]+\frac{m-1}m\cdot\frac{x^{m-2}}s
+
+\medskip\emph{Applications.} For $m=2$, using the base case $\int\frac{dx}{\sqrt{1-x^2}}=\sin^{-1}x$ (Section~8.1),
 \[\int\frac{x^2}{\sqrt{1-x^2}}\,dx=-\frac{x\sqrt{1-x^2}}2+\frac12\sin^{-1}x+C .\]
 For $\int x\sin^{-1}x\,dx$ use parts with $p=\sin^{-1}x$ and $dv=x\,dx$, so $dp=\frac{dx}{\sqrt{1-x^2}}$ and $v=\frac{x^2}2$:
-\[\int x\sin^{-1}x\,dx=\frac{x^2}2\sin^{-1}x-\frac12\int\frac{x^2}{\sqrt{1-x^2}}\,dx=\frac{x^2}2\sin^{-1}x+\frac x4\sqrt{1-x^2}-\frac14\sin^{-1}x+C .\]
-%@ b13b | ANT(-x*sqrt(1-x**2)/2+asin(x)/2,x**2/sqrt(1-x**2),[Q(1,10),Q(1,2),-Q(7,10)]) == 0 and ANT(x**2*asin(x)/2+x*sqrt(1-x**2)/4-asin(x)/4,x*asin(x),[Q(1,10),Q(1,2),-Q(7,10)]) == 0 | +\frac x4\sqrt{1-x^2}-\frac14\sin^{-1}x+C .\]
-\emph{Common mistake:} replacing $s'$ by $\frac xs$ (the sign of $s'=-\frac xs$ matters, because $\frac{d}{dx}\sqrt{1-x^2}$ is negative for $x>0$).
+\begin{align*}
+\int x\sin^{-1}x\,dx&=\frac{x^2}2\sin^{-1}x-\frac12\int\frac{x^2}{\sqrt{1-x^2}}\,dx &&\text{(parts)}\\
+&=\frac{x^2}2\sin^{-1}x-\frac12\left(-\frac{x\sqrt{1-x^2}}2+\frac12\sin^{-1}x\right) &&\text{($m=2$ result)}\\
+&=\frac{x^2}2\sin^{-1}x+\frac x4\sqrt{1-x^2}-\frac14\sin^{-1}x+C &&\text{(distribute $-\frac12$)}
+\end{align*}
+%@ b13b | ANT(-x*sqrt(1-x**2)/2+asin(x)/2,x**2/sqrt(1-x**2),[Q(1,10),Q(1,2),-Q(7,10)]) == 0 and ANT(x**2*asin(x)/2+x*sqrt(1-x**2)/4-asin(x)/4,x*asin(x),[Q(1,10),Q(1,2),-Q(7,10)]) == 0 | 14\sin^{-1}x+C
+
+\medskip\emph{Check by differentiation.} With $s=\sqrt{1-x^2}$, $\frac d{dx}\frac{x^2\sin^{-1}x}2=x\sin^{-1}x+\frac{x^2}{2s}$, $\frac d{dx}\frac{xs}4=\frac s4-\frac{x^2}{4s}$ and $\frac d{dx}\left(-\frac{\sin^{-1}x}4\right)=-\frac1{4s}$. The sum is $x\sin^{-1}x+\frac{x^2}{4s}+\frac{s^2-1}{4s}=x\sin^{-1}x$, since $s^2-1=-x^2$.
+
+\medskip\emph{Common mistake:} replacing $s'$ by $\frac xs$; the sign of $s'=-\frac xs$ matters, because $\frac d{dx}\sqrt{1-x^2}$ is negative for $x>0$.
 \end{exmp}
 
 \begin{exmp}{The integral of $\frac1{a+\cos x}$ over a period}{b14}
@@ -687,36 +1586,75 @@ Prove that for every constant $a>1$, $\displaystyle\int_0^{2\pi}\frac{dx}{a+\cos
 
 \textbf{Plan.} Find an antiderivative with $t=\tan\frac x2$, locate its break, and apply Theorem~\ref{thm:break}.
 
-\textbf{Proof.} Put $t=\tan\frac x2$, on any interval where it is defined, with $\cos x=\frac{1-t^2}{1+t^2}$ and $dx=\frac{2\,dt}{1+t^2}$ (Example~\ref{8.5-ex:b14}). Then
+\textbf{Proof.}
+
+\medskip\emph{Hypotheses.} $a>1$ is a constant. Then $a-1\le a+\cos x\le a+1$ with $a-1>0$, so the integrand is continuous on $[0,2\pi]$ and $\frac1{a+1}\le f\le\frac1{a-1}$.
+
+\medskip\emph{Step 1: the substitution.} Put $t=\tan\frac x2$, on any interval where it is defined, with $\cos x=\frac{1-t^2}{1+t^2}$ and $dx=\frac{2\,dt}{1+t^2}$ (Example~\ref{8.5-ex:b14}). Then
 \[a+\cos x=\frac{a(1+t^2)+1-t^2}{1+t^2}=\frac{(a+1)+(a-1)t^2}{1+t^2},\]
 \[\frac{dx}{a+\cos x}=\frac{2\,dt}{(a+1)+(a-1)t^2}=\frac2{a+1}\cdot\frac{dt}{1+k^2t^2},\]
-with $k=\sqrt{\frac{a-1}{a+1}}>0$. Since $\int\frac{dt}{1+k^2t^2}=\frac1k\tan^{-1}(kt)$ and $(a+1)k=\sqrt{(a+1)^2\cdot\frac{a-1}{a+1}}=\sqrt{a^2-1}$,
+with $k=\sqrt{\frac{a-1}{a+1}}>0$.
+
+\medskip\emph{Step 2: the antiderivative.} Since $\int\frac{dt}{1+k^2t^2}=\frac1k\tan^{-1}(kt)$ and $(a+1)k=\sqrt{(a+1)^2\cdot\frac{a-1}{a+1}}=\sqrt{a^2-1}$,
 \[F(x)=\frac2{\sqrt{a^2-1}}\tan^{-1}\left(k\tan\frac x2\right)\]
-is an antiderivative of $\frac1{a+\cos x}$ on every interval where $\tan\frac x2$ is defined. On $[0,2\pi]$ the only point where it is not defined is $x=\pi$. As $x\to\pi^-$, $\tan\frac x2\to+\infty$ and $F\to\frac2{\sqrt{a^2-1}}\cdot\frac\pi2=\frac\pi{\sqrt{a^2-1}}$; as $x\to\pi^+$, $\tan\frac x2\to-\infty$ and $F\to-\frac\pi{\sqrt{a^2-1}}$. Also $F(0)=F(2\pi)=0$. The integrand is continuous on $[0,2\pi]$ (as $a+\cos x\ge a-1>0$), so Theorem~\ref{thm:break} with $c=\pi$ gives
-\[\int_0^{2\pi}\frac{dx}{a+\cos x}=\left[\frac\pi{\sqrt{a^2-1}}-0\right]+\left[0+\frac\pi{\sqrt{a^2-1}}\right]=\frac{2\pi}{\sqrt{a^2-1}}.\ \blacksquare\]
-%@ b14a | all(ANT(2*atan(sqrt(Q(a0-1,a0+1))*tan(x/2))/sqrt(a0**2-1),1/(a0+cos(x)),[Q(1,2),2,4,5]) == 0 for a0 in (2,3,5)) and all(NUM(Integral(1/(a0+cos(x)),(x,0,2*pi)),2*pi/sqrt(a0**2-1)) == 0 for a0 in (2,3,5)) | =\frac{2\pi}{\sqrt{a^2-1}}.\ \blacksquare\]
-\emph{Check.} For $a=3$: $\frac{2\pi}{\sqrt8}=\frac\pi{\sqrt2}$, the value found in Example~\ref{ex:m9}. For $a=2$: $\frac{2\pi}{\sqrt3}$, the value of Example~\ref{ex:b11} over a period. \emph{Common mistake:} using $F(2\pi)-F(0)=0$, which ignores the jump $F(\pi^+)-F(\pi^-)=-\frac{2\pi}{\sqrt{a^2-1}}$.
+is an antiderivative of $\frac1{a+\cos x}$ on every interval where $\tan\frac x2$ is defined.
+
+\medskip\emph{Step 3: the break and the ends.} On $[0,2\pi]$ the only point where $\tan\frac x2$ is undefined is $x=\pi$. As $x\to\pi^-$, $\tan\frac x2\to+\infty$ and $F\to\frac2{\sqrt{a^2-1}}\cdot\frac\pi2=\frac\pi{\sqrt{a^2-1}}$; as $x\to\pi^+$, $\tan\frac x2\to-\infty$ and $F\to-\frac\pi{\sqrt{a^2-1}}$. Also $F(0)=F(2\pi)=0$.
+
+\medskip\emph{Step 4: Theorem~\ref{thm:break} with $c=\pi$.}
+\[\int_0^{2\pi}\frac{dx}{a+\cos x}=\left[\frac\pi{\sqrt{a^2-1}}-0\right]+\left[0+\frac\pi{\sqrt{a^2-1}}\right]=\frac{2\pi}{\sqrt{a^2-1}}.\]
+%@ b14a | all(ANT(2*atan(sqrt(Q(a0-1,a0+1))*tan(x/2))/sqrt(a0**2-1),1/(a0+cos(x)),[Q(1,2),2,4,5]) == 0 for a0 in (2,3,5)) and all(NUM(Integral(1/(a0+cos(x)),(x,0,2*pi)),2*pi/sqrt(a0**2-1)) == 0 for a0 in (2,3,5)) == True | =\frac{2\pi}{\sqrt{a^2-1}}.
+
+\medskip\emph{Consistency with the bounds.} $\frac{2\pi}{a+1}\le\frac{2\pi}{\sqrt{a^2-1}}\le\frac{2\pi}{a-1}$, because $a-1\le\sqrt{a^2-1}\le a+1$ (square: $(a-1)^2=a^2-1-2(a-1)\le a^2-1\le(a+1)^2$).
+
+\medskip\emph{Check.} For $a=3$: $\frac{2\pi}{\sqrt8}=\frac\pi{\sqrt2}$, the value found in Example~\ref{ex:m9}. For $a=2$: $\frac{2\pi}{\sqrt3}$, the value of Example~\ref{ex:b11} over a period.
 %@ b14b | NUM(2*pi/sqrt(8),pi/sqrt(2)) == 0 and NUM(Integral(1/(3+cos(x)),(x,0,2*pi)),pi/sqrt(2)) == 0 | $\frac{2\pi}{\sqrt8}=\frac\pi{\sqrt2}$, the value found in Example~\ref{ex:m9}.
+
+\medskip\emph{Common mistake:} using $F(2\pi)-F(0)=0$, which ignores the jump $F(\pi^+)-F(\pi^-)=-\frac{2\pi}{\sqrt{a^2-1}}$.
 \end{exmp}
 
-% =====================================================================
+% ---------------------------------------------------------------------
 \subsection*{Answers and discussion}
 
 \begin{description}
-  \item[Knowledge Check \ref{kc:kc1}.] (a) The integrand is $\frac1{x\sqrt{ax+b}}$ with $a=3$ and $b=8>0$: entry (T3). (b) The same integrand with $a=3$ and $b=-8<0$: entry (T4). (c) The integrand is $\frac x{\sqrt{ax+b}}$ with $a=-7$ and $b=2$: entry (T2), valid for $2-7x>0$.
+  \item[Knowledge Check \ref{kc:kc1}.] The rule is to read the form of the integrand first, then compare each condition of the entry with the constants. (a) The integrand is $\frac1{x\sqrt{ax+b}}$ with $a=3$ and $b=8>0$: entry (T3), with $\sqrt b=\sqrt8$, valid for $x\ne0$ and $3x+8>0$. Entry (T4) is not allowed, since it needs $b<0$ and would require $\sqrt{-8}$. (b) The same form with $a=3$ and $b=-8<0$: entry (T4), with $\sqrt{-b}=\sqrt8$, valid for $3x-8>0$, that is $x>\frac83$. Entry (T3) is not allowed, since it needs $b>0$. (c) The integrand is $\frac x{\sqrt{ax+b}}$ with $a=-7\ne0$ and $b=2$: entry (T2), valid for $2-7x>0$, that is $x<\frac27$; there it gives $\frac{2(ax-2b)}{3a^2}\sqrt{ax+b}=\frac{2(-7x-4)}{147}\sqrt{2-7x}$ (since $3a^2=147$ and $ax-2b=-7x-4$). Notice that (a) and (b) differ only in the sign of $b$, and that sign selects the entry.
+%@ ans-kc1 | ANT(log(sqrt(((sqrt(3*x+8)-sqrt(8))/(sqrt(3*x+8)+sqrt(8)))**2))/sqrt(8),1/(x*sqrt(3*x+8)),[1,2,5,-1]) == 0 and ANT(2*atan(sqrt(3*x-8)/sqrt(8))/sqrt(8),1/(x*sqrt(3*x-8)),[3,4,5]) == 0 and ANT(2*(-7*x-4)*sqrt(2-7*x)/147,x/sqrt(2-7*x),[Q(1,10),0,-1,Q(1,5)]) == 0 | $\frac{2(ax-2b)}{3a^2}\sqrt{ax+b}=\frac{2(-7x-4)}{147}\sqrt{2-7x}$
 
-  \item[Knowledge Check \ref{kc:kc2}.] (a) The expression $\ln(x-2)$ is real only for $x>2$, and $\ln(x+2)$ only for $x>-2$, so the printed formula is an antiderivative only for $x>2$, even though the integrand is defined for all $x\ne\pm2$. (b) With absolute values, $\int\frac{dx}{x^2-4}=\frac14\ln\lvert x-2\rvert-\frac14\ln\lvert x+2\rvert+C=\frac14\ln\left\lvert\frac{x-2}{x+2}\right\rvert+C$, valid on each of $x<-2$, $-2<x<2$ and $x>2$. For $-2<x<2$ this is $\frac14\ln\frac{2-x}{2+x}+C$. Its derivative is $\frac14\left(\frac1{x-2}-\frac1{x+2}\right)=\frac14\cdot\frac4{x^2-4}$.
-%@ ans-kc2 | ANT(log(sqrt((x-2)**2))/4-log(sqrt((x+2)**2))/4,1/(x**2-4),[-5,-1,1,3]) == 0 | =\frac14\cdot\frac4{x^2-4}$.
+  \item[Knowledge Check \ref{kc:kc2}.] (a) The expression $\ln(x-2)$ is real only for $x>2$, and $\ln(x+2)$ only for $x>-2$, so the printed formula is a real antiderivative only for $x>2$, even though the integrand is defined for all $x\ne\pm2$. (It is the program's convention that the printed form is meant for $x>2$; the system does not say so.) (b) With absolute values, $\int\frac{dx}{x^2-4}=\frac14\ln\lvert x-2\rvert-\frac14\ln\lvert x+2\rvert+C=\frac14\ln\left\lvert\frac{x-2}{x+2}\right\rvert+C$, valid on each of $x<-2$, $-2<x<2$ and $x>2$, with a constant $C$ that may be different on each. For $-2<x<2$, $x-2<0<x+2$, so this is $\frac14\ln\frac{2-x}{2+x}+C$. Its derivative is $\frac14\left(\frac{-1}{2-x}-\frac1{2+x}\right)=\frac14\left(\frac1{x-2}-\frac1{x+2}\right)=\frac14\cdot\frac4{x^2-4}$.
+%@ ans-kc2 | ANT(log(sqrt((x-2)**2))/4-log(sqrt((x+2)**2))/4,1/(x**2-4),[-5,-1,1,3]) == 0 and ANT(log((2-x)/(2+x))/4,1/(x**2-4),[-1,0,1]) == 0 | =\frac14\cdot\frac4{x^2-4}$
 
-  \item[Knowledge Check \ref{kc:kc3}.] The integrand $\sec^2x\ge1$ is positive, so $\int_0^\pi\sec^2x\,dx\ge\pi>0$, and the value $0$ is impossible. The hypothesis that fails is that $f$ be continuous on $[a,b]$: $\sec^2x$ is undefined, and unbounded, at $x=\frac\pi2$ (and $\tan x$ is undefined there too). Here the break is infinite, not a jump, and the integral is an improper one that diverges.
+  \item[Knowledge Check \ref{kc:kc3}.] The integrand $\sec^2x\ge1$ is positive wherever it is defined, so if the integral existed it would be at least $\pi>0$, and the value $0$ is impossible. The hypothesis that fails is that $f$ be continuous on $[a,b]$: $\sec^2x$ is undefined, and unbounded, at $x=\frac\pi2$ (and $\tan x$ is undefined there too). The subtraction $\tan\pi-\tan0=0$ is the naive $F(b)-F(a)$ with $F=\tan$: it uses an antiderivative that has an infinite break inside $[0,\pi]$. Here the break is infinite, not a jump, and for $0\le t<\frac\pi2$, $\int_0^t\sec^2x\,dx=\tan t\to+\infty$ as $t\to\frac\pi2^-$, so the integral diverges. (A computer algebra system such as SymPy~1.14.0 does not report $0$; the ``program'' in the question is hypothetical, and the example shows what a careless subtraction would give.)
+%@ ans-kc3 | ANT(tan(x),sec(x)**2,[Q(1,2),1,2,3]) == 0 and NUM(tan(pi)-tan(0),0) == 0 and NUM(1/cos(0)**2,1) == 0 | $\int_0^t\sec^2x\,dx=\tan t\to+\infty$
 
-  \item[Pause and think \ref{think:why}.] Analytical evaluation is done by people, and people make slips: a misprint in the table, an interchanged sign, the wrong entry when two entries differ by the sign of a constant (as (T3) and (T4) do), a condition ($b>0$, $x>0$, $a\ne0$) that was overlooked, or a mistake in your own copying of the constants. Differentiating takes one line, using rules you already know, and settles the question for \emph{this} integrand on \emph{this} interval; an undetected error propagates into every later use of the result, such as a volume, a probability or a bridge load. So the check is cheap and the error is expensive.
+  \item[Pause and think \ref{think:why}.] Analytical evaluation is done by people, and people make slips: a misprint in the table, an interchanged sign, the wrong entry when two entries differ by the sign of a constant (as (T3) and (T4) do), a condition ($b>0$, $x>0$, $a\ne0$) that was overlooked, or a mistake in your own copying of the constants. Differentiating takes one line, using rules you already know, and settles the question for \emph{this} integrand: for example, differentiating $\frac13\ln\frac{s-3}{s+3}$ in Example~\ref{ex:b2} returned $\frac1{x\sqrt{4x+9}}$ in three lines. An undetected error propagates into every later use of the result, such as a volume, a probability or a bridge load. So the check is cheap and the error is expensive. One more point: differentiation checks the \emph{formula}; it does not check the \emph{domain}. Entry (T5) differentiates correctly everywhere that it is defined, yet Example~\ref{ex:b12} shows it cannot be used across $x=\frac{3\pi}2$. So after differentiating, read the entry's conditions again and compare them with your interval.
 
-  \item[Pause and think \ref{think:atan}.] Where $\tan x$ is defined, $\tan^{-1}(\tan x)$ equals $x$ only for $-\frac\pi2<x<\frac\pi2$; on $\left(\frac\pi2,\frac{3\pi}2\right)$ it equals $x-\pi$ (the tangent has period $\pi$ and $\tan^{-1}$ returns values in $\left(-\frac\pi2,\frac\pi2\right)$). So $F(x)=\tan^{-1}(\tan x)$ has derivative $1$ on each interval but jumps: $F\left(\frac\pi2^-\right)=\frac\pi2$ and $F\left(\frac\pi2^+\right)=-\frac\pi2$, a jump of $-\pi$. From $0$ to $\pi$, the naive value is $F(\pi)-F(0)=\tan^{-1}(0)-\tan^{-1}(0)=0$, not $\pi$. Theorem~\ref{thm:break}(2) corrects it: $0-(-\pi)=\pi$, which is $\int_0^\pi1\,dx$. The lesson: a substitution $u=g(x)$ with $g$ not one-to-one on the interval (here $\tan$) gives an antiderivative valid only where $g$ is monotone.
-%@ ans-atan | NUM(atan(tan(Q(1,3))),Q(1,3)) == 0 and NUM(atan(tan(Q(1,1)+Q(7,5))) ,Q(1,1)+Q(7,5)-pi) == 0 and NUM(atan(tan(pi))-atan(tan(0))-(-pi),pi) == 0 | which is $\int_0^\pi1\,dx$. The lesson: a substitution $u=g(x)$ with $g$ not one-to-one on the interval (here $\tan$) gives an antiderivative valid only where $g$ is monotone.
+  \item[Pause and think \ref{think:atan}.] \emph{What $\tan^{-1}(\tan x)$ gives.} The function $\tan^{-1}$ returns values in $\left(-\frac\pi2,\frac\pi2\right)$. For $-\frac\pi2<x<\frac\pi2$, $\tan^{-1}(\tan x)=x$. For $\frac\pi2<x<\frac{3\pi}2$ we have $x-\pi\in\left(-\frac\pi2,\frac\pi2\right)$ and $\tan(x-\pi)=\tan x$ (period $\pi$), so $\tan^{-1}(\tan x)=x-\pi$. So $F(x)=\tan^{-1}(\tan x)$ has $F'=1$ on each interval but jumps at $x=\frac\pi2$: $F\left(\frac\pi2^-\right)=\frac\pi2$ and $F\left(\frac\pi2^+\right)=-\frac\pi2$, a jump of $-\pi$ (Figure below). From $0$ to $\pi$ the naive value is $F(\pi)-F(0)=\tan^{-1}(0)-\tan^{-1}(0)=0$, not $\pi$. \emph{The repair.} The integrand is $\frac{\sec^2x}{1+\tan^2x}=\cos^2x\sec^2x=1$ wherever $\tan x$ is defined; defining it to be $1$ at $\frac\pi2$ makes it continuous on $[0,\pi]$ (a removable gap). Theorem~\ref{thm:break}(2) with $c=\frac\pi2$ gives $F(\pi)-F(0)-\left[F\left(\frac\pi2^+\right)-F\left(\frac\pi2^-\right)\right]=0-(-\pi)=\pi$, which is $\int_0^\pi1\,dx$. The lesson: a substitution $u=g(x)$ with $g$ not one-to-one on the interval (here $\tan$) gives an antiderivative valid only where $g$ is monotone.
+%@ ans-atan | NUM(atan(tan(Q(1,3))),Q(1,3)) == 0 and NUM(atan(tan(Q(1,1)+Q(7,5))),Q(1,1)+Q(7,5)-pi) == 0 and NUM(atan(tan(pi))-atan(tan(0))-(-pi),pi) == 0 and simplify(1/cos(x)**2/(1+tan(x)**2)-1) == 0 | which is $\int_0^\pi1\,dx$. The lesson: a substitution $u=g(x)$ with $g$ not one-to-one on the interval (here $\tan$) gives an antiderivative valid only where $g$ is monotone.
 
-  \item[Pause and think \ref{think:special}.] (i) It gives a \emph{number} on demand: $\operatorname{erf}$ is built into calculators and software, which return $\frac{\sqrt\pi}2\operatorname{erf}(1)\approx0.7468241328$ to as many digits as asked, with a guaranteed accuracy. (ii) It gives \emph{properties} you can use without integrating: $\operatorname{erf}$ is odd, increasing, has derivative $\frac2{\sqrt\pi}e^{-y^2}$ (the Fundamental Theorem of Calculus), and the same function reappears whenever $\int e^{-t^2}\,dt$ does (in probability, for the normal distribution, and in heat flow), so results and values can be reused. It does \emph{not} give an elementary formula (Section~8.6).
-%@ ans-special | simplify(diff(erf(x),x)-2*exp(-x**2)/sqrt(pi)) == 0 and simplify(erf(-x)+erf(x)) == 0 and NUM(sqrt(pi)*erf(1)/2,Integral(exp(-x**2),(x,0,1))) == 0 | and the same function reappears whenever $\int e^{-t^2}\,dt$ does (in probability, for the normal distribution, and in heat flow), so results and values can be reused. It does \emph{not} give an elementary formula (Section~8.6).
+\begin{center}
+\begin{tikzpicture}[x=1.4cm,y=0.9cm]
+  \draw[->] (-0.3,0) -- (3.6,0) node[right] {$x$};
+  \draw[->] (0,-2.2) -- (0,3.6) node[above] {$y$};
+  \draw[thick,red!70!black,dashed] (0,0) -- (3.141593,3.141593);
+  \draw[very thick,blue!70!black] (0,0) -- (1.570796,1.570796);
+  \draw[very thick,blue!70!black] (1.570796,-1.570796) -- (3.141593,0);
+  \draw[dotted] (1.570796,-1.8) -- (1.570796,1.9);
+  \fill (1.570796,1.570796) circle (2pt) node[above left,font=\small] {$\left(\frac\pi2,\frac\pi2\right)$};
+%@ f-atan-a | NUM(atan(oo),pi/2) == 0 | \pi2\right)$};
+  \fill (1.570796,-1.570796) circle (2pt) node[below left,font=\small] {$\left(\frac\pi2,-\frac\pi2\right)$};
+%@ f-atan-b | NUM(atan(-oo),-pi/2) == 0 | -\frac\pi2\right)$};
+  \fill (3.141593,0) circle (2pt);
+%@ f-atan-c | NUM(atan(tan(pi)),0) == 0 | ) circle (2pt);
+  \node[right,font=\small] at (1.72,0.6) {jump $-\pi$};
+  \node[above,font=\small] at (3.141593,0.05) {$\pi$};
+  \node[blue!70!black,font=\small] at (2.6,-1.3) {$\arctan(\tan x)$};
+  \node[red!70!black,font=\small] at (0.55,1.5) {$y=x$};
+\end{tikzpicture}\\*[4pt]
+\small The graph of $F(x)=\tan^{-1}(\tan x)$ on $[0,\pi]$ (blue) against $y=x$ (red, dashed). The slope is $1$ on both pieces, but the right piece starts $\pi$ lower, so $F(\pi)-F(0)=0$ while $\int_0^\pi1\,dx=\pi$.
+\end{center}
+
+  \item[Pause and think \ref{think:special}.] (i) It gives a \emph{number} on demand: $\operatorname{erf}$ is built into calculators and software, which return $\frac{\sqrt\pi}2\operatorname{erf}(1)\approx0.7468241328$ to as many digits as asked, with a guaranteed accuracy. (ii) It gives \emph{properties} you can use without integrating: $\operatorname{erf}$ is odd, increasing, has derivative $\frac2{\sqrt\pi}e^{-y^2}$ (the Fundamental Theorem of Calculus), and the same function reappears whenever $\int e^{-t^2}\,dt$ does (in probability, for the normal distribution, and in heat flow), so results and values can be reused. (iii) It gives a \emph{check}: the number must lie in the proved bracket $\frac23\le\int_0^1e^{-x^2}dx\le\frac\pi4$ of Example~\ref{ex:m11}. It does \emph{not} give an elementary formula (Section~8.6).
+%@ ans-special | simplify(diff(erf(x),x)-2*exp(-x**2)/sqrt(pi)) == 0 and simplify(erf(-x)+erf(x)) == 0 and NUM(sqrt(pi)*erf(1)/2,Integral(exp(-x**2),(x,0,1))) == 0 | and the same function reappears whenever $\int e^{-t^2}\,dt$ does (in probability, for the normal distribution, and in heat flow), so results and values can be reused.
 \end{description}
 
 \end{document}
