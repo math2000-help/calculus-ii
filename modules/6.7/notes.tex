@@ -1,0 +1,1953 @@
+\documentclass[11pt]{article}
+\usepackage[notes]{calc}
+\calcmodule{6}{7}{Physical Applications}
+\calcxdoc{6.1}
+\calcxdoc{6.2}
+\calcxdoc{6.3}
+\calcxdoc{6.5}
+\calcxdoc{6.6}
+\calcxapp
+
+\begin{document}
+\setlength{\emergencystretch}{3em}
+
+\section{Physical Applications}
+
+\begin{guide}
+How much does a bar weigh if it gets denser toward one end? How much work does it take to stretch a spring, to wind in a chain, to pump a tank empty? What is the total force of the water on a dam or on a window of a pool? In every one of these problems something that is easy for a \emph{small} piece (mass is density times length, work is force times distance, force is pressure times area) must be added over a \emph{variable} situation. We do this once and for all with a single idea: cut into slices, bound each slice between its least and greatest value, add, and squeeze. We state plainly the few physical facts we assume (the mass of a uniform bar, work equals force times distance for a constant force, the pressure of water at depth $d$ is $\rho g d$), prove that the formulas follow, and then solve the standard problems: mass of a thin bar, springs, chains, buckets, pumping tanks of every shape, and force on dams and windows. Each answer is checked against a case that can be done without calculus.
+\end{guide}
+
+\textbf{By the end of this section you should be able to:}
+\begin{itemize}
+  \item say what physical facts are assumed (mass, work, pressure) and what is proved, and prove that mass is $\int\rho$, that work is $\int F$, that lifting work is $g\int\lambda\,D$ and that fluid force is $\rho g\int(\text{depth})\,(\text{width})$;
+  \item find the mass and the average density of a bar with a variable or piecewise density;
+  \item find the work to stretch or compress a spring, also from a position that is not the equilibrium, and the work to lift a chain, a cable or a leaking bucket;
+  \item set up and evaluate a pumping problem for a tank of any shape: choose the origin, find the cross-sectional area $A(y)$ and the distance $D(y)$ that each layer is lifted;
+  \item find the force on a dam or a window from its width function, and explain how the orientation of a plate changes the force;
+  \item check an answer against a bound (a bar between two constant densities; work between ``all water lifted from the top'' and ``all water lifted from the bottom''; force between the pressures at the top and bottom of a plate) and against a case of ``force $=$ pressure $\times$ area'' or ``work $=$ weight $\times$ height''.
+\end{itemize}
+
+\medskip\textbf{How to read the worked solutions.} Each solution starts with a line headed \emph{Why this method}: what we use, and what we considered and rejected, with the reason. The work then goes in named steps. (1)~\emph{Sketch:} the object; the axis with its \emph{direction} and its \emph{origin}; a typical thin slice at a sample point (green) with its thickness $\Delta x$ or $\Delta y$; the distance $D(y)$ that the slice moves, or its depth (orange); the outlet or the surface level (red, dashed). (2)~\emph{Hypotheses:} the density, the force, the cross-sectional area or the width is continuous on the whole \emph{closed} interval (tested at both end points), and the distance or the depth is $\ge0$ on the whole interval (its sign is checked, not assumed). (3)~\emph{Variable:} which letter, where its origin is, which way it points. (4)~\emph{The slice as a function:} mass, force, volume, width, distance or depth, with units. (5)~\emph{Integrand} with its units, and the \emph{limits} with their physical meaning. (6)~\emph{Antiderivative,} checked by differentiating; for a substitution the new limits. (7)~\emph{Evaluation.} Each solution ends with a \emph{Conclusion}, with units, and a \emph{Check}: a bound (the smallest and the largest distance or depth times the total weight or area), a second choice of coordinate, a Riemann sum, or an average-depth comparison that needs nothing from later sections. When the formula for the distance or the depth changes inside the object (a tank that is half full, a dam with a bend, a window that crosses a level), the example says where it changes, splits the integral there, and adds the pieces because the work or the force over adjacent pieces adds (Theorem~\ref{thm:squeezeA}). In a displayed calculation the reason for a line stands in the right-hand column, and units are carried through every line (kg, m, N, J). A rounded decimal is marked ``rounded up'' or ``rounded down''.
+
+\medskip\textbf{Numerical values.} Almost every answer of this section is exact. When a decimal is quoted, it was computed by adaptive quadrature (SymPy~1.14.0 with mpmath~1.3.0, 30 digits) or from the exact expression, and it is checked independently against a Riemann sum or a slice sum. The quoted decimal is rounded to the digits shown and is marked up or down; a \emph{bound} is rounded outward: a lower bound is rounded down and an upper bound up, so that the rounded bound is still true. No program output is printed in this section.
+
+\medskip\textbf{Letters with two meanings.} \emph{Density.} In Theorems~\ref{thm:squeezeA} to~\ref{thm:massbounds} the symbol $\rho(x)$ is a \emph{linear} density in kg/m; from Theorem~\ref{thm:pump} on, $\rho$ is the (constant) density of a fluid in kg/m$^3$, and a mass per unit height is called $\lambda(y)$. \emph{Constants and indices.} The constant $k$ of a spring (N/m) is not the index $k$ of a piece in the proofs of the squeeze theorems; $K$ is a Lipschitz constant. \emph{Masses.} In the bounds $m_I\le\rho\le M_I$ the letters are least and greatest \emph{density}; $m$ is also the mass of a bar and $M$ the mass of a body. \emph{Radii.} $r$ is always a radius (of a cylinder, a cone or a window), never a rate: the rate at which a bucket leaks is written in words in Example~\ref{ex:e5}. \emph{Depth and height.} $d$ is the depth below the surface, $y$ a height; in a dam example $D(y)$ is the depth and in a pumping example the distance that a layer is lifted. $h$ is the level of an outlet, and also the height through which a body is lifted in Theorem~\ref{thm:checks}. The theorem boxes keep their letters, and each proof says which meaning is used.
+
+\medskip\textbf{What is assumed and what is quoted.} \emph{Assumed, as physics:} the nine statements (M1) to (M3), (W1) to (W4), (P1) to (P3) of Definition~\ref{def:assume}; Hooke's law for a spring (it is a property of the spring, not a theorem); that a fluid is at rest and incompressible, so that a volume $V$ of fluid of density $\rho$ has mass $\rho V$ (the volume form of (M1)); and that work is done by the force that you apply \emph{slowly}, so that it balances the opposing force (gravity or the spring). The meaning of area, (A1) to (A3), is that of Section~6.2 and the meaning of volume, (V1) to (V3), that of Section~6.3. \emph{Quoted from Calculus~I:} the Extreme Value, Intermediate Value and Mean Value Theorems; the Fundamental Theorem of Calculus; the substitution rule; the Chain Rule and the derivative rules for powers and $e^x$; that the integral is linear, additive over adjacent intervals and preserves inequalities (Theorem~\ref{6.1-thm:ineq}); the area $\pi r^2$ of a disk; similar triangles and Pythagoras' theorem; and fact (F4) of Section~6.5, that every Riemann sum of a continuous function is close to its integral once the pieces are short. \emph{Used by number:} Theorem~\ref{6.2-thm:yslice} (area by horizontal strips) and Theorem~\ref{6.3-thm:yslice} (volume by slicing along the $y$-axis). Nothing from a later section is used; in particular this section does \emph{not} use integration by parts, trigonometric substitution or hyperbolic functions.
+
+\medskip
+The flowchart is a map for the problems of this section. Read each row from left to right.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[draw,rounded corners,align=center,text width=13.6cm,font=\small] (T) at (6.6,0) {Draw the object, an axis with its direction and an origin; check that the density, force, area or width is continuous and the distance or depth is $\ge0$.};
+  \node[font=\small\bfseries] at (1.5,-1.3) {problem};
+  \node[font=\small\bfseries] at (5.2,-1.3) {the slice};
+  \node[font=\small\bfseries] at (8.8,-1.3) {distance or depth};
+  \node[font=\small\bfseries] at (12.0,-1.3) {integrate};
+  \node[draw,rounded corners,align=center,text width=2.7cm,font=\small] (A1) at (1.5,-2.5) {mass of a bar};
+  \node[draw,rounded corners,align=center,text width=3.4cm,font=\small] (B1) at (5.2,-2.5) {length $dx$ at $x$, mass $\rho(x)\,dx$};
+  \node[draw,rounded corners,align=center,text width=3.2cm,font=\small] (C1) at (8.8,-2.5) {none};
+  \node[draw,rounded corners,align=center,text width=3.0cm,font=\small] (D1) at (12.0,-2.5) {$\int_a^b\rho(x)\,dx$};
+  \node[draw,rounded corners,align=center,text width=2.7cm,font=\small] (A2) at (1.5,-4.2) {spring};
+  \node[draw,rounded corners,align=center,text width=3.4cm,font=\small] (B2) at (5.2,-4.2) {step $dx$ with force $F(x)=kx$};
+  \node[draw,rounded corners,align=center,text width=3.2cm,font=\small] (C2) at (8.8,-4.2) {the step $dx$ itself};
+  \node[draw,rounded corners,align=center,text width=3.0cm,font=\small] (D2) at (12.0,-4.2) {$\int_a^bF(x)\,dx$};
+  \node[draw,rounded corners,align=center,text width=2.7cm,font=\small] (A3) at (1.5,-5.9) {lifting a chain, cable or bucket};
+  \node[draw,rounded corners,align=center,text width=3.4cm,font=\small] (B3) at (5.2,-5.9) {length $dy$ at $y$, mass $\lambda(y)\,dy$};
+  \node[draw,rounded corners,align=center,text width=3.2cm,font=\small] (C3) at (8.8,-5.9) {$D(y)$ to the final level};
+  \node[draw,rounded corners,align=center,text width=3.0cm,font=\small] (D3) at (12.0,-5.9) {$g\int_a^b\lambda(y)D(y)\,dy$};
+  \node[draw,rounded corners,align=center,text width=2.7cm,font=\small] (A4) at (1.5,-7.6) {pumping a tank};
+  \node[draw,rounded corners,align=center,text width=3.4cm,font=\small] (B4) at (5.2,-7.6) {layer $dy$ at $y$, mass $\rho A(y)\,dy$};
+  \node[draw,rounded corners,align=center,text width=3.2cm,font=\small] (C4) at (8.8,-7.6) {$D(y)=h-y$ to the outlet};
+  \node[draw,rounded corners,align=center,text width=3.0cm,font=\small] (D4) at (12.0,-7.6) {$\rho g\int_a^bA(y)D(y)\,dy$};
+  \node[draw,rounded corners,align=center,text width=2.7cm,font=\small] (A5) at (1.5,-9.3) {force on a dam or window};
+  \node[draw,rounded corners,align=center,text width=3.4cm,font=\small] (B5) at (5.2,-9.3) {strip $dy$ at $y$, area $w(y)\,dy$};
+  \node[draw,rounded corners,align=center,text width=3.2cm,font=\small] (C5) at (8.8,-9.3) {depth $D(y)$ below the surface};
+  \node[draw,rounded corners,align=center,text width=3.0cm,font=\small] (D5) at (12.0,-9.3) {$\rho g\int_a^bD(y)w(y)\,dy$};
+  \foreach \k in {1,2,3,4,5}{
+    \draw[->] (A\k.east) -- (B\k.west);
+    \draw[->] (B\k.east) -- (C\k.west);
+    \draw[->] (C\k.east) -- (D\k.west);
+  }
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} What is the slice, what is the distance or depth, and what is integrated, for each kind of problem of this section.}
+\end{center}
+
+% ---------------------------------------------------------------------
+\subsection*{What is assumed and what is proved}
+
+Sections 6.1 to 6.6 took the \emph{meaning} of area, volume and length for granted at a few places and said so. We do the same for physics, and we say plainly what is assumed. Masses are in kilograms (kg), lengths in metres (m), forces in newtons (N, the force that gives $1\,\text{kg}$ an acceleration of $1\,\text{m/s}^2$), work in joules (J, $1\,\text{N}\cdot\text{m}$), and $g=9.8\,\text{m/s}^2$, so a mass of $\mu$ kg weighs $\mu g$ newtons. Water has density $\rho=1000\,\text{kg/m}^3$.
+
+\begin{defn}{Physical assumptions}{assume}
+\textbf{Mass.} \textbf{(M1)} A straight bar of length $\ell$ and \emph{uniform} linear density $\sigma$ (kg per metre) has mass $\sigma\ell$. \textbf{(M2)} If a bar is cut into pieces, the masses of the pieces add up to the mass of the bar. \textbf{(M3)} The density $\rho(x)$ of a bar is its mass per unit length at $x$: if on a piece $I$ of the bar the density is everywhere between $m$ and $M$, then the mass of that piece is between $m\,\abs I$ and $M\,\abs I$, where $\abs I$ is the length of $I$.
+
+\textbf{Work.} \textbf{(W1)} A constant force $F$ along the $x$-axis (positive if it points in the positive direction) that moves an object from $x=a$ to $x=b$ does the work $F\,(b-a)$. \textbf{(W2)} Work adds when a motion is cut into stages, and the work for the reversed motion has the opposite sign. \textbf{(W3)} If during a motion over a stretch $I$ in the positive direction the force is everywhere between $m$ and $M$, then the work is between $m\,\abs I$ and $M\,\abs I$. \textbf{(W4)} If a body of mass $\mu$ is lifted vertically and each of its points is lifted through a distance between $d_1$ and $d_2$, the work is between $\mu g\,d_1$ and $\mu g\,d_2$, and it is exactly $\mu g\,d$ if every point is lifted through the same distance $d$ (a rigid body).
+
+\textbf{Fluid.} \textbf{(P1)} The force that a fluid of density $\rho$ exerts on a flat horizontal surface of area $A$ at depth $d$ is the weight $\rho g\,d\,A$ of the column of fluid above it; the \emph{pressure} (force per unit area) is $\rho g d$ and it has the same magnitude in all directions, so the pressure on a vertical wall at depth $d$ is also $\rho g d$. \textbf{(P2)} If the pressure on a flat piece of surface of area $A$ is everywhere between $p_1$ and $p_2$, the force on it is between $p_1A$ and $p_2A$ (it is $pA$ if the pressure is the constant $p$). \textbf{(P3)} Forces on pieces of a surface add.
+\end{defn}
+
+\begin{remark}[What is assumed and what is proved]
+\emph{Assumed (the physics):} (M1) to (M3), (W1) to (W4), (P1) to (P3), and the meaning of area (A1) to (A3) of Section~6.2 and of volume (V1) to (V3) of Section~6.3. These say how mass, work and pressure behave for a uniform bar, a constant force and a flat surface; Pascal's observation that the pressure at a point is the same in all directions is part of (P1) and is not proved here. \emph{Proved below:} that mass is $\int\rho\,dx$ (Theorem~\ref{thm:mass}), work is $\int F\,dx$ (Theorem~\ref{thm:work}), the work to lift a body is $g\int\lambda(y)D(y)\,dy$ (Theorem~\ref{thm:lift}), the force on a vertical plate is $\int p(y)\,w(y)\,dy$ (Theorem~\ref{thm:force}), the bounds, and the consistency checks of Theorem~\ref{thm:checks}. \emph{Calculus~I facts used:} the Extreme Value Theorem, the Fundamental Theorem of Calculus, the substitution rule, that the integral is additive and preserves inequalities (Theorem~\ref{6.1-thm:ineq}), the area $\pi r^2$ of a disk, and (F4) of Section~6.5: for a continuous $h$, every Riemann sum $\sum h(\xi_k)\Delta x_k$ (with $\xi_k$ in the $k$th subinterval) is as close as we like to $\int_a^bh$ once every $\Delta x_k$ is small enough. Water is assumed to be at rest (hydrostatics) and incompressible, so $\rho$ is constant.
+\end{remark}
+
+\medskip\textbf{Three remarks on the assumptions.} \emph{(1) What is not in the list.} The mass of a piece of a fluid is its density times its volume; this is (M1) for a body that is not a bar, and it is assumed in the same way. Hooke's law is assumed for each spring. (W2) is used for the parts of one body as well as for the stages of one motion: the work on a body is the sum of the works on its parts. \emph{(2) Why (M3), (W3), (P2) are the heart.} Each says that a quantity attached to a small piece lies between a least and a greatest value (least and greatest density, force or pressure on the piece). That is all the proofs below use; they never use the value of the quantity inside the piece. \emph{(3) Slow motion.} In (W1) to (W4) the force is the force that you apply while the object moves slowly; if the object were accelerated, extra work would go into its kinetic energy (words only; a later course).
+
+% ---------------------------------------------------------------------
+\subsection*{Slice, add, squeeze}
+
+All four formulas of this section come from one idea, which we prove twice (once for a density per unit length, once for a product of a density and a distance). A quantity $Q(I)$ belongs to every closed subinterval $I=[u,v]$ of $[a,b]$ (the mass of a piece of bar, the work to lift a layer, the force on a strip). We say $Q$ is \emph{additive} if $Q([u,w])=Q([u,v])+Q([v,w])$ whenever $u<v<w$. We bound each $Q(I)$ between a lower and an upper value, cut $[a,b]$ into $n$ pieces of equal length $\Delta=(b-a)/n$, add the bounds, and let $n\to\infty$.
+
+\begin{thm}{Slice, add, squeeze: density form}{squeezeA}
+Let $\rho$ be continuous on $[a,b]$ and let $Q$ be additive. Suppose that for every subinterval $I$ we have $m_I\,\abs I\le Q(I)\le M_I\,\abs I$, where $m_I$ and $M_I$ are the least and the greatest value of $\rho$ on $I$. Then
+\[
+Q([a,b])=\int_a^b\rho(x)\,dx .
+\]
+\end{thm}
+\begin{proof}
+\emph{Hypotheses used.} $\rho$ continuous (Extreme Value Theorem, (F4)); $Q$ additive; the two-sided bound for every subinterval.
+
+\medskip\emph{Step 1 (the pieces).} Let $n$ be a positive integer, $\Delta=(b-a)/n$, and $I_k=[a+(k-1)\Delta,\,a+k\Delta]$ for $k=1,\dots,n$. These are $n$ adjacent intervals of length $\Delta$ whose union is $[a,b]$.
+
+\medskip\emph{Step 2 (additivity for $n$ pieces).} Additivity is stated for two pieces. By induction on $n$: $Q([a,b])=Q([a,a+\Delta])+Q([a+\Delta,b])$ and the second term is split again, and so on, so that
+\[
+Q([a,b])=\sum_{k=1}^nQ(I_k).
+\]
+
+\medskip\emph{Step 3 (extreme points).} $\rho$ is continuous on the closed interval $I_k$, so by the Extreme Value Theorem there are points $s_k$ and $s_k'$ in $I_k$ with $\rho(s_k)=m_{I_k}$ and $\rho(s_k')=M_{I_k}$.
+
+\medskip\emph{Step 4 (the sandwich).} The hypothesis for $I_k$ reads $\rho(s_k)\,\Delta\le Q(I_k)\le\rho(s_k')\,\Delta$. Adding over $k$ and using Step 2,
+\[
+\sum_{k=1}^n\rho(s_k)\,\Delta\;\le\;Q([a,b])\;\le\;\sum_{k=1}^n\rho(s_k')\,\Delta .
+\]
+
+\medskip\emph{Step 5 (both sums are Riemann sums).} The left sum is a Riemann sum of the continuous function $\rho$ for the partition into the $I_k$, with the points $s_k\in I_k$; the right sum is the same with the points $s_k'$. By (F4), given $\varepsilon>0$ both sums are within $\varepsilon$ of $\int_a^b\rho$ as soon as $n$ is large enough.
+
+\medskip\emph{Step 6 (squeeze).} For such $n$, $\int_a^b\rho-\varepsilon<Q([a,b])<\int_a^b\rho+\varepsilon$. The number $Q([a,b])$ does not depend on $n$ or on $\varepsilon$, and $\varepsilon>0$ is arbitrary, so $Q([a,b])=\int_a^b\rho$. (This is the squeeze used for arc length in Theorem~\ref{6.5-thm:arclen} and for surface area in Theorem~\ref{6.6-thm:surf}.)
+\end{proof}
+
+The next form is for quantities in which a distance or a depth multiplies a mass or an area. A function $D$ is called $K$-\emph{Lipschitz} if $\abs{D(y)-D(z)}\le K\,\abs{y-z}$ for all $y,z$; a linear function $D(y)=\pm y+c$ is $1$-Lipschitz, and $D(y)=\rho g\,(H-y)$ is $\rho g$-Lipschitz.
+
+\begin{thm}{Slice, add, squeeze: weighted form}{squeezeB}
+Let $\lambda\ge0$ be continuous on $[a,b]$, let $D$ be $K$-Lipschitz on $[a,b]$, and let $Q$ be additive. For a subinterval $I$ put $\Lambda(I)=\int_I\lambda$ and let $D_{\min}(I)$, $D_{\max}(I)$ be the least and the greatest value of $D$ on $I$. Suppose that for every subinterval $I$
+\[
+D_{\min}(I)\,\Lambda(I)\;\le\;Q(I)\;\le\;D_{\max}(I)\,\Lambda(I).
+\]
+Then
+\[
+Q([a,b])=\int_a^b\lambda(y)\,D(y)\,dy .
+\]
+\end{thm}
+\begin{proof}
+\emph{Hypotheses used.} $\lambda\ge0$ continuous; $D$ Lipschitz, hence continuous, so $D_{\min}$ and $D_{\max}$ exist; $Q$ additive; the two-sided bound for every subinterval. The sign $\lambda\ge0$ is used in Step~2, and the Lipschitz condition in Step~1.
+
+\medskip\emph{Step 1 (the values of $D$ on a short piece differ little).} Let $n$ and $\Delta$ be as before and $I_k$ the $k$th piece. Fix $y\in I_k$. The least value $D_{\min}(I_k)=D(z)$ for some $z\in I_k$ (Extreme Value Theorem), and $\abs{y-z}\le\Delta$, so $D(y)-D_{\min}(I_k)=D(y)-D(z)\le K\Delta$. In the same way $D_{\max}(I_k)-D(y)\le K\Delta$. Hence
+\[
+D(y)-K\Delta\le D_{\min}(I_k)\quad\text{and}\quad D_{\max}(I_k)\le D(y)+K\Delta\qquad(y\in I_k).
+\]
+
+\medskip\emph{Step 2 (multiply by $\lambda\ge0$ and integrate over $I_k$).} Multiplying by $\lambda(y)\ge0$ keeps the inequalities, and the integral over $I_k$ preserves them (Theorem~\ref{6.1-thm:ineq}); since $\int_{I_k}\lambda=\Lambda(I_k)$,
+\[
+\int_{I_k}D\lambda-K\Delta\,\Lambda(I_k)\le D_{\min}(I_k)\Lambda(I_k)\le Q(I_k)\le D_{\max}(I_k)\Lambda(I_k)\le\int_{I_k}D\lambda+K\Delta\,\Lambda(I_k).
+\]
+The two middle inequalities are the hypothesis.
+
+\medskip\emph{Step 3 (add over the pieces).} By additivity of $Q$ (as in Step~2 of the previous proof) and additivity of the integral over adjacent intervals,
+\[
+\int_a^bD\lambda-K\Delta\int_a^b\lambda\;\le\;Q([a,b])\;\le\;\int_a^bD\lambda+K\Delta\int_a^b\lambda .
+\]
+
+\medskip\emph{Step 4 (squeeze).} The numbers $Q([a,b])$, $\int_a^bD\lambda$ and $\int_a^b\lambda$ do not depend on $n$, while $\Delta=(b-a)/n\to0$. So the two outer terms tend to $\int_a^bD\lambda$ and $Q([a,b])=\int_a^bD\lambda$. (If $K=0$ the bound is exact already.)
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1.7cm,y=0.75cm]
+  \draw[->] (-0.3,0) -- (3.5,0) node[right] {$x$};
+  \draw[->] (0,-0.3) -- (0,4.7) node[above] {$\rho$};
+  \draw[dashed,red!70!black] (0,0) rectangle (1,4);
+  \draw[dashed,red!70!black] (1,0) rectangle (2,1);
+  \draw[dashed,red!70!black] (2,0) rectangle (3,0.4444);
+  \draw[fill=blue!15,draw=blue!60!black] (0,0) rectangle (1,1);
+  \draw[fill=blue!15,draw=blue!60!black] (1,0) rectangle (2,0.4444);
+  \draw[fill=blue!15,draw=blue!60!black] (2,0) rectangle (3,0.25);
+  \draw[very thick,domain=0:3,samples=40,variable=\t] plot ({\t},{4/((1+\t)*(1+\t))});
+  \node[font=\small,right] at (0.45,3.2) {$\rho(x)$};
+  \draw[->,gray] (0.55,2.95) -- (0.42,2.2);
+  \fill (0,4) circle (2pt) node[above right,font=\small] {$(0,4)$};
+%@ f1-p0 | Integer(4)/(1+0)**2 == 4 | circle (2pt) node[above right,font=\small] {$(0,4)$};
+  \fill (1,1) circle (2pt) node[above right,font=\small] {$(1,1)$};
+%@ f1-p1 | Integer(4)/(1+1)**2 == 1 | circle (2pt) node[above right,font=\small] {$(1,1)$};
+  \fill (2,0.4444) circle (2pt);
+%@ f1-p2 | Integer(4)/(1+2)**2 == Q(4,9) | \fill (2,0.4444) circle (2pt);
+  \fill (3,0.25) circle (2pt);
+%@ f1-p3 | Integer(4)/(1+3)**2 == Q(1,4) | \fill (3,0.25) circle (2pt);
+  \draw (1,-0.1) -- (1,0.1) (2,-0.1) -- (2,0.1) (3,-0.1) -- (3,0.1);
+  \node[font=\small,below] at (1,-0.15) {$1$};
+  \node[font=\small,below] at (2,-0.15) {$2$};
+  \node[font=\small,below] at (3,-0.15) {$3$};
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} The idea of Theorem~\ref{thm:squeezeA} for $\rho(x)=\dfrac4{(1+x)^2}$ on $[0,3]$ with three pieces. On each piece the mass lies between the lower rectangle (least density, shaded) and the upper rectangle (greatest density, dashed): $1+\frac49+\frac14=\frac{61}{36}$ and $4+1+\frac49=\frac{49}9$. With more pieces the two sums squeeze together on the mass, $3$ (Example~\ref{ex:e1}).}
+%@ f1-sums | 1+Q(4,9)+Q(1,4) == Q(61,36) and 4+1+Q(4,9) == Q(49,9) and integrate(4/(1+x)**2,(x,0,3)) == 3 | \ref{ex:e1}).}
+\end{center}
+
+% ---------------------------------------------------------------------
+\newpage
+\subsection*{Mass of a thin bar}
+
+\begin{thm}{The mass of a thin bar}{mass}
+A thin bar or wire lies along the interval $a\le x\le b$ and has a continuous linear density $\rho(x)$ (in kilograms per metre). Then its mass is
+\[
+m=\int_a^b\rho(x)\,dx .
+\]
+If the density is continuous on each of finitely many adjacent intervals but jumps at their end points, the mass is the sum of the integrals over the intervals.
+\end{thm}
+\begin{proof}
+\emph{Hypotheses used.} $\rho$ continuous on $[a,b]$ (or on each of finitely many adjacent intervals); (M2) and (M3).
+
+\medskip\emph{Step 1 (the quantity).} For a piece $I=[u,v]$ of the bar let $Q(I)$ be its mass. We shall check the two hypotheses of Theorem~\ref{thm:squeezeA}.
+
+\medskip\emph{Step 2 (additive).} If $u<v<w$, the piece $[u,w]$ is cut into $[u,v]$ and $[v,w]$, so by (M2) $Q([u,w])=Q([u,v])+Q([v,w])$.
+
+\medskip\emph{Step 3 (bounded).} By (M3), $m_I\abs I\le Q(I)\le M_I\abs I$, where $m_I$ and $M_I$ are the least and the greatest value of $\rho$ on $I$ (they exist because $\rho$ is continuous on the closed interval $I$).
+
+\medskip\emph{Step 4 (conclusion for a continuous density).} Theorem~\ref{thm:squeezeA} gives $Q([a,b])=\int_a^b\rho$.
+
+\medskip\emph{Step 5 (case of a jump).} Suppose $a=c_0<c_1<\dots<c_p=b$ and on each $[c_{i-1},c_i]$ the density agrees with a continuous function $\rho_i$ except possibly at the end points. A single point has length $0$ and so contributes no mass, hence Steps 1 to 4 apply to $\rho_i$ on $[c_{i-1},c_i]$ and give the mass $\int_{c_{i-1}}^{c_i}\rho_i$ of that piece. By (M2) the masses of the pieces add, and the integral is additive over adjacent intervals, so $m=\sum_i\int_{c_{i-1}}^{c_i}\rho_i$.
+\end{proof}
+
+\begin{thm}{Bounds and the average density}{massbounds}
+Let $\rho$ be continuous on $[a,b]$ with $\rho_1\le\rho(x)\le\rho_2$ and let $\ell=b-a$. The mass satisfies $\rho_1\ell\le m\le\rho_2\ell$. The \emph{average density} $\bar\rho=m/\ell$ lies between the least and the greatest density, and $\bar\rho=\rho(\xi)$ for some $\xi$ in $[a,b]$. A bar of constant density $\sigma$ has $m=\sigma\ell$, as in (M1).
+\end{thm}
+\begin{proof}
+\emph{Hypotheses used.} $\rho$ continuous on $[a,b]$ (Extreme and Intermediate Value Theorems); $\ell=b-a>0$.
+
+\medskip\emph{Case 1 (the bounds).} The integral preserves inequalities (Theorem~\ref{6.1-thm:ineq}), so from $\rho_1\le\rho(x)\le\rho_2$ we get $\rho_1\ell=\int_a^b\rho_1\,dx\le\int_a^b\rho\,dx\le\int_a^b\rho_2\,dx=\rho_2\ell$. This is the first claim.
+
+\medskip\emph{Case 2 (the average lies between the extreme densities).} Take for $\rho_1$ and $\rho_2$ the least and the greatest value of $\rho$ on $[a,b]$; they exist by the Extreme Value Theorem. Dividing the bounds of Case~1 by $\ell>0$ gives $\rho_1\le\bar\rho=m/\ell\le\rho_2$.
+
+\medskip\emph{Case 3 (the average is attained).} The continuous function $\rho$ takes the values $\rho_1$ and $\rho_2$ and, by the Intermediate Value Theorem, every value between them, in particular $\bar\rho$: $\bar\rho=\rho(\xi)$ for some $\xi\in[a,b]$.
+
+\medskip\emph{Case 4 (constant density).} If $\rho\equiv\sigma$ then $m=\int_a^b\sigma\,dx=\sigma\ell$, which is (M1).
+\end{proof}
+
+\begin{exmp}{A bar that thins out: a rational density}{e1}
+A bar occupies $0\le x\le3$ (metres) and has density $\rho(x)=\dfrac4{(1+x)^2}$ kg/m. Find its mass and its average density, and the point where the density equals the average.
+
+\textbf{Solution.} \emph{Why this method.} The mass of a bar is the integral of its density (Theorem~\ref{thm:mass}). The density is a power of the \emph{linear} expression $1+x$, so the substitution $u=1+x$ (with $du=dx$) turns it into the power $4u^{-2}$. Expanding $(1+x)^2$ first only makes the integrand harder.
+
+\medskip\emph{Step 1 (sketch).} The bar lies on the $x$-axis from $x=0$ to $x=3$; $x$ points to the right, with the origin at the left end. The graph of $\rho(x)$ is above it; the thin green strip of width $\Delta x$ at $x=1.2$ has area $\rho(x)\,\Delta x$, the mass of the piece of bar below it.
+
+\begin{center}
+\begin{tikzpicture}[x=2.2cm,y=0.75cm]
+  \draw[->] (-0.3,0) -- (3.5,0) node[right] {$x$ (m)};
+  \draw[->] (0,-1.6) -- (0,4.6) node[above] {$\rho$ (kg/m)};
+  \fill[blue!12] (0,0) -- plot coordinates {(0,4) (0.075,3.4613) (0.15,3.0246) (0.225,2.6656) (0.3,2.3669) (0.375,2.1157) (0.45,1.9025) (0.525,1.72) (0.6,1.5625) (0.675,1.4257) (0.75,1.3061) (0.825,1.201) (0.9,1.108) (0.975,1.0255) (1.05,0.9518) (1.125,0.8858) (1.2,0.8264) (1.275,0.7729) (1.35,0.7243) (1.425,0.6802) (1.5,0.64) (1.575,0.6033) (1.65,0.5696) (1.725,0.5387) (1.8,0.5102) (1.875,0.4839) (1.95,0.4596) (2.025,0.4371) (2.1,0.4162) (2.175,0.3968) (2.25,0.3787) (2.325,0.3618) (2.4,0.346) (2.475,0.3312) (2.55,0.3174) (2.625,0.3044) (2.7,0.2922) (2.775,0.2807) (2.85,0.2699) (2.925,0.2596) (3,0.25)} -- (3,0) -- cycle;
+  \draw[very thick,blue!70!black] plot coordinates {(0,4) (0.075,3.4613) (0.15,3.0246) (0.225,2.6656) (0.3,2.3669) (0.375,2.1157) (0.45,1.9025) (0.525,1.72) (0.6,1.5625) (0.675,1.4257) (0.75,1.3061) (0.825,1.201) (0.9,1.108) (0.975,1.0255) (1.05,0.9518) (1.125,0.8858) (1.2,0.8264) (1.275,0.7729) (1.35,0.7243) (1.425,0.6802) (1.5,0.64) (1.575,0.6033) (1.65,0.5696) (1.725,0.5387) (1.8,0.5102) (1.875,0.4839) (1.95,0.4596) (2.025,0.4371) (2.1,0.4162) (2.175,0.3968) (2.25,0.3787) (2.325,0.3618) (2.4,0.346) (2.475,0.3312) (2.55,0.3174) (2.625,0.3044) (2.7,0.2922) (2.775,0.2807) (2.85,0.2699) (2.925,0.2596) (3,0.25)};
+  \fill[green!50!black!40] (1.2,0) rectangle (1.5,0.8264);
+  \draw[ultra thick,gray] (0,-0.9) -- (3,-0.9);
+  \draw[ultra thick,green!50!black] (1.2,-0.9) -- (1.5,-0.9);
+  \node[font=\small,green!50!black] at (1.35,-1.35) {$\Delta x$};
+  \draw[dashed,red!70!black] (0,1) -- (3,1);
+  \node[font=\small,red!70!black,above] at (2.4,1) {$\bar\rho=1$};
+  \node[font=\small,right] at (0.45,2.55) {$\rho(x)$};
+  \fill (0,4) circle (2pt) node[above right,font=\small] {$(0,4)$};
+%@ e1-p0 | Integer(4)/(1+0)**2 == 4 | small] {$(0,4)$};
+  \fill (1,1) circle (2pt) node[above right,font=\small] {$\xi=1$};
+%@ e1-p1 | Integer(4)/(1+1)**2 == 1 | small] {$\xi=1$};
+  \fill (3,0.25) circle (2pt) node[above right,font=\small] {$(3,\frac14)$};
+%@ e1-p3 | Integer(4)/(1+3)**2 == Q(1,4) | (3,\frac14)$};
+  \draw (1,-0.1) -- (1,0.1) (2,-0.1) -- (2,0.1) (3,-0.1) -- (3,0.1);
+  \node[font=\small] at (0.05,-0.45) {$0$};
+  \node[font=\small] at (1,-0.45) {$1$};
+  \node[font=\small] at (2,-0.45) {$2$};
+  \node[font=\small] at (3,-0.45) {$3$};
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} The bar (grey, below the axis) and its density $\rho(x)=\frac4{(1+x)^2}$ (blue); the mass is the shaded area. The green strip is the slice at $x=1.2$ of width $\Delta x$. The dashed line is the average density $\bar\rho=1$.}
+\end{center}
+
+\medskip\emph{Step 2 (hypotheses).} $\rho(x)=\dfrac4{(1+x)^2}$ is continuous wherever $1+x\ne0$, so on $[0,3]$ including both ends, and $\rho>0$ there.
+
+\medskip\emph{Step 3 (variable).} $x$ is the distance in metres from the left end, pointing to the right; the origin is the left end.
+
+\medskip\emph{Step 4 (the slice).} The piece of length $\Delta x$ m at $x$ has mass about $\rho(x)\,\Delta x$ kg, since $\rho$ is in kg/m.
+
+\medskip\emph{Step 5 (integrand and limits).} The integrand is $\rho(x)=\dfrac4{(1+x)^2}$ kg/m. The limits $x=0$ and $x=3$ are the two ends of the bar.
+
+\medskip\emph{Step 6 (antiderivative).} Let $u=1+x$, so $du=dx$; $x=0$ gives $u=1$ and $x=3$ gives $u=4$. An antiderivative of $4u^{-2}$ is $-4u^{-1}$; check: $\frac d{du}\bigl(-4u^{-1}\bigr)=4u^{-2}$.
+%@ e1-ant | ANT(-4/x, 4/x**2, [Q(1,2),Q(3,1)]) == 0 and 1+0 == 1 and 1+3 == 4 | bigr)=4u^{-2}$.
+
+\medskip\emph{Step 7 (evaluation).}
+\begin{align*}
+m&=\int_0^3\frac4{(1+x)^2}\,dx=\int_1^44u^{-2}\,du &&\text{(substitute $u=1+x$, new limits)}\\
+&=\Bigl[-\frac4u\Bigr]_1^4 &&\text{(antiderivative of Step 6)}\\
+&=-\frac44+\frac41=3\ \text{kg} &&\text{(upper minus lower)}
+\end{align*}
+%@ e1-m | -Q(4,4)+Q(4,1) == 3 | 3\ \text{kg} &&\text{(upper minus lower)}
+
+\medskip\emph{Average density.} $\bar\rho=\dfrac m\ell=\dfrac3{3\ \text{m}}=1$ kg/m. \emph{Where is it attained?} Solve $\dfrac4{(1+\xi)^2}=1$: $(1+\xi)^2=4$, so $1+\xi=2$ (the root $1+\xi=-2$ is not on the bar) and $\xi=1$.
+%@ e1-xi | solve(Eq(4/(1+x)**2,1),x) == [-3, 1] and Q(4,(1+1)**2) == 1 | ) and $\xi=1$.
+
+\medskip\emph{Conclusion.} The mass is $m=3$ kg, the average density is $\bar\rho=1$ kg/m, and it is attained at $x=1$ m.
+
+\medskip\emph{Check (bounds and a Riemann sum).} $\rho$ decreases from $\rho(0)=4$ to $\rho(3)=\frac14$, so Theorem~\ref{thm:massbounds} gives $\frac14\cdot3\le m\le4\cdot3$, that is $0.75\le m\le12$. With three pieces of length $1$ the right-end sum is $\rho(1)+\rho(2)+\rho(3)=1+\frac49+\frac14=\frac{61}{36}$ and the left-end sum is $\rho(0)+\rho(1)+\rho(2)=4+1+\frac49=\frac{49}9$; since $\rho$ is decreasing, $1.69\le m\le5.45$ (rounded outward), the figure of the squeeze above. \emph{Second coordinate:} measure from the right end, $s=3-x$, so $\rho=\dfrac4{(4-s)^2}$ and $m=\int_0^3\dfrac4{(4-s)^2}\,ds=\Bigl[\dfrac4{4-s}\Bigr]_0^3=4-1=3$ (the antiderivative has derivative $\frac4{(4-s)^2}$).
+%@ e1-chk | Q(1,4)*3 == Q(3,4) and 4*3 == 12 and RULE(4/(1+x)**2,0,3,3,'R') == Q(61,36) and RULE(4/(1+x)**2,0,3,3,'L') == Q(49,9) and ANT(4/(4-x), 4/(4-x)**2, [Q(1,2),Q(2,1)]) == 0 and 4-1 == 3 | frac4{(4-s)^2}$).
+\end{exmp}
+
+\begin{exmp}{A bar with an exponential density}{e2}
+A wire occupies $0\le x\le4$ with density $\rho(x)=6e^{-x/2}$ g/cm (lengths in cm). Find its mass, bound it, and find its average density.
+
+\textbf{Solution.} \emph{Why this method.} The mass is $\int\rho$ again, with $\rho$ an exponential whose exponent is a \emph{linear} function of $x$; the substitution $u=-\frac x2$ handles the inner function, and its factor $2$ is the one that is easy to forget. No other method is shorter.
+
+\medskip\emph{Step 1 (sketch).} The wire lies on the $x$-axis ($x$ in cm, pointing right, origin at the left end) from $x=0$ to $x=4$. The density curve falls from $6$ to $6e^{-2}$; the green strip at $x=1.5$ has width $\Delta x$ and area $\rho(x)\,\Delta x$ g.
+
+\begin{center}
+\begin{tikzpicture}[x=2.2cm,y=0.6cm]
+  \draw[->] (-0.3,0) -- (4.5,0) node[right] {$x$ (cm)};
+  \draw[->] (0,-1.8) -- (0,6.8) node[above] {$\rho$ (g/cm)};
+  \fill[blue!12] (0,0) -- plot coordinates {(0,6) (0.1,5.7074) (0.2,5.429) (0.3,5.1642) (0.4,4.9124) (0.5,4.6728) (0.6,4.4449) (0.7,4.2281) (0.8,4.0219) (0.9,3.8258) (1,3.6392) (1.1,3.4617) (1.2,3.2929) (1.3,3.1323) (1.4,2.9795) (1.5,2.8342) (1.6,2.696) (1.7,2.5645) (1.8,2.4394) (1.9,2.3204) (2,2.2073) (2.1,2.0996) (2.2,1.9972) (2.3,1.8998) (2.4,1.8072) (2.5,1.719) (2.6,1.6352) (2.7,1.5554) (2.8,1.4796) (2.9,1.4074) (3,1.3388) (3.1,1.2735) (3.2,1.2114) (3.3,1.1523) (3.4,1.0961) (3.5,1.0426) (3.6,0.9918) (3.7,0.9434) (3.8,0.8974) (3.9,0.8536) (4,0.812)} -- (4,0) -- cycle;
+  \draw[very thick,blue!70!black] plot coordinates {(0,6) (0.1,5.7074) (0.2,5.429) (0.3,5.1642) (0.4,4.9124) (0.5,4.6728) (0.6,4.4449) (0.7,4.2281) (0.8,4.0219) (0.9,3.8258) (1,3.6392) (1.1,3.4617) (1.2,3.2929) (1.3,3.1323) (1.4,2.9795) (1.5,2.8342) (1.6,2.696) (1.7,2.5645) (1.8,2.4394) (1.9,2.3204) (2,2.2073) (2.1,2.0996) (2.2,1.9972) (2.3,1.8998) (2.4,1.8072) (2.5,1.719) (2.6,1.6352) (2.7,1.5554) (2.8,1.4796) (2.9,1.4074) (3,1.3388) (3.1,1.2735) (3.2,1.2114) (3.3,1.1523) (3.4,1.0961) (3.5,1.0426) (3.6,0.9918) (3.7,0.9434) (3.8,0.8974) (3.9,0.8536) (4,0.812)};
+  \fill[green!50!black!40] (1.5,0) rectangle (1.8,2.8340);
+  \draw[ultra thick,gray] (0,-1.0) -- (4,-1.0);
+  \draw[ultra thick,green!50!black] (1.5,-1.0) -- (1.8,-1.0);
+  \node[font=\small,green!50!black] at (1.65,-1.5) {$\Delta x$};
+  \node[font=\small,right] at (1.3,4.4) {$\rho(x)$};
+  \fill (0,6) circle (2pt) node[above right,font=\small] {$(0,6)$};
+%@ e2-p0 | 6*exp(0) == 6 | small] {$(0,6)$};
+  \fill (4,0.812) circle (2pt) node[above right,font=\small] {$(4,6e^{-2})$};
+%@ e2-p4 | RND(6*exp(-2),3) == Q(812,1000) | (4,6e^{-2})$};
+  \draw (1,-0.15) -- (1,0.15) (2,-0.15) -- (2,0.15) (3,-0.15) -- (3,0.15) (4,-0.15) -- (4,0.15);
+  \node[font=\small] at (1,-0.6) {$1$};
+  \node[font=\small] at (2,-0.6) {$2$};
+  \node[font=\small] at (3,-0.6) {$3$};
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} The wire (grey, below the axis), the density $\rho(x)=6e^{-x/2}$ (blue) and the mass as the shaded area; the green strip is the slice at $x=1.5$ of width $\Delta x$.}
+\end{center}
+
+\medskip\emph{Step 2 (hypotheses).} $\rho(x)=6e^{-x/2}$ is continuous for all $x$, so on $[0,4]$, and $\rho>0$.
+
+\medskip\emph{Step 3 (variable).} $x$ in cm from the left end, pointing right.
+
+\medskip\emph{Step 4 (the slice).} The piece of length $\Delta x$ cm at $x$ has mass about $6e^{-x/2}\,\Delta x$ g.
+
+\medskip\emph{Step 5 (integrand and limits).} Integrand $6e^{-x/2}$ g/cm; limits $0$ and $4$, the two ends of the wire.
+
+\medskip\emph{Step 6 (antiderivative and substitution).} Let $u=-\frac x2$, so $du=-\frac12\,dx$ and $dx=-2\,du$; $x=0$ gives $u=0$ and $x=4$ gives $u=-2$. An antiderivative of $6e^{-x/2}$ is $-12e^{-x/2}$; check: $\frac d{dx}\bigl(-12e^{-x/2}\bigr)=-12\cdot\bigl(-\frac12\bigr)e^{-x/2}=6e^{-x/2}$.
+%@ e2-ant | ANT(-12*exp(-x/2), 6*exp(-x/2), [Q(1,2),Q(3,1)]) == 0 and -Q(4,2) == -2 | 2}=6e^{-x/2}$.
+
+\medskip\emph{Step 7 (evaluation).}
+\begin{align*}
+m&=\int_0^46e^{-x/2}\,dx=-12\int_0^{-2}e^u\,du &&\text{(substitute, $6\,dx=-12\,du$)}\\
+&=-12\bigl[e^u\bigr]_0^{-2}=-12\bigl(e^{-2}-1\bigr) &&\text{(antiderivative of $e^u$)}\\
+&=12\bigl(1-e^{-2}\bigr)\approx10.38\ \text{g} &&\text{(rounded up)}
+\end{align*}
+%@ e2-m | abs(Integral(6*exp(-x/2),(x,0,4)).evalf(30)-12*(1-exp(-2)).evalf(30)) < 1e-20 and Q(1038,100) > 12*(1-exp(-2)) and RND(12*(1-exp(-2)),2) == Q(1038,100) | 8\ \text{g} &&\text{(rounded up)}
+
+\medskip\emph{Average density.} $\bar\rho=\dfrac m4\approx2.59$ g/cm (rounded down), between the extreme densities $0.81$ and $6$.
+%@ e2-avg | RND(12*(1-exp(-2))/4,2) == Q(259,100) and 12*(1-exp(-2))/4 > Q(259,100) and 6*exp(-2) > Q(81,100) and 6*exp(-2) < Q(82,100) | 0.81$ and $6$.
+
+\medskip\emph{Conclusion.} The wire has mass $m=12\bigl(1-e^{-2}\bigr)\approx10.38$ g and average density $\approx2.59$ g/cm.
+
+\medskip\emph{Check (bounds and Riemann sums).} The density decreases from $6$ to $6e^{-2}\approx0.8120$, so $0.8120\cdot4\le m\le6\cdot4$, that is $3.24\le m\le24$ (lower bound rounded down): true, but not sharp. Four pieces of length $1$: the right-end sum is $6\bigl(e^{-1/2}+e^{-1}+e^{-3/2}+e^{-2}\bigr)\approx7.997$ and the left-end sum is $6\bigl(1+e^{-1/2}+e^{-1}+e^{-3/2}\bigr)\approx13.185$; since $\rho$ decreases, $7.99\le m\le13.19$ (rounded outward), a much sharper bracket. \emph{Second coordinate:} $s=4-x$ (from the right end): $\rho=6e^{-2}e^{s/2}$ and $\int_0^4 6e^{-2}e^{s/2}\,ds=12e^{-2}\bigl(e^2-1\bigr)=12\bigl(1-e^{-2}\bigr)$.
+%@ e2-chk | floor(1000*4*6*exp(-2)) == 3248 and floor(1000*RULE(6*exp(-x/2),0,4,4,'R')) == 7997 and ceiling(1000*RULE(6*exp(-x/2),0,4,4,'L')) == 13186 and expand(6*exp(-2)*(2*exp(2)-2) - 12*(1-exp(-2))) == 0 | e^{-2}\bigr)$.
+
+\medskip\textbf{A common mistake.} Integrating $e^{-x/2}$ as $e^{-x/2}/(-1)$ and forgetting the factor $2$ from the inner function $-x/2$: always differentiate your antiderivative to check it.
+\end{exmp}
+
+\subsection*{Knowledge check: mass}
+\begin{kc}{Mass of a bar}{k1}
+A bar lies on $0\le x\le2$ with density $\rho(x)=3+x$ kg/m. (a) Find its mass. (b) Find its average density and a point where the density equals it. (c) Give the lower and upper bound for the mass from the least and the greatest density.
+\end{kc}
+
+\begin{think}{Why an integral and not a sum?}{t1}
+For a bar of varying density, the sum $\sum\rho(x_k)\Delta x$ is only an approximation of the mass. Why does the squeeze of Theorem~\ref{thm:squeezeA} show that the integral is not an approximation but the mass itself? What would go wrong if the density jumped inside a piece?
+\end{think}
+
+% ---------------------------------------------------------------------
+\subsection*{Work and springs}
+
+\begin{thm}{Work is the integral of the force}{work}
+A force $F(x)$ along the $x$-axis, continuous on $[a,b]$, moves an object from $x=a$ to $x=b$, where $a<b$. The work done by the force is
+\[
+W=\int_a^bF(x)\,dx ,
+\]
+in joules if $F$ is in newtons and $x$ in metres. If the object moves from $x=b$ back to $x=a$ the work is $-\int_a^bF\,dx$, that is, $\int_b^aF(x)\,dx$ with the usual convention for reversed limits. For a constant force $F$ this is $F(b-a)$, as in (W1).
+\end{thm}
+\begin{proof}
+\emph{Hypotheses used.} $F$ continuous on $[a,b]$; (W2) and (W3).
+
+\medskip\emph{Step 1 (the quantity).} For a stretch $I=[u,v]\subseteq[a,b]$ let $Q(I)$ be the work done by the force when the object moves from $x=u$ to $x=v$.
+
+\medskip\emph{Step 2 (additive).} A motion from $u$ to $w$ is the motion from $u$ to $v$ followed by the motion from $v$ to $w$, so by (W2) $Q([u,w])=Q([u,v])+Q([v,w])$.
+
+\medskip\emph{Step 3 (bounded).} By (W3), $m_I\abs I\le Q(I)\le M_I\abs I$, where $m_I$ and $M_I$ are the least and the greatest value of $F$ on $I$.
+
+\medskip\emph{Step 4 (forward motion).} Theorem~\ref{thm:squeezeA} (with $\rho=F$) gives $W=Q([a,b])=\int_a^bF(x)\,dx$.
+
+\medskip\emph{Step 5 (reversed motion).} If the object moves from $b$ back to $a$, the work has the opposite sign by (W2), so it is $-\int_a^bF\,dx=\int_b^aF\,dx$ (the usual convention for reversed limits).
+
+\medskip\emph{Step 6 (constant force).} For $F\equiv F_0$ we get $\int_a^bF_0\,dx=F_0(b-a)$, which is (W1).
+\end{proof}
+
+\emph{Springs.} Attach an object to a spring on a frictionless surface and let $x$ be the position of the object, with $x=0$ at the \emph{equilibrium} (the spring neither stretched nor compressed), $x>0$ for a stretched and $x<0$ for a compressed spring. \emph{Hooke's law} says that the force needed to hold the spring at position $x$ is $F(x)=kx$, where the \emph{spring constant} $k>0$ (in N/m) measures its stiffness. This is a law of the material, valid for many springs when $x$ is not too large; it is an assumption, not a theorem. The force $F$ is the one that \emph{you} apply, and it points the way the spring is displaced: positive for $x>0$ and negative for $x<0$.
+
+\begin{thm}{Work on a Hooke spring}{hooke}
+For a spring with constant $k$, the work you do in moving the end from $x=a$ to $x=b$ (any real $a$, $b$) is
+\[
+W=\int_a^bkx\,dx=\frac k2\,\bigl(b^2-a^2\bigr).
+\]
+In particular, to stretch the spring from equilibrium to $x=s>0$, or to compress it from equilibrium to $x=-s$, takes the same work $\frac k2s^2$. The work to go from $a$ to $b$ is the area of a trapezoid: $W=\dfrac{F(a)+F(b)}2\,(b-a)$ when $0\le a<b$.
+\end{thm}
+\begin{proof}
+\emph{Hypotheses used.} $F(x)=kx$ is continuous for all $x$; Theorem~\ref{thm:work}.
+
+\medskip\emph{Case 1 ($a<b$).} Theorem~\ref{thm:work} gives $W=\int_a^bkx\,dx$, and $\bigl[\frac k2x^2\bigr]_a^b=\frac k2(b^2-a^2)$ (check: $\frac d{dx}\frac k2x^2=kx$).
+
+\medskip\emph{Case 2 ($b<a$).} The motion from $a$ to $b$ is the reverse of the motion from $b$ to $a$, so by (W2) its work is the negative of Case~1 with the roles exchanged: $-\frac k2(a^2-b^2)=\frac k2(b^2-a^2)$. The same formula.
+
+\medskip\emph{Case 3 ($a=b$).} Nothing moves, $W=0=\frac k2(a^2-a^2)$.
+
+\medskip\emph{Step 4 (stretching and compressing).} For $a=0$, $b=s>0$ the formula gives $\frac k2s^2$. For $a=0$, $b=-s$ it gives $\frac k2(-s)^2=\frac k2s^2$ as well, because $(-s)^2=s^2$: compressing needs the same work as stretching.
+
+\medskip\emph{Step 5 (trapezoid).} If $0\le a<b$ then $\frac k2(b^2-a^2)=\frac k2(b+a)(b-a)=\dfrac{ka+kb}2\,(b-a)=\dfrac{F(a)+F(b)}2\,(b-a)$, the area of the trapezoid under the graph of $F$ between $a$ and $b$ (parallel sides $F(a)$ and $F(b)$, width $b-a$).
+\end{proof}
+
+\begin{exmp}{Springs: from equilibrium and from a stretched position}{e3}
+A force of $15$ N holds a spring stretched $0.06$ m beyond its equilibrium. Assume Hooke's law. (a) Find $k$. (b) How much work stretches it $0.10$ m from equilibrium? (c) How much additional work stretches it from $0.06$ m to $0.12$ m? (d) How much work compresses it $0.05$ m from equilibrium?
+
+\textbf{Solution.} \emph{Why this method.} Hooke's law gives the force $F(x)=kx$ as a function of position, so the work for any stretch is $\int F\,dx$ (Theorems~\ref{thm:work} and~\ref{thm:hooke}); the integrand is linear, so the power rule is enough. Part (a) is not an integral: the data fix $k$ first. For (c) and (d) we integrate between the positions where the stretch \emph{starts and ends}, not from $0$.
+
+\medskip\emph{Step 1 (sketch).} The axis $x$ (in metres) points in the direction of stretching, with the origin at the equilibrium. The line $F=250x$ is below the axis for $x<0$ (compressed) and above it for $x>0$. The shaded regions are the works in (c) (orange) and (d) (blue); the green strip is a slice of width $\Delta x$.
+
+\begin{center}
+\begin{tikzpicture}[x=34cm,y=0.11cm]
+  \draw[->] (-0.075,0) -- (0.145,0) node[right] {$x$ (m)};
+  \draw[->] (0,-18) -- (0,37) node[above] {$F$ (N)};
+  \fill[orange!25] (0.06,0) -- (0.06,15) -- (0.12,30) -- (0.12,0) -- cycle;
+  \fill[blue!15] (0,0) -- (-0.05,-12.5) -- (-0.05,0) -- cycle;
+  \fill[green!50!black!40] (0.09,0) rectangle (0.1,22.5);
+  \draw[very thick,blue!70!black] (-0.05,-12.5) -- (0.135,33.75);
+  \node[font=\small,right] at (0.135,33.75) {$F(x)$};
+  \fill (0.06,15) circle (2pt) node[above left,font=\small] {$(0.06,15)$};
+%@ e3-p1 | Q(250)*Q(6,100) == 15 | {$(0.06,15)$};
+  \fill (0.12,30) circle (2pt) node[above left,font=\small] {$(0.12,30)$};
+%@ e3-p2 | Q(250)*Q(12,100) == 30 | {$(0.12,30)$};
+  \fill (-0.05,-12.5) circle (2pt) node[below,font=\small] {$(-0.05,-12.5)$};
+%@ e3-p3 | Q(250)*Q(-5,100) == Q(-25,2) | 0.05,-12.5)$};
+  \node[font=\small] at (0.075,6) {$1.35$ J};
+  \node[font=\small,left] at (-0.053,-6.5) {$0.3125$ J};
+  \node[font=\small] at (0.06,-4.5) {$0.06$};
+  \node[font=\small] at (0.12,-4.5) {$0.12$};
+  \node[font=\small,green!50!black] at (0.095,-4.5) {$\Delta x$};
+  \draw (0.06,-1) -- (0.06,1) (0.12,-1) -- (0.12,1);
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} The force graph $F(x)=250x$. The work from $x=0.06$ to $x=0.12$ is the shaded trapezoid, area $\frac{15+30}2\cdot0.06=1.35$ J; compressing from $0$ to $-0.05$ gives the triangle on the left, $0.3125$ J (the product $F\,dx$ is positive there because both are negative). The green strip is the slice at $x=0.09$ of width $\Delta x=0.01$.}
+\end{center}
+
+\medskip\emph{Step 2 (hypotheses).} We assume Hooke's law, $F(x)=kx$ with $k>0$, on all the positions used, $-0.05\le x\le0.12$. Then $F$ is continuous. \emph{Sign:} on $[0,0.12]$ the spring is stretched, $x>0$ and $F>0$ with the motion in the positive direction, so $F\,dx>0$; on $[-0.05,0]$ the force is negative and the motion goes from $0$ to $-0.05$, in the negative direction, so $F\,dx>0$ again; the work is positive in every part.
+
+\medskip\emph{Step 3 (variable).} $x$ in metres, positive for stretching, $x=0$ at equilibrium.
+
+\medskip\emph{Step 4 (the slice and $k$).} A step $\Delta x$ at position $x$ takes the work $F(x)\,\Delta x$ (force times distance, in N$\cdot$m $=$ J). \emph{(a)} At $x=0.06$ the force is $15$ N, so $k\cdot0.06=15$ and $k=\dfrac{15\ \text{N}}{0.06\ \text{m}}=250$ N/m, and $F(x)=250x$ N.
+%@ e3-k | Q(15)/Q(6,100) == 250 | $F(x)=250x$ N.
+
+\medskip\emph{Step 5 (integrands and limits).} In each part the integrand is $250x$ N. The limits are the starting and ending positions: (b) $0$ and $0.10$; (c) $0.06$ and $0.12$ (the spring is \emph{already} stretched to $0.06$ and goes on to $0.12$, a further $0.06$ m); (d) $0$ and $-0.05$.
+
+\medskip\emph{Step 6 (antiderivative).} $125x^2$; check: $\frac d{dx}\,125x^2=250x$.
+%@ e3-ant | ANT(125*x**2, 250*x, [Q(1,2),Q(1,10)]) == 0 and Q(250,2) == 125 | ,125x^2=250x$.
+
+\medskip\emph{Step 7 (evaluation).}
+\begin{align*}
+\text{(b)}\quad W&=\int_0^{0.10}250x\,dx=125x^2\Big|_0^{0.10}=125\cdot0.01=1.25\ \text{J} &&\text{(from equilibrium)}\\
+\text{(c)}\quad W&=\int_{0.06}^{0.12}250x\,dx=125\bigl(0.12^2-0.06^2\bigr) &&\text{(upper minus lower)}\\
+&=125\,(0.0144-0.0036)=125\cdot0.0108=1.35\ \text{J} &&\text{(squares, then subtract)}\\
+\text{(d)}\quad W&=\int_0^{-0.05}250x\,dx=125x^2\Big|_0^{-0.05}=125\cdot0.0025=0.3125\ \text{J} &&\text{($(-0.05)^2=0.0025$)}
+\end{align*}
+%@ e3-w | Q(250,2)*Q(1,10)**2 == Q(5,4) and Q(250,2)*(Q(12,100)**2-Q(6,100)**2) == Q(135,100) and Q(250,2)*Q(5,100)**2 == Q(5,16) and Q(5,16) == Q(3125,10000) | 5)^2=0.0025$)}
+
+\medskip\emph{Conclusion.} (a) $k=250$ N/m; (b) $1.25$ J; (c) $1.35$ J; (d) $0.3125$ J. Part (c) costs more than stretching the spring $0.06$ m from equilibrium ($\frac{250}2\cdot0.06^2=0.45$ J) because the spring pulls back harder when it is already stretched.
+%@ e3-c | Q(250,2)*Q(6,100)**2 == Q(45,100) and Q(135,100) > Q(45,100) | 5$ J) because the spring pulls back harder when it is alre
+
+\medskip\emph{Check (trapezoid, Riemann sum, second coordinate).} \emph{(c) Average force:} $F$ rises from $15$ N to $30$ N, whose average is $22.5$ N, and $22.5\cdot0.06=1.35$ J. \emph{Riemann sum:} two pieces of length $0.03$; since $F$ increases, the left-end sum $(15+22.5)\cdot0.03=1.125$ is below $W$ and the right-end sum $(22.5+30)\cdot0.03=1.575$ is above, so $1.12\le W\le1.58$ (rounded outward). \emph{Second coordinate:} let $u=x-0.06$ be the extra stretch, so $F=250(0.06+u)=15+250u$ and $\int_0^{0.06}(15+250u)\,du=0.9+0.45=1.35$ J. \emph{(b), (d):} the areas of triangles, $\frac12\cdot0.10\cdot25=1.25$ and $\frac12\cdot0.05\cdot12.5=0.3125$.
+%@ e3-chk | Q(15+30,2)*Q(6,100) == Q(135,100) and RULE(250*x,Q(6,100),Q(12,100),2,'L') == Q(9,8) and RULE(250*x,Q(6,100),Q(12,100),2,'R') == Q(63,40) and integrate(15+250*x,(x,0,Q(6,100))) == Q(135,100) and Q(1,2)*Q(1,10)*25 == Q(5,4) and Q(1,2)*Q(5,100)*Q(25,2) == Q(5,16) | cdot12.5=0.3125$.
+\end{exmp}
+
+\subsection*{Knowledge check: springs}
+\begin{kc}{A spring}{k2}
+A spring has $k=200$ N/m. (a) What is the work to stretch it from $x=0.1$ m to $x=0.3$ m? (b) To compress it from $0$ to $-0.2$ m? (c) Is the work from $0.1$ to $0.3$ equal to the work from $0$ to $0.2$? Explain.
+\end{kc}
+
+% ---------------------------------------------------------------------
+\subsection*{Lifting: chains, cables and buckets}
+
+A rigid body lifted a height $h$ needs the work $\mu g h$ (W4). A chain or a cable is not rigid: the top of a hanging chain is lifted far less than its bottom. Place a vertical $y$-axis and let the part of the body between the heights $u$ and $v$ have mass $\int_u^v\lambda(y)\,dy$, so $\lambda(y)$ is the mass per unit height. Every point of the body is raised to the same final level, and $D(y)$ is the distance through which the point at height $y$ is raised.
+
+\begin{thm}{Work to lift a body}{lift}
+A body occupies the heights $a\le y\le b$ on a vertical axis (up or down). The part between heights $u$ and $v$ has mass $\int_u^v\lambda$, where $\lambda\ge0$ is continuous, and the point at height $y$ is lifted through the distance $D(y)\ge0$, where $D(y)=\abs{\text{(final level)}-y}$ is a $1$-Lipschitz function (for instance $D(y)=h-y$ when all points are lifted up to the level $h$). The work to lift it is
+\[
+W=g\int_a^b\lambda(y)\,D(y)\,dy .
+\]
+\end{thm}
+\begin{proof}
+\emph{Hypotheses used.} $\lambda\ge0$ continuous; $D$ is $1$-Lipschitz (the absolute value of a linear function of $y$ is); (W2) for the parts of the body, (W4).
+
+\medskip\emph{Step 1 (the quantity).} For $I=[u,v]\subseteq[a,b]$ let $Q(I)$ be the work to lift the part of the body between the heights $u$ and $v$ to the final level.
+
+\medskip\emph{Step 2 (additive).} The part between $u$ and $w$ is the union of the parts between $u$ and $v$ and between $v$ and $w$, and the work on the whole is the sum of the works on its parts (W2), so $Q([u,w])=Q([u,v])+Q([v,w])$.
+
+\medskip\emph{Step 3 (bounded).} The part $I$ has mass $\Lambda(I)=\int_I\lambda$, and each of its points is lifted through a distance between $D_{\min}(I)$ and $D_{\max}(I)$. By (W4), $D_{\min}(I)\,g\Lambda(I)\le Q(I)\le D_{\max}(I)\,g\Lambda(I)$.
+
+\medskip\emph{Step 4 (conclusion).} Apply Theorem~\ref{thm:squeezeB} to the weight function $g\lambda\ge0$ (continuous) and to $D$ with $K=1$. It gives $W=Q([a,b])=\int_a^bg\lambda(y)D(y)\,dy=g\int_a^b\lambda(y)D(y)\,dy$.
+
+\medskip\emph{Step 5 (where Lipschitz is needed).} Step 4 is the only place where the Lipschitz condition is used: it says that two nearby points are lifted nearly the same distance, which is why a thin layer can be treated as if all its points were lifted the same distance.
+\end{proof}
+
+\begin{proc}{Lifting problems}{lift}
+\begin{enumerate}[nosep]
+  \item Draw the body and a vertical axis (up or down); choose the origin where the numbers are simple. Write the interval $[a,b]$ that the body occupies.
+  \item Find the mass per unit height $\lambda(y)$ (kg per metre): for a chain or cable it is its density.
+  \item Find the distance $D(y)\ge0$ through which the point at height $y$ is lifted: the \emph{final level minus $y$} for an upward axis, \emph{$y$ minus the final level} for a downward axis.
+  \item Evaluate $W=g\int_a^b\lambda(y)D(y)\,dy$ (in joules). Parts that are rigid (a load) are added separately by $\mu g d$. Check the answer with a bracket $\mu g D_{\min}\le W\le\mu g D_{\max}$, where $\mu=\int\lambda$.
+\end{enumerate}
+\end{proc}
+
+\begin{exmp}{A hanging chain with a load}{e4}
+A chain of length $12$ m and density $1.8$ kg/m hangs from a platform. A bucket of mass $20$ kg is attached to its lower end. Find the work to pull the chain and the bucket up to the platform, with two different origins.
+
+\textbf{Solution.} \emph{Why this method.} The chain is not rigid, so the lift distance varies along it and we integrate (Theorem~\ref{thm:lift}); the bucket is rigid, so every point rises the same $12$ m and (W4) gives its work with no integral. The two parts are added because work on separate parts adds. Asked for two origins, we use first the bottom of the chain (axis up) and then the platform (axis down).
+
+\medskip\emph{Step 1 (sketch).} The axis $y$ points up with its origin at the bottom end of the chain; the platform is at $y=12$. The green slice of thickness $\Delta y$ sits at $y=7$; it is raised $D(y)=12-y$ (orange), here $5$ m. The bucket is attached below the chain and rises as a whole.
+
+\begin{center}
+\begin{tikzpicture}[x=0.8cm,y=0.42cm]
+  \draw[->] (-2.6,-1.8) -- (-2.6,13.8) node[above] {$y$};
+  \draw (-2.7,0) -- (-2.5,0) (-2.7,12) -- (-2.5,12);
+  \node[font=\small,left] at (-2.7,0) {$0$};
+  \node[font=\small,left] at (-2.7,12) {$12$};
+  \draw[ultra thick,blue!70!black] (0,0) -- (0,12);
+  \fill[gray!40] (-1,12) rectangle (1,12.7);
+  \node[font=\small,right] at (1.2,12.4) {platform};
+  \fill[orange!70!black] (-0.5,-1.5) rectangle (0.5,-0.2);
+  \node[font=\small,right] at (0.7,-0.9) {bucket, $20$ kg};
+  \draw[ultra thick,green!50!black] (-0.12,7) -- (-0.12,8);
+  \node[font=\small,green!50!black,left] at (-0.3,7.5) {$\Delta y$};
+  \draw[orange!80!black,<->] (1.3,7) -- (1.3,12);
+  \node[font=\small,orange!80!black,right] at (1.35,9.5) {$D(y)$};
+  \draw[dashed,gray] (0,7) -- (1.3,7);
+  \fill (0,0) circle (2pt) node[left,font=\small] {$y=0$};
+%@ e4-p0 | 12-0 == 12 | small] {$y=0$};
+  \fill (0,7) circle (2pt);
+  \node[font=\small,left] at (-0.15,6.4) {$y=7$};
+%@ e4-p1 | 12-7 == 5 | ,6.4) {$y=7$};
+  \fill (0,12) circle (2pt);
+%@ e4-p2 | 12-12 == 0 | 2) circle (2pt);
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} The chain (blue) hangs from the platform at $y=12$ with the bucket at its lower end. The point at $y=7$ must rise $D(y)=12-y=5$ m; the bottom rises $12$ m, the top not at all.}
+\end{center}
+
+\medskip\emph{Step 2 (hypotheses).} The density $\lambda=1.8$ kg/m is constant, hence continuous on $[0,12]$. The distance $D(y)=12-y$ satisfies $D\ge0$ on the whole interval ($D(0)=12$, $D(12)=0$) and is $1$-Lipschitz. The bucket is rigid.
+
+\medskip\emph{Step 3 (variable).} $y$ in metres, up, origin at the bottom end of the chain; the chain occupies $0\le y\le12$ and the platform is at $y=12$.
+
+\medskip\emph{Step 4 (the slice).} The piece of chain of length $\Delta y$ at height $y$ has mass $1.8\,\Delta y$ kg, weight $9.8\cdot1.8\,\Delta y=17.64\,\Delta y$ N, and is lifted $12-y$ m, so it needs about $17.64\,(12-y)\,\Delta y$ J.
+%@ e4-slice | Q(98,10)*Q(18,10) == Q(1764,100) | 2-y)\,\Delta y$ J.
+
+\medskip\emph{Step 5 (integrand and limits).} Integrand $g\lambda D(y)=17.64\,(12-y)$ N, limits $y=0$ (bottom end) and $y=12$ (top end).
+
+\medskip\emph{Step 6 (antiderivative).} $12y-\frac{y^2}2$; check: $\frac d{dy}\bigl(12y-\frac{y^2}2\bigr)=12-y$.
+%@ e4-ant | ANT(12*x-x**2/2, 12-x, [Q(1,2),Q(5,1)]) == 0 | 2\bigr)=12-y$.
+
+\medskip\emph{Step 7 (evaluation).}
+\begin{align*}
+W_{\text{chain}}&=9.8\int_0^{12}1.8\,(12-y)\,dy=17.64\Bigl[12y-\frac{y^2}2\Bigr]_0^{12} &&\text{(lifting theorem, constants out)}\\
+&=17.64\,(144-72)=17.64\cdot72=1270.08\ \text{J} &&\text{(upper minus lower)}\\
+W_{\text{bucket}}&=20\cdot9.8\cdot12=2352\ \text{J} &&\text{(rigid: $\mu g d$)}\\
+W&=1270.08+2352=3622.08\ \text{J} &&\text{(work on the parts adds)}
+\end{align*}
+%@ e4-w | Q(1764,100)*72 == Q(127008,100) and 12*12-Q(144,2) == 72 and 20*Q(98,10)*12 == 2352 and Q(127008,100)+2352 == Q(362208,100) | 8\ \text{J} &&\text{(work on the parts adds)}
+
+\medskip\emph{Second origin (platform, axis downward).} Let $s=0$ at the platform, $s$ increasing downward: the chain occupies $0\le s\le12$ and the point at $s$ rises $D(s)=s$ (still $\ge0$). Then $W_{\text{chain}}=17.64\int_0^{12}s\,ds=17.64\cdot\frac{144}2=17.64\cdot72=1270.08$ J, the same, as it must be (the distance each point rises does not depend on the axis). The antiderivative $\frac{s^2}2$ has derivative $s$.
+%@ e4-s | ANT(x**2/2, x, [Q(1,3),Q(4,1)]) == 0 and Q(1764,100)*Q(144,2) == Q(127008,100) | 2$ has derivative $s$.
+
+\medskip\emph{Conclusion.} The work is $3622.08$ J (about $3.6$ kJ): $1270.08$ J for the chain and $2352$ J for the bucket.
+
+\medskip\emph{Check (bound and Riemann sums).} The chain weighs $1.8\cdot12\cdot9.8=211.68$ N and every point rises between $0$ and $12$ m, so $0\le W_{\text{chain}}\le211.68\cdot12=2540.16$ J. With four pieces of length $3$ m, the left-end sum of $17.64\,(12-y)\cdot3$ over $y=0,3,6,9$ is $17.64\cdot3\cdot(12+9+6+3)=1587.6$ and the right-end sum over $y=3,6,9,12$ is $17.64\cdot3\cdot(9+6+3+0)=952.56$; the integrand decreases, so $952.56\le1270.08\le1587.6$ (exact decimals, no rounding). The average rise is $\frac{1270.08}{211.68}=6$ m, half the length, as the linear $D$ requires (the mean value of $12-y$ over $[0,12]$ is $\frac{12+0}2$).
+%@ e4-chk | Q(18,10)*12*Q(98,10) == Q(21168,100) and Q(21168,100)*12 == Q(254016,100) and RULE(Q(1764,100)*(12-x),0,12,4,'L') == Q(15876,10) and RULE(Q(1764,100)*(12-x),0,12,4,'R') == Q(95256,100) and Q(127008,100)/Q(21168,100) == 6 | frac{12+0}2$).
+\end{exmp}
+
+\begin{exmp}{A leaking bucket}{e5}
+A bucket of mass $2$ kg holds $10$ kg of water. It is lifted straight up $15$ m by a rope of negligible weight while water leaks out at a constant rate of $0.4$ kg per metre of height. Find the work.
+
+\textbf{Solution.} \emph{Why this method.} The whole bucket moves together, but its mass changes with the height, so the force needed to lift it \emph{changes with $y$}; we integrate the force (Theorem~\ref{thm:work}) rather than a mass per unit height. There is no distance $D(y)$ to find: the force is a function of the position of the bucket.
+
+\medskip\emph{Step 1 (sketch).} The axis $y$ points up with its origin at the starting position; the bucket moves from $y=0$ to $y=15$. The figure shows the force $F(y)$ as a function of $y$; the green strip is the work $F(y)\,\Delta y$ for a step $\Delta y$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.38cm,y=0.07cm]
+  \draw[->] (-1,0) -- (17.5,0) node[right] {$y$ (m)};
+  \draw[->] (0,-6) -- (0,135) node[above] {$F$ (N)};
+  \fill[blue!12] (0,0) -- (0,117.6) -- (15,58.8) -- (15,0) -- cycle;
+  \fill[green!50!black!40] (9,0) rectangle (10,82.32);
+  \draw[very thick,blue!70!black] (0,117.6) -- (15,58.8);
+  \node[font=\small,right] at (12,100) {$F(y)$};
+  \fill (0,117.6) circle (2pt) node[above right,font=\small] {$(0,117.6)$};
+%@ e5-p0 | Q(98,10)*12 == Q(1176,10) | {$(0,117.6)$};
+  \fill (15,58.8) circle (2pt) node[above right,font=\small] {$(15,58.8)$};
+%@ e5-p15 | Q(98,10)*(12-Q(4,10)*15) == Q(588,10) | {$(15,58.8)$};
+  \node[font=\small] at (5,42) {$W=1323$ J};
+  \node[font=\small,green!50!black] at (9.5,-9) {$\Delta y$};
+  \draw (5,-1) -- (5,1) (10,-1) -- (10,1) (15,-1) -- (15,1);
+  \node[font=\small] at (5,-9) {$5$};
+  \node[font=\small] at (15,-9) {$15$};
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} The force $F(y)=9.8\,(12-0.4y)$ on $0\le y\le15$ falls from $117.6$ N to $58.8$ N; the work is the shaded area. The green strip is the work for the step at $y=9$.}
+\end{center}
+
+\medskip\emph{Step 2 (hypotheses).} At height $y$ the mass of bucket and water is $12-0.4y$ kg ($0.4$ kg of water lost per metre, so $0.4y$ kg after $y$ metres). It is positive on the whole interval (at $y=15$ it is $12-6=6$ kg), so the force $F(y)=9.8\,(12-0.4y)$ N is continuous and positive on $[0,15]$, and the motion is upward.
+
+\medskip\emph{Step 3 (variable).} $y$ in metres up, origin at the starting position of the bucket.
+
+\medskip\emph{Step 4 (the slice).} The step $\Delta y$ at height $y$ costs $F(y)\,\Delta y=9.8\,(12-0.4y)\,\Delta y$ J, because the force is the weight of the bucket at that height.
+
+\medskip\emph{Step 5 (integrand and limits).} Integrand $F(y)=9.8\,(12-0.4y)$ N; limits $y=0$ (start) and $y=15$ (end).
+
+\medskip\emph{Step 6 (antiderivative).} $12y-0.2y^2$; check: $\frac d{dy}\bigl(12y-0.2y^2\bigr)=12-0.4y$.
+%@ e5-ant | ANT(12*x-Q(1,5)*x**2, 12-Q(2,5)*x, [Q(1,2),Q(7,1)]) == 0 | bigr)=12-0.4y$.
+
+\medskip\emph{Step 7 (evaluation).}
+\begin{align*}
+W&=\int_0^{15}9.8\,(12-0.4y)\,dy=9.8\Bigl[12y-0.2y^2\Bigr]_0^{15} &&\text{(work theorem)}\\
+&=9.8\,(180-45)=9.8\cdot135=1323\ \text{J} &&\text{($12\cdot15=180$, $0.2\cdot225=45$)}
+\end{align*}
+%@ e5-w | Q(98,10)*(12*15-Q(1,5)*225) == 1323 | \cdot225=45$)}
+
+\medskip\emph{Conclusion.} The work is $1323$ J.
+
+\medskip\emph{Check (bounds, average force, Riemann sums).} If no water leaked the work would be $12\cdot9.8\cdot15=1764$ J; if the bucket had its final mass $6$ kg all the way, $6\cdot9.8\cdot15=882$ J; $W$ lies between them. The force is a linear function, so the average force is $\frac{117.6+58.8}2=88.2$ N and $88.2\cdot15=1323$ J. Five pieces of length $3$ m: the left-end sum of $9.8\,(12-0.4y)\cdot3$ is $29.4\,(12+10.8+9.6+8.4+7.2)=1411.2$ and the right-end sum is $29.4\,(10.8+9.6+8.4+7.2+6)=1234.8$; as $F$ decreases, $1234.8\le W\le1411.2$ (exact).
+%@ e5-chk | 12*Q(98,10)*15 == 1764 and 6*Q(98,10)*15 == 882 and Q(1176+588,2*10)*15 == 1323 and RULE(Q(98,10)*(12-Q(2,5)*x),0,15,5,'L') == Q(14112,10) and RULE(Q(98,10)*(12-Q(2,5)*x),0,15,5,'R') == Q(12348,10) | 11.2$ (exact).
+\end{exmp}
+
+% ---------------------------------------------------------------------
+\subsection*{Pumping fluid out of a tank}
+
+Water in a tank is a body whose mass per unit height is easy to find: a horizontal layer of the water at height $y$ has the shape of the tank there, and its volume is the area $A(y)$ of the horizontal cross section times the thickness. So a pumping problem is a lifting problem with $\lambda(y)=\rho A(y)$.
+
+\begin{thm}{Work to pump a tank}{pump}
+A tank holds a fluid of density $\rho$ occupying the heights $a\le y\le b$ on an upward vertical axis, and $A(y)$ is the area of the horizontal cross section of the \emph{fluid} at height $y$, continuous on $[a,b]$. The work to pump all of the fluid up to the level $y=h$, where $h\ge b$, is
+\[
+W=\rho g\int_a^bA(y)\,(h-y)\,dy .
+\]
+\end{thm}
+\begin{proof}
+\emph{Hypotheses used.} $A$ continuous on $[a,b]$ (so $A\ge0$ is the area of a real cross section); $h\ge b$; the volume form of (M1); Theorems~\ref{6.3-thm:yslice} and~\ref{thm:lift}.
+
+\medskip\emph{Step 1 (volume of a layer).} By Theorem~\ref{6.3-thm:yslice} (slicing along the $y$-axis) the fluid between the heights $u$ and $v$ has volume $\int_u^vA(y)\,dy$.
+
+\medskip\emph{Step 2 (its mass).} The fluid has the constant density $\rho$, so that part has mass $\rho\int_u^vA(y)\,dy=\int_u^v\rho A(y)\,dy$. Thus the mass per unit height is $\lambda=\rho A$, continuous and $\ge0$.
+
+\medskip\emph{Step 3 (the distance).} Every point of the layer at height $y$ is lifted to the level $h$, through $D(y)=h-y$. For $a\le y\le b\le h$ this is $\ge0$, and it is $1$-Lipschitz because it is linear with slope $-1$.
+
+\medskip\emph{Step 4 (conclusion).} Theorem~\ref{thm:lift} gives $W=g\int_a^b\rho A(y)\,(h-y)\,dy=\rho g\int_a^bA(y)\,(h-y)\,dy$.
+\end{proof}
+
+The distance $h-y$ is the one that depends on \emph{where the water goes}, not on the shape of the tank. If $y$ is measured downward from the outlet instead (so the outlet is at $s=0$ and the water at depths $s$), the layer at $s$ is lifted $D(s)=s$ and the integral is $\rho g\int A(s)\,s\,ds$ over the depths that the water occupies. The two choices give the same work (Knowledge Check~\ref{kc:k3}).
+
+\begin{proc}{Pumping problems}{pump}
+\begin{enumerate}[nosep]
+  \item Draw the tank, a vertical axis and the outlet level. Choose the origin where $A(y)$ is simple (the bottom, the apex of a cone, the centre of a sphere or of a circular cross section).
+  \item Find the interval $[a,b]$ occupied by the water (a half-full tank has $b$ below the top of the tank) and the outlet level $h$.
+  \item Find $A(y)$ from the shape: a rectangle (length $\times$ width of the chord), a disk $\pi r(y)^2$ (find $r(y)$ by similar triangles or from the equation of the circle).
+  \item Find $D(y)=h-y$.
+  \item Compute $W=\rho g\int_a^bA(y)D(y)\,dy$ with $\rho=1000$ kg/m$^3$ and $g=9.8$ m/s$^2$ for water. Check with a bracket (Theorem~\ref{thm:bracket}): the mass $M=\rho V$ times $g$ times the smallest and the greatest lift.
+\end{enumerate}
+\end{proc}
+
+\begin{exmp}{A cylinder with the outlet above the top}{e6}
+A cylindrical tank of radius $3$ m and height $8$ m stands on its end and is full of water. The water is pumped to an outlet $2$ m above the top of the tank. Find the work.
+
+\textbf{Solution.} \emph{Why this method.} The tank has the same cross section at every height, so $A(y)$ is a constant, and the only thing that varies is the distance $10-y$ to the outlet. That is a pumping problem (Theorem~\ref{thm:pump}) with a linear integrand; no substitution is needed. We take $y=0$ at the bottom because it makes $A$ and the limits trivial.
+
+\medskip\emph{Step 1 (sketch).} The axis $y$ points up with its origin at the bottom of the tank. The water fills $0\le y\le8$; the outlet is at $y=10$. The green layer at $y=5$ has thickness $\Delta y$ and area $A=9\pi$; it is lifted $D(y)=10-y$ (orange).
+
+\begin{center}
+\begin{tikzpicture}[x=0.55cm,y=0.5cm]
+  \draw[thick,fill=blue!10] (-3,0) rectangle (3,8);
+  \fill[green!50!black!40] (-3,5) rectangle (3,5.5);
+  \draw[dashed,red!70!black] (-4.2,10) -- (4.2,10) node[right,font=\small] {outlet};
+  \draw[->] (-4.5,-0.5) -- (-4.5,11) node[above] {$y$};
+  \draw (-4.6,0) -- (-4.4,0) (-4.6,8) -- (-4.4,8) (-4.6,10) -- (-4.4,10);
+  \node[font=\small,left] at (-4.6,0) {$0$};
+  \node[font=\small,left] at (-4.6,8) {$8$};
+  \node[font=\small,left] at (-4.6,10) {$10$};
+  \draw[orange!80!black,<->] (3.7,5.25) -- (3.7,10);
+  \node[font=\small,orange!80!black,right] at (3.75,7.6) {$D(y)$};
+  \draw[dashed,gray] (3,5.25) -- (3.7,5.25);
+  \fill (0,0) circle (2pt);
+%@ e6-p0 | 0*Q(8) == 0 and 8+2 == 10 | ) circle (2pt);
+  \fill (0,8) circle (2pt) node[above,font=\small] {$y=8$};
+%@ e6-p8 | 8+2 == 10 | small] {$y=8$};
+  \draw[<->] (0,6.8) -- (3,6.8) node[midway,above,font=\small] {$r=3$};
+  \node[font=\small] at (0,2.5) {$A=9\pi$};
+  \node[font=\small,green!50!black,left] at (-3.05,5.25) {$\Delta y$};
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} The tank (side view). A layer at height $y$ is a disk of radius $3$ and area $9\pi$ (green, thickness $\Delta y$); it is lifted $D(y)=10-y$ to the outlet at $y=10$, which is $2$ m above the top of the tank.}
+\end{center}
+
+\medskip\emph{Step 2 (hypotheses).} $A(y)=9\pi$ is continuous on $[0,8]$. $D(y)=10-y$ is positive on the whole interval: it runs from $D(0)=10$ down to $D(8)=2>0$, so every layer must be lifted. The outlet is above the water, $h=10\ge8$, as Theorem~\ref{thm:pump} requires.
+
+\medskip\emph{Step 3 (variable and constants).} $y$ in metres, up, origin at the bottom of the tank. For water $\rho g=1000\cdot9.8=9800$ N/m$^3$.
+
+\medskip\emph{Step 4 (the slice).} A layer of thickness $\Delta y$ m at height $y$ has volume $9\pi\,\Delta y$ m$^3$, weight $9800\cdot9\pi\,\Delta y$ N, and is lifted $(10-y)$ m, so it needs about $9800\cdot9\pi\,(10-y)\,\Delta y$ J.
+%@ e6-slice | Q(98,10)*1000 == 9800 | 0-y)\,\Delta y$ J.
+
+\medskip\emph{Step 5 (integrand and limits).} Integrand $\rho g\,A(y)D(y)=88\,200\pi\,(10-y)$ N/m (so that $\int\cdot\,dy$ is in joules); limits $y=0$ (bottom) and $y=8$ (water surface).
+%@ e6-int | 9800*9 == 88200 | 8$ (water surface).
+
+\medskip\emph{Step 6 (antiderivative).} $10y-\frac{y^2}2$; check: $\frac d{dy}\bigl(10y-\frac{y^2}2\bigr)=10-y$.
+%@ e6-ant | ANT(10*x-x**2/2, 10-x, [Q(1,2),Q(5,1)]) == 0 | 2\bigr)=10-y$.
+
+\medskip\emph{Step 7 (evaluation).}
+\begin{align*}
+W&=9800\int_0^89\pi\,(10-y)\,dy=88\,200\pi\Bigl[10y-\frac{y^2}2\Bigr]_0^8 &&\text{(pumping theorem)}\\
+&=88\,200\pi\,(80-32)=88\,200\pi\cdot48 &&\text{(upper minus lower)}\\
+&=4\,233\,600\,\pi\approx1.33\times10^{7}\ \text{J} &&\text{(rounded down; $13.30$ MJ)}
+\end{align*}
+%@ e6-w | abs(Integral(9800*9*pi*(10-x),(x,0,8)).evalf(30)-4233600*pi.evalf(30)) < 1e-20 and 80-32 == 48 and 88200*48 == 4233600 and Q(1330,100) < 4233600*pi/10**6 and RND(4233600*pi/10**6,2) == Q(1330,100) | ; $13.30$ MJ)}
+
+\medskip\emph{Where does the formula change? (half and full tank).} The lift $10-y$ is the same formula at every height, but we may still cut the water at $y=4$: the work for the water in $0\le y\le4$ and in $4\le y\le8$ adds up to the work for all of it, because the work on two parts of a body adds (W2) and the integral is additive. $\int_0^4$ gives $88\,200\pi\bigl[10y-\frac{y^2}2\bigr]_0^4=88\,200\pi\cdot32=2\,822\,400\pi$ J, and $\int_4^8$ gives $88\,200\pi\cdot16=1\,411\,200\pi$ J; $2\,822\,400\pi+1\,411\,200\pi=4\,233\,600\pi$. So a tank that is only half full ($0\le y\le4$) needs $\frac23$ of the full work, not $\frac12$, and the bottom half of the water costs twice as much as the top half.
+%@ e6-half | 40-8 == 32 and 88200*32 == 2822400 and 88200*((80-32)-(40-8)) == 1411200 and 2822400+1411200 == 4233600 and Q(2822400,4233600) == Q(2,3) | 2$, and the bottom half of the water costs twice as much a
+
+\medskip\emph{Conclusion.} The work is $W=4\,233\,600\,\pi\approx1.33\times10^7$ J ($13.3$ MJ).
+
+\medskip\emph{Check (bounds, average lift, Riemann sums, second coordinate).} The volume is $9\pi\cdot8=72\pi$ m$^3$, the mass $72\,000\pi$ kg and the weight $705\,600\pi$ N. The layers are lifted between $2$ m and $10$ m, so $1\,411\,200\pi\le W\le7\,056\,000\pi$ (Theorem~\ref{thm:bracket}), that is $4.43\times10^6\le W\le2.22\times10^7$. The exact value is $705\,600\pi\cdot6$: because $A$ is constant, the water behaves as if all of it were lifted by the mean value of $10-y$ over $[0,8]$, which is $\frac{10+2}2=6$ m. Four layers of thickness $2$ m: the left-end sum of $88\,200\pi\,(10-y)\cdot2$ is $88\,200\pi\cdot2\,(10+8+6+4)=4\,939\,200\pi$ and the right-end sum is $88\,200\pi\cdot2\,(8+6+4+2)=3\,528\,000\pi$; the integrand decreases, so $1.108\times10^7\le W\le1.552\times10^7$ (rounded outward). \emph{Second coordinate:} let $s=10-y$ be the distance below the outlet; the water occupies $2\le s\le10$ and is lifted $D(s)=s$, so $W=9800\cdot9\pi\int_2^{10}s\,ds=88\,200\pi\cdot\frac{100-4}2=88\,200\pi\cdot48$, the same.
+%@ e6-chk | 72000*Q(98,10) == 705600 and 705600*2 == 1411200 and 705600*10 == 7056000 and 705600*6 == 4233600 and floor(RULE(88200*pi*(10-x),0,8,4,'R')/10**4) == 1108 and ceiling(RULE(88200*pi*(10-x),0,8,4,'L')/10**4) == 1552 and 88200*Q(100-4,2) == 4233600 | 48$, the same.
+\end{exmp}
+
+\begin{exmp}{A conical tank}{e7}
+A tank has the shape of an inverted cone (apex down) with height $6$ m and top radius $1.5$ m. It is full of water, which is pumped to the top of the tank. Find the work. How much work is needed when the water is only $3$ m deep?
+
+\textbf{Solution.} \emph{Why this method.} The cross section changes with the height, so $A(y)$ must be found first: the radius of a layer is proportional to its height above the apex (similar triangles). With the origin at the apex, $A$ is a simple power of $y$ and the integrand a polynomial. We do not put the origin at the top: that would give $r=(6-s)/4$, an equally good but longer integrand (used as the check).
+
+\medskip\emph{Step 1 (sketch).} The axis $y$ points up with its origin at the apex; the top of the cone, which is also the outlet, is at $y=6$. The green layer at $y=3$ has thickness $\Delta y$ and radius $r(y)=\frac y4=\frac34$; it is lifted $D(y)=6-y$ (orange).
+
+\begin{center}
+\begin{tikzpicture}[x=0.9cm,y=0.5cm]
+  \fill[blue!10] (0,0) -- (-1.5,6) -- (1.5,6) -- cycle;
+  \draw[thick] (-1.5,6) -- (0,0) -- (1.5,6);
+  \draw[thick] (-1.5,6) -- (1.5,6);
+  \fill[green!50!black!40] (-0.75,3) -- (0.75,3) -- (0.825,3.3) -- (-0.825,3.3) -- cycle;
+  \draw[dashed,gray] (0.85,3.1) -- (2.3,3.1);
+  \draw[->] (-2.4,-0.5) -- (-2.4,7) node[above] {$y$};
+  \draw (-2.5,0) -- (-2.3,0) (-2.5,6) -- (-2.3,6);
+  \node[font=\small,left] at (-2.5,0) {$0$};
+  \node[font=\small,left] at (-2.5,6) {$6$};
+  \fill (0,0) circle (2pt) node[below,font=\small] {apex};
+%@ e7-p0 | Q(15,10)/6 == Q(1,4) and Q(15,10)*0 == 0 | 2pt) node[below,font=\small] {apex};
+  \fill (1.5,6) circle (2pt) node[above,font=\small] {$(1.5,6)$};
+%@ e7-p6 | Q(15,10)*Q(6,6) == Q(3,2) | ] {$(1.5,6)$};
+  \fill (-0.75,3) circle (2pt) node[left,xshift=-0.1cm,font=\small] {$r=\frac34$};
+%@ e7-p3 | Q(3)/4 == Q(3,4) and Q(15,10)*3/6 == Q(3,4) | {$r=\frac34$};
+  \node[font=\small] at (0,5.1) {$r(y)=\frac y4$};
+  \draw[dashed,red!70!black] (1.5,6) -- (3.4,6) node[right,font=\small] {outlet $y=6$};
+  \draw[orange!80!black,<->] (2.3,3.1) -- (2.3,6);
+  \node[font=\small,orange!80!black,right] at (2.35,4.5) {$D(y)$};
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} The cone, apex down. The layer at height $y$ has radius $r(y)=y/4$; at $y=3$ the radius is $\frac34$ m and the layer is lifted $D(y)=6-y=3$ m to the outlet.}
+\end{center}
+
+\medskip\emph{Step 2 (hypotheses).} $A(y)=\pi\frac{y^2}{16}$ is continuous. $D(y)=6-y\ge0$ on $[0,6]$ (it is $0$ for the top layer). For the shallow case the water occupies $[0,3]$ and the outlet is still at $6\ge3$.
+
+\medskip\emph{Step 3 (variable and constants).} $y$ in metres up from the apex. $\rho g=9800$ N/m$^3$.
+
+\medskip\emph{Step 4 (the slice).} The radius of the layer at height $y$ is proportional to $y$ (similar triangles: $\frac ry=\frac{1.5}6$), so $r=\frac y4$ and $A(y)=\pi r^2=\pi\frac{y^2}{16}$ m$^2$. A layer of thickness $\Delta y$ weighs $9800\,\pi\frac{y^2}{16}\,\Delta y$ N and is lifted $6-y$ m.
+
+\medskip\emph{Step 5 (integrand and limits).} Integrand $\rho gA(y)D(y)=\dfrac{9800\pi}{16}\,y^2(6-y)$ N/m; limits $y=0$ (apex) and $y=6$ (water surface of the full tank) or $y=3$ (the water that is $3$ m deep).
+
+\medskip\emph{Step 6 (antiderivative).} $\int y^2(6-y)\,dy=\int(6y^2-y^3)\,dy=2y^3-\frac{y^4}4$; check: $\frac d{dy}\bigl(2y^3-\frac{y^4}4\bigr)=6y^2-y^3$.
+%@ e7-ant | ANT(2*x**3-x**4/4, 6*x**2-x**3, [Q(1,2),Q(5,1)]) == 0 | bigr)=6y^2-y^3$.
+
+\medskip\emph{Step 7 (evaluation, full tank).}
+\begin{align*}
+W&=\frac{9800\pi}{16}\int_0^6y^2(6-y)\,dy=\frac{9800\pi}{16}\Bigl[2y^3-\frac{y^4}4\Bigr]_0^6 &&\text{(pumping theorem)}\\
+&=\frac{9800\pi}{16}\,(432-324)=\frac{9800\pi}{16}\cdot108 &&\text{($2\cdot216$, $\frac{1296}4$)}\\
+&=66\,150\,\pi\approx2.08\times10^5\ \text{J} &&\text{(rounded up)}
+\end{align*}
+%@ e7-w | 2*216-Q(1296,4) == 108 and Q(9800,16)*108 == 66150 and Q(208,100) > 66150*pi/10**5 and RND(66150*pi/10**5,2) == Q(208,100) | 5\ \text{J} &&\text{(rounded up)}
+
+\medskip\emph{Where does the formula change? (the water $3$ m deep).} The water occupies $0\le y\le3$ and the outlet stays at $6$, so the integrand is the same and only the upper limit changes: $\frac{9800\pi}{16}\bigl[2y^3-\frac{y^4}4\bigr]_0^3=\frac{9800\pi}{16}\bigl(54-\frac{81}4\bigr)=\frac{9800\pi}{16}\cdot\frac{135}4$. The ratio to the full tank is $\frac{135/4}{108}=\frac5{16}$. Half the depth is $\frac18$ of the volume, but the remaining water is the lowest water, lifted farthest, so the work is $\frac5{16}$ of the full work.
+%@ e7-half | 2*27-Q(81,4) == Q(135,4) and Q(135,4)/108 == Q(5,16) and Q(1,2)**3 == Q(1,8) | 6}$ of the full work.
+
+\medskip\emph{Conclusion.} The full tank needs $W=66\,150\pi\approx2.08\times10^5$ J; with $3$ m of water, $\frac5{16}$ of that.
+
+\medskip\emph{Check (bounds, second coordinate, Riemann sum).} The volume is $\frac13\pi\cdot1.5^2\cdot6=4.5\pi$ m$^3$, the weight $44\,100\pi$ N, and the layers are lifted between $0$ and $6$ m, so $0\le W\le264\,600\pi\approx8.32\times10^5$ J (rounded up). Moreover $W/(\text{weight})=1.5$ m is the water's average lift; it is small because most of the water of a cone is near the wide top. \emph{Second coordinate:} let $s=6-y$ be the depth below the top; then $r=\frac{6-s}4$, $A=\pi\frac{(6-s)^2}{16}$ and $D=s$, so $W=\frac{9800\pi}{16}\int_0^6(36s-12s^2+s^3)\,ds=\frac{9800\pi}{16}\bigl(648-864+324\bigr)=\frac{9800\pi}{16}\cdot108$, the same. \emph{Riemann sum:} six layers of thickness $1$ at the midpoints $y=\frac12,\frac32,\dots,\frac{11}2$ give $2.107\times10^5$ J, within $1.5\,\%$ of $W$ (a numerical agreement, not a bound).
+%@ e7-chk | Q(1,3)*pi*Q(15,10)**2*6 == Q(9,2)*pi and Q(9,2)*1000*Q(98,10) == 44100 and Q(66150,44100) == Q(3,2) and 44100*6 == 264600 and ceiling(264600*pi/10**3) == 832 and ANT(18*x**2-4*x**3+x**4/4, 36*x-12*x**2+x**3, [Q(1,2),Q(3,1)]) == 0 and 18*36-4*216+Q(1296,4) == 108 and RND(RULE(9800*pi*x**2*(6-x)/16,0,6,6,'M')/10**5,3) == Q(2107,1000) | 5\,\%$ of $W$ (a numerical agreement, not a bound).
+\end{exmp}
+
+\begin{exmp}{A hemispherical bowl}{e8}
+A bowl is a hemisphere of radius $3$ m, flat side up and full of water. Find the work to pump the water up to the rim.
+
+\textbf{Solution.} \emph{Why this method.} With the origin at the centre of the rim the layer at height $y$ is a disk of radius $\sqrt{9-y^2}$, so $A(y)=\pi\,(9-y^2)$: the square root disappears because only the radius \emph{squared} enters, and the integrand is a polynomial. (An origin at the bottom of the bowl would give $A=\pi\,(6y-y^2)$, also polynomial, but the lift $3-y$ is then no simpler.)
+
+\medskip\emph{Step 1 (sketch).} The axis $y$ points up with its origin at the centre of the rim. The bowl is the lower half of the ball $x^2+y^2\le9$; the water fills $-3\le y\le0$ and the outlet (the rim) is at $y=0$. The green layer at $y=-2$ has thickness $\Delta y$ and radius $\sqrt5$; it is lifted $D(y)=-y=2$ (orange).
+
+\begin{center}
+\begin{tikzpicture}[x=0.8cm,y=0.8cm]
+  \fill[blue!10] (-3,0) arc (180:360:3) -- cycle;
+  \draw[thick] (-3,0) arc (180:360:3);
+  \draw[thick] (-3,0) -- (3,0);
+  \fill[green!50!black!40] (-2.2361,-2) -- (2.2361,-2) -- (2.4,-1.8) -- (-2.4,-1.8) -- cycle;
+  \draw[->] (-3.9,-3.4) -- (-3.9,1.2) node[above] {$y$};
+  \draw (-4,0) -- (-3.8,0) (-4,-3) -- (-3.8,-3);
+  \node[font=\small,left] at (-4,0) {$0$};
+  \node[font=\small,left] at (-4,-3) {$-3$};
+  \fill (0,0) circle (2pt) node[above,font=\small] {rim, $y=0$};
+%@ e8-p0 | 0**2+0**2 == 0 | ] {rim, $y=0$};
+  \fill (0,-3) circle (2pt) node[below,font=\small] {$y=-3$};
+%@ e8-p3 | 0**2+(-3)**2 == 3**2 | small] {$y=-3$};
+  \fill (2.2361,-2) circle (2pt);
+  \node[font=\small,right] at (2.35,-2.25) {$(\sqrt5,-2)$};
+%@ e8-p2 | sqrt(5)**2+(-2)**2 == 3**2 | (\sqrt5,-2)$};
+  \draw[orange!80!black,<->] (4.8,-2) -- (4.8,0);
+  \node[font=\small,orange!80!black,right] at (4.85,-1.0) {$D(y)$};
+  \draw[dashed,gray] (3.6,-2) -- (4.8,-2);
+  \node[font=\small,green!50!black] at (0,-1.55) {$\Delta y$};
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} The bowl. At height $y=-2$ the layer has radius $\sqrt{9-4}=\sqrt5$ and area $A(y)=\pi\,(9-y^2)=5\pi$; it is lifted $D(y)=-y=2$ m to the rim.}
+\end{center}
+
+\medskip\emph{Step 2 (hypotheses).} $A(y)=\pi\,(9-y^2)$ is continuous (a polynomial), and $A\ge0$ on $[-3,0]$ since $y^2\le9$. $D(y)=-y\ge0$ for $y\le0$, so on the whole interval the layers are lifted upward (it is $3$ at the bottom and $0$ at the rim).
+
+\medskip\emph{Step 3 (variable and constants).} $y$ in metres up, origin at the centre of the rim; water: $\rho g=9800$ N/m$^3$.
+
+\medskip\emph{Step 4 (the slice).} The sphere is $x^2+y^2=9$, so the layer at height $y$ is a disk of radius $\sqrt{9-y^2}$ and area $\pi\,(9-y^2)$ m$^2$; a layer of thickness $\Delta y$ weighs $9800\,\pi\,(9-y^2)\,\Delta y$ N and is lifted $-y$ m.
+
+\medskip\emph{Step 5 (integrand and limits).} Integrand $9800\pi\,(9-y^2)(-y)=9800\pi\,(y^3-9y)$ N/m; limits $y=-3$ (bottom of the bowl) and $y=0$ (water surface and rim).
+
+\medskip\emph{Step 6 (antiderivative).} $\frac{y^4}4-\frac{9y^2}2$; check: $\frac d{dy}\bigl(\frac{y^4}4-\frac{9y^2}2\bigr)=y^3-9y$.
+%@ e8-ant | ANT(x**4/4-9*x**2/2, x**3-9*x, [Q(1,2),Q(-2,1)]) == 0 | bigr)=y^3-9y$.
+
+\medskip\emph{Step 7 (evaluation).}
+\begin{align*}
+W&=9800\pi\int_{-3}^0(9-y^2)(-y)\,dy=9800\pi\Bigl[\frac{y^4}4-\frac{9y^2}2\Bigr]_{-3}^0 &&\text{(pumping theorem)}\\
+&=9800\pi\Bigl(0-\Bigl(\frac{81}4-\frac{81}2\Bigr)\Bigr)=9800\pi\cdot\frac{81}4 &&\text{(value at $-3$ subtracted)}\\
+&=198\,450\,\pi\approx6.23\times10^5\ \text{J} &&\text{(rounded down)}
+\end{align*}
+%@ e8-w | -(Q(81,4)-Q(81,2)) == Q(81,4) and Q(9800*81,4) == 198450 and Q(623,100) < 198450*pi/10**5 and RND(198450*pi/10**5,2) == Q(623,100) | 5\ \text{J} &&\text{(rounded down)}
+
+\medskip\emph{Conclusion.} The work is $198\,450\,\pi\approx6.23\times10^5$ J.
+
+\medskip\emph{Check (bounds, second coordinate, Riemann sum).} The volume is $\frac23\pi\cdot27=18\pi$ m$^3$, the weight $176\,400\pi$ N, and the layers are lifted between $0$ and $3$ m, so $0\le W\le529\,200\pi\approx1.67\times10^6$ J (rounded up); the average lift is $\frac W{\text{weight}}=\frac{81/4}{18}=\frac98=1.125$ m, small because the bowl is widest near the rim. \emph{Second coordinate:} the depth $s=-y$ below the rim gives $A=\pi(9-s^2)$, $D=s$ and $W=9800\pi\int_0^3(9s-s^3)\,ds=9800\pi\bigl(\frac{81}2-\frac{81}4\bigr)=9800\pi\cdot\frac{81}4$, the same. \emph{Riemann sum:} six layers of thickness $\frac12$ at the midpoints give $6.32\times10^5$ J, $1.4\,\%$ above $W$ (a numerical agreement, not a bound).
+%@ e8-chk | Q(2,3)*27 == 18 and 18*9800 == 176400 and Q(81,4)/18 == Q(9,8) and 176400*3 == 529200 and ceiling(529200*pi/10**4) == 167 and ANT(9*x**2/2-x**4/4, 9*x-x**3, [Q(1,2),Q(2,1)]) == 0 and Q(81,2)-Q(81,4) == Q(81,4) and RND(RULE(9800*pi*(9-x**2)*x,0,3,6,'M')/10**5,2) == Q(632,100) | 4\,\%$ above $W$ (a numerical agreement, not a bound).
+\end{exmp}
+
+\begin{exmp}{A tank on its side}{e9}
+A cylindrical tank of radius $3$ m and length $6$ m lies on its side and is half full of oil of density $850$ kg/m$^3$. The oil is pumped out through a pipe at the top of the tank. Find the work.
+
+\textbf{Solution.} \emph{Why this method.} The cross section of the \emph{oil} at height $y$ is a rectangle whose width is a chord of the circular end, $2\sqrt{9-y^2}$, so the integrand has a square root. It splits into $\sqrt{9-y^2}$ (a quarter of a disk, by geometry) and $y\sqrt{9-y^2}$ (a substitution $u=9-y^2$); we use no trigonometric substitution.
+
+\medskip\emph{Step 1 (sketch).} The axis $y$ points up with its origin on the axis of the cylinder. The end of the tank is the circle $x^2+y^2=9$, the oil fills $-3\le y\le0$ and the pipe is at the top, $y=3$. The green layer at $y=-1$ has thickness $\Delta y$ and half-width $2\sqrt2$; it is lifted $D(y)=3-y$ (orange), here $4$ m.
+
+\begin{center}
+\begin{tikzpicture}[x=0.7cm,y=0.7cm]
+  \fill[blue!10] (-3,0) arc (180:360:3) -- cycle;
+  \draw[thick] (0,0) circle (3);
+  \draw[dashed,gray] (-3,0) -- (3,0);
+  \fill[green!50!black!40] (-2.8284,-1) -- (2.8284,-1) -- (2.8914,-0.8) -- (-2.8914,-0.8) -- cycle;
+  \draw[->] (-4,-3.4) -- (-4,3.9) node[above] {$y$};
+  \draw (-4.1,0) -- (-3.9,0) (-4.1,3) -- (-3.9,3) (-4.1,-3) -- (-3.9,-3);
+  \node[font=\small,left] at (-4.1,0) {$0$};
+  \node[font=\small,left] at (-4.1,3) {$3$};
+  \node[font=\small,left] at (-4.1,-3) {$-3$};
+  \fill (0,3) circle (2pt) node[above,font=\small] {pipe, $y=3$};
+%@ e9-p3 | 0**2+3**2 == 3**2 | {pipe, $y=3$};
+  \fill (0,-3) circle (2pt) node[below,font=\small] {$y=-3$};
+%@ e9-pm3 | 0**2+(-3)**2 == 3**2 | small] {$y=-3$};
+  \fill (2.8284,-1) circle (2pt) node[right,font=\small] {$(2\sqrt2,-1)$};
+%@ e9-p1 | (2*sqrt(2))**2+(-1)**2 == 3**2 | 2\sqrt2,-1)$};
+  \draw[orange!80!black,<->] (6.8,-1) -- (6.8,3);
+  \node[font=\small,orange!80!black,right] at (6.85,1) {$D(y)$};
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} The circular end of the tank (the tank is $6$ m long, the oil is the lower half). At $y=-1$ the chord has half-width $\sqrt{9-1}=2\sqrt2$ and the layer is lifted $D(y)=3-(-1)=4$ m to the pipe.}
+\end{center}
+
+\medskip\emph{Step 2 (hypotheses).} $A(y)=12\sqrt{9-y^2}$ is continuous on $[-3,0]$ (the radicand is $\ge0$ there, and $A$ is continuous at the end points since the square root is). $D(y)=3-y$ is positive: it runs from $D(-3)=6$ to $D(0)=3$, never negative.
+
+\medskip\emph{Step 3 (variable and constants).} $y$ in metres, up, origin on the axis of the cylinder. The oil has $\rho=850$ kg/m$^3$, so $\rho g=850\cdot9.8=8330$ N/m$^3$.
+
+\medskip\emph{Step 4 (the slice).} The layer at height $y$ is a rectangle $6$ m long and $2\sqrt{9-y^2}$ m wide (the chord of the circle at height $y$): $A(y)=12\sqrt{9-y^2}$ m$^2$. A layer of thickness $\Delta y$ weighs $8330\cdot12\sqrt{9-y^2}\,\Delta y$ N and is lifted $3-y$.
+
+\medskip\emph{Step 5 (integrand and limits).} Integrand $8330\cdot12\sqrt{9-y^2}\,(3-y)=99\,960\sqrt{9-y^2}\,(3-y)$ N/m; limits $y=-3$ (bottom of the tank) and $y=0$ (oil surface).
+%@ e9-int | 850*Q(98,10) == 8330 and 8330*12 == 99960 | 0$ (oil surface).
+
+\medskip\emph{Step 6 (the two integrals).} \emph{First integral (geometry).} The region $0\le x\le\sqrt{9-y^2}$, $-3\le y\le0$ is one of the four congruent quarters of the disk of radius $3$ (the disk is symmetric in both axes and the quarters overlap only along curves, so their areas add, (A2)--(A3)); its area is $\frac14\pi\cdot3^2=\frac{9\pi}4$, so $\int_{-3}^0\sqrt{9-y^2}\,dy=\frac{9\pi}4$ by (A1). \emph{Second integral (substitution).} Let $u=9-y^2$, $du=-2y\,dy$, so $y\,dy=-\frac12du$; $y=-3$ gives $u=0$ and $y=0$ gives $u=9$. An antiderivative of $y\sqrt{9-y^2}$ is $-\frac13(9-y^2)^{3/2}$; check: $\frac d{dy}\bigl(-\frac13(9-y^2)^{3/2}\bigr)=-\frac13\cdot\frac32(9-y^2)^{1/2}\cdot(-2y)=y\sqrt{9-y^2}$.
+%@ e9-ant | ANT(-(9-x**2)**Q(3,2)/3, x*sqrt(9-x**2), [Q(1,2),Q(-2,1)]) == 0 and 9-(-3)**2 == 0 and 9-0**2 == 9 | \sqrt{9-y^2}$.
+
+\medskip\emph{Step 7 (evaluation).}
+\begin{align*}
+W&=99\,960\Bigl[3\int_{-3}^0\sqrt{9-y^2}\,dy-\int_{-3}^0y\sqrt{9-y^2}\,dy\Bigr] &&\text{(split $3-y$)}\\
+\int_{-3}^0y\sqrt{9-y^2}\,dy&=\Bigl[-\frac13(9-y^2)^{3/2}\Bigr]_{-3}^0=-\frac13\cdot27-0=-9 &&\text{(upper minus lower)}\\
+W&=99\,960\Bigl(\frac{27\pi}4+9\Bigr)=674\,730\,\pi+899\,640 &&\text{($99\,960\cdot\frac{27}4$, $99\,960\cdot9$)}\\
+&\approx3.02\times10^6\ \text{J} &&\text{(rounded up)}
+\end{align*}
+%@ e9-w | -Q(1,3)*27 == -9 and 99960*Q(27,4) == 674730 and 99960*9 == 899640 and Q(302,100) > (674730*pi+899640)/10**6 and RND(674730*pi/10**6+Q(899640,10**6),2) == Q(302,100) | 6\ \text{J} &&\text{(rounded up)}
+
+\medskip\emph{Conclusion.} The work is $W=674\,730\pi+899\,640\approx3.02\times10^6$ J.
+
+\medskip\emph{Check (bounds and numerical values).} The oil is half of the tank, volume $\frac12\pi\cdot9\cdot6=27\pi$ m$^3$, mass $22\,950\pi$ kg and weight $224\,910\pi\approx7.07\times10^5$ N, and the layers are lifted between $3$ m (the surface, $y=0$) and $6$ m (the bottom), so $2.11\times10^6\le W\le4.24\times10^6$ (rounded outward). Dividing, $W/\text{weight}\approx4.27$ m lies between $3$ and $6$. Adaptive quadrature of $99\,960\int_{-3}^0\sqrt{9-y^2}\,(3-y)\,dy$ (30 digits) gives $3\,019\,366.81\ldots$, and the exact value $674\,730\pi+899\,640$ is $3\,019\,366.81\ldots$ (equal to every digit shown). A midpoint sum with twelve layers of thickness $\frac14$ gives $3.031\times10^6$, within $0.5\,\%$ (a numerical agreement, not a bound).
+%@ e9-chk | Q(1,2)*9*6 == 27 and 850*27 == 22950 and 22950*Q(98,10) == 224910 and floor(224910*3*pi/10**4) == 211 and ceiling(224910*6*pi/10**4) == 424 and RND((674730*pi+899640)/(224910*pi),2) == Q(427,100) and floor(Integral(99960*sqrt(9-x**2)*(3-x),(x,-3,0)).evalf(30)) == 3019366 and RND(RULE(99960*sqrt(9-x**2)*(3-x),-3,0,12,'M').evalf(30)/10**6,3) == Q(3031,1000) | 5\,\%$ (a numerical agreement, not a bound).
+\end{exmp}
+
+\subsection*{Knowledge check: pumping}
+\begin{kc}{Which distance?}{k3}
+Water occupies $0\le y\le5$ in a tank ($y$ in metres, upward from the bottom), with cross-sectional area $A(y)=2y+1$ m$^2$. It is pumped to an outlet at height $8$. (a) Write the work integral with the upward axis. (b) Write it with a downward axis $s$ measured from the outlet ($s=0$ at the outlet). Do not evaluate.
+\end{kc}
+
+\begin{think}{Half the water, half the work?}{t2}
+A full cylinder is pumped out, and a second, identical cylinder is only half full. Does the half-full cylinder need half the work? Use Example~\ref{ex:e6} to decide, and say which half of the water is the more expensive to pump.
+\end{think}
+
+% ---------------------------------------------------------------------
+\subsection*{Force and pressure}
+
+Fluid presses on everything it touches. A fluid of density $\rho$ at depth $d$ below its surface has \emph{pressure} $p=\rho g d$ (newtons per square metre), the same in every direction (P1). A horizontal plate of area $A$ at depth $d$ carries the weight of the column above it, $\rho g d\,A$. On a \emph{vertical} plate the depth, hence the pressure, changes from point to point, so the plate has to be cut into horizontal strips.
+
+\begin{thm}{Hydrostatic force on a vertical plate}{force}
+A flat plate lies in a vertical plane under fluid of density $\rho$. Let $d$ be the depth below the surface. The plate occupies the depths $c\le d\le e$, and the width of the plate at depth $d$ is $w(d)$, continuous and $\ge0$. The force of the fluid on one side of the plate is
+\[
+F=\rho g\int_c^e d\;w(d)\,\mathrm dd ,
+\]
+in newtons for $\rho$ in kg/m$^3$, $g=9.8$ m/s$^2$ and lengths in metres. (Equivalently, with an upward axis $y$ and the surface at $y=H$, $F=\rho g\int w(y)\,(H-y)\,dy$.)
+\end{thm}
+\begin{proof}
+\emph{Hypotheses used.} $w$ continuous and $\ge0$ on $[c,e]$; (P1) to (P3); Theorems~\ref{6.2-thm:yslice} and~\ref{thm:squeezeB}.
+
+\medskip\emph{Step 1 (the quantity).} For $I=[u,v]\subseteq[c,e]$ let $Q(I)$ be the force on the part of the plate between the depths $u$ and $v$.
+
+\medskip\emph{Step 2 (additive).} The part between $u$ and $w'$ is made of the parts between $u$ and $v$ and between $v$ and $w'$, and forces on pieces of a surface add (P3), so $Q$ is additive.
+
+\medskip\emph{Step 3 (area of the part).} By Theorem~\ref{6.2-thm:yslice} (area by horizontal strips, with the depth as the variable) that part has area $\int_Iw(d)\,\mathrm dd$.
+
+\medskip\emph{Step 4 (pressure on the part).} Every point of it is at a depth between $u$ and $v$, so by (P1) the pressure there is between $\rho g\,u$ and $\rho g\,v$. By (P2), $\rho g\,u\int_Iw\le Q(I)\le\rho g\,v\int_Iw$.
+
+\medskip\emph{Step 5 (conclusion).} The function $D(d)=d$ is $1$-Lipschitz and has the least value $u$ and the greatest value $v$ on $I$. Theorem~\ref{thm:squeezeB} (with the weight function $\rho g\,w\ge0$, which is continuous) gives $Q([c,e])=\int_c^e d\,\rho g\,w(d)\,\mathrm dd$. With an upward axis $y$ and the surface at $y=H$ the depth is $d=H-y$, and the substitution $d=H-y$ turns the integral into $\rho g\int w(y)(H-y)\,dy$.
+\end{proof}
+
+\begin{proc}{Force on a dam or window}{force}
+\begin{enumerate}[nosep]
+  \item Draw the plate and a depth axis pointing \emph{down} from the surface ($d=0$ at the surface). Mark the depths of the top and the bottom edge.
+  \item Find the width $w(d)$ of the plate at depth $d$ (a line, a circle or a parabola: write the edge as a function of $d$ and double it if the plate is symmetric).
+  \item Evaluate $F=\rho g\int d\,w(d)\,\mathrm dd$ over the depths of the plate. The depth is measured from the \emph{water surface}, not from the top of the plate.
+  \item Check with Theorem~\ref{thm:bracket}: $\rho g\,d_{\min}A\le F\le\rho g\,d_{\max}A$.
+\end{enumerate}
+\end{proc}
+
+\begin{exmp}{A rectangular window}{e10}
+A rectangular window $2$ m wide and $1.5$ m tall lies in a vertical wall of an aquarium. Its top edge is $1$ m below the surface. Find the force of the water on it.
+
+\textbf{Solution.} \emph{Why this method.} The pressure changes with depth, but the width of the window does not: $w(d)=2$ is a constant, so the integrand is the linear function $2d$. We follow the procedure with the depth $d$ measured from the surface. A bound and a different origin (measured from the bottom of the window) serve as the checks.
+
+\medskip\emph{Step 1 (sketch).} The depth axis $d$ points \emph{down} from the surface, $d=0$. The window is the rectangle between $d=1$ and $d=2.5$, $2$ m wide. The green strip at $d=1.6$ has thickness $\Delta d$ and width $w(d)=2$; its depth is $d$ (orange).
+
+\begin{center}
+\begin{tikzpicture}[x=1.4cm,y=1.1cm]
+  \draw[blue!60,thick] (-0.3,0) -- (3.6,0) node[right,font=\small] {surface};
+  \draw[->] (-0.8,0.3) -- (-0.8,-3.3) node[below] {$d$};
+  \draw (-0.9,-1) -- (-0.7,-1) (-0.9,-2.5) -- (-0.7,-2.5);
+  \node[font=\small,left] at (-0.9,-1) {$1$};
+  \node[font=\small,left] at (-0.9,-2.5) {$2.5$};
+  \draw[thick,fill=blue!10] (0.5,-1) rectangle (2.5,-2.5);
+  \fill[green!50!black!40] (0.5,-1.6) rectangle (2.5,-1.85);
+  \draw[orange!80!black,<->] (3.1,0) -- (3.1,-1.6);
+  \node[font=\small,orange!80!black,right] at (3.15,-0.8) {$d=1.6$};
+  \draw[dashed,gray] (2.5,-1.6) -- (3.1,-1.6);
+  \node[font=\small,green!50!black,left] at (0.45,-1.72) {$\Delta d$};
+  \node[font=\small] at (1.5,-1.3) {$w(d)=2$};
+  \fill (0.5,-1) circle (2pt);
+%@ e10-p1 | 1+Q(3,2) == Q(5,2) and 2*Q(3,2) == 3 | ) circle (2pt);
+  \fill (0.5,-2.5) circle (2pt);
+%@ e10-p2 | 1+Q(3,2) == Q(5,2) | 5) circle (2pt);
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} The window ($2$ m wide, $1.5$ m tall, top edge $1$ m below the surface); depths run from $1$ to $2.5$. The strip at depth $d$ has width $w(d)=2$ and is under the pressure $\rho gd$.}
+\end{center}
+
+\medskip\emph{Step 2 (hypotheses).} $w(d)=2$ is constant, so continuous and $\ge0$ on $[1,2.5]$. The depth $d$ is $\ge1>0$ on the whole interval, so every strip is under water.
+
+\medskip\emph{Step 3 (variable and constants).} $d$ in metres, downward from the surface. Water: $\rho g=9800$ N/m$^3$.
+
+\medskip\emph{Step 4 (the slice).} A strip of thickness $\Delta d$ at depth $d$ has area $2\,\Delta d$ m$^2$ and is under the pressure $9800\,d$ N/m$^2$, so it carries the force $9800\,d\cdot2\,\Delta d$ N.
+
+\medskip\emph{Step 5 (integrand and limits).} Integrand $\rho g\,d\,w(d)=19\,600\,d$ N/m; limits $d=1$ (top edge of the window) and $d=2.5$ (bottom edge).
+
+\medskip\emph{Step 6 (antiderivative).} $d^2$ is an antiderivative of $2d$; check: $\frac d{dd}\,d^2=2d$.
+%@ e10-ant | ANT(x**2, 2*x, [Q(1,2),Q(3,1)]) == 0 | {dd}\,d^2=2d$.
+
+\medskip\emph{Step 7 (evaluation).}
+\begin{align*}
+F&=9800\int_1^{2.5}2d\,\mathrm dd=9800\bigl[d^2\bigr]_1^{2.5} &&\text{(force theorem)}\\
+&=9800\,(6.25-1)=9800\cdot5.25=51\,450\ \text{N} &&\text{(upper minus lower)}
+\end{align*}
+%@ e10-f | Q(25,4)-1 == Q(21,4) and 9800*Q(21,4) == 51450 | 0\ \text{N} &&\text{(upper minus lower)}
+
+\medskip\emph{Conclusion.} The force of the water on the window is $F=51\,450$ N.
+
+\medskip\emph{Check (bound, Riemann sum, second coordinate).} The area is $3$ m$^2$ and the pressure runs from $9800\cdot1$ to $9800\cdot2.5$ N/m$^2$, so $29\,400\le F\le73\,500$ N (Theorem~\ref{thm:bracket}). Three strips of thickness $0.5$: the integrand $19\,600\,d$ increases, so the left-end sum $9800\cdot2\cdot(1+1.5+2)\cdot0.5=44\,100$ and the right-end sum $9800\cdot2\cdot(1.5+2+2.5)\cdot0.5=58\,800$ bracket $F$: $44\,100\le F\le58\,800$ (exact). \emph{Second coordinate:} let $y$ be the height above the bottom edge, so the depth is $d=2.5-y$ and $0\le y\le1.5$: $F=9800\int_0^{1.5}2\,(2.5-y)\,dy=19\,600\bigl[2.5y-\frac{y^2}2\bigr]_0^{1.5}=19\,600\cdot2.625=51\,450$ N. And the window is symmetric about its middle line, at depth $1.75$, so $\rho g\cdot1.75\cdot3=51\,450$ (Theorem~\ref{thm:avgdepth}).
+%@ e10-chk | 9800*1*3 == 29400 and 9800*Q(5,2)*3 == 73500 and RULE(19600*x,1,Q(5,2),3,'L') == 44100 and RULE(19600*x,1,Q(5,2),3,'R') == 58800 and 19600*(Q(5,2)*Q(3,2)-Q(1,2)*Q(9,4)) == 51450 and 9800*Q(7,4)*3 == 51450 | 0$ (Theorem~\ref{thm:avgdepth}).
+\end{exmp}
+
+\begin{exmp}{A triangular plate: two orientations}{e11}
+A plate in the shape of an isosceles triangle with base $2$ m and height $3$ m is submerged vertically with its top at depth $1$ m. Find the force on it (a) when the base is on top and the apex points down, and (b) when the apex is on top and the base is below.
+
+\textbf{Solution.} \emph{Why this method.} The width of a triangle is a \emph{linear} function of the depth (similar triangles), so the integrand is a quadratic polynomial. The two orientations differ only in $w(d)$: the same depth interval $1\le d\le4$, the same area, but the width is large at the top in (a) and large at the bottom in (b).
+
+\medskip\emph{Step 1 (sketch).} The depth axis points down from the surface. In (a) the base ($2$ m) is at $d=1$ and the apex at $d=4$; in (b) the apex is at $d=1$ and the base at $d=4$. The green strips are at $d=2$; in (a) the width there is $\frac43$, in (b) it is $\frac23$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=0.9cm]
+  \draw[blue!60,thick] (-0.5,0) -- (6.9,0) node[right,font=\small] {surface};
+  \draw[->] (-0.9,0.3) -- (-0.9,-4.7) node[below] {$d$};
+  \draw (-1,-1) -- (-0.8,-1) (-1,-4) -- (-0.8,-4);
+  \node[font=\small,left] at (-1,-1) {$1$};
+  \node[font=\small,left] at (-1,-4) {$4$};
+  \fill[blue!10] (0.5,-1) -- (2.5,-1) -- (1.5,-4) -- cycle;
+  \draw[thick] (0.5,-1) -- (2.5,-1) -- (1.5,-4) -- cycle;
+  \fill[green!50!black!40] (0.8333,-2) -- (2.1667,-2) -- (2.0833,-2.25) -- (0.9167,-2.25) -- cycle;
+  \fill[blue!10] (5,-1) -- (6,-4) -- (4,-4) -- cycle;
+  \draw[thick] (5,-1) -- (6,-4) -- (4,-4) -- cycle;
+  \fill[green!50!black!40] (4.6667,-2) -- (5.3333,-2) -- (5.4167,-2.25) -- (4.5833,-2.25) -- cycle;
+  \draw[<->] (0.9,-1.7) -- (2.1,-1.7);
+  \node[font=\small] at (1.5,-1.4) {$w(d)$};
+  \node[font=\small] at (1.5,-4.4) {(a)};
+  \node[font=\small] at (5,-4.4) {(b)};
+  \draw[orange!80!black,<->] (3.2,0) -- (3.2,-2);
+  \node[font=\small,orange!80!black,right] at (3.25,-1) {$d=2$};
+  \draw[dashed,gray] (2.1,-2) -- (3.2,-2);
+  \fill (2.5,-1) circle (2pt);
+%@ e11-p1 | 1+3 == 4 and Q(2,3)*(4-1) == 2 | ) circle (2pt);
+  \fill (5,-1) circle (2pt);
+%@ e11-p2 | Q(2,3)*(1-1) == 0 and Q(2,3)*(4-1) == 2 | (5,-1) circle (2pt);
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} The two plates of height $3$ m with top at depth $1$: (a) base up, width $w(d)=\frac23(4-d)$; (b) apex up, width $w(d)=\frac23(d-1)$. At depth $2$ the widths are $\frac43$ and $\frac23$ (green strips).}
+\end{center}
+
+\medskip\emph{Step 2 (hypotheses).} (a) $w(d)=\frac23(4-d)$ and (b) $w(d)=\frac23(d-1)$ are linear, hence continuous, and $\ge0$ on $[1,4]$ (in (a) it is $\frac23\cdot3=2$ at $d=1$ and $0$ at $d=4$; in (b) the other way round). The depth is $\ge1>0$.
+
+\medskip\emph{Step 3 (variable and constants).} $d$ in metres downward from the surface; $\rho g=9800$ N/m$^3$.
+
+\medskip\emph{Step 4 (the widths).} The width of a triangle is proportional to the distance from the apex (similar triangles), and equals $2$ at the base, $3$ m from the apex: (a) the distance from the apex is $4-d$, so $w=\frac23(4-d)$; (b) it is $d-1$, so $w=\frac23(d-1)$. A strip of thickness $\Delta d$ carries $9800\,d\,w(d)\,\Delta d$ N.
+
+\medskip\emph{Step 5 (integrands and limits).} (a) $9800\cdot\frac23(4-d)\,d=\frac{19\,600}3\,(4d-d^2)$ N/m; (b) $\frac{19\,600}3\,(d^2-d)$ N/m. Limits $d=1$ and $d=4$ for both.
+
+\medskip\emph{Step 6 (antiderivatives).} (a) $\int(4d-d^2)\,\mathrm dd=2d^2-\frac{d^3}3$; (b) $\int(d^2-d)\,\mathrm dd=\frac{d^3}3-\frac{d^2}2$. Checks: $\frac d{dd}\bigl(2d^2-\frac{d^3}3\bigr)=4d-d^2$ and $\frac d{dd}\bigl(\frac{d^3}3-\frac{d^2}2\bigr)=d^2-d$.
+%@ e11-ant | ANT(2*x**2-x**3/3, 4*x-x**2, [Q(1,2),Q(3,1)]) == 0 and ANT(x**3/3-x**2/2, x**2-x, [Q(1,2),Q(3,1)]) == 0 | \bigr)=d^2-d$.
+
+\medskip\emph{Step 7 (evaluation).}
+\begin{align*}
+\text{(a)}\quad F&=\frac{19\,600}3\Bigl[2d^2-\frac{d^3}3\Bigr]_1^4=\frac{19\,600}3\Bigl(\frac{32}3-\frac53\Bigr)=\frac{19\,600}3\cdot9=58\,800\ \text{N} &&\text{($32-\frac{64}3$; $2-\frac13$)}\\
+\text{(b)}\quad F&=\frac{19\,600}3\Bigl[\frac{d^3}3-\frac{d^2}2\Bigr]_1^4=\frac{19\,600}3\Bigl(\frac{40}3+\frac16\Bigr)=\frac{19\,600}3\cdot\frac{27}2=88\,200\ \text{N} &&\text{($\frac{64}3-8$; $\frac13-\frac12$)}
+\end{align*}
+%@ e11-f | 32-Q(64,3) == Q(32,3) and 2-Q(1,3) == Q(5,3) and Q(32,3)-Q(5,3) == 9 and Q(19600,3)*9 == 58800 and (Q(64,3)-8)-(Q(1,3)-Q(1,2)) == Q(27,2) and Q(19600,3)*Q(27,2) == 88200 | frac13-\frac12$)}
+
+\medskip\emph{Conclusion.} (a) $58\,800$ N; (b) $88\,200$ N. The force is larger in (b) because more of the plate lies deeper.
+
+\medskip\emph{Check (bound, sum of the two, second coordinate).} The area is $3$ m$^2$ and the depths are between $1$ and $4$, so $29\,400\le F\le117\,600$ for both. The widths satisfy $w_a(d)+w_b(d)=\frac23\cdot3=2$ for every $d$, so $F_a+F_b=9800\int_1^42d\,\mathrm dd=9800\,(16-1)=147\,000$, and indeed $58\,800+88\,200=147\,000$. \emph{Second coordinate:} measure $t=d-1$ from the top edge; in (a) $w=\frac23(3-t)$ and $F=9800\int_0^3(1+t)\frac23(3-t)\,dt=\frac{19\,600}3\int_0^3(3+2t-t^2)\,dt=\frac{19\,600}3\cdot9=58\,800$.
+%@ e11-chk | 9800*1*3 == 29400 and 9800*4*3 == 117600 and 9800*(16-1) == 147000 and 58800+88200 == 147000 and integrate((3+2*x-x**2),(x,0,3)) == 9 and Q(19600,3)*9 == 58800 | cdot9=58\,800$.
+\end{exmp}
+
+\begin{exmp}{A trapezoidal dam}{e12}
+A dam is a vertical trapezoid $20$ m high, $16$ m wide at the bottom and $36$ m wide at the top. The water is level with the top of the dam. Find the force on the dam.
+
+\textbf{Solution.} \emph{Why this method.} The width of the dam is a linear function of the height, so the integrand (width times depth) is a quadratic polynomial. We use the equivalent form of Theorem~\ref{thm:force} with the axis $y$ upward from the base and the depth $D(y)=20-y$; the check uses the depth measured from the surface.
+
+\medskip\emph{Step 1 (sketch).} The axis $y$ points up with its origin at the middle of the base; the water surface is at the top, $y=20$. The green strip at $y=8$ has thickness $\Delta y$, width $w(y)=24$ and depth $D(y)=12$ (orange).
+
+\begin{center}
+\begin{tikzpicture}[x=0.17cm,y=0.19cm]
+  \fill[blue!10] (-8,0) -- (8,0) -- (18,20) -- (-18,20) -- cycle;
+  \draw[thick] (-8,0) -- (8,0) -- (18,20) -- (-18,20) -- cycle;
+  \fill[green!50!black!40] (-12,8) -- (12,8) -- (12.5,9) -- (-12.5,9) -- cycle;
+  \draw[blue!60,thick] (-22,20) -- (22,20);
+  \node[font=\small,above] at (-12,20.3) {surface};
+  \draw[->] (-24,-1) -- (-24,23) node[above] {$y$};
+  \draw (-24.8,0) -- (-23.2,0) (-24.8,20) -- (-23.2,20);
+  \node[font=\small,left] at (-24.8,0) {$0$};
+  \node[font=\small,left] at (-24.8,20) {$20$};
+  \draw[orange!80!black,<->] (24,8.5) -- (24,20);
+  \node[font=\small,orange!80!black,right] at (24.8,14) {$D(y)$};
+  \draw[dashed,gray] (12.2,8.5) -- (24,8.5);
+  \draw[<->] (-12,11) -- (12,11);
+  \node[font=\small] at (0,12.8) {$w(y)$};
+  \fill (8,0) circle (2pt) node[below,font=\small] {$(8,0)$};
+%@ e12-p1 | Q(16,2) == 8 and 8+Q(20,2) == 18 | small] {$(8,0)$};
+  \fill (18,20) circle (2pt);
+%@ e12-p2 | 8+Q(1,2)*20 == 18 and 16+20 == 36 | ) circle (2pt);
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} The dam: $16$ m wide at the base, $36$ m at the top, $20$ m high; the right edge is the line $x=8+\frac y2$, so the width is $w(y)=16+y$. At $y=8$ the width is $24$ and the depth is $D(y)=20-8=12$.}
+\end{center}
+
+\medskip\emph{Step 2 (hypotheses).} $w(y)=16+y$ is continuous and positive on $[0,20]$; $D(y)=20-y\ge0$ on the whole interval ($20$ at the base, $0$ at the surface, where the strip carries no force).
+
+\medskip\emph{Step 3 (variable and constants).} $y$ in metres up from the base, water level at the top, $\rho g=9800$ N/m$^3$.
+
+\medskip\emph{Step 4 (the width and the slice).} The right edge goes from $(8,0)$ to $(18,20)$, with slope $\frac{20}{10}=2$, so $x=8+\frac y2$ and the width is $w(y)=2x=16+y$ (check: $16$ at $y=0$ and $36$ at $y=20$). A strip of thickness $\Delta y$ carries $9800\,(20-y)(16+y)\,\Delta y$ N.
+
+\medskip\emph{Step 5 (integrand and limits).} Integrand $9800\,(16+y)(20-y)=9800\,(320+4y-y^2)$ N/m; limits $y=0$ (base) and $y=20$ (surface).
+%@ e12-int | expand((16+x)*(20-x)-(320+4*x-x**2)) == 0 | 20$ (surface).
+
+\medskip\emph{Step 6 (antiderivative).} $320y+2y^2-\frac{y^3}3$; check: $\frac d{dy}\bigl(320y+2y^2-\frac{y^3}3\bigr)=320+4y-y^2$.
+%@ e12-ant | ANT(320*x+2*x**2-x**3/3, 320+4*x-x**2, [Q(1,2),Q(7,1)]) == 0 | )=320+4y-y^2$.
+
+\medskip\emph{Step 7 (evaluation).}
+\begin{align*}
+F&=9800\int_0^{20}(320+4y-y^2)\,dy=9800\Bigl[320y+2y^2-\frac{y^3}3\Bigr]_0^{20} &&\text{(force theorem)}\\
+&=9800\Bigl(6400+800-\frac{8000}3\Bigr)=9800\cdot\frac{13\,600}3 &&\text{(upper minus lower)}\\
+&=\frac{133\,280\,000}3\approx4.44\times10^7\ \text{N} &&\text{(rounded down)}
+\end{align*}
+%@ e12-f | 6400+800-Q(8000,3) == Q(13600,3) and 9800*Q(13600,3) == Q(133280000,3) and Q(444,10) < Q(133280000,3)/10**6 and RND(Q(133280000,3)/10**7,2) == Q(444,100) | 7\ \text{N} &&\text{(rounded down)}
+
+\medskip\emph{Conclusion.} The force on the dam is $F=\dfrac{133\,280\,000}3\approx4.44\times10^7$ N.
+
+\medskip\emph{Check (bound, pieces, second coordinate).} The area is $\frac{16+36}2\cdot20=520$ m$^2$ and the depths are between $0$ and $20$, so $0\le F\le9800\cdot20\cdot520=1.0192\times10^8$ N (Theorem~\ref{thm:bracket}); the average depth $\frac F{\rho gA}=\frac{13\,600/3}{520}\approx8.72$ m is below the middle depth $10$ because the dam is wider near the top. \emph{Second coordinate:} with the depth $d=20-y$ the width is $36-d$ and $F=9800\int_0^{20}d\,(36-d)\,\mathrm dd=9800\bigl[18d^2-\frac{d^3}3\bigr]_0^{20}=9800\bigl(7200-\frac{8000}3\bigr)=9800\cdot\frac{13\,600}3$. \emph{Pieces:} split the width $36-d$ into the rectangle $16$ and the two side triangles, of total width $20-d$; forces on pieces add (P3): $9800\cdot16\cdot\frac{20^2}2=31\,360\,000$ and $9800\int_0^{20}d\,(20-d)\,\mathrm dd=9800\cdot\frac{4000}3=\frac{39\,200\,000}3$, and $31\,360\,000+\frac{39\,200\,000}3=\frac{133\,280\,000}3$.
+%@ e12-chk | Q(16+36,2)*20 == 520 and 9800*20*520 == 101920000 and RND(Q(13600,3)/520,2) == Q(872,100) and ANT(18*x**2-x**3/3, 36*x-x**2, [Q(1,2),Q(7,1)]) == 0 and 9800*(7200-Q(8000,3)) == Q(133280000,3) and 9800*16*Q(400,2) == 31360000 and 9800*(Q(4000,3)) == Q(39200000,3) and 31360000+Q(39200000,3) == Q(133280000,3) | \,280\,000}3$.
+\end{exmp}
+
+\begin{exmp}{A parabolic dam}{e13}
+A dam is $10$ m high and its face is bounded by the parabola with width $w(y)=2\sqrt{10y}$ at height $y$ above the bottom (so it is $20$ m wide at the top $y=10$). The water is level with the top. Find the force.
+
+\textbf{Solution.} \emph{Why this method.} The width $2\sqrt{10y}$ is $\sqrt y$ times a constant, so the integrand is a combination of $y^{1/2}$ and $y^{3/2}$, integrated by the power rule; the square root is cleared by factoring $y^{1/2}$, not by a substitution. The bounding rectangle (and the area of the parabola) give the check.
+
+\medskip\emph{Step 1 (sketch).} The axis $y$ points up with its origin at the bottom of the dam. The face is bounded by the parabola $y=\frac{x^2}{10}$ (so $x=\pm\sqrt{10y}$) and the line $y=10$. The green strip at $y=4$ has width $w(y)=2\sqrt{40}\approx12.65$ and depth $D(y)=6$ (orange).
+
+\begin{center}
+\begin{tikzpicture}[x=0.3cm,y=0.36cm]
+  \begin{scope}
+  \clip (-10.5,-0.5) rectangle (10.5,10.5);
+  \fill[blue!10] (-10,10) -- plot coordinates {(-10,10) (-9.5,9.025) (-9,8.1) (-8.5,7.225) (-8,6.4) (-7.5,5.625) (-7,4.9) (-6.5,4.225) (-6,3.6) (-5.5,3.025) (-5,2.5) (-4.5,2.025) (-4,1.6) (-3.5,1.225) (-3,0.9) (-2.5,0.625) (-2,0.4) (-1.5,0.225) (-1,0.1) (-0.5,0.025) (0,0) (0.5,0.025) (1,0.1) (1.5,0.225) (2,0.4) (2.5,0.625) (3,0.9) (3.5,1.225) (4,1.6) (4.5,2.025) (5,2.5) (5.5,3.025) (6,3.6) (6.5,4.225) (7,4.9) (7.5,5.625) (8,6.4) (8.5,7.225) (9,8.1) (9.5,9.025) (10,10)} -- cycle;
+  \draw[very thick,blue!70!black] plot coordinates {(-10,10) (-9.5,9.025) (-9,8.1) (-8.5,7.225) (-8,6.4) (-7.5,5.625) (-7,4.9) (-6.5,4.225) (-6,3.6) (-5.5,3.025) (-5,2.5) (-4.5,2.025) (-4,1.6) (-3.5,1.225) (-3,0.9) (-2.5,0.625) (-2,0.4) (-1.5,0.225) (-1,0.1) (-0.5,0.025) (0,0) (0.5,0.025) (1,0.1) (1.5,0.225) (2,0.4) (2.5,0.625) (3,0.9) (3.5,1.225) (4,1.6) (4.5,2.025) (5,2.5) (5.5,3.025) (6,3.6) (6.5,4.225) (7,4.9) (7.5,5.625) (8,6.4) (8.5,7.225) (9,8.1) (9.5,9.025) (10,10)};
+  \end{scope}
+  \draw[thick] (-10,10) -- (10,10);
+  \fill[green!50!black!40] (-6.3246,4) -- (6.3246,4) -- (6.4,4.4) -- (-6.4,4.4) -- cycle;
+  \draw[blue!60,thick] (-13,10) -- (13,10) node[right,font=\small] {surface};
+  \draw[->] (-13,-1) -- (-13,11.5) node[above] {$y$};
+  \draw (-13.5,0) -- (-12.5,0) (-13.5,10) -- (-12.5,10);
+  \node[font=\small,left] at (-13.5,0) {$0$};
+  \node[font=\small,left] at (-13.5,10) {$10$};
+  \draw[orange!80!black,<->] (11.5,4.2) -- (11.5,10);
+  \node[font=\small,orange!80!black,right] at (11.8,7.2) {$D(y)$};
+  \draw[dashed,gray] (6.4,4.2) -- (11.5,4.2);
+  \draw[<->] (-6.3,5.6) -- (6.3,5.6);
+  \node[font=\small] at (0,6.6) {$w(y)$};
+  \fill (0,0) circle (2pt) node[below,font=\small] {$(0,0)$};
+%@ e13-p0 | 0**2/10 == 0 | small] {$(0,0)$};
+  \fill (10,10) circle (2pt) node[above left,font=\small] {$(10,10)$};
+%@ e13-p1 | 10**2/10 == 10 and 2*10 == 20 | ] {$(10,10)$};
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} The parabolic dam: the face lies between the parabola $y=\frac{x^2}{10}$ and the surface line $y=10$. At height $y=4$ the half-width is $\sqrt{40}\approx6.32$, the width $w(y)=2\sqrt{10y}\approx12.65$, and the depth $D(y)=10-4=6$.}
+\end{center}
+
+\medskip\emph{Step 2 (hypotheses).} $w(y)=2\sqrt{10y}$ is continuous on $[0,10]$ (including $y=0$, where it is $0$), and $\ge0$. $D(y)=10-y\ge0$ on the whole interval. (The derivative of $w$ is not bounded at $y=0$, but Theorem~\ref{thm:force} needs only that $w$ is continuous.)
+
+\medskip\emph{Step 3 (variable and constants).} $y$ in metres up from the bottom; surface at $y=10$; $\rho g=9800$ N/m$^3$.
+
+\medskip\emph{Step 4 (the slice).} A strip of thickness $\Delta y$ at height $y$ has area $2\sqrt{10y}\,\Delta y$ and carries $9800\,(10-y)\,2\sqrt{10}\,y^{1/2}\,\Delta y$ N.
+
+\medskip\emph{Step 5 (integrand and limits).} Integrand $9800\cdot2\sqrt{10}\,(10y^{1/2}-y^{3/2})$ N/m; limits $y=0$ (bottom) and $y=10$ (surface).
+
+\medskip\emph{Step 6 (antiderivative).} $\frac{20}3y^{3/2}-\frac25y^{5/2}$; check: $\frac d{dy}\bigl(\frac{20}3y^{3/2}-\frac25y^{5/2}\bigr)=10y^{1/2}-y^{3/2}$.
+%@ e13-ant | ANT(Q(20,3)*x**Q(3,2)-Q(2,5)*x**Q(5,2), 10*sqrt(x)-x**Q(3,2), [Q(1,2),Q(3,1)]) == 0 | 1/2}-y^{3/2}$.
+
+\medskip\emph{Step 7 (evaluation).} At $y=10$: $y^{3/2}=10\sqrt{10}$ and $y^{5/2}=100\sqrt{10}$.
+\begin{align*}
+F&=9800\cdot2\sqrt{10}\Bigl[\frac{20}3y^{3/2}-\frac25y^{5/2}\Bigr]_0^{10} &&\text{(force theorem)}\\
+&=9800\cdot2\sqrt{10}\cdot\sqrt{10}\Bigl(\frac{200}3-40\Bigr) &&\text{(powers of $10$ at the top)}\\
+&=9800\cdot20\cdot\frac{80}3=\frac{15\,680\,000}3 &&\text{($\sqrt{10}\sqrt{10}=10$)}\\
+&\approx5.23\times10^6\ \text{N} &&\text{(rounded up)}
+\end{align*}
+%@ e13-f | Q(200,3)-40 == Q(80,3) and 9800*2*10*Q(80,3) == Q(15680000,3) and Q(523,100) > Q(15680000,3)/10**6 and RND(Q(15680000,3)/10**6,2) == Q(523,100) | 6\ \text{N} &&\text{(rounded up)}
+
+\medskip\emph{Conclusion.} The force on the dam is $F=\dfrac{15\,680\,000}3\approx5.23\times10^6$ N.
+
+\medskip\emph{Check (area, bound, numerical sum).} The area is $\int_0^{10}2\sqrt{10y}\,dy=2\sqrt{10}\cdot\frac23\,10^{3/2}=\frac{400}3$ m$^2$ (two thirds of the bounding rectangle $20\times10$). The average depth is $\bar d=\frac{F}{\rho gA}=\frac{1600/3}{400/3}=4$ m, between $0$ and $10$ and smaller than $5$ because the face is wide near the top. The face lies inside the rectangle $20\times10$ and the rectangle carries $9800\cdot20\cdot\frac{10^2}2=9.8\times10^6$ N, so $F\le9.8\times10^6$ N (a wider plate under the same water carries more force). Ten strips of thickness $1$ at the midpoints $y=\frac12,\frac32,\dots,\frac{19}2$ give $5.27\times10^6$ N, within $1\,\%$ of $F$ (a numerical agreement, not a bound).
+%@ e13-chk | 2*Q(2,3)*100 == Q(400,3) and Q(1600,3)/Q(400,3) == 4 and 9800*20*50 == 9800000 and Q(1600,3)*9800 == Q(15680000,3) and RND(RULE(9800*2*sqrt(10)*sqrt(x)*(10-x),0,10,10,'M')/10**6,2) == Q(527,100) | 1\,\%$ of $F$ (a numerical agreement, not a bound).
+\end{exmp}
+
+\begin{exmp}{A half-disk window}{e14}
+A window is a half-disk of radius $2$ m, with its diameter horizontal at the top, $1$ m below the surface. Find the force of the water on it.
+
+\textbf{Solution.} \emph{Why this method.} The width of a half-disk at a given depth is a chord, $2\sqrt{4-t^2}$, where $t$ is the depth below the diameter. Then the integrand is a square root times a linear function; the square root alone is a quarter of a disk (geometry), and $t\sqrt{4-t^2}$ is a substitution $u=4-t^2$. The shift $d=1+t$ is a change of variable with new limits $t=0$ and $t=2$.
+
+\medskip\emph{Step 1 (sketch).} The depth axis points down from the surface; the half-disk has its diameter at depth $d=1$ and its lowest point at $d=3$. The green strip at $d=2$ (that is $t=1$) has thickness $\Delta d$ and width $2\sqrt3$ (orange arrow: its depth $d$).
+
+\begin{center}
+\begin{tikzpicture}[x=0.9cm,y=0.9cm]
+  \draw[blue!60,thick] (-3.2,0) -- (3.2,0) node[right,font=\small] {surface};
+  \fill[blue!10] (-2,-1) arc (180:360:2) -- cycle;
+  \draw[thick] (-2,-1) arc (180:360:2) -- cycle;
+  \fill[green!50!black!40] (-1.7321,-2) -- (1.7321,-2) -- (1.6,-2.25) -- (-1.6,-2.25) -- cycle;
+  \draw[->] (-3.7,0.4) -- (-3.7,-3.6) node[below] {$d$};
+  \draw (-3.8,-1) -- (-3.6,-1) (-3.8,-3) -- (-3.6,-3);
+  \node[font=\small,left] at (-3.8,-1) {$1$};
+  \node[font=\small,left] at (-3.8,-3) {$3$};
+  \draw[orange!80!black,<->] (3.1,0) -- (3.1,-2);
+  \node[font=\small,orange!80!black,right] at (3.15,-1) {$d=2$};
+  \draw[dashed,gray] (1.75,-2) -- (3.1,-2);
+  \node[font=\small] at (0,-1.5) {$w(d)$};
+  \fill (-2,-1) circle (2pt);
+%@ e14-p1 | 1+0 == 1 and 2*sqrt(4-0**2) == 4 | ) circle (2pt);
+  \fill (2,-1) circle (2pt);
+%@ e14-p2 | 1+0 == 1 and 1+2 == 3 | (2,-1) circle (2pt);
+  \fill (0,-3) circle (2pt) node[below,font=\small] {$d=3$};
+%@ e14-p3 | 1+2 == 3 | small] {$d=3$};
+  \node[font=\small,green!50!black] at (0.1,-2.55) {$\Delta d$};
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} The half-disk window of radius $2$ m: diameter horizontal at depth $1$, lowest point at depth $3$. The width at depth $d$ is $w(d)=2\sqrt{4-(d-1)^2}$; at $d=2$ it is $2\sqrt3$.}
+\end{center}
+
+\medskip\emph{Step 2 (hypotheses).} $w(d)=2\sqrt{4-(d-1)^2}$ is continuous on $[1,3]$ (the radicand is $\ge0$ there, and $0$ at $d=3$) and $\ge0$. The depth is $\ge1>0$.
+
+\medskip\emph{Step 3 (variable and constants).} $d$ in metres downward from the surface; the new variable $t=d-1\in[0,2]$ is the depth below the diameter; $d=1+t$. $\rho g=9800$ N/m$^3$.
+
+\medskip\emph{Step 4 (the slice).} At depth $t$ below the diameter the half-disk $x^2+t^2\le4$ has width $2\sqrt{4-t^2}$; a strip of thickness $\Delta t$ carries $9800\,(1+t)\,2\sqrt{4-t^2}\,\Delta t$ N.
+
+\medskip\emph{Step 5 (integrand and limits).} Integrand $19\,600\,(1+t)\sqrt{4-t^2}$ N/m; limits $t=0$ (diameter, $d=1$) and $t=2$ (lowest point, $d=3$).
+
+\medskip\emph{Step 6 (the two integrals).} \emph{Geometry:} the region $0\le x\le\sqrt{4-t^2}$, $0\le t\le2$ is a quarter of the disk of radius $2$ (the four quarters are congruent by the symmetry of the disk and overlap only along curves, (A2) and (A3)), with area $\frac14\pi\cdot4=\pi$, so $\int_0^2\sqrt{4-t^2}\,dt=\pi$. \emph{Substitution:} let $u=4-t^2$, $du=-2t\,dt$, so $t\,dt=-\frac12du$; $t=0$ gives $u=4$ and $t=2$ gives $u=0$. An antiderivative of $t\sqrt{4-t^2}$ is $-\frac13(4-t^2)^{3/2}$; check: $\frac d{dt}\bigl(-\frac13(4-t^2)^{3/2}\bigr)=-\frac13\cdot\frac32(4-t^2)^{1/2}\cdot(-2t)=t\sqrt{4-t^2}$.
+%@ e14-ant | ANT(-(4-x**2)**Q(3,2)/3, x*sqrt(4-x**2), [Q(1,2),Q(3,2)]) == 0 and 4-0**2 == 4 and 4-2**2 == 0 | \sqrt{4-t^2}$.
+
+\medskip\emph{Step 7 (evaluation).}
+\begin{align*}
+\int_0^2t\sqrt{4-t^2}\,dt&=\Bigl[-\frac13(4-t^2)^{3/2}\Bigr]_0^2=0+\frac13\cdot8=\frac83 &&\text{($4^{3/2}=8$)}\\
+F&=19\,600\Bigl[\int_0^2\sqrt{4-t^2}\,dt+\int_0^2t\sqrt{4-t^2}\,dt\Bigr]=19\,600\Bigl(\pi+\frac83\Bigr) &&\text{(split $1+t$)}\\
+&\approx113\,842\ \text{N} &&\text{(rounded up)}
+\end{align*}
+%@ e14-f | Q(1,3)*8 == Q(8,3) and Q(113842,1) > 19600*(pi+Q(8,3)) and RND(19600*(pi+Q(8,3)),0) == Q(113842,1) | 2\ \text{N} &&\text{(rounded up)}
+
+\medskip\emph{Conclusion.} The force on the window is $F=19\,600\bigl(\pi+\frac83\bigr)\approx1.14\times10^5$ N.
+
+\medskip\emph{Check (bound, average depth, numerical sum).} The area is $\frac12\pi\cdot2^2=2\pi$ and the depths lie between $1$ and $3$, so $9800\cdot2\pi\cdot1\le F\le9800\cdot2\pi\cdot3$, that is $61\,575\le F\le184\,726$ (rounded outward). The result lies between them; the average depth is $\bar d=\frac F{\rho gA}=1+\frac8{3\pi}\approx1.85$ m, close to the top because the half-disk is wide near the diameter. Adaptive quadrature (30 digits) of $9800\int_0^22\sqrt{4-t^2}\,(1+t)\,dt$ gives $113\,841.88\ldots$, equal to the exact value; four strips of thickness $\frac12$ at the midpoints give $1.166\times10^5$ N, within $2.5\,\%$ (a numerical agreement, not a bound).
+%@ e14-chk | floor(9800*2*pi) == 61575 and ceiling(9800*2*pi*3) == 184726 and RND(1+8/(3*pi),2) == Q(185,100) and abs(Integral(9800*2*sqrt(4-x**2)*(1+x),(x,0,2)).evalf(30)-19600*(pi+Q(8,3)).evalf(30)) < 1e-20 and RND(RULE(9800*2*sqrt(4-x**2)*(1+x),0,2,4,'M')/10**5,3) == Q(1166,1000) | 5\,\%$ (a numerical agreement, not a bound).
+\end{exmp}
+
+\begin{thm}{Force equals pressure at the average depth}{avgdepth}
+Under the conditions of Theorem~\ref{thm:force} let $A=\int_c^ew$ be the area of the plate and $\bar d=\frac1A\int_c^ed\,w(d)\,\mathrm dd$ the \emph{width-weighted average depth}. Then $F=\rho g\,\bar d\,A$, and $c\le\bar d\le e$. For a plate that is symmetric about a horizontal line at depth $d_0$ (a rectangle, a disk, an ellipse), $\bar d=d_0$, so $F=\rho g\,d_0\,A$: the force is the pressure at the centre times the area.
+\end{thm}
+\begin{proof}
+\emph{Hypotheses used.} Those of Theorem~\ref{thm:force}; $A=\int_c^ew>0$.
+
+\medskip\emph{Step 1 (the first statement).} It is the definition of $\bar d$ together with Theorem~\ref{thm:force}: $F=\rho g\int d\,w\,\mathrm dd=\rho g\,\bar d\,A$.
+
+\medskip\emph{Step 2 (the bounds).} Since $c\le d\le e$ and $w\ge0$, we have $c\,w\le d\,w\le e\,w$ and the integral preserves inequalities (Theorem~\ref{6.1-thm:ineq}), so $c\,A\le\int d\,w\le e\,A$. Dividing by $A>0$ gives $c\le\bar d\le e$.
+
+\medskip\emph{Step 3 (a plate symmetric about a horizontal line).} Suppose the plate is symmetric about the line at depth $d_0$: it occupies $d_0-r\le d\le d_0+r$ and $w(d_0+t)=w(d_0-t)$. Write $d=d_0+t$ with $-r\le t\le r$; then $\int d\,w\,\mathrm dd=d_0\int_{-r}^rw\,dt+\int_{-r}^rt\,w(t)\,dt$. The first integral is $A$.
+
+\medskip\emph{Step 4 (the odd integrand).} The function $t\,w(t)$ is odd. If $J=\int_{-r}^rt\,w(t)\,dt$, the substitution $t\mapsto-t$ gives $J=-J$, hence $J=0$. So $\int d\,w\,\mathrm dd=d_0A$, $\bar d=d_0$ and $F=\rho g\,d_0\,A$.
+\end{proof}
+
+\emph{Warning.} For a circle of radius $R$ with centre at depth $d_0$ we get $F=\rho g\,d_0\,\pi R^2$. This is \emph{not} the force that you would get by treating the pressure as that of the lowest point or of the top: only the centre depth works, and only for symmetric plates. (Here ``centre'' means the centre of symmetry of the plate, the middle of the line about which it is symmetric.)
+
+\begin{exmp}{A circular window}{e15}
+A round porthole of radius $0.5$ m has its centre $4$ m below the surface. Find the force of the water.
+
+\textbf{Solution.} \emph{Why this method.} A circle is symmetric about its horizontal diameter, so Theorem~\ref{thm:avgdepth} gives the force at once: pressure at the depth of the centre times the area. We also do the integral, to see that the odd part vanishes.
+
+\medskip\emph{Step 1 (sketch).} The depth axis points down from the surface; the window is the disk of radius $\frac12$ centred at depth $4$. The green strip at $d=4.2$ has width $w(d)=2\sqrt{\frac14-(d-4)^2}$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.4cm,y=1.4cm]
+  \draw[blue!60,thick] (-1.2,0) -- (2.4,0) node[right,font=\small] {surface};
+  \fill[blue!10] (0,-4) circle (0.5);
+  \draw[thick] (0,-4) circle (0.5);
+  \fill[green!50!black!40] (-0.4583,-4.2) -- (0.4583,-4.2) -- (0.4308,-4.3) -- (-0.4308,-4.3) -- cycle;
+  \draw[->] (-1.3,0.3) -- (-1.3,-4.8) node[below] {$d$};
+  \draw (-1.4,-3.5) -- (-1.2,-3.5) (-1.4,-4.5) -- (-1.2,-4.5) (-1.4,-4) -- (-1.2,-4);
+  \node[font=\small,left] at (-1.4,-3.5) {$3.5$};
+  \node[font=\small,left] at (-1.4,-4) {$4$};
+  \node[font=\small,left] at (-1.4,-4.5) {$4.5$};
+  \fill (0,-4) circle (2pt);
+  \node[font=\small,right] at (0.62,-4) {centre};
+%@ e15-p4 | 4-0 == 4 and Q(1,2)*Q(1,2) == Q(1,4) | ,-4) {centre};
+  \draw[orange!80!black,<->] (1.8,0) -- (1.8,-4);
+  \node[font=\small,orange!80!black,right] at (1.85,-2) {$d=4$};
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} The porthole: radius $0.5$ m, centre at depth $4$ m, so the depths run from $3.5$ to $4.5$.}
+\end{center}
+
+\medskip\emph{Step 2 (hypotheses).} $w(d)=2\sqrt{\frac14-(d-4)^2}$ is continuous on $[3.5,4.5]$ and $\ge0$; the depth is $\ge3.5>0$. The window is symmetric about the horizontal line at depth $4$.
+
+\medskip\emph{Step 3 (variable and constants).} $d=4+t$, $t\in[-\frac12,\frac12]$ ($t$ in metres, downward from the centre); $\rho g=9800$ N/m$^3$, area $A=\pi\cdot0.5^2=\frac\pi4$ m$^2$.
+
+\medskip\emph{Step 4 (the slice and limits).} A strip of thickness $\Delta t$ carries $9800\,(4+t)\,w(t)\,\Delta t$ N with $w(t)=2\sqrt{\frac14-t^2}$; the limits are $t=-\frac12$ and $t=\frac12$.
+
+\medskip\emph{Step 5 (evaluation).}
+\begin{align*}
+F&=9800\Bigl[4\int_{-1/2}^{1/2}w\,dt+\int_{-1/2}^{1/2}t\,w(t)\,dt\Bigr] &&\text{(split $4+t$)}\\
+&=9800\Bigl(4\cdot\frac\pi4+0\Bigr)=9800\pi &&\text{(area of the disk; odd integrand)}\\
+&\approx30\,788\ \text{N} &&\text{(rounded up)}
+\end{align*}
+%@ e15-f | 4*pi*Q(1,4) == pi and Q(30788,1) > 9800*pi and RND(9800*pi,0) == Q(30788,1) | 8\ \text{N} &&\text{(rounded up)}
+
+\medskip\emph{Conclusion.} The force on the porthole is $9800\pi\approx3.08\times10^4$ N.
+
+\medskip\emph{Check (bound).} The area is $\frac\pi4$ and the depths are between $3.5$ and $4.5$, so $9800\cdot3.5\cdot\frac\pi4\le F\le9800\cdot4.5\cdot\frac\pi4$, that is $26\,939\le F\le34\,637$ (rounded outward); $F$ is the middle of this bracket, as the symmetry says.
+%@ e15-chk | floor(9800*Q(7,2)*pi/4) == 26939 and ceiling(9800*Q(9,2)*pi/4) == 34637 and Q(1,2)*(9800*Q(7,2)*pi/4+9800*Q(9,2)*pi/4) == 9800*pi | 7$ (rounded outward); $F$ is the middle of this bracket, a
+\end{exmp}
+
+\begin{think}{Why horizontal strips?}{t3}
+Pressure depends only on depth, so on a horizontal strip it is (nearly) constant. What goes wrong if you cut a dam into \emph{vertical} strips and give every strip the pressure at its middle?
+\end{think}
+
+% ---------------------------------------------------------------------
+\subsection*{Bounds and consistency checks}
+
+\begin{thm}{Bracketing the work and the force}{bracket}
+(a) In Theorem~\ref{thm:pump}, let $V=\int_a^bA$ be the volume of the fluid. Then
+$\rho g V\,(h-b)\le W\le\rho g V\,(h-a)$: the work lies between lifting all the fluid from its top surface and lifting all of it from the bottom.
+(b) In Theorem~\ref{thm:force}, $\rho g\,c\,A\le F\le\rho g\,e\,A$, where $A$ is the area of the plate.
+\end{thm}
+\begin{proof}
+\emph{Hypotheses used.} $A\ge0$ and $w\ge0$ continuous; the integral preserves inequalities (Theorem~\ref{6.1-thm:ineq}).
+
+\medskip\emph{Part (a), Step 1 (the distance is bounded).} For $a\le y\le b$ and $h\ge b$ we have $h-b\le h-y\le h-a$.
+
+\medskip\emph{Part (a), Step 2 (multiply and integrate).} Multiplying by $\rho gA(y)\ge0$ keeps the inequalities: $\rho gA(y)(h-b)\le\rho gA(y)(h-y)\le\rho gA(y)(h-a)$. Integrating over $[a,b]$, and using $\int_a^b\rho gA\,dy=\rho gV$, gives $\rho gV(h-b)\le W\le\rho gV(h-a)$.
+
+\medskip\emph{Part (b).} For $c\le d\le e$ and $w\ge0$ we have $\rho g\,c\,w(d)\le\rho g\,d\,w(d)\le\rho g\,e\,w(d)$. Integrating over $[c,e]$ and using $\int_c^ew=A$ gives $\rho g\,c\,A\le F\le\rho g\,e\,A$.
+\end{proof}
+
+\begin{thm}{Consistency checks}{checks}
+(a) A uniform bar of length $\ell$ and constant density $\sigma$ has mass $\int_0^\ell\sigma=\sigma\ell$, as in (M1).
+(b) A rigid body of mass $M$ lifted through $h$ needs $W=Mgh$.
+(c) A Hooke spring needs $W=\frac k2s^2$ to stretch it $s$, and this equals the area of the triangle under the force line $F=kx$ between $0$ and $s$.
+(d) A thin horizontal plate of area $A$ at depth $H$ has force $F\approx\rho gHA$: for a vertical window of height $\delta$ whose bottom edge is at depth $H$ and which has constant width $w$, $F/(\text{area})\to\rho gH$ as $\delta\to0$.
+\end{thm}
+\begin{proof}
+\emph{Part (a).} The integral of a constant: $\int_0^\ell\sigma\,dx=\sigma\ell$.
+
+\medskip\emph{Part (b).} Take $\lambda$ the mass per unit height of the body, so that $M=\int\lambda$, and $D\equiv h$ (a constant function, which is $1$-Lipschitz, indeed $0$-Lipschitz). Theorem~\ref{thm:lift} gives $W=g\int\lambda\cdot h=g\,h\,M$.
+
+\medskip\emph{Part (c).} By Theorem~\ref{thm:hooke}, $\int_0^skx\,dx=\frac k2s^2$. The region under the line $F=kx$ between $0$ and $s$ is a right triangle with base $s$ and height $ks$, and its area is $\frac12\cdot s\cdot ks=\frac k2s^2$ (an area formula from geometry).
+
+\medskip\emph{Part (d), Step 1 (the plate).} The window occupies the depths $H-\delta\le d\le H$ and has area $w\delta$ (a rectangle).
+
+\medskip\emph{Part (d), Step 2 (the bracket).} Theorem~\ref{thm:bracket}(b) gives $\rho g(H-\delta)\,w\delta\le F\le\rho gH\,w\delta$. Dividing by $w\delta>0$: $\rho g(H-\delta)\le F/(w\delta)\le\rho gH$.
+
+\medskip\emph{Part (d), Step 3 (the limit).} As $\delta\to0$ the left bound tends to $\rho gH$ and the right bound is $\rho gH$, so by the squeeze $F/(w\delta)\to\rho gH$: the pressure on a very thin window is the pressure at its depth.
+\end{proof}
+
+\emph{Pascal's principle} (in words): pressure applied to a confined fluid is passed on in all directions without loss; it is the reason why the pressure $\rho gd$ in (P1) does not depend on the direction of the plate.
+
+\subsection*{Looking ahead}
+Mass was found from a density on a line. For a flat plate or a solid body the density depends on two or three variables, and the mass comes from double and triple integrals, in a later chapter; where a body \emph{balances}, its \emph{centre of mass}, is the subject of the next section of this course (words only here). Work done by a variable force is also the key to the work--energy theorem of physics: the net work on an object equals the change of its kinetic energy. The work to lift a satellite far above the Earth uses the force $GMm/r^2$ and leads to an improper integral and to the idea of an escape speed; the limit uses the methods for improper integrals of Section~8.9. The differential equations of a later chapter describe, for example, Newton's law of cooling and the motion of a spring with friction.
+
+% ---------------------------------------------------------------------
+\subsection*{Example bank}
+
+\textbf{What's in this bank.} Fourteen further worked examples, grouped by problem type and ordered from easiest to hardest within each group.
+\begin{enumerate}[nosep]
+  \item \emph{Mass} (Examples~\ref{ex:b1}--\ref{ex:b2}): a piecewise density; a rational density needing a substitution.
+  \item \emph{Springs} (Examples~\ref{ex:b3}--\ref{ex:b4}): finding $k$ from the work; a nonlinear spring.
+  \item \emph{Lifting} (Examples~\ref{ex:b5}--\ref{ex:b6}): a cable with variable density; winding up part of a chain.
+  \item \emph{Pumping} (Examples~\ref{ex:b7}--\ref{ex:b8}): a triangular trough; a full tank on its side with the outlet above it.
+  \item \emph{Force} (Examples~\ref{ex:b9}--\ref{ex:b10}): a wind load; a sloping pressure on a wall and a circular window by two methods.
+  \item \emph{Comparing} (Examples~\ref{ex:b11}--\ref{ex:b12}): top half and bottom half of a dam; buoyancy of a cube.
+  \item \emph{Proofs} (Examples~\ref{ex:b13}--\ref{ex:b14}): work to lift a chain; work of a linear force.
+\end{enumerate}
+
+\subsection*{Group 1: Mass}
+
+\begin{exmp}{A piecewise density}{b1}
+A rod $5$ m long has density $3$ kg/m on $0\le x<2$ and $1+x$ kg/m on $2\le x\le5$. Find its mass and its average density.
+
+\textbf{Solution.} \emph{Why this method.} The density is given by two formulas, so Theorem~\ref{thm:mass} is applied on each piece and the two masses are added (the mass of two adjoining pieces of bar adds by (M2)).
+
+\medskip\emph{Step 1 (sketch).} The rod lies on the $x$-axis, $x$ to the right, origin at the left end. The graph of $\rho$ is the constant $3$ on $[0,2]$ and the line $1+x$ on $[2,5]$; the green strip at $x=3.5$ has width $\Delta x$ and area $\rho(x)\,\Delta x$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=0.5cm]
+  \draw[->] (-0.3,0) -- (5.6,0) node[right] {$x$ (m)};
+  \draw[->] (0,-0.3) -- (0,7.3) node[above] {$\rho$ (kg/m)};
+  \fill[blue!12] (0,0) -- (0,3) -- (2,3) -- (5,6) -- (5,0) -- cycle;
+  \draw[very thick,blue!70!black] (0,3) -- (2,3) -- (5,6);
+  \fill[green!50!black!40] (3.5,0) rectangle (3.8,4.65);
+  \node[font=\small,green!50!black] at (3.65,-1) {$\Delta x$};
+  \fill (2,3) circle (2pt) node[above left,font=\small] {$(2,3)$};
+%@ b1-p2 | 1+2 == 3 | small] {$(2,3)$};
+  \fill (5,6) circle (2pt) node[above,font=\small] {$(5,6)$};
+%@ b1-p5 | 1+5 == 6 | small] {$(5,6)$};
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} The density $\rho(x)$: constant $3$ up to $x=2$, then the line $1+x$, which also equals $3$ at $x=2$, so the graph has no jump.}
+\end{center}
+
+\medskip\emph{Step 2 (hypotheses).} Each formula is continuous on its piece, and the two agree at $x=2$ ($1+2=3$), so $\rho$ is continuous on $[0,5]$; $\rho\ge3>0$.
+
+\medskip\emph{Step 3 (variable, slice, limits).} $x$ in metres from the left end. A piece of length $\Delta x$ has mass $\rho(x)\,\Delta x$ kg. The limits are $x=0$, $x=2$ (where the formula changes) and $x=5$.
+
+\medskip\emph{Step 4 (antiderivatives).} $3x$ for $3$, and $x+\frac{x^2}2$ for $1+x$; check: $\frac d{dx}\bigl(x+\frac{x^2}2\bigr)=1+x$.
+%@ b1-ant | ANT(x+x**2/2, 1+x, [Q(1,2),Q(3,1)]) == 0 | }2\bigr)=1+x$.
+
+\medskip\emph{Step 5 (evaluation).}
+\begin{align*}
+m&=\int_0^23\,dx+\int_2^5(1+x)\,dx=\bigl[3x\bigr]_0^2+\Bigl[x+\frac{x^2}2\Bigr]_2^5 &&\text{(mass theorem, two pieces)}\\
+&=6+\Bigl(5+\frac{25}2\Bigr)-(2+2)=6+13.5 &&\text{(upper minus lower)}\\
+&=19.5\ \text{kg} &&\text{(add)}
+\end{align*}
+%@ b1-m | 5+Q(25,2)-4 == Q(27,2) and 6+Q(27,2) == Q(39,2) | 5\ \text{kg} &&\text{(add)}
+
+\medskip\emph{Conclusion.} $m=19.5$ kg and the average density is $\bar\rho=\frac{19.5}5=3.9$ kg/m.
+
+\medskip\emph{Check (bounds and geometry).} The density lies between $3$ and $6$, so $15\le m\le30$ (Theorem~\ref{thm:massbounds}); $19.5$ is in that range and $\bar\rho=3.9$ lies between $3$ and $6$. The second piece is the area of a trapezoid with parallel sides $3$ and $6$ and width $3$: $\frac{3+6}2\cdot3=13.5$, as found.
+%@ b1-chk | Q(39,2)/5 == Q(39,10) and 3*5 == 15 and 6*5 == 30 and Q(3+6,2)*3 == Q(27,2) | .5$, as found.
+\end{exmp}
+
+\begin{exmp}{A rational density}{b2}
+A rod on $0\le x\le2$ has density $\rho(x)=\dfrac{12x}{(1+x^2)^2}$ kg/m. Find its mass.
+
+\textbf{Solution.} \emph{Why this method.} The numerator $12x$ is a constant multiple of the derivative of $1+x^2$ inside the denominator, the pattern for the substitution $u=1+x^2$.
+
+\medskip\emph{Step 1 (sketch).} The rod lies on $0\le x\le2$, $x$ to the right from the left end. The graph of $\rho$ rises to a maximum at $x=\frac1{\sqrt3}\approx0.58$ and falls; the green strip at $x=1.2$ has area $\rho\,\Delta x$.
+
+\begin{center}
+\begin{tikzpicture}[x=2.2cm,y=0.9cm]
+  \draw[->] (-0.2,0) -- (2.5,0) node[right] {$x$ (m)};
+  \draw[->] (0,-0.3) -- (0,4.5) node[above] {$\rho$ (kg/m)};
+  \fill[blue!12] (0,0) -- plot coordinates {(0,0) (0.05,0.597) (0.1,1.1764) (0.15,1.7217) (0.2,2.2189) (0.25,2.6574) (0.3,3.03) (0.35,3.3333) (0.4,3.5672) (0.45,3.7344) (0.5,3.84) (0.55,3.8903) (0.6,3.8927) (0.65,3.8547) (0.7,3.7836) (0.75,3.6864) (0.8,3.5693) (0.85,3.4378) (0.9,3.2966) (0.95,3.1496) (1,3) (1.05,2.8504) (1.1,2.7026) (1.15,2.5584) (1.2,2.4187) (1.25,2.2844) (1.3,2.1559) (1.35,2.0335) (1.4,1.9175) (1.45,1.8077) (1.5,1.7041) (1.55,1.6066) (1.6,1.515) (1.65,1.4289) (1.7,1.3481) (1.75,1.2724) (1.8,1.2015) (1.85,1.1351) (1.9,1.0728) (1.95,1.0146) (2,0.96)} -- (2,0) -- cycle;
+  \draw[very thick,blue!70!black] plot coordinates {(0,0) (0.05,0.597) (0.1,1.1764) (0.15,1.7217) (0.2,2.2189) (0.25,2.6574) (0.3,3.03) (0.35,3.3333) (0.4,3.5672) (0.45,3.7344) (0.5,3.84) (0.55,3.8903) (0.6,3.8927) (0.65,3.8547) (0.7,3.7836) (0.75,3.6864) (0.8,3.5693) (0.85,3.4378) (0.9,3.2966) (0.95,3.1496) (1,3) (1.05,2.8504) (1.1,2.7026) (1.15,2.5584) (1.2,2.4187) (1.25,2.2844) (1.3,2.1559) (1.35,2.0335) (1.4,1.9175) (1.45,1.8077) (1.5,1.7041) (1.55,1.6066) (1.6,1.515) (1.65,1.4289) (1.7,1.3481) (1.75,1.2724) (1.8,1.2015) (1.85,1.1351) (1.9,1.0728) (1.95,1.0146) (2,0.96)};
+  \fill[green!50!black!40] (1.2,0) rectangle (1.4,1.5);
+  \fill (0.5774,3.8971) circle (2pt) node[above right,font=\small] {max $\approx3.9$};
+%@ b2-p1 | simplify(12*(1/sqrt(3))/(1+Q(1,3))**2-27/(4*sqrt(3))) == 0 | $\approx3.9$};
+  \fill (2,0.96) circle (2pt) node[below right,font=\small] {$(2,0.96)$};
+%@ b2-p2 | Q(12*2,(1+2**2)**2) == Q(24,25) | ] {$(2,0.96)$};
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} The density $\rho(x)=\frac{12x}{(1+x^2)^2}$: zero at $x=0$, largest at $x=\frac1{\sqrt3}$ ($\approx3.9$), and $\frac{24}{25}=0.96$ at $x=2$.}
+\end{center}
+
+\medskip\emph{Step 2 (hypotheses).} $\rho$ is a quotient of continuous functions whose denominator $(1+x^2)^2\ge1$ is never $0$, so it is continuous on $[0,2]$; $\rho\ge0$ there since $x\ge0$.
+
+\medskip\emph{Step 3 (variable, slice, limits).} $x$ in metres from the left end; a piece of length $\Delta x$ has mass $\rho(x)\,\Delta x$; limits $x=0$ and $x=2$.
+
+\medskip\emph{Step 4 (substitution).} Let $u=1+x^2$, so $du=2x\,dx$ and $12x\,dx=6\,du$. The new limits: $x=0$ gives $u=1$; $x=2$ gives $u=5$. The integrand becomes $6u^{-2}$, with antiderivative $-6u^{-1}$; check: $\frac d{dx}\bigl(-\frac6{1+x^2}\bigr)=\frac{6\cdot2x}{(1+x^2)^2}=\rho(x)$.
+%@ b2-ant | ANT(-6/(1+x**2), 12*x/(1+x**2)**2, [Q(1,2),Q(3,1)]) == 0 and 1+0**2 == 1 and 1+2**2 == 5 | )^2}=\rho(x)$.
+
+\medskip\emph{Step 5 (evaluation).}
+\begin{align*}
+m&=\int_1^56u^{-2}\,du=6\Bigl[-\frac1u\Bigr]_1^5 &&\text{(substitution, new limits)}\\
+&=6\Bigl(-\frac15+1\Bigr)=\frac{24}5=4.8\ \text{kg} &&\text{(upper minus lower)}
+\end{align*}
+%@ b2-m | 6*(1-Q(1,5)) == Q(24,5) | 8\ \text{kg} &&\text{(upper minus lower)}
+
+\medskip\emph{Conclusion.} $m=\frac{24}5=4.8$ kg.
+
+\medskip\emph{Check (bound and Riemann sum).} The maximum of $\rho$: $\rho'(x)=\frac{12(1-3x^2)}{(1+x^2)^3}$ is $>0$ for $x<\frac1{\sqrt3}$ and $<0$ after, so $\rho\le\rho(\frac1{\sqrt3})=\frac{27}{4\sqrt3}<3.9$ and $m\le3.9\cdot2=7.8$ (rounded up). The midpoint sum with four strips (midpoints $x=\frac14,\frac34,\frac54,\frac74$) is $4.950$ kg, about $3\,\%$ above $m$: a numerical agreement only, since $\rho$ is not monotone.
+%@ b2-chk | Q(39,10) > 27/(4*sqrt(3)) and Q(39,10)*2 == Q(39,5) and RND(RULE(12*x/(1+x**2)**2,0,2,4,'M'),3) == Q(4950,1000) | 3\,\%$ above $m$: a numerical agreement only, since $\rho$
+\end{exmp}
+
+\subsection*{Group 2: Springs}
+
+\begin{exmp}{Finding $k$ from the work}{b3}
+It takes $18$ J of work to stretch a spring $0.3$ m from equilibrium. Find $k$, and the additional work to stretch it a further $0.2$ m.
+
+\textbf{Solution.} \emph{Why this method.} The work to stretch a Hooke spring is $\frac k2$ times the square of the stretch (Theorem~\ref{thm:hooke}), so one given work gives $k$, and the second work is a difference of two such values.
+
+\medskip\emph{Step 1 (sketch).} The spring axis $x$ points in the stretching direction, origin at the equilibrium. The force graph is the line $F=kx$; the work for $0.3\to0.5$ m is the area of the green trapezoid under it.
+
+\begin{center}
+\begin{tikzpicture}[x=6cm,y=0.012cm]
+  \draw[->] (-0.03,0) -- (0.62,0) node[right] {$x$ (m)};
+  \draw[->] (0,-10) -- (0,250) node[above] {$F$ (N)};
+  \draw[thick,blue!70!black] (0,0) -- (0.55,220);
+  \fill[green!50!black!40] (0.3,0) -- (0.3,120) -- (0.5,200) -- (0.5,0) -- cycle;
+  \fill (0.3,120) circle (2pt) node[above left,font=\small] {$(0.3,120)$};
+%@ b3-p1 | 400*Q(3,10) == 120 | {$(0.3,120)$};
+  \fill (0.5,200) circle (2pt) node[above left,font=\small] {$(0.5,200)$};
+%@ b3-p2 | 400*Q(5,10) == 200 | {$(0.5,200)$};
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} The force $F(x)=400x$ (N); the green trapezoid between $x=0.3$ and $x=0.5$ is the work $32$ J of the second stretch.}
+\end{center}
+
+\medskip\emph{Step 2 (hypotheses).} Hooke's law $F=kx$ holds with $k>0$ for these stretches (assumed); $F$ is linear, so continuous.
+
+\medskip\emph{Step 3 (finding $k$).} By Theorem~\ref{thm:hooke} (work $\frac k2s^2$ for a stretch $s$): $18=\frac k2\,(0.3)^2=0.045\,k$, so $k=\frac{18}{0.045}=400$ N/m.
+
+\medskip\emph{Step 4 (the second stretch).} The work from $0.3$ to $0.5$ is the work to $0.5$ minus the work to $0.3$ (additive, (W2)): $W=\frac{400}2\,(0.5^2-0.3^2)=200\,(0.25-0.09)=200\cdot0.16=32$ J. An antiderivative of $400x$ is $200x^2$; check: $\frac d{dx}\,200x^2=400x$.
+%@ b3-k | Q(18)/(Q(1,2)*Q(3,10)**2) == 400 and ANT(200*x**2, 400*x, [Q(1,2),Q(3,1)]) == 0 and 200*(Q(1,4)-Q(9,100)) == 32 | ,200x^2=400x$.
+
+\medskip\emph{Conclusion.} $k=400$ N/m and the further work is $32$ J.
+
+\medskip\emph{Check (trapezoid).} The force grows from $120$ N to $200$ N over $0.2$ m, a trapezoid of area $\frac{120+200}2\cdot0.2=160\cdot0.2=32$ J, and the bound $120\cdot0.2=24\le W\le200\cdot0.2=40$ holds (Theorem~\ref{thm:work} with the least and the greatest force).
+%@ b3-chk | Q(120+200,2)*Q(2,10) == 32 and 120*Q(2,10) == 24 and 200*Q(2,10) == 40 and 400*Q(5,10)-400*Q(3,10) == 80 and 32 == Q(120+200,2)*Q(2,10) | 0$ holds (Theorem~\ref{thm:work} with the least and the gr
+\end{exmp}
+
+\begin{exmp}{A nonlinear spring}{b4}
+A spring has restoring force $F(x)=30x-5x^3$ N for $0\le x\le1.5$ m. Find the work to stretch it from $0$ to $1.5$ m and compare it with a Hooke spring with the same $k=30$.
+
+\textbf{Solution.} \emph{Why this method.} The force is a polynomial, so Theorem~\ref{thm:work} gives a power-rule integral; the Hooke spring with the same $k$ is the comparison.
+
+\medskip\emph{Step 1 (sketch).} $x$ is the stretch in metres, origin at equilibrium. The graph of $F$ lies below the line $30x$ (dashed), because $5x^3\ge0$.
+
+\begin{center}
+\begin{tikzpicture}[x=2.4cm,y=0.07cm]
+  \draw[->] (-0.1,0) -- (1.8,0) node[right] {$x$ (m)};
+  \draw[->] (0,-3) -- (0,52) node[above] {$F$ (N)};
+  \draw[dashed,gray] (0,0) -- (1.5,45);
+  \fill[blue!12] (0,0) -- plot coordinates {(0,0) (0.05,1.4994) (0.1,2.995) (0.15,4.4831) (0.2,5.96) (0.25,7.4219) (0.3,8.865) (0.35,10.2856) (0.4,11.68) (0.45,13.0444) (0.5,14.375) (0.55,15.6681) (0.6,16.92) (0.65,18.1269) (0.7,19.285) (0.75,20.3906) (0.8,21.44) (0.85,22.4294) (0.9,23.355) (0.95,24.2131) (1,25) (1.05,25.7119) (1.1,26.345) (1.15,26.8956) (1.2,27.36) (1.25,27.7344) (1.3,28.015) (1.35,28.1981) (1.4,28.28) (1.45,28.2569) (1.5,28.125)} -- (1.5,0) -- cycle;
+  \draw[very thick,blue!70!black] plot coordinates {(0,0) (0.05,1.4994) (0.1,2.995) (0.15,4.4831) (0.2,5.96) (0.25,7.4219) (0.3,8.865) (0.35,10.2856) (0.4,11.68) (0.45,13.0444) (0.5,14.375) (0.55,15.6681) (0.6,16.92) (0.65,18.1269) (0.7,19.285) (0.75,20.3906) (0.8,21.44) (0.85,22.4294) (0.9,23.355) (0.95,24.2131) (1,25) (1.05,25.7119) (1.1,26.345) (1.15,26.8956) (1.2,27.36) (1.25,27.7344) (1.3,28.015) (1.35,28.1981) (1.4,28.28) (1.45,28.2569) (1.5,28.125)};
+  \fill (1.5,28.125) circle (2pt) node[right,font=\small] {$(1.5,28.125)$};
+%@ b4-p1 | 30*Q(3,2)-5*Q(27,8) == Q(225,8) | 1.5,28.125)$};
+  \fill (1.5,45) circle (2pt) node[above left,font=\small] {$(1.5,45)$};
+%@ b4-p2 | 30*Q(3,2) == 45 | ] {$(1.5,45)$};
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} The nonlinear force $F(x)=30x-5x^3$ (solid) and the Hooke force $30x$ (dashed); the shaded area under the solid curve is the work.}
+\end{center}
+
+\medskip\emph{Step 2 (hypotheses).} $F$ is a polynomial, hence continuous, and $F(x)=5x(6-x^2)\ge0$ on $[0,1.5]$ because $x^2\le2.25<6$.
+
+\medskip\emph{Step 3 (antiderivative).} $\int(30x-5x^3)\,dx=15x^2-\frac54x^4$; check: $\frac d{dx}\bigl(15x^2-\frac54x^4\bigr)=30x-5x^3$.
+%@ b4-ant | ANT(15*x**2-Q(5,4)*x**4, 30*x-5*x**3, [Q(1,2),Q(3,2)]) == 0 | bigr)=30x-5x^3$.
+
+\medskip\emph{Step 4 (evaluation).}
+\begin{align*}
+W&=\Bigl[15x^2-\frac54x^4\Bigr]_0^{1.5}=15\cdot\frac94-\frac54\cdot\frac{81}{16} &&\text{(work theorem; $1.5^2=\frac94$)}\\
+&=\frac{135}4-\frac{405}{64}=\frac{2160-405}{64}=\frac{1755}{64}\approx27.4\ \text{J} &&\text{(common denominator $64$)}
+\end{align*}
+%@ b4-w | 15*Q(9,4)-Q(5,4)*Q(81,16) == Q(1755,64) and Q(135,4)-Q(405,64) == Q(1755,64) | denominator $64$)}
+
+\medskip\emph{Conclusion.} The work is $\frac{1755}{64}\approx27.4$ J. The Hooke spring with $k=30$ needs $15\cdot\frac94=\frac{135}4=33.75$ J, more, since the cubic term makes the spring softer.
+
+\medskip\emph{Check (bracket and midpoint sum).} Since $x^2\le2.25$ we have $5x^3\le11.25x$, so $18.75x\le F(x)\le30x$ and $\frac{18.75}2\cdot2.25=21.09\le W\le33.75$ (rounded down on the left). The midpoint sum with three strips is $27.77$ J, $1.3\,\%$ above $W$ (numerical agreement only: $F$ is not monotone on the interval, its maximum is at $x=\sqrt2$).
+%@ b4-chk | Q(1875,100) == 30-Q(1125,100) and RND(Q(1875,100)*Q(9,4)/2,2) == Q(2109,100) and Q(2109,100) < 27 and RND(RULE(30*x-5*x**3,0,Q(3,2),3,'M'),2) == Q(2777,100) | at $x=\sqrt2$).
+\end{exmp}
+
+\subsection*{Group 3: Lifting}
+
+\begin{exmp}{A cable with variable density}{b5}
+A $20$ m cable hangs from a crane. Its density increases with height: $\lambda(y)=2+0.1y$ kg/m at height $y$ above its lower end. Find the work to lift it until the lower end reaches the crane.
+
+\textbf{Solution.} \emph{Why this method.} Different parts of the cable have different weights and are lifted different distances, which is the situation of Theorem~\ref{thm:lift}. The product $\lambda D$ is a quadratic that simplifies, so only the power rule is needed.
+
+\medskip\emph{Step 1 (sketch).} The axis $y$ points up, origin at the lower end of the cable; the cable fills $0\le y\le20$ and the crane is at $y=20$ (the level that the lower end must reach). The green slice at $y=6$ has length $\Delta y$ and lift $D(y)=20-y$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.2cm]
+  \draw[->] (-1.6,-1) -- (-1.6,23) node[above] {$y$};
+  \draw (-1.7,0) -- (-1.5,0) (-1.7,20) -- (-1.5,20);
+  \node[font=\small,left] at (-1.7,0) {$0$};
+  \node[font=\small,left] at (-1.7,20) {$20$};
+  \draw[ultra thick,blue!70!black] (0,0) -- (0,20);
+  \fill[green!50!black!60] (-0.15,6) rectangle (0.15,7.5);
+  \fill[gray!40] (-1,20) rectangle (1,21);
+  \node[font=\small,right] at (1.1,20.5) {crane, $y=20$};
+  \draw[red!70!black,<->] (0.8,7) -- (0.8,20);
+  \node[font=\small,red!70!black,right] at (0.9,13.5) {$D(y)=20-y$};
+  \fill (0,0) circle (2pt);
+%@ b5-p0 | 20-0 == 20 | ) circle (2pt);
+  \fill (0,20) circle (2pt);
+%@ b5-p1 | 20-20 == 0 | 20) circle (2pt);
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} The cable ($20$ m); the slice at height $y$ is lifted $D(y)=20-y$ to the crane level $y=20$.}
+\end{center}
+
+\medskip\emph{Step 2 (hypotheses).} $\lambda(y)=2+0.1y$ is continuous and $\ge2>0$; the final level of every point is $y=20$, so $D(y)=\lvert20-y\rvert=20-y\ge0$, which is $1$-Lipschitz. Both hypotheses of Theorem~\ref{thm:lift} hold.
+
+\medskip\emph{Step 3 (variable, constants).} $y$ in metres from the lower end; $g=9.8$ m/s$^2$; $\lambda$ in kg/m.
+
+\medskip\emph{Step 4 (integrand).} A slice of length $\Delta y$ has mass $\lambda\,\Delta y$ and is lifted $D$, so it needs $9.8\,(2+0.1y)(20-y)\,\Delta y$ J. Expanding, $(2+0.1y)(20-y)=40-2y+2y-0.1y^2=40-0.1y^2$ (the terms $\mp2y$ cancel). Limits: $y=0$ and $y=20$.
+%@ b5-int | expand((2+Q(1,10)*x)*(20-x)-(40-Q(1,10)*x**2)) == 0 | 0$ and $y=20$.
+
+\medskip\emph{Step 5 (antiderivative).} $40y-\frac{y^3}{30}$; check: $\frac d{dy}\bigl(40y-\frac{y^3}{30}\bigr)=40-\frac{y^2}{10}$.
+%@ b5-ant | ANT(40*x-x**3/30, 40-Q(1,10)*x**2, [Q(1,2),Q(3,1)]) == 0 | frac{y^2}{10}$.
+
+\medskip\emph{Step 6 (evaluation).}
+\begin{align*}
+W&=9.8\Bigl[40y-\frac{y^3}{30}\Bigr]_0^{20}=9.8\Bigl(800-\frac{8000}{30}\Bigr) &&\text{(lifting theorem)}\\
+&=9.8\cdot\frac{1600}3\approx5226.7\ \text{J} &&\text{($800-\frac{800}3$)}
+\end{align*}
+%@ b5-w | 800-Q(8000,30) == Q(1600,3) and RND(Q(98,10)*Q(1600,3),1) == Q(52267,10) | \frac{800}3$)}
+
+\medskip\emph{Conclusion.} $W=9.8\cdot\frac{1600}3\approx5227$ J (rounded to the nearest joule).
+
+\medskip\emph{Check (bound and second coordinate).} The mass is $\int_0^{20}(2+0.1y)\,dy=40+20=60$ kg, and every point is lifted between $0$ and $20$ m, so $0\le W\le60\cdot9.8\cdot20=11\,760$ J (Theorem~\ref{thm:bracket}). \emph{Second coordinate:} let $s=20-y$ be the distance below the crane; then $\lambda=4-0.1s$, $D=s$ and $W=9.8\int_0^{20}(4-0.1s)\,s\,ds=9.8\bigl[2s^2-\frac{s^3}{30}\bigr]_0^{20}=9.8\,(800-\frac{800}3)$, the same value. The midpoint sum with four slices is $5267.5$ J, $0.8\,\%$ above $W$.
+%@ b5-chk | 2*20+Q(1,10)*Q(400,2) == 60 and 60*Q(98,10)*20 == 11760 and ANT(2*x**2-x**3/30, 4*x-Q(1,10)*x**2, [Q(1,2),Q(3,1)]) == 0 and RND(RULE(Q(98,10)*(2+Q(1,10)*x)*(20-x),0,20,4,'M'),1) == Q(52675,10) | 8\,\%$ above $W$.
+\end{exmp}
+
+\begin{exmp}{Winding up part of a chain}{b6}
+A chain of length $10$ m and density $4$ kg/m hangs from a platform. A winch pulls up $6$ m of it onto the platform (the lower $4$ m is still hanging at the end). Find the work.
+
+\textbf{Solution.} \emph{Why this method.} Theorem~\ref{thm:lift} lifts every point to \emph{one} final level. Here the upper $6$ m go to the platform but the lower $4$ m do not (they are only raised $6$ m), so the lifting distance $\min(s,6)$ is not of the form ``$\lvert$final level $-$ position$\rvert$''. We therefore treat two bodies: the upper $6$ m by Theorem~\ref{thm:lift}, the lower $4$ m as a rigid body raised $6$ m (W4), and add the works by (W2).
+
+\medskip\emph{Step 1 (sketch).} The axis $s$ points \emph{down}, origin at the platform; the chain fills $0\le s\le10$. The upper part $0\le s\le6$ is wound onto the platform ($D=s$); the lower part $6\le s\le10$ rises $6$ m unchanged.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.4cm]
+  \fill[gray!40] (-1,0) rectangle (1,0.6);
+  \node[font=\small,right] at (1.1,0.3) {platform, $s=0$};
+  \draw[ultra thick,blue!70!black] (0,0) -- (0,-6);
+  \draw[ultra thick,orange!80!black] (0,-6) -- (0,-10);
+  \fill (0,0) circle (2pt);
+%@ b6-p0 | 0*10 == 0 | ) circle (2pt);
+  \fill (0,-6) circle (2pt);
+%@ b6-p6 | 6*1 == 6 | 6) circle (2pt);
+  \fill (0,-10) circle (2pt);
+%@ b6-p10 | 6+4 == 10 | 10) circle (2pt);
+  \draw[->] (-4.2,0.3) -- (-4.2,-10.6) node[below] {$s$};
+  \draw[<->,red!70!black] (-0.7,0) -- (-0.7,-6);
+  \node[font=\small,left] at (-0.8,-3) {upper $6$ m, $D=s$};
+  \draw[<->,red!70!black] (0.7,-6) -- (0.7,-10);
+  \node[font=\small,right] at (0.8,-8) {lower $4$ m: $D=6$};
+  \node[font=\small,left] at (-0.1,-10) {$s=10$};
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} The chain ($10$ m). Points above $s=6$ travel $s$ to the platform; the lower $4$ m (orange) all travel $6$ m.}
+\end{center}
+
+\medskip\emph{Step 2 (hypotheses).} Upper body: $\lambda=4$ is constant and $D(s)=s=\lvert0-s\rvert$ is $1$-Lipschitz, so Theorem~\ref{thm:lift} applies. Lower body: every point rises the same $6$ m (W4).
+
+\medskip\emph{Step 3 (variable, constants).} $s$ in metres below the platform; $g=9.8$ m/s$^2$; $\lambda=4$ kg/m.
+
+\medskip\emph{Step 4 (the upper $6$ m).} $W_1=9.8\int_0^64s\,ds=39.2\Bigl[\frac{s^2}2\Bigr]_0^6=39.2\cdot18=705.6$ J (antiderivative $\frac{s^2}2$; check: its derivative is $s$).
+%@ b6-w1 | ANT(x**2/2, x, [Q(1,2),Q(3,1)]) == 0 and Q(392,10)*18 == Q(7056,10) | 2$; check: its derivative is $s$).
+
+\medskip\emph{Step 5 (the lower $4$ m).} Its mass is $4\cdot4=16$ kg and it rises $6$ m, so $W_2=16\cdot9.8\cdot6=940.8$ J.
+%@ b6-w2 | 16*Q(98,10)*6 == Q(9408,10) | cdot6=940.8$ J.
+
+\medskip\emph{Step 6 (add).} $W=W_1+W_2=705.6+940.8=1646.4$ J, by (W2) (work on separate parts adds).
+%@ b6-w | Q(7056,10)+Q(9408,10) == Q(16464,10) | 2) (work on separate parts adds).
+
+\medskip\emph{Conclusion.} The work is $1646.4$ J.
+
+\medskip\emph{Check (bound and second coordinate).} All $40$ kg rise at most $6$ m, so $W\le40\cdot9.8\cdot6=2352$ J (Theorem~\ref{thm:bracket}); $1646.4$ is below it. \emph{Second coordinate:} let $u=10-s$ be the height above the lower end. The lower body is $0\le u\le4$ with lift $6$; the upper body $4\le u\le10$ has lift $D=10-u$: $W=39.2\Bigl[\int_4^{10}(10-u)\,du+\int_0^46\,du\Bigr]=39.2\,(18+24)=1646.4$ J, since $\bigl[10u-\frac{u^2}2\bigr]_4^{10}=50-32=18$.
+%@ b6-chk | 40*Q(98,10)*6 == Q(23520,10) and ANT(10*x-x**2/2, 10-x, [Q(1,2),Q(9,1)]) == 0 and (100-50)-(40-8) == 18 and 6*4 == 24 and Q(392,10)*(18+24) == Q(16464,10) | 10}=50-32=18$.
+\end{exmp}
+
+\subsection*{Group 4: Pumping}
+
+\begin{exmp}{A triangular trough}{b7}
+A trough $4$ m long has a cross section that is an isosceles triangle, $1.5$ m wide at the top and $2$ m deep (apex down). It is full of water, which is pumped over the top edge. Find the work.
+
+\textbf{Solution.} \emph{Why this method.} The layers are horizontal rectangles whose area grows linearly with the height, so Theorem~\ref{thm:pump} gives a quadratic integrand.
+
+\medskip\emph{Step 1 (sketch).} The axis $y$ points up, origin at the apex, so the water fills $0\le y\le2$ and the outlet is the top edge $h=2$. The layer at height $y$ is $4$ m long and $0.75y$ m wide.
+
+\begin{center}
+\begin{tikzpicture}[x=2cm,y=1.5cm]
+  \fill[blue!10] (0,0) -- (-0.75,2) -- (0.75,2) -- cycle;
+  \draw[thick] (-0.75,2) -- (0,0) -- (0.75,2) -- cycle;
+  \fill[blue!40] (-0.375,1) -- (0.375,1) -- (0.4125,1.1) -- (-0.4125,1.1) -- cycle;
+  \fill (0.75,2) circle (2pt);
+%@ b7-p2 | Q(3,4)*2 == Q(3,2) | ) circle (2pt);
+  \fill (0,0) circle (2pt);
+%@ b7-p0 | Q(3,4)*0 == 0 | 0) circle (2pt);
+  \draw[<->] (-0.75,2.2) -- (0.75,2.2);
+  \node[font=\small] at (0,2.45) {$1.5$ m};
+  \draw[->] (-1.9,0) -- (-1.9,2.6) node[above] {$y$};
+  \draw[dashed,red!70!black] (0.75,2) -- (2.0,2) node[right,font=\small] {outlet $h=2$};
+  \draw[dashed,gray] (0.45,1.05) -- (1.6,1.05);
+  \draw[<->,red!70!black] (1.6,1.05) -- (1.6,2);
+  \node[font=\small,red!70!black,right] at (1.65,1.5) {$D=2-y$};
+  \node[font=\small,left] at (-0.45,0.6) {$w=0.75y$};
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} Cross section of the trough (length $4$ m). The layer at height $y$ has area $A(y)=4\cdot0.75y=3y$ and is lifted $D=2-y$.}
+\end{center}
+
+\medskip\emph{Step 2 (hypotheses).} $A(y)=3y$ is continuous and $\ge0$; $D(y)=2-y\ge0$ on $[0,2]$ (zero at the outlet).
+
+\medskip\emph{Step 3 (variable, constants).} $y$ in metres; $\rho g=9800$ N/m$^3$. By similar triangles the width at height $y$ is $\frac{1.5}2\,y=0.75y$ (the width is $0$ at the apex and $1.5$ at $y=2$).
+
+\medskip\emph{Step 4 (slice, integrand, limits).} A layer of thickness $\Delta y$ has volume $3y\,\Delta y$ m$^3$, weight $9800\cdot3y\,\Delta y$ N and is lifted $2-y$; the integrand is $29\,400\,y(2-y)$ J/m; limits $y=0$ and $y=2$.
+
+\medskip\emph{Step 5 (antiderivative).} $\int(2y-y^2)\,dy=y^2-\frac{y^3}3$; check: derivative $2y-y^2$.
+%@ b7-ant | ANT(x**2-x**3/3, 2*x-x**2, [Q(1,2),Q(3,1)]) == 0 | derivative $2y-y^2$.
+
+\medskip\emph{Step 6 (evaluation).}
+\begin{align*}
+W&=29\,400\Bigl[y^2-\frac{y^3}3\Bigr]_0^2=29\,400\Bigl(4-\frac83\Bigr) &&\text{(pumping theorem)}\\
+&=29\,400\cdot\frac43=39\,200\ \text{J} &&\text{(upper minus lower)}
+\end{align*}
+%@ b7-w | 4-Q(8,3) == Q(4,3) and 29400*Q(4,3) == 39200 | 0\ \text{J} &&\text{(upper minus lower)}
+
+\medskip\emph{Conclusion.} The work is $39\,200$ J.
+
+\medskip\emph{Check (bound and second coordinate).} The volume is $\frac12\cdot1.5\cdot2\cdot4=6$ m$^3$ (a prism), weighing $58\,800$ N, and every layer is lifted between $0$ and $2$, so $0\le W\le117\,600$ J. \emph{Second coordinate:} let $s=2-y$ be the depth below the outlet; then $A=3(2-s)$, $D=s$, and $W=9800\cdot3\int_0^2(2-s)s\,ds=29\,400\bigl[s^2-\frac{s^3}3\bigr]_0^2=39\,200$, the same. The midpoint sum with four layers is $40\,425$ J, $3\,\%$ above $W$.
+%@ b7-chk | Q(1,2)*Q(3,2)*2*4 == 6 and 6*9800 == 58800 and 58800*2 == 117600 and 9800*3 == 29400 and RULE(29400*x*(2-x),0,2,4,'M') == 40425 | 3\,\%$ above $W$.
+\end{exmp}
+
+\begin{exmp}{A horizontal tank with an outlet above it}{b8}
+A cylindrical tank of radius $2$ m and length $5$ m lies on its side and is full of water, which is pumped to a point $1$ m above the top of the tank. Find the work.
+
+\textbf{Solution.} \emph{Why this method.} The layers are rectangles across the round end; the width involves $\sqrt{4-y^2}$ which cannot be integrated against $3$ by the power rule, so it is split: the part with the constant $3$ is the area of a half-disk (geometry), the part with $y$ is an odd function (or the substitution $u=4-y^2$).
+
+\medskip\emph{Step 1 (sketch).} The round end is the circle of radius $2$ m; the axis $y$ points up with the origin at the axis of the tank, so the water fills $-2\le y\le2$. The outlet is at $h=3$ (1 m above the top, $y=2$). The layer at height $y$ is $5$ m long and $2\sqrt{4-y^2}$ wide.
+
+\begin{center}
+\begin{tikzpicture}[x=0.9cm,y=0.9cm]
+  \draw[thick,fill=blue!10] (0,0) circle (2);
+  \draw[dashed,red!70!black] (-3,3) -- (3,3) node[right,font=\small] {outlet $h=3$};
+  \draw[->] (-3.2,-2.4) -- (-3.2,3.6) node[above] {$y$};
+  \fill (0,2) circle (2pt) node[above left,font=\small] {$y=2$};
+%@ b8-p2 | 0**2+2**2 == 2**2 | small] {$y=2$};
+  \fill (0,-2) circle (2pt) node[below,font=\small] {$y=-2$};
+%@ b8-pm2 | 0**2+(-2)**2 == 2**2 | small] {$y=-2$};
+  \fill[blue!40] (-1.732,1) rectangle (1.732,1.15);
+  \draw[red!70!black,<->] (2.6,1.07) -- (2.6,3);
+  \node[font=\small,red!70!black,right] at (2.65,2) {$D=3-y$};
+  \draw[dashed,gray] (1.8,1.07) -- (2.6,1.07);
+  \node[font=\small] at (0,0) {$A(y)=10\sqrt{4-y^2}$};
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} The circular end (radius $2$ m; the tank is $5$ m long). The layer at height $y$ has half-width $\sqrt{4-y^2}$ ($\sqrt3$ at $y=1$) and is lifted $D=3-y$.}
+\end{center}
+
+\medskip\emph{Step 2 (hypotheses).} $A(y)=5\cdot2\sqrt{4-y^2}=10\sqrt{4-y^2}$ is continuous on $[-2,2]$ (radicand $\ge0$) and $\ge0$; $D(y)=3-y\ge1>0$ there.
+
+\medskip\emph{Step 3 (variable, constants).} $y$ in metres from the axis; $\rho g=9800$ N/m$^3$.
+
+\medskip\emph{Step 4 (integrand and limits).} A layer of thickness $\Delta y$ weighs $9800\cdot10\sqrt{4-y^2}\,\Delta y$ N and is lifted $3-y$; the integrand is $98\,000\sqrt{4-y^2}\,(3-y)$ J/m; limits $y=-2$ and $y=2$.
+
+\medskip\emph{Step 5 (the two integrals).} Split $(3-y)$: $\int_{-2}^2\sqrt{4-y^2}\,dy$ is the area of a half-disk of radius $2$, namely $\frac12\pi\cdot4=2\pi$ (geometry). For $\int_{-2}^2y\sqrt{4-y^2}\,dy$ let $u=4-y^2$, $du=-2y\,dy$: both limits give $u=0$ ($u=4-4$), so the integral is $0$. Check by antiderivative: $\frac d{dy}\bigl(-\frac13(4-y^2)^{3/2}\bigr)=y\sqrt{4-y^2}$, and this is $0$ at $y=\pm2$.
+%@ b8-ant | ANT(-(4-x**2)**Q(3,2)/3, x*sqrt(4-x**2), [Q(1,2),Q(3,2)]) == 0 and 4-2**2 == 0 and 4-(-2)**2 == 0 | $ at $y=\pm2$.
+
+\medskip\emph{Step 6 (evaluation).}
+\begin{align*}
+W&=98\,000\Bigl[3\int_{-2}^2\sqrt{4-y^2}\,dy-\int_{-2}^2y\sqrt{4-y^2}\,dy\Bigr] &&\text{(split $3-y$)}\\
+&=98\,000\,(3\cdot2\pi-0)=588\,000\pi &&\text{(Step 5)}\\
+&\approx1.85\times10^6\ \text{J} &&\text{(rounded up)}
+\end{align*}
+%@ b8-w | 98000*3*2 == 588000 and Q(185,100) > 588000*pi/10**6 and RND(588000*pi/10**6,2) == Q(185,100) | 6\ \text{J} &&\text{(rounded up)}
+
+\medskip\emph{Conclusion.} The work is $588\,000\pi\approx1.85\times10^6$ J.
+
+\medskip\emph{Check (bounds and midpoint sum).} The water weighs $9800\cdot\pi\cdot4\cdot5=196\,000\pi$ N and every point is lifted between $1$ ($y=2$) and $5$ ($y=-2$), so $196\,000\pi\le W\le980\,000\pi$, that is $6.15\times10^5\le W\le3.08\times10^6$ (rounded outward). Eight layers of thickness $\frac12$ at the midpoints give $1.872\times10^6$ J, $1.3\,\%$ above $W$; adaptive quadrature (30 digits) agrees with $588\,000\pi$ to $20$ digits.
+%@ b8-chk | 9800*4*5 == 196000 and floor(196000*pi/10**4) == 61 and Q(308,100) > 980000*pi/10**6 and RND(RULE(98000*sqrt(4-x**2)*(3-x),-2,2,8,'M')/10**6,3) == Q(1872,1000) and abs(Integral(98000*sqrt(4-x**2)*(3-x),(x,-2,2)).evalf(30)-588000*pi.evalf(30)) < 1e-20 | to $20$ digits.
+\end{exmp}
+
+\subsection*{Group 5: Force}
+
+\begin{exmp}{A wind load}{b9}
+Wind blows on a wall $40$ m wide and $30$ m high. The pressure at height $y$ above the ground is $p(y)=100+3y$ N/m$^2$. Find the total force.
+
+\textbf{Solution.} \emph{Why this method.} Theorem~\ref{thm:force} is stated for water pressure $\rho gd$, so it does not apply as written. Its proof, however, uses only (P2) and (P3) and the fact that the pressure is bounded on each strip, so we apply Theorem~\ref{thm:squeezeA} directly with the density $f(y)=40\,p(y)$.
+
+\medskip\emph{Step 1 (sketch).} The wall is the rectangle $40$ m by $30$ m; the axis $y$ points up with the origin at the ground. The green strip at height $y=12$ has thickness $\Delta y$, area $40\,\Delta y$ and pressure $p(y)$, which grows from $100$ (ground) to $190$ (top).
+
+\begin{center}
+\begin{tikzpicture}[x=0.09cm,y=0.12cm]
+  \draw[thick,fill=blue!10] (0,0) rectangle (40,30);
+  \fill[green!50!black!40] (0,12) rectangle (40,14);
+  \draw[->] (-6,-2) -- (-6,34) node[above] {$y$};
+  \draw (-7,0) -- (-5,0) (-7,30) -- (-5,30);
+  \node[font=\small,left] at (-7,0) {$0$};
+  \node[font=\small,left] at (-7,30) {$30$};
+  \node[font=\small,right] at (41,13) {strip, $y=12$};
+  \fill (40,0) circle (2pt);
+%@ b9-p0 | 100+3*0 == 100 | ) circle (2pt);
+  \fill (40,30) circle (2pt);
+%@ b9-p1 | 100+3*30 == 190 | 30) circle (2pt);
+  \node[font=\small,right] at (41,0) {$p=100$};
+  \node[font=\small,right] at (41,30) {$p=190$};
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} The wall ($40\times30$ m); the pressure is $p(y)=100+3y$ N/m$^2$ ($100$ at the ground, $190$ at the top).}
+\end{center}
+
+\medskip\emph{Step 2 (hypotheses).} $p$ is continuous and increasing, $p\ge100>0$; the strip area $40\,\Delta y$ is exact. For $I=[u,v]$, $p(u)\cdot40\,\lvert I\rvert\le Q(I)\le p(v)\cdot40\,\lvert I\rvert$ because $p$ is increasing, which is the hypothesis of Theorem~\ref{thm:squeezeA} with the density $40\,p$ (and $Q$ is additive by (P3)).
+
+\medskip\emph{Step 3 (antiderivative).} $\int(100+3y)\,dy=100y+\frac32y^2$; check: derivative $100+3y$.
+%@ b9-ant | ANT(100*x+Q(3,2)*x**2, 100+3*x, [Q(1,2),Q(3,1)]) == 0 | derivative $100+3y$.
+
+\medskip\emph{Step 4 (evaluation).}
+\begin{align*}
+F&=40\int_0^{30}(100+3y)\,dy=40\Bigl[100y+\frac32y^2\Bigr]_0^{30} &&\text{(density squeeze)}\\
+&=40\,(3000+1350)=40\cdot4350=174\,000\ \text{N} &&\text{($\frac32\cdot900=1350$)}
+\end{align*}
+%@ b9-f | 3000+Q(3,2)*900 == 4350 and 40*4350 == 174000 | cdot900=1350$)}
+
+\medskip\emph{Conclusion.} The total force is $174\,000$ N.
+
+\medskip\emph{Check (bound and a second coordinate).} The area is $1200$ m$^2$ and the pressure lies between $100$ and $190$, so $120\,000\le F\le228\,000$ N; $174\,000$ is inside. With $t=30-y$ (measured down from the top) $p=190-3t$ and $F=40\int_0^{30}(190-3t)\,dt=40\,(5700-1350)=174\,000$. The mean of the end pressures, $145$, times the area $1200$ gives $174\,000$ as well, because $p$ is linear.
+%@ b9-chk | 100*1200 == 120000 and 190*1200 == 228000 and ANT(190*x-Q(3,2)*x**2, 190-3*x, [Q(1,2),Q(3,1)]) == 0 and 40*(5700-1350) == 174000 and Q(100+190,2)*1200 == 174000 | 0$ as well, because $p$ is linear.
+\end{exmp}
+
+\begin{exmp}{A round window by two methods}{b10}
+A circular window of radius $1$ m has its centre at depth $5$ m. Find the force of the water (a) with the formula of Theorem~\ref{thm:avgdepth}, (b) with a bracket.
+
+\textbf{Solution.} \emph{Why this method.} The window is a disk, symmetric about its horizontal diameter, so Theorem~\ref{thm:avgdepth}(c) gives the force from the centre depth. The bracket of Theorem~\ref{thm:bracket} and the integral itself are two independent checks.
+
+\medskip\emph{Step 1 (sketch).} The depth axis $d$ points down from the surface; the disk has radius $1$ and centre at depth $5$, so the depths run from $4$ to $6$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.8cm,y=0.8cm]
+  \draw[blue!60,thick] (-2.5,0) -- (4.5,0) node[right,font=\small] {surface};
+  \draw[thick,fill=blue!10] (0,-5) circle (1);
+  \draw[->] (-2.2,0.3) -- (-2.2,-6.6) node[below] {$d$};
+  \fill (0,-4) circle (2pt);
+  \node[font=\small,right] at (0.15,-3.8) {$d=4$};
+%@ b10-p4 | 5-1 == 4 | -3.8) {$d=4$};
+  \fill (0,-5) circle (2pt);
+  \node[font=\small,right] at (1.1,-5) {centre};
+%@ b10-p5 | 5-0 == 5 | ,-5) {centre};
+  \fill (0,-6) circle (2pt);
+  \node[font=\small,right] at (0.15,-6.2) {$d=6$};
+%@ b10-p6 | 5+1 == 6 | -6.2) {$d=6$};
+  \draw[orange!80!black,<->] (3.2,0) -- (3.2,-5);
+  \node[font=\small,orange!80!black,right] at (3.25,-2.5) {$d=5$};
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} The window: radius $1$ m, centre at depth $5$ m, so the depths run from $4$ to $6$.}
+\end{center}
+
+\medskip\emph{Step 2 (hypotheses).} The width $w=2\sqrt{1-(d-5)^2}$ is continuous on $[4,6]$ and $\ge0$; the depths are $\ge4>0$; the disk is symmetric about the line $d=5$.
+
+\medskip\emph{Step 3 (constants).} $\rho g=9800$ N/m$^3$, area $A=\pi\cdot1^2=\pi$ m$^2$.
+
+\medskip\emph{Step 4 (method (a)).} By Theorem~\ref{thm:avgdepth}(c), $F=\rho g\,d_0\,A=9800\cdot5\cdot\pi=49\,000\pi\approx153\,938$ N (rounded down, $153\,938.04$).
+%@ b10-a | RND(49000*pi,0) == Q(153938,1) and Q(153938,1) < 49000*pi | 153\,938.04$).
+
+\medskip\emph{Step 5 (method (b)).} The depths lie between $4$ and $6$, so $9800\cdot4\pi\le F\le9800\cdot6\pi$ (Theorem~\ref{thm:bracket}): $123\,150\le F\le184\,726$ N (rounded outward). The value of (a) lies inside, in the middle of the bracket.
+%@ b10-b | Q(123150,1) < 9800*4*pi and Q(184726,1) > 9800*6*pi and Q(1,2)*(9800*4*pi+9800*6*pi) == 49000*pi | 6$ N (rounded outward). The value of (a) lies inside, in t
+
+\medskip\emph{Conclusion.} $F=49\,000\pi\approx1.54\times10^5$ N.
+
+\medskip\emph{Check (the integral).} With $t=d-5\in[-1,1]$: $F=9800\int_{-1}^1(5+t)\,2\sqrt{1-t^2}\,dt=9800\bigl[5\pi+0\bigr]$ (half-disk area is $\frac\pi2$ so $\int_{-1}^1 2\sqrt{1-t^2}\,dt=\pi$, and the odd part vanishes). Adaptive quadrature (30 digits) gives $153\,938.0400\ldots$, equal to $49\,000\pi$.
+%@ b10-chk | abs(Integral(9800*(5+x)*2*sqrt(1-x**2),(x,-1,1)).evalf(30)-49000*pi.evalf(30)) < 1e-20 and 9800*5 == 49000 | to $49\,000\pi$.
+\end{exmp}
+
+\subsection*{Group 6: Comparing}
+
+\begin{exmp}{Top half and bottom half of a dam}{b11}
+A rectangular dam $10$ m high and $20$ m wide holds water level with its top. Compare the force on its top half with the force on its bottom half.
+
+\textbf{Solution.} \emph{Why this method.} Both halves are rectangles, so the width is constant and the depth is the only variable. Because the integrand is $d$, Theorem~\ref{thm:force} gives $\frac{d^2}2$.
+
+\medskip\emph{Step 1 (sketch).} The depth axis points down from the surface, $d=0$; the dam spans $d=0$ to $d=10$ and is cut at $d=5$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.2cm,y=0.5cm]
+  \draw[blue!60,thick] (-12,0) -- (14,0) node[right,font=\small] {surface};
+  \draw[thick,fill=blue!10] (-10,0) rectangle (10,-10);
+  \draw[dashed] (-10,-5) -- (10,-5);
+  \draw[->] (-13,0.3) -- (-13,-10.8) node[below] {$d$};
+  \fill (-10,-5) circle (2pt);
+%@ b11-p5 | 10/2 == 5 | ) circle (2pt);
+  \node[font=\small,left] at (-10.4,-5) {$5$};
+  \fill (-10,-10) circle (2pt);
+%@ b11-p10 | 5+5 == 10 | 0) circle (2pt);
+  \node[font=\small,left] at (-10.4,-10) {$10$};
+  \node[font=\small] at (0,-2.5) {top half: $d\in[0,5]$};
+  \node[font=\small] at (0,-7.5) {bottom half: $d\in[5,10]$};
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} The dam ($20$ m wide, $10$ m high) cut at depth $5$ m.}
+\end{center}
+
+\medskip\emph{Step 2 (hypotheses).} $w=20$ is constant, so continuous and $\ge0$; the depth is $\ge0$ (zero only at the surface).
+
+\medskip\emph{Step 3 (constants and integrand).} $\rho g=9800$ N/m$^3$; the strip at depth $d$ carries $9800\,d\cdot20\,\mathrm dd=196\,000\,d\,\mathrm dd$ N. An antiderivative of $d$ is $\frac{d^2}2$ (check: derivative $d$).
+%@ b11-ant | ANT(x**2/2, x, [Q(1,2),Q(3,1)]) == 0 and 9800*20 == 196000 | 2$ (check: derivative $d$).
+
+\medskip\emph{Step 4 (evaluation).}
+\begin{align*}
+F_1&=196\,000\Bigl[\frac{d^2}2\Bigr]_0^5=196\,000\cdot12.5=2\,450\,000\ \text{N} &&\text{(top half)}\\
+F_2&=196\,000\Bigl[\frac{d^2}2\Bigr]_5^{10}=196\,000\,(50-12.5)=7\,350\,000\ \text{N} &&\text{(bottom half)}
+\end{align*}
+%@ b11-f | 196000*Q(25,2) == 2450000 and 196000*(50-Q(25,2)) == 7350000 | 0\ \text{N} &&\text{(bottom half)}
+
+\medskip\emph{Conclusion.} $F_1=2.45\times10^6$ N, $F_2=7.35\times10^6$ N, and $F_2/F_1=\frac{37.5}{12.5}=3$.
+%@ b11-r | Q(7350000,2450000) == 3 | 7.5}{12.5}=3$.
+
+\medskip\emph{Check (the whole dam and the average depth).} The two forces add (P3) to $F_1+F_2=9.8\times10^6$ N, and the whole dam gives $196\,000\cdot\frac{10^2}2=9\,800\,000$ N. Both halves have the same area, $100$ m$^2$ each, and by Theorem~\ref{thm:avgdepth}(c) (each half is symmetric about its middle line) the average depths are $2.5$ and $7.5$ m, whose ratio is $3$ again.
+%@ b11-chk | 2450000+7350000 == 9800000 and 196000*50 == 9800000 and 9800*Q(5,2)*100 == 2450000 and 9800*Q(15,2)*100 == 7350000 | ratio is $3$ again.
+\end{exmp}
+
+\begin{exmp}{Buoyancy of a cube}{b12}
+A cube of side $2$ m is fully submerged in water with its top face horizontal at depth $3$ m. Find the net vertical force of the water on it.
+
+\textbf{Solution.} \emph{Why this method.} The faces are plates, so Theorem~\ref{thm:force} applies to each. The top and bottom faces are horizontal, where the depth is one number; the side faces are vertical and symmetric in pairs.
+
+\medskip\emph{Step 1 (sketch).} The depth axis $d$ points down. The cube is $2\times2\times2$ m; its top face is at $d=3$ and its bottom face at $d=5$. The arrows show the force on the top (down) and on the bottom (up).
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.8cm]
+  \draw[blue!60,thick] (-3,0) -- (4.5,0) node[right,font=\small] {surface};
+  \draw[thick,fill=orange!25] (-1,-3) rectangle (1,-5);
+  \draw[->] (-2.4,0.3) -- (-2.4,-6.4) node[below] {$d$};
+  \fill (-1,-3) circle (2pt);
+%@ b12-p3 | 3*1 == 3 | ) circle (2pt);
+  \node[font=\small,left] at (-1.1,-3) {$d=3$};
+  \fill (-1,-5) circle (2pt);
+%@ b12-p5 | 3+2 == 5 | 5) circle (2pt);
+  \node[font=\small,left] at (-1.1,-5) {$d=5$};
+  \draw[->,red!70!black,very thick] (0,-2.2) -- (0,-3);
+  \node[font=\small,red!70!black,above] at (0,-2.2) {down};
+  \draw[->,green!50!black,very thick] (0,-6.0) -- (0,-5);
+  \node[font=\small,green!50!black,below] at (0,-6.0) {up};
+  \node[font=\small] at (0,-4) {cube};
+  \draw[<->] (1.4,-3) -- (1.4,-5);
+  \node[font=\small,right] at (1.5,-4) {$2$ m};
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} The submerged cube (side $2$ m, top face at depth $3$ m).}
+\end{center}
+
+\medskip\emph{Step 2 (hypotheses).} On a horizontal face every point has the same depth, so by (P1) and (P2) the force is pressure times area. On a vertical face the width is the constant $2$ and the depth runs over $[3,5]$, so Theorem~\ref{thm:force} applies; all depths are $\ge3>0$.
+
+\medskip\emph{Step 3 (top and bottom).} $F_{\text{top}}=9800\cdot3\cdot4=117\,600$ N (down) and $F_{\text{bottom}}=9800\cdot5\cdot4=196\,000$ N (up).
+
+\medskip\emph{Step 4 (side faces).} Each side face has width $2$ and depths $3\le d\le5$: $F=9800\int_3^5 2d\,\mathrm dd=9800\,[d^2]_3^5=9800\cdot16=156\,800$ N. The opposite face has the same value but points the other way, so the pairs cancel (in the east--west and the north--south direction).
+%@ b12-side | ANT(x**2, 2*x, [Q(7,2),Q(9,1)]) == 0 and 9800*(25-9) == 156800 | 0$ N. The opposite face has the same value but points the
+
+\medskip\emph{Step 5 (the net force).} $196\,000-117\,600=78\,400$ N upward.
+%@ b12-f | 9800*3*4 == 117600 and 9800*5*4 == 196000 and 196000-117600 == 78400 | 400$ N upward.
+
+\medskip\emph{Conclusion.} The net force is $78\,400$ N upward, which is $9800\cdot8=\rho g\cdot\text{volume}$, the weight of the water that the cube displaces.
+
+\medskip\emph{Check (independent of depth).} For the top face at depth $D_0$ the net force is $9800\,\bigl[(D_0+2)-D_0\bigr]\cdot4=78\,400$ N whatever $D_0$ is: the depth cancels. With $D_0=3$ the result agrees.
+%@ b12-chk | 9800*(5-3)*4 == 78400 and 9800*2**3 == 78400 | 3$ the result agrees.
+\end{exmp}
+
+\subsection*{Group 7: Proofs}
+
+\begin{exmp}{Work to lift a hanging chain}{b13}
+Prove that the work to pull a hanging uniform chain of length $L$ and mass $M$ up to its support is $\frac12MgL$, that is, the work to lift the whole weight through half its length.
+
+\textbf{Proof.} \emph{Plan.} Apply Theorem~\ref{thm:lift} with a constant density and the distance $D=s$, then evaluate.
+
+\medskip\emph{Step 1 (setting).} Let $s$ be the distance below the support, $0\le s\le L$, with the origin at the support. The chain is uniform, so its mass per unit length is the constant $\lambda=\frac ML$; this is continuous and $\ge0$.
+
+\medskip\emph{Step 2 (hypothesis on $D$).} Every point is pulled up to the support, whose level is $s=0$, so $D(s)=\lvert0-s\rvert=s\ge0$, and $\lvert D(s)-D(s')\rvert=\lvert s-s'\rvert$: it is $1$-Lipschitz. The hypotheses of Theorem~\ref{thm:lift} hold.
+
+\medskip\emph{Step 3 (the integral).} $W=g\int_0^L\frac ML\,s\,ds=\frac{gM}L\Bigl[\frac{s^2}2\Bigr]_0^L=\frac{gM}L\cdot\frac{L^2}2$, because an antiderivative of $s$ is $\frac{s^2}2$ (its derivative is $s$).
+
+\medskip\emph{Step 4 (conclusion).} Simplifying, $W=\frac12MgL$. This is the work to lift the whole weight $Mg$ through half the length, $\frac L2$.
+
+\medskip\emph{Check (numbers).} For $L=10$ m and $M=40$ kg: $W=\frac12\cdot40\cdot9.8\cdot10=1960$ J, and the integral $9.8\cdot4\int_0^{10}s\,ds=39.2\cdot50=1960$. With the second coordinate $u=L-s$ (from the lower end), $W=\frac{gM}{L}\int_0^L(L-u)\,du=\frac{gM}L\cdot\frac{L^2}2$, the same.
+%@ b13-chk | ANT(x**2/2, x, [Q(1,2),Q(9,1)]) == 0 and Q(1,2)*40*Q(98,10)*10 == 1960 and Q(392,10)*50 == 1960 | }2$, the same.
+\end{exmp}
+
+\begin{exmp}{Work of a linear force}{b14}
+Prove that if $F(x)=p+qx$ is the force on $a\le x\le b$, the work is $\frac{F(a)+F(b)}2\,(b-a)$: the average of the end forces times the distance.
+
+\textbf{Proof.} \emph{Plan.} Evaluate $\int_a^b(p+qx)\,dx$ by the power rule (Theorem~\ref{thm:work}), then write the answer in terms of the end forces.
+
+\medskip\emph{Step 1 (hypotheses).} $F$ is a polynomial, so continuous on $[a,b]$, and $a<b$; Theorem~\ref{thm:work} applies (a force that changes sign gives a signed work, and the formula still holds).
+
+\medskip\emph{Step 2 (the integral).} An antiderivative of $p+qx$ is $px+\frac q2x^2$; check: its derivative is $p+qx$. So $W=\Bigl[px+\frac q2x^2\Bigr]_a^b=p\,(b-a)+\frac q2\,(b^2-a^2)$.
+
+\medskip\emph{Step 3 (factor).} Since $b^2-a^2=(b-a)(b+a)$ (difference of squares), $W=(b-a)\Bigl[p+\frac q2\,(a+b)\Bigr]$.
+
+\medskip\emph{Step 4 (the end forces).} $F(a)+F(b)=2p+q\,(a+b)$, so $\frac{F(a)+F(b)}2=p+\frac q2\,(a+b)$, which is the bracket of Step 3. Hence $W=\frac{F(a)+F(b)}2\,(b-a)$.
+
+\medskip\emph{Check (numbers and geometry).} For $p=3$, $q=2$, $a=1$, $b=4$: $F(1)=5$, $F(4)=11$, $W=\int_1^4(3+2x)\,dx=\bigl[3x+x^2\bigr]_1^4=(12+16)-(3+1)=24$ J, and the formula gives $\frac{5+11}2\cdot3=24$ J. The graph of $F$ is a line, so $W$ is the area of a trapezoid with parallel sides $5$ and $11$ and width $3$, which is $\frac{5+11}2\cdot3=24$.
+%@ b14-chk | ANT(3*x+x**2, 3+2*x, [Q(3,2),Q(7,2)]) == 0 and (12+16)-(3+1) == 24 and Q(5+11,2)*3 == 24 | 1}2\cdot3=24$.
+\end{exmp}
+
+% ---------------------------------------------------------------------
+\subsection*{Answers and discussion}
+
+\begin{description}
+\item[Knowledge Check \ref{kc:k1}.] \emph{(a)} The density $3+x$ is continuous, so Theorem~\ref{thm:mass} applies: $m=\int_0^2(3+x)\,dx=\bigl[3x+\frac{x^2}2\bigr]_0^2=6+2=8$ kg (antiderivative checked: its derivative is $3+x$). \emph{(b)} The average density is $\bar\rho=\frac m{\text{length}}=\frac82=4$ kg/m. The density is a continuous function, so it takes the value $4$ somewhere, and $3+x=4$ gives $x=1$. \emph{(c)} The density has least value $3$ (at $x=0$) and greatest value $5$ (at $x=2$), so by Theorem~\ref{thm:massbounds} $3\cdot2\le m\le5\cdot2$, that is $6\le m\le10$; $m=8$ is inside. \emph{Check:} the graph of $\rho$ is a line, so $m$ is the trapezoid area $\frac{3+5}2\cdot2=8$.
+%@ k1-a | ANT(3*x+x**2/2, 3+x, [Q(1,2),Q(3,1)]) == 0 and 6+2 == 8 and Q(8,2) == 4 and 3+1 == 4 and 3*2 == 6 and 5*2 == 10 and Q(3+5,2)*2 == 8 | +5}2\cdot2=8$.
+\item[Knowledge Check \ref{kc:k2}.] \emph{(a)} By Theorem~\ref{thm:hooke} the work to go from $s_1$ to $s_2$ is $\frac k2(s_2^2-s_1^2)$ (the work to $s_2$ minus the work to $s_1$, by (W2)): $\frac{200}2\,(0.3^2-0.1^2)=100\cdot0.08=8$ J. \emph{(b)} For a compression of $0.2$ m the force is $kx$ with $x<0$, and the work is $\int_0^{-0.2}200x\,dx=100\cdot(-0.2)^2=4$ J, the same as for a stretch of $0.2$ m because $x^2$ does not depend on the sign. \emph{(c)} No: the work from $0$ to $0.2$ is $100\cdot0.2^2=4$ J, half of the $8$ J. The force $200x$ is larger when the spring is already stretched ($20$--$60$ N for $0.1\le x\le0.3$ against $0$--$40$ N for $0\le x\le0.2$), so the same extra length costs more. \emph{Check:} the force at the middle of $0.1\le x\le0.3$ is $40$ N, $40\cdot0.2=8$ J.
+%@ k2-a | 100*(Q(9,100)-Q(1,100)) == 8 and 100*Q(4,100) == 4 and 100*Q(2,10)**2 == 4 and 200*Q(2,10)*Q(2,10) == 8 | \cdot0.2=8$ J.
+\item[Knowledge Check \ref{kc:k3}.] \emph{(a)} With $y$ upward from the bottom, a layer at height $y$ is lifted $D=8-y$ (at $y=5$ this is $3$; it is positive on the whole interval), so $W=9800\int_0^5(2y+1)(8-y)\,dy$. \emph{(b)} With $s=8-y$ the water at $y=5$ is at $s=3$, the water at $y=0$ is at $s=8$, $y=8-s$ so $A=2(8-s)+1=17-2s$, and the lift is $s$: $W=9800\int_3^8(17-2s)\,s\,ds$. \emph{Check (same number):} expanding, $(2y+1)(8-y)=8+15y-2y^2$ and $\int_0^5=40+\frac{15\cdot25}2-\frac{2\cdot125}3=\frac{865}6$; and $(17-2s)s=17s-2s^2$ and $\int_3^8=\bigl[\frac{17s^2}2-\frac{2s^3}3\bigr]_3^8=\frac{865}6$ as well.
+%@ k3-a | integrate((2*x+1)*(8-x),(x,0,5)) == Q(865,6) and integrate((17-2*x)*x,(x,3,8)) == Q(865,6) and 8-5 == 3 and 2*(8-3)+1 == 17-2*3 and Q(865,6)*9800 == Q(4238500,3) | 65}6$ as well.
+\item[Pause and think \ref{think:t1}.] The sum $\sum\rho(x_k)\Delta x$ is only one estimate of the mass. The squeeze says more: for \emph{every} partition, the mass of each piece $I$ lies between $m_I\lvert I\rvert$ and $M_I\lvert I\rvert$, so the exact mass lies between the lower sum $L$ and the upper sum $U$. Because $\rho$ is continuous, $U-L\le(\text{max}-\text{min of }\rho)\cdot\text{length}\cdot\frac1n\to0$, hence the only number between all the lower and all the upper sums is $\int\rho$ and the mass \emph{equals} it. \emph{Example:} for $\rho=3+x$ on $[0,2]$ and $n=4$, $L=7.5\le m\le U=8.5$ with $U-L=1$, and $m=8$. If the density jumps inside a piece, $M_I-m_I$ does not shrink with the piece, so that single piece keeps a gap of the size (jump)$\times\lvert I\rvert$; this still tends to $0$ as the pieces shrink, which is why Example~\ref{ex:b1} (a continuous join) or a jump can be treated by splitting the integral at the jump and adding, using additivity (M2).
+%@ t1-a | RULE(3+x,0,2,4,'L') == Q(15,2) and RULE(3+x,0,2,4,'R') == Q(17,2) and Q(17,2)-Q(15,2) == 1 and Q(15,2) < 8 and Q(17,2) > 8 and Q(1,2)*(15+17) == 16 and 2*4 == 8 and 8-Q(15,2) == Q(1,2) | additivity (M2).
+\item[Pause and think \ref{think:t2}.] No. By Example~\ref{ex:e6} the full cylinder needs $4\,233\,600\pi$ J and the half-full one $2\,822\,400\pi$ J, which is two thirds, not one half. The bottom half of the water is the more expensive. \emph{Reason by a bracket:} each half of the water weighs $9800\cdot\pi\cdot9\cdot4=352\,800\pi$ N. The bottom half is lifted between $6$ and $10$ m, so by Theorem~\ref{thm:bracket} it needs between $2\,116\,800\pi$ and $3\,528\,000\pi$ J; the top half is lifted between $2$ and $6$ m and needs between $705\,600\pi$ and $2\,116\,800\pi$ J. So the least that the bottom half can need is the most that the top half can need. \emph{Check:} the exact values are $2\,822\,400\pi$ (bottom, inside the first bracket) and $1\,411\,200\pi$ (top, inside the second), and they add to $4\,233\,600\pi$.
+%@ t2-a | 9800*9*4 == 352800 and 352800*6 == 2116800 and 352800*10 == 3528000 and 352800*2 == 705600 and 2116800 < 2822400 and 2822400 < 3528000 and 705600 < 1411200 and 1411200 < 2116800 and 2822400+1411200 == 4233600 | ,233\,600\pi$.
+\item[Pause and think \ref{think:t3}.] Pressure depends only on depth, so the force estimate for a strip needs a strip on which the depth changes little. A \emph{vertical} strip of any width reaches from the top of the plate to the bottom, so the pressure on it ranges over the whole interval (for a $10$ m dam from $0$ to $98\,000$ N/m$^2$) and this range does \emph{not} shrink as the strip gets thinner. Hence (P2) gives only a very wide bracket, and the squeeze does not close. Giving each strip the pressure at its middle is exactly right for straight vertical strips (the pressure is linear in the depth), but the reason for it is Theorem~\ref{thm:avgdepth} for the strip, a result that is proved with horizontal strips, so using it here would be circular. \emph{Check on Example~\ref{ex:e11}(a).} Cut the triangle by vertical lines $x\in[-1,1]$. The strip at $x$ is a vertical segment from depth $1$ to depth $4-3\lvert x\rvert$, of length $3u$ with $u=1-\lvert x\rvert$, and its middle is at depth $1+1.5u$. By symmetry in $x$, the middle rule gives $F=9800\cdot2\int_0^1(1+1.5u)\,3u\,du=19\,600\,\bigl[\frac32u^2+\frac32u^3\bigr]_0^1=19\,600\cdot3=58\,800$ N, the same as in Example~\ref{ex:e11}(a). The middle rule is therefore correct here, but it is justified only by the horizontal-strip theorem.
+%@ t3-a | ANT(Q(3,2)*x**2+Q(3,2)*x**3, 3*x+Q(9,2)*x**2, [Q(1,2),Q(1,1)]) == 0 and 19600*3 == 58800 | 1}(a). The middle rule is therefore correct here, but it i
+\end{description}
+
+\end{document}
+
