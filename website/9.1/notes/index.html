@@ -4254,6 +4254,12 @@
 <p>prove each theorem of this section.</p>
 </li>
 </ul>
+<p><strong>How to read the worked solutions.</strong> Each solution says first what is <em>asked</em> and <em>why this method</em> fits. The <em>hypotheses</em> of any theorem used are checked before it is used. Then every derivative and every substitution gets its own line, with the reason in the right-hand column. After that come the <em>constants</em> (from the initial conditions), the <em>largest interval</em> on which the function is a solution, a <em>conclusion</em> with units where there are units, and a quick <em>check</em>. Graphs are drawn from the same formulas as the solutions. In a graph a heavy curve is the solution asked for; thin or dashed curves are other members of a family, or parts of a formula that are not the solution.</p>
+<p><strong>What is assumed and what is quoted.</strong> <em>Quoted from Calculus I:</em> the derivative rules (sum, constant multiple, power, product, chain), the derivatives of <span class="arithmatex">\(e^t\)</span>, <span class="arithmatex">\(\ln t\)</span>, <span class="arithmatex">\(\sin t\)</span>, <span class="arithmatex">\(\cos t\)</span> and <span class="arithmatex">\(\sec t\)</span>, the Mean Value Theorem, the Fundamental Theorem of Calculus, the fact that a differentiable function is continuous, and that integrals over adjacent intervals add, also when the upper limit is below the lower one (with the sign changed). <em>Used by number:</em> substitution (Theorem <a href="../../8.1/notes/#thm-subst">8.1.1</a>), integration by parts (Theorem <a href="../../8.2/notes/#thm-parts">8.2.1</a>), partial fractions (Section 8.5) and position from velocity (Theorem <a href="../../6.1/notes/#thm-pos">6.1.7</a>). <em>Physical laws, assumed and not proved:</em> Newton’s second law, Torricelli’s law, Newton’s law of cooling, and the growth laws of the harvesting and logistic models. <em>Quoted, not proved:</em> the existence and uniqueness theorem (see the remark before the example bank). One common precise form of it, in words: if <span class="arithmatex">\(F(t,y)\)</span> is continuous on a rectangle that has <span class="arithmatex">\((a,b)\)</span> in its interior, and the derivative of <span class="arithmatex">\(F\)</span> with respect to <span class="arithmatex">\(y\)</span> (with <span class="arithmatex">\(t\)</span> held fixed) is also continuous there, then the problem <span class="arithmatex">\(y'=F(t,y)\)</span>, <span class="arithmatex">\(y(a)=b\)</span> has exactly one solution on some interval around <span class="arithmatex">\(a\)</span>. The interval may be small. At an end point of a closed interval, such as <span class="arithmatex">\(t=0\)</span> in <span class="arithmatex">\([0,T]\)</span>, a derivative means the one-sided derivative.</p>
+<p><strong>Letters with two meanings.</strong> <span class="arithmatex">\(H\)</span> is the constant <em>harvesting rate</em> in Example <a href="#ex-e9">9.1.15</a> and the initial <em>water depth</em> in Example <a href="#ex-e10">9.1.16</a>. <span class="arithmatex">\(A\)</span> is the cross-section of a tank in Example <a href="#ex-e10">9.1.16</a> and the room temperature in Example <a href="#ex-b11">9.1.27</a>; <span class="arithmatex">\(a\)</span> is the area of a drain hole, a coefficient <span class="arithmatex">\(a_j(t)\)</span> in Definition <a href="#def-de">9.1.1</a>, or the initial point in the existence theorem. <span class="arithmatex">\(T\)</span> is a final time in Example <a href="#ex-e8">9.1.14</a> and in Example <a href="#ex-e10">9.1.16</a>, but the temperature in Example <a href="#ex-b11">9.1.27</a>. <span class="arithmatex">\(k\)</span> is a positive constant of a tank or of cooling, not an index. <span class="arithmatex">\(P\)</span> is a population in Example <a href="#ex-b12">9.1.28</a> and a polynomial in Example <a href="#ex-b14">9.1.30</a>. <span class="arithmatex">\(p_j\)</span> are coefficient functions in Theorem <a href="#thm-lin">9.1.6</a>, while <span class="arithmatex">\(p(t)\)</span> is the amount of a resource in Example <a href="#ex-e9">9.1.15</a>. <span class="arithmatex">\(C,C_1,C_2,C_3\)</span> are arbitrary constants; <span class="arithmatex">\(c\)</span> is a point given by the Mean Value Theorem or a fixed number. <span class="arithmatex">\(g\)</span> is the acceleration of gravity in the models and the right side <span class="arithmatex">\(g(t)\)</span> in Definition <a href="#def-de">9.1.1</a>.</p>
+<p>The flowchart shows how to check a proposed solution, find its constants and find its domain. Follow the arrows from top to bottom.</p>
+<p><img alt="Diagram: Read the equation: what is its order, and which initial conditions are given?; Differentiate the proposed function as many times as the order, naming each rule.; Substitute into the left side and the right side separately, and simplify.; Are the two sides equal for every \(t\) of an interval?; Not a solution there. Stop, or shrink the interval.; Constants: put the initial point into the function and its derivatives and solve.; Where do the function, its derivatives and both sides of the equation exist?; Domain: the largest such interval that contains the initial point, cut down by the context (time, amount, depth).; no; yes" class="calc-figure" src="../figures/notes-fig1.svg" width="688" /></p>
+<p><br>*[4pt] <em>Figure.</em> Checking a solution, finding the constants, finding the domain.</p>
 <h2 id="what-is-a-differential-equation">What is a differential equation?<a class="headerlink" href="#what-is-a-differential-equation" title="Permanent link">&para;</a></h2>
 <div class="admonition definition">
 <p class="admonition-title">Definition 9.1.1: Differential equation, order, linear</p>
@@ -4268,7 +4274,41 @@
 <p><span id="ex-e1"></span></p>
 <p>State the order of each equation and whether it is linear.</p>
 <p>(a) <span class="arithmatex">\(\dfrac{dy}{dx}+4y=\cos x\)</span> (b) <span class="arithmatex">\(y''+16y=0\)</span> (c) <span class="arithmatex">\(y'(t)=0.1\,y\,(100-y)\)</span><br>(d) <span class="arithmatex">\(t^2y'''-2t\,y'+e^ty=\ln t\)</span> (e) <span class="arithmatex">\(y''+\sin y=0\)</span> (f) <span class="arithmatex">\(y\,y'=t\)</span></p>
-<p><strong>Solution.</strong> Find the highest derivative, then look at how <span class="arithmatex">\(y\)</span> and its derivatives enter. (a) Highest derivative <span class="arithmatex">\(y'\)</span>: order <span class="arithmatex">\(1\)</span>. The terms <span class="arithmatex">\(y'\)</span> and <span class="arithmatex">\(4y\)</span> are of the first power and the right side <span class="arithmatex">\(\cos x\)</span> depends only on <span class="arithmatex">\(x\)</span>: <em>linear</em>. (b) Highest derivative <span class="arithmatex">\(y''\)</span>: order <span class="arithmatex">\(2\)</span>; every term has the form (function of <span class="arithmatex">\(t\)</span>)<span class="arithmatex">\(\times y\)</span> or (function of <span class="arithmatex">\(t\)</span>)<span class="arithmatex">\(\times y''\)</span>: <em>linear</em>. (c) Order <span class="arithmatex">\(1\)</span>. The right side is <span class="arithmatex">\(10y-0.1y^2\)</span>, which contains <span class="arithmatex">\(y^2\)</span>: <em>nonlinear</em>. (d) The highest derivative is <span class="arithmatex">\(y'''\)</span>: order <span class="arithmatex">\(3\)</span>. The coefficients <span class="arithmatex">\(t^2\)</span>, <span class="arithmatex">\(-2t\)</span> and <span class="arithmatex">\(e^t\)</span> depend on <span class="arithmatex">\(t\)</span> only, and the right side <span class="arithmatex">\(\ln t\)</span> too: <em>linear</em> (variable coefficients are allowed). (e) Order <span class="arithmatex">\(2\)</span>. The unknown appears inside the sine, <span class="arithmatex">\(\sin y\)</span>: <em>nonlinear</em>. (f) Order <span class="arithmatex">\(1\)</span>. The product <span class="arithmatex">\(y\,y'\)</span> multiplies the unknown by its derivative: <em>nonlinear</em>.</p>
+<p><strong>Solution.</strong> <em>Asked:</em> for each equation, its order (the highest derivative that appears) and whether it is linear.</p>
+<p><em>Why this method.</em> Definition <a href="#def-de">9.1.1</a> is a test of <em>form</em>, so nothing has to be solved. An equation is linear when it can be rearranged into <span class="arithmatex">\(a_n(t)y^{(n)}+\dots+a_0(t)y=g(t)\)</span>. <em>Hypotheses:</em> <span class="arithmatex">\(y\)</span> is the unknown; <span class="arithmatex">\(x\)</span> or <span class="arithmatex">\(t\)</span> is the independent variable; every other expression is a known function.</p>
+<p><em>Step 1 (rearrange).</em> Put every term with <span class="arithmatex">\(y\)</span> on the left:</p>
+<div class="arithmatex">\[\begin{aligned}
+\text{(a)}\quad &amp; y'+4y=\cos x &amp;&amp;\text{(order $1$)}\\
+\text{(b)}\quad &amp; y''+16y=0 &amp;&amp;\text{(order $2$)}\\
+\text{(c)}\quad &amp; y'-10y+0.1y^2=0 &amp;&amp;\text{(order $1$; expand $0.1y(100-y)$)}\\
+\text{(d)}\quad &amp; t^2y'''-2t\,y'+e^ty=\ln t &amp;&amp;\text{(order $3$)}\\
+\text{(e)}\quad &amp; y''+\sin y=0 &amp;&amp;\text{(order $2$)}\\
+\text{(f)}\quad &amp; y\,y'=t &amp;&amp;\text{(order $1$)}
+\end{aligned}\]</div>
+<p><em>Step 2 (compare with the linear form).</em></p>
+<ul>
+<li>
+<p>(a) The coefficients are <span class="arithmatex">\(a_1=1\)</span> and <span class="arithmatex">\(a_0=4\)</span>, and <span class="arithmatex">\(g=\cos x\)</span> depends on <span class="arithmatex">\(x\)</span> only: <em>linear</em>.</p>
+</li>
+<li>
+<p>(b) <span class="arithmatex">\(a_2=1\)</span>, <span class="arithmatex">\(a_1=0\)</span>, <span class="arithmatex">\(a_0=16\)</span>, <span class="arithmatex">\(g=0\)</span>: <em>linear</em>.</p>
+</li>
+<li>
+<p>(c) The term <span class="arithmatex">\(0.1y^2\)</span> is a second power of the unknown: <em>nonlinear</em>.</p>
+</li>
+<li>
+<p>(d) <span class="arithmatex">\(a_3=t^2\)</span>, <span class="arithmatex">\(a_1=-2t\)</span>, <span class="arithmatex">\(a_0=e^t\)</span>, <span class="arithmatex">\(g=\ln t\)</span> (for <span class="arithmatex">\(t&gt;0\)</span>). Variable coefficients are allowed: <em>linear</em>.</p>
+</li>
+<li>
+<p>(e) The unknown sits inside the sine: <em>nonlinear</em>.</p>
+</li>
+<li>
+<p>(f) The unknown is multiplied by its own derivative: <em>nonlinear</em>.</p>
+</li>
+</ul>
+<p><em>Interval.</em> No solving is involved; in (d) the equation itself only makes sense for <span class="arithmatex">\(t&gt;0\)</span>.</p>
+<p><em>Conclusion.</em> Orders <span class="arithmatex">\(1,2,1,3,2,1\)</span>; (a), (b), (d) are linear and (c), (e), (f) are nonlinear.</p>
+<p><em>Check.</em> In a linear equation with <span class="arithmatex">\(g=0\)</span>, doubling <span class="arithmatex">\(y\)</span> keeps the two sides equal. In (b), <span class="arithmatex">\(2y''+32y=2(y''+16y)\)</span>. In (e), <span class="arithmatex">\(\sin(2y)\)</span> is not <span class="arithmatex">\(2\sin y\)</span>: for <span class="arithmatex">\(y=\frac\pi2\)</span> the two numbers are <span class="arithmatex">\(0\)</span> and <span class="arithmatex">\(2\)</span>.</p>
 </div>
 <div class="admonition question">
 <p class="admonition-title">Knowledge Check 9.1.1: Order and linearity</p>
@@ -4309,8 +4349,28 @@
 <p class="admonition-title">Example 9.1.5: A family of solutions and an initial value problem</p>
 <p><span id="ex-e2"></span></p>
 <p>(a) Show that <span class="arithmatex">\(y(t)=Ce^{-3t}\)</span> solves <span class="arithmatex">\(y'=-3y\)</span> for every constant <span class="arithmatex">\(C\)</span>. (b) Solve the IVP <span class="arithmatex">\(y'=-3y\)</span>, <span class="arithmatex">\(y(0)=2\)</span>.</p>
-<p><strong>Solution.</strong> (a) By the Chain Rule, <span class="arithmatex">\(y'(t)=C\cdot(-3)e^{-3t}=-3Ce^{-3t}\)</span>. The right side is <span class="arithmatex">\(-3y(t)=-3Ce^{-3t}\)</span>. The two sides agree for every real <span class="arithmatex">\(t\)</span> and every <span class="arithmatex">\(C\)</span>, so <span class="arithmatex">\(y=Ce^{-3t}\)</span> is a family of solutions on <span class="arithmatex">\((-\infty,\infty)\)</span>. (b) The initial condition fixes <span class="arithmatex">\(C\)</span>: <span class="arithmatex">\(y(0)=Ce^{0}=C=2\)</span>. The solution is <span class="arithmatex">\(y(t)=2e^{-3t}\)</span>. Check: <span class="arithmatex">\(y'(t)=-6e^{-3t}=-3\cdot2e^{-3t}=-3y(t)\)</span> and <span class="arithmatex">\(y(0)=2\)</span>. The figure shows several members of the family; the IVP singles out the one through <span class="arithmatex">\((0,2)\)</span>.</p>
-<p><img alt="Diagram: " class="calc-figure" src="../figures/notes-fig1.svg" width="387" /></p>
+<p><strong>Solution.</strong> <em>Asked:</em> (a) that the whole family satisfies the equation; (b) the member with <span class="arithmatex">\(y(0)=2\)</span>.</p>
+<p><em>Why this method.</em> A candidate is given, so we only differentiate and substitute (Procedure <a href="#proc-ver">9.1.4</a>); no integration is needed. <em>Hypotheses:</em> <span class="arithmatex">\(e^{-3t}\)</span> is differentiable for every real <span class="arithmatex">\(t\)</span>, so the check can be made on <span class="arithmatex">\((-\infty,\infty)\)</span>.</p>
+<p><em>(a) Step 1 (derivative).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+y(t)&amp;=Ce^{-3t}\\
+y'(t)&amp;=C\,\frac{d}{dt}e^{-3t} &amp;&amp;\text{(constant multiple)}\\
+&amp;=C\,e^{-3t}\,\frac{d}{dt}(-3t) &amp;&amp;\text{(Chain Rule)}\\
+&amp;=-3Ce^{-3t} &amp;&amp;\text{(derivative of $-3t$ is $-3$)}
+\end{aligned}\]</div>
+<p><em>Step 2 (right side).</em></p>
+<div class="arithmatex">\[-3y(t)=-3\cdot Ce^{-3t}=-3Ce^{-3t}.\]</div>
+<p>The two sides agree for every real <span class="arithmatex">\(t\)</span> and every <span class="arithmatex">\(C\)</span>, so <span class="arithmatex">\(y=Ce^{-3t}\)</span> is a family of solutions on <span class="arithmatex">\((-\infty,\infty)\)</span>.</p>
+<p><em>(b) Step 3 (constant).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+y(0)&amp;=Ce^{-3\cdot0}=Ce^0=C &amp;&amp;\text{(put $t=0$)}\\
+C&amp;=2 &amp;&amp;\text{(since $y(0)=2$)}
+\end{aligned}\]</div>
+<p><em>Step 4 (interval).</em> <span class="arithmatex">\(y=2e^{-3t}\)</span> and <span class="arithmatex">\(y'\)</span> exist for all <span class="arithmatex">\(t\)</span>, so the domain is <span class="arithmatex">\((-\infty,\infty)\)</span>.</p>
+<p><em>Conclusion.</em> The solution of the IVP is <span class="arithmatex">\(y(t)=2e^{-3t}\)</span> on <span class="arithmatex">\((-\infty,\infty)\)</span>.</p>
+<p><em>Check.</em> <span class="arithmatex">\(y'(t)=-6e^{-3t}\)</span> and <span class="arithmatex">\(-3y(t)=-6e^{-3t}\)</span>; <span class="arithmatex">\(y(0)=2\)</span>; at <span class="arithmatex">\(t=0\)</span> the slope is <span class="arithmatex">\(-6\)</span>, which the figure shows as a steep fall.</p>
+<p>The figure shows several members of the family; the IVP singles out the one through <span class="arithmatex">\((0,2)\)</span>.</p>
+<p><img alt="Diagram: " class="calc-figure" src="../figures/notes-fig2.svg" width="387" /></p>
 <p><em>Figure.</em> Solutions <span class="arithmatex">\(y=Ce^{-3t}\)</span> for <span class="arithmatex">\(C=-2,-1,1,2,4\)</span>; the blue curve is the solution of the IVP.</p>
 </div>
 <p><strong>Linear equations have a structure.</strong> In Example <a href="#ex-e2">9.1.5</a>, if <span class="arithmatex">\(y_1=e^{-3t}\)</span> is a solution then so is every constant multiple. This is no accident, and it is the reason the general solution of a linear equation can be built from a few special solutions.</p>
@@ -4323,13 +4383,54 @@
 <p><strong>(c)</strong> if <span class="arithmatex">\(L[y_p]=q\)</span> and <span class="arithmatex">\(L[y_h]=0\)</span>, then <span class="arithmatex">\(L[y_p+y_h]=q\)</span>;</p>
 <p><strong>(d)</strong> if <span class="arithmatex">\(L[y_1]=L[y_2]=q\)</span>, then <span class="arithmatex">\(L[y_1-y_2]=0\)</span>.</p>
 </div>
-<p><em>Proof.</em> (a) By the sum and constant-multiple rules for derivatives, <span class="arithmatex">\((c_1y_1+c_2y_2)^{(j)}=c_1y_1^{(j)}+c_2y_2^{(j)}\)</span> for each <span class="arithmatex">\(j=0,1,\dots,n\)</span>. Multiply the <span class="arithmatex">\(j\)</span>th identity by <span class="arithmatex">\(p_j\)</span> (with <span class="arithmatex">\(p_n=1\)</span>) and add over <span class="arithmatex">\(j\)</span>; the terms regroup as <span class="arithmatex">\(c_1L[y_1]+c_2L[y_2]\)</span>. (b) Put <span class="arithmatex">\(L[y_1]=L[y_2]=0\)</span> in (a). (c) Apply (a) with <span class="arithmatex">\(c_1=c_2=1\)</span>: <span class="arithmatex">\(L[y_p+y_h]=q+0=q\)</span>. (d) Apply (a) with <span class="arithmatex">\(c_1=1\)</span>, <span class="arithmatex">\(c_2=-1\)</span>: <span class="arithmatex">\(L[y_1-y_2]=q-q=0\)</span>. ◻ ∎</p>
+<p><em>Proof.</em> <em>Hypotheses used.</em> <span class="arithmatex">\(y_1,y_2\)</span> are <span class="arithmatex">\(n\)</span> times differentiable on <span class="arithmatex">\(I\)</span>, the <span class="arithmatex">\(p_j\)</span> are functions on <span class="arithmatex">\(I\)</span>, and <span class="arithmatex">\(c_1,c_2\)</span> are constants. Write <span class="arithmatex">\(w=c_1y_1+c_2y_2\)</span> and <span class="arithmatex">\(p_n=1\)</span>, so that <span class="arithmatex">\(L[y]=\sum_{j=0}^np_j\,y^{(j)}\)</span> with <span class="arithmatex">\(y^{(0)}=y\)</span>.</p>
+<p><em>Step 1 (derivatives of a combination).</em> We show <span class="arithmatex">\(w^{(j)}=c_1y_1^{(j)}+c_2y_2^{(j)}\)</span> for <span class="arithmatex">\(j=0,1,\dots,n\)</span>, by induction on <span class="arithmatex">\(j\)</span>. <em>Base case</em> <span class="arithmatex">\(j=0\)</span>: this is the definition of <span class="arithmatex">\(w\)</span>. <em>Inductive step:</em> if the formula holds for some <span class="arithmatex">\(j&lt;n\)</span>, differentiate it once, using the sum rule and the constant-multiple rule:</p>
+<div class="arithmatex">\[w^{(j+1)}=\bigl(c_1y_1^{(j)}+c_2y_2^{(j)}\bigr)'=c_1y_1^{(j+1)}+c_2y_2^{(j+1)}.\]</div>
+<p><em>Step 2 (part (a)).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+L[w]&amp;=\sum_{j=0}^np_j\,w^{(j)} &amp;&amp;\text{(definition of $L$)}\\
+&amp;=\sum_{j=0}^np_j\bigl(c_1y_1^{(j)}+c_2y_2^{(j)}\bigr) &amp;&amp;\text{(Step 1)}\\
+&amp;=c_1\sum_{j=0}^np_j\,y_1^{(j)}+c_2\sum_{j=0}^np_j\,y_2^{(j)} &amp;&amp;\text{(finite sums may be regrouped)}\\
+&amp;=c_1L[y_1]+c_2L[y_2] &amp;&amp;\text{(definition of $L$)}
+\end{aligned}\]</div>
+<p><em>Step 3 (part (b)).</em> If <span class="arithmatex">\(L[y_1]=L[y_2]=0\)</span>, then by (a) <span class="arithmatex">\(L[c_1y_1+c_2y_2]=c_1\cdot0+c_2\cdot0=0\)</span>.</p>
+<p><em>Step 4 (part (c)).</em> Apply (a) to <span class="arithmatex">\(y_p,y_h\)</span> with <span class="arithmatex">\(c_1=c_2=1\)</span>: <span class="arithmatex">\(L[y_p+y_h]=L[y_p]+L[y_h]=q+0=q\)</span>.</p>
+<p><em>Step 5 (part (d)).</em> Apply (a) with <span class="arithmatex">\(c_1=1\)</span>, <span class="arithmatex">\(c_2=-1\)</span>: <span class="arithmatex">\(L[y_1-y_2]=L[y_1]-L[y_2]=q-q=0\)</span>. ◻ ∎</p>
 <p>The equation <span class="arithmatex">\(L[y]=0\)</span> is called <em>homogeneous</em>; part (c) says a solution of <span class="arithmatex">\(L[y]=q\)</span> plus any solution of the homogeneous equation is again a solution. The proof used the <em>form</em> of <span class="arithmatex">\(L\)</span>, so nothing like it works for a nonlinear equation (Pause and think <a href="#think-thnl">9.1.2</a> below).</p>
 <div class="admonition example">
 <p class="admonition-title">Example 9.1.7: A second-order equation with two constants</p>
 <p><span id="ex-e3"></span></p>
 <p>(a) Show that <span class="arithmatex">\(y=C_1\cos4t+C_2\sin4t\)</span> is a solution of <span class="arithmatex">\(y''+16y=0\)</span> for all constants <span class="arithmatex">\(C_1,C_2\)</span>. (b) Solve the IVP <span class="arithmatex">\(y''+16y=0\)</span>, <span class="arithmatex">\(y(0)=2\)</span>, <span class="arithmatex">\(y'(0)=-4\)</span>.</p>
-<p><strong>Solution.</strong> (a) Check the two special functions, then use Theorem <a href="#thm-lin">9.1.6</a>(b) with <span class="arithmatex">\(L[y]=y''+16y\)</span>. For <span class="arithmatex">\(y_1=\cos4t\)</span>: <span class="arithmatex">\(y_1'=-4\sin4t\)</span>, <span class="arithmatex">\(y_1''=-16\cos4t\)</span>, so <span class="arithmatex">\(y_1''+16y_1=-16\cos4t+16\cos4t=0\)</span>. For <span class="arithmatex">\(y_2=\sin4t\)</span>: <span class="arithmatex">\(y_2'=4\cos4t\)</span>, <span class="arithmatex">\(y_2''=-16\sin4t\)</span>, and <span class="arithmatex">\(y_2''+16y_2=0\)</span>. By the theorem, <span class="arithmatex">\(C_1y_1+C_2y_2\)</span> is a solution for all <span class="arithmatex">\(C_1,C_2\)</span>, on <span class="arithmatex">\((-\infty,\infty)\)</span>. (b) Differentiate the family: <span class="arithmatex">\(y'(t)=-4C_1\sin4t+4C_2\cos4t\)</span>. At <span class="arithmatex">\(t=0\)</span>: <span class="arithmatex">\(y(0)=C_1\cos0+C_2\sin0=C_1=2\)</span> and <span class="arithmatex">\(y'(0)=4C_2=-4\)</span>, so <span class="arithmatex">\(C_2=-1\)</span>. The solution is <span class="arithmatex">\(y(t)=2\cos4t-\sin4t\)</span>. Check: <span class="arithmatex">\(y''=-32\cos4t+16\sin4t=-16y\)</span>, so <span class="arithmatex">\(y''+16y=0\)</span>; <span class="arithmatex">\(y(0)=2\)</span>; <span class="arithmatex">\(y'(0)=-8\sin0-4\cos0=-4\)</span>.</p>
+<p><strong>Solution.</strong> <em>Asked:</em> (a) that every combination solves the equation; (b) the constants for the two conditions.</p>
+<p><em>Why this method.</em> The equation is linear and its right side is <span class="arithmatex">\(0\)</span>, so it is enough to check the two basic functions and then use Theorem <a href="#thm-lin">9.1.6</a>(b). <em>Hypotheses:</em> with <span class="arithmatex">\(L[y]=y''+16y\)</span> we have <span class="arithmatex">\(n=2\)</span>, <span class="arithmatex">\(p_1=0\)</span>, <span class="arithmatex">\(p_0=16\)</span>; <span class="arithmatex">\(\cos4t\)</span> and <span class="arithmatex">\(\sin4t\)</span> are twice differentiable on <span class="arithmatex">\((-\infty,\infty)\)</span>.</p>
+<p><em>(a) Step 1 (the first function).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+y_1&amp;=\cos4t\\
+y_1'&amp;=-4\sin4t &amp;&amp;\text{(Chain Rule, inner derivative $4$)}\\
+y_1''&amp;=-16\cos4t &amp;&amp;\text{(Chain Rule again)}\\
+y_1''+16y_1&amp;=-16\cos4t+16\cos4t=0 &amp;&amp;\text{(substitute)}
+\end{aligned}\]</div>
+<p><em>Step 2 (the second function).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+y_2&amp;=\sin4t\\
+y_2'&amp;=4\cos4t &amp;&amp;\text{(Chain Rule)}\\
+y_2''&amp;=-16\sin4t &amp;&amp;\text{(Chain Rule)}\\
+y_2''+16y_2&amp;=-16\sin4t+16\sin4t=0 &amp;&amp;\text{(substitute)}
+\end{aligned}\]</div>
+<p><em>Step 3.</em> By Theorem <a href="#thm-lin">9.1.6</a>(b), <span class="arithmatex">\(y=C_1y_1+C_2y_2\)</span> is a solution for all <span class="arithmatex">\(C_1,C_2\)</span>, on <span class="arithmatex">\((-\infty,\infty)\)</span>.</p>
+<p><em>(b) Step 4 (differentiate the family).</em></p>
+<div class="arithmatex">\[y'(t)=-4C_1\sin4t+4C_2\cos4t .\]</div>
+<p><em>Step 5 (constants).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+y(0)&amp;=C_1\cos0+C_2\sin0=C_1=2 &amp;&amp;\text{($\cos0=1$, $\sin0=0$)}\\
+y'(0)&amp;=-4C_1\sin0+4C_2\cos0=4C_2=-4 &amp;&amp;\text{(second condition)}\\
+C_2&amp;=-1 &amp;&amp;\text{(divide by $4$)}
+\end{aligned}\]</div>
+<p><em>Step 6 (interval).</em> Cosine and sine are differentiable everywhere: the domain is <span class="arithmatex">\((-\infty,\infty)\)</span>.</p>
+<p><em>Conclusion.</em> <span class="arithmatex">\(y(t)=2\cos4t-\sin4t\)</span> for all real <span class="arithmatex">\(t\)</span>.</p>
+<p><em>Check.</em> <span class="arithmatex">\(y''=-32\cos4t+16\sin4t=-16y\)</span>, so <span class="arithmatex">\(y''+16y=0\)</span>; <span class="arithmatex">\(y(0)=2\)</span>; <span class="arithmatex">\(y'(0)=-8\sin0-4\cos0=-4\)</span>. The graph starts at height <span class="arithmatex">\(2\)</span> and goes down with slope <span class="arithmatex">\(-4\)</span>; its largest value is <span class="arithmatex">\(\sqrt{2^2+1^2}=\sqrt5\)</span>.</p>
+<p><img alt="Diagram: slope \(-4\); \(\surd 5\)" class="calc-figure" src="../figures/notes-fig3.svg" width="505" /></p>
+<p><br>*[4pt] <em>Figure.</em> <span class="arithmatex">\(y=2\cos4t-\sin4t\)</span> on <span class="arithmatex">\([0,\pi]\)</span>, with its tangent direction at <span class="arithmatex">\(t=0\)</span>.</p>
 </div>
 <p>An equation of order <span class="arithmatex">\(n\)</span> has <span class="arithmatex">\(n\)</span> constants, so it needs <span class="arithmatex">\(n\)</span> initial conditions: here two, a position and a velocity. Why that count is correct is explained below for the simplest equations.</p>
 <h2 id="solving-ynft-by-integration">Solving <span class="arithmatex">\(y^{(n)}=f(t)\)</span> by integration<a class="headerlink" href="#solving-ynft-by-integration" title="Permanent link">&para;</a></h2>
@@ -4342,8 +4443,26 @@
 <p><strong>(b)</strong> For every number <span class="arithmatex">\(y_0\)</span>, the IVP <span class="arithmatex">\(y'=f(t)\)</span>, <span class="arithmatex">\(y(t_0)=y_0\)</span> has exactly one solution on <span class="arithmatex">\(I\)</span>, namely</p>
 <div class="arithmatex">\[y(t)=y_0+\int_{t_0}^tf(x)\,dx .\]</div>
 </div>
-<p><em>Proof.</em> (a) <span class="arithmatex">\((F+C)'=f\)</span>, so each <span class="arithmatex">\(F+C\)</span> is a solution. Conversely let <span class="arithmatex">\(y\)</span> be a solution on <span class="arithmatex">\(I\)</span>. Then <span class="arithmatex">\((y-F)'=f-f=0\)</span> on <span class="arithmatex">\(I\)</span>. If <span class="arithmatex">\(t_1&lt;t_2\)</span> are in <span class="arithmatex">\(I\)</span>, the Mean Value Theorem (Calculus I) gives <span class="arithmatex">\(c\)</span> in <span class="arithmatex">\((t_1,t_2)\)</span> with <span class="arithmatex">\((y-F)(t_2)-(y-F)(t_1)=(y-F)'(c)\,(t_2-t_1)=0\)</span>. So <span class="arithmatex">\(y-F\)</span> takes the same value at any two points of <span class="arithmatex">\(I\)</span>, that is, it is a constant <span class="arithmatex">\(C\)</span>. (b) Let <span class="arithmatex">\(Y(t)=y_0+\int_{t_0}^tf(x)\,dx\)</span>. By the Fundamental Theorem of Calculus (Part 1) <span class="arithmatex">\(Y'=f\)</span> on <span class="arithmatex">\(I\)</span>, and <span class="arithmatex">\(Y(t_0)=y_0+0=y_0\)</span>, so <span class="arithmatex">\(Y\)</span> solves the IVP. If <span class="arithmatex">\(y\)</span> is any solution of the IVP, then <span class="arithmatex">\(y=Y+C\)</span> by (a) (with <span class="arithmatex">\(F=Y\)</span>), and <span class="arithmatex">\(y(t_0)=y_0=Y(t_0)+C\)</span> gives <span class="arithmatex">\(C=0\)</span>, so <span class="arithmatex">\(y=Y\)</span>. ◻ ∎</p>
+<p><em>Proof.</em> <em>Hypotheses used.</em> <span class="arithmatex">\(f\)</span> is continuous on the interval <span class="arithmatex">\(I\)</span>; <span class="arithmatex">\(t_0\in I\)</span>; in (a), <span class="arithmatex">\(F'=f\)</span> on <span class="arithmatex">\(I\)</span>.</p>
+<p><em>(a) Step 1 (every <span class="arithmatex">\(F+C\)</span> is a solution).</em> For a constant <span class="arithmatex">\(C\)</span>, <span class="arithmatex">\((F+C)'=F'+0=f\)</span> on <span class="arithmatex">\(I\)</span>.</p>
+<p><em>(a) Step 2 (there are no others).</em> Let <span class="arithmatex">\(y\)</span> be any solution on <span class="arithmatex">\(I\)</span> and put <span class="arithmatex">\(d=y-F\)</span>. Then <span class="arithmatex">\(d'=y'-F'=f-f=0\)</span> on <span class="arithmatex">\(I\)</span>. Take any two points <span class="arithmatex">\(t_1,t_2\)</span> of <span class="arithmatex">\(I\)</span>.</p>
+<ul>
+<li>
+<p><em>Case <span class="arithmatex">\(t_1=t_2\)</span>:</em> then <span class="arithmatex">\(d(t_1)=d(t_2)\)</span> trivially.</p>
+</li>
+<li>
+<p><em>Case <span class="arithmatex">\(t_1&lt;t_2\)</span>:</em> because <span class="arithmatex">\(I\)</span> is an interval, all of <span class="arithmatex">\([t_1,t_2]\)</span> lies in <span class="arithmatex">\(I\)</span>. So <span class="arithmatex">\(d\)</span> is differentiable, hence continuous, on <span class="arithmatex">\([t_1,t_2]\)</span>, and the Mean Value Theorem gives <span class="arithmatex">\(c\)</span> in <span class="arithmatex">\((t_1,t_2)\)</span> with <span class="arithmatex">\(d(t_2)-d(t_1)=d'(c)\,(t_2-t_1)=0\cdot(t_2-t_1)=0\)</span>.</p>
+</li>
+<li>
+<p><em>Case <span class="arithmatex">\(t_1&gt;t_2\)</span>:</em> exchange the names <span class="arithmatex">\(t_1\)</span> and <span class="arithmatex">\(t_2\)</span>.</p>
+</li>
+</ul>
+<p>So <span class="arithmatex">\(d\)</span> takes the same value at any two points: <span class="arithmatex">\(d=C\)</span> is a constant, and <span class="arithmatex">\(y=F+C\)</span>.</p>
+<p><em>(b) Step 3 (existence).</em> Put <span class="arithmatex">\(Y(t)=y_0+\int_{t_0}^tf(x)\,dx\)</span> for <span class="arithmatex">\(t\)</span> in <span class="arithmatex">\(I\)</span>; the integral exists because <span class="arithmatex">\(f\)</span> is continuous between <span class="arithmatex">\(t_0\)</span> and <span class="arithmatex">\(t\)</span>. By the Fundamental Theorem of Calculus (Part 1), also when <span class="arithmatex">\(t&lt;t_0\)</span>, <span class="arithmatex">\(Y'(t)=f(t)\)</span>. Also <span class="arithmatex">\(Y(t_0)=y_0+\int_{t_0}^{t_0}f=y_0+0=y_0\)</span>. So <span class="arithmatex">\(Y\)</span> solves the IVP. (In particular a continuous <span class="arithmatex">\(f\)</span> always has an antiderivative, so part (a) is never empty.)</p>
+<p><em>(b) Step 4 (uniqueness).</em> Let <span class="arithmatex">\(y\)</span> be any solution of the IVP. By (a), with <span class="arithmatex">\(F=Y\)</span>, there is a constant <span class="arithmatex">\(C\)</span> with <span class="arithmatex">\(y=Y+C\)</span>. At <span class="arithmatex">\(t_0\)</span>: <span class="arithmatex">\(y_0=y(t_0)=Y(t_0)+C=y_0+C\)</span>, so <span class="arithmatex">\(C=0\)</span> and <span class="arithmatex">\(y=Y\)</span>. ◻ ∎</p>
 <p>This is Theorem <a href="../../6.1/notes/#thm-pos">6.1.7</a> again, with <span class="arithmatex">\(t_0\)</span> in place of <span class="arithmatex">\(0\)</span>: the position is the initial position plus the integral of the velocity. There are two ways to find the solution of an IVP, the antiderivative method (find <span class="arithmatex">\(F+C\)</span>, then use the condition to find <span class="arithmatex">\(C\)</span>) and the integral method of part (b); they always agree.</p>
+<p><img alt="Diagram: \(F-1\); \(F+1\); \(F\)" class="calc-figure" src="../figures/notes-fig4.svg" width="336" /></p>
+<p><br>*[4pt] <em>Figure.</em> Theorem <a href="#thm-anti">9.1.8</a> for <span class="arithmatex">\(f(t)=t/2\)</span>, <span class="arithmatex">\(F(t)=t^2/4\)</span>: the solutions are vertical shifts of one another, and through the point <span class="arithmatex">\((2,1)\)</span> passes exactly one of them.</p>
 <p>Higher-order equations <span class="arithmatex">\(y^{(n)}=f(t)\)</span> are solved by integrating <span class="arithmatex">\(n\)</span> times, and each integration brings one constant.</p>
 <div class="admonition theorem">
 <p class="admonition-title">Theorem 9.1.9: The equation <span class="arithmatex">\(y^{(n)}=f(t)\)</span></p>
@@ -4352,29 +4471,104 @@
 <div class="arithmatex">\[y^{(n)}=f(t),\qquad y(t_0)=b_0,\ y'(t_0)=b_1,\ \dots,\ y^{(n-1)}(t_0)=b_{n-1}\]</div>
 <p>has exactly one solution on <span class="arithmatex">\(I\)</span>. In particular the general solution has exactly <span class="arithmatex">\(n\)</span> free constants, which can be taken to be <span class="arithmatex">\(b_0,\dots,b_{n-1}\)</span>.</p>
 </div>
-<p><em>Proof.</em> We use induction on <span class="arithmatex">\(n\)</span>. For <span class="arithmatex">\(n=1\)</span> this is Theorem <a href="#thm-anti">9.1.8</a>(b). Let <span class="arithmatex">\(n\ge2\)</span> and assume the statement for <span class="arithmatex">\(n-1\)</span>. A function <span class="arithmatex">\(y\)</span> solves the IVP of order <span class="arithmatex">\(n\)</span> exactly when <span class="arithmatex">\(w=y'\)</span> solves <span class="arithmatex">\(w^{(n-1)}=f\)</span> with <span class="arithmatex">\(w(t_0)=b_1,\dots,w^{(n-2)}(t_0)=b_{n-1}\)</span>, and <span class="arithmatex">\(y(t_0)=b_0\)</span>. By the induction hypothesis there is exactly one such <span class="arithmatex">\(w\)</span>. By Theorem <a href="#thm-anti">9.1.8</a>(b) applied to <span class="arithmatex">\(y'=w\)</span> (the function <span class="arithmatex">\(w\)</span> is continuous, being differentiable) there is exactly one <span class="arithmatex">\(y\)</span> with <span class="arithmatex">\(y'=w\)</span> and <span class="arithmatex">\(y(t_0)=b_0\)</span>. So there is exactly one solution. ◻ ∎</p>
+<p><em>Proof.</em> <em>Hypotheses used.</em> <span class="arithmatex">\(f\)</span> continuous on the interval <span class="arithmatex">\(I\)</span>, <span class="arithmatex">\(t_0\in I\)</span>, and <span class="arithmatex">\(b_0,\dots,b_{n-1}\)</span> any numbers. We use induction on <span class="arithmatex">\(n\)</span>.</p>
+<p><em>Step 1 (base case <span class="arithmatex">\(n=1\)</span>).</em> The IVP is <span class="arithmatex">\(y'=f(t)\)</span>, <span class="arithmatex">\(y(t_0)=b_0\)</span>. Theorem <a href="#thm-anti">9.1.8</a>(b) says it has exactly one solution on <span class="arithmatex">\(I\)</span>.</p>
+<p><em>Step 2 (inductive step: change of unknown).</em> Let <span class="arithmatex">\(n\ge2\)</span> and assume the statement for order <span class="arithmatex">\(n-1\)</span>. Put <span class="arithmatex">\(w=y'\)</span>. Then <span class="arithmatex">\(y^{(n)}=w^{(n-1)}\)</span> and <span class="arithmatex">\(y^{(j)}(t_0)=w^{(j-1)}(t_0)\)</span> for <span class="arithmatex">\(j=1,\dots,n-1\)</span>. Hence <span class="arithmatex">\(y\)</span> solves the IVP of order <span class="arithmatex">\(n\)</span> <em>exactly when</em> both of the following hold:</p>
+<ul>
+<li>
+<p>(i) <span class="arithmatex">\(w=y'\)</span> solves <span class="arithmatex">\(w^{(n-1)}=f\)</span> with <span class="arithmatex">\(w(t_0)=b_1,\dots,w^{(n-2)}(t_0)=b_{n-1}\)</span>;</p>
+</li>
+<li>
+<p>(ii) <span class="arithmatex">\(y'=w\)</span> with <span class="arithmatex">\(y(t_0)=b_0\)</span>.</p>
+</li>
+</ul>
+<p><em>Step 3 (solve (i), then (ii)).</em> By the induction hypothesis, (i) has exactly one solution <span class="arithmatex">\(w\)</span> on <span class="arithmatex">\(I\)</span>. This <span class="arithmatex">\(w\)</span> is differentiable (if <span class="arithmatex">\(n=2\)</span> it solves <span class="arithmatex">\(w'=f\)</span>; if <span class="arithmatex">\(n&gt;2\)</span> it is <span class="arithmatex">\(n-1\)</span> times differentiable), so it is continuous. Theorem <a href="#thm-anti">9.1.8</a>(b), applied to <span class="arithmatex">\(y'=w\)</span>, gives exactly one <span class="arithmatex">\(y\)</span> with <span class="arithmatex">\(y(t_0)=b_0\)</span>. So the IVP of order <span class="arithmatex">\(n\)</span> has exactly one solution. This completes the induction.</p>
+<p><em>Step 4 (exactly <span class="arithmatex">\(n\)</span> free constants).</em> Let <span class="arithmatex">\(Y_0\)</span> be the solution with all of <span class="arithmatex">\(b_0,\dots,b_{n-1}\)</span> equal to <span class="arithmatex">\(0\)</span>, and put</p>
+<div class="arithmatex">\[P(t)=b_0+b_1(t-t_0)+\frac{b_2}{2!}(t-t_0)^2+\dots+\frac{b_{n-1}}{(n-1)!}(t-t_0)^{n-1}.\]</div>
+<p>By the power rule, <span class="arithmatex">\(P^{(j)}(t_0)=b_j\)</span> for <span class="arithmatex">\(j=0,\dots,n-1\)</span>, and <span class="arithmatex">\(P^{(n)}=0\)</span>. So <span class="arithmatex">\(Y_0+P\)</span> solves the IVP with data <span class="arithmatex">\(b_0,\dots,b_{n-1}\)</span>, and by uniqueness it is <em>the</em> solution. Every solution <span class="arithmatex">\(y\)</span> of <span class="arithmatex">\(y^{(n)}=f\)</span> arises in this way (take <span class="arithmatex">\(b_j=y^{(j)}(t_0)\)</span>), and different lists <span class="arithmatex">\(b_0,\dots,b_{n-1}\)</span> give different functions, because the values <span class="arithmatex">\(y^{(j)}(t_0)\)</span> differ. So the general solution is <span class="arithmatex">\(Y_0+P\)</span>, with exactly <span class="arithmatex">\(n\)</span> free constants. ◻ ∎</p>
 <div class="admonition think">
 <p class="admonition-title">Pause and think 9.1.1: The constant on a broken domain</p>
 <p><span id="think-thgap"></span></p>
 <p>The function <span class="arithmatex">\(F(t)=-\dfrac1t\)</span> is an antiderivative of <span class="arithmatex">\(f(t)=\dfrac1{t^2}\)</span> on <span class="arithmatex">\((-\infty,0)\)</span> and on <span class="arithmatex">\((0,\infty)\)</span>. Is <span class="arithmatex">\(y=-\dfrac1t+C_1\)</span> for <span class="arithmatex">\(t&lt;0\)</span> and <span class="arithmatex">\(y=-\dfrac1t+C_2\)</span> for <span class="arithmatex">\(t&gt;0\)</span>, with <span class="arithmatex">\(C_1\ne C_2\)</span>, a solution of <span class="arithmatex">\(y'=\dfrac1{t^2}\)</span> on <span class="arithmatex">\(t\ne0\)</span>? Why does Theorem <a href="#thm-anti">9.1.8</a> demand an interval?</p>
 <details class="success">
 <summary>Answer and discussion</summary>
-<p>Yes: on <span class="arithmatex">\(t&lt;0\)</span> the derivative is <span class="arithmatex">\(\frac1{t^2}\)</span>, and on <span class="arithmatex">\(t&gt;0\)</span> it is <span class="arithmatex">\(\frac1{t^2}\)</span>, so <span class="arithmatex">\(y'=\frac1{t^2}\)</span> at every <span class="arithmatex">\(t\ne0\)</span>. The constants may differ because there is no connection between the two pieces: the proof of Theorem <a href="#thm-anti">9.1.8</a>(a) uses the Mean Value Theorem between two points of the domain, which needs the whole segment between them to lie in the domain. On <span class="arithmatex">\((-\infty,0)\cup(0,\infty)\)</span> two points on opposite sides do not have that. So the theorem is stated on an interval; on a union of intervals, the constant is chosen separately on each.</p>
+<p><em>Yes.</em> On <span class="arithmatex">\(t&lt;0\)</span> the derivative of <span class="arithmatex">\(-\frac1t+C_1\)</span> is <span class="arithmatex">\(\frac1{t^2}\)</span>, and on <span class="arithmatex">\(t&gt;0\)</span> the derivative of <span class="arithmatex">\(-\frac1t+C_2\)</span> is also <span class="arithmatex">\(\frac1{t^2}\)</span>. So <span class="arithmatex">\(y'=\frac1{t^2}\)</span> at every <span class="arithmatex">\(t\ne0\)</span>, whatever the two constants are. Why the interval matters: in Step 2 of the proof of Theorem <a href="#thm-anti">9.1.8</a> the Mean Value Theorem is applied on the whole segment <span class="arithmatex">\([t_1,t_2]\)</span>. If <span class="arithmatex">\(t_1&lt;0&lt;t_2\)</span>, that segment contains <span class="arithmatex">\(0\)</span>, where <span class="arithmatex">\(y-F\)</span> is not even defined. So the difference <span class="arithmatex">\(y-F\)</span> need not be the same constant on the two sides. On a union of intervals, the constant is chosen separately on each.</p>
+<p><img alt="Diagram: " class="calc-figure" src="../figures/notes-fig25.svg" width="450" /></p>
+<p><br>*[4pt] <em>Figure.</em> <span class="arithmatex">\(C_1=1\)</span> on the left and <span class="arithmatex">\(C_2=-1\)</span> on the right: one equation, two unrelated pieces.</p>
 </details>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 9.1.10: General solutions by integration</p>
 <p><span id="ex-e4"></span></p>
 <p>Find the general solution: (a) <span class="arithmatex">\(y'(t)=6\sin2t+8e^{-4t}\)</span>; (b) <span class="arithmatex">\(y''(t)=24t^2-3\cos3t+4\)</span>.</p>
-<p><strong>Solution.</strong> (a) By Theorem <a href="#thm-anti">9.1.8</a>, the solutions are the antiderivatives. With <span class="arithmatex">\(u=2t\)</span> and <span class="arithmatex">\(u=-4t\)</span> (Theorem <a href="../../8.1/notes/#thm-subst">8.1.1</a>): <span class="arithmatex">\(\int6\sin2t\,dt=-3\cos2t\)</span> and <span class="arithmatex">\(\int8e^{-4t}\,dt=-2e^{-4t}\)</span>. So <span class="arithmatex">\(y(t)=-3\cos2t-2e^{-4t}+C\)</span>. Check: <span class="arithmatex">\(y'=6\sin2t+8e^{-4t}\)</span>. (b) Integrate once: <span class="arithmatex">\(y'(t)=\int(24t^2-3\cos3t+4)\,dt=8t^3-\sin3t+4t+C_1\)</span>. Integrate again: <span class="arithmatex">\(y(t)=2t^4+\frac13\cos3t+2t^2+C_1t+C_2\)</span>, since <span class="arithmatex">\(\int(-\sin3t)\,dt=\frac13\cos3t\)</span>. Check: <span class="arithmatex">\(y'=8t^3-\sin3t+4t+C_1\)</span> and <span class="arithmatex">\(y''=24t^2-3\cos3t+4\)</span>. Two integrations, two constants; by Theorem <a href="#thm-nth">9.1.9</a> these are all the solutions.</p>
+<p><strong>Solution.</strong> <em>Asked:</em> all solutions of each equation.</p>
+<p><em>Why this method.</em> The right sides depend on <span class="arithmatex">\(t\)</span> only, so integration is enough; there is nothing to substitute for <span class="arithmatex">\(y\)</span>. <em>Hypotheses:</em> both right sides are continuous on <span class="arithmatex">\((-\infty,\infty)\)</span>, so Theorems <a href="#thm-anti">9.1.8</a> and <a href="#thm-nth">9.1.9</a> apply there.</p>
+<p><em>(a) Step 1 (integrate each term).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+y(t)&amp;=\int\bigl(6\sin2t+8e^{-4t}\bigr)\,dt &amp;&amp;\text{(antiderivatives)}\\
+\int6\sin2t\,dt&amp;=\int3\sin u\,du=-3\cos2t &amp;&amp;\text{($u=2t$, $du=2\,dt$)}\\
+\int8e^{-4t}\,dt&amp;=\int-2e^{u}\,du=-2e^{-4t} &amp;&amp;\text{($u=-4t$, $du=-4\,dt$)}\\
+y(t)&amp;=-3\cos2t-2e^{-4t}+C &amp;&amp;\text{(add, one constant)}
+\end{aligned}\]</div>
+<p>(Theorem <a href="../../8.1/notes/#thm-subst">8.1.1</a> justifies both substitutions.) <em>Check:</em></p>
+<div class="arithmatex">\[y'=-3(-2\sin2t)-2(-4e^{-4t})=6\sin2t+8e^{-4t}.\]</div>
+<p><em>(b) Step 2 (integrate once).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+y'(t)&amp;=\int\bigl(24t^2-3\cos3t+4\bigr)\,dt\\
+&amp;=8t^3-\sin3t+4t+C_1 &amp;&amp;\text{(power rule; $u=3t$)}
+\end{aligned}\]</div>
+<p><em>Step 3 (integrate again).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+y(t)&amp;=\int\bigl(8t^3-\sin3t+4t+C_1\bigr)\,dt\\
+&amp;=2t^4+\tfrac13\cos3t+2t^2+C_1t+C_2 &amp;&amp;\text{($\textstyle\int-\sin3t\,dt=\tfrac13\cos3t$)}
+\end{aligned}\]</div>
+<p><em>Constants and interval.</em> No initial condition is given, so <span class="arithmatex">\(C\)</span>, <span class="arithmatex">\(C_1\)</span>, <span class="arithmatex">\(C_2\)</span> stay free; every solution is defined on <span class="arithmatex">\((-\infty,\infty)\)</span>.</p>
+<p><em>Conclusion.</em> (a) <span class="arithmatex">\(y=-3\cos2t-2e^{-4t}+C\)</span>. (b) <span class="arithmatex">\(y=2t^4+\frac13\cos3t+2t^2+C_1t+C_2\)</span>; by Theorem <a href="#thm-nth">9.1.9</a> these are all the solutions.</p>
+<p><em>Check (b).</em> Differentiating the answer twice gives <span class="arithmatex">\(y'=8t^3-\sin3t+4t+C_1\)</span> and then</p>
+<div class="arithmatex">\[y''=24t^2-3\cos3t+4 .\]</div>
+<p><img alt="Diagram: \(C=5\); \(C=0\); \(C=-5\)" class="calc-figure" src="../figures/notes-fig5.svg" width="529" /></p>
+<p><br>*[4pt] <em>Figure.</em> Three members of the family in (a); changing <span class="arithmatex">\(C\)</span> moves the whole graph up or down.</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 9.1.11: Initial value problems, by two methods</p>
 <p><span id="ex-e5"></span></p>
 <p>Solve: (a) <span class="arithmatex">\(y'(t)=12e^{-t/4}\)</span>, <span class="arithmatex">\(y(0)=7\)</span>; (b) <span class="arithmatex">\(y'(t)=te^{t}\)</span>, <span class="arithmatex">\(y(0)=-1\)</span>.</p>
-<p><strong>Solution.</strong> (a) <em>Antiderivative method.</em> <span class="arithmatex">\(y(t)=\int12e^{-t/4}\,dt=-48e^{-t/4}+C\)</span> (check: <span class="arithmatex">\(\frac{d}{dt}(-48e^{-t/4})=12e^{-t/4}\)</span>). Then <span class="arithmatex">\(y(0)=-48+C=7\)</span>, so <span class="arithmatex">\(C=55\)</span> and <span class="arithmatex">\(y(t)=55-48e^{-t/4}\)</span>. Check: <span class="arithmatex">\(y(0)=7\)</span>. As <span class="arithmatex">\(t\to\infty\)</span>, <span class="arithmatex">\(e^{-t/4}\to0\)</span> and <span class="arithmatex">\(y\to55\)</span>: the solution rises toward the value <span class="arithmatex">\(55\)</span> but never reaches it. (b) <em>Integral method</em> (Theorem <a href="#thm-anti">9.1.8</a>(b) with <span class="arithmatex">\(t_0=0\)</span>): <span class="arithmatex">\(y(t)=-1+\int_0^txe^x\,dx\)</span>. Integration by parts (Theorem <a href="../../8.2/notes/#thm-parts">8.2.1</a>) with <span class="arithmatex">\(u=x\)</span>, <span class="arithmatex">\(dv=e^x\,dx\)</span> gives <span class="arithmatex">\(\int xe^x\,dx=xe^x-e^x\)</span>. So</p>
-<div class="arithmatex">\[y(t)=-1+\Big[xe^x-e^x\Big]_0^t=-1+(te^t-e^t)-(0-1)=(t-1)e^t .\]</div>
-<p>Check: <span class="arithmatex">\(y'=e^t+(t-1)e^t=te^t\)</span> and <span class="arithmatex">\(y(0)=-1\)</span>.</p>
+<p><strong>Solution.</strong> <em>Asked:</em> the one solution of each IVP, by two different methods.</p>
+<p><em>Why this method.</em> In (a) the antiderivative is immediate, so we find the general solution and then <span class="arithmatex">\(C\)</span>. In (b) we use the integral formula of Theorem <a href="#thm-anti">9.1.8</a>(b), which builds the initial value in from the start. <em>Hypotheses:</em> <span class="arithmatex">\(12e^{-t/4}\)</span> and <span class="arithmatex">\(te^t\)</span> are continuous on <span class="arithmatex">\((-\infty,\infty)\)</span> and <span class="arithmatex">\(t_0=0\)</span> lies there.</p>
+<p><em>(a) Antiderivative method. Step 1 (general solution).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+y(t)&amp;=\int12e^{-t/4}\,dt\\
+&amp;=12\cdot(-4)e^{-t/4}+C &amp;&amp;\text{($u=-t/4$, $dt=-4\,du$)}\\
+&amp;=-48e^{-t/4}+C
+\end{aligned}\]</div>
+<p><em>Step 2 (constant).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+y(0)&amp;=-48e^0+C=-48+C=7 &amp;&amp;\text{(initial condition)}\\
+C&amp;=55
+\end{aligned}\]</div>
+<p><em>Step 3 (interval).</em> The domain is <span class="arithmatex">\((-\infty,\infty)\)</span>. So <span class="arithmatex">\(y(t)=55-48e^{-t/4}\)</span>.</p>
+<p><em>Check.</em> <span class="arithmatex">\(y'=-48\cdot\left(-\frac14\right)e^{-t/4}=12e^{-t/4}\)</span> and <span class="arithmatex">\(y(0)=7\)</span>. As <span class="arithmatex">\(t\to\infty\)</span>, <span class="arithmatex">\(e^{-t/4}\to0\)</span> and <span class="arithmatex">\(y\to55\)</span>: the solution rises toward <span class="arithmatex">\(55\)</span> but never reaches it.</p>
+<p><img alt="Diagram: \(y=55\)" class="calc-figure" src="../figures/notes-fig6.svg" width="573" /></p>
+<p><br>*[4pt] <em>Figure.</em> <span class="arithmatex">\(y=55-48e^{-t/4}\)</span> approaches the level <span class="arithmatex">\(55\)</span> from below.</p>
+<p><em>(b) Integral method. Step 4 (the formula).</em></p>
+<div class="arithmatex">\[y(t)=-1+\int_0^txe^x\,dx .\]</div>
+<p><em>Step 5 (integration by parts, Theorem <a href="../../8.2/notes/#thm-parts">8.2.1</a>).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+u&amp;=x,\quad dv=e^x\,dx &amp;&amp;\text{($x$ gets simpler when differentiated)}\\
+du&amp;=dx,\quad v=e^x\\
+\int xe^x\,dx&amp;=xe^x-\int e^x\,dx=xe^x-e^x &amp;&amp;\text{(parts)}
+\end{aligned}\]</div>
+<p><em>Step 6 (limits).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+y(t)&amp;=-1+\Big[xe^x-e^x\Big]_0^t\\
+&amp;=-1+(te^t-e^t)-(0-1) &amp;&amp;\text{(value at $t$ minus value at $0$)}\\
+&amp;=(t-1)e^t &amp;&amp;\text{($-1+1=0$)}
+\end{aligned}\]</div>
+<p><em>Step 7 (interval).</em> The domain is <span class="arithmatex">\((-\infty,\infty)\)</span>.</p>
+<p><em>Conclusion.</em> (a) <span class="arithmatex">\(y=55-48e^{-t/4}\)</span>. (b) <span class="arithmatex">\(y=(t-1)e^t\)</span>.</p>
+<p><em>Check (b).</em> By the product rule <span class="arithmatex">\(y'=1\cdot e^t+(t-1)e^t=te^t\)</span>, and <span class="arithmatex">\(y(0)=(0-1)\cdot1=-1\)</span>. Since <span class="arithmatex">\(y'=te^t\)</span> changes sign from <span class="arithmatex">\(-\)</span> to <span class="arithmatex">\(+\)</span> at <span class="arithmatex">\(t=0\)</span>, the initial point <span class="arithmatex">\((0,-1)\)</span> is the lowest point of the graph.</p>
+<p><img alt="Diagram: " class="calc-figure" src="../figures/notes-fig7.svg" width="447" /></p>
+<p><br>*[4pt] <em>Figure.</em> <span class="arithmatex">\(y=(t-1)e^t\)</span>: lowest at <span class="arithmatex">\((0,-1)\)</span>, crossing the axis at <span class="arithmatex">\(t=1\)</span>.</p>
 </div>
 <div class="admonition question">
 <p class="admonition-title">Knowledge Check 9.1.2: An initial value problem</p>
@@ -4387,13 +4581,40 @@
 <p class="admonition-title">Example 9.1.12: Domain from the equation</p>
 <p><span id="ex-e6"></span></p>
 <p>Solve each IVP and find the domain of the solution. (a) <span class="arithmatex">\(y'(t)=3+\dfrac2{\sqrt[3]t}\)</span>, <span class="arithmatex">\(y(8)=40\)</span>. (b) <span class="arithmatex">\(y'(x)=2\sec2x\tan2x\)</span>, <span class="arithmatex">\(y(\pi/6)=0\)</span>.</p>
-<p><strong>Solution.</strong> (a) Write the equation as <span class="arithmatex">\(y'=3+2t^{-1/3}\)</span>. By the power rule, <span class="arithmatex">\(y(t)=3t+2\cdot\frac32t^{2/3}+C=3t+3t^{2/3}+C\)</span> (check: <span class="arithmatex">\(\frac{d}{dt}3t^{2/3}=2t^{-1/3}\)</span>). The condition gives <span class="arithmatex">\(y(8)=24+3\cdot8^{2/3}+C=24+12+C=40\)</span>, so <span class="arithmatex">\(C=4\)</span> and</p>
-<div class="arithmatex">\[y(t)=3t+3t^{2/3}+4 .\]</div>
-<p>As a formula the domain is all real <span class="arithmatex">\(t\)</span>. But <span class="arithmatex">\(y'=3+2t^{-1/3}\)</span> is not defined at <span class="arithmatex">\(t=0\)</span>, so <span class="arithmatex">\(y\)</span> solves the equation only on an interval that avoids <span class="arithmatex">\(0\)</span>. The initial point <span class="arithmatex">\(t_0=8\)</span> lies in <span class="arithmatex">\((0,\infty)\)</span>, so the <em>domain of the solution is <span class="arithmatex">\((0,\infty)\)</span></em>. The left branch (the same formula for <span class="arithmatex">\(t&lt;0\)</span>) solves the equation for other initial conditions. (b) With <span class="arithmatex">\(u=2x\)</span>, <span class="arithmatex">\(du=2\,dx\)</span>, and <span class="arithmatex">\(\frac d{du}\sec u=\sec u\tan u\)</span>: <span class="arithmatex">\(\int2\sec2x\tan2x\,dx=\sec2x+C\)</span>. So <span class="arithmatex">\(y=\sec2x+C\)</span> and <span class="arithmatex">\(y(\pi/6)=\sec\frac\pi3+C=2+C=0\)</span> gives <span class="arithmatex">\(C=-2\)</span>:</p>
-<div class="arithmatex">\[y(x)=\sec2x-2 .\]</div>
-<p>Check: <span class="arithmatex">\(y'=2\sec2x\tan2x\)</span>. Now <span class="arithmatex">\(\sec2x=1/\cos2x\)</span> is undefined where <span class="arithmatex">\(\cos2x=0\)</span>, that is, at <span class="arithmatex">\(x=\pm\frac\pi4,\pm\frac{3\pi}4,\dots\)</span>. The point <span class="arithmatex">\(\frac\pi6\)</span> lies between <span class="arithmatex">\(-\frac\pi4\)</span> and <span class="arithmatex">\(\frac\pi4\)</span>, so the domain of the solution is <span class="arithmatex">\(\left(-\frac\pi4,\frac\pi4\right)\)</span>.</p>
-<p><img alt="Diagram: \((0,4)\)" class="calc-figure" src="../figures/notes-fig2.svg" width="393" /></p>
-<p><img alt="Diagram: \(\pi/4\)" class="calc-figure" src="../figures/notes-fig3.svg" width="308" /></p>
+<p><strong>Solution.</strong> <em>Asked:</em> each solution and the largest interval on which it solves the IVP.</p>
+<p><em>Why this method.</em> Both right sides depend only on the independent variable, so we integrate. The domain is then decided by where the <em>right side</em> of the equation is defined, not only by the formula for <span class="arithmatex">\(y\)</span>.</p>
+<p><em>(a) Step 1 (hypotheses).</em> <span class="arithmatex">\(f(t)=3+2t^{-1/3}\)</span> is continuous on <span class="arithmatex">\((-\infty,0)\)</span> and on <span class="arithmatex">\((0,\infty)\)</span>, and undefined at <span class="arithmatex">\(0\)</span>. The initial point <span class="arithmatex">\(8\)</span> is in <span class="arithmatex">\((0,\infty)\)</span>, so Theorem <a href="#thm-anti">9.1.8</a> is applied on <span class="arithmatex">\(I=(0,\infty)\)</span>.</p>
+<p><em>Step 2 (integrate).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+y(t)&amp;=\int\bigl(3+2t^{-1/3}\bigr)\,dt\\
+&amp;=3t+2\cdot\frac{t^{2/3}}{2/3}+C &amp;&amp;\text{(power rule, $-\tfrac13+1=\tfrac23$)}\\
+&amp;=3t+3t^{2/3}+C &amp;&amp;\text{($2\cdot\tfrac32=3$)}
+\end{aligned}\]</div>
+<p><em>Step 3 (constant).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+8^{2/3}&amp;=\bigl(\sqrt[3]8\bigr)^2=2^2=4\\
+y(8)&amp;=3\cdot8+3\cdot4+C=36+C=40\\
+C&amp;=4
+\end{aligned}\]</div>
+<p><em>Step 4 (interval).</em> As a formula, <span class="arithmatex">\(3t+3t^{2/3}+4\)</span> is defined for all real <span class="arithmatex">\(t\)</span>. But <span class="arithmatex">\(y'=3+2t^{-1/3}\)</span> is not defined at <span class="arithmatex">\(t=0\)</span>, so the interval of the solution cannot contain <span class="arithmatex">\(0\)</span>. The largest interval around <span class="arithmatex">\(8\)</span> that avoids <span class="arithmatex">\(0\)</span> is <span class="arithmatex">\((0,\infty)\)</span>.</p>
+<div class="arithmatex">\[y(t)=3t+3t^{2/3}+4,\qquad 0&lt;t&lt;\infty .\]</div>
+<p>The left branch (the same formula for <span class="arithmatex">\(t&lt;0\)</span>) solves the equation for other initial conditions.</p>
+<p><em>(b) Step 5 (integrate).</em> With <span class="arithmatex">\(u=2x\)</span>, <span class="arithmatex">\(du=2\,dx\)</span>, and <span class="arithmatex">\(\frac d{du}\sec u=\sec u\tan u\)</span> (substitution, Theorem <a href="../../8.1/notes/#thm-subst">8.1.1</a>):</p>
+<div class="arithmatex">\[\begin{aligned}
+y(x)&amp;=\int2\sec2x\tan2x\,dx=\int\sec u\tan u\,du &amp;&amp;\text{(substitution)}\\
+&amp;=\sec u+C=\sec2x+C
+\end{aligned}\]</div>
+<p><em>Step 6 (constant).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+y\!\left(\tfrac\pi6\right)&amp;=\sec\tfrac\pi3+C=2+C=0 &amp;&amp;\text{($\cos\tfrac\pi3=\tfrac12$)}\\
+C&amp;=-2
+\end{aligned}\]</div>
+<p><em>Step 7 (interval).</em> <span class="arithmatex">\(\sec2x=1/\cos2x\)</span> is undefined where <span class="arithmatex">\(\cos2x=0\)</span>, at <span class="arithmatex">\(x=\pm\frac\pi4,\pm\frac{3\pi}4,\dots\)</span>. The point <span class="arithmatex">\(\frac\pi6\)</span> lies between <span class="arithmatex">\(-\frac\pi4\)</span> and <span class="arithmatex">\(\frac\pi4\)</span>, so the domain is</p>
+<div class="arithmatex">\[\left(-\tfrac\pi4,\ \tfrac\pi4\right),\qquad y(x)=\sec2x-2 .\]</div>
+<p><em>Conclusion.</em> (a) <span class="arithmatex">\(y=3t+3t^{2/3}+4\)</span> on <span class="arithmatex">\((0,\infty)\)</span>. (b) <span class="arithmatex">\(y=\sec2x-2\)</span> on <span class="arithmatex">\((-\frac\pi4,\frac\pi4)\)</span>.</p>
+<p><em>Check.</em> (a) <span class="arithmatex">\(\frac d{dt}\,3t^{2/3}=2t^{-1/3}\)</span>, so <span class="arithmatex">\(y'=3+2t^{-1/3}\)</span>, and <span class="arithmatex">\(y(8)=40\)</span>. (b) <span class="arithmatex">\(y'=2\sec2x\tan2x\)</span>, and <span class="arithmatex">\(y(\frac\pi6)=2-2=0\)</span>.</p>
+<p><img alt="Diagram: \((0,4)\)" class="calc-figure" src="../figures/notes-fig8.svg" width="393" /></p>
+<p><img alt="Diagram: \(\pi/4\)" class="calc-figure" src="../figures/notes-fig9.svg" width="362" /></p>
 <p><em>Figure.</em> Left: <span class="arithmatex">\(y=3t+3t^{2/3}+4\)</span>; only the right branch (heavy) solves the IVP, and <span class="arithmatex">\(y'\)</span> does not exist at <span class="arithmatex">\(t=0\)</span>. Right: <span class="arithmatex">\(y=\sec2x-2\)</span>; only the branch on <span class="arithmatex">\((-\frac\pi4,\frac\pi4)\)</span> (heavy) solves the IVP.</p>
 </div>
 <div class="admonition question">
@@ -4406,8 +4627,26 @@
 <p class="admonition-title">Example 9.1.13: A solution that blows up</p>
 <p><span id="ex-e7"></span></p>
 <p>(a) Show that <span class="arithmatex">\(y=\dfrac1{C-t}\)</span> is a solution of the nonlinear equation <span class="arithmatex">\(y'=y^2\)</span> on every interval on which <span class="arithmatex">\(C\ne t\)</span>. (b) Solve <span class="arithmatex">\(y'=y^2\)</span> with <span class="arithmatex">\(y(0)=1\)</span> and with <span class="arithmatex">\(y(0)=-1\)</span>, and find each domain. (c) Is <span class="arithmatex">\(y=0\)</span> in the family?</p>
-<p><strong>Solution.</strong> (a) <span class="arithmatex">\(y=(C-t)^{-1}\)</span>, so by the Chain Rule <span class="arithmatex">\(y'=-(C-t)^{-2}\cdot(-1)=\dfrac1{(C-t)^2}=y^2\)</span>. (b) If <span class="arithmatex">\(y(0)=1\)</span>: <span class="arithmatex">\(\frac1C=1\)</span>, so <span class="arithmatex">\(C=1\)</span> and <span class="arithmatex">\(y=\dfrac1{1-t}\)</span>. It is defined for <span class="arithmatex">\(t\ne1\)</span>; the point <span class="arithmatex">\(t_0=0\)</span> lies in <span class="arithmatex">\((-\infty,1)\)</span>, so the domain is <span class="arithmatex">\((-\infty,1)\)</span>, and <span class="arithmatex">\(y\to\infty\)</span> as <span class="arithmatex">\(t\to1^-\)</span>: the solution <em>blows up in finite time</em>. If <span class="arithmatex">\(y(0)=-1\)</span>: <span class="arithmatex">\(\frac1C=-1\)</span>, <span class="arithmatex">\(C=-1\)</span> and <span class="arithmatex">\(y=\dfrac1{-1-t}=-\dfrac1{1+t}\)</span>, with domain <span class="arithmatex">\((-1,\infty)\)</span> (it blows up as <span class="arithmatex">\(t\to-1^+\)</span>, backward in time). (c) No value of <span class="arithmatex">\(C\)</span> gives <span class="arithmatex">\(y=0\)</span>, since <span class="arithmatex">\(\frac1{C-t}\ne0\)</span>. But <span class="arithmatex">\(y=0\)</span> is a solution: <span class="arithmatex">\(0'=0=0^2\)</span>. It is an <em>isolated</em> solution not contained in the general solution, which is why we call <span class="arithmatex">\(y=1/(C-t)\)</span> the general solution only in the sense of “the family of solutions the method produces”.</p>
-<p><img alt="Diagram: \(t=1\); \(t=-1\)" class="calc-figure" src="../figures/notes-fig4.svg" width="341" /></p>
+<p><strong>Solution.</strong> <em>Asked:</em> a check of the family, two particular solutions with their domains, and whether <span class="arithmatex">\(y=0\)</span> belongs to the family.</p>
+<p><em>Why this method.</em> The equation <span class="arithmatex">\(y'=y^2\)</span> has <span class="arithmatex">\(y\)</span> on the right, so integrating both sides in <span class="arithmatex">\(t\)</span> does not work; but a candidate is given, and we can verify it (Procedure <a href="#proc-ver">9.1.4</a>). Theorem <a href="#thm-lin">9.1.6</a> does not apply, since the equation is nonlinear.</p>
+<p><em>(a) Step 1 (hypotheses).</em> <span class="arithmatex">\(y=(C-t)^{-1}\)</span> is defined and differentiable for <span class="arithmatex">\(t\ne C\)</span>.</p>
+<p><em>Step 2 (both sides).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+y'&amp;=-(C-t)^{-2}\cdot\frac d{dt}(C-t) &amp;&amp;\text{(Chain Rule)}\\
+&amp;=-(C-t)^{-2}\cdot(-1)=\frac1{(C-t)^2}\\
+y^2&amp;=\left(\frac1{C-t}\right)^2=\frac1{(C-t)^2} &amp;&amp;\text{(square the fraction)}
+\end{aligned}\]</div>
+<p>So <span class="arithmatex">\(y'=y^2\)</span> on each of the intervals <span class="arithmatex">\((-\infty,C)\)</span> and <span class="arithmatex">\((C,\infty)\)</span>.</p>
+<p><em>(b) Step 3 (the condition <span class="arithmatex">\(y(0)=1\)</span>).</em></p>
+<div class="arithmatex">\[\frac1{C-0}=1\ \Rightarrow\ C=1,\qquad y=\frac1{1-t}.\]</div>
+<p>The formula is defined for <span class="arithmatex">\(t\ne1\)</span>, and <span class="arithmatex">\(t_0=0\)</span> lies in <span class="arithmatex">\((-\infty,1)\)</span>: the domain is <span class="arithmatex">\((-\infty,1)\)</span>. As <span class="arithmatex">\(t\to1^-\)</span>, <span class="arithmatex">\(1-t\to0^+\)</span>, so <span class="arithmatex">\(y\to\infty\)</span>: the solution <em>blows up in finite time</em>.</p>
+<p><em>Step 4 (the condition <span class="arithmatex">\(y(0)=-1\)</span>).</em></p>
+<div class="arithmatex">\[\frac1{C}=-1\ \Rightarrow\ C=-1,\qquad y=\frac1{-1-t}=-\frac1{1+t}.\]</div>
+<p>It is defined for <span class="arithmatex">\(t\ne-1\)</span>, and <span class="arithmatex">\(0\)</span> lies in <span class="arithmatex">\((-1,\infty)\)</span>: the domain is <span class="arithmatex">\((-1,\infty)\)</span>. As <span class="arithmatex">\(t\to-1^+\)</span>, <span class="arithmatex">\(y\to-\infty\)</span> (a blow-up backward in time).</p>
+<p><em>(c) Step 5.</em> <span class="arithmatex">\(\frac1{C-t}\)</span> is never <span class="arithmatex">\(0\)</span>, so no value of <span class="arithmatex">\(C\)</span> gives <span class="arithmatex">\(y=0\)</span>. But the constant function <span class="arithmatex">\(y=0\)</span> satisfies <span class="arithmatex">\(y'=0\)</span> and <span class="arithmatex">\(y^2=0\)</span>, so it is a solution on <span class="arithmatex">\((-\infty,\infty)\)</span>.</p>
+<p><em>Conclusion.</em> <span class="arithmatex">\(y=\frac1{1-t}\)</span> on <span class="arithmatex">\((-\infty,1)\)</span>; <span class="arithmatex">\(y=-\frac1{1+t}\)</span> on <span class="arithmatex">\((-1,\infty)\)</span>; <span class="arithmatex">\(y=0\)</span> is an <em>isolated</em> solution outside the family, which is why we call <span class="arithmatex">\(y=1/(C-t)\)</span> the general solution only in the sense of “the family of solutions the method produces”.</p>
+<p><em>Check.</em> For the first solution at <span class="arithmatex">\(t=\frac12\)</span>: <span class="arithmatex">\(y=2\)</span> and <span class="arithmatex">\(y'=\frac1{(1/2)^2}=4=y^2\)</span>.</p>
+<p><img alt="Diagram: \(t=1\); \(t=-1\)" class="calc-figure" src="../figures/notes-fig10.svg" width="341" /></p>
 <p><em>Figure.</em> <span class="arithmatex">\(y=1/(1-t)\)</span> on <span class="arithmatex">\((-\infty,1)\)</span> and <span class="arithmatex">\(y=-1/(1+t)\)</span> on <span class="arithmatex">\((-1,\infty)\)</span>; each stops at its vertical asymptote. The solution <span class="arithmatex">\(y=0\)</span> is the <span class="arithmatex">\(t\)</span>-axis.</p>
 </div>
 <div class="admonition think">
@@ -4416,7 +4655,9 @@
 <p><span class="arithmatex">\(y_1=\dfrac1{1-t}\)</span> solves the nonlinear equation <span class="arithmatex">\(y'=y^2\)</span> on <span class="arithmatex">\((-\infty,1)\)</span>. Is <span class="arithmatex">\(2y_1\)</span> a solution? For the linear equation <span class="arithmatex">\(y'=-3y\)</span> the function <span class="arithmatex">\(2e^{-3t}\)</span> is a multiple of the solution <span class="arithmatex">\(e^{-3t}\)</span>. Which step in the proof of Theorem <a href="#thm-lin">9.1.6</a> breaks for <span class="arithmatex">\(y'=y^2\)</span>?</p>
 <details class="success">
 <summary>Answer and discussion</summary>
-<p><span class="arithmatex">\(2y_1=\frac2{1-t}\)</span> has <span class="arithmatex">\((2y_1)'=\frac2{(1-t)^2}\)</span> but <span class="arithmatex">\((2y_1)^2=\frac4{(1-t)^2}\)</span>: not equal, so <span class="arithmatex">\(2y_1\)</span> is not a solution. In the proof of Theorem <a href="#thm-lin">9.1.6</a>(a) the step “multiply the identity by <span class="arithmatex">\(p_j\)</span> and add” works because <span class="arithmatex">\(L\)</span> is built from <span class="arithmatex">\(y\)</span> and its derivatives to the first power. For <span class="arithmatex">\(y'=y^2\)</span> the right side is <span class="arithmatex">\((cy_1)^2=c^2y_1^2\)</span>, not <span class="arithmatex">\(c\,y_1^2\)</span>: the constant multiple does not come out unchanged, and (a) fails.</p>
+<p><em>No, <span class="arithmatex">\(2y_1\)</span> is not a solution.</em> With <span class="arithmatex">\(2y_1=\frac2{1-t}\)</span>:</p>
+<div class="arithmatex">\[(2y_1)'=\frac2{(1-t)^2},\qquad (2y_1)^2=\frac4{(1-t)^2}.\]</div>
+<p>These differ for every <span class="arithmatex">\(t&lt;1\)</span>. In the proof of Theorem <a href="#thm-lin">9.1.6</a> (Step 2) the constant passes through <span class="arithmatex">\(L\)</span> because <span class="arithmatex">\(L\)</span> contains <span class="arithmatex">\(y\)</span> and its derivatives only to the first power. For <span class="arithmatex">\(y'=y^2\)</span> the derivative gives <span class="arithmatex">\((cy_1)'=c\,y_1'\)</span>, but the right side gives <span class="arithmatex">\((cy_1)^2=c^2y_1^2\)</span>, not <span class="arithmatex">\(c\,y_1^2\)</span>; these agree only for <span class="arithmatex">\(c=0\)</span> or <span class="arithmatex">\(c=1\)</span>.</p>
 </details>
 </div>
 <h2 id="differential-equations-in-action">Differential equations in action<a class="headerlink" href="#differential-equations-in-action" title="Permanent link">&para;</a></h2>
@@ -4425,28 +4666,124 @@
 <p class="admonition-title">Example 9.1.14: Motion in a gravitational field</p>
 <p><span id="ex-e8"></span></p>
 <p>A stone is launched straight up with speed <span class="arithmatex">\(v_0&gt;0\)</span> m/s from a height <span class="arithmatex">\(s_0\ge0\)</span> m at <span class="arithmatex">\(t=0\)</span>. Take <span class="arithmatex">\(s\)</span> positive upward, and neglect air resistance. By Newton’s second law <span class="arithmatex">\(s''(t)=-g\)</span>, with <span class="arithmatex">\(g=9.8\)</span> m/s<span class="arithmatex">\(^2\)</span>. (a) Find <span class="arithmatex">\(s(t)\)</span> and the domain of the solution. (b) Find the time and height of the highest point. (c) Which goes higher: the stone with <span class="arithmatex">\((v_0,s_0)=(24.5,0)\)</span> or the one with <span class="arithmatex">\((9.8,28)\)</span>?</p>
-<p><strong>Solution.</strong> (a) Integrate once: <span class="arithmatex">\(s'(t)=-9.8t+C_1\)</span>. The condition <span class="arithmatex">\(s'(0)=v_0\)</span> gives <span class="arithmatex">\(C_1=v_0\)</span>. Integrate again: <span class="arithmatex">\(s(t)=-4.9t^2+v_0t+C_2\)</span>, and <span class="arithmatex">\(s(0)=s_0\)</span> gives <span class="arithmatex">\(C_2=s_0\)</span>. By Theorem <a href="#thm-nth">9.1.9</a> this is the only solution:</p>
+<p><strong>Solution.</strong> <em>Asked:</em> the height <span class="arithmatex">\(s(t)\)</span> (m) and its domain, the highest point, and a comparison of two launches.</p>
+<p><em>Why this method.</em> The equation <span class="arithmatex">\(s''=-g\)</span> has a right side with no <span class="arithmatex">\(s\)</span> in it, so two integrations solve it (Theorem <a href="#thm-nth">9.1.9</a>). <em>Hypotheses:</em> the right side is constant, hence continuous for all <span class="arithmatex">\(t\)</span>; there are two initial conditions for an equation of order <span class="arithmatex">\(2\)</span>. The model (no air resistance) holds only while the stone is in the air.</p>
+<p><em>(a) Step 1 (first integration, velocity).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+s'(t)&amp;=\int-9.8\,dt=-9.8t+C_1\\
+s'(0)&amp;=C_1=v_0 &amp;&amp;\text{(first condition)}\\
+s'(t)&amp;=-9.8t+v_0
+\end{aligned}\]</div>
+<p><em>Step 2 (second integration, height).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+s(t)&amp;=\int(-9.8t+v_0)\,dt=-4.9t^2+v_0t+C_2\\
+s(0)&amp;=C_2=s_0 &amp;&amp;\text{(second condition)}
+\end{aligned}\]</div>
 <div class="arithmatex">\[s(t)=-4.9t^2+v_0t+s_0 .\]</div>
-<p>The model is valid only while the stone is in the air, <span class="arithmatex">\(t\ge0\)</span> and <span class="arithmatex">\(s(t)\ge0\)</span>. The quadratic <span class="arithmatex">\(-4.9t^2+v_0t+s_0\)</span> has one positive root, <span class="arithmatex">\(T=\dfrac{v_0+\sqrt{v_0^2+19.6\,s_0}}{9.8}\)</span> (quadratic formula), so the domain is <span class="arithmatex">\([0,T]\)</span>. (b) The highest point is where <span class="arithmatex">\(s'(t)=-9.8t+v_0=0\)</span>, that is <span class="arithmatex">\(t=\dfrac{v_0}{9.8}\)</span>. It is a maximum since <span class="arithmatex">\(s\)</span> is a downward parabola. The height is</p>
-<div class="arithmatex">\[s\!\left(\frac{v_0}{9.8}\right)=-4.9\frac{v_0^2}{9.8^2}+\frac{v_0^2}{9.8}+s_0=\frac{v_0^2}{19.6}+s_0 .\]</div>
-<p>(c) With <span class="arithmatex">\((24.5,0)\)</span>: peak at <span class="arithmatex">\(t=\frac{24.5}{9.8}=2.5\)</span> s, height <span class="arithmatex">\(\frac{24.5^2}{19.6}=30.625\)</span> m. With <span class="arithmatex">\((9.8,28)\)</span>: peak at <span class="arithmatex">\(t=1\)</span> s, height <span class="arithmatex">\(\frac{9.8^2}{19.6}+28=4.9+28=32.9\)</span> m. So the slower stone launched from higher up goes higher (see the figure). They land at <span class="arithmatex">\(T=5\)</span> s and <span class="arithmatex">\(T=\frac{9.8+\sqrt{9.8^2+19.6\cdot28}}{9.8}=1+\sqrt{\frac{47}7}\approx3.59\)</span> s.</p>
-<p><img alt="Diagram: " class="calc-figure" src="../figures/notes-fig5.svg" width="409" /></p>
+<p><em>Step 3 (domain).</em> We need <span class="arithmatex">\(t\ge0\)</span> and <span class="arithmatex">\(s(t)\ge0\)</span>. Solve <span class="arithmatex">\(-4.9t^2+v_0t+s_0=0\)</span> by the quadratic formula:</p>
+<div class="arithmatex">\[\begin{aligned}
+4.9t^2-v_0t-s_0&amp;=0 &amp;&amp;\text{(multiply by $-1$)}\\
+t&amp;=\frac{v_0\pm\sqrt{v_0^2+19.6\,s_0}}{9.8} &amp;&amp;\text{($4\cdot4.9=19.6$)}
+\end{aligned}\]</div>
+<p>Since <span class="arithmatex">\(v_0&gt;0\)</span> and <span class="arithmatex">\(s_0\ge0\)</span>, the root with <span class="arithmatex">\(+\)</span> is positive and the root with <span class="arithmatex">\(-\)</span> is <span class="arithmatex">\(\le0\)</span>. So there is one positive root <span class="arithmatex">\(T=\dfrac{v_0+\sqrt{v_0^2+19.6\,s_0}}{9.8}\)</span>, the parabola is <span class="arithmatex">\(\ge0\)</span> on <span class="arithmatex">\([0,T]\)</span>, and the domain is <span class="arithmatex">\([0,T]\)</span>.</p>
+<p><em>(b) Step 4 (highest point).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+s'(t)&amp;=-9.8t+v_0=0\ \Rightarrow\ t=\frac{v_0}{9.8}\\
+s\!\left(\frac{v_0}{9.8}\right)&amp;=-4.9\,\frac{v_0^2}{9.8^2}+\frac{v_0^2}{9.8}+s_0\\
+&amp;=-\frac{v_0^2}{19.6}+\frac{2v_0^2}{19.6}+s_0=\frac{v_0^2}{19.6}+s_0
+\end{aligned}\]</div>
+<p>It is a maximum: <span class="arithmatex">\(s'&gt;0\)</span> before <span class="arithmatex">\(t=v_0/9.8\)</span> and <span class="arithmatex">\(s'&lt;0\)</span> after it.</p>
+<p><em>(c) Step 5 (first stone, <span class="arithmatex">\(v_0=24.5\)</span>, <span class="arithmatex">\(s_0=0\)</span>).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+t_{\text{top}}&amp;=\frac{24.5}{9.8}=2.5\ \text{s}, &amp; s_{\max}&amp;=\frac{24.5^2}{19.6}=30.625\ \text{m}, &amp; T&amp;=\frac{24.5+24.5}{9.8}=5\ \text{s}.
+\end{aligned}\]</div>
+<p><em>Step 6 (second stone, <span class="arithmatex">\(v_0=9.8\)</span>, <span class="arithmatex">\(s_0=28\)</span>).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+t_{\text{top}}&amp;=\frac{9.8}{9.8}=1\ \text{s}, &amp; s_{\max}&amp;=\frac{9.8^2}{19.6}+28=4.9+28=32.9\ \text{m},
+\end{aligned}\]</div>
+<div class="arithmatex">\[T=\frac{9.8+\sqrt{9.8^2+19.6\cdot28}}{9.8}=1+\sqrt{\frac{47}7}\approx3.59\ \text{s}.\]</div>
+<p><em>Conclusion.</em> <span class="arithmatex">\(s(t)=-4.9t^2+v_0t+s_0\)</span> on <span class="arithmatex">\([0,T]\)</span>; the top is at time <span class="arithmatex">\(v_0/9.8\)</span> s with height <span class="arithmatex">\(v_0^2/19.6+s_0\)</span> m. The second stone, slower but launched from higher, goes higher: <span class="arithmatex">\(32.9\)</span> m against <span class="arithmatex">\(30.625\)</span> m.</p>
+<p><em>Check.</em> Units: <span class="arithmatex">\(v_0^2/19.6\)</span> is <span class="arithmatex">\((\text{m/s})^2/(\text{m/s}^2)=\text{m}\)</span>. For the first stone the rise and the fall take equal times, <span class="arithmatex">\(2.5+2.5=5\)</span> s.</p>
+<p><img alt="Diagram: " class="calc-figure" src="../figures/notes-fig11.svg" width="409" /></p>
 <p><em>Figure.</em> Position against time (not the path of the stone, which moves along a vertical line). Blue: <span class="arithmatex">\((v_0,s_0)=(24.5,0)\)</span>. Red: <span class="arithmatex">\((9.8,28)\)</span>.</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 9.1.15: A harvesting model</p>
 <p><span id="ex-e9"></span></p>
 <p>A resource (timber or fish) with amount <span class="arithmatex">\(p(t)\)</span> grows naturally at the rate <span class="arithmatex">\(rp\)</span> while being harvested at the constant rate <span class="arithmatex">\(H&gt;0\)</span>: <span class="arithmatex">\(p'(t)=rp(t)-H\)</span>, <span class="arithmatex">\(p(0)=p_0\)</span>, with <span class="arithmatex">\(r&gt;0\)</span>. (a) Verify that <span class="arithmatex">\(p(t)=\left(p_0-\dfrac Hr\right)e^{rt}+\dfrac Hr\)</span> solves the IVP. (b) Let <span class="arithmatex">\(r=0.2\)</span> and <span class="arithmatex">\(p_0=500\)</span>. Describe the solutions for <span class="arithmatex">\(H=60,100,140\)</span>. (c) For which <span class="arithmatex">\(H\)</span> is <span class="arithmatex">\(p\)</span> constant, and when does the resource vanish if <span class="arithmatex">\(H=140\)</span>?</p>
-<p><strong>Solution.</strong> (a) Differentiate: <span class="arithmatex">\(p'(t)=r\left(p_0-\frac Hr\right)e^{rt}=(rp_0-H)e^{rt}\)</span>. Substitute into the right side: <span class="arithmatex">\(rp-H=r\left(p_0-\frac Hr\right)e^{rt}+H-H=(rp_0-H)e^{rt}\)</span>. The sides agree. At <span class="arithmatex">\(t=0\)</span>: <span class="arithmatex">\(p(0)=p_0-\frac Hr+\frac Hr=p_0\)</span>. (b) Here <span class="arithmatex">\(\frac Hr=5H\)</span> and <span class="arithmatex">\(p(t)=(500-5H)e^{0.2t}+5H\)</span>. For <span class="arithmatex">\(H=60\)</span>: <span class="arithmatex">\(p=200e^{0.2t}+300\)</span>, increasing. For <span class="arithmatex">\(H=100\)</span>: <span class="arithmatex">\(500-5H=0\)</span>, so <span class="arithmatex">\(p(t)=500\)</span> for all <span class="arithmatex">\(t\)</span>. For <span class="arithmatex">\(H=140\)</span>: <span class="arithmatex">\(p=700-200e^{0.2t}\)</span>, decreasing. (c) The coefficient <span class="arithmatex">\(p_0-\frac Hr\)</span> vanishes exactly when <span class="arithmatex">\(H=rp_0=0.2\cdot500=100\)</span>, the <em>equilibrium</em> case (harvest balances growth). For <span class="arithmatex">\(H=140\)</span>, <span class="arithmatex">\(p=0\)</span> when <span class="arithmatex">\(200e^{0.2t}=700\)</span>, so <span class="arithmatex">\(e^{0.2t}=3.5\)</span> and <span class="arithmatex">\(t=5\ln3.5\approx6.26\)</span>. The domain of the solution is <span class="arithmatex">\([0,5\ln3.5]\)</span>: after that the formula gives negative amounts, which have no meaning.</p>
-<p><img alt="Diagram: \(H=60\); \(H=100\); \(H=140\)" class="calc-figure" src="../figures/notes-fig6.svg" width="394" /></p>
+<p><strong>Solution.</strong> <em>Asked:</em> a verification, three cases of behavior, the constant case and the time when the resource is gone.</p>
+<p><em>Why this method.</em> The formula is given, so we substitute it (Procedure <a href="#proc-ver">9.1.4</a>); the right side contains <span class="arithmatex">\(p\)</span>, so simple integration of the equation is not available. <em>Hypotheses:</em> <span class="arithmatex">\(r&gt;0\)</span>, so <span class="arithmatex">\(H/r\)</span> is defined; <span class="arithmatex">\(e^{rt}\)</span> is differentiable for all <span class="arithmatex">\(t\)</span>. The context requires <span class="arithmatex">\(t\ge0\)</span> and <span class="arithmatex">\(p\ge0\)</span>.</p>
+<p><em>(a) Step 1 (left side).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+p'(t)&amp;=\left(p_0-\frac Hr\right)\cdot re^{rt}+0 &amp;&amp;\text{(Chain Rule; $H/r$ is constant)}\\
+&amp;=(rp_0-H)e^{rt} &amp;&amp;\text{($r\cdot H/r=H$)}
+\end{aligned}\]</div>
+<p><em>Step 2 (right side).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+rp-H&amp;=r\left(p_0-\frac Hr\right)e^{rt}+r\cdot\frac Hr-H &amp;&amp;\text{(distribute $r$)}\\
+&amp;=(rp_0-H)e^{rt}+H-H=(rp_0-H)e^{rt}
+\end{aligned}\]</div>
+<p>The sides agree.</p>
+<p><em>Step 3 (initial condition).</em></p>
+<div class="arithmatex">\[p(0)=p_0-\frac Hr+\frac Hr=p_0 .\]</div>
+<p><em>(b) Step 4.</em> Here <span class="arithmatex">\(H/r=H/0.2=5H\)</span> and <span class="arithmatex">\(p(t)=(500-5H)e^{0.2t}+5H\)</span>.</p>
+<div class="arithmatex">\[\begin{aligned}
+H=60:&amp;\quad p=200e^{0.2t}+300 &amp;&amp;\text{($p'=40e^{0.2t}&gt;0$: increasing)}\\
+H=100:&amp;\quad p=500 &amp;&amp;\text{($500-5\cdot100=0$: constant)}\\
+H=140:&amp;\quad p=700-200e^{0.2t} &amp;&amp;\text{($p'=-40e^{0.2t}&lt;0$: decreasing)}
+\end{aligned}\]</div>
+<p><em>(c) Step 5 (equilibrium).</em> <span class="arithmatex">\(p\)</span> is constant exactly when the coefficient <span class="arithmatex">\(p_0-H/r\)</span> is <span class="arithmatex">\(0\)</span>, that is <span class="arithmatex">\(H=rp_0=0.2\cdot500=100\)</span>: harvest balances growth.</p>
+<p><em>Step 6 (extinction for <span class="arithmatex">\(H=140\)</span>).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+700-200e^{0.2t}&amp;=0 &amp;&amp;\text{(set $p=0$)}\\
+e^{0.2t}&amp;=3.5 &amp;&amp;\text{(divide by $200$)}\\
+t&amp;=5\ln3.5\approx6.26 &amp;&amp;\text{(take $\ln$, divide by $0.2$)}
+\end{aligned}\]</div>
+<p><em>Interval.</em> For <span class="arithmatex">\(H=60\)</span> and <span class="arithmatex">\(H=100\)</span> the domain is <span class="arithmatex">\([0,\infty)\)</span>. For <span class="arithmatex">\(H=140\)</span> it is <span class="arithmatex">\([0,5\ln3.5]\)</span>: afterwards the formula gives negative amounts, which have no meaning.</p>
+<p><em>Conclusion.</em> The resource grows for <span class="arithmatex">\(H=60\)</span>, stays at <span class="arithmatex">\(500\)</span> for <span class="arithmatex">\(H=100\)</span>, and is gone after about <span class="arithmatex">\(6.26\)</span> time units for <span class="arithmatex">\(H=140\)</span>.</p>
+<p><em>Check.</em> At <span class="arithmatex">\(t=0\)</span> all three formulas give <span class="arithmatex">\(500\)</span>, and the slopes there are <span class="arithmatex">\(rp_0-H=40,\,0,\,-40\)</span>.</p>
+<p><img alt="Diagram: \(H=60\); \(H=100\); \(H=140\)" class="calc-figure" src="../figures/notes-fig12.svg" width="394" /></p>
 <p><em>Figure.</em> <span class="arithmatex">\(p'=0.2p-H\)</span> with <span class="arithmatex">\(p(0)=500\)</span>: growth for <span class="arithmatex">\(H=60\)</span>, equilibrium for <span class="arithmatex">\(H=100\)</span>, collapse at <span class="arithmatex">\(t\approx6.26\)</span> for <span class="arithmatex">\(H=140\)</span>.</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 9.1.16: Flow from a tank (Torricelli’s law)</p>
 <p><span id="ex-e10"></span></p>
 <p>A cylindrical tank of cross-section <span class="arithmatex">\(A\)</span> drains through a hole of area <span class="arithmatex">\(a\)</span> in the bottom. By Torricelli’s law the depth <span class="arithmatex">\(h(t)\)</span> of water satisfies <span class="arithmatex">\(h'(t)=-k\sqrt{h(t)}\)</span>, where <span class="arithmatex">\(k=\frac aA\sqrt{2g}\)</span> and <span class="arithmatex">\(g=9.8\)</span> m/s<span class="arithmatex">\(^2\)</span>. (a) Verify that <span class="arithmatex">\(h(t)=\left(\sqrt H-\frac{kt}2\right)^2\)</span> solves the IVP with <span class="arithmatex">\(h(0)=H\)</span>, and find its domain. (b) Take <span class="arithmatex">\(H=0.64\)</span> m, <span class="arithmatex">\(A=0.8\)</span> m<span class="arithmatex">\(^2\)</span> and <span class="arithmatex">\(a=0.01\)</span> m<span class="arithmatex">\(^2\)</span> and find when the tank is empty.</p>
-<p><strong>Solution.</strong> (a) Initial condition: <span class="arithmatex">\(h(0)=(\sqrt H)^2=H\)</span>. Differentiate with the Chain Rule: <span class="arithmatex">\(h'(t)=2\left(\sqrt H-\frac{kt}2\right)\left(-\frac k2\right)=-k\left(\sqrt H-\frac{kt}2\right)\)</span>. The equation requires <span class="arithmatex">\(h'=-k\sqrt h\)</span>, and <span class="arithmatex">\(\sqrt h=\sqrt{(\sqrt H-kt/2)^2}=\left|\sqrt H-\frac{kt}2\right|\)</span>. The two agree <em>only when <span class="arithmatex">\(\sqrt H-\frac{kt}2\ge0\)</span></em>, that is for <span class="arithmatex">\(t\le\dfrac{2\sqrt H}k\)</span>. For larger <span class="arithmatex">\(t\)</span> the formula is not a solution (its derivative is positive while <span class="arithmatex">\(-k\sqrt h&lt;0\)</span>; physically, water does not flow back in). So the domain is <span class="arithmatex">\(\left[0,\dfrac{2\sqrt H}k\right]\)</span>. (b) <span class="arithmatex">\(\frac aA=\frac{0.01}{0.8}=\frac1{80}\)</span> and <span class="arithmatex">\(k=\frac{\sqrt{19.6}}{80}=\frac{7\sqrt{10}}{400}\approx0.0553\)</span> m<span class="arithmatex">\(^{1/2}\)</span>/s (because <span class="arithmatex">\(\sqrt{19.6}=\sqrt{196/10}=14/\sqrt{10}\)</span>). With <span class="arithmatex">\(\sqrt H=0.8\)</span>, <span class="arithmatex">\(h(t)=\left(0.8-\frac{7\sqrt{10}}{800}t\right)^2\)</span>. The tank is empty at <span class="arithmatex">\(T=\frac{2\sqrt H}k=\frac{1.6\cdot400}{7\sqrt{10}}=\frac{64\sqrt{10}}7\approx28.9\)</span> s. The figure shows the part of the parabola that is the solution (solid) and the part that is not (dashed).</p>
-<p><img alt="Diagram: " class="calc-figure" src="../figures/notes-fig7.svg" width="423" /></p>
+<p><strong>Solution.</strong> <em>Asked:</em> a verification with the domain, and the emptying time (s) for given sizes.</p>
+<p><em>Why this method.</em> The formula is given, so we substitute. The right side <span class="arithmatex">\(-k\sqrt h\)</span> involves <span class="arithmatex">\(h\)</span>, and the square root of a square needs care: that is what decides the domain. <em>Hypotheses:</em> <span class="arithmatex">\(k&gt;0\)</span> and <span class="arithmatex">\(H&gt;0\)</span>; <span class="arithmatex">\(h\ge0\)</span> so that <span class="arithmatex">\(\sqrt h\)</span> is defined.</p>
+<p><em>(a) Step 1 (initial condition).</em> <span class="arithmatex">\(h(0)=(\sqrt H-0)^2=H\)</span>.</p>
+<p><em>Step 2 (left side).</em> With <span class="arithmatex">\(u=\sqrt H-\dfrac{kt}2\)</span>, so <span class="arithmatex">\(h=u^2\)</span>:</p>
+<div class="arithmatex">\[\begin{aligned}
+h'(t)&amp;=2u\,u' &amp;&amp;\text{(Chain Rule)}\\
+&amp;=2\left(\sqrt H-\frac{kt}2\right)\left(-\frac k2\right) &amp;&amp;\text{($u'=-k/2$)}\\
+&amp;=-k\left(\sqrt H-\frac{kt}2\right)=-ku
+\end{aligned}\]</div>
+<p><em>Step 3 (right side).</em></p>
+<div class="arithmatex">\[-k\sqrt h=-k\sqrt{u^2}=-k\,\abs u .\]</div>
+<p><em>Step 4 (compare).</em> <span class="arithmatex">\(-ku=-k\abs u\)</span> holds exactly when <span class="arithmatex">\(u\ge0\)</span> (because <span class="arithmatex">\(k&gt;0\)</span>).</p>
+<ul>
+<li>
+<p><em>Case <span class="arithmatex">\(u\ge0\)</span>,</em> that is <span class="arithmatex">\(t\le\dfrac{2\sqrt H}k\)</span>: <span class="arithmatex">\(\abs u=u\)</span>, and the equation holds.</p>
+</li>
+<li>
+<p><em>Case <span class="arithmatex">\(u&lt;0\)</span>,</em> that is <span class="arithmatex">\(t&gt;\dfrac{2\sqrt H}k\)</span>: then <span class="arithmatex">\(h'=-ku&gt;0\)</span> while <span class="arithmatex">\(-k\sqrt h&lt;0\)</span>. The formula is not a solution (physically, water does not flow back in).</p>
+</li>
+</ul>
+<p><em>Step 5 (domain).</em> With <span class="arithmatex">\(t\ge0\)</span> this gives the domain <span class="arithmatex">\(\left[0,\dfrac{2\sqrt H}k\right]\)</span>. (The empty tank may be continued by <span class="arithmatex">\(h=0\)</span>, which also satisfies <span class="arithmatex">\(h'=-k\sqrt h\)</span>; the formula itself stops at the emptying time.)</p>
+<p><em>(b) Step 6 (the constant <span class="arithmatex">\(k\)</span>).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\frac aA&amp;=\frac{0.01}{0.8}=\frac1{80}\\
+\sqrt{2g}&amp;=\sqrt{19.6}=\sqrt{\frac{196}{10}}=\frac{14}{\sqrt{10}}\\
+k&amp;=\frac1{80}\cdot\frac{14}{\sqrt{10}}=\frac{7\sqrt{10}}{400}\approx0.0553\ \text{m}^{1/2}/\text{s}
+\end{aligned}\]</div>
+<p><em>Step 7 (height and emptying time).</em> With <span class="arithmatex">\(\sqrt H=\sqrt{0.64}=0.8\)</span>:</p>
+<div class="arithmatex">\[\begin{aligned}
+h(t)&amp;=\left(0.8-\frac{7\sqrt{10}}{800}t\right)^2\\
+T&amp;=\frac{2\sqrt H}k=\frac{1.6\cdot400}{7\sqrt{10}}=\frac{64\sqrt{10}}7\approx28.9\ \text{s}
+\end{aligned}\]</div>
+<p><em>Conclusion.</em> The depth is <span class="arithmatex">\(h(t)=\bigl(0.8-\frac{7\sqrt{10}}{800}t\bigr)^2\)</span> m for <span class="arithmatex">\(0\le t\le T\)</span>, and the tank is empty after about <span class="arithmatex">\(28.9\)</span> s.</p>
+<p><em>Check.</em> At <span class="arithmatex">\(t=T/2\)</span> the depth is <span class="arithmatex">\((0.8-0.4)^2=0.16\)</span> m, a quarter of <span class="arithmatex">\(0.64\)</span> m: the tank drains faster at the start. The figure shows the part of the parabola that is the solution (solid) and the part that is not (dashed).</p>
+<p><img alt="Diagram: " class="calc-figure" src="../figures/notes-fig13.svg" width="423" /></p>
 <p><em>Figure.</em> The tank empties at <span class="arithmatex">\(t\approx28.9\)</span> s; the dashed part of the parabola is not a solution of <span class="arithmatex">\(h'=-k\sqrt h\)</span>.</p>
 </div>
 <div class="admonition note">
@@ -4459,7 +4796,9 @@
 <p>The IVP <span class="arithmatex">\(y'=3y^{2/3}\)</span>, <span class="arithmatex">\(y(0)=0\)</span> has both <span class="arithmatex">\(y=0\)</span> and <span class="arithmatex">\(y=t^3\)</span> as solutions. Does this contradict Theorem <a href="#thm-anti">9.1.8</a>(b)? Where does the right side <span class="arithmatex">\(3y^{2/3}\)</span> fail to be “well behaved”?</p>
 <details class="success">
 <summary>Answer and discussion</summary>
-<p>No. Theorem <a href="#thm-anti">9.1.8</a>(b) is about equations <span class="arithmatex">\(y'=f(t)\)</span> whose right side does not depend on <span class="arithmatex">\(y\)</span>; here <span class="arithmatex">\(F(t,y)=3y^{2/3}\)</span> depends on <span class="arithmatex">\(y\)</span>. The existence and uniqueness theorem asks for a “well-behaved” <span class="arithmatex">\(F\)</span>. The function <span class="arithmatex">\(y^{2/3}\)</span> has the derivative <span class="arithmatex">\(\frac23y^{-1/3}\)</span>, which is infinite at <span class="arithmatex">\(y=0\)</span>: the slope of the direction field changes too violently there, and a solution can leave <span class="arithmatex">\(y=0\)</span> at any moment (for example <span class="arithmatex">\(y=0\)</span> for <span class="arithmatex">\(t\le c\)</span> and <span class="arithmatex">\(y=(t-c)^3\)</span> for <span class="arithmatex">\(t&gt;c\)</span>).</p>
+<p><em>No contradiction.</em> Theorem <a href="#thm-anti">9.1.8</a>(b) is about equations <span class="arithmatex">\(y'=f(t)\)</span>, whose right side does not depend on <span class="arithmatex">\(y\)</span>; here <span class="arithmatex">\(F(t,y)=3y^{2/3}\)</span> depends on <span class="arithmatex">\(y\)</span>. The existence and uniqueness theorem asks for a well-behaved <span class="arithmatex">\(F\)</span>. The derivative of <span class="arithmatex">\(3y^{2/3}\)</span> with respect to <span class="arithmatex">\(y\)</span> is <span class="arithmatex">\(2y^{-1/3}\)</span>, which grows without bound as <span class="arithmatex">\(y\to0\)</span>: the hypothesis fails exactly on the line <span class="arithmatex">\(y=0\)</span>. There a solution can leave <span class="arithmatex">\(y=0\)</span> at any moment: for any <span class="arithmatex">\(c\ge0\)</span>, the function that is <span class="arithmatex">\(0\)</span> for <span class="arithmatex">\(t\le c\)</span> and <span class="arithmatex">\((t-c)^3\)</span> for <span class="arithmatex">\(t&gt;c\)</span> solves the IVP (both one-sided derivatives at <span class="arithmatex">\(c\)</span> are <span class="arithmatex">\(0\)</span>).</p>
+<p><img alt="Diagram: \(t^3\); \((t-1)^3\)" class="calc-figure" src="../figures/notes-fig26.svg" width="378" /></p>
+<p><br>*[4pt] <em>Figure.</em> Several solutions through <span class="arithmatex">\((0,0)\)</span>: the zero solution, <span class="arithmatex">\(t^3\)</span>, and one that waits until <span class="arithmatex">\(t=1\)</span>.</p>
 </details>
 </div>
 <h2 id="example-bank">Example bank<a class="headerlink" href="#example-bank" title="Permanent link">&para;</a></h2>
@@ -4494,102 +4833,360 @@
 <p class="admonition-title">Example 9.1.17: Order and linearity, with reasons</p>
 <p><span id="ex-b1"></span></p>
 <p>State the order of each equation and whether it is linear, and give a reason. (a) <span class="arithmatex">\((t^2+1)y'-y=\sin t\)</span>. (b) <span class="arithmatex">\(y''+t\,e^{y}=0\)</span>. (c) <span class="arithmatex">\(y'''+5y''-\dfrac{y}{t}=t^3\)</span>. (d) <span class="arithmatex">\(y'=\sqrt{y}\)</span>.</p>
-<p><strong>Solution.</strong> (a) Order <span class="arithmatex">\(1\)</span>. The coefficients <span class="arithmatex">\(t^2+1\)</span> and <span class="arithmatex">\(-1\)</span> and the right side <span class="arithmatex">\(\sin t\)</span> depend only on <span class="arithmatex">\(t\)</span>: <em>linear</em>. (b) Order <span class="arithmatex">\(2\)</span>. The unknown is inside the exponential, <span class="arithmatex">\(e^y\)</span>: <em>nonlinear</em>. (c) Order <span class="arithmatex">\(3\)</span>. The terms <span class="arithmatex">\(y''',\,y'',\,y/t\)</span> are each (function of <span class="arithmatex">\(t\)</span>)<span class="arithmatex">\(\times\)</span>(derivative of <span class="arithmatex">\(y\)</span> to the first power): <em>linear</em> (for <span class="arithmatex">\(t\ne0\)</span>). (d) Order <span class="arithmatex">\(1\)</span>. <span class="arithmatex">\(\sqrt y=y^{1/2}\)</span> is not a first power of <span class="arithmatex">\(y\)</span>: <em>nonlinear</em>.</p>
+<p><strong>Solution.</strong> <em>Asked:</em> order, linearity and the reason.</p>
+<p><em>Why this method.</em> We compare each equation with the linear form of Definition <a href="#def-de">9.1.1</a>; nothing is solved.</p>
+<ul>
+<li>
+<p><em>(a)</em> Highest derivative <span class="arithmatex">\(y'\)</span>: order <span class="arithmatex">\(1\)</span>. It is already <span class="arithmatex">\(a_1y'+a_0y=g\)</span> with <span class="arithmatex">\(a_1=t^2+1\)</span>, <span class="arithmatex">\(a_0=-1\)</span>, <span class="arithmatex">\(g=\sin t\)</span>: <em>linear</em>.</p>
+</li>
+<li>
+<p><em>(b)</em> Order <span class="arithmatex">\(2\)</span>. The unknown is in the exponent, <span class="arithmatex">\(e^y\)</span>: <em>nonlinear</em>.</p>
+</li>
+<li>
+<p><em>(c)</em> Order <span class="arithmatex">\(3\)</span>. <span class="arithmatex">\(a_3=1\)</span>, <span class="arithmatex">\(a_2=5\)</span>, <span class="arithmatex">\(a_1=0\)</span>, <span class="arithmatex">\(a_0=-1/t\)</span>, <span class="arithmatex">\(g=t^3\)</span>: <em>linear</em> on an interval with <span class="arithmatex">\(t\ne0\)</span>.</p>
+</li>
+<li>
+<p><em>(d)</em> Order <span class="arithmatex">\(1\)</span>. <span class="arithmatex">\(\sqrt y=y^{1/2}\)</span> is not a first power: <em>nonlinear</em>.</p>
+</li>
+</ul>
+<p><em>Interval.</em> (c) is considered on <span class="arithmatex">\((-\infty,0)\)</span> or <span class="arithmatex">\((0,\infty)\)</span>; (d) needs <span class="arithmatex">\(y\ge0\)</span>.</p>
+<p><em>Conclusion.</em> Orders <span class="arithmatex">\(1,2,3,1\)</span>; (a) and (c) are linear, (b) and (d) are not.</p>
+<p><em>Check for (d).</em> If it were linear in <span class="arithmatex">\(y\)</span>, multiplying <span class="arithmatex">\(y\)</span> by <span class="arithmatex">\(4\)</span> would multiply the right side by <span class="arithmatex">\(4\)</span>; but <span class="arithmatex">\(\sqrt{4y}=2\sqrt y\)</span>.</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 9.1.18: A family from a product</p>
 <p><span id="ex-b2"></span></p>
 <p>Show that <span class="arithmatex">\(y=e^{-t}\left(C_1\cos2t+C_2\sin2t\right)\)</span> is a solution of <span class="arithmatex">\(y''+2y'+5y=0\)</span> for all constants.</p>
-<p><strong>Solution.</strong> The equation is linear, so by Theorem <a href="#thm-lin">9.1.6</a>(b) it is enough to check <span class="arithmatex">\(y_1=e^{-t}\cos2t\)</span> and <span class="arithmatex">\(y_2=e^{-t}\sin2t\)</span>. Product rule: <span class="arithmatex">\(y_1'=-e^{-t}\cos2t-2e^{-t}\sin2t\)</span>, and differentiating again, <span class="arithmatex">\(y_1''=e^{-t}\cos2t+2e^{-t}\sin2t+2e^{-t}\sin2t-4e^{-t}\cos2t=-3e^{-t}\cos2t+4e^{-t}\sin2t\)</span>. Then</p>
-<div class="arithmatex">\[y_1''+2y_1'+5y_1=e^{-t}\left[(-3-2+5)\cos2t+(4-4)\sin2t\right]=0 .\]</div>
-<p>For <span class="arithmatex">\(y_2\)</span>: <span class="arithmatex">\(y_2'=-e^{-t}\sin2t+2e^{-t}\cos2t\)</span> and <span class="arithmatex">\(y_2''=e^{-t}\sin2t-2e^{-t}\cos2t-2e^{-t}\cos2t-4e^{-t}\sin2t=-3e^{-t}\sin2t-4e^{-t}\cos2t\)</span>, so <span class="arithmatex">\(y_2''+2y_2'+5y_2=e^{-t}\left[(-3-2+5)\sin2t+(-4+4)\cos2t\right]=0\)</span>. Both vanish, so the whole family is a solution on <span class="arithmatex">\((-\infty,\infty)\)</span>.</p>
+<p><strong>Solution.</strong> <em>Asked:</em> that each function of the two-constant family solves the equation.</p>
+<p><em>Why this method.</em> The equation is linear with right side <span class="arithmatex">\(0\)</span>, so by Theorem <a href="#thm-lin">9.1.6</a>(b) it is enough to check <span class="arithmatex">\(y_1=e^{-t}\cos2t\)</span> and <span class="arithmatex">\(y_2=e^{-t}\sin2t\)</span>; this avoids carrying <span class="arithmatex">\(C_1,C_2\)</span> through the derivatives. <em>Hypotheses:</em> both are twice differentiable for all <span class="arithmatex">\(t\)</span>.</p>
+<p><em>Step 1 (first derivative of <span class="arithmatex">\(y_1\)</span>).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+y_1'&amp;=(e^{-t})'\cos2t+e^{-t}(\cos2t)' &amp;&amp;\text{(product rule)}\\
+&amp;=-e^{-t}\cos2t-2e^{-t}\sin2t &amp;&amp;\text{(Chain Rule twice)}
+\end{aligned}\]</div>
+<p><em>Step 2 (second derivative of <span class="arithmatex">\(y_1\)</span>).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+(-e^{-t}\cos2t)'&amp;=e^{-t}\cos2t+2e^{-t}\sin2t &amp;&amp;\text{(product rule)}\\
+(-2e^{-t}\sin2t)'&amp;=2e^{-t}\sin2t-4e^{-t}\cos2t &amp;&amp;\text{(product rule)}\\
+y_1''&amp;=-3e^{-t}\cos2t+4e^{-t}\sin2t &amp;&amp;\text{(add)}
+\end{aligned}\]</div>
+<p><em>Step 3 (substitute).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+y_1''+2y_1'+5y_1&amp;=e^{-t}\bigl[(-3-2+5)\cos2t+(4-4)\sin2t\bigr]=0 .
+\end{aligned}\]</div>
+<p><em>Step 4 (derivatives of <span class="arithmatex">\(y_2\)</span>).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+y_2'&amp;=-e^{-t}\sin2t+2e^{-t}\cos2t\\
+y_2''&amp;=(e^{-t}\sin2t-2e^{-t}\cos2t)+(-2e^{-t}\cos2t-4e^{-t}\sin2t)\\
+&amp;=-3e^{-t}\sin2t-4e^{-t}\cos2t
+\end{aligned}\]</div>
+<p><em>Step 5 (substitute).</em></p>
+<div class="arithmatex">\[y_2''+2y_2'+5y_2=e^{-t}\bigl[(-3-2+5)\sin2t+(-4+4)\cos2t\bigr]=0 .\]</div>
+<p><em>Constants and interval.</em> <span class="arithmatex">\(C_1,C_2\)</span> are free; the domain is <span class="arithmatex">\((-\infty,\infty)\)</span>.</p>
+<p><em>Conclusion.</em> The whole family <span class="arithmatex">\(e^{-t}(C_1\cos2t+C_2\sin2t)\)</span> is a solution on <span class="arithmatex">\((-\infty,\infty)\)</span>.</p>
+<p><em>Check.</em> At <span class="arithmatex">\(t=0\)</span>, for <span class="arithmatex">\(y_1\)</span>: <span class="arithmatex">\(y_1=1\)</span>, <span class="arithmatex">\(y_1'=-1\)</span>, <span class="arithmatex">\(y_1''=-3\)</span>, and <span class="arithmatex">\(-3+2(-1)+5(1)=0\)</span>.</p>
+<p><img alt="Diagram: \(y_1\); \(y_2\); $\pm e^{-t" class="calc-figure" src="../figures/notes-fig14.svg" width="558" /></p>
+<p><br>*[4pt] <em>Figure.</em> The two basic solutions oscillate between the curves <span class="arithmatex">\(\pm e^{-t}\)</span>.</p>
 </div>
 <h2 id="group-2-general-solutions-by-integration">Group 2: General solutions by integration<a class="headerlink" href="#group-2-general-solutions-by-integration" title="Permanent link">&para;</a></h2>
 <div class="admonition example">
 <p class="admonition-title">Example 9.1.19: A first-order equation</p>
 <p><span id="ex-b3"></span></p>
 <p>Find the general solution of <span class="arithmatex">\(y'(x)=5x^4-\dfrac{6}{x^3}+3\sin\dfrac x2\)</span> on <span class="arithmatex">\((0,\infty)\)</span>.</p>
-<p><strong>Solution.</strong> Integrate term by term (Theorem <a href="#thm-anti">9.1.8</a>): <span class="arithmatex">\(\int5x^4\,dx=x^5\)</span>; <span class="arithmatex">\(\int-6x^{-3}\,dx=3x^{-2}\)</span>; <span class="arithmatex">\(\int3\sin\frac x2\,dx=-6\cos\frac x2\)</span> (substitution <span class="arithmatex">\(u=\frac x2\)</span>, Theorem <a href="../../8.1/notes/#thm-subst">8.1.1</a>). So <span class="arithmatex">\(y(x)=x^5+\dfrac3{x^2}-6\cos\dfrac x2+C\)</span>. Check: <span class="arithmatex">\(y'=5x^4-6x^{-3}+3\sin\frac x2\)</span>. We use <span class="arithmatex">\((0,\infty)\)</span> because <span class="arithmatex">\(x^{-3}\)</span> is undefined at <span class="arithmatex">\(0\)</span>.</p>
+<p><strong>Solution.</strong> <em>Asked:</em> every solution on <span class="arithmatex">\((0,\infty)\)</span>.</p>
+<p><em>Why this method.</em> The right side depends on <span class="arithmatex">\(x\)</span> only, so the solutions are its antiderivatives (Theorem <a href="#thm-anti">9.1.8</a>). <em>Hypotheses:</em> the right side is continuous on <span class="arithmatex">\((0,\infty)\)</span>; at <span class="arithmatex">\(0\)</span> the term <span class="arithmatex">\(x^{-3}\)</span> is undefined.</p>
+<p><em>Step 1 (term by term).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\int5x^4\,dx&amp;=5\cdot\frac{x^5}5=x^5 &amp;&amp;\text{(power rule)}\\
+\int-6x^{-3}\,dx&amp;=-6\cdot\frac{x^{-2}}{-2}=3x^{-2} &amp;&amp;\text{(power rule)}\\
+\int3\sin\frac x2\,dx&amp;=6\int\sin u\,du=-6\cos\frac x2 &amp;&amp;\text{($u=\tfrac x2$, $dx=2\,du$)}
+\end{aligned}\]</div>
+<p><em>Step 2 (add).</em></p>
+<div class="arithmatex">\[y(x)=x^5+\frac3{x^2}-6\cos\frac x2+C,\qquad 0&lt;x&lt;\infty .\]</div>
+<p><em>Constant and interval.</em> No condition is given, so <span class="arithmatex">\(C\)</span> is free; the interval is <span class="arithmatex">\((0,\infty)\)</span>.</p>
+<p><em>Conclusion.</em> The general solution on <span class="arithmatex">\((0,\infty)\)</span> is the formula of Step 2.</p>
+<p><em>Check.</em> <span class="arithmatex">\(y'=5x^4+3(-2)x^{-3}-6\bigl(-\sin\frac x2\bigr)\cdot\frac12=5x^4-6x^{-3}+3\sin\frac x2\)</span>.</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 9.1.20: A third-order equation</p>
 <p><span id="ex-b4"></span></p>
 <p>Find the general solution of <span class="arithmatex">\(y'''(t)=24t-6\)</span> and the solution with <span class="arithmatex">\(y(1)=2\)</span>, <span class="arithmatex">\(y'(1)=-1\)</span>, <span class="arithmatex">\(y''(1)=6\)</span>.</p>
-<p><strong>Solution.</strong> Integrate three times: <span class="arithmatex">\(y''=12t^2-6t+C_1\)</span>; <span class="arithmatex">\(y'=4t^3-3t^2+C_1t+C_2\)</span>; <span class="arithmatex">\(y=t^4-t^3+\frac{C_1}2t^2+C_2t+C_3\)</span>. Three integrations, three constants (Theorem <a href="#thm-nth">9.1.9</a>). Conditions: <span class="arithmatex">\(y''(1)=12-6+C_1=6\)</span> gives <span class="arithmatex">\(C_1=0\)</span>; <span class="arithmatex">\(y'(1)=4-3+0+C_2=-1\)</span> gives <span class="arithmatex">\(C_2=-2\)</span>; <span class="arithmatex">\(y(1)=1-1+0-2+C_3=2\)</span> gives <span class="arithmatex">\(C_3=4\)</span>. So <span class="arithmatex">\(y(t)=t^4-t^3-2t+4\)</span>. Check: <span class="arithmatex">\(y'=4t^3-3t^2-2\)</span>, <span class="arithmatex">\(y''=12t^2-6t\)</span>, <span class="arithmatex">\(y'''=24t-6\)</span>, and <span class="arithmatex">\(y(1)=2\)</span>, <span class="arithmatex">\(y'(1)=-1\)</span>, <span class="arithmatex">\(y''(1)=6\)</span>.</p>
+<p><strong>Solution.</strong> <em>Asked:</em> all solutions, then the one with three given values at <span class="arithmatex">\(t=1\)</span>.</p>
+<p><em>Why this method.</em> The right side depends on <span class="arithmatex">\(t\)</span> only; three integrations solve it, and Theorem <a href="#thm-nth">9.1.9</a> says that three conditions fix it. <em>Hypotheses:</em> <span class="arithmatex">\(24t-6\)</span> is continuous everywhere.</p>
+<p><em>Step 1 (integrate three times).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+y''&amp;=\int(24t-6)\,dt=12t^2-6t+C_1\\
+y'&amp;=\int(12t^2-6t+C_1)\,dt=4t^3-3t^2+C_1t+C_2\\
+y&amp;=\int y'\,dt=t^4-t^3+\frac{C_1}2t^2+C_2t+C_3
+\end{aligned}\]</div>
+<p><em>Step 2 (constants, one at a time).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+y''(1)&amp;=12-6+C_1=6 &amp; &amp;\Rightarrow\ C_1=0\\
+y'(1)&amp;=4-3+0+C_2=-1 &amp; &amp;\Rightarrow\ C_2=-2\\
+y(1)&amp;=1-1+0-2+C_3=2 &amp; &amp;\Rightarrow\ C_3=4
+\end{aligned}\]</div>
+<p><em>Step 3 (interval).</em> A polynomial solves the equation on <span class="arithmatex">\((-\infty,\infty)\)</span>.</p>
+<p><em>Conclusion.</em> General solution <span class="arithmatex">\(t^4-t^3+\frac{C_1}2t^2+C_2t+C_3\)</span>; the IVP has the solution</p>
+<div class="arithmatex">\[y(t)=t^4-t^3-2t+4 .\]</div>
+<p><em>Check.</em> <span class="arithmatex">\(y'=4t^3-3t^2-2\)</span>, <span class="arithmatex">\(y''=12t^2-6t\)</span>, <span class="arithmatex">\(y'''=24t-6\)</span>, and <span class="arithmatex">\(y(1)=2\)</span>, <span class="arithmatex">\(y'(1)=-1\)</span>, <span class="arithmatex">\(y''(1)=6\)</span>.</p>
+<p><img alt="Diagram: slope \(-1\)" class="calc-figure" src="../figures/notes-fig15.svg" width="458" /></p>
+<p><br>*[4pt] <em>Figure.</em> The solution of the IVP, with its tangent line at <span class="arithmatex">\(t=1\)</span>.</p>
 </div>
 <h2 id="group-3-initial-value-problems">Group 3: Initial value problems<a class="headerlink" href="#group-3-initial-value-problems" title="Permanent link">&para;</a></h2>
 <div class="admonition example">
 <p class="admonition-title">Example 9.1.21: A logarithmic solution</p>
 <p><span id="ex-b5"></span></p>
 <p>Solve <span class="arithmatex">\(y'(x)=\dfrac{6x}{x^2+1}\)</span>, <span class="arithmatex">\(y(0)=2\)</span>.</p>
-<p><strong>Solution.</strong> With <span class="arithmatex">\(u=x^2+1\)</span>, <span class="arithmatex">\(du=2x\,dx\)</span> (Theorem <a href="../../8.1/notes/#thm-subst">8.1.1</a>): <span class="arithmatex">\(\int\frac{6x}{x^2+1}\,dx=3\int\frac{du}u=3\ln u+C=3\ln(x^2+1)+C\)</span> (no absolute value, since <span class="arithmatex">\(x^2+1&gt;0\)</span>). The condition: <span class="arithmatex">\(y(0)=3\ln1+C=C=2\)</span>. So <span class="arithmatex">\(y(x)=3\ln(x^2+1)+2\)</span>, on <span class="arithmatex">\((-\infty,\infty)\)</span>. Check: <span class="arithmatex">\(y'=3\cdot\frac{2x}{x^2+1}=\frac{6x}{x^2+1}\)</span>.</p>
+<p><strong>Solution.</strong> <em>Asked:</em> the solution through <span class="arithmatex">\((0,2)\)</span>.</p>
+<p><em>Why this method.</em> The right side is a function of <span class="arithmatex">\(x\)</span> only, and its numerator is a multiple of the derivative of the denominator, so substitution works; partial fractions is not needed (<span class="arithmatex">\(x^2+1\)</span> does not factor over the reals). <em>Hypotheses:</em> the right side is continuous everywhere, since <span class="arithmatex">\(x^2+1\ge1\)</span>.</p>
+<p><em>Step 1 (integrate by substitution, Theorem <a href="../../8.1/notes/#thm-subst">8.1.1</a>).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+u&amp;=x^2+1,\quad du=2x\,dx &amp;&amp;\text{(substitution)}\\
+\int\frac{6x}{x^2+1}\,dx&amp;=3\int\frac{du}u &amp;&amp;\text{($6x\,dx=3\,du$)}\\
+&amp;=3\ln u+C=3\ln(x^2+1)+C &amp;&amp;\text{($u&gt;0$, so no absolute value)}
+\end{aligned}\]</div>
+<p><em>Step 2 (constant).</em> <span class="arithmatex">\(y(0)=3\ln1+C=C=2\)</span>.</p>
+<p><em>Step 3 (interval).</em> <span class="arithmatex">\((-\infty,\infty)\)</span>.</p>
+<p><em>Conclusion.</em> <span class="arithmatex">\(y(x)=3\ln(x^2+1)+2\)</span> for all real <span class="arithmatex">\(x\)</span>.</p>
+<p><em>Check.</em> <span class="arithmatex">\(y'=3\cdot\frac{2x}{x^2+1}=\frac{6x}{x^2+1}\)</span>; the graph is even and lowest at <span class="arithmatex">\((0,2)\)</span>, where <span class="arithmatex">\(y'=0\)</span>.</p>
+<p><img alt="Diagram: " class="calc-figure" src="../figures/notes-fig16.svg" width="495" /></p>
+<p><br>*[4pt] <em>Figure.</em> <span class="arithmatex">\(y=3\ln(x^2+1)+2\)</span>.</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 9.1.22: A second-order problem with integration by parts</p>
 <p><span id="ex-b6"></span></p>
 <p>Solve <span class="arithmatex">\(y''(t)=te^{-t}\)</span>, <span class="arithmatex">\(y(0)=1\)</span>, <span class="arithmatex">\(y'(0)=0\)</span>.</p>
-<p><strong>Solution.</strong> <em>First integration.</em> By parts (Theorem <a href="../../8.2/notes/#thm-parts">8.2.1</a>) with <span class="arithmatex">\(u=t\)</span>, <span class="arithmatex">\(dv=e^{-t}dt\)</span>: <span class="arithmatex">\(\int te^{-t}dt=-te^{-t}+\int e^{-t}dt=-te^{-t}-e^{-t}=-(t+1)e^{-t}\)</span>. So <span class="arithmatex">\(y'=-(t+1)e^{-t}+C_1\)</span>, and <span class="arithmatex">\(y'(0)=-1+C_1=0\)</span> gives <span class="arithmatex">\(C_1=1\)</span>: <span class="arithmatex">\(y'=1-(t+1)e^{-t}\)</span>. <em>Second integration.</em> <span class="arithmatex">\(\int(t+1)e^{-t}dt=-(t+1)e^{-t}+\int e^{-t}dt=-(t+2)e^{-t}\)</span> (parts again, <span class="arithmatex">\(u=t+1\)</span>). So <span class="arithmatex">\(y=t+(t+2)e^{-t}+C_2\)</span>, and <span class="arithmatex">\(y(0)=0+2+C_2=1\)</span> gives <span class="arithmatex">\(C_2=-1\)</span>:</p>
+<p><strong>Solution.</strong> <em>Asked:</em> the solution of a second-order IVP.</p>
+<p><em>Why this method.</em> The right side depends on <span class="arithmatex">\(t\)</span> only, so we integrate twice; the product <span class="arithmatex">\(te^{-t}\)</span> calls for integration by parts (no substitution removes the factor <span class="arithmatex">\(t\)</span>). <em>Hypotheses:</em> <span class="arithmatex">\(te^{-t}\)</span> is continuous everywhere.</p>
+<p><em>Step 1 (first integration, by parts, Theorem <a href="../../8.2/notes/#thm-parts">8.2.1</a>).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+u&amp;=t,\ dv=e^{-t}dt,\ du=dt,\ v=-e^{-t} &amp;&amp;\text{(parts)}\\
+\int te^{-t}dt&amp;=-te^{-t}+\int e^{-t}dt\\
+&amp;=-te^{-t}-e^{-t}=-(t+1)e^{-t}
+\end{aligned}\]</div>
+<p><em>Step 2 (first constant).</em> <span class="arithmatex">\(y'=-(t+1)e^{-t}+C_1\)</span>, and <span class="arithmatex">\(y'(0)=-1+C_1=0\)</span> gives <span class="arithmatex">\(C_1=1\)</span>:</p>
+<div class="arithmatex">\[y'(t)=1-(t+1)e^{-t}.\]</div>
+<p><em>Step 3 (second integration).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\int(t+1)e^{-t}dt&amp;=-(t+1)e^{-t}+\int e^{-t}dt &amp;&amp;\text{(parts, $u=t+1$)}\\
+&amp;=-(t+2)e^{-t}
+\end{aligned}\]</div>
+<p><em>Step 4 (second constant).</em> <span class="arithmatex">\(y=\int y'\,dt=t+(t+2)e^{-t}+C_2\)</span>, and <span class="arithmatex">\(y(0)=0+2+C_2=1\)</span> gives <span class="arithmatex">\(C_2=-1\)</span>.</p>
+<p><em>Step 5 (interval).</em> <span class="arithmatex">\((-\infty,\infty)\)</span>.</p>
+<p><em>Conclusion.</em></p>
 <div class="arithmatex">\[y(t)=t+(t+2)e^{-t}-1 .\]</div>
-<p>Check: <span class="arithmatex">\(y'=1+e^{-t}-(t+2)e^{-t}=1-(t+1)e^{-t}\)</span> and <span class="arithmatex">\(y''=-e^{-t}+(t+1)e^{-t}=te^{-t}\)</span>; <span class="arithmatex">\(y(0)=2-1=1\)</span> and <span class="arithmatex">\(y'(0)=1-1=0\)</span>.</p>
+<p><em>Check.</em> <span class="arithmatex">\(y'=1+e^{-t}-(t+2)e^{-t}=1-(t+1)e^{-t}\)</span> and <span class="arithmatex">\(y''=-e^{-t}+(t+1)e^{-t}=te^{-t}\)</span>; <span class="arithmatex">\(y(0)=2-1=1\)</span> and <span class="arithmatex">\(y'(0)=1-1=0\)</span>. For large <span class="arithmatex">\(t\)</span> the term <span class="arithmatex">\((t+2)e^{-t}\to0\)</span>, so the graph approaches the line <span class="arithmatex">\(y=t-1\)</span>.</p>
+<p><img alt="Diagram: \(y=t-1\)" class="calc-figure" src="../figures/notes-fig17.svg" width="483" /></p>
+<p><br>*[4pt] <em>Figure.</em> The solution has a horizontal tangent at <span class="arithmatex">\((0,1)\)</span> and approaches <span class="arithmatex">\(y=t-1\)</span>.</p>
 </div>
 <h2 id="group-4-domains">Group 4: Domains<a class="headerlink" href="#group-4-domains" title="Permanent link">&para;</a></h2>
 <div class="admonition example">
 <p class="admonition-title">Example 9.1.23: A rational right side</p>
 <p><span id="ex-b7"></span></p>
 <p>Solve <span class="arithmatex">\(y'(x)=\dfrac1{x^2-4}\)</span>, <span class="arithmatex">\(y(3)=0\)</span>, and find the domain.</p>
-<p><strong>Solution.</strong> By partial fractions (Section 8.5), <span class="arithmatex">\(\dfrac1{x^2-4}=\dfrac14\left(\dfrac1{x-2}-\dfrac1{x+2}\right)\)</span>, because <span class="arithmatex">\(\frac14\cdot\frac{(x+2)-(x-2)}{x^2-4}=\frac14\cdot\frac4{x^2-4}\)</span>. Hence <span class="arithmatex">\(y=\frac14\ln\abs{x-2}-\frac14\ln\abs{x+2}+C=\frac14\ln\left|\frac{x-2}{x+2}\right|+C\)</span>. The condition: <span class="arithmatex">\(y(3)=\frac14\ln\frac15+C=0\)</span>, so <span class="arithmatex">\(C=\frac14\ln5\)</span>. For <span class="arithmatex">\(x&gt;2\)</span> the quotient is positive, so</p>
-<div class="arithmatex">\[y(x)=\frac14\ln\frac{5(x-2)}{x+2} .\]</div>
-<p>The right side is undefined at <span class="arithmatex">\(x=\pm2\)</span>, and <span class="arithmatex">\(x_0=3\)</span> lies in <span class="arithmatex">\((2,\infty)\)</span>, so the domain is <span class="arithmatex">\((2,\infty)\)</span>. Check: <span class="arithmatex">\(y'=\frac14\left(\frac1{x-2}-\frac1{x+2}\right)=\frac1{x^2-4}\)</span>.</p>
+<p><strong>Solution.</strong> <em>Asked:</em> the solution with <span class="arithmatex">\(y(3)=0\)</span> and its largest interval.</p>
+<p><em>Why this method.</em> The right side depends on <span class="arithmatex">\(x\)</span> only and is a rational function whose denominator factors into two linear factors, so partial fractions applies; a substitution <span class="arithmatex">\(u=x^2-4\)</span> fails because there is no factor <span class="arithmatex">\(x\)</span> in the numerator. <em>Hypotheses:</em> <span class="arithmatex">\(1/(x^2-4)\)</span> is continuous except at <span class="arithmatex">\(x=\pm2\)</span>; <span class="arithmatex">\(x_0=3\)</span> lies in <span class="arithmatex">\((2,\infty)\)</span>.</p>
+<p><em>Step 1 (decompose, Section 8.5).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\frac1{(x-2)(x+2)}&amp;=\frac{\alpha}{x-2}+\frac{\beta}{x+2}\\
+1&amp;=\alpha(x+2)+\beta(x-2)\\
+x=2:&amp;\quad 1=4\alpha,\ \alpha=\tfrac14;\qquad x=-2:\quad 1=-4\beta,\ \beta=-\tfrac14
+\end{aligned}\]</div>
+<p><em>Step 2 (integrate).</em></p>
+<div class="arithmatex">\[y=\frac14\ln\abs{x-2}-\frac14\ln\abs{x+2}+C=\frac14\ln\left|\frac{x-2}{x+2}\right|+C .\]</div>
+<p><em>Step 3 (constant).</em> <span class="arithmatex">\(y(3)=\frac14\ln\frac15+C=0\)</span>, so <span class="arithmatex">\(C=-\frac14\ln\frac15=\frac14\ln5\)</span>.</p>
+<p><em>Step 4 (simplify and interval).</em> For <span class="arithmatex">\(x&gt;2\)</span> the quotient is positive, so the bars can be dropped:</p>
+<div class="arithmatex">\[y(x)=\frac14\ln\frac{5(x-2)}{x+2},\qquad 2&lt;x&lt;\infty .\]</div>
+<p>The interval cannot reach <span class="arithmatex">\(x=2\)</span>, where the right side is undefined.</p>
+<p><em>Conclusion.</em> The solution is the formula above on <span class="arithmatex">\((2,\infty)\)</span>.</p>
+<p><em>Check.</em> <span class="arithmatex">\(y'=\frac14\left(\frac1{x-2}-\frac1{x+2}\right)=\frac1{x^2-4}\)</span>. As <span class="arithmatex">\(x\to2^+\)</span>, <span class="arithmatex">\(y\to-\infty\)</span>; as <span class="arithmatex">\(x\to\infty\)</span>, <span class="arithmatex">\(y\to\frac14\ln5\approx0.402\)</span>.</p>
+<p><img alt="Diagram: \(x=2\); \(y\approx0.40\)" class="calc-figure" src="../figures/notes-fig18.svg" width="542" /></p>
+<p><br>*[4pt] <em>Figure.</em> The solution lives to the right of the line <span class="arithmatex">\(x=2\)</span>.</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 9.1.24: A secant derivative</p>
 <p><span id="ex-b8"></span></p>
 <p>Solve <span class="arithmatex">\(y'(t)=3\sec t\tan t\)</span>, <span class="arithmatex">\(y(2\pi)=5\)</span>, and find the domain.</p>
-<p><strong>Solution.</strong> Since <span class="arithmatex">\(\frac d{dt}\sec t=\sec t\tan t\)</span>, <span class="arithmatex">\(y=3\sec t+C\)</span>. The condition: <span class="arithmatex">\(y(2\pi)=3\sec2\pi+C=3+C=5\)</span>, so <span class="arithmatex">\(C=2\)</span> and <span class="arithmatex">\(y(t)=3\sec t+2\)</span>. Check: <span class="arithmatex">\(y'=3\sec t\tan t\)</span>. Now <span class="arithmatex">\(\sec t\)</span> is undefined where <span class="arithmatex">\(\cos t=0\)</span>, at <span class="arithmatex">\(t=\frac{3\pi}2\)</span> and <span class="arithmatex">\(\frac{5\pi}2\)</span> among others; <span class="arithmatex">\(2\pi\)</span> lies between them, so the domain is <span class="arithmatex">\(\left(\frac{3\pi}2,\frac{5\pi}2\right)\)</span>.</p>
+<p><strong>Solution.</strong> <em>Asked:</em> the solution with <span class="arithmatex">\(y(2\pi)=5\)</span> and its domain.</p>
+<p><em>Why this method.</em> The right side is <span class="arithmatex">\(3\)</span> times the derivative of <span class="arithmatex">\(\sec t\)</span>, so no substitution is needed. <em>Hypotheses:</em> <span class="arithmatex">\(3\sec t\tan t\)</span> is continuous where <span class="arithmatex">\(\cos t\ne0\)</span>, in particular on an interval around <span class="arithmatex">\(2\pi\)</span>.</p>
+<p><em>Step 1 (integrate).</em> Since <span class="arithmatex">\(\frac d{dt}\sec t=\sec t\tan t\)</span>,</p>
+<div class="arithmatex">\[y=3\sec t+C .\]</div>
+<p><em>Step 2 (constant).</em> <span class="arithmatex">\(\sec2\pi=1/\cos2\pi=1\)</span>, so <span class="arithmatex">\(y(2\pi)=3+C=5\)</span> and <span class="arithmatex">\(C=2\)</span>.</p>
+<p><em>Step 3 (interval).</em> <span class="arithmatex">\(\sec t\)</span> is undefined at <span class="arithmatex">\(t=\frac{3\pi}2\)</span> and at <span class="arithmatex">\(t=\frac{5\pi}2\)</span> (both have <span class="arithmatex">\(\cos t=0\)</span>), and it is defined between them. Since <span class="arithmatex">\(\frac{3\pi}2&lt;2\pi&lt;\frac{5\pi}2\)</span>, the domain is <span class="arithmatex">\(\left(\frac{3\pi}2,\frac{5\pi}2\right)\)</span>.</p>
+<p><em>Conclusion.</em> <span class="arithmatex">\(y(t)=3\sec t+2\)</span> on <span class="arithmatex">\(\left(\frac{3\pi}2,\frac{5\pi}2\right)\)</span>.</p>
+<p><em>Check.</em> <span class="arithmatex">\(y'=3\sec t\tan t\)</span> and <span class="arithmatex">\(y(2\pi)=5\)</span>.</p>
+<p><img alt="Diagram: \(3\pi/2\); \(5\pi/2\)" class="calc-figure" src="../figures/notes-fig19.svg" width="624" /></p>
+<p><br>*[4pt] <em>Figure.</em> Only the branch between the two asymptotes contains the point <span class="arithmatex">\((2\pi,5)\)</span>.</p>
 </div>
 <h2 id="group-5-motion-under-gravity">Group 5: Motion under gravity<a class="headerlink" href="#group-5-motion-under-gravity" title="Permanent link">&para;</a></h2>
 <div class="admonition example">
 <p class="admonition-title">Example 9.1.25: A stone thrown down a cliff</p>
 <p><span id="ex-b9"></span></p>
 <p>A stone is thrown downward with initial speed <span class="arithmatex">\(4.9\)</span> m/s from the top of a <span class="arithmatex">\(100\)</span> m cliff. Find <span class="arithmatex">\(s(t)\)</span> (height above the ground), the time it hits the ground, and its speed then.</p>
-<p><strong>Solution.</strong> Upward is positive, so <span class="arithmatex">\(v_0=-4.9\)</span> and <span class="arithmatex">\(s_0=100\)</span>. By Example <a href="#ex-e8">9.1.14</a>, <span class="arithmatex">\(s(t)=-4.9t^2-4.9t+100\)</span> and <span class="arithmatex">\(v(t)=-9.8t-4.9\)</span>. Impact: <span class="arithmatex">\(s=0\)</span>, so <span class="arithmatex">\(4.9t^2+4.9t-100=0\)</span>, that is <span class="arithmatex">\(t^2+t-\frac{1000}{49}=0\)</span>. By the quadratic formula the positive root is <span class="arithmatex">\(t=\dfrac{-1+\sqrt{1+4000/49}}2=\dfrac{-7+\sqrt{4049}}{14}\approx4.05\)</span> s. The velocity then is <span class="arithmatex">\(v\approx-9.8(4.045)-4.9\approx-44.5\)</span> m/s: the speed is about <span class="arithmatex">\(44.5\)</span> m/s.</p>
+<p><strong>Solution.</strong> <em>Asked:</em> <span class="arithmatex">\(s(t)\)</span> in metres, the impact time (s) and the speed (m/s) at impact.</p>
+<p><em>Why this method.</em> The equation is <span class="arithmatex">\(s''=-9.8\)</span> with two initial conditions, solved by two integrations (Theorem <a href="#thm-nth">9.1.9</a>). The stone is thrown <em>downward</em>, so <span class="arithmatex">\(v_0&lt;0\)</span>; Example <a href="#ex-e8">9.1.14</a> assumed <span class="arithmatex">\(v_0&gt;0\)</span>, therefore we integrate again here instead of quoting its domain.</p>
+<p><em>Step 1 (data).</em> Upward is positive: <span class="arithmatex">\(s(0)=100\)</span>, <span class="arithmatex">\(s'(0)=-4.9\)</span>.</p>
+<p><em>Step 2 (integrate twice).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+s'(t)&amp;=-9.8t+C_1,\quad C_1=-4.9\\
+s(t)&amp;=-4.9t^2-4.9t+C_2,\quad C_2=100
+\end{aligned}\]</div>
+<p><em>Step 3 (impact: <span class="arithmatex">\(s=0\)</span>).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+4.9t^2+4.9t-100&amp;=0 &amp;&amp;\text{(multiply by $-1$)}\\
+t^2+t-\frac{1000}{49}&amp;=0 &amp;&amp;\text{(divide by $4.9$)}\\
+t&amp;=\frac{-1\pm\sqrt{1+4000/49}}2=\frac{-7\pm\sqrt{4049}}{14} &amp;&amp;\text{(quadratic formula)}
+\end{aligned}\]</div>
+<p>Only the root with <span class="arithmatex">\(+\)</span> is positive: <span class="arithmatex">\(t\approx4.05\)</span> s.</p>
+<p><em>Step 4 (speed).</em></p>
+<div class="arithmatex">\[s'(t)\approx-9.8(4.045)-4.9\approx-44.5\ \text{m/s}.\]</div>
+<p><em>Interval.</em> The model holds for <span class="arithmatex">\(0\le t\le\frac{-7+\sqrt{4049}}{14}\)</span>.</p>
+<p><em>Conclusion.</em> <span class="arithmatex">\(s(t)=-4.9t^2-4.9t+100\)</span>; the stone hits the ground after about <span class="arithmatex">\(4.05\)</span> s with speed about <span class="arithmatex">\(44.5\)</span> m/s.</p>
+<p><em>Check.</em> Without the throw, a fall of <span class="arithmatex">\(100\)</span> m would take <span class="arithmatex">\(\sqrt{100/4.9}\approx4.5\)</span> s; the downward throw makes it shorter, as it should.</p>
+<p><img alt="Diagram: " class="calc-figure" src="../figures/notes-fig20.svg" width="597" /></p>
+<p><br>*[4pt] <em>Figure.</em> Height against time for the stone thrown down the cliff.</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 9.1.26: The same launch on two planets</p>
 <p><span id="ex-b10"></span></p>
 <p>A rover throws a stone upward at <span class="arithmatex">\(14.7\)</span> m/s from the ground on Earth (<span class="arithmatex">\(g=9.8\)</span>) and on Mars (<span class="arithmatex">\(g=3.7\)</span> m/s<span class="arithmatex">\(^2\)</span>). Compare the times and heights of the highest points and the landing times.</p>
-<p><strong>Solution.</strong> With <span class="arithmatex">\(s''=-g\)</span>, <span class="arithmatex">\(s(0)=0\)</span>, <span class="arithmatex">\(s'(0)=v_0\)</span> the solution is <span class="arithmatex">\(s=-\frac g2t^2+v_0t\)</span> (as in Example <a href="#ex-e8">9.1.14</a> with <span class="arithmatex">\(g\)</span> in place of <span class="arithmatex">\(9.8\)</span>). The peak is at <span class="arithmatex">\(t=\frac{v_0}g\)</span> with height <span class="arithmatex">\(\frac{v_0^2}{2g}\)</span>; the landing time is <span class="arithmatex">\(\frac{2v_0}g\)</span> (<span class="arithmatex">\(s=t\left(v_0-\frac g2t\right)=0\)</span>). Earth: peak at <span class="arithmatex">\(\frac{14.7}{9.8}=1.5\)</span> s, height <span class="arithmatex">\(\frac{14.7^2}{19.6}=11.025\)</span> m, landing at <span class="arithmatex">\(3\)</span> s. Mars: peak at <span class="arithmatex">\(\frac{14.7}{3.7}\approx3.97\)</span> s, height <span class="arithmatex">\(\frac{14.7^2}{7.4}\approx29.2\)</span> m, landing at about <span class="arithmatex">\(7.95\)</span> s. The height is inversely proportional to <span class="arithmatex">\(g\)</span>: Mars’ <span class="arithmatex">\(g\)</span> is smaller by the factor <span class="arithmatex">\(\frac{3.7}{9.8}\)</span>, so the stone goes <span class="arithmatex">\(\frac{9.8}{3.7}\approx2.65\)</span> times higher.</p>
+<p><strong>Solution.</strong> <em>Asked:</em> peak time and height and landing time on each planet, and a comparison.</p>
+<p><em>Why this method.</em> Solve once with a general <span class="arithmatex">\(g&gt;0\)</span>, then substitute the two values. Here <span class="arithmatex">\(v_0=14.7&gt;0\)</span> and <span class="arithmatex">\(s_0=0\)</span>.</p>
+<p><em>Step 1 (integrate).</em> <span class="arithmatex">\(s''=-g\)</span>, <span class="arithmatex">\(s'(0)=v_0\)</span>, <span class="arithmatex">\(s(0)=0\)</span> give</p>
+<div class="arithmatex">\[s'(t)=-gt+v_0,\qquad s(t)=-\frac g2t^2+v_0t .\]</div>
+<p><em>Step 2 (general results).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+s'(t)=0&amp;\ \Rightarrow\ t=\frac{v_0}g &amp;&amp;\text{(peak time)}\\
+s\!\left(\frac{v_0}g\right)&amp;=-\frac{v_0^2}{2g}+\frac{v_0^2}g=\frac{v_0^2}{2g} &amp;&amp;\text{(peak height)}\\
+s=t\left(v_0-\frac g2t\right)=0&amp;\ \Rightarrow\ t=\frac{2v_0}g &amp;&amp;\text{(landing)}
+\end{aligned}\]</div>
+<p><em>Step 3 (Earth, <span class="arithmatex">\(g=9.8\)</span>).</em> Peak at <span class="arithmatex">\(\frac{14.7}{9.8}=1.5\)</span> s, height <span class="arithmatex">\(\frac{14.7^2}{19.6}=11.025\)</span> m, landing at <span class="arithmatex">\(3\)</span> s.</p>
+<p><em>Step 4 (Mars, <span class="arithmatex">\(g=3.7\)</span>).</em> Peak at <span class="arithmatex">\(\frac{14.7}{3.7}\approx3.97\)</span> s, height <span class="arithmatex">\(\frac{14.7^2}{7.4}\approx29.2\)</span> m, landing at about <span class="arithmatex">\(7.95\)</span> s.</p>
+<p><em>Interval.</em> <span class="arithmatex">\(0\le t\le 2v_0/g\)</span>: <span class="arithmatex">\([0,3]\)</span> on Earth, about <span class="arithmatex">\([0,7.95]\)</span> on Mars.</p>
+<p><em>Conclusion.</em> The height is inversely proportional to <span class="arithmatex">\(g\)</span>, so on Mars the stone goes <span class="arithmatex">\(\frac{9.8}{3.7}\approx2.65\)</span> times higher and also stays aloft that many times longer.</p>
+<p><em>Check.</em> <span class="arithmatex">\(11.025\times2.65\approx29.2\)</span>.</p>
+<p><img alt="Diagram: Earth; Mars" class="calc-figure" src="../figures/notes-fig21.svg" width="639" /></p>
+<p><br>*[4pt] <em>Figure.</em> The same launch on Earth and on Mars.</p>
 </div>
 <h2 id="group-6-models-checked-by-substitution">Group 6: Models checked by substitution<a class="headerlink" href="#group-6-models-checked-by-substitution" title="Permanent link">&para;</a></h2>
 <div class="admonition example">
 <p class="admonition-title">Example 9.1.27: Newton’s law of cooling</p>
 <p><span id="ex-b11"></span></p>
 <p>The temperature <span class="arithmatex">\(T(t)\)</span> of a cup of coffee in a room at <span class="arithmatex">\(A=22^\circ\)</span>C obeys <span class="arithmatex">\(T'=-k(T-A)\)</span>. (a) Verify that <span class="arithmatex">\(T(t)=(T_0-A)e^{-kt}+A\)</span> solves it with <span class="arithmatex">\(T(0)=T_0\)</span>. (b) With <span class="arithmatex">\(T_0=90\)</span> and <span class="arithmatex">\(k=0.1\)</span> per minute, when does the coffee reach <span class="arithmatex">\(40^\circ\)</span>C?</p>
-<p><strong>Solution.</strong> (a) <span class="arithmatex">\(T'(t)=-k(T_0-A)e^{-kt}\)</span> and <span class="arithmatex">\(-k(T-A)=-k(T_0-A)e^{-kt}\)</span>: equal. And <span class="arithmatex">\(T(0)=T_0-A+A=T_0\)</span>. (b) <span class="arithmatex">\(T(t)=68e^{-0.1t}+22=40\)</span> gives <span class="arithmatex">\(e^{-0.1t}=\frac{18}{68}=\frac9{34}\)</span>, so <span class="arithmatex">\(t=10\ln\frac{34}9\approx13.3\)</span> minutes. As <span class="arithmatex">\(t\to\infty\)</span>, <span class="arithmatex">\(T\to22\)</span>.</p>
+<p><strong>Solution.</strong> <em>Asked:</em> a verification, and the time (min) at which the coffee is at <span class="arithmatex">\(40^\circ\)</span>C.</p>
+<p><em>Why this method.</em> The formula is given, so we substitute; then an exponential equation is solved with a logarithm. <em>Hypotheses:</em> <span class="arithmatex">\(k&gt;0\)</span> is constant; <span class="arithmatex">\(T_0-A\)</span> may have either sign; <span class="arithmatex">\(t\ge0\)</span>.</p>
+<p><em>(a) Step 1 (left side).</em></p>
+<div class="arithmatex">\[T'(t)=(T_0-A)\cdot(-k)e^{-kt}+0=-k(T_0-A)e^{-kt}.\]</div>
+<p><em>Step 2 (right side).</em></p>
+<div class="arithmatex">\[-k(T-A)=-k\bigl((T_0-A)e^{-kt}+A-A\bigr)=-k(T_0-A)e^{-kt}.\]</div>
+<p>The sides are equal. <em>Step 3 (condition).</em> <span class="arithmatex">\(T(0)=(T_0-A)\cdot1+A=T_0\)</span>.</p>
+<p><em>(b) Step 4.</em> With <span class="arithmatex">\(T_0=90\)</span>, <span class="arithmatex">\(A=22\)</span>, <span class="arithmatex">\(k=0.1\)</span>: <span class="arithmatex">\(T(t)=68e^{-0.1t}+22\)</span>.</p>
+<div class="arithmatex">\[\begin{aligned}
+68e^{-0.1t}+22&amp;=40\\
+e^{-0.1t}&amp;=\frac{18}{68}=\frac9{34} &amp;&amp;\text{(subtract $22$, divide by $68$)}\\
+t&amp;=-10\ln\frac9{34}=10\ln\frac{34}9\approx13.3 &amp;&amp;\text{(take $\ln$)}
+\end{aligned}\]</div>
+<p><em>Interval.</em> <span class="arithmatex">\(t\ge0\)</span> (the formula itself solves the equation for all <span class="arithmatex">\(t\)</span>).</p>
+<p><em>Conclusion.</em> The coffee reaches <span class="arithmatex">\(40^\circ\)</span>C after about <span class="arithmatex">\(13.3\)</span> minutes; as <span class="arithmatex">\(t\to\infty\)</span>, <span class="arithmatex">\(T\to22^\circ\)</span>C, the room temperature.</p>
+<p><em>Check.</em> <span class="arithmatex">\(T'(0)=-0.1\cdot68=-6.8^\circ\)</span>C per minute: it cools fastest at the start.</p>
+<p><img alt="Diagram: \(22\)" class="calc-figure" src="../figures/notes-fig22.svg" width="622" /></p>
+<p><br>*[4pt] <em>Figure.</em> Cooling from <span class="arithmatex">\(90^\circ\)</span>C toward the room temperature.</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 9.1.28: Logistic growth</p>
 <p><span id="ex-b12"></span></p>
 <p>Show that <span class="arithmatex">\(P(t)=\dfrac{400}{1+7e^{-0.3t}}\)</span> solves <span class="arithmatex">\(P'=0.3P\left(1-\dfrac P{400}\right)\)</span>, and find <span class="arithmatex">\(P(0)\)</span>, the time at which <span class="arithmatex">\(P=200\)</span>, and the largest value of <span class="arithmatex">\(P'\)</span>.</p>
-<p><strong>Solution.</strong> Let <span class="arithmatex">\(E=e^{-0.3t}\)</span>, so <span class="arithmatex">\(E'=-0.3E\)</span>. Then <span class="arithmatex">\(P=400(1+7E)^{-1}\)</span> and <span class="arithmatex">\(P'=-400(1+7E)^{-2}\cdot7E'=\dfrac{840E}{(1+7E)^2}\)</span>. On the other side, <span class="arithmatex">\(1-\frac P{400}=1-\frac1{1+7E}=\frac{7E}{1+7E}\)</span>, so <span class="arithmatex">\(0.3P\left(1-\frac P{400}\right)=0.3\cdot\frac{400}{1+7E}\cdot\frac{7E}{1+7E}=\frac{840E}{(1+7E)^2}\)</span>. Equal. Next, <span class="arithmatex">\(P(0)=\frac{400}{1+7}=50\)</span>. <span class="arithmatex">\(P=200\)</span> when <span class="arithmatex">\(1+7E=2\)</span>, so <span class="arithmatex">\(E=\frac17\)</span> and <span class="arithmatex">\(t=\frac{\ln7}{0.3}\approx6.49\)</span>. The growth rate <span class="arithmatex">\(0.3P(1-P/400)\)</span> is a downward parabola in <span class="arithmatex">\(P\)</span> with zeros at <span class="arithmatex">\(0\)</span> and <span class="arithmatex">\(400\)</span>, so its largest value is at <span class="arithmatex">\(P=200\)</span>: <span class="arithmatex">\(0.3\cdot200\cdot\frac12=30\)</span>, reached at <span class="arithmatex">\(t\approx6.49\)</span>.</p>
+<p><strong>Solution.</strong> <em>Asked:</em> a verification, <span class="arithmatex">\(P(0)\)</span>, the time when <span class="arithmatex">\(P=200\)</span>, and the largest growth rate.</p>
+<p><em>Why this method.</em> The formula is given, so we substitute. We name <span class="arithmatex">\(E=e^{-0.3t}\)</span> to keep the algebra short. <em>Hypotheses:</em> <span class="arithmatex">\(E&gt;0\)</span>, so <span class="arithmatex">\(1+7E&gt;1\)</span> and <span class="arithmatex">\(P\)</span> is defined for all <span class="arithmatex">\(t\)</span>, with <span class="arithmatex">\(0&lt;P&lt;400\)</span>.</p>
+<p><em>Step 1 (left side).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+E'&amp;=-0.3E &amp;&amp;\text{(Chain Rule)}\\
+P&amp;=400(1+7E)^{-1}\\
+P'&amp;=-400(1+7E)^{-2}\cdot7E' &amp;&amp;\text{(Chain Rule)}\\
+&amp;=\frac{-400\cdot7\cdot(-0.3E)}{(1+7E)^2}=\frac{840E}{(1+7E)^2}
+\end{aligned}\]</div>
+<p><em>Step 2 (right side).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+1-\frac P{400}&amp;=1-\frac1{1+7E}=\frac{7E}{1+7E} &amp;&amp;\text{(common denominator)}\\
+0.3P\left(1-\frac P{400}\right)&amp;=0.3\cdot\frac{400}{1+7E}\cdot\frac{7E}{1+7E}=\frac{840E}{(1+7E)^2}
+\end{aligned}\]</div>
+<p>The sides agree.</p>
+<p><em>Step 3 (values).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+P(0)&amp;=\frac{400}{1+7}=50\\
+P=200&amp;\iff 1+7E=2\iff E=\tfrac17\\
+e^{-0.3t}=\tfrac17&amp;\iff t=\frac{\ln7}{0.3}\approx6.49
+\end{aligned}\]</div>
+<p><em>Step 4 (largest <span class="arithmatex">\(P'\)</span>).</em> <span class="arithmatex">\(P'=0.3P\left(1-\frac P{400}\right)\)</span> is a downward parabola in <span class="arithmatex">\(P\)</span> with zeros <span class="arithmatex">\(0\)</span> and <span class="arithmatex">\(400\)</span>, so its maximum is at the midpoint <span class="arithmatex">\(P=200\)</span>:</p>
+<div class="arithmatex">\[0.3\cdot200\cdot\tfrac12=30,\quad\text{reached at }t\approx6.49 .\]</div>
+<p><em>Interval.</em> <span class="arithmatex">\((-\infty,\infty)\)</span>; as a population model, <span class="arithmatex">\(t\ge0\)</span>.</p>
+<p><em>Conclusion.</em> <span class="arithmatex">\(P(0)=50\)</span>, <span class="arithmatex">\(P=200\)</span> at <span class="arithmatex">\(t\approx6.49\)</span>, and the largest growth rate is <span class="arithmatex">\(30\)</span> (individuals per unit of time).</p>
+<p><em>Check.</em> <span class="arithmatex">\(P'(0)=0.3\cdot50\cdot(1-\frac18)=13.125\)</span>, less than the maximum <span class="arithmatex">\(30\)</span>, and <span class="arithmatex">\(840/8^2=13.125\)</span>.</p>
+<p><img alt="Diagram: \(400\)" class="calc-figure" src="../figures/notes-fig23.svg" width="566" /></p>
+<p><br>*[4pt] <em>Figure.</em> Logistic growth; the curve is steepest at the height <span class="arithmatex">\(200\)</span>.</p>
 </div>
 <h2 id="group-7-proofs">Group 7: Proofs<a class="headerlink" href="#group-7-proofs" title="Permanent link">&para;</a></h2>
 <div class="admonition example">
 <p class="admonition-title">Example 9.1.29: Linear combinations (unwind a definition)</p>
 <p><span id="ex-b13"></span></p>
 <p>Prove: if <span class="arithmatex">\(y_1,y_2\)</span> both solve <span class="arithmatex">\(y''+p(t)\,y'+q(t)\,y=0\)</span> on an interval <span class="arithmatex">\(I\)</span>, then so does <span class="arithmatex">\(3y_1-2y_2\)</span>. Check with <span class="arithmatex">\(y''+9y=0\)</span>, <span class="arithmatex">\(y_1=\cos3t\)</span>, <span class="arithmatex">\(y_2=\sin3t\)</span>.</p>
-<p><strong>Plan.</strong> Write the equation as <span class="arithmatex">\(L[y]=0\)</span> and use the sum and constant-multiple rules. <strong>Proof.</strong> Let <span class="arithmatex">\(y=3y_1-2y_2\)</span>. Then <span class="arithmatex">\(y'=3y_1'-2y_2'\)</span> and <span class="arithmatex">\(y''=3y_1''-2y_2''\)</span>. So <span class="arithmatex">\(y''+py'+qy=3\left(y_1''+py_1'+qy_1\right)-2\left(y_2''+py_2'+qy_2\right)=3\cdot0-2\cdot0=0\)</span> on <span class="arithmatex">\(I\)</span>. <em>Check.</em> <span class="arithmatex">\(y=3\cos3t-2\sin3t\)</span>: <span class="arithmatex">\(y''=-27\cos3t+18\sin3t=-9y\)</span>, so <span class="arithmatex">\(y''+9y=0\)</span>. <em>Common mistake:</em> the same argument does not work for <span class="arithmatex">\(y''+y^2=0\)</span>, because <span class="arithmatex">\((3y_1-2y_2)^2\ne3y_1^2-2y_2^2\)</span>.</p>
+<p><strong>Plan.</strong> Write the equation as <span class="arithmatex">\(L[y]=0\)</span> and use the sum and constant-multiple rules.</p>
+<p><strong>Proof.</strong> <em>Step 1 (what is given).</em> <span class="arithmatex">\(y_1,y_2\)</span> are twice differentiable on <span class="arithmatex">\(I\)</span>, and for <span class="arithmatex">\(i=1,2\)</span>: <span class="arithmatex">\(y_i''+p\,y_i'+q\,y_i=0\)</span> on <span class="arithmatex">\(I\)</span>.</p>
+<p><em>Step 2 (differentiate).</em> Let <span class="arithmatex">\(y=3y_1-2y_2\)</span>. By the sum and constant-multiple rules, <span class="arithmatex">\(y'=3y_1'-2y_2'\)</span> and <span class="arithmatex">\(y''=3y_1''-2y_2''\)</span>.</p>
+<p><em>Step 3 (substitute and regroup).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+y''+py'+qy&amp;=(3y_1''-2y_2'')+p(3y_1'-2y_2')+q(3y_1-2y_2)\\
+&amp;=3\left(y_1''+py_1'+qy_1\right)-2\left(y_2''+py_2'+qy_2\right) &amp;&amp;\text{(collect $y_1$ and $y_2$)}\\
+&amp;=3\cdot0-2\cdot0=0 &amp;&amp;\text{(Step 1)}
+\end{aligned}\]</div>
+<p><em>Conclusion.</em> <span class="arithmatex">\(y=3y_1-2y_2\)</span> is a solution on <span class="arithmatex">\(I\)</span>.</p>
+<p><em>Check.</em> For <span class="arithmatex">\(y''+9y=0\)</span>, take <span class="arithmatex">\(y=3\cos3t-2\sin3t\)</span>:</p>
+<div class="arithmatex">\[\begin{aligned}
+y'&amp;=-9\sin3t-6\cos3t\\
+y''&amp;=-27\cos3t+18\sin3t=-9y
+\end{aligned}\]</div>
+<p>so <span class="arithmatex">\(y''+9y=0\)</span>. <em>Common mistake:</em> the same argument does not work for <span class="arithmatex">\(y''+y^2=0\)</span>, because <span class="arithmatex">\((3y_1-2y_2)^2\ne3y_1^2-2y_2^2\)</span>. For example, with <span class="arithmatex">\(y_1=y_2=1\)</span> the left side is <span class="arithmatex">\(1\)</span> and also the right side is <span class="arithmatex">\(1\)</span>, but with <span class="arithmatex">\(y_1=1\)</span>, <span class="arithmatex">\(y_2=2\)</span> they are <span class="arithmatex">\(1\)</span> and <span class="arithmatex">\(-5\)</span>.</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 9.1.30: Solutions of <span class="arithmatex">\(y'''=0\)</span> (use an earlier theorem)</p>
 <p><span id="ex-b14"></span></p>
 <p>Prove that every solution of <span class="arithmatex">\(y'''=0\)</span> on <span class="arithmatex">\((-\infty,\infty)\)</span> is a polynomial of degree at most <span class="arithmatex">\(2\)</span>. Find the solution with <span class="arithmatex">\(y(1)=2\)</span>, <span class="arithmatex">\(y'(1)=-1\)</span>, <span class="arithmatex">\(y''(1)=6\)</span>.</p>
-<p><strong>Plan.</strong> Show that for any prescribed values the polynomial family contains a solution, then use the uniqueness in Theorem <a href="#thm-nth">9.1.9</a>. <strong>Proof.</strong> Let <span class="arithmatex">\(y\)</span> be any solution and put <span class="arithmatex">\(b_0=y(1)\)</span>, <span class="arithmatex">\(b_1=y'(1)\)</span>, <span class="arithmatex">\(b_2=y''(1)\)</span>. The polynomial <span class="arithmatex">\(P(t)=b_0+b_1(t-1)+\frac{b_2}2(t-1)^2\)</span> satisfies <span class="arithmatex">\(P'''=0\)</span>, <span class="arithmatex">\(P(1)=b_0\)</span>, <span class="arithmatex">\(P'(1)=b_1\)</span>, <span class="arithmatex">\(P''(1)=b_2\)</span>. So <span class="arithmatex">\(P\)</span> and <span class="arithmatex">\(y\)</span> solve the same IVP with <span class="arithmatex">\(f=0\)</span> (continuous on <span class="arithmatex">\((-\infty,\infty)\)</span>), and by the uniqueness in Theorem <a href="#thm-nth">9.1.9</a>, <span class="arithmatex">\(y=P\)</span>. <em>The IVP:</em> <span class="arithmatex">\(P(t)=2-(t-1)+3(t-1)^2=3t^2-7t+6\)</span>. <em>Check:</em> <span class="arithmatex">\(P(1)=3-7+6=2\)</span>, <span class="arithmatex">\(P'(t)=6t-7\)</span> gives <span class="arithmatex">\(P'(1)=-1\)</span>, <span class="arithmatex">\(P''=6\)</span>.</p>
+<p><strong>Plan.</strong> Show that for any prescribed values the polynomial family contains a solution, then use the uniqueness in Theorem <a href="#thm-nth">9.1.9</a>.</p>
+<p><strong>Proof.</strong> <em>Step 1 (name the data).</em> Let <span class="arithmatex">\(y\)</span> be any solution of <span class="arithmatex">\(y'''=0\)</span> on <span class="arithmatex">\((-\infty,\infty)\)</span> and put <span class="arithmatex">\(b_0=y(1)\)</span>, <span class="arithmatex">\(b_1=y'(1)\)</span>, <span class="arithmatex">\(b_2=y''(1)\)</span>.</p>
+<p><em>Step 2 (build a polynomial with the same data).</em> Let <span class="arithmatex">\(P(t)=b_0+b_1(t-1)+\frac{b_2}2(t-1)^2\)</span>. Then</p>
+<div class="arithmatex">\[\begin{aligned}
+P'(t)&amp;=b_1+b_2(t-1),&amp; P''(t)&amp;=b_2,&amp; P'''(t)&amp;=0,
+\end{aligned}\]</div>
+<p>so <span class="arithmatex">\(P(1)=b_0\)</span>, <span class="arithmatex">\(P'(1)=b_1\)</span>, <span class="arithmatex">\(P''(1)=b_2\)</span>.</p>
+<p><em>Step 3 (uniqueness).</em> Both <span class="arithmatex">\(y\)</span> and <span class="arithmatex">\(P\)</span> solve the IVP <span class="arithmatex">\(y'''=f(t)\)</span> with <span class="arithmatex">\(f=0\)</span> (continuous on <span class="arithmatex">\((-\infty,\infty)\)</span>) and data <span class="arithmatex">\(b_0,b_1,b_2\)</span> at <span class="arithmatex">\(t_0=1\)</span>. By Theorem <a href="#thm-nth">9.1.9</a> there is only one solution, so <span class="arithmatex">\(y=P\)</span>: a polynomial of degree at most <span class="arithmatex">\(2\)</span>.</p>
+<p><em>Step 4 (the particular solution).</em> With <span class="arithmatex">\(b_0=2\)</span>, <span class="arithmatex">\(b_1=-1\)</span>, <span class="arithmatex">\(b_2=6\)</span>:</p>
+<div class="arithmatex">\[\begin{aligned}
+P(t)&amp;=2-(t-1)+3(t-1)^2\\
+&amp;=2-t+1+3t^2-6t+3=3t^2-7t+6
+\end{aligned}\]</div>
+<p><em>Check.</em> <span class="arithmatex">\(P(1)=3-7+6=2\)</span>, <span class="arithmatex">\(P'(t)=6t-7\)</span> gives <span class="arithmatex">\(P'(1)=-1\)</span>, <span class="arithmatex">\(P''=6\)</span>. <em>Common mistake:</em> checking that <span class="arithmatex">\(P\)</span> solves <span class="arithmatex">\(y'''=0\)</span> is not enough; it does not show that there is no <em>other</em> solution. That is the job of Step 3.</p>
+<p><img alt="Diagram: slope \(-1\)" class="calc-figure" src="../figures/notes-fig24.svg" width="438" /></p>
+<p><br>*[4pt] <em>Figure.</em> <span class="arithmatex">\(P(t)=3t^2-7t+6\)</span> with its tangent line at <span class="arithmatex">\(t=1\)</span>.</p>
 </div>
 <h2 id="answers-and-discussion">Answers and discussion<a class="headerlink" href="#answers-and-discussion" title="Permanent link">&para;</a></h2>
-<p><strong>Knowledge Check <a href="#kc-kcord">9.1.1</a>.</strong> (i) Order <span class="arithmatex">\(2\)</span>, linear. (ii) Order <span class="arithmatex">\(1\)</span>, linear (the right side <span class="arithmatex">\(y+t^2\)</span> is first degree in <span class="arithmatex">\(y\)</span>). (iii) Order <span class="arithmatex">\(3\)</span>, nonlinear (the product <span class="arithmatex">\(y\,y'\)</span>).</p>
-<p><strong>Knowledge Check <a href="#kc-kciv">9.1.2</a>.</strong> <span class="arithmatex">\(y=-48e^{-t/4}+C\)</span> and <span class="arithmatex">\(y(0)=-48+C=-5\)</span> give <span class="arithmatex">\(C=43\)</span>: <span class="arithmatex">\(y(t)=43-48e^{-t/4}\)</span>. As <span class="arithmatex">\(t\to\infty\)</span>, <span class="arithmatex">\(y\to43\)</span> from below (since <span class="arithmatex">\(-48e^{-t/4}&lt;0\)</span>).</p>
-<p><strong>Knowledge Check <a href="#kc-kcdom">9.1.3</a>.</strong> <span class="arithmatex">\(y=3t+3t^{2/3}+C\)</span> and <span class="arithmatex">\(y(-8)=-24+3\cdot4+C=-12+C=10\)</span> give <span class="arithmatex">\(C=22\)</span>: <span class="arithmatex">\(y(t)=3t+3t^{2/3}+22\)</span>. The initial point <span class="arithmatex">\(-8\)</span> lies in <span class="arithmatex">\((-\infty,0)\)</span>, and <span class="arithmatex">\(y'\)</span> is undefined at <span class="arithmatex">\(t=0\)</span>, so the domain is <span class="arithmatex">\((-\infty,0)\)</span> (it is the left branch).</p>
+<p><strong>Knowledge Check <a href="#kc-kcord">9.1.1</a>.</strong> We find the highest derivative and then compare with the linear form of Definition <a href="#def-de">9.1.1</a>.</p>
+<ul>
+<li>
+<p>(i) <span class="arithmatex">\(y''+t\,y'=e^{-t}\)</span>: highest derivative <span class="arithmatex">\(y''\)</span>, so order <span class="arithmatex">\(2\)</span>; the coefficients <span class="arithmatex">\(1\)</span> and <span class="arithmatex">\(t\)</span> and the right side depend on <span class="arithmatex">\(t\)</span> only: <em>linear</em> (there is no term in <span class="arithmatex">\(y\)</span> itself, which is allowed).</p>
+</li>
+<li>
+<p>(ii) <span class="arithmatex">\(y'=y+t^2\)</span>: order <span class="arithmatex">\(1\)</span>; rearranged, <span class="arithmatex">\(y'-y=t^2\)</span>: <em>linear</em>. The square is on <span class="arithmatex">\(t\)</span>, not on <span class="arithmatex">\(y\)</span>.</p>
+</li>
+<li>
+<p>(iii) <span class="arithmatex">\(y'''=y\,y'\)</span>: order <span class="arithmatex">\(3\)</span>; the product <span class="arithmatex">\(y\,y'\)</span> makes it <em>nonlinear</em>.</p>
+</li>
+</ul>
+<p><strong>Knowledge Check <a href="#kc-kciv">9.1.2</a>.</strong> The general solution is that of Example <a href="#ex-e5">9.1.11</a>(a), <span class="arithmatex">\(y=-48e^{-t/4}+C\)</span>. The condition gives <span class="arithmatex">\(y(0)=-48+C=-5\)</span>, so <span class="arithmatex">\(C=43\)</span>:</p>
+<div class="arithmatex">\[y(t)=43-48e^{-t/4},\qquad -\infty&lt;t&lt;\infty .\]</div>
+<p>As <span class="arithmatex">\(t\to\infty\)</span>, <span class="arithmatex">\(e^{-t/4}\to0\)</span>, so <span class="arithmatex">\(y\to43\)</span>, from below since <span class="arithmatex">\(-48e^{-t/4}&lt;0\)</span>. <em>Check:</em> <span class="arithmatex">\(y'=12e^{-t/4}\)</span> and <span class="arithmatex">\(y(0)=43-48=-5\)</span>.</p>
+<p><strong>Knowledge Check <a href="#kc-kcdom">9.1.3</a>.</strong> Integrating as in Example <a href="#ex-e6">9.1.12</a>(a), <span class="arithmatex">\(y=3t+3t^{2/3}+C\)</span>. Here <span class="arithmatex">\((-8)^{2/3}=(\sqrt[3]{-8})^2=(-2)^2=4\)</span>, so <span class="arithmatex">\(y(-8)=-24+12+C=10\)</span> and <span class="arithmatex">\(C=22\)</span>:</p>
+<div class="arithmatex">\[y(t)=3t+3t^{2/3}+22,\qquad -\infty&lt;t&lt;0 .\]</div>
+<p>The initial point <span class="arithmatex">\(-8\)</span> lies in <span class="arithmatex">\((-\infty,0)\)</span>, and <span class="arithmatex">\(y'\)</span> is undefined at <span class="arithmatex">\(t=0\)</span>, so the domain is <span class="arithmatex">\((-\infty,0)\)</span>: this is a <em>left</em> branch. <em>Check:</em> <span class="arithmatex">\(y'=3+2t^{-1/3}\)</span>, and <span class="arithmatex">\(y(-8)=-24+12+22=10\)</span>.</p>
 
 
 
