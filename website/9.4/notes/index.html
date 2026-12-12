@@ -4317,6 +4317,12 @@
 <p>prove the solution formulas for <span class="arithmatex">\(y'=ky+b\)</span> and for <span class="arithmatex">\(y'+a(t)y=f(t)\)</span>, with uniqueness, the stability theorem and the loan-payoff theorem.</p>
 </li>
 </ul>
+<p><strong>How to read the worked solutions.</strong> Each solution says what is <em>asked</em>, why this method fits (<em>Why this method</em>) and that its <em>hypotheses</em> hold. The calculation then runs one step to a line, with the reason in brackets on the right. A solution of an initial value problem uses the <em>initial condition</em>, states the <em>largest interval</em> on which it is valid, and ends with a <em>conclusion</em> (with units where there are units) and a quick <em>check</em>. “Domain of the equation” and “time span of the model” are kept apart: a formula may make sense long after the loan is paid or the pond is empty.</p>
+<p><strong>What is assumed and what is quoted.</strong> <em>Quoted from Calculus I:</em> the derivative rules (including the Product and Chain Rules), the properties of <span class="arithmatex">\(\exp\)</span> and <span class="arithmatex">\(\ln\)</span>, the Intermediate and Mean Value Theorems, and the Fundamental Theorem of Calculus. <em>Used from earlier sections and chapters:</em> a function with derivative <span class="arithmatex">\(0\)</span> on an interval is constant and the solutions of <span class="arithmatex">\(y'=f(t)\)</span> (Theorem <a href="../../9.1/notes/#thm-anti">9.1.8</a>), sums of solutions of a linear equation (Theorem <a href="../../9.1/notes/#thm-lin">9.1.6</a>), Euler’s method (Definition <a href="../../9.2/notes/#def-euler">9.2.9</a> and Theorem <a href="../../9.2/notes/#thm-lin">9.2.17</a>), equilibria of separable equations (Theorem <a href="../../9.3/notes/#thm-eq">9.3.8</a>), integration by parts (Theorem <a href="../../8.2/notes/#thm-parts">8.2.1</a>) and net change (Theorem <a href="../../6.1/notes/#thm-net">6.1.14</a>). Every theorem of this section is proved in full from these facts. Nothing beyond the course is needed, and nothing is taken from the appendix.</p>
+<p><strong>Letters with two meanings.</strong> <span class="arithmatex">\(k\)</span> is the coefficient in <span class="arithmatex">\(y'=ky+b\)</span>; in Newton’s law and in drug elimination the letter <span class="arithmatex">\(k\)</span> (or <span class="arithmatex">\(k_c\)</span>, <span class="arithmatex">\(k_e\)</span>) is a <em>positive</em> constant and the coefficient is <span class="arithmatex">\(-k\)</span>. <span class="arithmatex">\(b\)</span> is the constant term of <span class="arithmatex">\(y'=ky+b\)</span>; <span class="arithmatex">\(c\)</span> is the loss rate in <span class="arithmatex">\(y'=ky-c\)</span> (so <span class="arithmatex">\(b=-c\)</span>) and also the slope of a warming room. <span class="arithmatex">\(C\)</span> is an arbitrary constant. <span class="arithmatex">\(A\)</span> is the room temperature in Newton’s law, but <span class="arithmatex">\(A(t)=\int a\)</span> in Theorem <a href="#thm-ifactor">9.4.14</a>, and <span class="arithmatex">\(A\)</span> is the initial value in Theorem <a href="../../9.2/notes/#thm-lin">9.2.17</a>. <span class="arithmatex">\(T\)</span> is a temperature, and also the time at which an amount reaches <span class="arithmatex">\(0\)</span>. <span class="arithmatex">\(P\)</span> is a payment; <span class="arithmatex">\(p(t)\)</span> is a population. <span class="arithmatex">\(g(t)\)</span> is the gap <span class="arithmatex">\(y-y^*\)</span> in Theorem <a href="#thm-stab">9.4.4</a>, but the <span class="arithmatex">\(t\)</span>-factor of a separable equation in Theorem <a href="#thm-nonsep">9.4.13</a>. <span class="arithmatex">\(h\)</span> is a step size in Euler’s method and the <span class="arithmatex">\(y\)</span>-factor in a separable equation. <span class="arithmatex">\(r\)</span> is an interest rate or a growth rate.</p>
+<p>The flowchart shows the order of work for every problem of this section.</p>
+<p><img alt="Diagram: Write the equation as \mbox{\(y'+a(t)\,y=f(t)\); \textbf{Yes:; \mbox{\(k\ne0\); \textbf{No:; Set \mbox{\(\mu=e^{\int a; Use \mbox{\)y(t_0)=y_0\(; Domain: all of \mbox{\)\mathbb{R; Check in the equation and in the initial condition; state units." class="calc-figure" src="../figures/notes-fig1.svg" width="650" /></p>
+<p><br>*[4pt] <em>Figure.</em> Solving a first-order linear equation: constant or variable coefficients, and the domain.</p>
 <h2 id="the-model-equation-ykyb">The model equation <span class="arithmatex">\(y'=ky+b\)</span><a class="headerlink" href="#the-model-equation-ykyb" title="Permanent link">&para;</a></h2>
 <p>Recall from Definition <a href="../../9.1/notes/#def-de">9.1.1</a> that a first-order equation is <em>linear</em> if it can be written <span class="arithmatex">\(y'+a(t)\,y=f(t)\)</span>. In this section we first take the simplest case, in which <span class="arithmatex">\(a\)</span> and <span class="arithmatex">\(f\)</span> are constants. It is customary to write it as follows.</p>
 <div class="admonition definition">
@@ -4387,13 +4393,79 @@
 <p><strong>(d)</strong> If <span class="arithmatex">\(y_0=-\frac bk\)</span> the solution is the equilibrium <span class="arithmatex">\(y(t)=-\frac bk\)</span> for all <span class="arithmatex">\(t\)</span>. If <span class="arithmatex">\(y_0\ne-\frac bk\)</span>, then <span class="arithmatex">\(y(t)\ne-\frac bk\)</span> for every <span class="arithmatex">\(t\)</span>.</p>
 <p>If <span class="arithmatex">\(k=0\)</span> the equation is <span class="arithmatex">\(y'=b\)</span> and its solutions are <span class="arithmatex">\(y=bt+C\)</span> (Theorem <a href="../../9.1/notes/#thm-anti">9.1.8</a>).</p>
 </div>
-<p><em>Proof.</em> (a) For <span class="arithmatex">\(y=Ce^{kt}-\frac bk\)</span> we have <span class="arithmatex">\(y'=kCe^{kt}\)</span>, and <span class="arithmatex">\(ky+b=kCe^{kt}-b+b=kCe^{kt}\)</span>. So <span class="arithmatex">\(y'=ky+b\)</span> for every <span class="arithmatex">\(t\)</span>. (b) Let <span class="arithmatex">\(y\)</span> be a solution on <span class="arithmatex">\(I\)</span> and put <span class="arithmatex">\(w(t)=e^{-kt}\left(y(t)+\frac bk\right)\)</span>. By the Product Rule and the Chain Rule, <span class="arithmatex">\(w'=e^{-kt}\left(y'-ky-b\right)=0\)</span> on <span class="arithmatex">\(I\)</span>, because <span class="arithmatex">\(-k\left(y+\frac bk\right)=-ky-b\)</span> and <span class="arithmatex">\(y\)</span> solves the equation. A function with derivative <span class="arithmatex">\(0\)</span> on an interval is constant (Theorem <a href="../../9.1/notes/#thm-anti">9.1.8</a>), so <span class="arithmatex">\(w=C\)</span> on <span class="arithmatex">\(I\)</span>, that is <span class="arithmatex">\(y=Ce^{kt}-\frac bk\)</span>. (c) By (a) and (b) every solution has the form <span class="arithmatex">\(Ce^{kt}-\frac bk\)</span> on its interval. The condition <span class="arithmatex">\(y(t_0)=y_0\)</span> gives <span class="arithmatex">\(Ce^{kt_0}=y_0+\frac bk\)</span>, so <span class="arithmatex">\(C=\left(y_0+\frac bk\right)e^{-kt_0}\)</span> is determined, and substituting it gives the stated formula, which by (a) is a solution on all of <span class="arithmatex">\((-\infty,\infty)\)</span>. Two solutions with the same <span class="arithmatex">\(C\)</span> are the same function, so the solution is unique on every interval containing <span class="arithmatex">\(t_0\)</span>. (d) With <span class="arithmatex">\(y_0=-\frac bk\)</span> the factor <span class="arithmatex">\(y_0+\frac bk\)</span> is <span class="arithmatex">\(0\)</span> and the formula is <span class="arithmatex">\(y=-\frac bk\)</span>. Otherwise <span class="arithmatex">\(y+\frac bk=\left(y_0+\frac bk\right)e^{k(t-t_0)}\)</span> is a nonzero number times an exponential, which is never <span class="arithmatex">\(0\)</span>. ◻ ∎</p>
+<p><em>Proof.</em> <em>(a) Existence.</em> For <span class="arithmatex">\(y=Ce^{kt}-\frac bk\)</span> we have <span class="arithmatex">\(y'=kCe^{kt}\)</span>, and <span class="arithmatex">\(ky+b=kCe^{kt}-b+b=kCe^{kt}\)</span>. So <span class="arithmatex">\(y'=ky+b\)</span> for every <span class="arithmatex">\(t\)</span>.</p>
+<p><em>(b) No other solutions. Step 1 (auxiliary function).</em> Let <span class="arithmatex">\(y\)</span> be a solution on <span class="arithmatex">\(I\)</span> and put <span class="arithmatex">\(w(t)=e^{-kt}\left(y(t)+\frac bk\right)\)</span>.</p>
+<p><em>Step 2 (differentiate).</em> By the Product Rule and the Chain Rule, <span class="arithmatex">\(w'=e^{-kt}\left(y'-ky-b\right)=0\)</span> on <span class="arithmatex">\(I\)</span>, because <span class="arithmatex">\(-k\left(y+\frac bk\right)=-ky-b\)</span> and <span class="arithmatex">\(y\)</span> solves the equation.</p>
+<p><em>Step 3 (conclude).</em> A function with derivative <span class="arithmatex">\(0\)</span> on an interval is constant (Theorem <a href="../../9.1/notes/#thm-anti">9.1.8</a>), so <span class="arithmatex">\(w=C\)</span> on <span class="arithmatex">\(I\)</span>, that is <span class="arithmatex">\(y=Ce^{kt}-\frac bk\)</span>.</p>
+<p><em>(c) Initial value problem. Step 1 (find <span class="arithmatex">\(C\)</span>).</em> By (a) and (b) every solution has the form <span class="arithmatex">\(Ce^{kt}-\frac bk\)</span> on its interval. The condition <span class="arithmatex">\(y(t_0)=y_0\)</span> gives <span class="arithmatex">\(Ce^{kt_0}=y_0+\frac bk\)</span>, so <span class="arithmatex">\(C=\left(y_0+\frac bk\right)e^{-kt_0}\)</span> is determined, and substituting it gives the stated formula, which by (a) is a solution on all of <span class="arithmatex">\((-\infty,\infty)\)</span>.</p>
+<p><em>Step 2 (uniqueness).</em> Two solutions with the same <span class="arithmatex">\(C\)</span> are the same function, so the solution is unique on every interval containing <span class="arithmatex">\(t_0\)</span>.</p>
+<p><em>(d) Two cases.</em> With <span class="arithmatex">\(y_0=-\frac bk\)</span> the factor <span class="arithmatex">\(y_0+\frac bk\)</span> is <span class="arithmatex">\(0\)</span> and the formula is <span class="arithmatex">\(y=-\frac bk\)</span>. Otherwise <span class="arithmatex">\(y+\frac bk=\left(y_0+\frac bk\right)e^{k(t-t_0)}\)</span> is a nonzero number times an exponential, which is never <span class="arithmatex">\(0\)</span>. ◻ ∎</p>
 <p>For a constant-coefficient equation the formula is defined for every real <span class="arithmatex">\(t\)</span>, so the domain is all of <span class="arithmatex">\(\mathbb{R}\)</span>. The context may still cut the solution off (a loan ends when its balance reaches <span class="arithmatex">\(0\)</span>), but that is a decision of the model, not of the equation. Section 9.3 showed that for <em>nonlinear</em> separable equations such as <span class="arithmatex">\(y'=ty^2\)</span> a solution can blow up at a finite time even though the coefficients are smooth; Theorem <a href="#thm-model">9.4.2</a> shows that this cannot happen here.</p>
 <div class="admonition example">
 <p class="admonition-title">Example 9.4.3: Both signs of <span class="arithmatex">\(ky+b\)</span>: <span class="arithmatex">\(y'=\dfrac12y-3\)</span></p>
 <p><span id="ex-e1"></span></p>
 <p>Find the general solution and solve the initial value problems (a) <span class="arithmatex">\(y(0)=9\)</span>, (b) <span class="arithmatex">\(y(0)=3\)</span>, (c) <span class="arithmatex">\(y(0)=6\)</span>. For each say whether <span class="arithmatex">\(ky+b\)</span> is positive or negative at <span class="arithmatex">\(t=0\)</span>.</p>
-<p><strong>Solution.</strong> Here <span class="arithmatex">\(k=\frac12\)</span> and <span class="arithmatex">\(b=-3\)</span>, so the equilibrium is <span class="arithmatex">\(y^*=-\frac bk=\frac{3}{1/2}=6\)</span>. <em>General solution.</em> Put <span class="arithmatex">\(z=y-6\)</span>. Then <span class="arithmatex">\(\frac12y-3=\frac12(y-6)=\frac12z\)</span>, so <span class="arithmatex">\(z'=\frac12z\)</span>, whose solutions are <span class="arithmatex">\(z=Ce^{t/2}\)</span> (the argument of the derivation above, with <span class="arithmatex">\(k=\frac12\)</span>). Hence <span class="arithmatex">\(y=6+Ce^{t/2}\)</span>, <span class="arithmatex">\(C\in\mathbb{R}\)</span>. Check: <span class="arithmatex">\(y'=\frac C2e^{t/2}\)</span> and <span class="arithmatex">\(\frac12y-3=3+\frac C2e^{t/2}-3=\frac C2e^{t/2}\)</span>. (a) <span class="arithmatex">\(y(0)=9\)</span>: <span class="arithmatex">\(6+C=9\)</span>, so <span class="arithmatex">\(C=3\)</span> and <span class="arithmatex">\(y=6+3e^{t/2}\)</span>. At <span class="arithmatex">\(t=0\)</span>, <span class="arithmatex">\(ky+b=\frac12\cdot9-3=\frac32&gt;0\)</span>. The solution lies above the equilibrium and increases without bound. (b) <span class="arithmatex">\(y(0)=3\)</span>: <span class="arithmatex">\(6+C=3\)</span>, so <span class="arithmatex">\(C=-3\)</span> and <span class="arithmatex">\(y=6-3e^{t/2}\)</span>. At <span class="arithmatex">\(t=0\)</span>, <span class="arithmatex">\(ky+b=\frac12\cdot3-3=-\frac32&lt;0\)</span>. This is the case that the book treats separately; the formula is the same, with <span class="arithmatex">\(C&lt;0\)</span>. The solution lies below the equilibrium and decreases without bound. (c) <span class="arithmatex">\(y(0)=6\)</span>: <span class="arithmatex">\(C=0\)</span> and <span class="arithmatex">\(y=6\)</span> for all <span class="arithmatex">\(t\)</span> (the equilibrium), with <span class="arithmatex">\(ky+b=0\)</span>. <em>Alternative: separate and integrate.</em> Write <span class="arithmatex">\(y'=\frac12y-3=\frac12(y-6)\)</span>; the equilibrium <span class="arithmatex">\(y=6\)</span> is a solution. For <span class="arithmatex">\(y\ne6\)</span> separate: <span class="arithmatex">\(\dfrac{dy}{y-6}=\dfrac12\,dt\)</span>. Integrate (substitution <span class="arithmatex">\(u=y-6\)</span> on the left): <span class="arithmatex">\(\ln\lvert y-6\rvert=\frac t2+c\)</span>. Exponentiate: <span class="arithmatex">\(\lvert y-6\rvert=e^ce^{t/2}\)</span>, so <span class="arithmatex">\(y-6=Ce^{t/2}\)</span> with <span class="arithmatex">\(C=\pm e^c\)</span>. The sign of <span class="arithmatex">\(C\)</span> is the sign of <span class="arithmatex">\(y-6\)</span>: <span class="arithmatex">\(C&gt;0\)</span> above the equilibrium (part (a)) and <span class="arithmatex">\(C&lt;0\)</span> below it (part (b), where <span class="arithmatex">\(ky+b&lt;0\)</span>); the absolute value is what lets one formula cover both cases. <span class="arithmatex">\(C=0\)</span> is the equilibrium that the division removed (part (c)). Check: <span class="arithmatex">\(\frac{y'}{y-6}=\frac{\frac C2e^{t/2}}{Ce^{t/2}}=\frac12\)</span>. All three are defined on <span class="arithmatex">\((-\infty,\infty)\)</span> by Theorem <a href="#thm-model">9.4.2</a>(c). The three solutions never meet, as Theorem <a href="#thm-model">9.4.2</a>(d) says: <span class="arithmatex">\(y-6\)</span> keeps its sign.</p>
+<p><strong>Solution.</strong> <em>Asked:</em> the family of all solutions, three particular solutions, and the sign of <span class="arithmatex">\(ky+b\)</span> for each.</p>
+<p><em>Why this method.</em> The coefficients are constants, so this is <span class="arithmatex">\(y'=ky+b\)</span> with <span class="arithmatex">\(k=\frac12\)</span>, <span class="arithmatex">\(b=-3\)</span>; shifting by the equilibrium removes <span class="arithmatex">\(b\)</span> and needs no case distinction. <em>Hypotheses:</em> <span class="arithmatex">\(k=\frac12\ne0\)</span>, so the equilibrium exists.</p>
+<p><em>Step 1 (general solution).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+y^*&amp;=-\frac bk=\frac{3}{1/2}=6 &amp;&amp;\text{(equilibrium)}\\
+z&amp;=y-6,\qquad z'=y' &amp;&amp;\text{(shift)}\\
+\tfrac12y-3&amp;=\tfrac12(y-6)=\tfrac12z &amp;&amp;\text{(factor)}\\
+z'&amp;=\tfrac12z &amp;&amp;\text{(substitute)}\\
+z&amp;=Ce^{t/2} &amp;&amp;\text{(derivation above with $k=\tfrac12$)}\\
+y&amp;=6+Ce^{t/2},\qquad C\in\mathbb{R} &amp;&amp;\text{(undo the shift)}
+\end{aligned}\]</div>
+<p><em>Check of the family.</em> <span class="arithmatex">\(y'=\frac C2e^{t/2}\)</span> and <span class="arithmatex">\(\frac12y-3=3+\frac C2e^{t/2}-3=\frac C2e^{t/2}\)</span>.</p>
+<p><em>Step 2 (initial conditions).</em> Since <span class="arithmatex">\(e^0=1\)</span>, each condition reads <span class="arithmatex">\(6+C=y_0\)</span>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">case</th>
+<th style="text-align: center;"><span class="arithmatex">\(y_0\)</span></th>
+<th style="text-align: center;"><span class="arithmatex">\(C=y_0-6\)</span></th>
+<th style="text-align: center;"><span class="arithmatex">\(ky+b\)</span> at <span class="arithmatex">\(t=0\)</span></th>
+<th style="text-align: left;">solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">(a)</td>
+<td style="text-align: center;"><span class="arithmatex">\(9\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(3\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(\frac32&gt;0\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(y=6+3e^{t/2}\)</span>, increases without bound</td>
+</tr>
+<tr>
+<td style="text-align: center;">(b)</td>
+<td style="text-align: center;"><span class="arithmatex">\(3\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(-3\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(-\frac32&lt;0\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(y=6-3e^{t/2}\)</span>, decreases without bound</td>
+</tr>
+<tr>
+<td style="text-align: center;">(c)</td>
+<td style="text-align: center;"><span class="arithmatex">\(6\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(0\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(0\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(y=6\)</span>, constant</td>
+</tr>
+</tbody>
+</table>
+<p>Part (b) is the case that the book treats separately (<span class="arithmatex">\(ky+b&lt;0\)</span>); here it is simply <span class="arithmatex">\(C&lt;0\)</span>.</p>
+<p><em>Alternative: separate and integrate.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\frac{dy}{y-6}&amp;=\frac12\,dt &amp;&amp;\text{($y\ne6$; the equilibrium $y=6$ is kept aside)}\\
+\ln\lvert y-6\rvert&amp;=\frac t2+c &amp;&amp;\text{(integrate; $u=y-6$)}\\
+\lvert y-6\rvert&amp;=e^{c}e^{t/2} &amp;&amp;\text{(exponentiate)}\\
+y-6&amp;=Ce^{t/2},\quad C=\pm e^{c} &amp;&amp;\text{($y-6$ keeps one sign on an interval)}
+\end{aligned}\]</div>
+<p>The absolute value is what lets one formula cover both sides; <span class="arithmatex">\(C=0\)</span> puts back the equilibrium that the division removed.</p>
+<p><em>Interval.</em> <span class="arithmatex">\((-\infty,\infty)\)</span> for all three (Theorem <a href="#thm-model">9.4.2</a>(c)).</p>
+<p><em>Conclusion.</em> <span class="arithmatex">\(y=6+3e^{t/2}\)</span>, <span class="arithmatex">\(y=6-3e^{t/2}\)</span> and <span class="arithmatex">\(y=6\)</span>. They never meet: <span class="arithmatex">\(y-6\)</span> keeps its sign (Theorem <a href="#thm-model">9.4.2</a>(d)).</p>
+<p><em>Check.</em> <span class="arithmatex">\(6+3=9\)</span>, <span class="arithmatex">\(6-3=3\)</span>, and the constant <span class="arithmatex">\(6\)</span> gives <span class="arithmatex">\(0=\frac12\cdot6-3\)</span>.</p>
+<p><img alt="Diagram: \(C=3\); \(C=-3\); \(C=0\)" class="calc-figure" src="../figures/notes-fig2.svg" width="359" /></p>
+<p><em>Figure.</em> Solutions of <span class="arithmatex">\(y'=\frac12y-3\)</span>: above the equilibrium <span class="arithmatex">\(y=6\)</span> they rise, below it they fall.</p>
 </div>
 <div class="admonition question">
 <p class="admonition-title">Knowledge Check 9.4.1: Reading <span class="arithmatex">\(k\)</span> and <span class="arithmatex">\(b\)</span></p>
@@ -4409,14 +4481,72 @@
 <p><strong>(a)</strong> <em>Stable case, <span class="arithmatex">\(k&lt;0\)</span>.</em> The solution approaches <span class="arithmatex">\(y^*\)</span> as <span class="arithmatex">\(t\to\infty\)</span>, from the side on which it starts, without ever reaching or crossing it. The gap shrinks by the factor <span class="arithmatex">\(e^{-\lvert k\rvert t}\)</span>: it halves every <span class="arithmatex">\(\dfrac{\ln2}{\lvert k\rvert}\)</span> units of time, and for <span class="arithmatex">\(0&lt;q&lt;1\)</span> the gap has shrunk to the fraction <span class="arithmatex">\(q\)</span> of its initial size at the time <span class="arithmatex">\(t_q=\dfrac{1}{\lvert k\rvert}\ln\dfrac1q\)</span>. Every initial value gives this behavior, so <span class="arithmatex">\(y^*\)</span> is stable.</p>
 <p><strong>(b)</strong> <em>Unstable case, <span class="arithmatex">\(k&gt;0\)</span>.</em> The gap grows by the factor <span class="arithmatex">\(e^{kt}\)</span>, and it doubles every <span class="arithmatex">\(\dfrac{\ln2}{k}\)</span> units of time. If <span class="arithmatex">\(y_0&gt;y^*\)</span> then <span class="arithmatex">\(y(t)\to\infty\)</span>; if <span class="arithmatex">\(y_0&lt;y^*\)</span> then <span class="arithmatex">\(y(t)\to-\infty\)</span>. However close <span class="arithmatex">\(y_0\)</span> is to <span class="arithmatex">\(y^*\)</span>, the solution leaves every neighborhood of <span class="arithmatex">\(y^*\)</span>, so <span class="arithmatex">\(y^*\)</span> is unstable.</p>
 </div>
-<p><em>Proof.</em> By Theorem <a href="#thm-model">9.4.2</a>(c) with <span class="arithmatex">\(t_0=0\)</span>, <span class="arithmatex">\(y(t)=\left(y_0+\frac bk\right)e^{kt}-\frac bk=(y_0-y^*)e^{kt}+y^*\)</span>, because <span class="arithmatex">\(\frac bk=-y^*\)</span>. So <span class="arithmatex">\(g(t)=y(t)-y^*=g(0)e^{kt}\)</span> and <span class="arithmatex">\(g'=kg(0)e^{kt}=kg\)</span>. The factor <span class="arithmatex">\(e^{kt}\)</span> is never <span class="arithmatex">\(0\)</span> and <span class="arithmatex">\(g(0)\ne0\)</span>, so <span class="arithmatex">\(g\)</span> never vanishes, and <span class="arithmatex">\(g(t)\)</span> has the sign of <span class="arithmatex">\(g(0)\)</span> for all <span class="arithmatex">\(t\)</span>: the solution stays on its side of <span class="arithmatex">\(y^*\)</span>. (a) If <span class="arithmatex">\(k&lt;0\)</span>, <span class="arithmatex">\(e^{kt}=e^{-\lvert k\rvert t}\to0\)</span>, so <span class="arithmatex">\(g\to0\)</span> and <span class="arithmatex">\(y\to y^*\)</span>. The gap equals <span class="arithmatex">\(q\,g(0)\)</span> when <span class="arithmatex">\(e^{-\lvert k\rvert t}=q\)</span>, that is <span class="arithmatex">\(t=\frac1{\lvert k\rvert}\ln\frac1q\)</span>; for <span class="arithmatex">\(q=\frac12\)</span> this is <span class="arithmatex">\(\frac{\ln2}{\lvert k\rvert}\)</span>. (b) If <span class="arithmatex">\(k&gt;0\)</span>, <span class="arithmatex">\(e^{kt}\to\infty\)</span>, so <span class="arithmatex">\(\lvert g\rvert\to\infty\)</span> with the sign of <span class="arithmatex">\(g(0)\)</span>. The gap equals <span class="arithmatex">\(2g(0)\)</span> when <span class="arithmatex">\(e^{kt}=2\)</span>, that is <span class="arithmatex">\(t=\frac{\ln2}k\)</span>. For any <span class="arithmatex">\(\varepsilon&gt;0\)</span> and any <span class="arithmatex">\(y_0\ne y^*\)</span>, <span class="arithmatex">\(\lvert g(t)\rvert=\lvert g(0)\rvert e^{kt}&gt;\varepsilon\)</span> for <span class="arithmatex">\(t&gt;\frac1k\ln\frac{\varepsilon}{\lvert g(0)\rvert}\)</span>, so the solution does not stay within <span class="arithmatex">\(\varepsilon\)</span> of <span class="arithmatex">\(y^*\)</span>. ◻ ∎</p>
-<p>Two remarks connect this to earlier sections. First, Theorem <a href="../../9.3/notes/#thm-eq">9.3.8</a> says in general that no solution of <span class="arithmatex">\(y'=g(t)h(y)\)</span> touches an equilibrium where <span class="arithmatex">\(h\)</span> is differentiable; for <span class="arithmatex">\(y'=ky+b\)</span> the formula shows it directly, and also shows that every solution, not only those near <span class="arithmatex">\(y^*\)</span>, behaves in the same way. Second, Theorem <a href="../../9.2/notes/#thm-trap">9.2.6</a> gives the same picture without a formula: for <span class="arithmatex">\(F(y)=ky+b\)</span> the sign of <span class="arithmatex">\(F\)</span> is <span class="arithmatex">\(\mathrm{sign}(k)(y-y^*)\)</span>, so for <span class="arithmatex">\(k&lt;0\)</span> solutions rise toward <span class="arithmatex">\(y^*\)</span> from below and fall toward it from above. What the formula adds is <em>how fast</em>: the clock of the whole problem is the number <span class="arithmatex">\(\frac1{\lvert k\rvert}\)</span> (the <em>time constant</em>), and it does not depend on <span class="arithmatex">\(b\)</span> or on the initial value. Do not confuse this with Theorem <a href="../../9.2/notes/#thm-stab">9.2.20</a>, which is about Euler’s method: the <em>exact</em> solutions of <span class="arithmatex">\(y'=-ay+b\)</span> decay for every <span class="arithmatex">\(a&gt;0\)</span>, but the Euler approximations with step <span class="arithmatex">\(h\)</span> decay only if <span class="arithmatex">\(h&lt;\frac2a\)</span>. The exact solutions are the standard against which that statement was measured.</p>
+<p><em>Proof.</em> <em>Step 1 (the gap).</em> By Theorem <a href="#thm-model">9.4.2</a>(c) with <span class="arithmatex">\(t_0=0\)</span>, <span class="arithmatex">\(y(t)=\left(y_0+\frac bk\right)e^{kt}-\frac bk=(y_0-y^*)e^{kt}+y^*\)</span>, because <span class="arithmatex">\(\frac bk=-y^*\)</span>. So <span class="arithmatex">\(g(t)=y(t)-y^*=g(0)e^{kt}\)</span> and <span class="arithmatex">\(g'=kg(0)e^{kt}=kg\)</span>.</p>
+<p><em>Step 2 (the sign of the gap).</em> The factor <span class="arithmatex">\(e^{kt}\)</span> is never <span class="arithmatex">\(0\)</span> and <span class="arithmatex">\(g(0)\ne0\)</span>, so <span class="arithmatex">\(g\)</span> never vanishes, and <span class="arithmatex">\(g(t)\)</span> has the sign of <span class="arithmatex">\(g(0)\)</span> for all <span class="arithmatex">\(t\)</span>: the solution stays on its side of <span class="arithmatex">\(y^*\)</span>.</p>
+<p><em>(a) Case <span class="arithmatex">\(k&lt;0\)</span>.</em> If <span class="arithmatex">\(k&lt;0\)</span>, <span class="arithmatex">\(e^{kt}=e^{-\lvert k\rvert t}\to0\)</span>, so <span class="arithmatex">\(g\to0\)</span> and <span class="arithmatex">\(y\to y^*\)</span>. The gap equals <span class="arithmatex">\(q\,g(0)\)</span> when <span class="arithmatex">\(e^{-\lvert k\rvert t}=q\)</span>, that is <span class="arithmatex">\(t=\frac1{\lvert k\rvert}\ln\frac1q\)</span>; for <span class="arithmatex">\(q=\frac12\)</span> this is <span class="arithmatex">\(\frac{\ln2}{\lvert k\rvert}\)</span>.</p>
+<p><em>(b) Case <span class="arithmatex">\(k&gt;0\)</span>.</em> If <span class="arithmatex">\(k&gt;0\)</span>, <span class="arithmatex">\(e^{kt}\to\infty\)</span>, so <span class="arithmatex">\(\lvert g\rvert\to\infty\)</span> with the sign of <span class="arithmatex">\(g(0)\)</span>. The gap equals <span class="arithmatex">\(2g(0)\)</span> when <span class="arithmatex">\(e^{kt}=2\)</span>, that is <span class="arithmatex">\(t=\frac{\ln2}k\)</span>. For any <span class="arithmatex">\(\varepsilon&gt;0\)</span> and any <span class="arithmatex">\(y_0\ne y^*\)</span>, <span class="arithmatex">\(\lvert g(t)\rvert=\lvert g(0)\rvert e^{kt}&gt;\varepsilon\)</span> for <span class="arithmatex">\(t&gt;\frac1k\ln\frac{\varepsilon}{\lvert g(0)\rvert}\)</span>, so the solution does not stay within <span class="arithmatex">\(\varepsilon\)</span> of <span class="arithmatex">\(y^*\)</span>. ◻ ∎</p>
+<p>Two remarks connect this to earlier sections. First, Theorem <a href="../../9.3/notes/#thm-eq">9.3.8</a> says in general that a solution of <span class="arithmatex">\(y'=g(t)h(y)\)</span> (with <span class="arithmatex">\(g\)</span> continuous) which is not an equilibrium never touches an equilibrium at which <span class="arithmatex">\(h\)</span> is differentiable; for <span class="arithmatex">\(y'=ky+b\)</span> the formula shows it directly, and also shows that every solution, not only those near <span class="arithmatex">\(y^*\)</span>, behaves in the same way. Second, the direction field of Section 9.2 gives the same picture without a formula: <span class="arithmatex">\(F(y)=ky+b=k(y-y^*)\)</span>, so for <span class="arithmatex">\(k&lt;0\)</span> solutions rise while below <span class="arithmatex">\(y^*\)</span> and fall while above it. (Theorem <a href="../../9.2/notes/#thm-trap">9.2.6</a> is about solutions trapped <em>between two</em> zeros of <span class="arithmatex">\(F\)</span>; here there is only one zero, so it does not apply, and the formula settles the limit.) What the formula adds is <em>how fast</em>: the clock of the whole problem is the number <span class="arithmatex">\(\frac1{\lvert k\rvert}\)</span> (the <em>time constant</em>), and it does not depend on <span class="arithmatex">\(b\)</span> or on the initial value. Do not confuse this with Theorem <a href="../../9.2/notes/#thm-stab">9.2.20</a>, which is about Euler’s method: the gap of an <em>exact</em> solution of <span class="arithmatex">\(y'=-ay+b\)</span> decays for every <span class="arithmatex">\(a&gt;0\)</span>, but the Euler approximations with step <span class="arithmatex">\(h\)</span> converge to <span class="arithmatex">\(\frac ba\)</span> only if <span class="arithmatex">\(h&lt;\frac2a\)</span>. The exact solutions are the standard against which that statement was measured.</p>
 <div class="admonition example">
 <p class="admonition-title">Example 9.4.5: Stable and unstable: <span class="arithmatex">\(y'=-0.8y+2.4\)</span> and <span class="arithmatex">\(y'=0.8y-2.4\)</span></p>
 <p><span id="ex-e2"></span></p>
 <p>(a) Find the equilibrium of each equation and decide whether it is stable. (b) For the first equation solve <span class="arithmatex">\(y(0)=0\)</span>, find the time for the gap to halve and the time after which <span class="arithmatex">\(y\)</span> is within <span class="arithmatex">\(0.15\)</span> of the equilibrium. (c) For the second equation solve <span class="arithmatex">\(y(0)=2.9\)</span> and <span class="arithmatex">\(y(0)=3.1\)</span> and find when each solution reaches <span class="arithmatex">\(0\)</span> or <span class="arithmatex">\(6\)</span>.</p>
-<p><strong>Solution.</strong> (a) First equation: <span class="arithmatex">\(k=-0.8\)</span>, <span class="arithmatex">\(b=2.4\)</span>, <span class="arithmatex">\(y^*=-\frac bk=\frac{2.4}{0.8}=3\)</span>. Since <span class="arithmatex">\(k&lt;0\)</span>, Theorem <a href="#thm-stab">9.4.4</a>(a) says <span class="arithmatex">\(y^*=3\)</span> is stable. Second equation: <span class="arithmatex">\(k=0.8\)</span>, <span class="arithmatex">\(b=-2.4\)</span>, <span class="arithmatex">\(y^*=\frac{2.4}{0.8}=3\)</span>; since <span class="arithmatex">\(k&gt;0\)</span>, it is unstable. The two equations have the same equilibrium and opposite stability. (b) By Theorem <a href="#thm-model">9.4.2</a>(c), <span class="arithmatex">\(y=(y_0-y^*)e^{-0.8t}+y^*=(0-3)e^{-0.8t}+3=3-3e^{-0.8t}\)</span>. Check: <span class="arithmatex">\(y'=2.4e^{-0.8t}\)</span> and <span class="arithmatex">\(-0.8y+2.4=2.4e^{-0.8t}-2.4+2.4\)</span>. The gap is <span class="arithmatex">\(g=-3e^{-0.8t}\)</span>, so it halves every <span class="arithmatex">\(\frac{\ln2}{0.8}\approx0.866\)</span> time units. Within <span class="arithmatex">\(0.15\)</span> means <span class="arithmatex">\(\lvert g\rvert\le0.15=0.05\cdot3\)</span>, so <span class="arithmatex">\(q=\frac1{20}\)</span> and <span class="arithmatex">\(t_q=\frac{\ln20}{0.8}\approx3.745\)</span> (Theorem <a href="#thm-stab">9.4.4</a>(a)). (c) <span class="arithmatex">\(y=(y_0-3)e^{0.8t}+3\)</span>. For <span class="arithmatex">\(y(0)=2.9\)</span>: <span class="arithmatex">\(y=3-0.1e^{0.8t}\)</span>, which falls below <span class="arithmatex">\(3\)</span> and reaches <span class="arithmatex">\(0\)</span> when <span class="arithmatex">\(0.1e^{0.8t}=3\)</span>, <span class="arithmatex">\(e^{0.8t}=30\)</span>, <span class="arithmatex">\(t=\frac{\ln30}{0.8}\approx4.251\)</span>. For <span class="arithmatex">\(y(0)=3.1\)</span>: <span class="arithmatex">\(y=3+0.1e^{0.8t}\)</span>, which reaches <span class="arithmatex">\(6\)</span> when <span class="arithmatex">\(e^{0.8t}=30\)</span>, at the same time <span class="arithmatex">\(t\approx4.251\)</span>. Starting <span class="arithmatex">\(0.1\)</span> from the equilibrium on either side, the solution leaves it, exponentially, in opposite directions: that is what unstable means. <em>Alternative: separate and integrate.</em> Both equations factor through the equilibrium: <span class="arithmatex">\(y'=-0.8(y-3)\)</span> and <span class="arithmatex">\(y'=0.8(y-3)\)</span>. For <span class="arithmatex">\(y\ne3\)</span> separate <span class="arithmatex">\(\dfrac{dy}{y-3}=\mp0.8\,dt\)</span> and integrate: <span class="arithmatex">\(\ln\lvert y-3\rvert=\mp0.8t+c\)</span>, so <span class="arithmatex">\(y-3=Ce^{\mp0.8t}\)</span>. In the first equation, <span class="arithmatex">\(y(0)=0\)</span> gives <span class="arithmatex">\(C=-3\)</span> and <span class="arithmatex">\(y=3-3e^{-0.8t}\)</span>. In the second, <span class="arithmatex">\(C=y_0-3\)</span> is <span class="arithmatex">\(-0.1\)</span> or <span class="arithmatex">\(+0.1\)</span>, and <span class="arithmatex">\(y=3\mp0.1e^{0.8t}\)</span>, as in (c). The only difference between stable and unstable is the sign in the exponent: <span class="arithmatex">\(e^{-0.8t}\to0\)</span> shrinks the gap <span class="arithmatex">\(y-3\)</span>, while <span class="arithmatex">\(e^{0.8t}\)</span> grows it.</p>
-<p><img alt="Diagram: \(y=3\) stable; \(y=3\) unstable" class="calc-figure" src="../figures/notes-fig1.svg" width="541" /></p>
+<p><strong>Solution.</strong> <em>Asked:</em> stability of each equilibrium, two time estimates, and two escape times.</p>
+<p><em>Why this method.</em> Both equations are <span class="arithmatex">\(y'=ky+b\)</span>, so the sign of <span class="arithmatex">\(k\)</span> decides stability (Theorem <a href="#thm-stab">9.4.4</a>) and Theorem <a href="#thm-model">9.4.2</a>(c) gives each solution at once. <em>Hypotheses:</em> <span class="arithmatex">\(k=\mp0.8\ne0\)</span>.</p>
+<p><em>(a) Step 1.</em></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">equation</th>
+<th style="text-align: center;"><span class="arithmatex">\(k\)</span></th>
+<th style="text-align: center;"><span class="arithmatex">\(b\)</span></th>
+<th style="text-align: center;"><span class="arithmatex">\(y^*=-b/k\)</span></th>
+<th style="text-align: left;">conclusion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="arithmatex">\(y'=-0.8y+2.4\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(-0.8\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(2.4\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(3\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(k&lt;0\)</span>: stable</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="arithmatex">\(y'=0.8y-2.4\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(0.8\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(-2.4\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(3\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(k&gt;0\)</span>: unstable</td>
+</tr>
+</tbody>
+</table>
+<p>The two equations have the same equilibrium and opposite stability.</p>
+<p><em>(b) Step 2.</em> This uses Theorem <a href="#thm-model">9.4.2</a>(c).</p>
+<div class="arithmatex">\[\begin{aligned}
+y&amp;=(y_0-y^*)e^{-0.8t}+y^* &amp;&amp;\text{(solution formula)}\\
+&amp;=(0-3)e^{-0.8t}+3=3-3e^{-0.8t} &amp;&amp;\text{($y_0=0$)}
+\end{aligned}\]</div>
+<p><em>Step 3 (half-life of the gap).</em> The gap <span class="arithmatex">\(y-3=-3e^{-0.8t}\)</span> is halved when <span class="arithmatex">\(e^{-0.8t}=\frac12\)</span>:</p>
+<div class="arithmatex">\[\begin{aligned}
+t&amp;=\frac{\ln2}{0.8}\approx0.866 &amp;&amp;\text{(take logarithms)}
+\end{aligned}\]</div>
+<p><em>Step 4 (within <span class="arithmatex">\(0.15\)</span>).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+3e^{-0.8t}&amp;\le0.15 &amp;&amp;\text{(size of the gap)}\\
+e^{-0.8t}&amp;\le\tfrac1{20} &amp;&amp;\text{(divide by $3$)}\\
+t&amp;\ge\frac{\ln20}{0.8}\approx3.745 &amp;&amp;\text{(take $\ln$; dividing by $-0.8$ reverses)}
+\end{aligned}\]</div>
+<p><em>(c) Step 5.</em> Here <span class="arithmatex">\(y=(y_0-3)e^{0.8t}+3\)</span>, so <span class="arithmatex">\(y=3-0.1e^{0.8t}\)</span> for <span class="arithmatex">\(y_0=2.9\)</span> and <span class="arithmatex">\(y=3+0.1e^{0.8t}\)</span> for <span class="arithmatex">\(y_0=3.1\)</span>.</p>
+<div class="arithmatex">\[\begin{aligned}
+3-0.1e^{0.8t}&amp;=0\iff e^{0.8t}=30 &amp;&amp;\text{(the lower solution reaches $0$)}\\
+3+0.1e^{0.8t}&amp;=6\iff e^{0.8t}=30 &amp;&amp;\text{(the upper solution reaches $6$)}\\
+t&amp;=\frac{\ln30}{0.8}\approx4.251 &amp;&amp;\text{(the same time for both)}
+\end{aligned}\]</div>
+<p><em>Alternative: separate and integrate.</em> For <span class="arithmatex">\(y\ne3\)</span>: <span class="arithmatex">\(\dfrac{dy}{y-3}=\mp0.8\,dt\)</span>, so <span class="arithmatex">\(\ln\lvert y-3\rvert=\mp0.8t+c\)</span> and <span class="arithmatex">\(y-3=Ce^{\mp0.8t}\)</span>, with <span class="arithmatex">\(C=y_0-3\)</span>. The only difference between stable and unstable is the sign in the exponent.</p>
+<p><em>Interval.</em> <span class="arithmatex">\((-\infty,\infty)\)</span> for every solution; “reaches <span class="arithmatex">\(0\)</span>” and “reaches <span class="arithmatex">\(6\)</span>” are events, not ends of the domain.</p>
+<p><em>Conclusion.</em> <span class="arithmatex">\(y=3\)</span> is stable for the first equation and unstable for the second. Starting at <span class="arithmatex">\(0\)</span>, <span class="arithmatex">\(y\)</span> is within <span class="arithmatex">\(0.15\)</span> of <span class="arithmatex">\(3\)</span> from <span class="arithmatex">\(t\approx3.745\)</span> on; starting <span class="arithmatex">\(0.1\)</span> away from <span class="arithmatex">\(3\)</span> in the unstable equation, <span class="arithmatex">\(y\)</span> is <span class="arithmatex">\(3\)</span> units away at <span class="arithmatex">\(t\approx4.251\)</span>.</p>
+<p><em>Check.</em> <span class="arithmatex">\(3-3e^{-0.8\cdot0}=0\)</span>, and at <span class="arithmatex">\(t=\frac{\ln20}{0.8}\)</span> the gap is <span class="arithmatex">\(\frac3{20}=0.15\)</span>.</p>
+<p><img alt="Diagram: \(y=3\) stable; \(y=3\) unstable" class="calc-figure" src="../figures/notes-fig3.svg" width="602" /></p>
 <p><em>Figure.</em> Direction fields and solutions. Left: <span class="arithmatex">\(y'=-0.8y+2.4\)</span>; all solutions are drawn to the equilibrium <span class="arithmatex">\(y=3\)</span> (green), and the thick blue curve is <span class="arithmatex">\(y(0)=0\)</span>. Right: <span class="arithmatex">\(y'=0.8y-2.4\)</span>; solutions leave <span class="arithmatex">\(y=3\)</span>, and the thick curves start at <span class="arithmatex">\(2.9\)</span> and <span class="arithmatex">\(3.1\)</span>.</p>
 </div>
 <div class="admonition think">
@@ -4425,7 +4555,10 @@
 <p>In Theorem <a href="#thm-stab">9.4.4</a>(a) a solution approaches the stable equilibrium but never reaches it, however long we wait. Yet in a loan model <span class="arithmatex">\(B'=rB-P\)</span> the balance reaches <span class="arithmatex">\(0\)</span> at a finite time. Is there a contradiction? Which number is the equilibrium in the loan model?</p>
 <details class="success">
 <summary>Answer and discussion</summary>
-<p>There is no contradiction, because the two numbers are different. In the loan model <span class="arithmatex">\(B'=rB-P\)</span> the equilibrium is <span class="arithmatex">\(B^*=\frac Pr\)</span>, the balance at which the payment exactly equals the interest. Zero is not an equilibrium: at <span class="arithmatex">\(B=0\)</span> the equation gives <span class="arithmatex">\(B'=-P\ne0\)</span>, so a solution passes through <span class="arithmatex">\(0\)</span> with a nonzero slope. A solution can pass through every value except the equilibrium (Theorem <a href="#thm-model">9.4.2</a>(d)). A loan that is being paid off starts below <span class="arithmatex">\(B^*\)</span> (so <span class="arithmatex">\(P&gt;rB_0\)</span>), moves away from <span class="arithmatex">\(B^*\)</span> since <span class="arithmatex">\(k=r&gt;0\)</span> makes it unstable, and so falls through every lower value, including <span class="arithmatex">\(0\)</span>, in finite time <span class="arithmatex">\(T\)</span>. For a <em>stable</em> equilibrium (a drug) the solution approaches <span class="arithmatex">\(y^*\)</span> and never reaches it, but it still passes through every other value on its way, for example <span class="arithmatex">\(20\)</span> mg on the way to <span class="arithmatex">\(25\)</span> mg in Example <a href="#ex-e6">9.4.10</a>.</p>
+<p>There is no contradiction, because <span class="arithmatex">\(0\)</span> and the equilibrium are different numbers. In <span class="arithmatex">\(B'=rB-P\)</span> the equilibrium is <span class="arithmatex">\(B^*=\frac Pr\)</span>, the balance at which the payment equals the interest.</p>
+<p>At <span class="arithmatex">\(B=0\)</span> the equation gives <span class="arithmatex">\(B'=-P\ne0\)</span>, so a solution passes through <span class="arithmatex">\(0\)</span> with a nonzero slope; only the equilibrium value can never be reached by another solution (Theorem <a href="#thm-model">9.4.2</a>(d)).</p>
+<p>A loan that is being paid off starts below <span class="arithmatex">\(B^*\)</span>. Because <span class="arithmatex">\(k=r&gt;0\)</span>, the equilibrium is unstable, so the balance moves away from it, downward, through every lower value, including <span class="arithmatex">\(0\)</span>, in the finite time <span class="arithmatex">\(T\)</span>.</p>
+<p>For a <em>stable</em> equilibrium (a drug) the solution never reaches <span class="arithmatex">\(y^*\)</span>, but it does pass through every value between <span class="arithmatex">\(y_0\)</span> and <span class="arithmatex">\(y^*\)</span>, for example <span class="arithmatex">\(20\)</span> mg on the way from <span class="arithmatex">\(0\)</span> to <span class="arithmatex">\(25\)</span> mg in Example <a href="#ex-e6">9.4.10</a>.</p>
 </details>
 </div>
 <h2 id="loans-and-harvesting-when-does-the-amount-reach-zero">Loans and harvesting: when does the amount reach zero?<a class="headerlink" href="#loans-and-harvesting-when-does-the-amount-reach-zero" title="Permanent link">&para;</a></h2>
@@ -4441,7 +4574,13 @@
 <p>with <span class="arithmatex">\(y(t)&gt;0\)</span> for <span class="arithmatex">\(0\le t&lt;T\)</span>.</p>
 <p><strong>(d)</strong> In case (c), <span class="arithmatex">\(T&gt;\dfrac{y_0}c\)</span>, that is, <span class="arithmatex">\(cT&gt;y_0\)</span>.</p>
 </div>
-<p><em>Proof.</em> The formula is Theorem <a href="#thm-model">9.4.2</a>(c) with <span class="arithmatex">\(b=-c\)</span> and <span class="arithmatex">\(-\frac bk=\frac ck=y^*\)</span>. Also <span class="arithmatex">\(y'=ky-c=k(y-y^*)\)</span>. (a) If <span class="arithmatex">\(y_0&gt;y^*\)</span> then <span class="arithmatex">\(y-y^*=(y_0-y^*)e^{kt}&gt;0\)</span>, so <span class="arithmatex">\(y&gt;y^*&gt;0\)</span>, <span class="arithmatex">\(y'=k(y-y^*)&gt;0\)</span>, and <span class="arithmatex">\(y-y^*\to\infty\)</span>. (b) If <span class="arithmatex">\(y_0=y^*\)</span> the factor <span class="arithmatex">\(y_0-y^*\)</span> is <span class="arithmatex">\(0\)</span> and <span class="arithmatex">\(y=y^*=y_0\)</span>. (c) If <span class="arithmatex">\(0&lt;y_0&lt;y^*\)</span> then <span class="arithmatex">\(y'=k(y-y^*)&lt;0\)</span> as long as <span class="arithmatex">\(y&lt;y^*\)</span>, and <span class="arithmatex">\(y-y^*=-(y^*-y_0)e^{kt}&lt;0\)</span> for all <span class="arithmatex">\(t\)</span>, so <span class="arithmatex">\(y\)</span> is strictly decreasing. The equation <span class="arithmatex">\(y(T)=0\)</span> reads <span class="arithmatex">\((y^*-y_0)e^{kT}=y^*\)</span>, that is <span class="arithmatex">\(e^{kT}=\dfrac{y^*}{y^*-y_0}=\dfrac{c}{c-ky_0}\)</span> (multiply the numerator and denominator by <span class="arithmatex">\(k\)</span>), and this number exceeds <span class="arithmatex">\(1\)</span>, so <span class="arithmatex">\(T=\frac1k\ln\frac{c}{c-ky_0}&gt;0\)</span> is the unique solution. Since <span class="arithmatex">\(y\)</span> is strictly decreasing and <span class="arithmatex">\(y(T)=0\)</span>, we have <span class="arithmatex">\(y&gt;0\)</span> before <span class="arithmatex">\(T\)</span>. (d) Put <span class="arithmatex">\(x=\frac{ky_0}{c}\)</span>, so <span class="arithmatex">\(0&lt;x&lt;1\)</span> and <span class="arithmatex">\(T=\frac1k\ln\frac1{1-x}=-\frac1k\ln(1-x)\)</span>. Let <span class="arithmatex">\(f(x)=-\ln(1-x)-x\)</span>. Then <span class="arithmatex">\(f(0)=0\)</span> and <span class="arithmatex">\(f'(x)=\frac1{1-x}-1=\frac x{1-x}&gt;0\)</span> on <span class="arithmatex">\((0,1)\)</span>, so <span class="arithmatex">\(f(x)&gt;0\)</span> there, that is <span class="arithmatex">\(-\ln(1-x)&gt;x\)</span>. Hence <span class="arithmatex">\(kT&gt;x=\frac{ky_0}c\)</span>, so <span class="arithmatex">\(T&gt;\frac{y_0}c\)</span>. ◻ ∎</p>
+<p><em>Proof.</em> <em>Step 1 (formula).</em> The formula is Theorem <a href="#thm-model">9.4.2</a>(c) with <span class="arithmatex">\(b=-c\)</span> and <span class="arithmatex">\(-\frac bk=\frac ck=y^*\)</span>. Also <span class="arithmatex">\(y'=ky-c=k(y-y^*)\)</span>.</p>
+<p><em>(a) Case <span class="arithmatex">\(y_0&gt;y^*\)</span>.</em> If <span class="arithmatex">\(y_0&gt;y^*\)</span> then <span class="arithmatex">\(y-y^*=(y_0-y^*)e^{kt}&gt;0\)</span>, so <span class="arithmatex">\(y&gt;y^*&gt;0\)</span>, <span class="arithmatex">\(y'=k(y-y^*)&gt;0\)</span>, and <span class="arithmatex">\(y-y^*\to\infty\)</span>.</p>
+<p><em>(b) Case <span class="arithmatex">\(y_0=y^*\)</span>.</em> If <span class="arithmatex">\(y_0=y^*\)</span> the factor <span class="arithmatex">\(y_0-y^*\)</span> is <span class="arithmatex">\(0\)</span> and <span class="arithmatex">\(y=y^*=y_0\)</span>.</p>
+<p><em>(c) Case <span class="arithmatex">\(0&lt;y_0&lt;y^*\)</span>. Step 1 (monotonic).</em> If <span class="arithmatex">\(0&lt;y_0&lt;y^*\)</span> then <span class="arithmatex">\(y'=k(y-y^*)&lt;0\)</span> as long as <span class="arithmatex">\(y&lt;y^*\)</span>, and <span class="arithmatex">\(y-y^*=-(y^*-y_0)e^{kt}&lt;0\)</span> for all <span class="arithmatex">\(t\)</span>, so <span class="arithmatex">\(y\)</span> is strictly decreasing.</p>
+<p><em>Step 2 (solve for <span class="arithmatex">\(T\)</span>).</em> The equation <span class="arithmatex">\(y(T)=0\)</span> reads <span class="arithmatex">\((y^*-y_0)e^{kT}=y^*\)</span>, that is <span class="arithmatex">\(e^{kT}=\dfrac{y^*}{y^*-y_0}=\dfrac{c}{c-ky_0}\)</span> (multiply the numerator and denominator by <span class="arithmatex">\(k\)</span>), and this number exceeds <span class="arithmatex">\(1\)</span>, so <span class="arithmatex">\(T=\frac1k\ln\frac{c}{c-ky_0}&gt;0\)</span> is the unique solution.</p>
+<p><em>Step 3 (positivity before <span class="arithmatex">\(T\)</span>).</em> Since <span class="arithmatex">\(y\)</span> is strictly decreasing and <span class="arithmatex">\(y(T)=0\)</span>, we have <span class="arithmatex">\(y&gt;0\)</span> before <span class="arithmatex">\(T\)</span>.</p>
+<p><em>(d) A lower bound for <span class="arithmatex">\(T\)</span>.</em> Put <span class="arithmatex">\(x=\frac{ky_0}{c}\)</span>, so <span class="arithmatex">\(0&lt;x&lt;1\)</span> and <span class="arithmatex">\(T=\frac1k\ln\frac1{1-x}=-\frac1k\ln(1-x)\)</span>. Let <span class="arithmatex">\(f(x)=-\ln(1-x)-x\)</span>. Then <span class="arithmatex">\(f(0)=0\)</span> and <span class="arithmatex">\(f'(x)=\frac1{1-x}-1=\frac x{1-x}&gt;0\)</span> on <span class="arithmatex">\((0,1)\)</span>, so <span class="arithmatex">\(f(x)&gt;0\)</span> there, that is <span class="arithmatex">\(-\ln(1-x)&gt;x\)</span>. Hence <span class="arithmatex">\(kT&gt;x=\frac{ky_0}c\)</span>, so <span class="arithmatex">\(T&gt;\frac{y_0}c\)</span>. ◻ ∎</p>
 <p>The theorem has a clean reading for each model. For a loan with balance <span class="arithmatex">\(B_0\)</span>, interest rate <span class="arithmatex">\(r\)</span> per month and payment <span class="arithmatex">\(P\)</span> per month: the loan is paid off if and only if <span class="arithmatex">\(P&gt;rB_0\)</span>, that is, if the payment is larger than the first month’s interest; if <span class="arithmatex">\(P=rB_0\)</span> the balance never changes (interest-only); if <span class="arithmatex">\(P&lt;rB_0\)</span> the balance grows exponentially. The time to pay off is <span class="arithmatex">\(T=\frac1r\ln\frac{P}{P-rB_0}\)</span>, and by (d) the total paid, <span class="arithmatex">\(PT\)</span>, exceeds the amount borrowed. How much does it exceed it by? By Theorem <a href="../../6.1/notes/#thm-net">6.1.14</a> the net change of the balance equals the integral of its rate, <span class="arithmatex">\(B(T)-B(0)=\int_0^T(rB-P)\,dt\)</span>, which says</p>
 <div class="arithmatex">\[-B_0=\underbrace{\int_0^TrB(t)\,dt}_{\text{interest}}-PT,\qquad\text{so}\qquad \text{total interest}=PT-B_0 .\]</div>
 <p>For a harvested population the same statement is: the stock survives if the harvest rate is at most <span class="arithmatex">\(rp_0\)</span>, and collapses at the time <span class="arithmatex">\(T\)</span> if <span class="arithmatex">\(H&gt;rp_0\)</span>. The threshold harvest rate is <span class="arithmatex">\(H^*=rp_0\)</span>.</p>
@@ -4449,21 +4588,70 @@
 <p class="admonition-title">Example 9.4.7: Paying off a loan: <span class="arithmatex">\(B'=0.006B-500\)</span>, <span class="arithmatex">\(B(0)=24000\)</span></p>
 <p><span id="ex-e3"></span></p>
 <p>A loan of <span class="arithmatex">\(\$24{,}000\)</span> has interest <span class="arithmatex">\(0.6\%\)</span> per month, and you pay <span class="arithmatex">\(\$500\)</span> per month. (a) Solve for the balance. (b) When is the loan paid off, and how much interest is paid in total? (c) Check by substituting.</p>
-<p><strong>Solution.</strong> (a) Here <span class="arithmatex">\(k=0.006\)</span> and <span class="arithmatex">\(b=-500\)</span>, so <span class="arithmatex">\(y^*=-\frac bk=\frac{500}{0.006}=\frac{250000}3\approx83{,}333.33\)</span>. By Theorem <a href="#thm-model">9.4.2</a>(c), <span class="arithmatex">\(B(t)=(24000-y^*)e^{0.006t}+y^*\)</span>, and <span class="arithmatex">\(24000-\frac{250000}3=\frac{72000-250000}3=-\frac{178000}3\)</span>, so</p>
-<div class="arithmatex">\[B(t)=\frac{250000}{3}-\frac{178000}{3}\,e^{0.006t}\qquad(t\text{ in months}).\]</div>
-<p><em>Alternative for (a): separate and integrate.</em> Write <span class="arithmatex">\(B'=0.006B-500=0.006\left(B-\frac{250000}3\right)\)</span>, so <span class="arithmatex">\(B=\frac{250000}3\)</span> is an equilibrium. For <span class="arithmatex">\(B\ne\frac{250000}3\)</span> separate: <span class="arithmatex">\(\dfrac{dB}{B-\frac{250000}3}=0.006\,dt\)</span>. Integrate (substitution <span class="arithmatex">\(u=B-\frac{250000}3\)</span> on the left): <span class="arithmatex">\(\ln\left\lvert B-\tfrac{250000}3\right\rvert=0.006t+c\)</span>. Exponentiate: <span class="arithmatex">\(B-\frac{250000}3=Ce^{0.006t}\)</span>, where <span class="arithmatex">\(C=\pm e^c\)</span> (and <span class="arithmatex">\(C=0\)</span> is the equilibrium). From <span class="arithmatex">\(B(0)=24000\)</span>: <span class="arithmatex">\(C=24000-\frac{250000}3=-\frac{178000}3\)</span>, the same <span class="arithmatex">\(B(t)\)</span> as above. Check: <span class="arithmatex">\(\frac{B'}{B-\frac{250000}3}=\frac{-356e^{0.006t}}{-\frac{178000}3e^{0.006t}}=0.006\)</span>. (b) Because <span class="arithmatex">\(c=500&gt;ky_0=0.006\cdot24000=144\)</span>, we are in case (c) of Theorem <a href="#thm-zero">9.4.6</a>. Set <span class="arithmatex">\(B(T)=0\)</span>: <span class="arithmatex">\(e^{0.006T}=\frac{250000}{178000}=\frac{125}{89}\)</span>, so</p>
-<div class="arithmatex">\[T=\frac{1}{0.006}\ln\frac{125}{89}\approx56.61\ \text{months}.\]</div>
-<p>The total paid is <span class="arithmatex">\(500T\approx28{,}306.45\)</span>, so the total interest is <span class="arithmatex">\(500T-24000\approx4{,}306.45\)</span> dollars (the formula <span class="arithmatex">\(PT-B_0\)</span> above). (c) Check: <span class="arithmatex">\(B'=-\frac{178000}3(0.006)e^{0.006t}=-356e^{0.006t}\)</span>, and <span class="arithmatex">\(0.006B-500=0.006\cdot\frac{250000}3-0.006\cdot\frac{178000}3e^{0.006t}-500=500-356e^{0.006t}-500=-356e^{0.006t}\)</span>; also <span class="arithmatex">\(B(0)=\frac{250000-178000}3=24000\)</span>.</p>
-<p><img alt="Diagram: \(P=144\): interest only; \(P=120\): never paid; \(P=500\)" class="calc-figure" src="../figures/notes-fig2.svg" width="559" /></p>
+<p><strong>Solution.</strong> <em>Asked:</em> the balance <span class="arithmatex">\(B(t)\)</span> in dollars after <span class="arithmatex">\(t\)</span> months, the payoff time, the total interest, and a check.</p>
+<p><em>Why this method.</em> The rate is “interest minus payment”, <span class="arithmatex">\(rB-P\)</span>, with constant <span class="arithmatex">\(r=0.006\)</span> per month and <span class="arithmatex">\(P=500\)</span> dollars per month: <span class="arithmatex">\(y'=ky+b\)</span>. <em>Modeling assumption:</em> interest accrues and payments flow continuously (the monthly schedule is compared in Example <a href="#ex-e4">9.4.8</a>). <em>Hypotheses:</em> <span class="arithmatex">\(k=0.006\ne0\)</span>.</p>
+<p><em>(a) Step 1 (equilibrium).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+y^*&amp;=-\frac bk=\frac{500}{0.006}=\frac{250000}3\approx83333.33 &amp;&amp;\text{($b=-500$)}
+\end{aligned}\]</div>
+<p><em>Step 2 (solution).</em> This uses Theorem <a href="#thm-model">9.4.2</a>(c).</p>
+<div class="arithmatex">\[\begin{aligned}
+B(t)&amp;=(B_0-y^*)e^{0.006t}+y^* &amp;&amp;\text{(solution formula)}\\
+B_0-y^*&amp;=\frac{72000-250000}{3}=-\frac{178000}3 &amp;&amp;\text{($B_0=24000$)}\\
+B(t)&amp;=\frac{250000}{3}-\frac{178000}{3}\,e^{0.006t} &amp;&amp;\text{(substitute)}
+\end{aligned}\]</div>
+<p><em>(b) Step 3 (does the balance reach zero?).</em> <span class="arithmatex">\(rB_0=0.006\cdot24000=144&lt;500\)</span>: the payment exceeds the first month’s interest, so Theorem <a href="#thm-zero">9.4.6</a>(c) applies.</p>
+<p><em>Step 4 (payoff time).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+0&amp;=\frac{250000}{3}-\frac{178000}{3}\,e^{0.006T} &amp;&amp;\text{($B(T)=0$)}\\
+e^{0.006T}&amp;=\frac{250000}{178000}=\frac{125}{89} &amp;&amp;\text{(solve for the exponential)}\\
+T&amp;=\frac{1}{0.006}\ln\frac{125}{89}\approx56.61 &amp;&amp;\text{(months)}
+\end{aligned}\]</div>
+<p><em>Step 5 (interest).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\text{total paid}&amp;=500\,T\approx28306.45 &amp;&amp;\text{(rate times time)}\\
+\text{interest}&amp;=500\,T-24000\approx4306.45 &amp;&amp;\text{($PT-B_0$, shown above)}
+\end{aligned}\]</div>
+<p><em>Interval.</em> The formula solves the equation for all <span class="arithmatex">\(t\)</span>, but it is a loan balance only for <span class="arithmatex">\(0\le t\le T\approx56.61\)</span>: afterwards it is negative and there is nothing left to pay.</p>
+<p><em>Conclusion.</em> The loan is paid off after about <span class="arithmatex">\(56.6\)</span> months (a little under <span class="arithmatex">\(5\)</span> years), with about <span class="arithmatex">\(\$4306\)</span> of interest.</p>
+<p><em>(c) Check by substitution.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+B'&amp;=-\frac{178000}3(0.006)e^{0.006t}=-356\,e^{0.006t} &amp;&amp;\text{(differentiate)}\\
+0.006B-500&amp;=500-356\,e^{0.006t}-500=-356\,e^{0.006t} &amp;&amp;\text{(right side)}
+\end{aligned}\]</div>
+<p>Also <span class="arithmatex">\(B(0)=\frac{250000-178000}3=24000\)</span>.</p>
+<p><img alt="Diagram: \(P=144\): interest only; \(P=120\): never paid; \(P=500\)" class="calc-figure" src="../figures/notes-fig4.svg" width="559" /></p>
 <p><em>Figure.</em> The balance for payments <span class="arithmatex">\(P=500\)</span> (blue, reaching <span class="arithmatex">\(0\)</span> at <span class="arithmatex">\(T\approx56.6\)</span> months; the dashed part is the formula after the loan has ended and has no meaning), <span class="arithmatex">\(P=144\)</span> (green, the equilibrium: only the interest is paid) and <span class="arithmatex">\(P=120\)</span> (red, the balance grows).</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 9.4.8: A payment that is too small, and the monthly recurrence</p>
 <p><span id="ex-e4"></span></p>
 <p>Keep <span class="arithmatex">\(B_0=24000\)</span> and <span class="arithmatex">\(r=0.006\)</span>. (a) What happens with <span class="arithmatex">\(P=144\)</span>? With <span class="arithmatex">\(P=120\)</span>? (b) With <span class="arithmatex">\(P=500\)</span>, what is the largest loan that can be paid off? (c) Payments are actually made once a month. Compare the exact monthly balances with the model of Example <a href="#ex-e3">9.4.7</a>.</p>
-<p><strong>Solution.</strong> (a) The threshold is <span class="arithmatex">\(rB_0=0.006\cdot24000=144\)</span> dollars per month: the first month’s interest. For <span class="arithmatex">\(P=144\)</span> we have <span class="arithmatex">\(y_0=y^*=24000\)</span>, case (b) of Theorem <a href="#thm-zero">9.4.6</a>: the balance stays at <span class="arithmatex">\(24000\)</span> forever, every payment only pays the interest. For <span class="arithmatex">\(P=120&lt;144\)</span> we are in case (a): <span class="arithmatex">\(y^*=\frac{120}{0.006}=20000&lt;24000\)</span> and <span class="arithmatex">\(B(t)=(24000-20000)e^{0.006t}+20000=20000+4000e^{0.006t}\)</span>. This is increasing and never <span class="arithmatex">\(0\)</span>; after <span class="arithmatex">\(60\)</span> months it is <span class="arithmatex">\(20000+4000e^{0.36}\approx25{,}733.32\)</span>. The loan grows although you pay every month. (b) With <span class="arithmatex">\(P=500\)</span> the loan is paid off if and only if <span class="arithmatex">\(B_0&lt;\frac Pr=\frac{500}{0.006}\approx83{,}333.33\)</span> (then <span class="arithmatex">\(P&gt;rB_0\)</span>); at exactly that amount the payment covers only the interest. A larger loan can never be paid with this payment. (c) The monthly rule is <span class="arithmatex">\(B_{j+1}=B_j+rB_j-P=B_j+1\cdot\left(rB_j-P\right)\)</span>. This is exactly Euler’s method with step <span class="arithmatex">\(h=1\)</span> month for <span class="arithmatex">\(B'=rB-P\)</span> (Definition <a href="../../9.2/notes/#def-euler">9.2.9</a>). By Theorem <a href="../../9.2/notes/#thm-lin">9.2.17</a>(a) with <span class="arithmatex">\(a=r\)</span>, <span class="arithmatex">\(b=-P\)</span>, <span class="arithmatex">\(h=1\)</span>, <span class="arithmatex">\(A=B_0\)</span>:</p>
-<div class="arithmatex">\[B_j=(1+r)^j\left(B_0-\frac Pr\right)+\frac Pr=-\frac{178000}3\,(1.006)^j+\frac{250000}3.\]</div>
-<p>The <span class="arithmatex">\(56\)</span>th payment leaves <span class="arithmatex">\(B_{56}\approx389.20\)</span> dollars and <span class="arithmatex">\(B_{57}\approx-108.46&lt;0\)</span>, so <span class="arithmatex">\(57\)</span> payments are needed, the last one only <span class="arithmatex">\(B_{56}(1+r)\approx391.54\)</span> dollars. The continuous model gave <span class="arithmatex">\(T\approx56.61\)</span> months, so it agrees with the true schedule to within one payment, and the total paid is <span class="arithmatex">\(56\cdot500+391.54=28{,}391.54\)</span> against <span class="arithmatex">\(28{,}306.45\)</span> from the model. The model is a good approximation because <span class="arithmatex">\(\ln(1.006)\approx0.005982\)</span> is close to <span class="arithmatex">\(r=0.006\)</span>.</p>
+<p><strong>Solution.</strong> <em>Asked:</em> the fate of the balance for two small payments, the largest loan that <span class="arithmatex">\(\$500\)</span> can repay, and the error of the continuous model.</p>
+<p><em>Why this method.</em> Theorem <a href="#thm-zero">9.4.6</a> sorts all cases by comparing <span class="arithmatex">\(P\)</span> with the first month’s interest; the monthly schedule is a recurrence that Section 9.2 solves. <em>Hypotheses:</em> <span class="arithmatex">\(k=r&gt;0\)</span>, <span class="arithmatex">\(c=P&gt;0\)</span>, <span class="arithmatex">\(B_0&gt;0\)</span>.</p>
+<p><em>(a) Step 1 (threshold).</em> <span class="arithmatex">\(rB_0=0.006\cdot24000=144\)</span> dollars per month.</p>
+<p><em>Step 2 (<span class="arithmatex">\(P=144\)</span>).</em> Here <span class="arithmatex">\(B_0=\frac{144}{0.006}=24000=y^*\)</span>: case (b) of Theorem <a href="#thm-zero">9.4.6</a>. The balance is <span class="arithmatex">\(24000\)</span> for ever; every payment is interest.</p>
+<p><em>Step 3 (<span class="arithmatex">\(P=120\)</span>).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+y^*&amp;=\frac{120}{0.006}=20000&lt;24000 &amp;&amp;\text{(case (a))}\\
+B(t)&amp;=20000+4000\,e^{0.006t} &amp;&amp;\text{($B_0-y^*=4000$)}\\
+B(60)&amp;=20000+4000\,e^{0.36}\approx25733.32 &amp;&amp;\text{(after $5$ years)}
+\end{aligned}\]</div>
+<p><em>(b) Step 4.</em> With <span class="arithmatex">\(P=500\)</span> the loan is paid off exactly when <span class="arithmatex">\(P&gt;rB_0\)</span>, that is <span class="arithmatex">\(B_0&lt;\frac{500}{0.006}\approx83333.33\)</span> dollars.</p>
+<p><em>(c) Step 5 (the monthly schedule).</em> Payments are monthly: <span class="arithmatex">\(B_{j+1}=B_j+rB_j-P\)</span>. This is Euler’s method with step <span class="arithmatex">\(h=1\)</span> month for <span class="arithmatex">\(B'=rB-P\)</span> (Definition <a href="../../9.2/notes/#def-euler">9.2.9</a>), so Theorem <a href="../../9.2/notes/#thm-lin">9.2.17</a>(a), whose hypothesis <span class="arithmatex">\(a\ne0\)</span> holds with <span class="arithmatex">\(a=r\)</span>, <span class="arithmatex">\(b=-P\)</span>, gives</p>
+<div class="arithmatex">\[B_j=(1+r)^j\left(B_0-\frac Pr\right)+\frac Pr=\frac{250000}3-\frac{178000}3\,(1.006)^j .\]</div>
+<p><em>Step 6 (last payments).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+B_{56}&amp;\approx389.20 &amp;&amp;\text{(still owed)}\\
+B_{57}&amp;\approx-108.46&lt;0 &amp;&amp;\text{(a $57$th full payment would overpay)}\\
+\text{last payment}&amp;=B_{56}(1+r)\approx391.54 &amp;&amp;\text{(balance plus its interest)}\\
+\text{total paid}&amp;=56\cdot500+391.54=28391.54
+\end{aligned}\]</div>
+<p><em>Interval.</em> The recurrence is defined for all <span class="arithmatex">\(j\)</span>, but it describes the loan only for <span class="arithmatex">\(j\le56\)</span>, plus the smaller <span class="arithmatex">\(57\)</span>th payment.</p>
+<p><em>Conclusion.</em> With <span class="arithmatex">\(\$144\)</span> the debt never changes, with <span class="arithmatex">\(\$120\)</span> it grows, and with <span class="arithmatex">\(\$500\)</span> the true schedule needs <span class="arithmatex">\(57\)</span> payments. The model (<span class="arithmatex">\(T\approx56.61\)</span> months, <span class="arithmatex">\(\$28306.45\)</span>) is within one payment; it is close because <span class="arithmatex">\(\ln(1.006)\approx0.005982\)</span> is close to <span class="arithmatex">\(r=0.006\)</span>.</p>
+<p><em>Check.</em> <span class="arithmatex">\(B_1=24000\cdot1.006-500=23644\)</span> from both the rule and the formula.</p>
+<p><img alt="Diagram: " class="calc-figure" src="../figures/notes-fig5.svg" width="780" /></p>
+<p><em>Figure.</em> The monthly balances (red dots, every eighth month) lie almost on the curve of the continuous model (blue).</p>
 </div>
 <div class="admonition question">
 <p class="admonition-title">Knowledge Check 9.4.2: Is the payment large enough?</p>
@@ -4474,10 +4662,60 @@
 <p class="admonition-title">Example 9.4.9: A harvested fish farm: <span class="arithmatex">\(p'=0.05p-H\)</span>, <span class="arithmatex">\(p(0)=800\)</span></p>
 <p><span id="ex-e5"></span></p>
 <p>(a) Find the threshold harvest rate. (b) Solve for <span class="arithmatex">\(H=30\)</span>, <span class="arithmatex">\(H=40\)</span> and <span class="arithmatex">\(H=55\)</span> and describe each. (c) For <span class="arithmatex">\(H=55\)</span>, when does the stock collapse? Which initial stocks survive?</p>
-<p><strong>Solution.</strong> (a) By Theorem <a href="#thm-zero">9.4.6</a>, with <span class="arithmatex">\(k=r=0.05\)</span> per year and <span class="arithmatex">\(y_0=800\)</span>, the threshold is <span class="arithmatex">\(H^*=rp_0=0.05\cdot800=40\)</span> fish per year. Harvesting less than <span class="arithmatex">\(40\)</span> per year lets the stock grow; harvesting more makes it collapse. (b) The equilibrium is <span class="arithmatex">\(p^*=\frac H{0.05}=20H\)</span>. For <span class="arithmatex">\(H=30\)</span>: <span class="arithmatex">\(p^*=600&lt;800\)</span>, case (a), <span class="arithmatex">\(p=(800-600)e^{0.05t}+600=200e^{0.05t}+600\)</span>, increasing without bound. For <span class="arithmatex">\(H=40\)</span>: <span class="arithmatex">\(p^*=800\)</span>, case (b), <span class="arithmatex">\(p=800\)</span> constant. For <span class="arithmatex">\(H=55\)</span>: <span class="arithmatex">\(p^*=1100&gt;800\)</span>, case (c), <span class="arithmatex">\(p=(800-1100)e^{0.05t}+1100=1100-300e^{0.05t}\)</span>, decreasing. (c) For <span class="arithmatex">\(H=55\)</span>: <span class="arithmatex">\(T=\frac1{0.05}\ln\frac{55}{55-0.05\cdot800}=20\ln\frac{55}{15}=20\ln\frac{11}3\approx25.99\)</span> years. Check: <span class="arithmatex">\(1100-300e^{0.05T}=1100-300\cdot\frac{11}3=0\)</span>. With <span class="arithmatex">\(H=55\)</span> the equilibrium is <span class="arithmatex">\(p^*=1100\)</span> and it is <em>unstable</em> (Theorem <a href="#thm-stab">9.4.4</a>(b), <span class="arithmatex">\(k=0.05&gt;0\)</span>): a stock of <span class="arithmatex">\(p_0=1100\)</span> stays constant, <span class="arithmatex">\(p_0=1000\)</span> collapses (at <span class="arithmatex">\(T=20\ln\frac{55}{55-50}=20\ln11\approx47.96\)</span> years) and <span class="arithmatex">\(p_0=1200\)</span> grows. So the stock survives exactly when <span class="arithmatex">\(p_0\ge1100=\frac Hr\)</span>, and the line between survival and collapse is as thin as a single fish. <em>Alternative for (b) and (c): separate and integrate once for every <span class="arithmatex">\(H\)</span>.</em> Write <span class="arithmatex">\(p'=0.05p-H=0.05\left(p-20H\right)\)</span>. For <span class="arithmatex">\(p\ne20H\)</span> separate: <span class="arithmatex">\(\dfrac{dp}{p-20H}=0.05\,dt\)</span>. Integrate: <span class="arithmatex">\(\ln\lvert p-20H\rvert=0.05t+c\)</span>, so <span class="arithmatex">\(p-20H=Ce^{0.05t}\)</span> (<span class="arithmatex">\(C=0\)</span> is the equilibrium). From <span class="arithmatex">\(p(0)=800\)</span>: <span class="arithmatex">\(C=800-20H\)</span>, hence</p>
-<div class="arithmatex">\[p(t)=20H+\left(800-20H\right)e^{0.05t}.\]</div>
-<p>For <span class="arithmatex">\(H=30\)</span>: <span class="arithmatex">\(p=600+200e^{0.05t}\)</span>; for <span class="arithmatex">\(H=40\)</span>: <span class="arithmatex">\(C=0\)</span> and <span class="arithmatex">\(p=800\)</span>; for <span class="arithmatex">\(H=55\)</span>: <span class="arithmatex">\(p=1100-300e^{0.05t}\)</span>, which is <span class="arithmatex">\(0\)</span> when <span class="arithmatex">\(e^{0.05T}=\frac{1100}{300}=\frac{11}3\)</span>, <span class="arithmatex">\(T=20\ln\frac{11}3\approx25.99\)</span> years, as before. The sign of <span class="arithmatex">\(C=800-20H\)</span> decides everything: <span class="arithmatex">\(C&gt;0\)</span> (that is, <span class="arithmatex">\(H&lt;40\)</span>) growth, <span class="arithmatex">\(C=0\)</span> constant, <span class="arithmatex">\(C&lt;0\)</span> collapse.</p>
-<p><img alt="Diagram: \(H=30\); \(H=40\); \(H=55\); \(p^*=1100\) for \(H=55\)" class="calc-figure" src="../figures/notes-fig3.svg" width="485" /></p>
+<p><strong>Solution.</strong> <em>Asked:</em> the threshold harvest, three solutions, the collapse time and the surviving stocks. Here <span class="arithmatex">\(p(t)\)</span> counts fish and <span class="arithmatex">\(t\)</span> is in years.</p>
+<p><em>Why this method.</em> The rate is “growth minus harvest”, <span class="arithmatex">\(0.05p-H\)</span>, linear with constant coefficients. <em>Modeling assumptions:</em> growth proportional to the stock, harvest spread evenly over the year, <span class="arithmatex">\(p\)</span> treated as continuous. <em>Hypotheses:</em> <span class="arithmatex">\(k=0.05&gt;0\)</span>, <span class="arithmatex">\(c=H&gt;0\)</span>, <span class="arithmatex">\(p_0=800&gt;0\)</span>.</p>
+<p><em>(a) Step 1.</em> By Theorem <a href="#thm-zero">9.4.6</a> the stock survives exactly when <span class="arithmatex">\(H\le kp_0=0.05\cdot800=40\)</span> fish per year.</p>
+<p><em>(b) Step 2 (one formula for every <span class="arithmatex">\(H\)</span>).</em> This uses Theorem <a href="#thm-model">9.4.2</a>(c).</p>
+<div class="arithmatex">\[\begin{aligned}
+y^*&amp;=\frac H{0.05}=20H &amp;&amp;\text{(equilibrium)}\\
+p(t)&amp;=20H+(800-20H)\,e^{0.05t} &amp;&amp;\text{(solution formula)}
+\end{aligned}\]</div>
+<p><em>Step 3 (three rates).</em></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"><span class="arithmatex">\(H\)</span></th>
+<th style="text-align: center;"><span class="arithmatex">\(y^*\)</span></th>
+<th style="text-align: left;">solution</th>
+<th style="text-align: left;">behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="arithmatex">\(30\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(600\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(p=600+200e^{0.05t}\)</span></td>
+<td style="text-align: left;">grows without bound</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="arithmatex">\(40\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(800\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(p=800\)</span></td>
+<td style="text-align: left;">constant</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="arithmatex">\(55\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(1100\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(p=1100-300e^{0.05t}\)</span></td>
+<td style="text-align: left;">decreases</td>
+</tr>
+</tbody>
+</table>
+<p><em>(c) Step 4 (collapse for <span class="arithmatex">\(H=55\)</span>).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+1100-300\,e^{0.05T}&amp;=0 &amp;&amp;\text{($p(T)=0$)}\\
+e^{0.05T}&amp;=\frac{11}3 &amp;&amp;\text{(solve)}\\
+T&amp;=20\ln\frac{11}3\approx25.99 &amp;&amp;\text{(years)}
+\end{aligned}\]</div>
+<p><em>Step 5 (which stocks survive <span class="arithmatex">\(H=55\)</span>?).</em> Survival needs <span class="arithmatex">\(p_0\ge y^*=1100\)</span>. A stock of <span class="arithmatex">\(1100\)</span> stays constant, <span class="arithmatex">\(1200\)</span> grows, and <span class="arithmatex">\(1000\)</span> collapses at This uses Theorem <a href="#thm-zero">9.4.6</a>(c).</p>
+<div class="arithmatex">\[\begin{aligned}
+T&amp;=20\ln\frac{55}{55-50}=20\ln11\approx47.96 &amp;&amp;\text{(time-to-zero formula)}
+\end{aligned}\]</div>
+<p><em>Alternative: separate and integrate.</em> For <span class="arithmatex">\(p\ne20H\)</span>: <span class="arithmatex">\(\dfrac{dp}{p-20H}=0.05\,dt\)</span>, so <span class="arithmatex">\(\ln\lvert p-20H\rvert=0.05t+c\)</span> and <span class="arithmatex">\(p-20H=Ce^{0.05t}\)</span> with <span class="arithmatex">\(C=800-20H\)</span>. The sign of <span class="arithmatex">\(C\)</span> decides: growth, constant or collapse.</p>
+<p><em>Interval.</em> Each formula is defined for all <span class="arithmatex">\(t\)</span>; the model of the farm ends at <span class="arithmatex">\(T\)</span> when the stock is gone, since a harvest of <span class="arithmatex">\(55\)</span> fish a year cannot continue from an empty pond and <span class="arithmatex">\(p&lt;0\)</span> is meaningless.</p>
+<p><em>Conclusion.</em> At most <span class="arithmatex">\(40\)</span> fish per year can be taken from a stock of <span class="arithmatex">\(800\)</span>. With <span class="arithmatex">\(55\)</span> per year the stock is gone after about <span class="arithmatex">\(26\)</span> years.</p>
+<p><em>Check.</em> At <span class="arithmatex">\(H=55\)</span>: <span class="arithmatex">\(p'=-15e^{0.05t}\)</span> and <span class="arithmatex">\(0.05p-55=55-15e^{0.05t}-55=-15e^{0.05t}\)</span>.</p>
+<p><img alt="Diagram: \(H=30\); \(H=40\); \(H=55\); \(p^*=1100\) for \(H=55\)" class="calc-figure" src="../figures/notes-fig6.svg" width="485" /></p>
 <p><em>Figure.</em> The stock <span class="arithmatex">\(p'=0.05p-H\)</span> starting at <span class="arithmatex">\(800\)</span>: growth for <span class="arithmatex">\(H=30\)</span> (blue), balance for <span class="arithmatex">\(H=40\)</span> (green), collapse at <span class="arithmatex">\(T\approx26.0\)</span> years for <span class="arithmatex">\(H=55\)</span> (red). The dashed line is the unstable equilibrium <span class="arithmatex">\(p^*=1100\)</span> of the <span class="arithmatex">\(H=55\)</span> equation.</p>
 </div>
 <h2 id="drug-dosing-the-steady-state">Drug dosing: the steady state<a class="headerlink" href="#drug-dosing-the-steady-state" title="Permanent link">&para;</a></h2>
@@ -4486,8 +4724,55 @@
 <p class="admonition-title">Example 9.4.10: Intravenous dosing: <span class="arithmatex">\(y'=-0.12y+3\)</span></p>
 <p><span id="ex-e6"></span></p>
 <p>A drug is infused at <span class="arithmatex">\(3\)</span> mg per hour and eliminated at the rate <span class="arithmatex">\(0.12\,y\)</span> per hour. (a) Find the steady state and solve for <span class="arithmatex">\(y(0)=0\)</span>. (b) When is <span class="arithmatex">\(90\%\)</span> of the steady state reached? What is the half-life, and when is <span class="arithmatex">\(95\%\)</span> reached? (c) What happens if the infusion rate is doubled? (d) A patient starts with an overdose <span class="arithmatex">\(y(0)=40\)</span> mg. When does the amount fall to the safe level <span class="arithmatex">\(30\)</span> mg?</p>
-<p><strong>Solution.</strong> (a) <span class="arithmatex">\(k=-0.12\)</span>, <span class="arithmatex">\(b=3\)</span>, so <span class="arithmatex">\(y^*=-\frac bk=\frac3{0.12}=25\)</span> mg. By Theorem <a href="#thm-model">9.4.2</a>(c), <span class="arithmatex">\(y=(0-25)e^{-0.12t}+25=25\left(1-e^{-0.12t}\right)\)</span>. Check: <span class="arithmatex">\(y'=3e^{-0.12t}\)</span> and <span class="arithmatex">\(-0.12y+3=-3+3e^{-0.12t}+3\)</span>. (b) <span class="arithmatex">\(90\%\)</span> of <span class="arithmatex">\(25\)</span> means the gap is <span class="arithmatex">\(10\%\)</span> of its initial size (<span class="arithmatex">\(q=\frac1{10}\)</span>), so <span class="arithmatex">\(t=\frac{\ln10}{0.12}\approx19.19\)</span> hours (Theorem <a href="#thm-stab">9.4.4</a>(a)); at that time <span class="arithmatex">\(y=25(1-0.1)=22.5\)</span>. The half-life is <span class="arithmatex">\(\frac{\ln2}{0.12}\approx5.78\)</span> hours: the amount covers half of the remaining distance every <span class="arithmatex">\(5.78\)</span> hours. For <span class="arithmatex">\(95\%\)</span>, <span class="arithmatex">\(q=\frac1{20}\)</span> and <span class="arithmatex">\(t=\frac{\ln20}{0.12}\approx24.96\)</span> hours, about <span class="arithmatex">\(4.3\)</span> half-lives. (c) With <span class="arithmatex">\(b=6\)</span> the steady state doubles to <span class="arithmatex">\(\frac6{0.12}=50\)</span> mg, but the time to reach <span class="arithmatex">\(90\%\)</span> of it is still <span class="arithmatex">\(\frac{\ln10}{0.12}\approx19.19\)</span> hours, because the time scale <span class="arithmatex">\(\frac1{\lvert k\rvert}\)</span> does not involve <span class="arithmatex">\(b\)</span>. A larger infusion rate raises the level; it does not get there sooner. (d) <span class="arithmatex">\(y=(40-25)e^{-0.12t}+25=25+15e^{-0.12t}\)</span>, falling toward <span class="arithmatex">\(25\)</span> from above. Then <span class="arithmatex">\(25+15e^{-0.12t}=30\)</span> when <span class="arithmatex">\(e^{-0.12t}=\frac13\)</span>, so <span class="arithmatex">\(t=\frac{\ln3}{0.12}\approx9.16\)</span> hours.</p>
-<p><img alt="Diagram: steady state \(y=25\)" class="calc-figure" src="../figures/notes-fig4.svg" width="493" /></p>
+<p><strong>Solution.</strong> <em>Asked:</em> the steady state, the solution from <span class="arithmatex">\(0\)</span>, two waiting times and the half-life, the effect of doubling the infusion, and the time to fall from an overdose. Here <span class="arithmatex">\(y\)</span> is in mg and <span class="arithmatex">\(t\)</span> in hours.</p>
+<p><em>Why this method.</em> The rate is “infusion minus elimination”, <span class="arithmatex">\(3-0.12y\)</span>: <span class="arithmatex">\(y'=ky+b\)</span> with <span class="arithmatex">\(k=-0.12\)</span>, <span class="arithmatex">\(b=3\)</span>. <em>Modeling assumptions:</em> the drug mixes at once, elimination is proportional to the amount, the infusion is constant. <em>Hypotheses:</em> <span class="arithmatex">\(k\ne0\)</span>.</p>
+<p><em>(a) Step 1.</em> This uses Theorem <a href="#thm-model">9.4.2</a>(c).</p>
+<div class="arithmatex">\[\begin{aligned}
+y^*&amp;=-\frac bk=\frac3{0.12}=25\ \text{mg} &amp;&amp;\text{(steady state)}\\
+y&amp;=(0-25)\,e^{-0.12t}+25 &amp;&amp;\text{(solution formula, $y_0=0$)}\\
+&amp;=25\left(1-e^{-0.12t}\right) &amp;&amp;\text{(factor)}
+\end{aligned}\]</div>
+<p><em>Check.</em> <span class="arithmatex">\(y'=3e^{-0.12t}\)</span> and <span class="arithmatex">\(-0.12y+3=-3+3e^{-0.12t}+3\)</span>.</p>
+<p><em>(b) Step 2 (the fraction of the gap left).</em> The gap <span class="arithmatex">\(25-y=25e^{-0.12t}\)</span> equals the fraction <span class="arithmatex">\(q\)</span> of its initial size when <span class="arithmatex">\(e^{-0.12t}=q\)</span>, that is <span class="arithmatex">\(t=\frac{\ln(1/q)}{0.12}\)</span>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">level reached</th>
+<th style="text-align: center;"><span class="arithmatex">\(q\)</span></th>
+<th style="text-align: center;">time in hours</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">half (the half-life)</td>
+<td style="text-align: center;"><span class="arithmatex">\(\frac12\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(\frac{\ln2}{0.12}\approx5.78\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="arithmatex">\(90\%\)</span> (<span class="arithmatex">\(y=22.5\)</span>)</td>
+<td style="text-align: center;"><span class="arithmatex">\(\frac1{10}\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(\frac{\ln10}{0.12}\approx19.19\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="arithmatex">\(95\%\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(\frac1{20}\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(\frac{\ln20}{0.12}\approx24.96\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The <span class="arithmatex">\(95\%\)</span> time is about <span class="arithmatex">\(4.3\)</span> half-lives.</p>
+<p><em>(c) Step 3.</em> With <span class="arithmatex">\(b=6\)</span> the steady state doubles to <span class="arithmatex">\(\frac6{0.12}=50\)</span> mg, but <span class="arithmatex">\(y=50\left(1-e^{-0.12t}\right)\)</span> still reaches <span class="arithmatex">\(90\%\)</span> <em>of it</em> after <span class="arithmatex">\(\frac{\ln10}{0.12}\approx19.19\)</span> hours. A larger rate raises the level; the time scale <span class="arithmatex">\(\frac1{\lvert k\rvert}\)</span> is unchanged.</p>
+<p><em>(d) Step 4 (overdose).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+y&amp;=(40-25)\,e^{-0.12t}+25=25+15\,e^{-0.12t} &amp;&amp;\text{($y_0=40$)}\\
+25+15\,e^{-0.12t}&amp;=30 &amp;&amp;\text{(safe level)}\\
+e^{-0.12t}&amp;=\tfrac13 &amp;&amp;\text{(solve)}\\
+t&amp;=\frac{\ln3}{0.12}\approx9.16\ \text{hours} &amp;&amp;\text{(take $\ln$)}
+\end{aligned}\]</div>
+<p><em>Interval.</em> <span class="arithmatex">\(t\ge0\)</span>, for as long as the infusion runs; if it stops, a new equation (<span class="arithmatex">\(y'=-0.12y\)</span>) takes over from the amount present.</p>
+<p><em>Conclusion.</em> The blood level settles at <span class="arithmatex">\(25\)</span> mg, reaches <span class="arithmatex">\(22.5\)</span> mg after about <span class="arithmatex">\(19\)</span> hours, and an overdose of <span class="arithmatex">\(40\)</span> mg falls to <span class="arithmatex">\(30\)</span> mg after about <span class="arithmatex">\(9.2\)</span> hours.</p>
+<p><em>Check.</em> <span class="arithmatex">\(25+15e^0=40\)</span>.</p>
+<p><img alt="Diagram: steady state \(y=25\)" class="calc-figure" src="../figures/notes-fig7.svg" width="493" /></p>
 <p><em>Figure.</em> Blue: <span class="arithmatex">\(y(0)=0\)</span>, rising to the steady state <span class="arithmatex">\(25\)</span> mg and passing <span class="arithmatex">\(22.5\)</span> (<span class="arithmatex">\(90\%\)</span>) at <span class="arithmatex">\(t\approx19.2\)</span> hours. Red: the overdose <span class="arithmatex">\(y(0)=40\)</span>, which falls to the same steady state and passes the safe level <span class="arithmatex">\(30\)</span> at <span class="arithmatex">\(t\approx9.16\)</span> hours.</p>
 </div>
 <div class="admonition think">
@@ -4496,7 +4781,10 @@
 <p>A doctor wants a patient to reach the steady-state level sooner. Using the formula <span class="arithmatex">\(y=\frac b{\lvert k\rvert}\left(1-e^{-\lvert k\rvert t}\right)\)</span> for <span class="arithmatex">\(y(0)=0\)</span>, explain why increasing the infusion rate <span class="arithmatex">\(b\)</span> cannot do this, and say which feature of the drug determines how fast the steady state is approached. How could a doctor still get the patient to the target level quickly? (Compare part (d) of the example.)</p>
 <details class="success">
 <summary>Answer and discussion</summary>
-<p>The formula is <span class="arithmatex">\(y=\frac b{\lvert k\rvert}\left(1-e^{-\lvert k\rvert t}\right)\)</span>. The fraction of the steady state reached at time <span class="arithmatex">\(t\)</span> is <span class="arithmatex">\(1-e^{-\lvert k\rvert t}\)</span>, which does not contain <span class="arithmatex">\(b\)</span>: the infusion rate sets the <em>level</em> <span class="arithmatex">\(\frac b{\lvert k\rvert}\)</span>, not the <em>speed</em>. The speed is set by the elimination constant <span class="arithmatex">\(\lvert k\rvert\)</span>, that is, by the drug (its half-life <span class="arithmatex">\(\frac{\ln2}{\lvert k\rvert}\)</span>): for <span class="arithmatex">\(90\%\)</span> one waits <span class="arithmatex">\(\frac{\ln10}{\lvert k\rvert}\)</span> whatever the infusion rate. The way to reach the target quickly is to change the <em>initial value</em>: a loading dose <span class="arithmatex">\(y(0)\)</span> at or near the target. A dose equal to the steady state is itself the equilibrium solution, and a dose above it falls back toward it, as in part (d) of the example; either way the patient is at the target level without waiting.</p>
+<p>From <span class="arithmatex">\(y(0)=0\)</span>, <span class="arithmatex">\(y=\frac b{\lvert k\rvert}\left(1-e^{-\lvert k\rvert t}\right)\)</span>. The <em>fraction</em> of its own steady state reached at time <span class="arithmatex">\(t\)</span> is <span class="arithmatex">\(1-e^{-\lvert k\rvert t}\)</span>, which does not contain <span class="arithmatex">\(b\)</span>: the infusion rate sets the <em>level</em> <span class="arithmatex">\(\frac b{\lvert k\rvert}\)</span>, not the <em>speed</em>.</p>
+<p>The speed is set by the drug, through <span class="arithmatex">\(\lvert k\rvert\)</span> (half-life <span class="arithmatex">\(\frac{\ln2}{\lvert k\rvert}\)</span>): <span class="arithmatex">\(90\%\)</span> takes <span class="arithmatex">\(\frac{\ln10}{\lvert k\rvert}\)</span> whatever the rate.</p>
+<p>Be careful: a larger <span class="arithmatex">\(b\)</span> does pass the <em>old</em> target value sooner, but it then keeps rising toward a higher level, so the rate would have to be turned down again on arrival.</p>
+<p>The simple way is to change the <em>initial value</em>: a loading dose equal to the steady state is itself the equilibrium solution. A dose above it falls back toward it, as in part (d) of the example.</p>
 </details>
 </div>
 <h2 id="newtons-law-of-cooling">Newton’s law of cooling<a class="headerlink" href="#newtons-law-of-cooling" title="Permanent link">&para;</a></h2>
@@ -4507,16 +4795,62 @@
 <p class="admonition-title">Example 9.4.11: Cooling from data: <span class="arithmatex">\(T'=-k(T-18)\)</span></p>
 <p><span id="ex-e7"></span></p>
 <p>A metal casting at <span class="arithmatex">\(92^\circ\)</span>C is placed in a workshop at <span class="arithmatex">\(18^\circ\)</span>C. After <span class="arithmatex">\(6\)</span> minutes it is at <span class="arithmatex">\(60^\circ\)</span>C. Find <span class="arithmatex">\(T(t)\)</span> and the time at which <span class="arithmatex">\(T=25^\circ\)</span>C.</p>
-<p><strong>Solution.</strong> The equilibrium is <span class="arithmatex">\(A=18\)</span>, so <span class="arithmatex">\(T=18+(92-18)e^{-kt}=18+74e^{-kt}\)</span>. The constant <span class="arithmatex">\(k\)</span> comes from <span class="arithmatex">\(T(6)=60\)</span>: <span class="arithmatex">\(18+74e^{-6k}=60\)</span>, so <span class="arithmatex">\(74e^{-6k}=42\)</span>, <span class="arithmatex">\(e^{-6k}=\frac{42}{74}=\frac{21}{37}\)</span>, and <span class="arithmatex">\(k=\frac16\ln\frac{37}{21}\approx0.0944\)</span> per minute. Then <span class="arithmatex">\(T=25\)</span> when <span class="arithmatex">\(74e^{-kt}=7\)</span>, so <span class="arithmatex">\(e^{-kt}=\frac7{74}\)</span> and <span class="arithmatex">\(t=\frac1k\ln\frac{74}7=\frac{6\ln(74/7)}{\ln(37/21)}\approx24.98\)</span> minutes. Check: at that time <span class="arithmatex">\(18+74\cdot\frac7{74}=25\)</span>. The temperature approaches <span class="arithmatex">\(18^\circ\)</span>C but is never equal to it: <span class="arithmatex">\(T-18=74e^{-kt}&gt;0\)</span> for all <span class="arithmatex">\(t\)</span>.</p>
-<p><img alt="Diagram: ambient \(T=18\)" class="calc-figure" src="../figures/notes-fig5.svg" width="459" /></p>
+<p><strong>Solution.</strong> <em>Asked:</em> <span class="arithmatex">\(T(t)\)</span> in <span class="arithmatex">\(^\circ\)</span>C, <span class="arithmatex">\(t\)</span> in minutes, and the time when <span class="arithmatex">\(T=25\)</span>.</p>
+<p><em>Why this method.</em> Newton’s law with a constant room temperature is <span class="arithmatex">\(y'=ky+b\)</span> with coefficient <span class="arithmatex">\(-k\)</span>; one data point fixes <span class="arithmatex">\(k\)</span>. <em>Hypotheses:</em> constant <span class="arithmatex">\(A=18\)</span>, <span class="arithmatex">\(k&gt;0\)</span>, and <span class="arithmatex">\(T_0=92\ne A\)</span>.</p>
+<p><em>Step 1 (form of the solution).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+T&amp;=18+(92-18)\,e^{-kt}=18+74\,e^{-kt} &amp;&amp;\text{(equilibrium $A=18$)}
+\end{aligned}\]</div>
+<p><em>Step 2 (find <span class="arithmatex">\(k\)</span>).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+18+74\,e^{-6k}&amp;=60 &amp;&amp;\text{($T(6)=60$)}\\
+e^{-6k}&amp;=\frac{42}{74}=\frac{21}{37} &amp;&amp;\text{(solve)}\\
+k&amp;=\frac16\ln\frac{37}{21}\approx0.0944 &amp;&amp;\text{(per minute)}
+\end{aligned}\]</div>
+<p><em>Step 3 (when is <span class="arithmatex">\(T=25\)</span>?).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+74\,e^{-kt}&amp;=7 &amp;&amp;\text{($25-18$)}\\
+t&amp;=\frac1k\ln\frac{74}7=\frac{6\ln(74/7)}{\ln(37/21)}\approx24.98 &amp;&amp;\text{(minutes)}
+\end{aligned}\]</div>
+<p><em>Interval.</em> <span class="arithmatex">\(t\ge0\)</span>. Since <span class="arithmatex">\(T-18=74e^{-kt}&gt;0\)</span>, the casting never reaches room temperature exactly.</p>
+<p><em>Conclusion.</em> <span class="arithmatex">\(T=18+74e^{-kt}\)</span> with <span class="arithmatex">\(k\approx0.0944\)</span>; the casting is at <span class="arithmatex">\(25^\circ\)</span>C after about <span class="arithmatex">\(25\)</span> minutes.</p>
+<p><em>Check.</em> <span class="arithmatex">\(T(0)=18+74=92\)</span>.</p>
+<p><img alt="Diagram: ambient \(T=18\)" class="calc-figure" src="../figures/notes-fig8.svg" width="459" /></p>
 <p><em>Figure.</em> <span class="arithmatex">\(T=18+74e^{-0.0944t}\)</span> with its asymptote <span class="arithmatex">\(T=18\)</span> (dashed).</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 9.4.12: Moving to another room: the ambient temperature changes</p>
 <p><span id="ex-e8"></span></p>
 <p>A cup of tea at <span class="arithmatex">\(85^\circ\)</span>C stands in a kitchen at <span class="arithmatex">\(20^\circ\)</span>C. The cooling constant is <span class="arithmatex">\(k=0.07\)</span> per minute. After <span class="arithmatex">\(10\)</span> minutes the cup is put into a refrigerator at <span class="arithmatex">\(4^\circ\)</span>C. Find the temperature for all <span class="arithmatex">\(t\ge0\)</span> and the time at which the tea reaches <span class="arithmatex">\(10^\circ\)</span>C.</p>
-<p><strong>Solution.</strong> The ambient temperature is a function of time, <span class="arithmatex">\(A(t)=20\)</span> for <span class="arithmatex">\(t&lt;10\)</span> and <span class="arithmatex">\(A(t)=4\)</span> for <span class="arithmatex">\(t\ge10\)</span>. On each of the two intervals it is constant, so we solve the two initial value problems in turn, using the temperature at the first stage as the initial value of the second. <em>Kitchen, <span class="arithmatex">\(0\le t\le10\)</span>.</em> <span class="arithmatex">\(T=20+(85-20)e^{-0.07t}=20+65e^{-0.07t}\)</span>, so <span class="arithmatex">\(T(10)=20+65e^{-0.7}\approx52.28^\circ\)</span>C. <em>Refrigerator, <span class="arithmatex">\(t\ge10\)</span>.</em> The equation is <span class="arithmatex">\(T'=-0.07(T-4)\)</span> with <span class="arithmatex">\(T(10)=52.28\)</span>; by Theorem <a href="#thm-model">9.4.2</a>(c) with <span class="arithmatex">\(t_0=10\)</span>, <span class="arithmatex">\(T=4+(T(10)-4)e^{-0.07(t-10)}=4+\left(16+65e^{-0.7}\right)e^{-0.07(t-10)}\approx4+48.28\,e^{-0.07(t-10)}\)</span>. The temperature does not jump at <span class="arithmatex">\(t=10\)</span> (both formulas give <span class="arithmatex">\(52.28\)</span>), but the slope does: just before, <span class="arithmatex">\(T'=-0.07(52.28-20)\approx-2.26\)</span> degrees per minute, just after, <span class="arithmatex">\(T'=-0.07(52.28-4)\approx-3.38\)</span>. The graph has a corner, because the right side of the equation jumps. For <span class="arithmatex">\(T=10\)</span>: <span class="arithmatex">\(4+48.28e^{-0.07s}=10\)</span> with <span class="arithmatex">\(s=t-10\)</span> gives <span class="arithmatex">\(e^{-0.07s}=\frac6{48.28}\)</span>, <span class="arithmatex">\(s=\frac{\ln(48.28/6)}{0.07}\approx29.79\)</span>, so <span class="arithmatex">\(t\approx39.79\)</span> minutes.</p>
-<p><img alt="Diagram: kitchen \(20\); refrigerator \(4\)" class="calc-figure" src="../figures/notes-fig6.svg" width="500" /></p>
+<p><strong>Solution.</strong> <em>Asked:</em> <span class="arithmatex">\(T(t)\)</span> for all <span class="arithmatex">\(t\ge0\)</span> (<span class="arithmatex">\(t\)</span> in minutes) and the time when <span class="arithmatex">\(T=10^\circ\)</span>C.</p>
+<p><em>Why this method.</em> The room temperature <span class="arithmatex">\(A(t)\)</span> is constant on each of two time intervals, so we solve two constant-coefficient problems, the second starting where the first ends. <em>Hypotheses:</em> on each interval <span class="arithmatex">\(A\)</span> is constant and <span class="arithmatex">\(k=0.07&gt;0\)</span>; the temperature of the tea is continuous at <span class="arithmatex">\(t=10\)</span>.</p>
+<p><em>Step 1 (kitchen, <span class="arithmatex">\(0\le t\le10\)</span>).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+T&amp;=20+(85-20)\,e^{-0.07t}=20+65\,e^{-0.07t} &amp;&amp;\text{($A=20$)}\\
+T(10)&amp;=20+65\,e^{-0.7}\approx52.28 &amp;&amp;\text{(end of stage one)}
+\end{aligned}\]</div>
+<p><em>Step 2 (refrigerator, <span class="arithmatex">\(t\ge10\)</span>).</em> This uses Theorem <a href="#thm-model">9.4.2</a>(c).</p>
+<div class="arithmatex">\[\begin{aligned}
+T&amp;=4+\big(T(10)-4\big)\,e^{-0.07(t-10)} &amp;&amp;\text{(solution formula, $t_0=10$)}\\
+&amp;=4+\left(16+65\,e^{-0.7}\right)e^{-0.07(t-10)} &amp;&amp;\text{(insert $T(10)$)}\\
+&amp;\approx4+48.28\,e^{-0.07(t-10)} &amp;&amp;\text{(rounded)}
+\end{aligned}\]</div>
+<p><em>Step 3 (the slopes at <span class="arithmatex">\(t=10\)</span>).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\text{just before: }T'&amp;=-0.07\,(52.28-20)\approx-2.26\\
+\text{just after: }T'&amp;=-0.07\,(52.28-4)\approx-3.38
+\end{aligned}\]</div>
+<p>The temperature does not jump, but the graph has a corner, because the right side of the equation jumps.</p>
+<p><em>Step 4 (when is <span class="arithmatex">\(T=10\)</span>?).</em> Put <span class="arithmatex">\(s=t-10\)</span>:</p>
+<div class="arithmatex">\[\begin{aligned}
+4+48.28\,e^{-0.07s}&amp;=10 &amp;&amp;\text{(below $T(10)$, so in stage two)}\\
+s&amp;=\frac{\ln(48.28/6)}{0.07}\approx29.79 &amp;&amp;\text{(solve)}\\
+t&amp;=10+s\approx39.79 &amp;&amp;\text{(minutes)}
+\end{aligned}\]</div>
+<p><em>Interval.</em> <span class="arithmatex">\(T\)</span> is defined and continuous for <span class="arithmatex">\(t\ge0\)</span>; it solves the differential equation on <span class="arithmatex">\((0,10)\)</span> and on <span class="arithmatex">\((10,\infty)\)</span>, not at the single instant <span class="arithmatex">\(t=10\)</span>.</p>
+<p><em>Conclusion.</em> The tea reaches <span class="arithmatex">\(10^\circ\)</span>C about <span class="arithmatex">\(39.8\)</span> minutes after the start, about <span class="arithmatex">\(29.8\)</span> minutes after it went into the refrigerator.</p>
+<p><em>Check.</em> Both formulas give <span class="arithmatex">\(T(10)=20+65e^{-0.7}\)</span>, and <span class="arithmatex">\(20+65=85\)</span>.</p>
+<p><img alt="Diagram: kitchen \(20\); ; refrigerator \(4\)" class="calc-figure" src="../figures/notes-fig9.svg" width="500" /></p>
 <p><em>Figure.</em> The tea cools toward <span class="arithmatex">\(20^\circ\)</span>C for <span class="arithmatex">\(10\)</span> minutes (blue), then toward <span class="arithmatex">\(4^\circ\)</span>C (red). The curve is continuous, with a corner at <span class="arithmatex">\(t=10\)</span>; the dashed lines are the two ambient temperatures.</p>
 </div>
 <h2 id="the-general-first-order-linear-equation">The general first-order linear equation<a class="headerlink" href="#the-general-first-order-linear-equation" title="Permanent link">&para;</a></h2>
@@ -4528,7 +4862,11 @@
 <div class="arithmatex">\[F(t,y)\,F(t_0,y_0)=F(t,y_0)\,F(t_0,y).\]</div>
 <p>Consequently, if this identity fails at one choice of the four values, <span class="arithmatex">\(y'=F(t,y)\)</span> is not separable. In particular <span class="arithmatex">\(y'=t-y\)</span> (that is, <span class="arithmatex">\(y'+y=t\)</span>) and <span class="arithmatex">\(y'=3-\dfrac yt\)</span> (that is, <span class="arithmatex">\(y'+\dfrac1ty=3\)</span>, on <span class="arithmatex">\(t&gt;0\)</span>) are not separable.</p>
 </div>
-<p><em>Proof.</em> Both sides equal <span class="arithmatex">\(g(t)h(y)g(t_0)h(y_0)\)</span>: the left side is <span class="arithmatex">\(\bigl(g(t)h(y)\bigr)\bigl(g(t_0)h(y_0)\bigr)\)</span> and the right side is <span class="arithmatex">\(\bigl(g(t)h(y_0)\bigr)\bigl(g(t_0)h(y)\bigr)\)</span>. For <span class="arithmatex">\(F(t,y)=t-y\)</span> take <span class="arithmatex">\((t,y)=(1,1)\)</span> and <span class="arithmatex">\((t_0,y_0)=(0,0)\)</span>: the left side is <span class="arithmatex">\(F(1,1)F(0,0)=0\cdot0=0\)</span> and the right side is <span class="arithmatex">\(F(1,0)F(0,1)=1\cdot(-1)=-1\)</span>. They differ, so <span class="arithmatex">\(F\)</span> is not a product <span class="arithmatex">\(g(t)h(y)\)</span>. For <span class="arithmatex">\(F(t,y)=3-\frac yt\)</span> take <span class="arithmatex">\((t,y)=(2,2)\)</span> and <span class="arithmatex">\((t_0,y_0)=(1,0)\)</span>: the left side is <span class="arithmatex">\(F(2,2)F(1,0)=(3-1)\cdot3=6\)</span> and the right side is <span class="arithmatex">\(F(2,0)F(1,2)=3\cdot(3-2)=3\)</span>. ◻ ∎</p>
+<p><em>Proof.</em> <em>Step 1 (the identity).</em> Both sides equal <span class="arithmatex">\(g(t)h(y)g(t_0)h(y_0)\)</span>: the left side is</p>
+<div class="arithmatex">\[\bigl(g(t)h(y)\bigr)\bigl(g(t_0)h(y_0)\bigr)\]</div>
+<p>and the right side is <span class="arithmatex">\(\bigl(g(t)h(y_0)\bigr)\bigl(g(t_0)h(y)\bigr)\)</span>.</p>
+<p><em>Step 2 (first example).</em> For <span class="arithmatex">\(F(t,y)=t-y\)</span> take <span class="arithmatex">\((t,y)=(1,1)\)</span> and <span class="arithmatex">\((t_0,y_0)=(0,0)\)</span>: the left side is <span class="arithmatex">\(F(1,1)F(0,0)=0\cdot0=0\)</span> and the right side is <span class="arithmatex">\(F(1,0)F(0,1)=1\cdot(-1)=-1\)</span>. They differ, so <span class="arithmatex">\(F\)</span> is not a product <span class="arithmatex">\(g(t)h(y)\)</span>.</p>
+<p><em>Step 3 (second example).</em> For <span class="arithmatex">\(F(t,y)=3-\frac yt\)</span> take <span class="arithmatex">\((t,y)=(2,2)\)</span> and <span class="arithmatex">\((t_0,y_0)=(1,0)\)</span>: the left side is <span class="arithmatex">\(F(2,2)F(1,0)=(3-1)\cdot3=6\)</span> and the right side is <span class="arithmatex">\(F(2,0)F(1,2)=3\cdot(3-2)=3\)</span>. ◻ ∎</p>
 <p>(The equation with <span class="arithmatex">\(f=0\)</span>, <span class="arithmatex">\(y'=-a(t)y\)</span>, <em>is</em> separable, and so is <span class="arithmatex">\(y'=ky+b\)</span> with constants. The point is that <span class="arithmatex">\(y'+a(t)y=f(t)\)</span> with a non-constant <span class="arithmatex">\(a\)</span> and <span class="arithmatex">\(f\ne0\)</span> usually is not, so separation of variables is not available and we need another idea.) The idea is the product trick of Section 9.3 (Example <a href="../../9.3/notes/#ex-b13">9.3.29</a>), now with a multiplier <span class="arithmatex">\(\mu(t)\)</span> chosen so that the left side becomes one derivative. We want <span class="arithmatex">\(\mu\,(y'+ay)=(\mu y)'=\mu y'+\mu'y\)</span>, which holds for every <span class="arithmatex">\(y\)</span> if and only if <span class="arithmatex">\(\mu'=a\mu\)</span>. The function <span class="arithmatex">\(\mu=e^{A}\)</span> with <span class="arithmatex">\(A'=a\)</span> does it, because <span class="arithmatex">\(\mu'=e^{A}A'=a\mu\)</span>.</p>
 <div class="admonition theorem">
 <p class="admonition-title">Theorem 9.4.14: The integrating factor</p>
@@ -4542,7 +4880,10 @@
 <p><strong>(c)</strong> Every solution on an interval <span class="arithmatex">\(I_0\subset I\)</span> is of this form on <span class="arithmatex">\(I_0\)</span>, for one value of <span class="arithmatex">\(C\)</span>.</p>
 <p><strong>(d)</strong> For every <span class="arithmatex">\(y_0\)</span> the initial value problem <span class="arithmatex">\(y'+ay=f\)</span>, <span class="arithmatex">\(y(t_0)=y_0\)</span> has exactly one solution on <span class="arithmatex">\(I\)</span>, namely the function in (b) with <span class="arithmatex">\(C=y_0\)</span>. In particular a solution never ends inside <span class="arithmatex">\(I\)</span>: it can fail to exist only at a point where <span class="arithmatex">\(a\)</span> or <span class="arithmatex">\(f\)</span> fails to be continuous.</p>
 </div>
-<p><em>Proof.</em> (a) <span class="arithmatex">\(a\)</span> is continuous, so by the Fundamental Theorem of Calculus <span class="arithmatex">\(A\)</span> is differentiable with <span class="arithmatex">\(A'=a\)</span>, and by the Chain Rule <span class="arithmatex">\(\mu'=e^{A}A'=a\mu\)</span>; <span class="arithmatex">\(\mu=e^{A}&gt;0\)</span>. By the Product Rule <span class="arithmatex">\((\mu y)'=\mu'y+\mu y'=\mu(ay+y')\)</span>. (b) The function <span class="arithmatex">\(\mu f\)</span> is continuous, so <span class="arithmatex">\(F(t)=\int_{t_0}^t\mu f\,ds\)</span> has <span class="arithmatex">\(F'=\mu f\)</span>. Then <span class="arithmatex">\(y=\frac{C+F}{\mu}\)</span>, and <span class="arithmatex">\(\mu y=C+F\)</span> has derivative <span class="arithmatex">\(\mu f\)</span>. By (a), <span class="arithmatex">\(\mu(y'+ay)=(\mu y)'=\mu f\)</span>, and since <span class="arithmatex">\(\mu&gt;0\)</span> we may divide: <span class="arithmatex">\(y'+ay=f\)</span>. (c) Let <span class="arithmatex">\(y\)</span> be a solution on <span class="arithmatex">\(I_0\)</span> and put <span class="arithmatex">\(w=\mu y-F\)</span>. By (a), <span class="arithmatex">\(w'=\mu(y'+ay)-\mu f=\mu f-\mu f=0\)</span> on <span class="arithmatex">\(I_0\)</span>, so <span class="arithmatex">\(w\)</span> is constant on <span class="arithmatex">\(I_0\)</span>, say <span class="arithmatex">\(w=C\)</span> (Theorem <a href="../../9.1/notes/#thm-anti">9.1.8</a>). Then <span class="arithmatex">\(\mu y=C+F\)</span>, which is the formula. (d) Since <span class="arithmatex">\(A(t_0)=0\)</span> and <span class="arithmatex">\(F(t_0)=0\)</span>, we have <span class="arithmatex">\(\mu(t_0)=1\)</span> and the formula gives <span class="arithmatex">\(y(t_0)=C\)</span>, so <span class="arithmatex">\(C=y_0\)</span> is forced, and by (b) and (c) the resulting function is a solution and the only one, on every interval in <span class="arithmatex">\(I\)</span> containing <span class="arithmatex">\(t_0\)</span>. ◻ ∎</p>
+<p><em>Proof.</em> <em>(a) The factor.</em> <span class="arithmatex">\(a\)</span> is continuous, so by the Fundamental Theorem of Calculus <span class="arithmatex">\(A\)</span> is differentiable with <span class="arithmatex">\(A'=a\)</span>, and by the Chain Rule <span class="arithmatex">\(\mu'=e^{A}A'=a\mu\)</span>; <span class="arithmatex">\(\mu=e^{A}&gt;0\)</span>. By the Product Rule <span class="arithmatex">\((\mu y)'=\mu'y+\mu y'=\mu(ay+y')\)</span>.</p>
+<p><em>(b) Every <span class="arithmatex">\(C\)</span> gives a solution.</em> The function <span class="arithmatex">\(\mu f\)</span> is continuous, so <span class="arithmatex">\(F(t)=\int_{t_0}^t\mu f\,ds\)</span> has <span class="arithmatex">\(F'=\mu f\)</span>. Then <span class="arithmatex">\(y=\frac{C+F}{\mu}\)</span>, and <span class="arithmatex">\(\mu y=C+F\)</span> has derivative <span class="arithmatex">\(\mu f\)</span>. By (a), <span class="arithmatex">\(\mu(y'+ay)=(\mu y)'=\mu f\)</span>, and since <span class="arithmatex">\(\mu&gt;0\)</span> we may divide: <span class="arithmatex">\(y'+ay=f\)</span>.</p>
+<p><em>(c) No other solutions.</em> Let <span class="arithmatex">\(y\)</span> be a solution on <span class="arithmatex">\(I_0\)</span> and put <span class="arithmatex">\(w=\mu y-F\)</span>. By (a), <span class="arithmatex">\(w'=\mu(y'+ay)-\mu f=\mu f-\mu f=0\)</span> on <span class="arithmatex">\(I_0\)</span>, so <span class="arithmatex">\(w\)</span> is constant on <span class="arithmatex">\(I_0\)</span>, say <span class="arithmatex">\(w=C\)</span> (Theorem <a href="../../9.1/notes/#thm-anti">9.1.8</a>). Then <span class="arithmatex">\(\mu y=C+F\)</span>, which is the formula.</p>
+<p><em>(d) Initial value problem.</em> Since <span class="arithmatex">\(A(t_0)=0\)</span> and <span class="arithmatex">\(F(t_0)=0\)</span>, we have <span class="arithmatex">\(\mu(t_0)=1\)</span> and the formula gives <span class="arithmatex">\(y(t_0)=C\)</span>, so <span class="arithmatex">\(C=y_0\)</span> is forced, and by (b) and (c) the resulting function is a solution and the only one, on every interval in <span class="arithmatex">\(I\)</span> containing <span class="arithmatex">\(t_0\)</span>. ◻ ∎</p>
 <p>Three remarks. First, the formula is the general solution in the sense of Section 9.1: it is a particular solution (take <span class="arithmatex">\(C=0\)</span>) plus a multiple <span class="arithmatex">\(Ce^{-A(t)}\)</span> of the solution of <span class="arithmatex">\(y'+ay=0\)</span>, exactly the structure of Theorem <a href="../../9.1/notes/#thm-lin">9.1.6</a>(c) and (d). Second, the product trick of Example <a href="../../9.3/notes/#ex-b13">9.3.29</a> and the proof of Theorem <a href="#thm-model">9.4.2</a> are the special case <span class="arithmatex">\(a=-k\)</span> constant, where <span class="arithmatex">\(\mu=e^{-kt}\)</span>: with <span class="arithmatex">\(f=b\)</span> the formula reads <span class="arithmatex">\(y=e^{kt}\left(y_0+\int_0^t be^{-ks}\,ds\right)=y_0e^{kt}+\frac bk\left(e^{kt}-1\right)=\left(y_0+\frac bk\right)e^{kt}-\frac bk\)</span>, the solution of Theorem <a href="#thm-model">9.4.2</a>. Third, any antiderivative of <span class="arithmatex">\(a\)</span> will do in practice, because replacing <span class="arithmatex">\(A\)</span> by <span class="arithmatex">\(A+\text{constant}\)</span> multiplies <span class="arithmatex">\(\mu\)</span> by a positive constant, which cancels from both sides of <span class="arithmatex">\((\mu y)'=\mu f\)</span>.</p>
 <div class="admonition procedure">
 <p class="admonition-title">Procedure 9.4.15: Solving <span class="arithmatex">\(y'+a(t)y=f(t)\)</span></p>
@@ -4580,8 +4921,36 @@
 <p class="admonition-title">Example 9.4.16: A variable coefficient and a restricted domain: <span class="arithmatex">\(ty'+y=3t\)</span>, <span class="arithmatex">\(y(2)=5\)</span></p>
 <p><span id="ex-e9"></span></p>
 <p>Solve the initial value problem and find its domain. What changes if the condition is <span class="arithmatex">\(y(-2)=-5\)</span>, or <span class="arithmatex">\(y(0)=1\)</span>?</p>
-<p><strong>Solution.</strong> <em>Step 1.</em> Dividing by <span class="arithmatex">\(t\)</span> (allowed for <span class="arithmatex">\(t\ne0\)</span>) gives <span class="arithmatex">\(y'+\frac1ty=3\)</span>, so <span class="arithmatex">\(a(t)=\frac1t\)</span> and <span class="arithmatex">\(f(t)=3\)</span>. Both are continuous on <span class="arithmatex">\((-\infty,0)\)</span> and on <span class="arithmatex">\((0,\infty)\)</span> but not at <span class="arithmatex">\(0\)</span>. Since <span class="arithmatex">\(t_0=2\)</span>, the interval is <span class="arithmatex">\(I=(0,\infty)\)</span>. <em>Step 2.</em> <span class="arithmatex">\(A=\ln t\)</span> is an antiderivative of <span class="arithmatex">\(\frac1t\)</span> on <span class="arithmatex">\(I\)</span>, so <span class="arithmatex">\(\mu=e^{\ln t}=t\)</span>. <em>Step 3.</em> Multiply by <span class="arithmatex">\(t\)</span>: <span class="arithmatex">\(ty'+y=3t\)</span>, which is the left side <span class="arithmatex">\((ty)'\)</span>: <span class="arithmatex">\((ty)'=3t\)</span>. (We got the original equation back. The integrating factor is what makes the left side a derivative.) <em>Step 4.</em> Integrate: <span class="arithmatex">\(ty=\frac32t^2+C\)</span>. <em>Step 5.</em> Divide by <span class="arithmatex">\(t\)</span>: <span class="arithmatex">\(y=\frac32t+\frac Ct\)</span>. From <span class="arithmatex">\(y(2)=5\)</span>: <span class="arithmatex">\(3+\frac C2=5\)</span>, so <span class="arithmatex">\(C=4\)</span> and <span class="arithmatex">\(y=\frac32t+\frac4t\)</span>. <em>Check.</em> <span class="arithmatex">\(y'=\frac32-\frac4{t^2}\)</span>, so <span class="arithmatex">\(y'+\frac yt=\frac32-\frac4{t^2}+\frac32+\frac4{t^2}=3\)</span>, and <span class="arithmatex">\(y(2)=3+2=5\)</span>. <em>Step 6, the domain.</em> It is <span class="arithmatex">\((0,\infty)\)</span>. As <span class="arithmatex">\(t\to0^+\)</span>, <span class="arithmatex">\(y=\frac32t+\frac4t\to+\infty\)</span>, so the solution cannot be continued to the left, even though the formula makes sense for <span class="arithmatex">\(t&lt;0\)</span>. For <span class="arithmatex">\(y(-2)=-5\)</span> the interval is <span class="arithmatex">\((-\infty,0)\)</span> and <span class="arithmatex">\(-3-\frac C2=-5\)</span> gives <span class="arithmatex">\(C=4\)</span> again: the same formula, but now a different solution, on <span class="arithmatex">\((-\infty,0)\)</span>, where <span class="arithmatex">\(y\to-\infty\)</span> as <span class="arithmatex">\(t\to0^-\)</span>. The two pieces do not join. For <span class="arithmatex">\(y(0)=1\)</span> there is <em>no</em> solution: every solution on an interval around <span class="arithmatex">\(0\)</span> would satisfy <span class="arithmatex">\(ty'+y=3t\)</span>, and at <span class="arithmatex">\(t=0\)</span> this says <span class="arithmatex">\(y(0)=0\)</span>. And <span class="arithmatex">\(y(0)=0\)</span> is attained only by <span class="arithmatex">\(y=\frac32t\)</span> (<span class="arithmatex">\(C=0\)</span>), which solves <span class="arithmatex">\(ty'+y=3t\)</span> on all of <span class="arithmatex">\(\mathbb{R}\)</span>. At a point where the coefficient <span class="arithmatex">\(a\)</span> is not continuous, Theorem <a href="#thm-ifactor">9.4.14</a> says nothing, and existence or uniqueness can fail.</p>
-<p><img alt="Diagram: domain \((0,\infty)\); \(y=\frac32t\)" class="calc-figure" src="../figures/notes-fig7.svg" width="363" /></p>
+<p><strong>Solution.</strong> <em>Asked:</em> the solution, its largest interval, and what happens for two other initial conditions.</p>
+<p><em>Why this method.</em> The coefficient of <span class="arithmatex">\(y\)</span>, after dividing by <span class="arithmatex">\(t\)</span>, is not constant, so we use the integrating factor. <em>Hypotheses:</em> in standard form <span class="arithmatex">\(y'+\frac1ty=3\)</span>, <span class="arithmatex">\(a(t)=\frac1t\)</span> and <span class="arithmatex">\(f(t)=3\)</span> are continuous on <span class="arithmatex">\((-\infty,0)\)</span> and on <span class="arithmatex">\((0,\infty)\)</span>, not at <span class="arithmatex">\(0\)</span>. Since <span class="arithmatex">\(t_0=2\)</span>, take <span class="arithmatex">\(I=(0,\infty)\)</span>.</p>
+<p><em>Step 1 (integrating factor).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+A(t)&amp;=\int\frac{dt}t=\ln t &amp;&amp;\text{($t&gt;0$ on $I$)}\\
+\mu(t)&amp;=e^{\ln t}=t
+\end{aligned}\]</div>
+<p><em>Step 2 (product rule).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+t\left(y'+\tfrac1ty\right)&amp;=3t &amp;&amp;\text{(multiply by $\mu$)}\\
+ty'+y&amp;=3t\\
+(ty)'&amp;=3t &amp;&amp;\text{(Product Rule: $(ty)'=ty'+y$)}
+\end{aligned}\]</div>
+<p>The factor gives back the original equation here: its left side was already a derivative.</p>
+<p><em>Step 3 (integrate and divide).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+ty&amp;=\tfrac32t^2+C &amp;&amp;\text{(integrate)}\\
+y&amp;=\tfrac32t+\frac Ct &amp;&amp;\text{(divide by $\mu=t$)}
+\end{aligned}\]</div>
+<p><em>Step 4 (initial condition).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+5&amp;=3+\frac C2 &amp;&amp;\text{($y(2)=5$)}\\
+C&amp;=4\\
+y&amp;=\tfrac32t+\frac4t
+\end{aligned}\]</div>
+<p><em>Check.</em> <span class="arithmatex">\(y'+\frac yt=\left(\frac32-\frac4{t^2}\right)+\left(\frac32+\frac4{t^2}\right)=3\)</span> and <span class="arithmatex">\(y(2)=3+2=5\)</span>.</p>
+<p><em>Interval.</em> <span class="arithmatex">\((0,\infty)\)</span>. As <span class="arithmatex">\(t\to0^+\)</span>, <span class="arithmatex">\(y\to+\infty\)</span>, so the solution cannot be continued to the left.</p>
+<p><em>Other conditions.</em> For <span class="arithmatex">\(y(-2)=-5\)</span> the interval is <span class="arithmatex">\((-\infty,0)\)</span> and <span class="arithmatex">\(-5=-3-\frac C2\)</span> gives <span class="arithmatex">\(C=4\)</span> again: the same formula, but a different solution, on <span class="arithmatex">\((-\infty,0)\)</span>, with <span class="arithmatex">\(y\to-\infty\)</span> as <span class="arithmatex">\(t\to0^-\)</span>. For <span class="arithmatex">\(y(0)=1\)</span> there is <em>no</em> solution: on an interval around <span class="arithmatex">\(0\)</span> the equation <span class="arithmatex">\(ty'+y=3t\)</span> says at <span class="arithmatex">\(t=0\)</span> that <span class="arithmatex">\(y(0)=0\)</span>. For <span class="arithmatex">\(y(0)=0\)</span>: integrating <span class="arithmatex">\((ty)'=3t\)</span> on the whole interval gives <span class="arithmatex">\(ty=\frac32t^2+C\)</span>, and <span class="arithmatex">\(t=0\)</span> forces <span class="arithmatex">\(C=0\)</span>, so <span class="arithmatex">\(y=\frac32t\)</span>, which solves the equation on all of <span class="arithmatex">\(\mathbb{R}\)</span>. Where <span class="arithmatex">\(a\)</span> is not continuous, Theorem <a href="#thm-ifactor">9.4.14</a> says nothing, and existence or uniqueness can fail.</p>
+<p><em>Conclusion.</em> The solution is <span class="arithmatex">\(y=\frac32t+\frac4t\)</span> on <span class="arithmatex">\((0,\infty)\)</span>.</p>
+<p><img alt="Diagram: domain \((0,\infty)\); \(y=\frac32t\)" class="calc-figure" src="../figures/notes-fig10.svg" width="363" /></p>
 <p><em>Figure.</em> The solution of <span class="arithmatex">\(ty'+y=3t\)</span> with <span class="arithmatex">\(y(2)=5\)</span> is <span class="arithmatex">\(y=\frac32t+\frac4t\)</span> on <span class="arithmatex">\((0,\infty)\)</span> (solid blue). The same formula on <span class="arithmatex">\((-\infty,0)\)</span> (dashed) is a different solution, the one with <span class="arithmatex">\(y(-2)=-5\)</span>. The line <span class="arithmatex">\(y=\frac32t\)</span> (green) is the only solution through <span class="arithmatex">\(t=0\)</span>. The domain is marked in red.</p>
 </div>
 <div class="admonition think">
@@ -4590,18 +4959,42 @@
 <p>By Theorem <a href="#thm-ifactor">9.4.14</a>(d) a solution of <span class="arithmatex">\(y'+a(t)y=f(t)\)</span> exists on the whole interval where <span class="arithmatex">\(a\)</span> and <span class="arithmatex">\(f\)</span> are continuous, yet the solution <span class="arithmatex">\(y=\frac32t+\frac4t\)</span> of Example <a href="#ex-e9">9.4.16</a> becomes infinite at <span class="arithmatex">\(t=0\)</span>. Is there a contradiction? And why can the nonlinear equation <span class="arithmatex">\(y'=ty^2\)</span> of Example <a href="../../9.3/notes/#ex-e3">9.3.6</a> blow up at <span class="arithmatex">\(t=\sqrt2\)</span> although <span class="arithmatex">\(t\)</span> and <span class="arithmatex">\(y^2\)</span> are continuous everywhere?</p>
 <details class="success">
 <summary>Answer and discussion</summary>
-<p>There is no contradiction. Theorem <a href="#thm-ifactor">9.4.14</a>(d) gives existence on the interval of continuity of <span class="arithmatex">\(a\)</span> and <span class="arithmatex">\(f\)</span>, and here <span class="arithmatex">\(a(t)=\frac1t\)</span> is not continuous at <span class="arithmatex">\(t=0\)</span>: the interval is <span class="arithmatex">\((0,\infty)\)</span>, and the infinite value occurs at its endpoint <span class="arithmatex">\(0\)</span>, which is not in the interval. Inside the interval the formula of Theorem <a href="#thm-ifactor">9.4.14</a> is a finite number at every <span class="arithmatex">\(t\)</span> (a product of exponentials and integrals of continuous functions), so there is no blow-up. In the nonlinear equation <span class="arithmatex">\(y'=ty^2\)</span> the right side is smooth on the whole plane, but the rate of change grows like <span class="arithmatex">\(y^2\)</span>: the bigger <span class="arithmatex">\(y\)</span> is, the faster it grows, and this feeds on itself and reaches infinity at <span class="arithmatex">\(t=\sqrt2\)</span>, inside the interval where the right side is continuous. A linear equation can feed on itself only at a rate proportional to <span class="arithmatex">\(y\)</span>, which gives exponential growth and nothing worse on a bounded interval.</p>
+<p>There is no contradiction. Theorem <a href="#thm-ifactor">9.4.14</a>(d) gives existence on an interval of continuity of <span class="arithmatex">\(a\)</span> and <span class="arithmatex">\(f\)</span>. Here <span class="arithmatex">\(a=\frac1t\)</span> is not continuous at <span class="arithmatex">\(0\)</span>: the interval is <span class="arithmatex">\((0,\infty)\)</span>, and <span class="arithmatex">\(y\)</span> becomes infinite only at its endpoint.</p>
+<p>Inside the interval the formula of Theorem <a href="#thm-ifactor">9.4.14</a> is a finite number at every <span class="arithmatex">\(t\)</span>.</p>
+<p>In <span class="arithmatex">\(y'=ty^2\)</span> the right side is smooth on the whole plane, but the rate grows like <span class="arithmatex">\(y^2\)</span>: the larger <span class="arithmatex">\(y\)</span> is, the faster it grows, and it reaches infinity at <span class="arithmatex">\(t=\sqrt2\)</span>, inside an interval where the right side is continuous. A linear equation feeds on itself only in proportion to <span class="arithmatex">\(y\)</span>, which gives exponential-type growth and nothing worse on a closed bounded subinterval.</p>
 </details>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 9.4.17: A room whose temperature rises: <span class="arithmatex">\(T'=-0.2\,(T-A(t))\)</span>, <span class="arithmatex">\(A(t)=15+0.5t\)</span></p>
 <p><span id="ex-e10"></span></p>
 <p>A bowl of soup at <span class="arithmatex">\(T(0)=60^\circ\)</span>C is in a room that warms steadily, <span class="arithmatex">\(A(t)=15+0.5\,t\)</span> degrees (<span class="arithmatex">\(t\)</span> in minutes). The cooling constant is <span class="arithmatex">\(k=0.2\)</span> per minute. Find <span class="arithmatex">\(T(t)\)</span> and describe what happens for large <span class="arithmatex">\(t\)</span>.</p>
-<p><strong>Solution.</strong> <em>Step 1.</em> <span class="arithmatex">\(T'=-0.2T+0.2(15+0.5t)\)</span>, so <span class="arithmatex">\(T'+0.2T=3+0.1t\)</span>: <span class="arithmatex">\(a=0.2\)</span> and <span class="arithmatex">\(f(t)=3+0.1t\)</span> are continuous on <span class="arithmatex">\((-\infty,\infty)\)</span>, so <span class="arithmatex">\(I=\mathbb{R}\)</span>. <em>Step 2.</em> <span class="arithmatex">\(A_0=0.2t\)</span> is an antiderivative of <span class="arithmatex">\(a\)</span> (we write <span class="arithmatex">\(A_0\)</span>, since <span class="arithmatex">\(A\)</span> is the room temperature), so <span class="arithmatex">\(\mu=e^{0.2t}\)</span>. <em>Step 3.</em> <span class="arithmatex">\(\left(e^{0.2t}T\right)'=(3+0.1t)e^{0.2t}\)</span>. <em>Step 4.</em> Integrate by parts (Theorem <a href="../../8.2/notes/#thm-parts">8.2.1</a>) with <span class="arithmatex">\(u=3+0.1t\)</span>, <span class="arithmatex">\(dv=e^{0.2t}dt\)</span>, <span class="arithmatex">\(du=0.1\,dt\)</span>, <span class="arithmatex">\(v=5e^{0.2t}\)</span>:</p>
-<div class="arithmatex">\[\int(3+0.1t)e^{0.2t}\,dt=5(3+0.1t)e^{0.2t}-\int0.5\,e^{0.2t}\,dt=(15+0.5t)e^{0.2t}-2.5e^{0.2t}=(12.5+0.5t)e^{0.2t}.\]</div>
-<p>So <span class="arithmatex">\(e^{0.2t}T=(12.5+0.5t)e^{0.2t}+C\)</span>, and <em>Step 5</em> gives <span class="arithmatex">\(T=12.5+0.5t+Ce^{-0.2t}\)</span>. From <span class="arithmatex">\(T(0)=60\)</span>: <span class="arithmatex">\(12.5+C=60\)</span>, so <span class="arithmatex">\(C=47.5\)</span>:</p>
+<p><strong>Solution.</strong> <em>Asked:</em> <span class="arithmatex">\(T(t)\)</span> in <span class="arithmatex">\(^\circ\)</span>C (<span class="arithmatex">\(t\)</span> in minutes) and its long-term behavior.</p>
+<p><em>Why this method.</em> The room temperature changes with time, so the constant term is <span class="arithmatex">\(0.2\,A(t)\)</span>, not a constant: we use the integrating factor. <em>Hypotheses:</em> <span class="arithmatex">\(T'+0.2T=3+0.1t\)</span>, with <span class="arithmatex">\(a=0.2\)</span> and <span class="arithmatex">\(f(t)=3+0.1t\)</span> continuous on <span class="arithmatex">\(\mathbb{R}\)</span>, so <span class="arithmatex">\(I=\mathbb{R}\)</span>.</p>
+<p><em>Step 1 (factor).</em> An antiderivative of <span class="arithmatex">\(a\)</span> is <span class="arithmatex">\(0.2t\)</span>, so <span class="arithmatex">\(\mu=e^{0.2t}\)</span>.</p>
+<p><em>Step 2 (product rule).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+e^{0.2t}T'+0.2\,e^{0.2t}T&amp;=(3+0.1t)\,e^{0.2t} &amp;&amp;\text{(multiply by $\mu$)}\\
+\left(e^{0.2t}T\right)'&amp;=(3+0.1t)\,e^{0.2t} &amp;&amp;\text{(Product Rule)}
+\end{aligned}\]</div>
+<p><em>Step 3 (integrate by parts).</em> Take <span class="arithmatex">\(u=3+0.1t\)</span>, <span class="arithmatex">\(dv=e^{0.2t}dt\)</span>, so <span class="arithmatex">\(du=0.1\,dt\)</span>, <span class="arithmatex">\(v=5e^{0.2t}\)</span> (Theorem <a href="../../8.2/notes/#thm-parts">8.2.1</a>).</p>
+<div class="arithmatex">\[\begin{aligned}
+\int(3+0.1t)\,e^{0.2t}\,dt&amp;=5(3+0.1t)\,e^{0.2t}-\int0.5\,e^{0.2t}\,dt\\
+&amp;=(15+0.5t)\,e^{0.2t}-2.5\,e^{0.2t}+C &amp;&amp;\text{(integrate)}\\
+&amp;=(12.5+0.5t)\,e^{0.2t}+C &amp;&amp;\text{(collect)}
+\end{aligned}\]</div>
+<p><em>Step 4 (divide).</em> <span class="arithmatex">\(T=12.5+0.5t+C\,e^{-0.2t}\)</span>.</p>
+<p><em>Step 5 (initial condition).</em> <span class="arithmatex">\(60=12.5+C\)</span>, so <span class="arithmatex">\(C=47.5\)</span> and</p>
 <div class="arithmatex">\[T(t)=12.5+0.5\,t+47.5\,e^{-0.2t}.\]</div>
-<p>Check: <span class="arithmatex">\(T'=0.5-9.5e^{-0.2t}\)</span>, and <span class="arithmatex">\(-0.2(T-A)=-0.2\left(12.5+0.5t+47.5e^{-0.2t}-15-0.5t\right)=-0.2\left(-2.5+47.5e^{-0.2t}\right)=0.5-9.5e^{-0.2t}\)</span>. <em>Behavior.</em> The term <span class="arithmatex">\(47.5e^{-0.2t}\)</span> dies out, and <span class="arithmatex">\(T\)</span> approaches the line <span class="arithmatex">\(12.5+0.5t\)</span>, which is <span class="arithmatex">\(2.5\)</span> degrees <em>below</em> the room temperature <span class="arithmatex">\(15+0.5t\)</span> at every time. The soup follows the warming room with a constant lag <span class="arithmatex">\(\frac{0.5}{0.2}=2.5\)</span> degrees (the slope of the ramp divided by <span class="arithmatex">\(k\)</span>): it can never catch up, because the room keeps moving. (For a constant room, the slope is <span class="arithmatex">\(0\)</span> and the lag is <span class="arithmatex">\(0\)</span>, as in the constant-ambient formula.) The values <span class="arithmatex">\(T(10)\approx23.93\)</span>, <span class="arithmatex">\(T(20)\approx23.37\)</span> and <span class="arithmatex">\(T(40)\approx32.52\)</span> compare with the room temperatures <span class="arithmatex">\(20\)</span>, <span class="arithmatex">\(25\)</span> and <span class="arithmatex">\(35\)</span>.</p>
+<p><em>Check.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+T'&amp;=0.5-9.5\,e^{-0.2t}\\
+-0.2\,(T-A)&amp;=-0.2\left(-2.5+47.5\,e^{-0.2t}\right)=0.5-9.5\,e^{-0.2t}
+\end{aligned}\]</div>
+<p><em>Behavior.</em> <span class="arithmatex">\(T'=0\)</span> when <span class="arithmatex">\(e^{-0.2t}=\frac1{19}\)</span>, at <span class="arithmatex">\(t=5\ln19\approx14.72\)</span>: there the soup has its lowest temperature, about <span class="arithmatex">\(22.36^\circ\)</span>C, exactly the room temperature of that moment. Afterwards the soup is <em>cooler</em> than the room and warms up behind it. The term <span class="arithmatex">\(47.5e^{-0.2t}\)</span> dies out and <span class="arithmatex">\(T\)</span> approaches the line <span class="arithmatex">\(12.5+0.5t\)</span>, which lies <span class="arithmatex">\(2.5\)</span> degrees below <span class="arithmatex">\(A(t)=15+0.5t\)</span>: a constant lag <span class="arithmatex">\(\frac{0.5}{0.2}=2.5\)</span> (slope of the ramp divided by <span class="arithmatex">\(k\)</span>).</p>
+<p><em>Interval.</em> The formula is valid for all <span class="arithmatex">\(t\)</span>; the model holds from <span class="arithmatex">\(t=0\)</span> for as long as the room keeps warming at this rate (a room cannot warm for ever).</p>
+<p><em>Conclusion.</em> <span class="arithmatex">\(T(10)\approx23.93\)</span>, <span class="arithmatex">\(T(20)\approx23.37\)</span> and <span class="arithmatex">\(T(40)\approx32.52\)</span>, against room temperatures <span class="arithmatex">\(20\)</span>, <span class="arithmatex">\(25\)</span> and <span class="arithmatex">\(35\)</span>.</p>
+<p><img alt="Diagram: room \(A(t)\); \(T=12.5+0.5t\)" class="calc-figure" src="../figures/notes-fig11.svg" width="587" /></p>
+<p><em>Figure.</em> The soup (blue) meets the warming room (green) at its lowest temperature and then follows the line <span class="arithmatex">\(2.5\)</span> degrees below it (dashed).</p>
 </div>
 <h2 id="domains-and-initial-value-problems">Domains and initial value problems<a class="headerlink" href="#domains-and-initial-value-problems" title="Permanent link">&para;</a></h2>
 <p>We collect what the section says about where a solution lives.</p>
@@ -4616,9 +5009,9 @@
 <p><em>Nonlinear equations</em>, by contrast, can blow up inside an interval where the right side is as smooth as we like (Section 9.3). Linearity is what rules this out: the rate of growth of a solution is at most proportional to its size.</p>
 </li>
 </ul>
-<p>The next list says where each tool of this chapter applies. Separation of variables (Section 9.3) solves <span class="arithmatex">\(y'=g(t)h(y)\)</span>, which includes <span class="arithmatex">\(y'=ky+b\)</span> and <span class="arithmatex">\(y'+a(t)y=0\)</span> but not <span class="arithmatex">\(y'+a(t)y=f(t)\)</span> in general. The integrating factor solves every <span class="arithmatex">\(y'+a(t)y=f(t)\)</span> with <span class="arithmatex">\(a\)</span> and <span class="arithmatex">\(f\)</span> continuous, and nothing else. Euler’s method (Section 9.2) approximates the solution of every equation, but cannot give a formula.</p>
+<p>The next list says where each tool of this chapter applies. Separation of variables (Section 9.3) solves <span class="arithmatex">\(y'=g(t)h(y)\)</span>, which includes <span class="arithmatex">\(y'=ky+b\)</span> and <span class="arithmatex">\(y'+a(t)y=0\)</span> but not <span class="arithmatex">\(y'+a(t)y=f(t)\)</span> in general. The integrating factor solves every <span class="arithmatex">\(y'+a(t)y=f(t)\)</span> with <span class="arithmatex">\(a\)</span> and <span class="arithmatex">\(f\)</span> continuous, and nothing else. Euler’s method (Section 9.2) gives approximate values when no formula is used, with an error that depends on the step size, but it gives no formula.</p>
 <h2 id="looking-ahead">Looking ahead<a class="headerlink" href="#looking-ahead" title="Permanent link">&para;</a></h2>
-<p>The equation <span class="arithmatex">\(y'=ky+b\)</span> is the first one of a family. The stirred-tank mixing problems of Section 9.5 are of exactly this form: the rate of change of the amount of salt in a tank is an inflow minus an outflow proportional to the amount, so the stable equilibrium is the concentration of the incoming brine times the volume, and the time scale is the volume divided by the flow rate. Modeling there will use the language of this section: what are <span class="arithmatex">\(k\)</span> and <span class="arithmatex">\(b\)</span>, what is the equilibrium, is it stable, how long does it take to get there. In later courses on differential equations the same ideas return in two ways. <em>Higher-order linear equations with constant coefficients</em>, such as <span class="arithmatex">\(y''+py'+qy=0\)</span> with constant <span class="arithmatex">\(p\)</span> and <span class="arithmatex">\(q\)</span>, are solved by exponentials <span class="arithmatex">\(e^{rt}\)</span> in exactly the way <span class="arithmatex">\(e^{kt}\)</span> solved <span class="arithmatex">\(y'=ky\)</span>, and the superposition principle of Theorem <a href="../../9.1/notes/#thm-lin">9.1.6</a> is the central tool. <em>Systems of equations</em>, like the predator–prey models, are written <span class="arithmatex">\(\mathbf{y}'=A\mathbf{y}+\mathbf{b}\)</span> with a matrix <span class="arithmatex">\(A\)</span>; the equilibrium is <span class="arithmatex">\(-A^{-1}\mathbf{b}\)</span>, and its stability is decided by the eigenvalues of <span class="arithmatex">\(A\)</span>, which play the role of the number <span class="arithmatex">\(k\)</span> here. A formula for the solution of <span class="arithmatex">\(y'+a(t)y=f(t)\)</span> is also the starting point for “variation of parameters” for higher-order equations, and for the Laplace transform.</p>
+<p>The equation <span class="arithmatex">\(y'=ky+b\)</span> is the first one of a family. The stirred-tank mixing problems of Section 9.5 are of exactly this form: the rate of change of the amount of salt in a tank is an inflow minus an outflow proportional to the amount, so the stable equilibrium is the concentration of the incoming brine times the volume, and the time scale is the volume divided by the flow rate. Modeling there will use the language of this section: what are <span class="arithmatex">\(k\)</span> and <span class="arithmatex">\(b\)</span>, what is the equilibrium, is it stable, how long does it take to get there. In later courses on differential equations the same ideas return in two ways. <em>Higher-order linear equations with constant coefficients</em>, such as <span class="arithmatex">\(y''+py'+qy=0\)</span> with constant <span class="arithmatex">\(p\)</span> and <span class="arithmatex">\(q\)</span>, are solved by exponentials <span class="arithmatex">\(e^{rt}\)</span> in exactly the way <span class="arithmatex">\(e^{kt}\)</span> solved <span class="arithmatex">\(y'=ky\)</span>, and the superposition principle of Theorem <a href="../../9.1/notes/#thm-lin">9.1.6</a> is the central tool. <em>Linear systems</em> <span class="arithmatex">\(\mathbf{y}'=A\mathbf{y}+\mathbf{b}\)</span> with a matrix <span class="arithmatex">\(A\)</span> have, when <span class="arithmatex">\(A\)</span> is invertible, the equilibrium <span class="arithmatex">\(-A^{-1}\mathbf{b}\)</span>, and its stability is decided by the eigenvalues of <span class="arithmatex">\(A\)</span>, which play the role of the number <span class="arithmatex">\(k\)</span> here. The predator–prey equations of Section 9.5 are <em>not</em> linear, but near an equilibrium they are approximated by a linear system. A formula for the solution of <span class="arithmatex">\(y'+a(t)y=f(t)\)</span> is also the starting point for “variation of parameters” for higher-order equations, and for the Laplace transform.</p>
 <h2 id="example-bank">Example bank<a class="headerlink" href="#example-bank" title="Permanent link">&para;</a></h2>
 <div class="admonition note">
 <p class="admonition-title">What’s in this bank</p>
@@ -4652,104 +5045,394 @@
 <p class="admonition-title">Example 9.4.18: A decay toward an equilibrium: <span class="arithmatex">\(y'=-6y+15\)</span>, <span class="arithmatex">\(y(0)=-2\)</span></p>
 <p><span id="ex-b1"></span></p>
 <p>Solve the initial value problem, find the domain and say what happens as <span class="arithmatex">\(t\to\infty\)</span>.</p>
-<p><strong>Solution.</strong> Here <span class="arithmatex">\(k=-6\)</span> and <span class="arithmatex">\(b=15\)</span>, so <span class="arithmatex">\(y^*=-\frac bk=\frac{15}{6}=\frac52\)</span>. Factor: <span class="arithmatex">\(-6y+15=-6\left(y-\frac52\right)\)</span>, so <span class="arithmatex">\(y'=-6\left(y-\frac52\right)\)</span> and <span class="arithmatex">\(y=\frac52\)</span> is an equilibrium. For <span class="arithmatex">\(y\ne\frac52\)</span> separate the variables: <span class="arithmatex">\(\dfrac{dy}{y-\frac52}=-6\,dt\)</span>. Integrate both sides (substitution <span class="arithmatex">\(u=y-\frac52\)</span> on the left): <span class="arithmatex">\(\ln\left\lvert y-\tfrac52\right\rvert=-6t+c\)</span>. Exponentiate: <span class="arithmatex">\(y-\frac52=Ce^{-6t}\)</span> with <span class="arithmatex">\(C=\pm e^c\)</span>; <span class="arithmatex">\(C=0\)</span> is the equilibrium that the division removed (this agrees with Theorem <a href="#thm-model">9.4.2</a>). Hence <span class="arithmatex">\(y=\frac52+Ce^{-6t}\)</span>. From <span class="arithmatex">\(y(0)=-2\)</span>: <span class="arithmatex">\(\frac52+C=-2\)</span>, so <span class="arithmatex">\(C=-\frac92\)</span> and</p>
-<div class="arithmatex">\[y(t)=\frac52-\frac92e^{-6t},\qquad t\in(-\infty,\infty).\]</div>
-<p>Since <span class="arithmatex">\(k&lt;0\)</span> the equilibrium is stable (Theorem <a href="#thm-stab">9.4.4</a>(a)): <span class="arithmatex">\(y\to\frac52\)</span> from below, because <span class="arithmatex">\(y_0=-2&lt;\frac52\)</span>. Check: <span class="arithmatex">\(y'=27e^{-6t}\)</span> and <span class="arithmatex">\(-6y+15=-15+27e^{-6t}+15=27e^{-6t}\)</span>; <span class="arithmatex">\(y(0)=\frac52-\frac92=-2\)</span>.</p>
+<p><strong>Solution.</strong> <em>Asked:</em> the solution, its domain and its limit.</p>
+<p><em>Why this method.</em> Constant coefficients: <span class="arithmatex">\(y'=ky+b\)</span> with <span class="arithmatex">\(k=-6\)</span>, <span class="arithmatex">\(b=15\)</span>. <em>Hypotheses:</em> <span class="arithmatex">\(k\ne0\)</span>.</p>
+<p><em>Step 1 (equilibrium).</em> <span class="arithmatex">\(y^*=-\frac bk=\frac{15}6=\frac52\)</span>, and <span class="arithmatex">\(-6y+15=-6\left(y-\frac52\right)\)</span>.</p>
+<p><em>Step 2 (separate, for <span class="arithmatex">\(y\ne\frac52\)</span>).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\frac{dy}{y-\frac52}&amp;=-6\,dt &amp;&amp;\text{(divide)}\\
+\ln\left\lvert y-\tfrac52\right\rvert&amp;=-6t+c &amp;&amp;\text{(integrate; $u=y-\tfrac52$)}\\
+y-\tfrac52&amp;=Ce^{-6t},\quad C=\pm e^{c} &amp;&amp;\text{(exponentiate)}\\
+y&amp;=\tfrac52+Ce^{-6t} &amp;&amp;\text{($C=0$ restores the equilibrium)}
+\end{aligned}\]</div>
+<p><em>Step 3 (initial condition).</em> <span class="arithmatex">\(-2=\frac52+C\)</span> gives <span class="arithmatex">\(C=-\frac92\)</span>:</p>
+<div class="arithmatex">\[y(t)=\frac52-\frac92e^{-6t}.\]</div>
+<p><em>Interval.</em> <span class="arithmatex">\((-\infty,\infty)\)</span>.</p>
+<p><em>Conclusion.</em> Since <span class="arithmatex">\(k&lt;0\)</span>, the equilibrium is stable (Theorem <a href="#thm-stab">9.4.4</a>(a)) and <span class="arithmatex">\(y\to\frac52\)</span> from below. The solution crosses <span class="arithmatex">\(0\)</span> at <span class="arithmatex">\(t=\frac16\ln\frac95\approx0.098\)</span>.</p>
+<p><em>Check.</em> <span class="arithmatex">\(y'=27e^{-6t}\)</span>, <span class="arithmatex">\(-6y+15=-15+27e^{-6t}+15=27e^{-6t}\)</span>, and <span class="arithmatex">\(y(0)=\frac52-\frac92=-2\)</span>.</p>
+<p><img alt="Diagram: \(y=5/2\)" class="calc-figure" src="../figures/notes-fig12.svg" width="397" /></p>
+<p><em>Figure.</em> The solution rises to the stable equilibrium.</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 9.4.19: Finding <span class="arithmatex">\(k\)</span> and <span class="arithmatex">\(b\)</span> from data</p>
 <p><span id="ex-b2"></span></p>
 <p>A solution of <span class="arithmatex">\(y'=ky+b\)</span> has <span class="arithmatex">\(y(0)=10\)</span>, <span class="arithmatex">\(y(1)=7\)</span>, and <span class="arithmatex">\(y(t)\to4\)</span> as <span class="arithmatex">\(t\to\infty\)</span>. Find <span class="arithmatex">\(k\)</span>, <span class="arithmatex">\(b\)</span> and <span class="arithmatex">\(y(t)\)</span>.</p>
-<p><strong>Solution.</strong> By Theorem <a href="#thm-model">9.4.2</a>, <span class="arithmatex">\(y=y^*+(y_0-y^*)e^{kt}\)</span>. If <span class="arithmatex">\(k&gt;0\)</span> this is unbounded unless <span class="arithmatex">\(y_0=y^*\)</span>, and then it is constant, which <span class="arithmatex">\(y(0)\ne y(1)\)</span> excludes; so a finite limit forces <span class="arithmatex">\(k&lt;0\)</span>, and then the limit is the equilibrium <span class="arithmatex">\(y^*=4\)</span>. Hence and <span class="arithmatex">\(y=4+(10-4)e^{kt}=4+6e^{kt}\)</span>. Use <span class="arithmatex">\(y(1)=7\)</span>: <span class="arithmatex">\(4+6e^{k}=7\)</span>, so <span class="arithmatex">\(e^{k}=\frac12\)</span> and <span class="arithmatex">\(k=-\ln2\approx-0.693\)</span>. The equilibrium is <span class="arithmatex">\(-\frac bk=4\)</span>, so <span class="arithmatex">\(b=-4k=4\ln2\approx2.773\)</span>. The solution is <span class="arithmatex">\(y=4+6\,e^{-t\ln2}=4+6\cdot2^{-t}\)</span>. Check: <span class="arithmatex">\(y'=-6\ln2\cdot2^{-t}\)</span> and <span class="arithmatex">\(ky+b=-\ln2\left(4+6\cdot2^{-t}\right)+4\ln2=-6\ln2\cdot2^{-t}\)</span>; <span class="arithmatex">\(y(0)=10\)</span>, <span class="arithmatex">\(y(1)=4+3=7\)</span>.</p>
+<p><strong>Solution.</strong> <em>Asked:</em> the two constants <span class="arithmatex">\(k\)</span>, <span class="arithmatex">\(b\)</span> and the function.</p>
+<p><em>Why this method.</em> Theorem <a href="#thm-model">9.4.2</a>(c) writes every solution through <span class="arithmatex">\(y^*\)</span>, <span class="arithmatex">\(y_0\)</span> and <span class="arithmatex">\(k\)</span>, and each datum fixes one of them. <em>Hypotheses:</em> <span class="arithmatex">\(y(0)\ne y(1)\)</span>, so <span class="arithmatex">\(y\)</span> is not constant.</p>
+<p><em>Step 1 (sign of <span class="arithmatex">\(k\)</span>).</em> If <span class="arithmatex">\(k=0\)</span>, then <span class="arithmatex">\(y=bt+10\)</span> with <span class="arithmatex">\(b=-3\)</span>, which has no finite limit. If <span class="arithmatex">\(k&gt;0\)</span>, a non-constant solution is unbounded. So <span class="arithmatex">\(k&lt;0\)</span>.</p>
+<p><em>Step 2 (equilibrium).</em> For <span class="arithmatex">\(k&lt;0\)</span> the limit is <span class="arithmatex">\(y^*\)</span>, so <span class="arithmatex">\(y^*=4\)</span> and</p>
+<div class="arithmatex">\[\begin{aligned}
+y&amp;=4+(10-4)\,e^{kt}=4+6\,e^{kt}
+\end{aligned}\]</div>
+<p><em>Step 3 (second datum).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+4+6\,e^{k}&amp;=7 &amp;&amp;\text{($y(1)=7$)}\\
+e^{k}&amp;=\tfrac12\\
+k&amp;=-\ln2\approx-0.693
+\end{aligned}\]</div>
+<p><em>Step 4.</em> From <span class="arithmatex">\(-\frac bk=4\)</span>: <span class="arithmatex">\(b=-4k=4\ln2\approx2.773\)</span>.</p>
+<p><em>Interval.</em> <span class="arithmatex">\((-\infty,\infty)\)</span>.</p>
+<p><em>Conclusion.</em> <span class="arithmatex">\(k=-\ln2\)</span>, <span class="arithmatex">\(b=4\ln2\)</span>, <span class="arithmatex">\(y=4+6\cdot2^{-t}\)</span>: the gap to <span class="arithmatex">\(4\)</span> halves every time unit.</p>
+<p><em>Check.</em> <span class="arithmatex">\(y'=-6\ln2\cdot2^{-t}\)</span> and <span class="arithmatex">\(ky+b=-\ln2\,(4+6\cdot2^{-t})+4\ln2=-6\ln2\cdot2^{-t}\)</span>; also <span class="arithmatex">\(y(0)=10\)</span>, <span class="arithmatex">\(y(1)=4+3=7\)</span>.</p>
 </div>
 <h2 id="group-2-equilibrium-and-stability">Group 2: Equilibrium and stability<a class="headerlink" href="#group-2-equilibrium-and-stability" title="Permanent link">&para;</a></h2>
 <div class="admonition example">
 <p class="admonition-title">Example 9.4.20: Time to come close to equilibrium: <span class="arithmatex">\(y'=5-2y\)</span>, <span class="arithmatex">\(y(0)=0\)</span></p>
 <p><span id="ex-b3"></span></p>
 <p>Find the equilibrium and decide its stability, solve the problem, and find the time after which <span class="arithmatex">\(y\)</span> stays within <span class="arithmatex">\(0.05\)</span> of the equilibrium.</p>
-<p><strong>Solution.</strong> <span class="arithmatex">\(y'=-2y+5=-2\left(y-\frac52\right)\)</span>: <span class="arithmatex">\(k=-2\)</span>, <span class="arithmatex">\(b=5\)</span>, <span class="arithmatex">\(y^*=\frac52\)</span>; since <span class="arithmatex">\(k&lt;0\)</span> it is stable. Separate for <span class="arithmatex">\(y\ne\frac52\)</span>: <span class="arithmatex">\(\dfrac{dy}{y-\frac52}=-2\,dt\)</span>; integrate: <span class="arithmatex">\(\ln\left\lvert y-\tfrac52\right\rvert=-2t+c\)</span>, so <span class="arithmatex">\(y-\frac52=Ce^{-2t}\)</span>. <span class="arithmatex">\(y(0)=0\)</span> gives <span class="arithmatex">\(C=-\frac52\)</span>: <span class="arithmatex">\(y=\frac52-\frac52e^{-2t}\)</span>. Check: <span class="arithmatex">\(y'=5e^{-2t}\)</span> and <span class="arithmatex">\(5-2y=5-5+5e^{-2t}\)</span>. The gap is <span class="arithmatex">\(\left\lvert y-\frac52\right\rvert=\frac52e^{-2t}\)</span>, and it is decreasing, so <span class="arithmatex">\(y\)</span> stays within <span class="arithmatex">\(0.05\)</span> from the time at which <span class="arithmatex">\(\frac52e^{-2t}=0.05\)</span>, that is <span class="arithmatex">\(e^{-2t}=\frac1{50}\)</span>, <span class="arithmatex">\(t=\frac{\ln50}2\approx1.956\)</span> (Theorem <a href="#thm-stab">9.4.4</a>(a) with <span class="arithmatex">\(q=\frac{0.05}{2.5}=\frac1{50}\)</span>).</p>
+<p><strong>Solution.</strong> <em>Asked:</em> equilibrium, stability, solution and a time.</p>
+<p><em>Why this method.</em> Constant coefficients; the sign of <span class="arithmatex">\(k\)</span> gives stability. <em>Hypotheses:</em> <span class="arithmatex">\(k=-2\ne0\)</span>.</p>
+<p><em>Step 1.</em> <span class="arithmatex">\(5-2y=-2\left(y-\frac52\right)\)</span>, so <span class="arithmatex">\(y^*=\frac52\)</span>, stable since <span class="arithmatex">\(k&lt;0\)</span>.</p>
+<p><em>Step 2 (solve).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\ln\left\lvert y-\tfrac52\right\rvert&amp;=-2t+c &amp;&amp;\text{(separate and integrate)}\\
+y-\tfrac52&amp;=Ce^{-2t} &amp;&amp;\text{(exponentiate)}\\
+C&amp;=-\tfrac52 &amp;&amp;\text{($y(0)=0$)}\\
+y&amp;=\tfrac52-\tfrac52e^{-2t}
+\end{aligned}\]</div>
+<p><em>Step 3 (tolerance).</em> The gap <span class="arithmatex">\(\frac52e^{-2t}\)</span> decreases, so once it is <span class="arithmatex">\(0.05\)</span> it stays smaller:</p>
+<div class="arithmatex">\[\begin{aligned}
+\tfrac52e^{-2t}&amp;\le0.05\\
+e^{-2t}&amp;\le\tfrac1{50} &amp;&amp;\text{(divide by $\tfrac52$)}\\
+t&amp;\ge\frac{\ln50}2\approx1.956
+\end{aligned}\]</div>
+<p><em>Interval.</em> <span class="arithmatex">\((-\infty,\infty)\)</span>.</p>
+<p><em>Conclusion.</em> <span class="arithmatex">\(y\)</span> stays within <span class="arithmatex">\(0.05\)</span> of <span class="arithmatex">\(\frac52\)</span> from <span class="arithmatex">\(t\approx1.956\)</span> on.</p>
+<p><em>Check.</em> <span class="arithmatex">\(y'=5e^{-2t}\)</span> and <span class="arithmatex">\(5-2y=5-5+5e^{-2t}\)</span>.</p>
+<p><img alt="Diagram: " class="calc-figure" src="../figures/notes-fig13.svg" width="566" /></p>
+<p><em>Figure.</em> The solution enters the band of width <span class="arithmatex">\(0.05\)</span> (dotted line) below <span class="arithmatex">\(y=5/2\)</span> and stays in it.</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 9.4.21: Which solutions stay positive? <span class="arithmatex">\(y'=2y-6\)</span></p>
 <p><span id="ex-b4"></span></p>
 <p>For which initial values <span class="arithmatex">\(y(0)=y_0\)</span> is <span class="arithmatex">\(y(t)&gt;0\)</span> for all <span class="arithmatex">\(t\ge0\)</span>? For <span class="arithmatex">\(y_0=2\)</span>, when does the solution reach <span class="arithmatex">\(0\)</span>?</p>
-<p><strong>Solution.</strong> <span class="arithmatex">\(k=2\)</span>, <span class="arithmatex">\(b=-6\)</span>, <span class="arithmatex">\(y^*=3\)</span>, and since <span class="arithmatex">\(k&gt;0\)</span> the equilibrium is unstable: <span class="arithmatex">\(y=3+(y_0-3)e^{2t}\)</span>. If <span class="arithmatex">\(y_0&gt;3\)</span> the gap is positive and grows, so <span class="arithmatex">\(y&gt;3&gt;0\)</span> for all <span class="arithmatex">\(t\)</span>. If <span class="arithmatex">\(y_0=3\)</span>, <span class="arithmatex">\(y=3\)</span>. If <span class="arithmatex">\(y_0&lt;3\)</span> the gap <span class="arithmatex">\((y_0-3)e^{2t}\)</span> is negative and tends to <span class="arithmatex">\(-\infty\)</span>, so <span class="arithmatex">\(y\to-\infty\)</span> and eventually <span class="arithmatex">\(y&lt;0\)</span> (it passes through <span class="arithmatex">\(0\)</span>). So the solution stays positive for all <span class="arithmatex">\(t\ge0\)</span> exactly when <span class="arithmatex">\(y_0\ge3\)</span>: the equilibrium is the dividing value. For <span class="arithmatex">\(y_0=2\)</span>: <span class="arithmatex">\(y=3-e^{2t}\)</span>, which is <span class="arithmatex">\(0\)</span> when <span class="arithmatex">\(e^{2t}=3\)</span>, <span class="arithmatex">\(t=\frac{\ln3}2\approx0.549\)</span>. This agrees with Theorem <a href="#thm-zero">9.4.6</a>(c) with <span class="arithmatex">\(k=2\)</span>, <span class="arithmatex">\(c=6\)</span>: <span class="arithmatex">\(T=\frac12\ln\frac{6}{6-2\cdot2}=\frac12\ln3\)</span>.</p>
+<p><strong>Solution.</strong> <em>Asked:</em> the set of positive-forever initial values, and one zero.</p>
+<p><em>Why this method.</em> The sign of the gap to the equilibrium is preserved, so one formula settles all <span class="arithmatex">\(y_0\)</span>. <em>Hypotheses:</em> <span class="arithmatex">\(k=2\ne0\)</span>.</p>
+<p><em>Step 1.</em> <span class="arithmatex">\(y^*=3\)</span>, unstable since <span class="arithmatex">\(k&gt;0\)</span>, and <span class="arithmatex">\(y=3+(y_0-3)\,e^{2t}\)</span>.</p>
+<p><em>Step 2 (three cases).</em></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">case</th>
+<th style="text-align: left;">behavior for <span class="arithmatex">\(t\ge0\)</span></th>
+<th style="text-align: left;">positive for all <span class="arithmatex">\(t\ge0\)</span>?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="arithmatex">\(y_0&gt;3\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(y&gt;3\)</span>, <span class="arithmatex">\(y\to\infty\)</span></td>
+<td style="text-align: left;">yes</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="arithmatex">\(y_0=3\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(y=3\)</span></td>
+<td style="text-align: left;">yes</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="arithmatex">\(y_0&lt;3\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(y\to-\infty\)</span></td>
+<td style="text-align: left;">no</td>
+</tr>
+</tbody>
+</table>
+<p><em>Step 3 (<span class="arithmatex">\(y_0=2\)</span>).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+3-e^{2t}&amp;=0 &amp;&amp;\text{($y=0$)}\\
+t&amp;=\frac{\ln3}2\approx0.549
+\end{aligned}\]</div>
+<p><em>Interval.</em> <span class="arithmatex">\((-\infty,\infty)\)</span>.</p>
+<p><em>Conclusion.</em> <span class="arithmatex">\(y\)</span> stays positive exactly when <span class="arithmatex">\(y_0\ge3\)</span>. From <span class="arithmatex">\(y_0=2\)</span> it reaches <span class="arithmatex">\(0\)</span> at <span class="arithmatex">\(t\approx0.549\)</span>.</p>
+<p><em>Check.</em> Theorem <a href="#thm-zero">9.4.6</a>(c) applies (<span class="arithmatex">\(k=2\)</span>, <span class="arithmatex">\(c=6&gt;ky_0=4\)</span>): <span class="arithmatex">\(T=\frac12\ln\frac{6}{6-4}=\frac12\ln3\)</span>.</p>
+<p><img alt="Diagram: " class="calc-figure" src="../figures/notes-fig14.svg" width="323" /></p>
+<p><em>Figure.</em> Solutions from <span class="arithmatex">\(y_0=4\)</span>, <span class="arithmatex">\(3\)</span> and <span class="arithmatex">\(2\)</span>.</p>
 </div>
 <h2 id="group-3-loans-and-harvesting">Group 3: Loans and harvesting<a class="headerlink" href="#group-3-loans-and-harvesting" title="Permanent link">&para;</a></h2>
 <div class="admonition example">
 <p class="admonition-title">Example 9.4.22: A car loan: <span class="arithmatex">\(B'=0.005B-400\)</span>, <span class="arithmatex">\(B(0)=18000\)</span></p>
 <p><span id="ex-b5"></span></p>
 <p>(a) When is the loan paid off, and how much interest is paid? (b) What constant payment pays it off in exactly <span class="arithmatex">\(36\)</span> months?</p>
-<p><strong>Solution.</strong> (a) <span class="arithmatex">\(k=0.005\)</span>, <span class="arithmatex">\(c=400\)</span>, and <span class="arithmatex">\(ky_0=0.005\cdot18000=90&lt;400\)</span>, so the loan is paid off (Theorem <a href="#thm-zero">9.4.6</a>(c)). <span class="arithmatex">\(y^*=\frac{400}{0.005}=80000\)</span> and <span class="arithmatex">\(B=(18000-80000)e^{0.005t}+80000=80000-62000e^{0.005t}\)</span>. Setting <span class="arithmatex">\(B(T)=0\)</span>: <span class="arithmatex">\(e^{0.005T}=\frac{80000}{62000}=\frac{40}{31}\)</span>, so <span class="arithmatex">\(T=200\ln\frac{40}{31}\approx50.98\)</span> months. The total paid is <span class="arithmatex">\(400T\approx20{,}391.38\)</span>, so the interest is <span class="arithmatex">\(400T-18000\approx2{,}391.38\)</span> dollars (net change, as in Example <a href="#ex-e3">9.4.7</a>). (b) For a payment <span class="arithmatex">\(P\)</span>, Theorem <a href="#thm-zero">9.4.6</a> gives <span class="arithmatex">\(e^{rT}=\frac{P}{P-rB_0}\)</span>. Solve for <span class="arithmatex">\(P\)</span>: <span class="arithmatex">\(e^{rT}(P-rB_0)=P\)</span>, so <span class="arithmatex">\(P\left(e^{rT}-1\right)=rB_0e^{rT}\)</span> and <span class="arithmatex">\(P=\dfrac{rB_0\,e^{rT}}{e^{rT}-1}\)</span>. With <span class="arithmatex">\(r=0.005\)</span>, <span class="arithmatex">\(B_0=18000\)</span>, <span class="arithmatex">\(T=36\)</span>: <span class="arithmatex">\(rB_0=90\)</span>, <span class="arithmatex">\(e^{0.18}\approx1.19722\)</span>, so <span class="arithmatex">\(P=\dfrac{90\cdot1.19722}{0.19722}\approx546.35\)</span> dollars. The total interest is then <span class="arithmatex">\(36P-18000\approx1{,}668.57\)</span>: paying about <span class="arithmatex">\(146\)</span> dollars more per month saves about <span class="arithmatex">\(723\)</span> dollars of interest.</p>
+<p><strong>Solution.</strong> <em>Asked:</em> payoff time and interest at <span class="arithmatex">\(\$400\)</span> a month, and the payment for a <span class="arithmatex">\(36\)</span>-month payoff.</p>
+<p><em>Why this method.</em> <span class="arithmatex">\(B'=rB-P\)</span> is the equation of Theorem <a href="#thm-zero">9.4.6</a>. <em>Hypotheses:</em> <span class="arithmatex">\(r=0.005&gt;0\)</span>, <span class="arithmatex">\(P&gt;0\)</span>, <span class="arithmatex">\(B_0=18000&gt;0\)</span>; <span class="arithmatex">\(rB_0=90&lt;400\)</span>.</p>
+<p><em>(a) Step 1.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+y^*&amp;=\frac{400}{0.005}=80000\\
+B&amp;=80000-62000\,e^{0.005t} &amp;&amp;\text{($B_0-y^*=-62000$)}
+\end{aligned}\]</div>
+<p><em>Step 2.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+e^{0.005T}&amp;=\frac{80000}{62000}=\frac{40}{31} &amp;&amp;\text{($B(T)=0$)}\\
+T&amp;=200\ln\frac{40}{31}\approx50.98 &amp;&amp;\text{(months)}
+\end{aligned}\]</div>
+<p><em>Step 3.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+400\,T&amp;\approx20391.38 &amp;&amp;\text{(total paid)}\\
+400\,T-18000&amp;\approx2391.38 &amp;&amp;\text{(interest)}
+\end{aligned}\]</div>
+<p><em>(b) Step 4 (solve for <span class="arithmatex">\(P\)</span>).</em> From Theorem <a href="#thm-zero">9.4.6</a>(c), <span class="arithmatex">\(e^{rT}=\frac{P}{P-rB_0}\)</span>.</p>
+<div class="arithmatex">\[\begin{aligned}
+e^{rT}(P-rB_0)&amp;=P\\
+P\left(e^{rT}-1\right)&amp;=rB_0\,e^{rT}\\
+P&amp;=\frac{rB_0\,e^{rT}}{e^{rT}-1}=\frac{90\,e^{0.18}}{e^{0.18}-1}\approx546.35 &amp;&amp;\text{($T=36$)}
+\end{aligned}\]</div>
+<p><em>Step 5.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+36P-18000&amp;\approx1668.57 &amp;&amp;\text{(interest)}
+\end{aligned}\]</div>
+<p><em>Interval.</em> Each balance formula describes a loan from <span class="arithmatex">\(t=0\)</span> to its own payoff time only.</p>
+<p><em>Conclusion.</em> At <span class="arithmatex">\(\$400\)</span> the loan lasts about <span class="arithmatex">\(51\)</span> months and costs about <span class="arithmatex">\(\$2391\)</span>; at about <span class="arithmatex">\(\$546\)</span> it lasts <span class="arithmatex">\(36\)</span> months and costs about <span class="arithmatex">\(\$1669\)</span>, saving about <span class="arithmatex">\(\$723\)</span>.</p>
+<p><em>Check.</em> <span class="arithmatex">\(P=546.35&gt;400\)</span>, as a shorter loan must be.</p>
+<p><img alt="Diagram: \(P=400\); \(P=546.35\)" class="calc-figure" src="../figures/notes-fig15.svg" width="698" /></p>
+<p><em>Figure.</em> The two payment plans.</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 9.4.23: Harvesting 20% over the threshold: <span class="arithmatex">\(p'=0.04p-H\)</span>, <span class="arithmatex">\(p(0)=2500\)</span></p>
 <p><span id="ex-b6"></span></p>
 <p>Find the threshold harvest rate. If <span class="arithmatex">\(H\)</span> is <span class="arithmatex">\(20\%\)</span> above it, when does the stock collapse?</p>
-<p><strong>Solution.</strong> The threshold is <span class="arithmatex">\(H^*=rp_0=0.04\cdot2500=100\)</span> fish per year (Theorem <a href="#thm-zero">9.4.6</a>: for <span class="arithmatex">\(H\le100\)</span> the stock never collapses). Twenty percent above is <span class="arithmatex">\(H=120\)</span>. Then <span class="arithmatex">\(y^*=\frac{120}{0.04}=3000&gt;2500\)</span>, so we are in case (c), and <span class="arithmatex">\(p=(2500-3000)e^{0.04t}+3000=3000-500e^{0.04t}\)</span>. <span class="arithmatex">\(p=0\)</span> when <span class="arithmatex">\(e^{0.04T}=6\)</span>, so <span class="arithmatex">\(T=25\ln6\approx44.79\)</span> years. A <span class="arithmatex">\(20\%\)</span> increase of the harvest turns a stock that lasts forever into one that lasts only about <span class="arithmatex">\(45\)</span> years. Check with the formula: <span class="arithmatex">\(T=\frac1{0.04}\ln\frac{120}{120-0.04\cdot2500}=25\ln\frac{120}{20}=25\ln6\)</span>.</p>
+<p><strong>Solution.</strong> <em>Asked:</em> the threshold and the collapse time (<span class="arithmatex">\(p\)</span> in fish, <span class="arithmatex">\(t\)</span> in years).</p>
+<p><em>Why this method.</em> <span class="arithmatex">\(p'=ky-c\)</span> form, so Theorem <a href="#thm-zero">9.4.6</a> applies. <em>Hypotheses:</em> <span class="arithmatex">\(k=0.04&gt;0\)</span>, <span class="arithmatex">\(p_0=2500&gt;0\)</span>, <span class="arithmatex">\(H&gt;0\)</span>.</p>
+<p><em>Step 1.</em> The stock never collapses when <span class="arithmatex">\(H\le kp_0=100\)</span> fish per year.</p>
+<p><em>Step 2.</em> Twenty percent above is <span class="arithmatex">\(H=120\)</span>.</p>
+<p><em>Step 3.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+y^*&amp;=\frac{120}{0.04}=3000&gt;2500 &amp;&amp;\text{(case (c))}\\
+p&amp;=3000-500\,e^{0.04t} &amp;&amp;\text{($p_0-y^*=-500$)}\\
+e^{0.04T}&amp;=6 &amp;&amp;\text{($p(T)=0$)}\\
+T&amp;=25\ln6\approx44.79
+\end{aligned}\]</div>
+<p><em>Interval.</em> The model is valid for <span class="arithmatex">\(0\le t\le T\)</span>; after that the formula is negative.</p>
+<p><em>Conclusion.</em> The threshold is <span class="arithmatex">\(100\)</span> fish per year; at <span class="arithmatex">\(120\)</span> the stock is gone after about <span class="arithmatex">\(45\)</span> years, although at <span class="arithmatex">\(100\)</span> it would last for ever.</p>
+<p><em>Check.</em> <span class="arithmatex">\(T=\frac1{0.04}\ln\frac{120}{120-100}=25\ln6\)</span>.</p>
+<p><img alt="Diagram: \(H=100\); \(H=120\)" class="calc-figure" src="../figures/notes-fig16.svg" width="643" /></p>
+<p><em>Figure.</em> At the threshold the stock is constant; 20 percent above it the stock collapses.</p>
 </div>
 <h2 id="group-4-drugs-and-cooling">Group 4: Drugs and cooling<a class="headerlink" href="#group-4-drugs-and-cooling" title="Permanent link">&para;</a></h2>
 <div class="admonition example">
 <p class="admonition-title">Example 9.4.24: Choosing an infusion rate and a loading dose</p>
 <p><span id="ex-b7"></span></p>
 <p>A drug is eliminated at the rate <span class="arithmatex">\(0.2\,y\)</span> per hour. (a) What infusion rate <span class="arithmatex">\(b\)</span> gives the steady state <span class="arithmatex">\(15\)</span> mg? (b) Starting from <span class="arithmatex">\(y(0)=0\)</span>, when are <span class="arithmatex">\(80\%\)</span> and <span class="arithmatex">\(90\%\)</span> of the steady state reached? (c) What initial (loading) dose avoids the waiting?</p>
-<p><strong>Solution.</strong> (a) The equation is <span class="arithmatex">\(y'=-0.2y+b\)</span>, with steady state <span class="arithmatex">\(y^*=\frac b{0.2}\)</span>. We need <span class="arithmatex">\(\frac b{0.2}=15\)</span>, so <span class="arithmatex">\(b=0.2\cdot15=3\)</span> mg per hour. (b) <span class="arithmatex">\(y=15\left(1-e^{-0.2t}\right)\)</span>. For <span class="arithmatex">\(80\%\)</span> the gap is <span class="arithmatex">\(20\%\)</span> of its initial size, <span class="arithmatex">\(q=\frac15\)</span>, so <span class="arithmatex">\(t=\frac{\ln5}{0.2}\approx8.05\)</span> hours; for <span class="arithmatex">\(90\%\)</span>, <span class="arithmatex">\(q=\frac1{10}\)</span> and <span class="arithmatex">\(t=\frac{\ln10}{0.2}\approx11.51\)</span> hours. (c) A loading dose <span class="arithmatex">\(y(0)=15=y^*\)</span> makes <span class="arithmatex">\(y=15\)</span> for all <span class="arithmatex">\(t\)</span> (the equilibrium solution, Theorem <a href="#thm-model">9.4.2</a>(d)): the target level is reached at once and the infusion only replaces what is eliminated, <span class="arithmatex">\(0.2\cdot15=3\)</span> mg per hour. Check: for <span class="arithmatex">\(y=15\left(1-e^{-0.2t}\right)\)</span>, <span class="arithmatex">\(y'=3e^{-0.2t}\)</span> and <span class="arithmatex">\(-0.2y+3=-3+3e^{-0.2t}+3\)</span>.</p>
+<p><strong>Solution.</strong> <em>Asked:</em> an infusion rate (mg per hour), two times and a loading dose.</p>
+<p><em>Why this method.</em> <span class="arithmatex">\(y'=-0.2y+b\)</span> has constant coefficients. <em>Hypotheses:</em> <span class="arithmatex">\(k=-0.2\ne0\)</span>.</p>
+<p><em>(a) Step 1.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\frac b{0.2}&amp;=15 &amp;&amp;\text{(steady state)}\\
+b&amp;=3\ \text{mg per hour}
+\end{aligned}\]</div>
+<p><em>(b) Step 2.</em> From <span class="arithmatex">\(0\)</span>, <span class="arithmatex">\(y=15\left(1-e^{-0.2t}\right)\)</span>, and the gap is the fraction <span class="arithmatex">\(q=e^{-0.2t}\)</span> of <span class="arithmatex">\(15\)</span>.</p>
+<div class="arithmatex">\[\begin{aligned}
+80\%:\quad e^{-0.2t}&amp;=\tfrac15, &amp; t&amp;=\frac{\ln5}{0.2}\approx8.05\ \text{hours}\\
+90\%:\quad e^{-0.2t}&amp;=\tfrac1{10}, &amp; t&amp;=\frac{\ln10}{0.2}\approx11.51\ \text{hours}
+\end{aligned}\]</div>
+<p><em>(c) Step 3.</em> Take <span class="arithmatex">\(y(0)=15=y^*\)</span>: then <span class="arithmatex">\(y=15\)</span> for all <span class="arithmatex">\(t\)</span> (Theorem <a href="#thm-model">9.4.2</a>(d)), and the infusion only replaces what is eliminated.</p>
+<p><em>Interval.</em> <span class="arithmatex">\(t\ge0\)</span> while the infusion runs.</p>
+<p><em>Conclusion.</em> Infuse <span class="arithmatex">\(3\)</span> mg per hour; a loading dose of <span class="arithmatex">\(15\)</span> mg removes the wait of about <span class="arithmatex">\(11.5\)</span> hours.</p>
+<p><em>Check.</em> <span class="arithmatex">\(y'=3e^{-0.2t}\)</span> and <span class="arithmatex">\(-0.2y+3=-3+3e^{-0.2t}+3\)</span>.</p>
+<p><img alt="Diagram: " class="calc-figure" src="../figures/notes-fig17.svg" width="611" /></p>
+<p><em>Figure.</em> Without a loading dose (blue) and with one (green).</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 9.4.25: The unknown room temperature: three readings</p>
 <p><span id="ex-b8"></span></p>
 <p>An object is measured at <span class="arithmatex">\(80^\circ\)</span>C at <span class="arithmatex">\(t=0\)</span>, <span class="arithmatex">\(50^\circ\)</span>C at <span class="arithmatex">\(t=10\)</span> minutes and <span class="arithmatex">\(35^\circ\)</span>C at <span class="arithmatex">\(t=20\)</span> minutes. Assuming Newton’s law, find the room temperature <span class="arithmatex">\(A\)</span>, the cooling constant, and the time at which the object reaches <span class="arithmatex">\(25^\circ\)</span>C.</p>
-<p><strong>Solution.</strong> By Newton’s law <span class="arithmatex">\(T-A=(80-A)e^{-kt}\)</span>. Put <span class="arithmatex">\(\rho=e^{-10k}\)</span>. Then <span class="arithmatex">\(T(10)-A=(80-A)\rho\)</span> and <span class="arithmatex">\(T(20)-A=(80-A)\rho^2\)</span>, so <span class="arithmatex">\((T(10)-A)^2=(80-A)\,(T(20)-A)\)</span>, that is <span class="arithmatex">\((50-A)^2=(80-A)(35-A)\)</span>. Expand: <span class="arithmatex">\(2500-100A+A^2=2800-115A+A^2\)</span>, so <span class="arithmatex">\(15A=300\)</span> and <span class="arithmatex">\(A=20\)</span>. Then <span class="arithmatex">\(\rho=\frac{50-20}{80-20}=\frac12\)</span>, so <span class="arithmatex">\(e^{-10k}=\frac12\)</span> and <span class="arithmatex">\(k=\frac{\ln2}{10}\approx0.0693\)</span> per minute, and <span class="arithmatex">\(T=20+60\cdot2^{-t/10}\)</span>. Check: <span class="arithmatex">\(T(20)=20+\frac{60}4=35\)</span>. For <span class="arithmatex">\(T=25\)</span>: <span class="arithmatex">\(60\cdot2^{-t/10}=5\)</span>, <span class="arithmatex">\(2^{t/10}=12\)</span>, <span class="arithmatex">\(t=\frac{10\ln12}{\ln2}\approx35.85\)</span> minutes.</p>
+<p><strong>Solution.</strong> <em>Asked:</em> <span class="arithmatex">\(A\)</span>, <span class="arithmatex">\(k\)</span> and the time when <span class="arithmatex">\(T=25\)</span> (<span class="arithmatex">\(t\)</span> in minutes).</p>
+<p><em>Why this method.</em> Newton’s law gives <span class="arithmatex">\(T-A=(T_0-A)e^{-kt}\)</span>; equally spaced readings turn it into a geometric sequence, so <span class="arithmatex">\(k\)</span> can be removed first. <em>Hypotheses:</em> <span class="arithmatex">\(A\)</span> constant, <span class="arithmatex">\(k&gt;0\)</span>.</p>
+<p><em>Step 1.</em> Put <span class="arithmatex">\(\rho=e^{-10k}\)</span>:</p>
+<div class="arithmatex">\[\begin{aligned}
+50-A&amp;=(80-A)\,\rho &amp;&amp;\text{($t=10$)}\\
+35-A&amp;=(80-A)\,\rho^2 &amp;&amp;\text{($t=20$)}
+\end{aligned}\]</div>
+<p><em>Step 2 (eliminate <span class="arithmatex">\(\rho\)</span>).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+(50-A)^2&amp;=(80-A)(35-A)\\
+2500-100A+A^2&amp;=2800-115A+A^2 &amp;&amp;\text{(expand)}\\
+A&amp;=20 &amp;&amp;\text{(since $15A=300$)}
+\end{aligned}\]</div>
+<p><em>Step 3.</em> <span class="arithmatex">\(\rho=\frac{30}{60}=\frac12\)</span>, so <span class="arithmatex">\(k=\frac{\ln2}{10}\approx0.0693\)</span> per minute and <span class="arithmatex">\(T=20+60\cdot2^{-t/10}\)</span>.</p>
+<p><em>Step 4.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+60\cdot2^{-t/10}&amp;=5 &amp;&amp;\text{($T=25$)}\\
+2^{t/10}&amp;=12\\
+t&amp;=\frac{10\ln12}{\ln2}\approx35.85
+\end{aligned}\]</div>
+<p><em>Interval.</em> <span class="arithmatex">\(t\ge0\)</span>; the temperature stays above <span class="arithmatex">\(20^\circ\)</span>C.</p>
+<p><em>Conclusion.</em> The room is at <span class="arithmatex">\(20^\circ\)</span>C, <span class="arithmatex">\(k\approx0.0693\)</span>, and the object reaches <span class="arithmatex">\(25^\circ\)</span>C after about <span class="arithmatex">\(35.9\)</span> minutes.</p>
+<p><em>Check.</em> <span class="arithmatex">\(T(10)=20+30=50\)</span> and <span class="arithmatex">\(T(20)=20+15=35\)</span>.</p>
+<p><img alt="Diagram: " class="calc-figure" src="../figures/notes-fig18.svg" width="562" /></p>
+<p><em>Figure.</em> The three readings and the asymptote <span class="arithmatex">\(T=20\)</span>.</p>
 </div>
 <h2 id="group-5-the-integrating-factor">Group 5: The integrating factor<a class="headerlink" href="#group-5-the-integrating-factor" title="Permanent link">&para;</a></h2>
 <div class="admonition example">
 <p class="admonition-title">Example 9.4.26: A coefficient that never vanishes: <span class="arithmatex">\(y'+\dfrac{2t}{t^2+1}y=t\)</span>, <span class="arithmatex">\(y(0)=1\)</span></p>
 <p><span id="ex-b9"></span></p>
 <p>Solve the initial value problem and find its domain.</p>
-<p><strong>Solution.</strong> <span class="arithmatex">\(a(t)=\frac{2t}{t^2+1}\)</span> and <span class="arithmatex">\(f(t)=t\)</span> are continuous for all <span class="arithmatex">\(t\)</span> (the denominator is at least <span class="arithmatex">\(1\)</span>), so <span class="arithmatex">\(I=\mathbb{R}\)</span>. An antiderivative of <span class="arithmatex">\(a\)</span> is <span class="arithmatex">\(\ln(t^2+1)\)</span> (substitution <span class="arithmatex">\(u=t^2+1\)</span>), so <span class="arithmatex">\(\mu=e^{\ln(t^2+1)}=t^2+1\)</span>. Multiply: <span class="arithmatex">\(\left((t^2+1)y\right)'=t(t^2+1)=t^3+t\)</span>. Integrate: <span class="arithmatex">\((t^2+1)y=\frac{t^4}4+\frac{t^2}2+C\)</span>. From <span class="arithmatex">\(y(0)=1\)</span>: <span class="arithmatex">\(C=1\)</span>. Divide, and use <span class="arithmatex">\(\frac{t^4}4+\frac{t^2}2+1=\frac{(t^2+1)^2}4+\frac34\)</span>:</p>
-<div class="arithmatex">\[y=\frac{t^2+1}4+\frac{3}{4(t^2+1)},\qquad t\in(-\infty,\infty).\]</div>
-<p>Check: <span class="arithmatex">\(y'=\frac t2-\frac{3t}{2(t^2+1)^2}\)</span> and <span class="arithmatex">\(\frac{2t}{t^2+1}y=\frac t2+\frac{3t}{2(t^2+1)^2}\)</span>, so <span class="arithmatex">\(y'+\frac{2t}{t^2+1}y=t\)</span>; and <span class="arithmatex">\(y(0)=\frac14+\frac34=1\)</span>.</p>
+<p><strong>Solution.</strong> <em>Asked:</em> the solution and its domain.</p>
+<p><em>Why this method.</em> <span class="arithmatex">\(a(t)=\frac{2t}{t^2+1}\)</span> is not constant. <em>Hypotheses:</em> <span class="arithmatex">\(a\)</span> and <span class="arithmatex">\(f(t)=t\)</span> are continuous for every <span class="arithmatex">\(t\)</span> (the denominator is at least <span class="arithmatex">\(1\)</span>), so <span class="arithmatex">\(I=\mathbb{R}\)</span>.</p>
+<p><em>Step 1 (factor).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\int\frac{2t}{t^2+1}\,dt&amp;=\ln(t^2+1) &amp;&amp;\text{($u=t^2+1$)}\\
+\mu&amp;=t^2+1
+\end{aligned}\]</div>
+<p><em>Step 2 (product rule).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+(t^2+1)\,y'+2t\,y&amp;=t\,(t^2+1) &amp;&amp;\text{(multiply by $\mu$)}\\
+\big((t^2+1)\,y\big)'&amp;=t^3+t &amp;&amp;\text{(Product Rule)}
+\end{aligned}\]</div>
+<p><em>Step 3 (integrate).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+(t^2+1)\,y&amp;=\frac{t^4}4+\frac{t^2}2+C
+\end{aligned}\]</div>
+<p><em>Step 4.</em> <span class="arithmatex">\(y(0)=1\)</span> gives <span class="arithmatex">\(C=1\)</span>. Since <span class="arithmatex">\(\frac{t^4}4+\frac{t^2}2+1=\frac{(t^2+1)^2}4+\frac34\)</span>, dividing by <span class="arithmatex">\(\mu\)</span> gives</p>
+<div class="arithmatex">\[y=\frac{t^2+1}4+\frac{3}{4(t^2+1)} .\]</div>
+<p><em>Interval.</em> <span class="arithmatex">\((-\infty,\infty)\)</span>.</p>
+<p><em>Conclusion.</em> This is the solution. It is even, with minimum value <span class="arithmatex">\(\frac{\sqrt3}2\approx0.866\)</span> where <span class="arithmatex">\((t^2+1)^2=3\)</span>.</p>
+<p><em>Check.</em> <span class="arithmatex">\(y'=\frac t2-\frac{3t}{2(t^2+1)^2}\)</span> and <span class="arithmatex">\(\frac{2t}{t^2+1}y=\frac t2+\frac{3t}{2(t^2+1)^2}\)</span>; the sum is <span class="arithmatex">\(t\)</span>, and <span class="arithmatex">\(y(0)=\frac14+\frac34=1\)</span>.</p>
+<p><img alt="Diagram: " class="calc-figure" src="../figures/notes-fig19.svg" width="465" /></p>
+<p><em>Figure.</em> A solution defined for all <span class="arithmatex">\(t\)</span>.</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 9.4.27: A logarithm on the right side: <span class="arithmatex">\(y'+\dfrac1ty=\ln t\)</span>, <span class="arithmatex">\(y(1)=1\)</span></p>
 <p><span id="ex-b10"></span></p>
 <p>Solve the initial value problem and find its domain.</p>
-<p><strong>Solution.</strong> <span class="arithmatex">\(a=\frac1t\)</span> and <span class="arithmatex">\(f=\ln t\)</span> are continuous on <span class="arithmatex">\((0,\infty)\)</span> only (and <span class="arithmatex">\(\ln t\)</span> is not even defined for <span class="arithmatex">\(t\le0\)</span>), and <span class="arithmatex">\(t_0=1\)</span> is in it, so <span class="arithmatex">\(I=(0,\infty)\)</span>. <span class="arithmatex">\(\mu=e^{\ln t}=t\)</span>. Multiply: <span class="arithmatex">\((ty)'=t\ln t\)</span>. Integrate by parts (Theorem <a href="../../8.2/notes/#thm-parts">8.2.1</a>) with <span class="arithmatex">\(u=\ln t\)</span>, <span class="arithmatex">\(dv=t\,dt\)</span>, <span class="arithmatex">\(du=\frac{dt}t\)</span>, <span class="arithmatex">\(v=\frac{t^2}2\)</span>: <span class="arithmatex">\(\int t\ln t\,dt=\frac{t^2}2\ln t-\int\frac t2\,dt=\frac{t^2}2\ln t-\frac{t^2}4\)</span>. So <span class="arithmatex">\(ty=\frac{t^2}2\ln t-\frac{t^2}4+C\)</span> and <span class="arithmatex">\(y=\frac t2\ln t-\frac t4+\frac Ct\)</span>. From <span class="arithmatex">\(y(1)=1\)</span>: <span class="arithmatex">\(0-\frac14+C=1\)</span>, so <span class="arithmatex">\(C=\frac54\)</span>:</p>
-<div class="arithmatex">\[y=\frac t2\ln t-\frac t4+\frac5{4t},\qquad t\in(0,\infty).\]</div>
-<p>Check: <span class="arithmatex">\(y'=\frac12\ln t+\frac12-\frac14-\frac5{4t^2}\)</span>, and <span class="arithmatex">\(\frac yt=\frac12\ln t-\frac14+\frac5{4t^2}\)</span>; the sum is <span class="arithmatex">\(\ln t+\frac12-\frac14-\frac14=\ln t\)</span>. As <span class="arithmatex">\(t\to0^+\)</span>, <span class="arithmatex">\(y\to+\infty\)</span> because of the term <span class="arithmatex">\(\frac5{4t}\)</span>.</p>
+<p><strong>Solution.</strong> <em>Asked:</em> the solution and its domain.</p>
+<p><em>Why this method.</em> Variable coefficient <span class="arithmatex">\(a=\frac1t\)</span>. <em>Hypotheses:</em> <span class="arithmatex">\(a\)</span> and <span class="arithmatex">\(f=\ln t\)</span> are both continuous exactly on <span class="arithmatex">\((0,\infty)\)</span>, which contains <span class="arithmatex">\(t_0=1\)</span>.</p>
+<p><em>Step 1.</em> <span class="arithmatex">\(\mu=e^{\ln t}=t\)</span>.</p>
+<p><em>Step 2.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+ty'+y&amp;=t\ln t &amp;&amp;\text{(multiply by $\mu$)}\\
+(ty)'&amp;=t\ln t &amp;&amp;\text{(Product Rule)}
+\end{aligned}\]</div>
+<p><em>Step 3 (by parts).</em> <span class="arithmatex">\(u=\ln t\)</span>, <span class="arithmatex">\(dv=t\,dt\)</span>, <span class="arithmatex">\(du=\frac{dt}t\)</span>, <span class="arithmatex">\(v=\frac{t^2}2\)</span> (Theorem <a href="../../8.2/notes/#thm-parts">8.2.1</a>):</p>
+<div class="arithmatex">\[\begin{aligned}
+\int t\ln t\,dt&amp;=\frac{t^2}2\ln t-\int\frac t2\,dt=\frac{t^2}2\ln t-\frac{t^2}4+C
+\end{aligned}\]</div>
+<p><em>Step 4 (divide).</em> <span class="arithmatex">\(y=\frac t2\ln t-\frac t4+\frac Ct\)</span>.</p>
+<p><em>Step 5.</em> <span class="arithmatex">\(1=0-\frac14+C\)</span>, so <span class="arithmatex">\(C=\frac54\)</span> and</p>
+<div class="arithmatex">\[y=\frac t2\ln t-\frac t4+\frac5{4t}.\]</div>
+<p><em>Interval.</em> <span class="arithmatex">\((0,\infty)\)</span>; as <span class="arithmatex">\(t\to0^+\)</span>, <span class="arithmatex">\(y\to+\infty\)</span> because of <span class="arithmatex">\(\frac5{4t}\)</span>.</p>
+<p><em>Conclusion.</em> This is the solution on <span class="arithmatex">\((0,\infty)\)</span>.</p>
+<p><em>Check.</em> <span class="arithmatex">\(y'=\frac12\ln t+\frac14-\frac5{4t^2}\)</span> and <span class="arithmatex">\(\frac yt=\frac12\ln t-\frac14+\frac5{4t^2}\)</span>; the sum is <span class="arithmatex">\(\ln t\)</span>.</p>
+<p><img alt="Diagram: " class="calc-figure" src="../figures/notes-fig20.svg" width="483" /></p>
+<p><em>Figure.</em> The solution exists only for <span class="arithmatex">\(t&gt;0\)</span>.</p>
 </div>
 <h2 id="group-6-domains-and-reduction-to-a-linear-equation">Group 6: Domains and reduction to a linear equation<a class="headerlink" href="#group-6-domains-and-reduction-to-a-linear-equation" title="Permanent link">&para;</a></h2>
 <div class="admonition example">
 <p class="admonition-title">Example 9.4.28: On the left of a singular point: <span class="arithmatex">\(y'+\dfrac1{t-2}\,y=4\)</span>, <span class="arithmatex">\(y(0)=1\)</span></p>
 <p><span id="ex-b11"></span></p>
 <p>Solve the initial value problem and find its domain.</p>
-<p><strong>Solution.</strong> <span class="arithmatex">\(a=\frac1{t-2}\)</span> is continuous on <span class="arithmatex">\((-\infty,2)\)</span> and on <span class="arithmatex">\((2,\infty)\)</span>; <span class="arithmatex">\(f=4\)</span> is continuous everywhere. Since <span class="arithmatex">\(t_0=0&lt;2\)</span>, <span class="arithmatex">\(I=(-\infty,2)\)</span>. On <span class="arithmatex">\(I\)</span> an antiderivative of <span class="arithmatex">\(\frac1{t-2}\)</span> is <span class="arithmatex">\(\ln(2-t)\)</span> (the derivative is <span class="arithmatex">\(\frac{-1}{2-t}=\frac1{t-2}\)</span>), so <span class="arithmatex">\(\mu=2-t&gt;0\)</span> on <span class="arithmatex">\(I\)</span>. Multiply: <span class="arithmatex">\(\left((2-t)y\right)'=4(2-t)\)</span>. Integrate: <span class="arithmatex">\((2-t)y=-2(2-t)^2+C\)</span>. Divide: <span class="arithmatex">\(y=-2(2-t)+\frac C{2-t}=2t-4+\frac C{2-t}\)</span>. From <span class="arithmatex">\(y(0)=1\)</span>: <span class="arithmatex">\(-4+\frac C2=1\)</span>, so <span class="arithmatex">\(C=10\)</span> and</p>
-<div class="arithmatex">\[y=2t-4+\frac{10}{2-t},\qquad t\in(-\infty,2).\]</div>
-<p>Check: <span class="arithmatex">\(y'=2+\frac{10}{(2-t)^2}\)</span> and <span class="arithmatex">\(\frac y{t-2}=\frac{2(t-2)}{t-2}-\frac{10}{(2-t)^2}=2-\frac{10}{(2-t)^2}\)</span>, so <span class="arithmatex">\(y'+\frac y{t-2}=4\)</span>. As <span class="arithmatex">\(t\to2^-\)</span>, <span class="arithmatex">\(y\to+\infty\)</span>, which is why the domain stops at <span class="arithmatex">\(2\)</span>. (The formula also defines a function for <span class="arithmatex">\(t&gt;2\)</span>, but it is a different solution, which does not continue this one.)</p>
+<p><strong>Solution.</strong> <em>Asked:</em> the solution and its domain.</p>
+<p><em>Why this method.</em> Variable coefficient. <em>Hypotheses:</em> <span class="arithmatex">\(a=\frac1{t-2}\)</span> is continuous on <span class="arithmatex">\((-\infty,2)\)</span> and <span class="arithmatex">\((2,\infty)\)</span>, <span class="arithmatex">\(f=4\)</span> everywhere; <span class="arithmatex">\(t_0=0\)</span>, so <span class="arithmatex">\(I=(-\infty,2)\)</span>.</p>
+<p><em>Step 1.</em> On <span class="arithmatex">\(I\)</span>, <span class="arithmatex">\(\int\frac{dt}{t-2}=\ln(2-t)\)</span>, so <span class="arithmatex">\(\mu=2-t&gt;0\)</span>.</p>
+<p><em>Step 2.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+(2-t)\,y'-y&amp;=4(2-t) &amp;&amp;\text{(multiply by $\mu$)}\\
+\big((2-t)\,y\big)'&amp;=4(2-t) &amp;&amp;\text{(Product Rule)}
+\end{aligned}\]</div>
+<p><em>Step 3.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+(2-t)\,y&amp;=-2(2-t)^2+C &amp;&amp;\text{(integrate)}\\
+y&amp;=2t-4+\frac C{2-t} &amp;&amp;\text{(divide by $\mu$)}
+\end{aligned}\]</div>
+<p><em>Step 4.</em> <span class="arithmatex">\(1=-4+\frac C2\)</span>, so <span class="arithmatex">\(C=10\)</span> and</p>
+<div class="arithmatex">\[y=2t-4+\frac{10}{2-t}.\]</div>
+<p><em>Interval.</em> <span class="arithmatex">\((-\infty,2)\)</span>: as <span class="arithmatex">\(t\to2^-\)</span>, <span class="arithmatex">\(y\to+\infty\)</span>. The formula also defines a function for <span class="arithmatex">\(t&gt;2\)</span>, but it is a different solution, which does not continue this one.</p>
+<p><em>Conclusion.</em> The solution of the problem is the formula above with <span class="arithmatex">\(t&lt;2\)</span>.</p>
+<p><em>Check.</em> <span class="arithmatex">\(y'=2+\frac{10}{(2-t)^2}\)</span> and <span class="arithmatex">\(\frac y{t-2}=2-\frac{10}{(2-t)^2}\)</span>; the sum is <span class="arithmatex">\(4\)</span>, and <span class="arithmatex">\(y(0)=-4+5=1\)</span>.</p>
+<p><img alt="Diagram: \(t=2\)" class="calc-figure" src="../figures/notes-fig21.svg" width="415" /></p>
+<p><em>Figure.</em> The solution stops at the asymptote <span class="arithmatex">\(t=2\)</span>.</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 9.4.29: A nonlinear equation made linear: <span class="arithmatex">\(y'+2y=6y^2\)</span>, <span class="arithmatex">\(y(0)=\frac12\)</span></p>
 <p><span id="ex-b12"></span></p>
 <p>Solve it by the substitution <span class="arithmatex">\(v=\frac1y\)</span>, and find the domain.</p>
-<p><strong>Solution.</strong> <span class="arithmatex">\(y=0\)</span> is an equilibrium solution (as <span class="arithmatex">\(0+0=0\)</span>), and since <span class="arithmatex">\(h(y)=-2y+6y^2\)</span> is differentiable at <span class="arithmatex">\(0\)</span>, Theorem <a href="../../9.3/notes/#thm-eq">9.3.8</a> says no other solution takes the value <span class="arithmatex">\(0\)</span>. So the solution with <span class="arithmatex">\(y(0)=\frac12\)</span> never vanishes and <span class="arithmatex">\(v=\frac1y\)</span> is defined. Then <span class="arithmatex">\(v'=-\frac{y'}{y^2}=-\frac{-2y+6y^2}{y^2}=\frac2y-6=2v-6\)</span> (Chain Rule). This is <span class="arithmatex">\(v'=2v-6\)</span>, with <span class="arithmatex">\(k=2\)</span>, <span class="arithmatex">\(b=-6\)</span>, <span class="arithmatex">\(v^*=3\)</span> and <span class="arithmatex">\(v(0)=\frac1{1/2}=2\)</span>. By Theorem <a href="#thm-model">9.4.2</a>(c), <span class="arithmatex">\(v=(2-3)e^{2t}+3=3-e^{2t}\)</span>. So <span class="arithmatex">\(y=\dfrac1{3-e^{2t}}\)</span>. The denominator is <span class="arithmatex">\(0\)</span> at <span class="arithmatex">\(e^{2t}=3\)</span>, <span class="arithmatex">\(t=\frac{\ln3}2\approx0.549\)</span>, and is positive for <span class="arithmatex">\(t&lt;\frac{\ln3}2\)</span>: the domain is <span class="arithmatex">\(\left(-\infty,\frac{\ln3}2\right)\)</span> and <span class="arithmatex">\(y\to+\infty\)</span> as <span class="arithmatex">\(t\to\frac{\ln3}2^-\)</span> (a blow-up in finite time, which is impossible for a linear equation: the nonlinearity is the term <span class="arithmatex">\(6y^2\)</span>). Check: <span class="arithmatex">\(y'=\frac{2e^{2t}}{(3-e^{2t})^2}\)</span> and <span class="arithmatex">\(-2y+6y^2=\frac{-2(3-e^{2t})+6}{(3-e^{2t})^2}=\frac{2e^{2t}}{(3-e^{2t})^2}\)</span>; <span class="arithmatex">\(y(0)=\frac12\)</span>.</p>
+<p><strong>Solution.</strong> <em>Asked:</em> the solution and its domain.</p>
+<p><em>Why this method.</em> The equation is nonlinear because of <span class="arithmatex">\(y^2\)</span>, but <span class="arithmatex">\(v=\frac1y\)</span> turns it into a linear one. <em>Hypotheses for dividing:</em> <span class="arithmatex">\(y=0\)</span> is an equilibrium of <span class="arithmatex">\(y'=h(y)=-2y+6y^2\)</span>, <span class="arithmatex">\(h\)</span> is differentiable at <span class="arithmatex">\(0\)</span>, so by Theorem <a href="../../9.3/notes/#thm-eq">9.3.8</a> a solution with <span class="arithmatex">\(y(0)=\frac12\)</span> never vanishes.</p>
+<p><em>Step 1 (substitute).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+v'&amp;=-\frac{y'}{y^2} &amp;&amp;\text{(Chain Rule)}\\
+&amp;=-\frac{-2y+6y^2}{y^2}=\frac2y-6 &amp;&amp;\text{(use the equation)}\\
+&amp;=2v-6 &amp;&amp;\text{($v=1/y$)}
+\end{aligned}\]</div>
+<p><em>Step 2.</em> <span class="arithmatex">\(v'=2v-6\)</span> with <span class="arithmatex">\(v(0)=2\)</span>: here <span class="arithmatex">\(v^*=3\)</span>, so by Theorem <a href="#thm-model">9.4.2</a>(c) <span class="arithmatex">\(v=(2-3)e^{2t}+3=3-e^{2t}\)</span>.</p>
+<p><em>Step 3 (invert).</em> <span class="arithmatex">\(y=\dfrac1{3-e^{2t}}\)</span>, valid while <span class="arithmatex">\(v\ne0\)</span>.</p>
+<p><em>Interval.</em> <span class="arithmatex">\(v=0\)</span> at <span class="arithmatex">\(t=\frac{\ln3}2\approx0.549\)</span>, and <span class="arithmatex">\(v&gt;0\)</span> to the left, so the domain is <span class="arithmatex">\(\left(-\infty,\frac{\ln3}2\right)\)</span>.</p>
+<p><em>Conclusion.</em> <span class="arithmatex">\(y\to+\infty\)</span> as <span class="arithmatex">\(t\to\frac{\ln3}2^-\)</span>: a blow-up in finite time, which a linear equation cannot have inside the interval of its coefficients.</p>
+<p><em>Check.</em></p>
+<div class="arithmatex">\[\begin{aligned}
+y'&amp;=\frac{2e^{2t}}{(3-e^{2t})^2}\\
+-2y+6y^2&amp;=\frac{-2(3-e^{2t})+6}{(3-e^{2t})^2}=\frac{2e^{2t}}{(3-e^{2t})^2}
+\end{aligned}\]</div>
+<p>Also <span class="arithmatex">\(y(0)=\frac12\)</span>.</p>
+<p><img alt="Diagram: \(t\approx0.549\)" class="calc-figure" src="../figures/notes-fig22.svg" width="480" /></p>
+<p><em>Figure.</em> Blow-up at the end of the interval.</p>
 </div>
 <h2 id="group-7-proofs">Group 7: Proofs<a class="headerlink" href="#group-7-proofs" title="Permanent link">&para;</a></h2>
 <div class="admonition example">
 <p class="admonition-title">Example 9.4.30: Two solutions of <span class="arithmatex">\(y'=ky+b\)</span> (unwind a definition)</p>
 <p><span id="ex-b13"></span></p>
 <p>Prove: if <span class="arithmatex">\(y_1\)</span> and <span class="arithmatex">\(y_2\)</span> are solutions of <span class="arithmatex">\(y'=ky+b\)</span> on <span class="arithmatex">\(\mathbb{R}\)</span> (<span class="arithmatex">\(k\ne0\)</span>), then <span class="arithmatex">\(y_1(t)-y_2(t)=\left(y_1(0)-y_2(0)\right)e^{kt}\)</span>. Deduce that two different solutions never meet, and that for <span class="arithmatex">\(k&lt;0\)</span> the distance between them halves every <span class="arithmatex">\(\frac{\ln2}{\lvert k\rvert}\)</span>. Check with <span class="arithmatex">\(k=-\frac12\)</span>, <span class="arithmatex">\(b=1\)</span>, <span class="arithmatex">\(y_1=2+3e^{-t/2}\)</span>, <span class="arithmatex">\(y_2=2-e^{-t/2}\)</span>.</p>
-<p><strong>Plan.</strong> The difference <span class="arithmatex">\(d=y_1-y_2\)</span> satisfies the equation <span class="arithmatex">\(d'=kd\)</span>, which has no <span class="arithmatex">\(b\)</span>. Then use the product trick. <strong>Proof.</strong> <span class="arithmatex">\(d'=y_1'-y_2'=(ky_1+b)-(ky_2+b)=kd\)</span>. Then <span class="arithmatex">\(\left(e^{-kt}d\right)'=e^{-kt}(d'-kd)=0\)</span>, so <span class="arithmatex">\(e^{-kt}d\)</span> is constant (Theorem <a href="../../9.1/notes/#thm-anti">9.1.8</a>), equal to its value <span class="arithmatex">\(d(0)\)</span> at <span class="arithmatex">\(t=0\)</span>: <span class="arithmatex">\(d(t)=d(0)e^{kt}\)</span>. If <span class="arithmatex">\(d(0)\ne0\)</span> then <span class="arithmatex">\(d(t)\ne0\)</span> for every <span class="arithmatex">\(t\)</span> (an exponential is never <span class="arithmatex">\(0\)</span>), so the solutions never meet; if <span class="arithmatex">\(d(0)=0\)</span> they are equal. For <span class="arithmatex">\(k&lt;0\)</span>: <span class="arithmatex">\(\lvert d(t+s)\rvert=\lvert d(t)\rvert e^{ks}\)</span>, which equals <span class="arithmatex">\(\frac12\lvert d(t)\rvert\)</span> when <span class="arithmatex">\(e^{-\lvert k\rvert s}=\frac12\)</span>, that is <span class="arithmatex">\(s=\frac{\ln2}{\lvert k\rvert}\)</span>, for every <span class="arithmatex">\(t\)</span>. <em>Check.</em> <span class="arithmatex">\(y_1-y_2=4e^{-t/2}=(5-1)e^{-t/2}\)</span>, and the half-distance time is <span class="arithmatex">\(\frac{\ln2}{1/2}=2\ln2\)</span>: <span class="arithmatex">\(4e^{-(t+2\ln2)/2}=4e^{-t/2}\cdot\frac12\)</span>. Also <span class="arithmatex">\(y_1'=-\frac32e^{-t/2}\)</span> and <span class="arithmatex">\(-\frac12y_1+1=-1-\frac32e^{-t/2}+1\)</span>. <em>Common mistake:</em> the constant <span class="arithmatex">\(b\)</span> cancels when the two equations are subtracted; that is why the difference is a solution of the <em>homogeneous</em> equation <span class="arithmatex">\(d'=kd\)</span>.</p>
+<p><strong>Plan.</strong> The difference <span class="arithmatex">\(d=y_1-y_2\)</span> satisfies <span class="arithmatex">\(d'=kd\)</span>, which has no <span class="arithmatex">\(b\)</span>. Then use the product trick.</p>
+<p><em>Why this method.</em> Subtracting removes the constant term; multiplying by <span class="arithmatex">\(e^{-kt}\)</span> avoids dividing by <span class="arithmatex">\(d\)</span>, which might be <span class="arithmatex">\(0\)</span>. <em>Hypotheses:</em> <span class="arithmatex">\(y_1\)</span>, <span class="arithmatex">\(y_2\)</span> solve the equation on all of <span class="arithmatex">\(\mathbb{R}\)</span>, so <span class="arithmatex">\(d\)</span> is differentiable there.</p>
+<p><strong>Proof.</strong> <em>Step 1 (equation for <span class="arithmatex">\(d\)</span>).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+d'&amp;=(ky_1+b)-(ky_2+b)=kd
+\end{aligned}\]</div>
+<p><em>Step 2 (product trick).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+\left(e^{-kt}d\right)'&amp;=e^{-kt}(d'-kd)=0 &amp;&amp;\text{(Product and Chain Rules)}
+\end{aligned}\]</div>
+<p><em>Step 3.</em> So <span class="arithmatex">\(e^{-kt}d\)</span> is constant (Theorem <a href="../../9.1/notes/#thm-anti">9.1.8</a>); its value at <span class="arithmatex">\(t=0\)</span> is <span class="arithmatex">\(d(0)\)</span>. Hence <span class="arithmatex">\(d(t)=d(0)e^{kt}\)</span>.</p>
+<p><em>Step 4 (never meet).</em> If <span class="arithmatex">\(d(0)\ne0\)</span>, then <span class="arithmatex">\(d(t)\ne0\)</span> for every <span class="arithmatex">\(t\)</span> since <span class="arithmatex">\(e^{kt}&gt;0\)</span>; if <span class="arithmatex">\(d(0)=0\)</span>, the two solutions are equal.</p>
+<p><em>Step 5 (halving).</em> For <span class="arithmatex">\(k&lt;0\)</span>: <span class="arithmatex">\(\lvert d(t+s)\rvert=\lvert d(t)\rvert e^{ks}\)</span>, which equals <span class="arithmatex">\(\frac12\lvert d(t)\rvert\)</span> when <span class="arithmatex">\(e^{-\lvert k\rvert s}=\frac12\)</span>, that is <span class="arithmatex">\(s=\frac{\ln2}{\lvert k\rvert}\)</span>, for every <span class="arithmatex">\(t\)</span>.</p>
+<p><em>Check.</em> For <span class="arithmatex">\(y_1=2+3e^{-t/2}\)</span>, <span class="arithmatex">\(y_2=2-e^{-t/2}\)</span>: <span class="arithmatex">\(y_1'=-\frac32e^{-t/2}\)</span> and <span class="arithmatex">\(-\frac12y_1+1=-\frac32e^{-t/2}\)</span>; <span class="arithmatex">\(y_2'=\frac12e^{-t/2}\)</span> and <span class="arithmatex">\(-\frac12y_2+1=\frac12e^{-t/2}\)</span>. The difference is <span class="arithmatex">\(4e^{-t/2}\)</span>, with <span class="arithmatex">\(4=d(0)\)</span>, and it halves every <span class="arithmatex">\(2\ln2\)</span>.</p>
+<p><em>Common mistake:</em> the constant <span class="arithmatex">\(b\)</span> cancels when the two equations are subtracted; that is why the difference solves the <em>homogeneous</em> equation <span class="arithmatex">\(d'=kd\)</span>.</p>
+<p><img alt="Diagram: " class="calc-figure" src="../figures/notes-fig23.svg" width="361" /></p>
+<p><em>Figure.</em> Two solutions of <span class="arithmatex">\(y'=-y/2+1\)</span>; their vertical distance halves every <span class="arithmatex">\(2\ln2\)</span>.</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example 9.4.31: Superposition and the ramp formula (use an earlier theorem)</p>
 <p><span id="ex-b14"></span></p>
 <p>Prove: for constants <span class="arithmatex">\(k\ne0\)</span>, <span class="arithmatex">\(A_0\)</span>, <span class="arithmatex">\(c\)</span>, the function <span class="arithmatex">\(T_p=A_0+ct-\frac ck\)</span> solves <span class="arithmatex">\(T'+kT=k(A_0+ct)\)</span>, and the solution with <span class="arithmatex">\(T(0)=T_0\)</span> is <span class="arithmatex">\(T=A_0+ct-\frac ck+\left(T_0-A_0+\frac ck\right)e^{-kt}\)</span>. Check with the data of Example <a href="#ex-e10">9.4.17</a>.</p>
-<p><strong>Plan.</strong> Test <span class="arithmatex">\(T_p\)</span> by substitution; add the solutions of the homogeneous equation <span class="arithmatex">\(T'+kT=0\)</span> using Theorem <a href="../../9.1/notes/#thm-lin">9.1.6</a>; use uniqueness from Theorem <a href="#thm-ifactor">9.4.14</a> to say these are all. <strong>Proof.</strong> <span class="arithmatex">\(T_p'=c\)</span> and <span class="arithmatex">\(kT_p=kA_0+kct-c\)</span>, so <span class="arithmatex">\(T_p'+kT_p=kA_0+kct=k(A_0+ct)\)</span>. The homogeneous equation <span class="arithmatex">\(T'+kT=0\)</span> is <span class="arithmatex">\(T'=-kT\)</span>, whose solutions are <span class="arithmatex">\(Ce^{-kt}\)</span> (Theorem <a href="#thm-model">9.4.2</a> with <span class="arithmatex">\(b=0\)</span>). With <span class="arithmatex">\(L[T]=T'+kT\)</span>, Theorem <a href="../../9.1/notes/#thm-lin">9.1.6</a>(c) gives <span class="arithmatex">\(L[T_p+Ce^{-kt}]=k(A_0+ct)+0\)</span>, so <span class="arithmatex">\(T_p+Ce^{-kt}\)</span> solves the equation for each <span class="arithmatex">\(C\)</span>. At <span class="arithmatex">\(t=0\)</span>: <span class="arithmatex">\(T_p(0)+C=A_0-\frac ck+C=T_0\)</span>, so <span class="arithmatex">\(C=T_0-A_0+\frac ck\)</span>. By the uniqueness in Theorem <a href="#thm-ifactor">9.4.14</a>(d) (<span class="arithmatex">\(a=k\)</span> and <span class="arithmatex">\(f=k(A_0+ct)\)</span> are continuous on <span class="arithmatex">\(\mathbb{R}\)</span>) this is the only solution. <em>Check.</em> <span class="arithmatex">\(k=0.2\)</span>, <span class="arithmatex">\(A_0=15\)</span>, <span class="arithmatex">\(c=0.5\)</span>, <span class="arithmatex">\(T_0=60\)</span>: <span class="arithmatex">\(\frac ck=2.5\)</span>, <span class="arithmatex">\(T_p=15+0.5t-2.5=12.5+0.5t\)</span> and <span class="arithmatex">\(C=60-15+2.5=47.5\)</span>: this is the solution of Example <a href="#ex-e10">9.4.17</a>. <em>Common mistake:</em> <span class="arithmatex">\(T_p=A_0+ct\)</span> (the room temperature itself) is <em>not</em> a solution: <span class="arithmatex">\(T_p'+kT_p=c+k(A_0+ct)\ne k(A_0+ct)\)</span>. The lag <span class="arithmatex">\(\frac ck\)</span> is exactly what repairs this.</p>
+<p><strong>Plan.</strong> Test <span class="arithmatex">\(T_p\)</span> by substitution, add the solutions of the homogeneous equation <span class="arithmatex">\(T'+kT=0\)</span> (Theorem <a href="../../9.1/notes/#thm-lin">9.1.6</a>), and use the uniqueness of Theorem <a href="#thm-ifactor">9.4.14</a>.</p>
+<p><em>Why this method.</em> A linear equation is solved by one particular solution plus all homogeneous ones. <em>Hypotheses:</em> <span class="arithmatex">\(k\ne0\)</span>; <span class="arithmatex">\(a=k\)</span> and <span class="arithmatex">\(f=k(A_0+ct)\)</span> are continuous on <span class="arithmatex">\(\mathbb{R}\)</span>.</p>
+<p><strong>Proof.</strong> <em>Step 1 (test <span class="arithmatex">\(T_p\)</span>).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+T_p'+kT_p&amp;=c+(kA_0+kct-c)=k(A_0+ct)
+\end{aligned}\]</div>
+<p><em>Step 2 (homogeneous part).</em> <span class="arithmatex">\(T'=-kT\)</span> has the solutions <span class="arithmatex">\(Ce^{-kt}\)</span> (Theorem <a href="#thm-model">9.4.2</a> with <span class="arithmatex">\(b=0\)</span>).</p>
+<p><em>Step 3 (add).</em> With <span class="arithmatex">\(L[T]=T'+kT\)</span>, Theorem <a href="../../9.1/notes/#thm-lin">9.1.6</a>(c) gives <span class="arithmatex">\(L[T_p+Ce^{-kt}]=k(A_0+ct)\)</span>.</p>
+<p><em>Step 4 (initial value).</em></p>
+<div class="arithmatex">\[\begin{aligned}
+A_0-\frac ck+C&amp;=T_0\\
+C&amp;=T_0-A_0+\frac ck
+\end{aligned}\]</div>
+<p><em>Step 5 (no other solution).</em> Theorem <a href="#thm-ifactor">9.4.14</a>(d) gives exactly one solution on <span class="arithmatex">\(\mathbb{R}\)</span> with <span class="arithmatex">\(T(0)=T_0\)</span>, so it is the one found. This proves the formula.</p>
+<p><em>Check.</em> <span class="arithmatex">\(k=0.2\)</span>, <span class="arithmatex">\(A_0=15\)</span>, <span class="arithmatex">\(c=0.5\)</span>, <span class="arithmatex">\(T_0=60\)</span>: <span class="arithmatex">\(\frac ck=2.5\)</span>, <span class="arithmatex">\(T_p=12.5+0.5t\)</span> and <span class="arithmatex">\(C=60-15+2.5=47.5\)</span>, the solution of Example <a href="#ex-e10">9.4.17</a>.</p>
+<p><em>Common mistake:</em> <span class="arithmatex">\(T_p=A_0+ct\)</span> (the room temperature itself) is <em>not</em> a solution: <span class="arithmatex">\(T_p'+kT_p=c+k(A_0+ct)\)</span>. The lag <span class="arithmatex">\(\frac ck\)</span> is exactly what repairs this.</p>
 </div>
 <h2 id="answers-and-discussion">Answers and discussion<a class="headerlink" href="#answers-and-discussion" title="Permanent link">&para;</a></h2>
-<p><strong>Knowledge Check <a href="#kc-kcmodel">9.4.1</a>.</strong> Writing <span class="arithmatex">\(y'=-4y+10\)</span> as <span class="arithmatex">\(y'=ky+b\)</span>: <span class="arithmatex">\(k=-4\)</span>, <span class="arithmatex">\(b=10\)</span>. The equilibrium is <span class="arithmatex">\(y^*=-\frac bk=\frac{10}4=\frac52\)</span>, and it is stable because <span class="arithmatex">\(k&lt;0\)</span>. By Theorem <a href="#thm-model">9.4.2</a>(c), <span class="arithmatex">\(y=\left(1-\frac52\right)e^{-4t}+\frac52=\frac52-\frac32e^{-4t}\)</span>. Check: <span class="arithmatex">\(y'=6e^{-4t}\)</span> and <span class="arithmatex">\(-4y+10=-10+6e^{-4t}+10\)</span>; <span class="arithmatex">\(y(0)=\frac52-\frac32=1\)</span>.</p>
-<p><strong>Knowledge Check <a href="#kc-kcloan">9.4.2</a>.</strong> (a) The first month’s interest is <span class="arithmatex">\(0.01\cdot20000=200\)</span> dollars. With <span class="arithmatex">\(P=200\)</span> the balance stays at <span class="arithmatex">\(20000\)</span>; with <span class="arithmatex">\(P&gt;200\)</span> it decreases; with <span class="arithmatex">\(P&lt;200\)</span> it grows. So the smallest payment for which the balance does not grow is <span class="arithmatex">\(\$200\)</span>, and to actually pay the loan off the payment must exceed <span class="arithmatex">\(\$200\)</span> (Theorem <a href="#thm-zero">9.4.6</a>). (b) <span class="arithmatex">\(P=300&gt;200\)</span>, so <span class="arithmatex">\(T=\frac1{0.01}\ln\frac{300}{300-0.01\cdot20000}=100\ln\frac{300}{100}=100\ln3\approx109.86\)</span> months, about <span class="arithmatex">\(9.2\)</span> years.</p>
-<p><strong>Knowledge Check <a href="#kc-kcif">9.4.3</a>.</strong> In standard form <span class="arithmatex">\(a(t)=\frac3t\)</span> and <span class="arithmatex">\(f(t)=t\)</span>, continuous on <span class="arithmatex">\(t&gt;0\)</span>. An antiderivative of <span class="arithmatex">\(a\)</span> is <span class="arithmatex">\(3\ln t\)</span>, so <span class="arithmatex">\(\mu=e^{3\ln t}=t^3\)</span>. Multiply: <span class="arithmatex">\(\left(t^3y\right)'=t^4\)</span>, so <span class="arithmatex">\(t^3y=\frac{t^5}5+C\)</span> and <span class="arithmatex">\(y=\frac{t^2}5+\frac C{t^3}\)</span>. Check: <span class="arithmatex">\(y'=\frac{2t}5-\frac{3C}{t^4}\)</span>, and <span class="arithmatex">\(\frac3ty=\frac{3t}5+\frac{3C}{t^4}\)</span>; the sum is <span class="arithmatex">\(t\)</span>.</p>
+<p><strong>Knowledge Check <a href="#kc-kcmodel">9.4.1</a>.</strong> <em>Read off.</em> <span class="arithmatex">\(y'=-4y+10\)</span> is <span class="arithmatex">\(y'=ky+b\)</span> with <span class="arithmatex">\(k=-4\)</span>, <span class="arithmatex">\(b=10\)</span>.</p>
+<p><em>Equilibrium.</em> <span class="arithmatex">\(y^*=-\frac bk=\frac{10}4=\frac52\)</span>, stable because <span class="arithmatex">\(k&lt;0\)</span>.</p>
+<p><em>Solution.</em> By Theorem <a href="#thm-model">9.4.2</a>(c), <span class="arithmatex">\(y=\left(1-\frac52\right)e^{-4t}+\frac52=\frac52-\frac32e^{-4t}\)</span>, for all <span class="arithmatex">\(t\)</span>.</p>
+<p><em>Check.</em> <span class="arithmatex">\(y'=6e^{-4t}\)</span> and <span class="arithmatex">\(-4y+10=6e^{-4t}\)</span>; <span class="arithmatex">\(y(0)=\frac52-\frac32=1\)</span>.</p>
+<p><strong>Knowledge Check <a href="#kc-kcloan">9.4.2</a>.</strong> (a) The first month’s interest is <span class="arithmatex">\(0.01\cdot20000=200\)</span> dollars. With <span class="arithmatex">\(P=200\)</span> the balance stays at <span class="arithmatex">\(20000\)</span>; with <span class="arithmatex">\(P&gt;200\)</span> it decreases; with <span class="arithmatex">\(P&lt;200\)</span> it grows. So the smallest payment for which the balance does not grow is <span class="arithmatex">\(\$200\)</span>; to pay the loan off the payment must be strictly larger (Theorem <a href="#thm-zero">9.4.6</a>).</p>
+<p>(b) Since <span class="arithmatex">\(300&gt;200\)</span>,</p>
+<div class="arithmatex">\[T=\frac1{0.01}\ln\frac{300}{300-200}=100\ln3\approx109.86\ \text{months},\]</div>
+<p>about <span class="arithmatex">\(9.2\)</span> years. The balance formula <span class="arithmatex">\(B=30000-10000e^{0.01t}\)</span> describes the loan only up to that time.</p>
+<p><strong>Knowledge Check <a href="#kc-kcif">9.4.3</a>.</strong> <em>Hypotheses.</em> <span class="arithmatex">\(a=\frac3t\)</span> and <span class="arithmatex">\(f=t\)</span> are continuous on <span class="arithmatex">\(t&gt;0\)</span>.</p>
+<p><em>Factor.</em> <span class="arithmatex">\(\mu=e^{3\ln t}=t^3\)</span>.</p>
+<p><em>Product rule.</em> <span class="arithmatex">\(t^3y'+3t^2y=t^4\)</span> is <span class="arithmatex">\(\left(t^3y\right)'=t^4\)</span>.</p>
+<p><em>Integrate and divide.</em> <span class="arithmatex">\(t^3y=\frac{t^5}5+C\)</span>, so <span class="arithmatex">\(y=\frac{t^2}5+\frac C{t^3}\)</span> on <span class="arithmatex">\((0,\infty)\)</span>.</p>
+<p><em>Check.</em> <span class="arithmatex">\(y'+\frac3ty=\left(\frac{2t}5-\frac{3C}{t^4}\right)+\left(\frac{3t}5+\frac{3C}{t^4}\right)=t\)</span>.</p>
 
 
 
