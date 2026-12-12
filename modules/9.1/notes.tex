@@ -7,6 +7,7 @@
 \calcxdoc{8.5}
 
 \begin{document}
+\setlength{\emergencystretch}{3em}
 
 \section{Basic Ideas}
 
@@ -23,6 +24,38 @@ In Section~6.1 you were given a velocity and asked for a position: you knew the 
   \item set up and check simple models: motion under gravity, a harvested resource, a draining tank;
   \item prove each theorem of this section.
 \end{itemize}
+
+\medskip\textbf{How to read the worked solutions.} Each solution says first what is \emph{asked} and \emph{why this method} fits. The \emph{hypotheses} of any theorem used are checked before it is used. Then every derivative and every substitution gets its own line, with the reason in the right-hand column. After that come the \emph{constants} (from the initial conditions), the \emph{largest interval} on which the function is a solution, a \emph{conclusion} with units where there are units, and a quick \emph{check}. Graphs are drawn from the same formulas as the solutions. In a graph a heavy curve is the solution asked for; thin or dashed curves are other members of a family, or parts of a formula that are not the solution.
+
+\medskip\textbf{What is assumed and what is quoted.} \emph{Quoted from Calculus~I:} the derivative rules (sum, constant multiple, power, product, chain), the derivatives of $e^t$, $\ln t$, $\sin t$, $\cos t$ and $\sec t$, the Mean Value Theorem, the Fundamental Theorem of Calculus, the fact that a differentiable function is continuous, and that integrals over adjacent intervals add, also when the upper limit is below the lower one (with the sign changed). \emph{Used by number:} substitution (Theorem~\ref{8.1-thm:subst}), integration by parts (Theorem~\ref{8.2-thm:parts}), partial fractions (Section~8.5) and position from velocity (Theorem~\ref{6.1-thm:pos}). \emph{Physical laws, assumed and not proved:} Newton's second law, Torricelli's law, Newton's law of cooling, and the growth laws of the harvesting and logistic models. \emph{Quoted, not proved:} the existence and uniqueness theorem (see the remark before the example bank). One common precise form of it, in words: if $F(t,y)$ is continuous on a rectangle that has $(a,b)$ in its interior, and the derivative of $F$ with respect to $y$ (with $t$ held fixed) is also continuous there, then the problem $y'=F(t,y)$, $y(a)=b$ has exactly one solution on some interval around $a$. The interval may be small. At an end point of a closed interval, such as $t=0$ in $[0,T]$, a derivative means the one-sided derivative.
+
+\medskip\textbf{Letters with two meanings.} $H$ is the constant \emph{harvesting rate} in Example~\ref{ex:e9} and the initial \emph{water depth} in Example~\ref{ex:e10}. $A$ is the cross-section of a tank in Example~\ref{ex:e10} and the room temperature in Example~\ref{ex:b11}; $a$ is the area of a drain hole, a coefficient $a_j(t)$ in Definition~\ref{def:de}, or the initial point in the existence theorem. $T$ is a final time in Example~\ref{ex:e8} and in Example~\ref{ex:e10}, but the temperature in Example~\ref{ex:b11}. $k$ is a positive constant of a tank or of cooling, not an index. $P$ is a population in Example~\ref{ex:b12} and a polynomial in Example~\ref{ex:b14}. $p_j$ are coefficient functions in Theorem~\ref{thm:lin}, while $p(t)$ is the amount of a resource in Example~\ref{ex:e9}. $C,C_1,C_2,C_3$ are arbitrary constants; $c$ is a point given by the Mean Value Theorem or a fixed number. $g$ is the acceleration of gravity in the models and the right side $g(t)$ in Definition~\ref{def:de}.
+
+\medskip
+The flowchart shows how to check a proposed solution, find its constants and find its domain. Follow the arrows from top to bottom.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[draw,rounded corners,align=center,text width=8.6cm,font=\small] (A) at (0,0) {Read the equation: what is its order, and which initial conditions are given?};
+  \node[draw,rounded corners,align=center,text width=8.6cm,font=\small] (B) at (0,-1.5) {Differentiate the proposed function as many times as the order, naming each rule.};
+  \node[draw,rounded corners,align=center,text width=8.6cm,font=\small] (C) at (0,-3.0) {Substitute into the left side and the right side separately, and simplify.};
+  \node[draw,rounded corners,align=center,text width=8.6cm,font=\small] (D) at (0,-4.5) {Are the two sides equal for every $t$ of an interval?};
+  \node[draw,rounded corners,align=center,text width=3.3cm,font=\small] (N) at (7.0,-4.5) {Not a solution there. Stop, or shrink the interval.};
+  \node[draw,rounded corners,align=center,text width=8.6cm,font=\small] (E) at (0,-6.0) {Constants: put the initial point into the function and its derivatives and solve.};
+  \node[draw,rounded corners,align=center,text width=8.6cm,font=\small] (F) at (0,-7.5) {Where do the function, its derivatives and both sides of the equation exist?};
+  \node[draw,rounded corners,align=center,text width=8.6cm,font=\small] (G) at (0,-9.0) {Domain: the largest such interval that contains the initial point, cut down by the context (time, amount, depth).};
+  \draw[->] (A.south) -- (B.north);
+  \draw[->] (B.south) -- (C.north);
+  \draw[->] (C.south) -- (D.north);
+  \draw[->] (D.east) -- (N.west);
+  \draw[->] (D.south) -- (E.north);
+  \draw[->] (E.south) -- (F.north);
+  \draw[->] (F.south) -- (G.north);
+  \node[font=\small,above] at (4.9,-4.5) {no};
+  \node[font=\small,right] at (0,-5.25) {yes};
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} Checking a solution, finding the constants, finding the domain.}
+\end{center}
 
 % ---------------------------------------------------------------------
 \subsection*{What is a differential equation?}
@@ -44,13 +77,37 @@ State the order of each equation and whether it is linear.
 (d) $t^2y'''-2t\,y'+e^ty=\ln t$ \quad (e) $y''+\sin y=0$ \quad (f) $y\,y'=t$
 \end{center}
 
-\textbf{Solution.} Find the highest derivative, then look at how $y$ and its derivatives enter.
-(a) Highest derivative $y'$: order $1$. The terms $y'$ and $4y$ are of the first power and the right side $\cos x$ depends only on $x$: \emph{linear}.
-(b) Highest derivative $y''$: order $2$; every term has the form (function of $t$)$\times y$ or (function of $t$)$\times y''$: \emph{linear}.
-(c) Order $1$. The right side is $10y-0.1y^2$, which contains $y^2$: \emph{nonlinear}.
-(d) The highest derivative is $y'''$: order $3$. The coefficients $t^2$, $-2t$ and $e^t$ depend on $t$ only, and the right side $\ln t$ too: \emph{linear} (variable coefficients are allowed).
-(e) Order $2$. The unknown appears inside the sine, $\sin y$: \emph{nonlinear}.
-(f) Order $1$. The product $y\,y'$ multiplies the unknown by its derivative: \emph{nonlinear}.
+\textbf{Solution.} \emph{Asked:} for each equation, its order (the highest derivative that appears) and whether it is linear.
+
+\emph{Why this method.} Definition~\ref{def:de} is a test of \emph{form}, so nothing has to be solved. An equation is linear when it can be rearranged into $a_n(t)y^{(n)}+\dots+a_0(t)y=g(t)$. \emph{Hypotheses:} $y$ is the unknown; $x$ or $t$ is the independent variable; every other expression is a known function.
+
+\medskip\emph{Step 1 (rearrange).} Put every term with $y$ on the left:
+\begin{align*}
+\text{(a)}\quad & y'+4y=\cos x &&\text{(order $1$)}\\
+\text{(b)}\quad & y''+16y=0 &&\text{(order $2$)}\\
+\text{(c)}\quad & y'-10y+0.1y^2=0 &&\text{(order $1$; expand $0.1y(100-y)$)}\\
+\text{(d)}\quad & t^2y'''-2t\,y'+e^ty=\ln t &&\text{(order $3$)}\\
+\text{(e)}\quad & y''+\sin y=0 &&\text{(order $2$)}\\
+\text{(f)}\quad & y\,y'=t &&\text{(order $1$)}
+\end{align*}
+%@ e1-c | expand(Q(1,10)*x*(100-x) - (10*x - Q(1,10)*x**2)) == 0 | quad & y\,y'=t &&\text{(order $1$)}
+
+\emph{Step 2 (compare with the linear form).}
+\begin{itemize}[nosep]
+  \item (a) The coefficients are $a_1=1$ and $a_0=4$, and $g=\cos x$ depends on $x$ only: \emph{linear}.
+  \item (b) $a_2=1$, $a_1=0$, $a_0=16$, $g=0$: \emph{linear}.
+  \item (c) The term $0.1y^2$ is a second power of the unknown: \emph{nonlinear}.
+  \item (d) $a_3=t^2$, $a_1=-2t$, $a_0=e^t$, $g=\ln t$ (for $t>0$). Variable coefficients are allowed: \emph{linear}.
+  \item (e) The unknown sits inside the sine: \emph{nonlinear}.
+  \item (f) The unknown is multiplied by its own derivative: \emph{nonlinear}.
+\end{itemize}
+
+\emph{Interval.} No solving is involved; in (d) the equation itself only makes sense for $t>0$.
+
+\emph{Conclusion.} Orders $1,2,1,3,2,1$; (a), (b), (d) are linear and (c), (e), (f) are nonlinear.
+
+\emph{Check.} In a linear equation with $g=0$, doubling $y$ keeps the two sides equal. In (b), $2y''+32y=2(y''+16y)$. In (e), $\sin(2y)$ is not $2\sin y$: for $y=\frac\pi2$ the two numbers are $0$ and $2$.
+%@ e1-chk | sin(2*(pi/2)) == 0 and 2*sin(pi/2) == 2 | 2$ the two numbers are $0$ and $2$.
 \end{exmp}
 
 \begin{kc}{Order and linearity}{kcord}
@@ -86,10 +143,41 @@ Given a differential equation and a function $y$ (or a family of functions):
 \begin{exmp}{A family of solutions and an initial value problem}{e2}
 (a) Show that $y(t)=Ce^{-3t}$ solves $y'=-3y$ for every constant $C$. (b) Solve the IVP $y'=-3y$, $y(0)=2$.
 
-\textbf{Solution.} (a) By the Chain Rule, $y'(t)=C\cdot(-3)e^{-3t}=-3Ce^{-3t}$. The right side is $-3y(t)=-3Ce^{-3t}$. The two sides agree for every real $t$ and every $C$, so $y=Ce^{-3t}$ is a family of solutions on $(-\infty,\infty)$.
-%@ e2-fam | simplify(diff(c*exp(-3*t),t) - (-3)*(c*exp(-3*t))) == 0 | $-3y(t)=-3Ce^{-3t}$. The two sides agree for every real $t$ and every $C$,
-(b) The initial condition fixes $C$: $y(0)=Ce^{0}=C=2$. The solution is $y(t)=2e^{-3t}$. Check: $y'(t)=-6e^{-3t}=-3\cdot2e^{-3t}=-3y(t)$ and $y(0)=2$. The figure shows several members of the family; the IVP singles out the one through $(0,2)$.
-%@ e2-ivp | simplify(diff(2*exp(-3*t),t) - (-3)*2*exp(-3*t)) == 0 and (2*exp(-3*t)).subs(t,0) == 2 | and $y(0)=2$. The figure shows several members of the family; the IVP
+\textbf{Solution.} \emph{Asked:} (a) that the whole family satisfies the equation; (b) the member with $y(0)=2$.
+
+\emph{Why this method.} A candidate is given, so we only differentiate and substitute (Procedure~\ref{proc:ver}); no integration is needed. \emph{Hypotheses:} $e^{-3t}$ is differentiable for every real $t$, so the check can be made on $(-\infty,\infty)$.
+
+\medskip\emph{(a) Step 1 (derivative).}
+\begin{align*}
+y(t)&=Ce^{-3t}\\
+y'(t)&=C\,\frac{d}{dt}e^{-3t} &&\text{(constant multiple)}\\
+&=C\,e^{-3t}\,\frac{d}{dt}(-3t) &&\text{(Chain Rule)}\\
+&=-3Ce^{-3t} &&\text{(derivative of $-3t$ is $-3$)}
+\end{align*}
+%@ e2-d | simplify(diff(c*exp(-3*t),t) - (-3*c*exp(-3*t))) == 0 | text{(derivative of $-3t$ is $-3$)}
+
+\emph{Step 2 (right side).}
+\[
+-3y(t)=-3\cdot Ce^{-3t}=-3Ce^{-3t}.
+\]
+%@ e2-fam | simplify(diff(c*exp(-3*t),t) - (-3)*(c*exp(-3*t))) == 0 | -3y(t)=-3\cdot Ce^{-3t}=-3Ce^{-3t}.
+The two sides agree for every real $t$ and every $C$, so $y=Ce^{-3t}$ is a family of solutions on $(-\infty,\infty)$.
+
+\emph{(b) Step 3 (constant).}
+\begin{align*}
+y(0)&=Ce^{-3\cdot0}=Ce^0=C &&\text{(put $t=0$)}\\
+C&=2 &&\text{(since $y(0)=2$)}
+\end{align*}
+%@ e2-c | 2*exp(-3*0) == 2 | C&=2 &&\text{(since $y(0)=2$)}
+
+\emph{Step 4 (interval).} $y=2e^{-3t}$ and $y'$ exist for all $t$, so the domain is $(-\infty,\infty)$.
+
+\emph{Conclusion.} The solution of the IVP is $y(t)=2e^{-3t}$ on $(-\infty,\infty)$.
+
+\emph{Check.} $y'(t)=-6e^{-3t}$ and $-3y(t)=-6e^{-3t}$; $y(0)=2$; at $t=0$ the slope is $-6$, which the figure shows as a steep fall.
+%@ e2-ivp | simplify(diff(2*exp(-3*t),t) - (-3)*2*exp(-3*t)) == 0 and (2*exp(-3*t)).subs(t,0) == 2 and diff(2*exp(-3*t),t).subs(t,0) == -6 | 6$, which the figure shows as a steep fall.
+
+The figure shows several members of the family; the IVP singles out the one through $(0,2)$.
 \begin{center}
 \begin{tikzpicture}[x=3.2cm,y=0.55cm]
   \draw[->] (-0.1,0) -- (1.75,0) node[right] {$t$};
@@ -119,8 +207,26 @@ Let $L[y]=y^{(n)}+p_{n-1}(t)\,y^{(n-1)}+\dots+p_1(t)\,y'+p_0(t)\,y$, where the $
 \end{enumerate}
 \end{thm}
 \begin{proof}
-(a) By the sum and constant-multiple rules for derivatives, $(c_1y_1+c_2y_2)^{(j)}=c_1y_1^{(j)}+c_2y_2^{(j)}$ for each $j=0,1,\dots,n$. Multiply the $j$th identity by $p_j$ (with $p_n=1$) and add over $j$; the terms regroup as $c_1L[y_1]+c_2L[y_2]$.
-(b) Put $L[y_1]=L[y_2]=0$ in (a). (c) Apply (a) with $c_1=c_2=1$: $L[y_p+y_h]=q+0=q$. (d) Apply (a) with $c_1=1$, $c_2=-1$: $L[y_1-y_2]=q-q=0$.
+\emph{Hypotheses used.} $y_1,y_2$ are $n$ times differentiable on $I$, the $p_j$ are functions on $I$, and $c_1,c_2$ are constants. Write $w=c_1y_1+c_2y_2$ and $p_n=1$, so that $L[y]=\sum_{j=0}^np_j\,y^{(j)}$ with $y^{(0)}=y$.
+
+\medskip\emph{Step 1 (derivatives of a combination).} We show $w^{(j)}=c_1y_1^{(j)}+c_2y_2^{(j)}$ for $j=0,1,\dots,n$, by induction on $j$. \emph{Base case} $j=0$: this is the definition of $w$. \emph{Inductive step:} if the formula holds for some $j<n$, differentiate it once, using the sum rule and the constant-multiple rule:
+\[
+w^{(j+1)}=\bigl(c_1y_1^{(j)}+c_2y_2^{(j)}\bigr)'=c_1y_1^{(j+1)}+c_2y_2^{(j+1)}.
+\]
+
+\medskip\emph{Step 2 (part (a)).}
+\begin{align*}
+L[w]&=\sum_{j=0}^np_j\,w^{(j)} &&\text{(definition of $L$)}\\
+&=\sum_{j=0}^np_j\bigl(c_1y_1^{(j)}+c_2y_2^{(j)}\bigr) &&\text{(Step 1)}\\
+&=c_1\sum_{j=0}^np_j\,y_1^{(j)}+c_2\sum_{j=0}^np_j\,y_2^{(j)} &&\text{(finite sums may be regrouped)}\\
+&=c_1L[y_1]+c_2L[y_2] &&\text{(definition of $L$)}
+\end{align*}
+
+\medskip\emph{Step 3 (part (b)).} If $L[y_1]=L[y_2]=0$, then by (a) $L[c_1y_1+c_2y_2]=c_1\cdot0+c_2\cdot0=0$.
+
+\medskip\emph{Step 4 (part (c)).} Apply (a) to $y_p,y_h$ with $c_1=c_2=1$: $L[y_p+y_h]=L[y_p]+L[y_h]=q+0=q$.
+
+\medskip\emph{Step 5 (part (d)).} Apply (a) with $c_1=1$, $c_2=-1$: $L[y_1-y_2]=L[y_1]-L[y_2]=q-q=0$.
 \end{proof}
 
 The equation $L[y]=0$ is called \emph{homogeneous}; part (c) says a solution of $L[y]=q$ plus any solution of the homogeneous equation is again a solution. The proof used the \emph{form} of $L$, so nothing like it works for a nonlinear equation (Pause and think~\ref{think:thnl} below).
@@ -128,11 +234,67 @@ The equation $L[y]=0$ is called \emph{homogeneous}; part (c) says a solution of 
 \begin{exmp}{A second-order equation with two constants}{e3}
 (a) Show that $y=C_1\cos4t+C_2\sin4t$ is a solution of $y''+16y=0$ for all constants $C_1,C_2$. (b) Solve the IVP $y''+16y=0$, $y(0)=2$, $y'(0)=-4$.
 
-\textbf{Solution.} (a) Check the two special functions, then use Theorem~\ref{thm:lin}(b) with $L[y]=y''+16y$. For $y_1=\cos4t$: $y_1'=-4\sin4t$, $y_1''=-16\cos4t$, so $y_1''+16y_1=-16\cos4t+16\cos4t=0$. For $y_2=\sin4t$: $y_2'=4\cos4t$, $y_2''=-16\sin4t$, and $y_2''+16y_2=0$.
-%@ e3-a | simplify(diff(cos(4*t),t,2)+16*cos(4*t)) == 0 and simplify(diff(sin(4*t),t,2)+16*sin(4*t)) == 0 | $y_2''=-16\sin4t$, and $y_2''+16y_2=0$.
-By the theorem, $C_1y_1+C_2y_2$ is a solution for all $C_1,C_2$, on $(-\infty,\infty)$.
-(b) Differentiate the family: $y'(t)=-4C_1\sin4t+4C_2\cos4t$. At $t=0$: $y(0)=C_1\cos0+C_2\sin0=C_1=2$ and $y'(0)=4C_2=-4$, so $C_2=-1$. The solution is $y(t)=2\cos4t-\sin4t$. Check: $y''=-32\cos4t+16\sin4t=-16y$, so $y''+16y=0$; $y(0)=2$; $y'(0)=-8\sin0-4\cos0=-4$.
-%@ e3-b | simplify(diff(2*cos(4*t)-sin(4*t),t,2)+16*(2*cos(4*t)-sin(4*t))) == 0 and (2*cos(4*t)-sin(4*t)).subs(t,0) == 2 and diff(2*cos(4*t)-sin(4*t),t).subs(t,0) == -4 | so $y''+16y=0$; $y(0)=2$; $y'(0)=-8\sin0-4\cos0=-4$.
+\textbf{Solution.} \emph{Asked:} (a) that every combination solves the equation; (b) the constants for the two conditions.
+
+\emph{Why this method.} The equation is linear and its right side is $0$, so it is enough to check the two basic functions and then use Theorem~\ref{thm:lin}(b). \emph{Hypotheses:} with $L[y]=y''+16y$ we have $n=2$, $p_1=0$, $p_0=16$; $\cos4t$ and $\sin4t$ are twice differentiable on $(-\infty,\infty)$.
+
+\medskip\emph{(a) Step 1 (the first function).}
+\begin{align*}
+y_1&=\cos4t\\
+y_1'&=-4\sin4t &&\text{(Chain Rule, inner derivative $4$)}\\
+y_1''&=-16\cos4t &&\text{(Chain Rule again)}\\
+y_1''+16y_1&=-16\cos4t+16\cos4t=0 &&\text{(substitute)}
+\end{align*}
+%@ e3-y1 | simplify(diff(cos(4*t),t) + 4*sin(4*t)) == 0 and simplify(diff(cos(4*t),t,2) + 16*cos(4*t)) == 0 | 4t+16\cos4t=0 &&\text{(substitute)}
+
+\emph{Step 2 (the second function).}
+\begin{align*}
+y_2&=\sin4t\\
+y_2'&=4\cos4t &&\text{(Chain Rule)}\\
+y_2''&=-16\sin4t &&\text{(Chain Rule)}\\
+y_2''+16y_2&=-16\sin4t+16\sin4t=0 &&\text{(substitute)}
+\end{align*}
+%@ e3-a | simplify(diff(cos(4*t),t,2)+16*cos(4*t)) == 0 and simplify(diff(sin(4*t),t,2)+16*sin(4*t)) == 0 | 4t+16\sin4t=0 &&\text{(substitute)}
+
+\emph{Step 3.} By Theorem~\ref{thm:lin}(b), $y=C_1y_1+C_2y_2$ is a solution for all $C_1,C_2$, on $(-\infty,\infty)$.
+
+\emph{(b) Step 4 (differentiate the family).}
+\[
+y'(t)=-4C_1\sin4t+4C_2\cos4t .
+\]
+%@ e3-yp | simplify(diff(a*cos(4*t)+b*sin(4*t),t) - (-4*a*sin(4*t)+4*b*cos(4*t))) == 0 | y'(t)=-4C_1\sin4t+4C_2\cos4t .
+
+\emph{Step 5 (constants).}
+\begin{align*}
+y(0)&=C_1\cos0+C_2\sin0=C_1=2 &&\text{($\cos0=1$, $\sin0=0$)}\\
+y'(0)&=-4C_1\sin0+4C_2\cos0=4C_2=-4 &&\text{(second condition)}\\
+C_2&=-1 &&\text{(divide by $4$)}
+\end{align*}
+%@ e3-c | 4*(-1) == -4 | C_2&=-1 &&\text{(divide by $4$)}
+
+\emph{Step 6 (interval).} Cosine and sine are differentiable everywhere: the domain is $(-\infty,\infty)$.
+
+\emph{Conclusion.} $y(t)=2\cos4t-\sin4t$ for all real $t$.
+
+\emph{Check.} $y''=-32\cos4t+16\sin4t=-16y$, so $y''+16y=0$; $y(0)=2$; $y'(0)=-8\sin0-4\cos0=-4$. The graph starts at height $2$ and goes down with slope $-4$; its largest value is $\sqrt{2^2+1^2}=\sqrt5$.
+%@ e3-b | simplify(diff(2*cos(4*t)-sin(4*t),t,2)+16*(2*cos(4*t)-sin(4*t))) == 0 and (2*cos(4*t)-sin(4*t)).subs(t,0) == 2 and diff(2*cos(4*t)-sin(4*t),t).subs(t,0) == -4 and 2**2+1**2 == 5 | value is $\sqrt{2^2+1^2}=\sqrt5$.
+\begin{center}
+\begin{tikzpicture}[x=2.4cm,y=0.75cm]
+  \draw[->] (-0.3,0) -- (3.45,0) node[right] {$t$};
+  \draw[->] (0,-2.7) -- (0,3.0) node[above] {$y$};
+  \draw[thin,dashed,gray] (0,2.2361) -- (3.2,2.2361);
+  \draw[thin,dashed,gray] (0,-2.2361) -- (3.2,-2.2361);
+  \draw[very thick,blue!70!black,domain=0:3.1416,samples=120,variable=\t] plot ({\t},{2*cos(4*\t r)-sin(4*\t r)});
+  \draw[thick,red!70!black] (0,2) -- (0.3,0.8);
+  \fill (0,2) circle (1.7pt) node[left,font=\small] {$(0,2)$};
+%@ g-e3-p | 2*cos(0)-sin(0) == 2 | ) node[left,font=\small] {$(0,2)$};
+  \node[font=\small,red!70!black,right] at (0.28,0.75) {slope $-4$};
+%@ g-e3-s | diff(2*cos(4*t)-sin(4*t),t).subs(t,0) == -4 | right] at (0.28,0.75) {slope $-4$};
+  \node[font=\small,right] at (3.2,2.24) {$\surd 5$};
+%@ g-e3-a | sqrt(5)**2 == 5 | ,right] at (3.2,2.24) {$\surd 5$};
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} $y=2\cos4t-\sin4t$ on $[0,\pi]$, with its tangent direction at $t=0$.}
+\end{center}
 \end{exmp}
 
 An equation of order $n$ has $n$ constants, so it needs $n$ initial conditions: here two, a position and a velocity. Why that count is correct is explained below for the simplest equations.
@@ -153,11 +315,43 @@ Let $f$ be continuous on an interval $I$ and let $t_0\in I$.
 \end{enumerate}
 \end{thm}
 \begin{proof}
-(a) $(F+C)'=f$, so each $F+C$ is a solution. Conversely let $y$ be a solution on $I$. Then $(y-F)'=f-f=0$ on $I$. If $t_1<t_2$ are in $I$, the Mean Value Theorem (Calculus~I) gives $c$ in $(t_1,t_2)$ with $(y-F)(t_2)-(y-F)(t_1)=(y-F)'(c)\,(t_2-t_1)=0$. So $y-F$ takes the same value at any two points of $I$, that is, it is a constant $C$.
-(b) Let $Y(t)=y_0+\int_{t_0}^tf(x)\,dx$. By the Fundamental Theorem of Calculus (Part~1) $Y'=f$ on $I$, and $Y(t_0)=y_0+0=y_0$, so $Y$ solves the IVP. If $y$ is any solution of the IVP, then $y=Y+C$ by (a) (with $F=Y$), and $y(t_0)=y_0=Y(t_0)+C$ gives $C=0$, so $y=Y$.
+\emph{Hypotheses used.} $f$ is continuous on the interval $I$; $t_0\in I$; in (a), $F'=f$ on $I$.
+
+\medskip\emph{(a) Step 1 (every $F+C$ is a solution).} For a constant $C$, $(F+C)'=F'+0=f$ on $I$.
+
+\medskip\emph{(a) Step 2 (there are no others).} Let $y$ be any solution on $I$ and put $d=y-F$. Then $d'=y'-F'=f-f=0$ on $I$. Take any two points $t_1,t_2$ of $I$.
+\begin{itemize}[nosep]
+  \item \emph{Case $t_1=t_2$:} then $d(t_1)=d(t_2)$ trivially.
+  \item \emph{Case $t_1<t_2$:} because $I$ is an interval, all of $[t_1,t_2]$ lies in $I$. So $d$ is differentiable, hence continuous, on $[t_1,t_2]$, and the Mean Value Theorem gives $c$ in $(t_1,t_2)$ with $d(t_2)-d(t_1)=d'(c)\,(t_2-t_1)=0\cdot(t_2-t_1)=0$.
+  \item \emph{Case $t_1>t_2$:} exchange the names $t_1$ and $t_2$.
+\end{itemize}
+So $d$ takes the same value at any two points: $d=C$ is a constant, and $y=F+C$.
+
+\medskip\emph{(b) Step 3 (existence).} Put $Y(t)=y_0+\int_{t_0}^tf(x)\,dx$ for $t$ in $I$; the integral exists because $f$ is continuous between $t_0$ and $t$. By the Fundamental Theorem of Calculus (Part~1), also when $t<t_0$, $Y'(t)=f(t)$. Also $Y(t_0)=y_0+\int_{t_0}^{t_0}f=y_0+0=y_0$. So $Y$ solves the IVP. (In particular a continuous $f$ always has an antiderivative, so part (a) is never empty.)
+
+\medskip\emph{(b) Step 4 (uniqueness).} Let $y$ be any solution of the IVP. By (a), with $F=Y$, there is a constant $C$ with $y=Y+C$. At $t_0$: $y_0=y(t_0)=Y(t_0)+C=y_0+C$, so $C=0$ and $y=Y$.
 \end{proof}
 
 This is Theorem~\ref{6.1-thm:pos} again, with $t_0$ in place of $0$: the position is the initial position plus the integral of the velocity. There are two ways to find the solution of an IVP, the antiderivative method (find $F+C$, then use the condition to find $C$) and the integral method of part (b); they always agree.
+
+\begin{center}
+\begin{tikzpicture}[x=1.5cm,y=0.7cm]
+  \draw[->] (-0.3,0) -- (3.6,0) node[right] {$t$};
+  \draw[->] (0,-1.3) -- (0,4.8) node[above] {$y$};
+  \draw[thin,gray,domain=0:3.2,samples=40,variable=\t] plot ({\t},{0.25*\t*\t-1});
+  \draw[very thick,blue!70!black,domain=0:3.2,samples=40,variable=\t] plot ({\t},{0.25*\t*\t});
+  \draw[thin,gray,domain=0:3.2,samples=40,variable=\t] plot ({\t},{0.25*\t*\t+1});
+  \fill (2,1) circle (1.8pt) node[above left,font=\small] {$(2,1)$};
+%@ g-t2-p | Q(1,4)*2**2 == 1 | [above left,font=\small] {$(2,1)$};
+  \node[font=\small,right] at (3.2,1.56) {$F-1$};
+%@ g-t2-m | Q(1,4)*Q(16,5)**2-1 == Q(39,25) | small,right] at (3.2,1.56) {$F-1$};
+  \node[font=\small,right] at (3.2,3.56) {$F+1$};
+%@ g-t2-q | Q(1,4)*Q(16,5)**2+1 == Q(89,25) | small,right] at (3.2,3.56) {$F+1$};
+  \node[font=\small,right,blue!70!black] at (3.2,2.56) {$F$};
+%@ g-t2-r | Q(1,4)*Q(16,5)**2 == Q(64,25) | blue!70!black] at (3.2,2.56) {$F$};
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} Theorem~\ref{thm:anti} for $f(t)=t/2$, $F(t)=t^2/4$: the solutions are vertical shifts of one another, and through the point $(2,1)$ passes exactly one of them.}
+\end{center}
 
 Higher-order equations $y^{(n)}=f(t)$ are solved by integrating $n$ times, and each integration brings one constant.
 
@@ -169,7 +363,23 @@ y^{(n)}=f(t),\qquad y(t_0)=b_0,\ y'(t_0)=b_1,\ \dots,\ y^{(n-1)}(t_0)=b_{n-1}
 has exactly one solution on $I$. In particular the general solution has exactly $n$ free constants, which can be taken to be $b_0,\dots,b_{n-1}$.
 \end{thm}
 \begin{proof}
-We use induction on $n$. For $n=1$ this is Theorem~\ref{thm:anti}(b). Let $n\ge2$ and assume the statement for $n-1$. A function $y$ solves the IVP of order $n$ exactly when $w=y'$ solves $w^{(n-1)}=f$ with $w(t_0)=b_1,\dots,w^{(n-2)}(t_0)=b_{n-1}$, and $y(t_0)=b_0$. By the induction hypothesis there is exactly one such $w$. By Theorem~\ref{thm:anti}(b) applied to $y'=w$ (the function $w$ is continuous, being differentiable) there is exactly one $y$ with $y'=w$ and $y(t_0)=b_0$. So there is exactly one solution.
+\emph{Hypotheses used.} $f$ continuous on the interval $I$, $t_0\in I$, and $b_0,\dots,b_{n-1}$ any numbers. We use induction on $n$.
+
+\medskip\emph{Step 1 (base case $n=1$).} The IVP is $y'=f(t)$, $y(t_0)=b_0$. Theorem~\ref{thm:anti}(b) says it has exactly one solution on $I$.
+
+\medskip\emph{Step 2 (inductive step: change of unknown).} Let $n\ge2$ and assume the statement for order $n-1$. Put $w=y'$. Then $y^{(n)}=w^{(n-1)}$ and $y^{(j)}(t_0)=w^{(j-1)}(t_0)$ for $j=1,\dots,n-1$. Hence $y$ solves the IVP of order $n$ \emph{exactly when} both of the following hold:
+\begin{itemize}[nosep]
+  \item (i) $w=y'$ solves $w^{(n-1)}=f$ with $w(t_0)=b_1,\dots,w^{(n-2)}(t_0)=b_{n-1}$;
+  \item (ii) $y'=w$ with $y(t_0)=b_0$.
+\end{itemize}
+
+\medskip\emph{Step 3 (solve (i), then (ii)).} By the induction hypothesis, (i) has exactly one solution $w$ on $I$. This $w$ is differentiable (if $n=2$ it solves $w'=f$; if $n>2$ it is $n-1$ times differentiable), so it is continuous. Theorem~\ref{thm:anti}(b), applied to $y'=w$, gives exactly one $y$ with $y(t_0)=b_0$. So the IVP of order $n$ has exactly one solution. This completes the induction.
+
+\medskip\emph{Step 4 (exactly $n$ free constants).} Let $Y_0$ be the solution with all of $b_0,\dots,b_{n-1}$ equal to $0$, and put
+\[
+P(t)=b_0+b_1(t-t_0)+\frac{b_2}{2!}(t-t_0)^2+\dots+\frac{b_{n-1}}{(n-1)!}(t-t_0)^{n-1}.
+\]
+By the power rule, $P^{(j)}(t_0)=b_j$ for $j=0,\dots,n-1$, and $P^{(n)}=0$. So $Y_0+P$ solves the IVP with data $b_0,\dots,b_{n-1}$, and by uniqueness it is \emph{the} solution. Every solution $y$ of $y^{(n)}=f$ arises in this way (take $b_j=y^{(j)}(t_0)$), and different lists $b_0,\dots,b_{n-1}$ give different functions, because the values $y^{(j)}(t_0)$ differ. So the general solution is $Y_0+P$, with exactly $n$ free constants.
 \end{proof}
 
 \begin{think}{The constant on a broken domain}{thgap}
@@ -179,23 +389,147 @@ The function $F(t)=-\dfrac1t$ is an antiderivative of $f(t)=\dfrac1{t^2}$ on $(-
 \begin{exmp}{General solutions by integration}{e4}
 Find the general solution: (a) $y'(t)=6\sin2t+8e^{-4t}$; (b) $y''(t)=24t^2-3\cos3t+4$.
 
-\textbf{Solution.} (a) By Theorem~\ref{thm:anti}, the solutions are the antiderivatives. With $u=2t$ and $u=-4t$ (Theorem~\ref{8.1-thm:subst}): $\int6\sin2t\,dt=-3\cos2t$ and $\int8e^{-4t}\,dt=-2e^{-4t}$. So $y(t)=-3\cos2t-2e^{-4t}+C$. Check: $y'=6\sin2t+8e^{-4t}$.
-%@ e4-a | ANT(-3*cos(2*x)-2*exp(-4*x), 6*sin(2*x)+8*exp(-4*x), [Q(1,2),Q(3,2),Q(-1,3)]) == 0 | So $y(t)=-3\cos2t-2e^{-4t}+C$. Check: $y'=6\sin2t+8e^{-4t}$.
-(b) Integrate once: $y'(t)=\int(24t^2-3\cos3t+4)\,dt=8t^3-\sin3t+4t+C_1$. Integrate again: $y(t)=2t^4+\frac13\cos3t+2t^2+C_1t+C_2$, since $\int(-\sin3t)\,dt=\frac13\cos3t$. Check: $y'=8t^3-\sin3t+4t+C_1$ and $y''=24t^2-3\cos3t+4$. Two integrations, two constants; by Theorem~\ref{thm:nth} these are all the solutions.
-%@ e4-b | ANT(2*x**4+cos(3*x)/3+2*x**2, 8*x**3-sin(3*x)+4*x, [Q(1,2),Q(3,2)]) == 0 and ANT(8*x**3-sin(3*x)+4*x, 24*x**2-3*cos(3*x)+4, [Q(1,2),Q(3,2)]) == 0 | and $y''=24t^2-3\cos3t+4$. Two integrations, two constants; by Theorem~\ref{thm:nth} these are all the solutions.
+\textbf{Solution.} \emph{Asked:} all solutions of each equation.
+
+\emph{Why this method.} The right sides depend on $t$ only, so integration is enough; there is nothing to substitute for $y$. \emph{Hypotheses:} both right sides are continuous on $(-\infty,\infty)$, so Theorems~\ref{thm:anti} and~\ref{thm:nth} apply there.
+
+\medskip\emph{(a) Step 1 (integrate each term).}
+\begin{align*}
+y(t)&=\int\bigl(6\sin2t+8e^{-4t}\bigr)\,dt &&\text{(antiderivatives)}\\
+\int6\sin2t\,dt&=\int3\sin u\,du=-3\cos2t &&\text{($u=2t$, $du=2\,dt$)}\\
+\int8e^{-4t}\,dt&=\int-2e^{u}\,du=-2e^{-4t} &&\text{($u=-4t$, $du=-4\,dt$)}\\
+y(t)&=-3\cos2t-2e^{-4t}+C &&\text{(add, one constant)}
+\end{align*}
+%@ e4-a | ANT(-3*cos(2*x)-2*exp(-4*x), 6*sin(2*x)+8*exp(-4*x), [Q(1,2),Q(3,2),Q(-1,3)]) == 0 | -4t}+C &&\text{(add, one constant)}
+(Theorem~\ref{8.1-thm:subst} justifies both substitutions.) \emph{Check:}
+\[
+y'=-3(-2\sin2t)-2(-4e^{-4t})=6\sin2t+8e^{-4t}.
+\]
+%@ e4-ac | ANT(-3*cos(2*x)-2*exp(-4*x), 6*sin(2*x)+8*exp(-4*x), [Q(1,5),Q(2,1)]) == 0 | 2t)-2(-4e^{-4t})=6\sin2t+8e^{-4t}.
+
+\emph{(b) Step 2 (integrate once).}
+\begin{align*}
+y'(t)&=\int\bigl(24t^2-3\cos3t+4\bigr)\,dt\\
+&=8t^3-\sin3t+4t+C_1 &&\text{(power rule; $u=3t$)}
+\end{align*}
+%@ e4-b1 | ANT(8*x**3-sin(3*x)+4*x, 24*x**2-3*cos(3*x)+4, [Q(1,2),Q(3,2)]) == 0 | t+C_1 &&\text{(power rule; $u=3t$)}
+
+\emph{Step 3 (integrate again).}
+\begin{align*}
+y(t)&=\int\bigl(8t^3-\sin3t+4t+C_1\bigr)\,dt\\
+&=2t^4+\tfrac13\cos3t+2t^2+C_1t+C_2 &&\text{($\textstyle\int-\sin3t\,dt=\tfrac13\cos3t$)}
+\end{align*}
+%@ e4-b | ANT(2*x**4+cos(3*x)/3+2*x**2, 8*x**3-sin(3*x)+4*x, [Q(1,2),Q(3,2)]) == 0 and ANT(8*x**3-sin(3*x)+4*x, 24*x**2-3*cos(3*x)+4, [Q(1,2),Q(3,2)]) == 0 | \int-\sin3t\,dt=\tfrac13\cos3t$)}
+
+\emph{Constants and interval.} No initial condition is given, so $C$, $C_1$, $C_2$ stay free; every solution is defined on $(-\infty,\infty)$.
+
+\emph{Conclusion.} (a) $y=-3\cos2t-2e^{-4t}+C$. (b) $y=2t^4+\frac13\cos3t+2t^2+C_1t+C_2$; by Theorem~\ref{thm:nth} these are all the solutions.
+
+\emph{Check (b).} Differentiating the answer twice gives $y'=8t^3-\sin3t+4t+C_1$ and then
+\[
+y''=24t^2-3\cos3t+4 .
+\]
+%@ e4-bc | ANT(8*x**3-sin(3*x)+4*x, 24*x**2-3*cos(3*x)+4, [Q(1,5),Q(2,1)]) == 0 | y''=24t^2-3\cos3t+4 .
+\begin{center}
+\begin{tikzpicture}[x=2.6cm,y=0.3cm]
+  \draw[->] (-0.2,0) -- (3.3,0) node[right] {$t$};
+  \draw[->] (0,-11) -- (0,11) node[above] {$y$};
+  \draw[very thick,blue!70!black,domain=0:3,samples=90,variable=\t] plot ({\t},{-3*cos(2*\t r)-2*exp(-4*\t)});
+  \draw[thick,red!70!black,domain=0:3,samples=90,variable=\t] plot ({\t},{-3*cos(2*\t r)-2*exp(-4*\t)+5});
+  \draw[thick,black!60,domain=0:3,samples=90,variable=\t] plot ({\t},{-3*cos(2*\t r)-2*exp(-4*\t)-5});
+  \fill (0,-5) circle (1.6pt) node[left,font=\small] {$-5$};
+%@ g-e4-a | -3*cos(0)-2*exp(0) == -5 | 6pt) node[left,font=\small] {$-5$};
+  \fill (0,0) circle (1.6pt) node[above left,font=\small] {$0$};
+%@ g-e4-b | -3*cos(0)-2*exp(0)+5 == 0 | node[above left,font=\small] {$0$};
+  \fill (0,-10) circle (1.6pt) node[left,font=\small] {$-10$};
+%@ g-e4-c | -3*cos(0)-2*exp(0)-5 == -10 | pt) node[left,font=\small] {$-10$};
+  \node[font=\small,right,red!70!black] at (3.05,2.1) {$C=5$};
+  \node[font=\small,right,blue!70!black] at (3.05,-2.9) {$C=0$};
+  \node[font=\small,right] at (3.05,-7.9) {$C=-5$};
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} Three members of the family in (a); changing $C$ moves the whole graph up or down.}
+\end{center}
 \end{exmp}
 
 \begin{exmp}{Initial value problems, by two methods}{e5}
 Solve: (a) $y'(t)=12e^{-t/4}$, $y(0)=7$; (b) $y'(t)=te^{t}$, $y(0)=-1$.
 
-\textbf{Solution.} (a) \emph{Antiderivative method.} $y(t)=\int12e^{-t/4}\,dt=-48e^{-t/4}+C$ (check: $\frac{d}{dt}(-48e^{-t/4})=12e^{-t/4}$). Then $y(0)=-48+C=7$, so $C=55$ and $y(t)=55-48e^{-t/4}$. Check: $y(0)=7$. As $t\to\infty$, $e^{-t/4}\to0$ and $y\to55$: the solution rises toward the value $55$ but never reaches it.
-%@ e5-a | ANT(-48*exp(-x/4), 12*exp(-x/4), [Q(1,2),Q(3,1)]) == 0 and 55-48 == 7 and limit(55-48*exp(-x/4), x, oo) == 55 | $t\to\infty$, $e^{-t/4}\to0$ and $y\to55$: the solution rises toward the value $55$ but never reaches it.
-(b) \emph{Integral method} (Theorem~\ref{thm:anti}(b) with $t_0=0$): $y(t)=-1+\int_0^txe^x\,dx$. Integration by parts (Theorem~\ref{8.2-thm:parts}) with $u=x$, $dv=e^x\,dx$ gives $\int xe^x\,dx=xe^x-e^x$. So
+\textbf{Solution.} \emph{Asked:} the one solution of each IVP, by two different methods.
+
+\emph{Why this method.} In (a) the antiderivative is immediate, so we find the general solution and then $C$. In (b) we use the integral formula of Theorem~\ref{thm:anti}(b), which builds the initial value in from the start. \emph{Hypotheses:} $12e^{-t/4}$ and $te^t$ are continuous on $(-\infty,\infty)$ and $t_0=0$ lies there.
+
+\medskip\emph{(a) Antiderivative method. Step 1 (general solution).}
+\begin{align*}
+y(t)&=\int12e^{-t/4}\,dt\\
+&=12\cdot(-4)e^{-t/4}+C &&\text{($u=-t/4$, $dt=-4\,du$)}\\
+&=-48e^{-t/4}+C
+\end{align*}
+%@ e5-a1 | ANT(-48*exp(-x/4), 12*exp(-x/4), [Q(1,2),Q(3,1)]) == 0 and 12*(-4) == -48 | &=-48e^{-t/4}+C
+
+\emph{Step 2 (constant).}
+\begin{align*}
+y(0)&=-48e^0+C=-48+C=7 &&\text{(initial condition)}\\
+C&=55
+\end{align*}
+%@ e5-c | -48+55 == 7 | C&=55
+
+\emph{Step 3 (interval).} The domain is $(-\infty,\infty)$. So $y(t)=55-48e^{-t/4}$.
+
+\emph{Check.} $y'=-48\cdot\left(-\frac14\right)e^{-t/4}=12e^{-t/4}$ and $y(0)=7$. As $t\to\infty$, $e^{-t/4}\to0$ and $y\to55$: the solution rises toward $55$ but never reaches it.
+%@ e5-a | ANT(-48*exp(-x/4), 12*exp(-x/4), [Q(1,2),Q(3,1)]) == 0 and 55-48 == 7 and limit(55-48*exp(-x/4), x, oo) == 55 | toward $55$ but never reaches it.
+\begin{center}
+\begin{tikzpicture}[x=0.55cm,y=0.07cm]
+  \draw[->] (-0.6,0) -- (17.5,0) node[right] {$t$};
+  \draw[->] (0,-4) -- (0,66) node[above] {$y$};
+  \draw[thin,dashed,gray] (0,55) -- (16.5,55);
+  \draw[very thick,blue!70!black,domain=0:16,samples=60,variable=\t] plot ({\t},{55-48*exp(-\t/4)});
+  \fill (0,7) circle (1.7pt) node[left,font=\small] {$(0,7)$};
+%@ g-e5-p | 55-48*exp(0) == 7 | ) node[left,font=\small] {$(0,7)$};
+  \node[font=\small,above] at (15,55) {$y=55$};
+%@ g-e5-h | limit(55-48*exp(-x/4), x, oo) == 55 | =\small,above] at (15,55) {$y=55$};
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} $y=55-48e^{-t/4}$ approaches the level $55$ from below.}
+\end{center}
+
+\emph{(b) Integral method. Step 4 (the formula).}
 \[
-y(t)=-1+\Big[xe^x-e^x\Big]_0^t=-1+(te^t-e^t)-(0-1)=(t-1)e^t .
+y(t)=-1+\int_0^txe^x\,dx .
 \]
-Check: $y'=e^t+(t-1)e^t=te^t$ and $y(0)=-1$.
-%@ e5-b | ANT(x*exp(x)-exp(x), x*exp(x), [Q(1,2),Q(3,2)]) == 0 and simplify(diff((x-1)*exp(x),x)-x*exp(x)) == 0 and expand((x-1)*exp(x) - (-1+(x*exp(x)-exp(x))-(0-1))) == 0 and (0-1)*exp(0) == -1 | Check: $y'=e^t+(t-1)e^t=te^t$ and $y(0)=-1$.
+
+\emph{Step 5 (integration by parts, Theorem~\ref{8.2-thm:parts}).}
+\begin{align*}
+u&=x,\quad dv=e^x\,dx &&\text{($x$ gets simpler when differentiated)}\\
+du&=dx,\quad v=e^x\\
+\int xe^x\,dx&=xe^x-\int e^x\,dx=xe^x-e^x &&\text{(parts)}
+\end{align*}
+%@ e5-parts | ANT(x*exp(x)-exp(x), x*exp(x), [Q(1,2),Q(3,2)]) == 0 | int e^x\,dx=xe^x-e^x &&\text{(parts)}
+
+\emph{Step 6 (limits).}
+\begin{align*}
+y(t)&=-1+\Big[xe^x-e^x\Big]_0^t\\
+&=-1+(te^t-e^t)-(0-1) &&\text{(value at $t$ minus value at $0$)}\\
+&=(t-1)e^t &&\text{($-1+1=0$)}
+\end{align*}
+%@ e5-lim | expand((x-1)*exp(x) - (-1+(x*exp(x)-exp(x))-(0-1))) == 0 and (0-1)*exp(0) == -1 | &=(t-1)e^t &&\text{($-1+1=0$)}
+
+\emph{Step 7 (interval).} The domain is $(-\infty,\infty)$.
+
+\emph{Conclusion.} (a) $y=55-48e^{-t/4}$. (b) $y=(t-1)e^t$.
+
+\emph{Check (b).} By the product rule $y'=1\cdot e^t+(t-1)e^t=te^t$, and $y(0)=(0-1)\cdot1=-1$. Since $y'=te^t$ changes sign from $-$ to $+$ at $t=0$, the initial point $(0,-1)$ is the lowest point of the graph.
+%@ e5-b | ANT(x*exp(x)-exp(x), x*exp(x), [Q(1,2),Q(3,2)]) == 0 and simplify(diff((x-1)*exp(x),x)-x*exp(x)) == 0 and (0-1)*exp(0) == -1 | 1)$ is the lowest point of the graph.
+\begin{center}
+\begin{tikzpicture}[x=1.5cm,y=0.8cm]
+  \draw[->] (-3.2,0) -- (2.2,0) node[right] {$t$};
+  \draw[->] (0,-1.6) -- (0,3.3) node[above] {$y$};
+  \draw[very thick,blue!70!black,domain=-3:1.6,samples=60,variable=\t] plot ({\t},{(\t-1)*exp(\t)});
+  \fill (0,-1) circle (1.7pt) node[below right,font=\small] {$(0,-1)$};
+%@ g-e5-m | (0-1)*exp(0) == -1 | below right,font=\small] {$(0,-1)$};
+  \fill (1,0) circle (1.7pt) node[below right,font=\small] {$(1,0)$};
+%@ g-e5-z | (1-1)*exp(1) == 0 | below right,font=\small] {$(1,0)$};
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} $y=(t-1)e^t$: lowest at $(0,-1)$, crossing the axis at $t=1$.}
+\end{center}
 \end{exmp}
 
 \begin{kc}{An initial value problem}{kciv}
@@ -210,19 +544,59 @@ A formula such as $y=t+3t^{2/3}$ has its own domain, but as a solution of a diff
 Solve each IVP and find the domain of the solution.
 (a) $y'(t)=3+\dfrac2{\sqrt[3]t}$, $y(8)=40$. \quad (b) $y'(x)=2\sec2x\tan2x$, $y(\pi/6)=0$.
 
-\textbf{Solution.} (a) Write the equation as $y'=3+2t^{-1/3}$. By the power rule, $y(t)=3t+2\cdot\frac32t^{2/3}+C=3t+3t^{2/3}+C$ (check: $\frac{d}{dt}3t^{2/3}=2t^{-1/3}$). The condition gives $y(8)=24+3\cdot8^{2/3}+C=24+12+C=40$, so $C=4$ and
-\[
-y(t)=3t+3t^{2/3}+4 .
-\]
-As a formula the domain is all real $t$. But $y'=3+2t^{-1/3}$ is not defined at $t=0$, so $y$ solves the equation only on an interval that avoids $0$. The initial point $t_0=8$ lies in $(0,\infty)$, so the \emph{domain of the solution is $(0,\infty)$}. The left branch (the same formula for $t<0$) solves the equation for other initial conditions.
-%@ e6-a | ANT(3*x+3*x**Q(2,3)+4, 3+2*x**Q(-1,3), [Q(1,2),Q(8,1),Q(27,1)]) == 0 and 24+3*8**Q(2,3)+4 == 40 and 8**Q(2,3) == 4 | domain of the solution is $(0,\infty)$}. The left branch (the same formula for $t<0$) solves the equation for other initial conditions.
-(b) With $u=2x$, $du=2\,dx$, and $\frac d{du}\sec u=\sec u\tan u$: $\int2\sec2x\tan2x\,dx=\sec2x+C$. So $y=\sec2x+C$ and $y(\pi/6)=\sec\frac\pi3+C=2+C=0$ gives $C=-2$:
-\[
-y(x)=\sec2x-2 .
-\]
-Check: $y'=2\sec2x\tan2x$. Now $\sec2x=1/\cos2x$ is undefined where $\cos2x=0$, that is, at $x=\pm\frac\pi4,\pm\frac{3\pi}4,\dots$. The point $\frac\pi6$ lies between $-\frac\pi4$ and $\frac\pi4$, so the domain of the solution is $\left(-\frac\pi4,\frac\pi4\right)$.
-%@ e6-b | ANT(sec(2*x)-2, 2*sec(2*x)*tan(2*x), [Q(1,3),Q(1,2),Q(-1,2)]) == 0 and sec(pi/3)-2 == 0 and cos(2*(pi/4)) == 0 | so the domain of the solution is $\left(-\frac\pi4,\frac\pi4\right)$.
+\textbf{Solution.} \emph{Asked:} each solution and the largest interval on which it solves the IVP.
 
+\emph{Why this method.} Both right sides depend only on the independent variable, so we integrate. The domain is then decided by where the \emph{right side} of the equation is defined, not only by the formula for $y$.
+
+\medskip\emph{(a) Step 1 (hypotheses).} $f(t)=3+2t^{-1/3}$ is continuous on $(-\infty,0)$ and on $(0,\infty)$, and undefined at $0$. The initial point $8$ is in $(0,\infty)$, so Theorem~\ref{thm:anti} is applied on $I=(0,\infty)$.
+
+\emph{Step 2 (integrate).}
+\begin{align*}
+y(t)&=\int\bigl(3+2t^{-1/3}\bigr)\,dt\\
+&=3t+2\cdot\frac{t^{2/3}}{2/3}+C &&\text{(power rule, $-\tfrac13+1=\tfrac23$)}\\
+&=3t+3t^{2/3}+C &&\text{($2\cdot\tfrac32=3$)}
+\end{align*}
+%@ e6-i | 2*Q(3,2) == 3 and -Q(1,3)+1 == Q(2,3) | /3}+C &&\text{($2\cdot\tfrac32=3$)}
+
+\emph{Step 3 (constant).}
+\begin{align*}
+8^{2/3}&=\bigl(\sqrt[3]8\bigr)^2=2^2=4\\
+y(8)&=3\cdot8+3\cdot4+C=36+C=40\\
+C&=4
+\end{align*}
+%@ e6-c | 8**Q(2,3) == 4 and 24+12+4 == 40 | C&=4
+
+\emph{Step 4 (interval).} As a formula, $3t+3t^{2/3}+4$ is defined for all real $t$. But $y'=3+2t^{-1/3}$ is not defined at $t=0$, so the interval of the solution cannot contain $0$. The largest interval around $8$ that avoids $0$ is $(0,\infty)$.
+\[
+y(t)=3t+3t^{2/3}+4,\qquad 0<t<\infty .
+\]
+%@ e6-a | ANT(3*x+3*x**Q(2,3)+4, 3+2*x**Q(-1,3), [Q(1,2),Q(8,1),Q(27,1)]) == 0 and 24+3*8**Q(2,3)+4 == 40 and 8**Q(2,3) == 4 | )=3t+3t^{2/3}+4,\qquad 0<t<\infty .
+The left branch (the same formula for $t<0$) solves the equation for other initial conditions.
+
+\emph{(b) Step 5 (integrate).} With $u=2x$, $du=2\,dx$, and $\frac d{du}\sec u=\sec u\tan u$ (substitution, Theorem~\ref{8.1-thm:subst}):
+\begin{align*}
+y(x)&=\int2\sec2x\tan2x\,dx=\int\sec u\tan u\,du &&\text{(substitution)}\\
+&=\sec u+C=\sec2x+C
+\end{align*}
+%@ e6-i2 | ANT(sec(2*x), 2*sec(2*x)*tan(2*x), [Q(1,3),Q(1,2)]) == 0 | &=\sec u+C=\sec2x+C
+
+\emph{Step 6 (constant).}
+\begin{align*}
+y\!\left(\tfrac\pi6\right)&=\sec\tfrac\pi3+C=2+C=0 &&\text{($\cos\tfrac\pi3=\tfrac12$)}\\
+C&=-2
+\end{align*}
+%@ e6-c2 | sec(pi/3)-2 == 0 and cos(pi/3) == Q(1,2) | C&=-2
+
+\emph{Step 7 (interval).} $\sec2x=1/\cos2x$ is undefined where $\cos2x=0$, at $x=\pm\frac\pi4,\pm\frac{3\pi}4,\dots$. The point $\frac\pi6$ lies between $-\frac\pi4$ and $\frac\pi4$, so the domain is
+\[
+\left(-\tfrac\pi4,\ \tfrac\pi4\right),\qquad y(x)=\sec2x-2 .
+\]
+%@ e6-b | ANT(sec(2*x)-2, 2*sec(2*x)*tan(2*x), [Q(1,3),Q(1,2),Q(-1,2)]) == 0 and sec(pi/3)-2 == 0 and cos(2*(pi/4)) == 0 | \pi4\right),\qquad y(x)=\sec2x-2 .
+
+\emph{Conclusion.} (a) $y=3t+3t^{2/3}+4$ on $(0,\infty)$. (b) $y=\sec2x-2$ on $(-\frac\pi4,\frac\pi4)$.
+
+\emph{Check.} (a) $\frac d{dt}\,3t^{2/3}=2t^{-1/3}$, so $y'=3+2t^{-1/3}$, and $y(8)=40$. (b) $y'=2\sec2x\tan2x$, and $y(\frac\pi6)=2-2=0$.
+%@ e6-chk | simplify(diff(3*t**Q(2,3),t) - 2*t**Q(-1,3)) == 0 and 2-2 == 0 | x\tan2x$, and $y(\frac\pi6)=2-2=0$.
 \begin{center}
 \begin{tikzpicture}[x=0.26cm,y=0.055cm]
   \draw[->] (-10,0) -- (13.5,0) node[right] {$t$};
@@ -237,7 +611,7 @@ Check: $y'=2\sec2x\tan2x$. Now $\sec2x=1/\cos2x$ is undefined where $\cos2x=0$, 
   \fill (-8,-8) circle (1.5pt) node[left,font=\small] {$(-8,-8)$};
 %@ g-e6-l | 3*(-8)+3*8**Q(2,3)+4 == -8 | circle (1.5pt) node[left,font=\small] {$(-8,-8)$};
 \end{tikzpicture}\hspace{0.6cm}
-\begin{tikzpicture}[x=1.0cm,y=0.5cm]
+\begin{tikzpicture}[x=1.2cm,y=0.5cm]
   \draw[->] (-2.5,0) -- (2.8,0) node[right] {$x$};
   \draw[->] (0,-6) -- (0,3.4) node[above] {$y$};
   \draw[thin,dashed,gray] (0.7854,-6) -- (0.7854,3.2);
@@ -268,13 +642,42 @@ Even when the right side of a differential equation is perfectly smooth, the \em
 \begin{exmp}{A solution that blows up}{e7}
 (a) Show that $y=\dfrac1{C-t}$ is a solution of the nonlinear equation $y'=y^2$ on every interval on which $C\ne t$. (b) Solve $y'=y^2$ with $y(0)=1$ and with $y(0)=-1$, and find each domain. (c) Is $y=0$ in the family?
 
-\textbf{Solution.} (a) $y=(C-t)^{-1}$, so by the Chain Rule $y'=-(C-t)^{-2}\cdot(-1)=\dfrac1{(C-t)^2}=y^2$.
-%@ e7-a | simplify(diff(1/(c-t),t) - (1/(c-t))**2) == 0 | $y'=-(C-t)^{-2}\cdot(-1)=\dfrac1{(C-t)^2}=y^2$.
-(b) If $y(0)=1$: $\frac1C=1$, so $C=1$ and $y=\dfrac1{1-t}$. It is defined for $t\ne1$; the point $t_0=0$ lies in $(-\infty,1)$, so the domain is $(-\infty,1)$, and $y\to\infty$ as $t\to1^-$: the solution \emph{blows up in finite time}. If $y(0)=-1$: $\frac1C=-1$, $C=-1$ and $y=\dfrac1{-1-t}=-\dfrac1{1+t}$, with domain $(-1,\infty)$ (it blows up as $t\to-1^+$, backward in time).
-%@ e7-b | limit(1/(1-x), x, 1, '-') == oo and limit(-1/(1+x), x, -1, '+') == -oo and 1/(1-0) == 1 and -1/(1+0) == -1 | and $y=\dfrac1{-1-t}=-\dfrac1{1+t}$, with domain $(-1,\infty)$ (it blows up as $t\to-1^+$, backward in time).
-(c) No value of $C$ gives $y=0$, since $\frac1{C-t}\ne0$. But $y=0$ is a solution: $0'=0=0^2$. It is an \emph{isolated} solution not contained in the general solution, which is why we call $y=1/(C-t)$ the general solution only in the sense of ``the family of solutions the method produces''.
-%@ e7-c | diff(Integer(0),t) == Integer(0)**2 | $y=0$ is a solution: $0'=0=0^2$. It is an \emph{isolated} solution not contained in the general solution, which is why we call
+\textbf{Solution.} \emph{Asked:} a check of the family, two particular solutions with their domains, and whether $y=0$ belongs to the family.
 
+\emph{Why this method.} The equation $y'=y^2$ has $y$ on the right, so integrating both sides in $t$ does not work; but a candidate is given, and we can verify it (Procedure~\ref{proc:ver}). Theorem~\ref{thm:lin} does not apply, since the equation is nonlinear.
+
+\medskip\emph{(a) Step 1 (hypotheses).} $y=(C-t)^{-1}$ is defined and differentiable for $t\ne C$.
+
+\emph{Step 2 (both sides).}
+\begin{align*}
+y'&=-(C-t)^{-2}\cdot\frac d{dt}(C-t) &&\text{(Chain Rule)}\\
+&=-(C-t)^{-2}\cdot(-1)=\frac1{(C-t)^2}\\
+y^2&=\left(\frac1{C-t}\right)^2=\frac1{(C-t)^2} &&\text{(square the fraction)}
+\end{align*}
+%@ e7-a | simplify(diff(1/(c-t),t) - (1/(c-t))**2) == 0 | )^2} &&\text{(square the fraction)}
+So $y'=y^2$ on each of the intervals $(-\infty,C)$ and $(C,\infty)$.
+
+\emph{(b) Step 3 (the condition $y(0)=1$).}
+\[
+\frac1{C-0}=1\ \Rightarrow\ C=1,\qquad y=\frac1{1-t}.
+\]
+The formula is defined for $t\ne1$, and $t_0=0$ lies in $(-\infty,1)$: the domain is $(-\infty,1)$. As $t\to1^-$, $1-t\to0^+$, so $y\to\infty$: the solution \emph{blows up in finite time}.
+%@ e7-b1 | limit(1/(1-x), x, 1, '-') == oo and 1/(1-0) == 1 | \emph{blows up in finite time}.
+
+\emph{Step 4 (the condition $y(0)=-1$).}
+\[
+\frac1{C}=-1\ \Rightarrow\ C=-1,\qquad y=\frac1{-1-t}=-\frac1{1+t}.
+\]
+It is defined for $t\ne-1$, and $0$ lies in $(-1,\infty)$: the domain is $(-1,\infty)$. As $t\to-1^+$, $y\to-\infty$ (a blow-up backward in time).
+%@ e7-b | limit(1/(1-x), x, 1, '-') == oo and limit(-1/(1+x), x, -1, '+') == -oo and 1/(1-0) == 1 and -1/(1+0) == -1 | 1^+$, $y\to-\infty$ (a blow-up backward in time).
+
+\emph{(c) Step 5.} $\frac1{C-t}$ is never $0$, so no value of $C$ gives $y=0$. But the constant function $y=0$ satisfies $y'=0$ and $y^2=0$, so it is a solution on $(-\infty,\infty)$.
+%@ e7-c | diff(Integer(0),t) == Integer(0)**2 | 0$, so it is a solution on $(-\infty,\infty)$.
+
+\emph{Conclusion.} $y=\frac1{1-t}$ on $(-\infty,1)$; $y=-\frac1{1+t}$ on $(-1,\infty)$; $y=0$ is an \emph{isolated} solution outside the family, which is why we call $y=1/(C-t)$ the general solution only in the sense of ``the family of solutions the method produces''.
+
+\emph{Check.} For the first solution at $t=\frac12$: $y=2$ and $y'=\frac1{(1/2)^2}=4=y^2$.
+%@ e7-chk | 1/(1-Q(1,2)) == 2 and diff(1/(1-x),x).subs(x,Q(1,2)) == 4 | =2$ and $y'=\frac1{(1/2)^2}=4=y^2$.
 \begin{center}
 \begin{tikzpicture}[x=0.9cm,y=0.5cm]
   \draw[->] (-3.3,0) -- (3.4,0) node[right] {$t$};
@@ -310,20 +713,64 @@ Three models show how the domain is settled by the equation and also by the phys
 \begin{exmp}{Motion in a gravitational field}{e8}
 A stone is launched straight up with speed $v_0>0$ m/s from a height $s_0\ge0$ m at $t=0$. Take $s$ positive upward, and neglect air resistance. By Newton's second law $s''(t)=-g$, with $g=9.8$ m/s$^2$. (a) Find $s(t)$ and the domain of the solution. (b) Find the time and height of the highest point. (c) Which goes higher: the stone with $(v_0,s_0)=(24.5,0)$ or the one with $(9.8,28)$?
 
-\textbf{Solution.} (a) Integrate once: $s'(t)=-9.8t+C_1$. The condition $s'(0)=v_0$ gives $C_1=v_0$. Integrate again: $s(t)=-4.9t^2+v_0t+C_2$, and $s(0)=s_0$ gives $C_2=s_0$. By Theorem~\ref{thm:nth} this is the only solution:
+\textbf{Solution.} \emph{Asked:} the height $s(t)$ (m) and its domain, the highest point, and a comparison of two launches.
+
+\emph{Why this method.} The equation $s''=-g$ has a right side with no $s$ in it, so two integrations solve it (Theorem~\ref{thm:nth}). \emph{Hypotheses:} the right side is constant, hence continuous for all $t$; there are two initial conditions for an equation of order $2$. The model (no air resistance) holds only while the stone is in the air.
+
+\medskip\emph{(a) Step 1 (first integration, velocity).}
+\begin{align*}
+s'(t)&=\int-9.8\,dt=-9.8t+C_1\\
+s'(0)&=C_1=v_0 &&\text{(first condition)}\\
+s'(t)&=-9.8t+v_0
+\end{align*}
+%@ e8-v | ANT(-Q(49,5)*x+a, -Q(49,5), [Q(1,2),Q(3,1)]) == 0 | s'(t)&=-9.8t+v_0
+
+\emph{Step 2 (second integration, height).}
+\begin{align*}
+s(t)&=\int(-9.8t+v_0)\,dt=-4.9t^2+v_0t+C_2\\
+s(0)&=C_2=s_0 &&\text{(second condition)}
+\end{align*}
 \[
 s(t)=-4.9t^2+v_0t+s_0 .
 \]
-The model is valid only while the stone is in the air, $t\ge0$ and $s(t)\ge0$. The quadratic $-4.9t^2+v_0t+s_0$ has one positive root, $T=\dfrac{v_0+\sqrt{v_0^2+19.6\,s_0}}{9.8}$ (quadratic formula), so the domain is $[0,T]$.
-%@ e8-a | simplify(diff(-Q(49,10)*t**2+a*t+b,t,2) + Q(98,10)) == 0 and (-Q(49,10)*t**2+a*t+b).subs(t,0) == b and diff(-Q(49,10)*t**2+a*t+b,t).subs(t,0) == a | The quadratic $-4.9t^2+v_0t+s_0$ has one positive root, $T=\dfrac{v_0+\sqrt{v_0^2+19.6\,s_0}}{9.8}$ (quadratic formula), so the domain is $[0,T]$.
-(b) The highest point is where $s'(t)=-9.8t+v_0=0$, that is $t=\dfrac{v_0}{9.8}$. It is a maximum since $s$ is a downward parabola. The height is
-\[
-s\!\left(\frac{v_0}{9.8}\right)=-4.9\frac{v_0^2}{9.8^2}+\frac{v_0^2}{9.8}+s_0=\frac{v_0^2}{19.6}+s_0 .
-\]
-%@ e8-b | simplify(-Q(49,10)*(a/Q(98,10))**2+a**2/Q(98,10)+b - (a**2/Q(196,10)+b)) == 0 | s\!\left(\frac{v_0}{9.8}\right)=-4.9\frac{v_0^2}{9.8^2}+\frac{v_0^2}{9.8}+s_0=\frac{v_0^2}{19.6}+s_0 .
-(c) With $(24.5,0)$: peak at $t=\frac{24.5}{9.8}=2.5$ s, height $\frac{24.5^2}{19.6}=30.625$ m. With $(9.8,28)$: peak at $t=1$ s, height $\frac{9.8^2}{19.6}+28=4.9+28=32.9$ m. So the slower stone launched from higher up goes higher (see the figure). They land at $T=5$ s and $T=\frac{9.8+\sqrt{9.8^2+19.6\cdot28}}{9.8}=1+\sqrt{\frac{47}7}\approx3.59$ s.
-%@ e8-c | Q(245,10)/Q(98,10) == Q(5,2) and Q(245,10)**2/Q(196,10) == Q(245,8) and Q(98,10)**2/Q(196,10)+28 == Q(329,10) and NUM(1+sqrt(Q(47,7)), (Q(98,10)+sqrt(Q(98,10)**2+Q(196,10)*28))/Q(98,10)) == 0 | $T=\frac{9.8+\sqrt{9.8^2+19.6\cdot28}}{9.8}=1+\sqrt{\frac{47}7}\approx3.59$ s.
+%@ e8-a | simplify(diff(-Q(49,10)*t**2+a*t+b,t,2) + Q(98,10)) == 0 and (-Q(49,10)*t**2+a*t+b).subs(t,0) == b and diff(-Q(49,10)*t**2+a*t+b,t).subs(t,0) == a | s(t)=-4.9t^2+v_0t+s_0 .
 
+\emph{Step 3 (domain).} We need $t\ge0$ and $s(t)\ge0$. Solve $-4.9t^2+v_0t+s_0=0$ by the quadratic formula:
+\begin{align*}
+4.9t^2-v_0t-s_0&=0 &&\text{(multiply by $-1$)}\\
+t&=\frac{v_0\pm\sqrt{v_0^2+19.6\,s_0}}{9.8} &&\text{($4\cdot4.9=19.6$)}
+\end{align*}
+%@ e8-q | expand(4*Q(49,10)) == Q(196,10) | }}{9.8} &&\text{($4\cdot4.9=19.6$)}
+Since $v_0>0$ and $s_0\ge0$, the root with $+$ is positive and the root with $-$ is $\le0$. So there is one positive root $T=\dfrac{v_0+\sqrt{v_0^2+19.6\,s_0}}{9.8}$, the parabola is $\ge0$ on $[0,T]$, and the domain is $[0,T]$.
+
+\emph{(b) Step 4 (highest point).}
+\begin{align*}
+s'(t)&=-9.8t+v_0=0\ \Rightarrow\ t=\frac{v_0}{9.8}\\
+s\!\left(\frac{v_0}{9.8}\right)&=-4.9\,\frac{v_0^2}{9.8^2}+\frac{v_0^2}{9.8}+s_0\\
+&=-\frac{v_0^2}{19.6}+\frac{2v_0^2}{19.6}+s_0=\frac{v_0^2}{19.6}+s_0
+\end{align*}
+%@ e8-b | simplify(-Q(49,10)*(a/Q(98,10))**2+a**2/Q(98,10)+b - (a**2/Q(196,10)+b)) == 0 | 2}{19.6}+s_0=\frac{v_0^2}{19.6}+s_0
+It is a maximum: $s'>0$ before $t=v_0/9.8$ and $s'<0$ after it.
+
+\emph{(c) Step 5 (first stone, $v_0=24.5$, $s_0=0$).}
+\begin{align*}
+t_{\text{top}}&=\frac{24.5}{9.8}=2.5\ \text{s}, & s_{\max}&=\frac{24.5^2}{19.6}=30.625\ \text{m}, & T&=\frac{24.5+24.5}{9.8}=5\ \text{s}.
+\end{align*}
+%@ e8-c1 | Q(245,10)/Q(98,10) == Q(5,2) and Q(245,10)**2/Q(196,10) == Q(245,8) and Q(490,10)/Q(98,10) == 5 | =\frac{24.5+24.5}{9.8}=5\ \text{s}.
+
+\emph{Step 6 (second stone, $v_0=9.8$, $s_0=28$).}
+\begin{align*}
+t_{\text{top}}&=\frac{9.8}{9.8}=1\ \text{s}, & s_{\max}&=\frac{9.8^2}{19.6}+28=4.9+28=32.9\ \text{m},
+\end{align*}
+\[
+T=\frac{9.8+\sqrt{9.8^2+19.6\cdot28}}{9.8}=1+\sqrt{\frac{47}7}\approx3.59\ \text{s}.
+\]
+%@ e8-c | Q(245,10)/Q(98,10) == Q(5,2) and Q(245,10)**2/Q(196,10) == Q(245,8) and Q(98,10)**2/Q(196,10)+28 == Q(329,10) and NUM(1+sqrt(Q(47,7)), (Q(98,10)+sqrt(Q(98,10)**2+Q(196,10)*28))/Q(98,10)) == 0 | {\frac{47}7}\approx3.59\ \text{s}.
+
+\emph{Conclusion.} $s(t)=-4.9t^2+v_0t+s_0$ on $[0,T]$; the top is at time $v_0/9.8$ s with height $v_0^2/19.6+s_0$ m. The second stone, slower but launched from higher, goes higher: $32.9$ m against $30.625$ m.
+
+\emph{Check.} Units: $v_0^2/19.6$ is $(\text{m/s})^2/(\text{m/s}^2)=\text{m}$. For the first stone the rise and the fall take equal times, $2.5+2.5=5$ s.
+%@ e8-chk | Q(5,2)+Q(5,2) == 5 and Q(329,10) > Q(245,8) | fall take equal times, $2.5+2.5=5$ s.
 \begin{center}
 \begin{tikzpicture}[x=1.1cm,y=0.13cm]
   \draw[->] (-0.2,0) -- (5.7,0) node[right] {$t$ (s)};
@@ -348,13 +795,56 @@ s\!\left(\frac{v_0}{9.8}\right)=-4.9\frac{v_0^2}{9.8^2}+\frac{v_0^2}{9.8}+s_0=\f
 \begin{exmp}{A harvesting model}{e9}
 A resource (timber or fish) with amount $p(t)$ grows naturally at the rate $rp$ while being harvested at the constant rate $H>0$: $p'(t)=rp(t)-H$, $p(0)=p_0$, with $r>0$. (a) Verify that $p(t)=\left(p_0-\dfrac Hr\right)e^{rt}+\dfrac Hr$ solves the IVP. (b) Let $r=0.2$ and $p_0=500$. Describe the solutions for $H=60,100,140$. (c) For which $H$ is $p$ constant, and when does the resource vanish if $H=140$?
 
-\textbf{Solution.} (a) Differentiate: $p'(t)=r\left(p_0-\frac Hr\right)e^{rt}=(rp_0-H)e^{rt}$. Substitute into the right side: $rp-H=r\left(p_0-\frac Hr\right)e^{rt}+H-H=(rp_0-H)e^{rt}$. The sides agree. At $t=0$: $p(0)=p_0-\frac Hr+\frac Hr=p_0$.
-%@ e9-a | simplify(diff((a-b/r)*exp(r*t)+b/r,t) - (r*((a-b/r)*exp(r*t)+b/r)-b)) == 0 and simplify(((a-b/r)*exp(r*t)+b/r).subs(t,0) - a) == 0 | At $t=0$: $p(0)=p_0-\frac Hr+\frac Hr=p_0$.
-(b) Here $\frac Hr=5H$ and $p(t)=(500-5H)e^{0.2t}+5H$. For $H=60$: $p=200e^{0.2t}+300$, increasing. For $H=100$: $500-5H=0$, so $p(t)=500$ for all $t$. For $H=140$: $p=700-200e^{0.2t}$, decreasing.
-%@ e9-b | simplify((500-5*60)*exp(t/5)+5*60 - (200*exp(t/5)+300)) == 0 and 500-5*100 == 0 and simplify((500-5*140)*exp(t/5)+5*140 - (700-200*exp(t/5))) == 0 | For $H=140$: $p=700-200e^{0.2t}$, decreasing.
-(c) The coefficient $p_0-\frac Hr$ vanishes exactly when $H=rp_0=0.2\cdot500=100$, the \emph{equilibrium} case (harvest balances growth). For $H=140$, $p=0$ when $200e^{0.2t}=700$, so $e^{0.2t}=3.5$ and $t=5\ln3.5\approx6.26$. The domain of the solution is $[0,5\ln3.5]$: after that the formula gives negative amounts, which have no meaning.
-%@ e9-c | 0.2*500 == 100 and 700-200*exp(5*log(Q(7,2))/5) == 0 and abs((5*log(Q(7,2))).evalf(30)-Q(626,100)) < Q(1,100) | so $e^{0.2t}=3.5$ and $t=5\ln3.5\approx6.26$. The domain of the solution is $[0,5\ln3.5]$: after that the formula gives negative amounts, which have no meaning.
+\textbf{Solution.} \emph{Asked:} a verification, three cases of behavior, the constant case and the time when the resource is gone.
 
+\emph{Why this method.} The formula is given, so we substitute it (Procedure~\ref{proc:ver}); the right side contains $p$, so simple integration of the equation is not available. \emph{Hypotheses:} $r>0$, so $H/r$ is defined; $e^{rt}$ is differentiable for all $t$. The context requires $t\ge0$ and $p\ge0$.
+
+\medskip\emph{(a) Step 1 (left side).}
+\begin{align*}
+p'(t)&=\left(p_0-\frac Hr\right)\cdot re^{rt}+0 &&\text{(Chain Rule; $H/r$ is constant)}\\
+&=(rp_0-H)e^{rt} &&\text{($r\cdot H/r=H$)}
+\end{align*}
+%@ e9-l | simplify(diff((a-b/r)*exp(r*t)+b/r,t) - (r*a-b)*exp(r*t)) == 0 | 0-H)e^{rt} &&\text{($r\cdot H/r=H$)}
+
+\emph{Step 2 (right side).}
+\begin{align*}
+rp-H&=r\left(p_0-\frac Hr\right)e^{rt}+r\cdot\frac Hr-H &&\text{(distribute $r$)}\\
+&=(rp_0-H)e^{rt}+H-H=(rp_0-H)e^{rt}
+\end{align*}
+The sides agree.
+%@ e9-rs | simplify(r*((a-b/r)*exp(r*t)+b/r)-b - (r*a-b)*exp(r*t)) == 0 | The sides agree.
+
+\emph{Step 3 (initial condition).}
+\[
+p(0)=p_0-\frac Hr+\frac Hr=p_0 .
+\]
+%@ e9-a | simplify(diff((a-b/r)*exp(r*t)+b/r,t) - (r*((a-b/r)*exp(r*t)+b/r)-b)) == 0 and simplify(((a-b/r)*exp(r*t)+b/r).subs(t,0) - a) == 0 | p(0)=p_0-\frac Hr+\frac Hr=p_0 .
+
+\emph{(b) Step 4.} Here $H/r=H/0.2=5H$ and $p(t)=(500-5H)e^{0.2t}+5H$.
+\begin{align*}
+H=60:&\quad p=200e^{0.2t}+300 &&\text{($p'=40e^{0.2t}>0$: increasing)}\\
+H=100:&\quad p=500 &&\text{($500-5\cdot100=0$: constant)}\\
+H=140:&\quad p=700-200e^{0.2t} &&\text{($p'=-40e^{0.2t}<0$: decreasing)}
+\end{align*}
+%@ e9-b | simplify((500-5*60)*exp(t/5)+5*60 - (200*exp(t/5)+300)) == 0 and 500-5*100 == 0 and simplify((500-5*140)*exp(t/5)+5*140 - (700-200*exp(t/5))) == 0 | {($p'=-40e^{0.2t}<0$: decreasing)}
+
+\emph{(c) Step 5 (equilibrium).} $p$ is constant exactly when the coefficient $p_0-H/r$ is $0$, that is $H=rp_0=0.2\cdot500=100$: harvest balances growth.
+%@ e9-eq | Q(1,5)*500 == 100 | 500=100$: harvest balances growth.
+
+\emph{Step 6 (extinction for $H=140$).}
+\begin{align*}
+700-200e^{0.2t}&=0 &&\text{(set $p=0$)}\\
+e^{0.2t}&=3.5 &&\text{(divide by $200$)}\\
+t&=5\ln3.5\approx6.26 &&\text{(take $\ln$, divide by $0.2$)}
+\end{align*}
+%@ e9-c | 0.2*500 == 100 and 700-200*exp(5*log(Q(7,2))/5) == 0 and abs((5*log(Q(7,2))).evalf(30)-Q(626,100)) < Q(1,100) | text{(take $\ln$, divide by $0.2$)}
+
+\emph{Interval.} For $H=60$ and $H=100$ the domain is $[0,\infty)$. For $H=140$ it is $[0,5\ln3.5]$: afterwards the formula gives negative amounts, which have no meaning.
+
+\emph{Conclusion.} The resource grows for $H=60$, stays at $500$ for $H=100$, and is gone after about $6.26$ time units for $H=140$.
+
+\emph{Check.} At $t=0$ all three formulas give $500$, and the slopes there are $rp_0-H=40,\,0,\,-40$.
+%@ e9-chk | 200+300 == 500 and 700-200 == 500 and Q(1,5)*500-60 == 40 and Q(1,5)*500-140 == -40 | there are $rp_0-H=40,\,0,\,-40$.
 \begin{center}
 \begin{tikzpicture}[x=0.7cm,y=0.0045cm]
   \draw[->] (-0.2,0) -- (8.3,0) node[right] {$t$};
@@ -377,10 +867,52 @@ A resource (timber or fish) with amount $p(t)$ grows naturally at the rate $rp$ 
 \begin{exmp}{Flow from a tank (Torricelli's law)}{e10}
 A cylindrical tank of cross-section $A$ drains through a hole of area $a$ in the bottom. By Torricelli's law the depth $h(t)$ of water satisfies $h'(t)=-k\sqrt{h(t)}$, where $k=\frac aA\sqrt{2g}$ and $g=9.8$ m/s$^2$. (a) Verify that $h(t)=\left(\sqrt H-\frac{kt}2\right)^2$ solves the IVP with $h(0)=H$, and find its domain. (b) Take $H=0.64$ m, $A=0.8$ m$^2$ and $a=0.01$ m$^2$ and find when the tank is empty.
 
-\textbf{Solution.} (a) Initial condition: $h(0)=(\sqrt H)^2=H$. Differentiate with the Chain Rule: $h'(t)=2\left(\sqrt H-\frac{kt}2\right)\left(-\frac k2\right)=-k\left(\sqrt H-\frac{kt}2\right)$. The equation requires $h'=-k\sqrt h$, and $\sqrt h=\sqrt{(\sqrt H-kt/2)^2}=\left|\sqrt H-\frac{kt}2\right|$. The two agree \emph{only when $\sqrt H-\frac{kt}2\ge0$}, that is for $t\le\dfrac{2\sqrt H}k$. For larger $t$ the formula is not a solution (its derivative is positive while $-k\sqrt h<0$; physically, water does not flow back in). So the domain is $\left[0,\dfrac{2\sqrt H}k\right]$.
-(b) $\frac aA=\frac{0.01}{0.8}=\frac1{80}$ and $k=\frac{\sqrt{19.6}}{80}=\frac{7\sqrt{10}}{400}\approx0.0553$ m$^{1/2}$/s (because $\sqrt{19.6}=\sqrt{196/10}=14/\sqrt{10}$). With $\sqrt H=0.8$, $h(t)=\left(0.8-\frac{7\sqrt{10}}{800}t\right)^2$. The tank is empty at $T=\frac{2\sqrt H}k=\frac{1.6\cdot400}{7\sqrt{10}}=\frac{64\sqrt{10}}7\approx28.9$ s. The figure shows the part of the parabola that is the solution (solid) and the part that is not (dashed).
-%@ e10-b | simplify(diff((Q(4,5)-7*sqrt(10)*t/800)**2,t) + (7*sqrt(10)/400)*(Q(4,5)-7*sqrt(10)*t/800)) == 0 and NUM(sqrt(Q(196,10))/80, 7*sqrt(10)/400) == 0 and NUM(2*Q(4,5)/(7*sqrt(10)/400), 64*sqrt(10)/7) == 0 and abs((64*sqrt(10)/7).evalf(30)-Q(2891,100)) < Q(1,100) | $T=\frac{2\sqrt H}k=\frac{1.6\cdot400}{7\sqrt{10}}=\frac{64\sqrt{10}}7\approx28.9$ s. The figure shows the part of the parabola that is the solution (solid) and the part that is not (dashed).
+\textbf{Solution.} \emph{Asked:} a verification with the domain, and the emptying time (s) for given sizes.
 
+\emph{Why this method.} The formula is given, so we substitute. The right side $-k\sqrt h$ involves $h$, and the square root of a square needs care: that is what decides the domain. \emph{Hypotheses:} $k>0$ and $H>0$; $h\ge0$ so that $\sqrt h$ is defined.
+
+\medskip\emph{(a) Step 1 (initial condition).} $h(0)=(\sqrt H-0)^2=H$.
+
+\emph{Step 2 (left side).} With $u=\sqrt H-\dfrac{kt}2$, so $h=u^2$:
+\begin{align*}
+h'(t)&=2u\,u' &&\text{(Chain Rule)}\\
+&=2\left(\sqrt H-\frac{kt}2\right)\left(-\frac k2\right) &&\text{($u'=-k/2$)}\\
+&=-k\left(\sqrt H-\frac{kt}2\right)=-ku
+\end{align*}
+%@ e10-l | simplify(diff((sqrt(a)-r*t/2)**2,t) + r*(sqrt(a)-r*t/2)) == 0 | \left(\sqrt H-\frac{kt}2\right)=-ku
+
+\emph{Step 3 (right side).}
+\[
+-k\sqrt h=-k\sqrt{u^2}=-k\,\abs u .
+\]
+
+\emph{Step 4 (compare).} $-ku=-k\abs u$ holds exactly when $u\ge0$ (because $k>0$).
+\begin{itemize}[nosep]
+  \item \emph{Case $u\ge0$,} that is $t\le\dfrac{2\sqrt H}k$: $\abs u=u$, and the equation holds.
+  \item \emph{Case $u<0$,} that is $t>\dfrac{2\sqrt H}k$: then $h'=-ku>0$ while $-k\sqrt h<0$. The formula is not a solution (physically, water does not flow back in).
+\end{itemize}
+
+\emph{Step 5 (domain).} With $t\ge0$ this gives the domain $\left[0,\dfrac{2\sqrt H}k\right]$. (The empty tank may be continued by $h=0$, which also satisfies $h'=-k\sqrt h$; the formula itself stops at the emptying time.)
+
+\emph{(b) Step 6 (the constant $k$).}
+\begin{align*}
+\frac aA&=\frac{0.01}{0.8}=\frac1{80}\\
+\sqrt{2g}&=\sqrt{19.6}=\sqrt{\frac{196}{10}}=\frac{14}{\sqrt{10}}\\
+k&=\frac1{80}\cdot\frac{14}{\sqrt{10}}=\frac{7\sqrt{10}}{400}\approx0.0553\ \text{m}^{1/2}/\text{s}
+\end{align*}
+%@ e10-k | NUM(sqrt(Q(196,10)), 14/sqrt(10)) == 0 and NUM(Q(1,80)*14/sqrt(10), 7*sqrt(10)/400) == 0 and abs((7*sqrt(10)/400).evalf(30)-Q(553,10000)) < Q(1,10000) | approx0.0553\ \text{m}^{1/2}/\text{s}
+
+\emph{Step 7 (height and emptying time).} With $\sqrt H=\sqrt{0.64}=0.8$:
+\begin{align*}
+h(t)&=\left(0.8-\frac{7\sqrt{10}}{800}t\right)^2\\
+T&=\frac{2\sqrt H}k=\frac{1.6\cdot400}{7\sqrt{10}}=\frac{64\sqrt{10}}7\approx28.9\ \text{s}
+\end{align*}
+%@ e10-b | simplify(diff((Q(4,5)-7*sqrt(10)*t/800)**2,t) + (7*sqrt(10)/400)*(Q(4,5)-7*sqrt(10)*t/800)) == 0 and NUM(sqrt(Q(196,10))/80, 7*sqrt(10)/400) == 0 and NUM(2*Q(4,5)/(7*sqrt(10)/400), 64*sqrt(10)/7) == 0 and abs((64*sqrt(10)/7).evalf(30)-Q(2891,100)) < Q(1,100) | {64\sqrt{10}}7\approx28.9\ \text{s}
+
+\emph{Conclusion.} The depth is $h(t)=\bigl(0.8-\frac{7\sqrt{10}}{800}t\bigr)^2$ m for $0\le t\le T$, and the tank is empty after about $28.9$ s.
+
+\emph{Check.} At $t=T/2$ the depth is $(0.8-0.4)^2=0.16$ m, a quarter of $0.64$ m: the tank drains faster at the start. The figure shows the part of the parabola that is the solution (solid) and the part that is not (dashed).
+%@ e10-chk | (Q(4,5)-Q(2,5))**2 == Q(4,25) and Q(4,25) == Q(16,25)/4 | ) and the part that is not (dashed).
 \begin{center}
 \begin{tikzpicture}[x=0.15cm,y=7cm]
   \draw[->] (-1,0) -- (42,0) node[right] {$t$ (s)};
@@ -425,19 +957,92 @@ The IVP $y'=3y^{2/3}$, $y(0)=0$ has both $y=0$ and $y=t^3$ as solutions. Does th
 \begin{exmp}{Order and linearity, with reasons}{b1}
 State the order of each equation and whether it is linear, and give a reason. (a) $(t^2+1)y'-y=\sin t$. (b) $y''+t\,e^{y}=0$. (c) $y'''+5y''-\dfrac{y}{t}=t^3$. (d) $y'=\sqrt{y}$.
 
-\textbf{Solution.} (a) Order $1$. The coefficients $t^2+1$ and $-1$ and the right side $\sin t$ depend only on $t$: \emph{linear}. (b) Order $2$. The unknown is inside the exponential, $e^y$: \emph{nonlinear}. (c) Order $3$. The terms $y''',\,y'',\,y/t$ are each (function of $t$)$\times$(derivative of $y$ to the first power): \emph{linear} (for $t\ne0$). (d) Order $1$. $\sqrt y=y^{1/2}$ is not a first power of $y$: \emph{nonlinear}.
+\textbf{Solution.} \emph{Asked:} order, linearity and the reason.
+
+\emph{Why this method.} We compare each equation with the linear form of Definition~\ref{def:de}; nothing is solved.
+
+\medskip
+\begin{itemize}[nosep]
+  \item \emph{(a)} Highest derivative $y'$: order $1$. It is already $a_1y'+a_0y=g$ with $a_1=t^2+1$, $a_0=-1$, $g=\sin t$: \emph{linear}.
+  \item \emph{(b)} Order $2$. The unknown is in the exponent, $e^y$: \emph{nonlinear}.
+  \item \emph{(c)} Order $3$. $a_3=1$, $a_2=5$, $a_1=0$, $a_0=-1/t$, $g=t^3$: \emph{linear} on an interval with $t\ne0$.
+  \item \emph{(d)} Order $1$. $\sqrt y=y^{1/2}$ is not a first power: \emph{nonlinear}.
+\end{itemize}
+
+\emph{Interval.} (c) is considered on $(-\infty,0)$ or $(0,\infty)$; (d) needs $y\ge0$.
+
+\emph{Conclusion.} Orders $1,2,3,1$; (a) and (c) are linear, (b) and (d) are not.
+
+\emph{Check for (d).} If it were linear in $y$, multiplying $y$ by $4$ would multiply the right side by $4$; but $\sqrt{4y}=2\sqrt y$.
+%@ b1 | sqrt(4*9) == 2*sqrt(9) | by $4$; but $\sqrt{4y}=2\sqrt y$.
 \end{exmp}
 
 \begin{exmp}{A family from a product}{b2}
 Show that $y=e^{-t}\left(C_1\cos2t+C_2\sin2t\right)$ is a solution of $y''+2y'+5y=0$ for all constants.
 
-\textbf{Solution.} The equation is linear, so by Theorem~\ref{thm:lin}(b) it is enough to check $y_1=e^{-t}\cos2t$ and $y_2=e^{-t}\sin2t$. Product rule: $y_1'=-e^{-t}\cos2t-2e^{-t}\sin2t$, and differentiating again, $y_1''=e^{-t}\cos2t+2e^{-t}\sin2t+2e^{-t}\sin2t-4e^{-t}\cos2t=-3e^{-t}\cos2t+4e^{-t}\sin2t$. Then
+\textbf{Solution.} \emph{Asked:} that each function of the two-constant family solves the equation.
+
+\emph{Why this method.} The equation is linear with right side $0$, so by Theorem~\ref{thm:lin}(b) it is enough to check $y_1=e^{-t}\cos2t$ and $y_2=e^{-t}\sin2t$; this avoids carrying $C_1,C_2$ through the derivatives. \emph{Hypotheses:} both are twice differentiable for all $t$.
+
+\medskip\emph{Step 1 (first derivative of $y_1$).}
+\begin{align*}
+y_1'&=(e^{-t})'\cos2t+e^{-t}(\cos2t)' &&\text{(product rule)}\\
+&=-e^{-t}\cos2t-2e^{-t}\sin2t &&\text{(Chain Rule twice)}
+\end{align*}
+%@ b2-d1 | simplify(diff(exp(-t)*cos(2*t),t) - (-exp(-t)*cos(2*t)-2*exp(-t)*sin(2*t))) == 0 | }\sin2t &&\text{(Chain Rule twice)}
+
+\emph{Step 2 (second derivative of $y_1$).}
+\begin{align*}
+(-e^{-t}\cos2t)'&=e^{-t}\cos2t+2e^{-t}\sin2t &&\text{(product rule)}\\
+(-2e^{-t}\sin2t)'&=2e^{-t}\sin2t-4e^{-t}\cos2t &&\text{(product rule)}\\
+y_1''&=-3e^{-t}\cos2t+4e^{-t}\sin2t &&\text{(add)}
+\end{align*}
+%@ b2-d2 | simplify(diff(exp(-t)*cos(2*t),t,2) - (-3*exp(-t)*cos(2*t)+4*exp(-t)*sin(2*t))) == 0 | \cos2t+4e^{-t}\sin2t &&\text{(add)}
+
+\emph{Step 3 (substitute).}
+\begin{align*}
+y_1''+2y_1'+5y_1&=e^{-t}\bigl[(-3-2+5)\cos2t+(4-4)\sin2t\bigr]=0 .
+\end{align*}
+%@ b2-s1 | -3-2+5 == 0 and 4-4 == 0 | -3-2+5)\cos2t+(4-4)\sin2t\bigr]=0 .
+
+\emph{Step 4 (derivatives of $y_2$).}
+\begin{align*}
+y_2'&=-e^{-t}\sin2t+2e^{-t}\cos2t\\
+y_2''&=(e^{-t}\sin2t-2e^{-t}\cos2t)+(-2e^{-t}\cos2t-4e^{-t}\sin2t)\\
+&=-3e^{-t}\sin2t-4e^{-t}\cos2t
+\end{align*}
+%@ b2-d3 | simplify(diff(exp(-t)*sin(2*t),t,2) - (-3*exp(-t)*sin(2*t)-4*exp(-t)*cos(2*t))) == 0 | &=-3e^{-t}\sin2t-4e^{-t}\cos2t
+
+\emph{Step 5 (substitute).}
 \[
-y_1''+2y_1'+5y_1=e^{-t}\left[(-3-2+5)\cos2t+(4-4)\sin2t\right]=0 .
+y_2''+2y_2'+5y_2=e^{-t}\bigl[(-3-2+5)\sin2t+(-4+4)\cos2t\bigr]=0 .
 \]
-For $y_2$: $y_2'=-e^{-t}\sin2t+2e^{-t}\cos2t$ and $y_2''=e^{-t}\sin2t-2e^{-t}\cos2t-2e^{-t}\cos2t-4e^{-t}\sin2t=-3e^{-t}\sin2t-4e^{-t}\cos2t$, so $y_2''+2y_2'+5y_2=e^{-t}\left[(-3-2+5)\sin2t+(-4+4)\cos2t\right]=0$.
-%@ b2 | simplify(diff(exp(-t)*cos(2*t),t,2)+2*diff(exp(-t)*cos(2*t),t)+5*exp(-t)*cos(2*t)) == 0 and simplify(diff(exp(-t)*sin(2*t),t,2)+2*diff(exp(-t)*sin(2*t),t)+5*exp(-t)*sin(2*t)) == 0 and simplify(diff(exp(-t)*cos(2*t),t,2) - (-3*exp(-t)*cos(2*t)+4*exp(-t)*sin(2*t))) == 0 | so $y_2''+2y_2'+5y_2=e^{-t}\left[(-3-2+5)\sin2t+(-4+4)\cos2t\right]=0$.
-Both vanish, so the whole family is a solution on $(-\infty,\infty)$.
+%@ b2 | simplify(diff(exp(-t)*cos(2*t),t,2)+2*diff(exp(-t)*cos(2*t),t)+5*exp(-t)*cos(2*t)) == 0 and simplify(diff(exp(-t)*sin(2*t),t,2)+2*diff(exp(-t)*sin(2*t),t)+5*exp(-t)*sin(2*t)) == 0 and simplify(diff(exp(-t)*cos(2*t),t,2) - (-3*exp(-t)*cos(2*t)+4*exp(-t)*sin(2*t))) == 0 | 3-2+5)\sin2t+(-4+4)\cos2t\bigr]=0 .
+
+\emph{Constants and interval.} $C_1,C_2$ are free; the domain is $(-\infty,\infty)$.
+
+\emph{Conclusion.} The whole family $e^{-t}(C_1\cos2t+C_2\sin2t)$ is a solution on $(-\infty,\infty)$.
+
+\emph{Check.} At $t=0$, for $y_1$: $y_1=1$, $y_1'=-1$, $y_1''=-3$, and $-3+2(-1)+5(1)=0$.
+%@ b2-chk | -3+2*(-1)+5*1 == 0 and diff(exp(-t)*cos(2*t),t,2).subs(t,0) == -3 | , $y_1''=-3$, and $-3+2(-1)+5(1)=0$.
+\begin{center}
+\begin{tikzpicture}[x=2.7cm,y=2.1cm]
+  \draw[->] (-0.2,0) -- (3.45,0) node[right] {$t$};
+  \draw[->] (0,-1.15) -- (0,1.3) node[above] {$y$};
+  \draw[thin,dashed,gray,domain=0:3.2,samples=50,variable=\t] plot ({\t},{exp(-\t)});
+  \draw[thin,dashed,gray,domain=0:3.2,samples=50,variable=\t] plot ({\t},{-exp(-\t)});
+  \draw[very thick,blue!70!black,domain=0:3.2,samples=100,variable=\t] plot ({\t},{exp(-\t)*cos(2*\t r)});
+  \draw[very thick,red!70!black,domain=0:3.2,samples=100,variable=\t] plot ({\t},{exp(-\t)*sin(2*\t r)});
+  \fill (0,1) circle (1.6pt) node[left,font=\small] {$(0,1)$};
+%@ g-b2-a | exp(0)*cos(0) == 1 | ) node[left,font=\small] {$(0,1)$};
+  \fill (0,0) circle (1.6pt) node[below left,font=\small] {$0$};
+%@ g-b2-b | exp(0)*sin(0) == 0 | node[below left,font=\small] {$0$};
+  \node[font=\small,blue!70!black] at (1.75,-0.35) {$y_1$};
+  \node[font=\small,red!70!black] at (0.75,0.62) {$y_2$};
+  \node[font=\small,right] at (0.35,0.9) {$\pm e^{-t}$};
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} The two basic solutions oscillate between the curves $\pm e^{-t}$.}
+\end{center}
 \end{exmp}
 
 \subsection*{Group 2: General solutions by integration}
@@ -445,15 +1050,79 @@ Both vanish, so the whole family is a solution on $(-\infty,\infty)$.
 \begin{exmp}{A first-order equation}{b3}
 Find the general solution of $y'(x)=5x^4-\dfrac{6}{x^3}+3\sin\dfrac x2$ on $(0,\infty)$.
 
-\textbf{Solution.} Integrate term by term (Theorem~\ref{thm:anti}): $\int5x^4\,dx=x^5$; $\int-6x^{-3}\,dx=3x^{-2}$; $\int3\sin\frac x2\,dx=-6\cos\frac x2$ (substitution $u=\frac x2$, Theorem~\ref{8.1-thm:subst}). So $y(x)=x^5+\dfrac3{x^2}-6\cos\dfrac x2+C$. Check: $y'=5x^4-6x^{-3}+3\sin\frac x2$. We use $(0,\infty)$ because $x^{-3}$ is undefined at $0$.
-%@ b3 | ANT(x**5+3/x**2-6*cos(x/2), 5*x**4-6/x**3+3*sin(x/2), [Q(1,2),Q(3,1),Q(7,3)]) == 0 | So $y(x)=x^5+\dfrac3{x^2}-6\cos\dfrac x2+C$. Check: $y'=5x^4-6x^{-3}+3\sin\frac x2$. We use $(0,\infty)$ because $x^{-3}$ is undefined at $0$.
+\textbf{Solution.} \emph{Asked:} every solution on $(0,\infty)$.
+
+\emph{Why this method.} The right side depends on $x$ only, so the solutions are its antiderivatives (Theorem~\ref{thm:anti}). \emph{Hypotheses:} the right side is continuous on $(0,\infty)$; at $0$ the term $x^{-3}$ is undefined.
+
+\medskip\emph{Step 1 (term by term).}
+\begin{align*}
+\int5x^4\,dx&=5\cdot\frac{x^5}5=x^5 &&\text{(power rule)}\\
+\int-6x^{-3}\,dx&=-6\cdot\frac{x^{-2}}{-2}=3x^{-2} &&\text{(power rule)}\\
+\int3\sin\frac x2\,dx&=6\int\sin u\,du=-6\cos\frac x2 &&\text{($u=\tfrac x2$, $dx=2\,du$)}
+\end{align*}
+%@ b3-t | 5*Q(1,5) == 1 and -6*Q(1,-2) == 3 and 3*2 == 6 | &\text{($u=\tfrac x2$, $dx=2\,du$)}
+
+\emph{Step 2 (add).}
+\[
+y(x)=x^5+\frac3{x^2}-6\cos\frac x2+C,\qquad 0<x<\infty .
+\]
+%@ b3 | ANT(x**5+3/x**2-6*cos(x/2), 5*x**4-6/x**3+3*sin(x/2), [Q(1,2),Q(3,1),Q(7,3)]) == 0 | 6\cos\frac x2+C,\qquad 0<x<\infty .
+
+\emph{Constant and interval.} No condition is given, so $C$ is free; the interval is $(0,\infty)$.
+
+\emph{Conclusion.} The general solution on $(0,\infty)$ is the formula of Step 2.
+
+\emph{Check.} $y'=5x^4+3(-2)x^{-3}-6\bigl(-\sin\frac x2\bigr)\cdot\frac12=5x^4-6x^{-3}+3\sin\frac x2$.
+%@ b3-c | 3*(-2) == -6 and 6*Q(1,2) == 3 | frac12=5x^4-6x^{-3}+3\sin\frac x2$.
 \end{exmp}
 
 \begin{exmp}{A third-order equation}{b4}
 Find the general solution of $y'''(t)=24t-6$ and the solution with $y(1)=2$, $y'(1)=-1$, $y''(1)=6$.
 
-\textbf{Solution.} Integrate three times: $y''=12t^2-6t+C_1$; $y'=4t^3-3t^2+C_1t+C_2$; $y=t^4-t^3+\frac{C_1}2t^2+C_2t+C_3$. Three integrations, three constants (Theorem~\ref{thm:nth}). Conditions: $y''(1)=12-6+C_1=6$ gives $C_1=0$; $y'(1)=4-3+0+C_2=-1$ gives $C_2=-2$; $y(1)=1-1+0-2+C_3=2$ gives $C_3=4$. So $y(t)=t^4-t^3-2t+4$. Check: $y'=4t^3-3t^2-2$, $y''=12t^2-6t$, $y'''=24t-6$, and $y(1)=2$, $y'(1)=-1$, $y''(1)=6$.
-%@ b4 | simplify(diff(t**4-t**3-2*t+4,t,3) - (24*t-6)) == 0 and (t**4-t**3-2*t+4).subs(t,1) == 2 and diff(t**4-t**3-2*t+4,t).subs(t,1) == -1 and diff(t**4-t**3-2*t+4,t,2).subs(t,1) == 6 | $y'''=24t-6$, and $y(1)=2$, $y'(1)=-1$, $y''(1)=6$.
+\textbf{Solution.} \emph{Asked:} all solutions, then the one with three given values at $t=1$.
+
+\emph{Why this method.} The right side depends on $t$ only; three integrations solve it, and Theorem~\ref{thm:nth} says that three conditions fix it. \emph{Hypotheses:} $24t-6$ is continuous everywhere.
+
+\medskip\emph{Step 1 (integrate three times).}
+\begin{align*}
+y''&=\int(24t-6)\,dt=12t^2-6t+C_1\\
+y'&=\int(12t^2-6t+C_1)\,dt=4t^3-3t^2+C_1t+C_2\\
+y&=\int y'\,dt=t^4-t^3+\frac{C_1}2t^2+C_2t+C_3
+\end{align*}
+%@ b4-i | simplify(diff(t**4-t**3+a*t**2/2+b*t+c,t,3) - (24*t-6)) == 0 | ,dt=t^4-t^3+\frac{C_1}2t^2+C_2t+C_3
+
+\emph{Step 2 (constants, one at a time).}
+\begin{align*}
+y''(1)&=12-6+C_1=6 & &\Rightarrow\ C_1=0\\
+y'(1)&=4-3+0+C_2=-1 & &\Rightarrow\ C_2=-2\\
+y(1)&=1-1+0-2+C_3=2 & &\Rightarrow\ C_3=4
+\end{align*}
+%@ b4-c | 12-6+0 == 6 and 4-3-2 == -1 and 1-1-2+4 == 2 | 1-1+0-2+C_3=2 & &\Rightarrow\ C_3=4
+
+\emph{Step 3 (interval).} A polynomial solves the equation on $(-\infty,\infty)$.
+
+\emph{Conclusion.} General solution $t^4-t^3+\frac{C_1}2t^2+C_2t+C_3$; the IVP has the solution
+\[
+y(t)=t^4-t^3-2t+4 .
+\]
+
+\emph{Check.} $y'=4t^3-3t^2-2$, $y''=12t^2-6t$, $y'''=24t-6$, and $y(1)=2$, $y'(1)=-1$, $y''(1)=6$.
+%@ b4 | simplify(diff(t**4-t**3-2*t+4,t,3) - (24*t-6)) == 0 and (t**4-t**3-2*t+4).subs(t,1) == 2 and diff(t**4-t**3-2*t+4,t).subs(t,1) == -1 and diff(t**4-t**3-2*t+4,t,2).subs(t,1) == 6 | and $y(1)=2$, $y'(1)=-1$, $y''(1)=6$.
+\begin{center}
+\begin{tikzpicture}[x=2.6cm,y=0.48cm]
+  \draw[->] (-0.8,0) -- (2.4,0) node[right] {$t$};
+  \draw[->] (0,-0.5) -- (0,9) node[above] {$y$};
+  \draw[very thick,blue!70!black,domain=-0.5:2,samples=60,variable=\t] plot ({\t},{\t*\t*\t*\t-\t*\t*\t-2*\t+4});
+  \draw[thick,red!70!black] (0.4,2.6) -- (1.6,1.4);
+  \fill (1,2) circle (1.7pt) node[above,font=\small] {$(1,2)$};
+%@ g-b4-p | 1-1-2+4 == 2 | ) node[above,font=\small] {$(1,2)$};
+  \fill (0,4) circle (1.5pt) node[above right,font=\small] {$4$};
+%@ g-b4-q | 0-0-0+4 == 4 | node[above right,font=\small] {$4$};
+  \node[font=\small,red!70!black,below] at (1.6,1.4) {slope $-1$};
+%@ g-b4-s | 4-3-2 == -1 | ,below] at (1.6,1.4) {slope $-1$};
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} The solution of the IVP, with its tangent line at $t=1$.}
+\end{center}
 \end{exmp}
 
 \subsection*{Group 3: Initial value problems}
@@ -461,20 +1130,92 @@ Find the general solution of $y'''(t)=24t-6$ and the solution with $y(1)=2$, $y'
 \begin{exmp}{A logarithmic solution}{b5}
 Solve $y'(x)=\dfrac{6x}{x^2+1}$, $y(0)=2$.
 
-\textbf{Solution.} With $u=x^2+1$, $du=2x\,dx$ (Theorem~\ref{8.1-thm:subst}): $\int\frac{6x}{x^2+1}\,dx=3\int\frac{du}u=3\ln u+C=3\ln(x^2+1)+C$ (no absolute value, since $x^2+1>0$). The condition: $y(0)=3\ln1+C=C=2$. So $y(x)=3\ln(x^2+1)+2$, on $(-\infty,\infty)$. Check: $y'=3\cdot\frac{2x}{x^2+1}=\frac{6x}{x^2+1}$.
-%@ b5 | ANT(3*log(x**2+1)+2, 6*x/(x**2+1), [Q(1,2),Q(3,1),Q(-2,1)]) == 0 and 3*log(1)+2 == 2 | So $y(x)=3\ln(x^2+1)+2$, on $(-\infty,\infty)$. Check: $y'=3\cdot\frac{2x}{x^2+1}=\frac{6x}{x^2+1}$.
+\textbf{Solution.} \emph{Asked:} the solution through $(0,2)$.
+
+\emph{Why this method.} The right side is a function of $x$ only, and its numerator is a multiple of the derivative of the denominator, so substitution works; partial fractions is not needed ($x^2+1$ does not factor over the reals). \emph{Hypotheses:} the right side is continuous everywhere, since $x^2+1\ge1$.
+
+\medskip\emph{Step 1 (integrate by substitution, Theorem~\ref{8.1-thm:subst}).}
+\begin{align*}
+u&=x^2+1,\quad du=2x\,dx &&\text{(substitution)}\\
+\int\frac{6x}{x^2+1}\,dx&=3\int\frac{du}u &&\text{($6x\,dx=3\,du$)}\\
+&=3\ln u+C=3\ln(x^2+1)+C &&\text{($u>0$, so no absolute value)}
+\end{align*}
+%@ b5-i | ANT(3*log(x**2+1), 6*x/(x**2+1), [Q(1,2),Q(3,1)]) == 0 | text{($u>0$, so no absolute value)}
+
+\emph{Step 2 (constant).} $y(0)=3\ln1+C=C=2$.
+%@ b5-c | 3*log(1)+2 == 2 | 2 (constant).} $y(0)=3\ln1+C=C=2$.
+
+\emph{Step 3 (interval).} $(-\infty,\infty)$.
+
+\emph{Conclusion.} $y(x)=3\ln(x^2+1)+2$ for all real $x$.
+
+\emph{Check.} $y'=3\cdot\frac{2x}{x^2+1}=\frac{6x}{x^2+1}$; the graph is even and lowest at $(0,2)$, where $y'=0$.
+%@ b5 | ANT(3*log(x**2+1)+2, 6*x/(x**2+1), [Q(1,2),Q(3,1),Q(-2,1)]) == 0 and 3*log(1)+2 == 2 | and lowest at $(0,2)$, where $y'=0$.
+\begin{center}
+\begin{tikzpicture}[x=1.3cm,y=0.33cm]
+  \draw[->] (-3.4,0) -- (3.5,0) node[right] {$x$};
+  \draw[->] (0,-0.8) -- (0,10.5) node[above] {$y$};
+  \draw[very thick,blue!70!black,domain=-3:3,samples=80,variable=\x] plot ({\x},{3*ln(\x*\x+1)+2});
+  \fill (0,2) circle (1.7pt) node[below right,font=\small] {$(0,2)$};
+%@ g-b5-p | 3*log(0+1)+2 == 2 | below right,font=\small] {$(0,2)$};
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} $y=3\ln(x^2+1)+2$.}
+\end{center}
 \end{exmp}
 
 \begin{exmp}{A second-order problem with integration by parts}{b6}
 Solve $y''(t)=te^{-t}$, $y(0)=1$, $y'(0)=0$.
 
-\textbf{Solution.} \emph{First integration.} By parts (Theorem~\ref{8.2-thm:parts}) with $u=t$, $dv=e^{-t}dt$: $\int te^{-t}dt=-te^{-t}+\int e^{-t}dt=-te^{-t}-e^{-t}=-(t+1)e^{-t}$. So $y'=-(t+1)e^{-t}+C_1$, and $y'(0)=-1+C_1=0$ gives $C_1=1$: $y'=1-(t+1)e^{-t}$.
-\emph{Second integration.} $\int(t+1)e^{-t}dt=-(t+1)e^{-t}+\int e^{-t}dt=-(t+2)e^{-t}$ (parts again, $u=t+1$). So $y=t+(t+2)e^{-t}+C_2$, and $y(0)=0+2+C_2=1$ gives $C_2=-1$:
+\textbf{Solution.} \emph{Asked:} the solution of a second-order IVP.
+
+\emph{Why this method.} The right side depends on $t$ only, so we integrate twice; the product $te^{-t}$ calls for integration by parts (no substitution removes the factor $t$). \emph{Hypotheses:} $te^{-t}$ is continuous everywhere.
+
+\medskip\emph{Step 1 (first integration, by parts, Theorem~\ref{8.2-thm:parts}).}
+\begin{align*}
+u&=t,\ dv=e^{-t}dt,\ du=dt,\ v=-e^{-t} &&\text{(parts)}\\
+\int te^{-t}dt&=-te^{-t}+\int e^{-t}dt\\
+&=-te^{-t}-e^{-t}=-(t+1)e^{-t}
+\end{align*}
+%@ b6-i1 | ANT(-(x+1)*exp(-x), x*exp(-x), [Q(1,2),Q(3,1)]) == 0 | &=-te^{-t}-e^{-t}=-(t+1)e^{-t}
+
+\emph{Step 2 (first constant).} $y'=-(t+1)e^{-t}+C_1$, and $y'(0)=-1+C_1=0$ gives $C_1=1$:
+\[
+y'(t)=1-(t+1)e^{-t}.
+\]
+%@ b6-c1 | -1+1 == 0 | y'(t)=1-(t+1)e^{-t}.
+
+\emph{Step 3 (second integration).}
+\begin{align*}
+\int(t+1)e^{-t}dt&=-(t+1)e^{-t}+\int e^{-t}dt &&\text{(parts, $u=t+1$)}\\
+&=-(t+2)e^{-t}
+\end{align*}
+%@ b6-i2 | ANT(-(x+2)*exp(-x), (x+1)*exp(-x), [Q(1,2),Q(3,1)]) == 0 | &=-(t+2)e^{-t}
+
+\emph{Step 4 (second constant).} $y=\int y'\,dt=t+(t+2)e^{-t}+C_2$, and $y(0)=0+2+C_2=1$ gives $C_2=-1$.
+%@ b6-c2 | 0+2-1 == 1 | and $y(0)=0+2+C_2=1$ gives $C_2=-1$.
+
+\emph{Step 5 (interval).} $(-\infty,\infty)$.
+
+\emph{Conclusion.}
 \[
 y(t)=t+(t+2)e^{-t}-1 .
 \]
-Check: $y'=1+e^{-t}-(t+2)e^{-t}=1-(t+1)e^{-t}$ and $y''=-e^{-t}+(t+1)e^{-t}=te^{-t}$; $y(0)=2-1=1$ and $y'(0)=1-1=0$.
-%@ b6 | simplify(diff(t+(t+2)*exp(-t)-1,t,2) - t*exp(-t)) == 0 and (t+(t+2)*exp(-t)-1).subs(t,0) == 1 and diff(t+(t+2)*exp(-t)-1,t).subs(t,0) == 0 | and $y''=-e^{-t}+(t+1)e^{-t}=te^{-t}$; $y(0)=2-1=1$ and $y'(0)=1-1=0$.
+
+\emph{Check.} $y'=1+e^{-t}-(t+2)e^{-t}=1-(t+1)e^{-t}$ and $y''=-e^{-t}+(t+1)e^{-t}=te^{-t}$; $y(0)=2-1=1$ and $y'(0)=1-1=0$. For large $t$ the term $(t+2)e^{-t}\to0$, so the graph approaches the line $y=t-1$.
+%@ b6 | simplify(diff(t+(t+2)*exp(-t)-1,t,2) - t*exp(-t)) == 0 and (t+(t+2)*exp(-t)-1).subs(t,0) == 1 and diff(t+(t+2)*exp(-t)-1,t).subs(t,0) == 0 and limit((t+2)*exp(-t),t,oo) == 0 | graph approaches the line $y=t-1$.
+\begin{center}
+\begin{tikzpicture}[x=1.6cm,y=1.1cm]
+  \draw[->] (-0.9,0) -- (4.6,0) node[right] {$t$};
+  \draw[->] (0,-1.4) -- (0,3.6) node[above] {$y$};
+  \draw[thin,dashed,gray] (0,-1) -- (4.2,3.2);
+  \draw[very thick,blue!70!black,domain=-0.6:4.2,samples=60,variable=\t] plot ({\t},{\t+(\t+2)*exp(-\t)-1});
+  \fill (0,1) circle (1.7pt) node[above left,font=\small] {$(0,1)$};
+%@ g-b6-p | 0+(0+2)*exp(0)-1 == 1 | [above left,font=\small] {$(0,1)$};
+  \node[font=\small,right] at (3.2,1.9) {$y=t-1$};
+%@ g-b6-l | Q(16,5)-1 == Q(11,5) | small,right] at (3.2,1.9) {$y=t-1$};
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} The solution has a horizontal tangent at $(0,1)$ and approaches $y=t-1$.}
+\end{center}
 \end{exmp}
 
 \subsection*{Group 4: Domains}
@@ -482,19 +1223,96 @@ Check: $y'=1+e^{-t}-(t+2)e^{-t}=1-(t+1)e^{-t}$ and $y''=-e^{-t}+(t+1)e^{-t}=te^{
 \begin{exmp}{A rational right side}{b7}
 Solve $y'(x)=\dfrac1{x^2-4}$, $y(3)=0$, and find the domain.
 
-\textbf{Solution.} By partial fractions (Section~8.5), $\dfrac1{x^2-4}=\dfrac14\left(\dfrac1{x-2}-\dfrac1{x+2}\right)$, because $\frac14\cdot\frac{(x+2)-(x-2)}{x^2-4}=\frac14\cdot\frac4{x^2-4}$. Hence $y=\frac14\ln\abs{x-2}-\frac14\ln\abs{x+2}+C=\frac14\ln\left|\frac{x-2}{x+2}\right|+C$. The condition: $y(3)=\frac14\ln\frac15+C=0$, so $C=\frac14\ln5$. For $x>2$ the quotient is positive, so
+\textbf{Solution.} \emph{Asked:} the solution with $y(3)=0$ and its largest interval.
+
+\emph{Why this method.} The right side depends on $x$ only and is a rational function whose denominator factors into two linear factors, so partial fractions applies; a substitution $u=x^2-4$ fails because there is no factor $x$ in the numerator. \emph{Hypotheses:} $1/(x^2-4)$ is continuous except at $x=\pm2$; $x_0=3$ lies in $(2,\infty)$.
+
+\medskip\emph{Step 1 (decompose, Section~8.5).}
+\begin{align*}
+\frac1{(x-2)(x+2)}&=\frac{\alpha}{x-2}+\frac{\beta}{x+2}\\
+1&=\alpha(x+2)+\beta(x-2)\\
+x=2:&\quad 1=4\alpha,\ \alpha=\tfrac14;\qquad x=-2:\quad 1=-4\beta,\ \beta=-\tfrac14
+\end{align*}
+%@ b7-pf | expand(Q(1,4)*((x+2)-(x-2))-1) == 0 | 2:\quad 1=-4\beta,\ \beta=-\tfrac14
+
+\emph{Step 2 (integrate).}
 \[
-y(x)=\frac14\ln\frac{5(x-2)}{x+2} .
+y=\frac14\ln\abs{x-2}-\frac14\ln\abs{x+2}+C=\frac14\ln\left|\frac{x-2}{x+2}\right|+C .
 \]
-The right side is undefined at $x=\pm2$, and $x_0=3$ lies in $(2,\infty)$, so the domain is $(2,\infty)$. Check: $y'=\frac14\left(\frac1{x-2}-\frac1{x+2}\right)=\frac1{x^2-4}$.
-%@ b7 | ANT(log(5*(x-2)/(x+2))/4, 1/(x**2-4), [Q(3,1),Q(5,2),Q(7,1)]) == 0 and NUM(log(5*(3-2)/(3+2))/4, 0) == 0 and expand(Q(1,4)*((x+2)-(x-2))-1) == 0 | Check: $y'=\frac14\left(\frac1{x-2}-\frac1{x+2}\right)=\frac1{x^2-4}$.
+%@ b7-i | ANT(log((x-2)/(x+2))/4, 1/(x**2-4), [Q(3,1),Q(5,1)]) == 0 | \ln\left|\frac{x-2}{x+2}\right|+C .
+
+\emph{Step 3 (constant).} $y(3)=\frac14\ln\frac15+C=0$, so $C=-\frac14\ln\frac15=\frac14\ln5$.
+%@ b7-c | NUM(log(Q(1,5))/4+log(5)/4, 0) == 0 | $C=-\frac14\ln\frac15=\frac14\ln5$.
+
+\emph{Step 4 (simplify and interval).} For $x>2$ the quotient is positive, so the bars can be dropped:
+\[
+y(x)=\frac14\ln\frac{5(x-2)}{x+2},\qquad 2<x<\infty .
+\]
+The interval cannot reach $x=2$, where the right side is undefined.
+
+\emph{Conclusion.} The solution is the formula above on $(2,\infty)$.
+
+\emph{Check.} $y'=\frac14\left(\frac1{x-2}-\frac1{x+2}\right)=\frac1{x^2-4}$. As $x\to2^+$, $y\to-\infty$; as $x\to\infty$, $y\to\frac14\ln5\approx0.402$.
+%@ b7 | ANT(log(5*(x-2)/(x+2))/4, 1/(x**2-4), [Q(3,1),Q(5,2),Q(7,1)]) == 0 and NUM(log(5*(3-2)/(3+2))/4, 0) == 0 and limit(log(5*(x-2)/(x+2))/4,x,2,'+') == -oo and abs((log(5)/4).evalf(30)-Q(402,1000)) < Q(1,1000) | $, $y\to\frac14\ln5\approx0.402$.
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=2.3cm]
+  \draw[->] (-0.3,0) -- (9.6,0) node[right] {$x$};
+  \draw[->] (0,-1.3) -- (0,0.75) node[above] {$y$};
+  \draw[thin,dashed,gray] (2,-1.25) -- (2,0.65);
+  \draw[thin,dashed,gray] (0,0.4024) -- (9,0.4024);
+  \draw[very thick,blue!70!black,domain=2.013:9,samples=200,variable=\x] plot ({\x},{0.25*ln(5*(\x-2)/(\x+2))});
+  \fill (3,0) circle (1.7pt) node[below right,font=\small] {$(3,0)$};
+%@ g-b7-p | log(5*(3-2)/Integer(3+2)) == 0 | below right,font=\small] {$(3,0)$};
+  \node[font=\small,left] at (2,-1.1) {$x=2$};
+%@ g-b7-a | 2-2 == 0 | =\small,left] at (2,-1.1) {$x=2$};
+  \node[font=\small,above] at (8,0.4) {$y\approx0.40$};
+%@ g-b7-h | abs((log(5)/4).evalf(30)-Q(40,100)) < Q(1,100) | above] at (8,0.4) {$y\approx0.40$};
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} The solution lives to the right of the line $x=2$.}
+\end{center}
 \end{exmp}
 
 \begin{exmp}{A secant derivative}{b8}
 Solve $y'(t)=3\sec t\tan t$, $y(2\pi)=5$, and find the domain.
 
-\textbf{Solution.} Since $\frac d{dt}\sec t=\sec t\tan t$, $y=3\sec t+C$. The condition: $y(2\pi)=3\sec2\pi+C=3+C=5$, so $C=2$ and $y(t)=3\sec t+2$. Check: $y'=3\sec t\tan t$. Now $\sec t$ is undefined where $\cos t=0$, at $t=\frac{3\pi}2$ and $\frac{5\pi}2$ among others; $2\pi$ lies between them, so the domain is $\left(\frac{3\pi}2,\frac{5\pi}2\right)$.
-%@ b8 | ANT(3*sec(x)+2, 3*sec(x)*tan(x), [Q(1,2),Q(3,1),Q(5,1)]) == 0 and 3*sec(2*pi)+2 == 5 and cos(3*pi/2) == 0 and cos(5*pi/2) == 0 | so the domain is $\left(\frac{3\pi}2,\frac{5\pi}2\right)$.
+\textbf{Solution.} \emph{Asked:} the solution with $y(2\pi)=5$ and its domain.
+
+\emph{Why this method.} The right side is $3$ times the derivative of $\sec t$, so no substitution is needed. \emph{Hypotheses:} $3\sec t\tan t$ is continuous where $\cos t\ne0$, in particular on an interval around $2\pi$.
+
+\medskip\emph{Step 1 (integrate).} Since $\frac d{dt}\sec t=\sec t\tan t$,
+\[
+y=3\sec t+C .
+\]
+%@ b8-i | ANT(3*sec(x), 3*sec(x)*tan(x), [Q(1,2),Q(3,1)]) == 0 | y=3\sec t+C .
+
+\emph{Step 2 (constant).} $\sec2\pi=1/\cos2\pi=1$, so $y(2\pi)=3+C=5$ and $C=2$.
+%@ b8-c | 3*sec(2*pi)+2 == 5 | pi=1$, so $y(2\pi)=3+C=5$ and $C=2$.
+
+\emph{Step 3 (interval).} $\sec t$ is undefined at $t=\frac{3\pi}2$ and at $t=\frac{5\pi}2$ (both have $\cos t=0$), and it is defined between them. Since $\frac{3\pi}2<2\pi<\frac{5\pi}2$, the domain is $\left(\frac{3\pi}2,\frac{5\pi}2\right)$.
+
+\emph{Conclusion.} $y(t)=3\sec t+2$ on $\left(\frac{3\pi}2,\frac{5\pi}2\right)$.
+
+\emph{Check.} $y'=3\sec t\tan t$ and $y(2\pi)=5$.
+%@ b8 | ANT(3*sec(x)+2, 3*sec(x)*tan(x), [Q(1,2),Q(3,1),Q(5,1)]) == 0 and 3*sec(2*pi)+2 == 5 and cos(3*pi/2) == 0 and cos(5*pi/2) == 0 | $y'=3\sec t\tan t$ and $y(2\pi)=5$.
+\begin{center}
+\begin{tikzpicture}[x=1.3cm,y=0.3cm]
+  \draw[->] (-0.3,0) -- (8.6,0) node[right] {$t$};
+  \draw[->] (0,-1) -- (0,17) node[above] {$y$};
+  \draw[thin,dashed,gray] (4.7124,0) -- (4.7124,16);
+  \draw[thin,dashed,gray] (7.854,0) -- (7.854,16);
+  \begin{scope}
+    \clip (4.6,0) rectangle (8,16);
+    \draw[very thick,blue!70!black,domain=4.93:7.63,samples=100,variable=\t] plot ({\t},{3/cos(\t r)+2});
+  \end{scope}
+  \fill (6.2832,5) circle (1.7pt) node[above,font=\small] {$(2\pi,5)$};
+%@ g-b8-p | 3/cos(2*pi)+2 == 5 | node[above,font=\small] {$(2\pi,5)$};
+  \node[font=\small,below] at (4.7124,0) {$3\pi/2$};
+%@ g-b8-a | cos(3*pi/2) == 0 | ,below] at (4.7124,0) {$3\pi/2$};
+  \node[font=\small,below] at (7.854,0) {$5\pi/2$};
+%@ g-b8-b | cos(5*pi/2) == 0 | small,below] at (7.854,0) {$5\pi/2$};
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} Only the branch between the two asymptotes contains the point $(2\pi,5)$.}
+\end{center}
 \end{exmp}
 
 \subsection*{Group 5: Motion under gravity}
@@ -502,15 +1320,106 @@ Solve $y'(t)=3\sec t\tan t$, $y(2\pi)=5$, and find the domain.
 \begin{exmp}{A stone thrown down a cliff}{b9}
 A stone is thrown downward with initial speed $4.9$ m/s from the top of a $100$ m cliff. Find $s(t)$ (height above the ground), the time it hits the ground, and its speed then.
 
-\textbf{Solution.} Upward is positive, so $v_0=-4.9$ and $s_0=100$. By Example~\ref{ex:e8}, $s(t)=-4.9t^2-4.9t+100$ and $v(t)=-9.8t-4.9$. Impact: $s=0$, so $4.9t^2+4.9t-100=0$, that is $t^2+t-\frac{1000}{49}=0$. By the quadratic formula the positive root is $t=\dfrac{-1+\sqrt{1+4000/49}}2=\dfrac{-7+\sqrt{4049}}{14}\approx4.05$ s. The velocity then is $v\approx-9.8(4.045)-4.9\approx-44.5$ m/s: the speed is about $44.5$ m/s.
-%@ b9 | simplify(-Q(49,10)*((-7+sqrt(4049))/14)**2-Q(49,10)*(-7+sqrt(4049))/14+100) == 0 and abs(((-Q(98,10))*((-7+sqrt(4049))/14)-Q(49,10)).evalf(30)+Q(4454,100)) < Q(1,100) | The velocity then is $v\approx-9.8(4.045)-4.9\approx-44.5$ m/s: the speed is about $44.5$ m/s.
+\textbf{Solution.} \emph{Asked:} $s(t)$ in metres, the impact time (s) and the speed (m/s) at impact.
+
+\emph{Why this method.} The equation is $s''=-9.8$ with two initial conditions, solved by two integrations (Theorem~\ref{thm:nth}). The stone is thrown \emph{downward}, so $v_0<0$; Example~\ref{ex:e8} assumed $v_0>0$, therefore we integrate again here instead of quoting its domain.
+
+\medskip\emph{Step 1 (data).} Upward is positive: $s(0)=100$, $s'(0)=-4.9$.
+
+\emph{Step 2 (integrate twice).}
+\begin{align*}
+s'(t)&=-9.8t+C_1,\quad C_1=-4.9\\
+s(t)&=-4.9t^2-4.9t+C_2,\quad C_2=100
+\end{align*}
+%@ b9-s | simplify(diff(-Q(49,10)*t**2-Q(49,10)*t+100,t,2)+Q(98,10)) == 0 and diff(-Q(49,10)*t**2-Q(49,10)*t+100,t).subs(t,0) == -Q(49,10) | (t)&=-4.9t^2-4.9t+C_2,\quad C_2=100
+
+\emph{Step 3 (impact: $s=0$).}
+\begin{align*}
+4.9t^2+4.9t-100&=0 &&\text{(multiply by $-1$)}\\
+t^2+t-\frac{1000}{49}&=0 &&\text{(divide by $4.9$)}\\
+t&=\frac{-1\pm\sqrt{1+4000/49}}2=\frac{-7\pm\sqrt{4049}}{14} &&\text{(quadratic formula)}
+\end{align*}
+%@ b9-q | Integer(100)/Q(49,10) == Q(1000,49) and NUM((-1+sqrt(1+Q(4000,49)))/2, (-7+sqrt(4049))/14) == 0 | }}{14} &&\text{(quadratic formula)}
+Only the root with $+$ is positive: $t\approx4.05$ s.
+
+\emph{Step 4 (speed).}
+\[
+s'(t)\approx-9.8(4.045)-4.9\approx-44.5\ \text{m/s}.
+\]
+%@ b9 | simplify(-Q(49,10)*((-7+sqrt(4049))/14)**2-Q(49,10)*(-7+sqrt(4049))/14+100) == 0 and abs(((-Q(98,10))*((-7+sqrt(4049))/14)-Q(49,10)).evalf(30)+Q(4454,100)) < Q(1,100) | 4.045)-4.9\approx-44.5\ \text{m/s}.
+
+\emph{Interval.} The model holds for $0\le t\le\frac{-7+\sqrt{4049}}{14}$.
+
+\emph{Conclusion.} $s(t)=-4.9t^2-4.9t+100$; the stone hits the ground after about $4.05$ s with speed about $44.5$ m/s.
+
+\emph{Check.} Without the throw, a fall of $100$ m would take $\sqrt{100/4.9}\approx4.5$ s; the downward throw makes it shorter, as it should.
+%@ b9-chk | abs(sqrt(100/Q(49,10)).evalf(30)-Q(45,10)) < Q(1,10) and abs(((-7+sqrt(4049))/14).evalf(30)-Q(405,100)) < Q(1,100) | throw makes it shorter, as it should.
+\begin{center}
+\begin{tikzpicture}[x=2.0cm,y=0.038cm]
+  \draw[->] (-0.3,0) -- (4.9,0) node[right] {$t$ (s)};
+  \draw[->] (0,-6) -- (0,120) node[above] {$s$ (m)};
+  \draw[very thick,blue!70!black,domain=0:4.0451,samples=50,variable=\t] plot ({\t},{-4.9*\t*\t-4.9*\t+100});
+  \fill (0,100) circle (1.7pt) node[left,font=\small] {$100$};
+%@ g-b9-a | -Q(49,10)*0-Q(49,10)*0+100 == 100 | pt) node[left,font=\small] {$100$};
+  \fill (4.0451,0) circle (1.7pt) node[below,font=\small] {$4.05$};
+%@ g-b9-b | abs(((-7+sqrt(4049))/14).evalf(30)-Q(40451,10000)) < Q(1,1000) | ) node[below,font=\small] {$4.05$};
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} Height against time for the stone thrown down the cliff.}
+\end{center}
 \end{exmp}
 
 \begin{exmp}{The same launch on two planets}{b10}
 A rover throws a stone upward at $14.7$ m/s from the ground on Earth ($g=9.8$) and on Mars ($g=3.7$ m/s$^2$). Compare the times and heights of the highest points and the landing times.
 
-\textbf{Solution.} With $s''=-g$, $s(0)=0$, $s'(0)=v_0$ the solution is $s=-\frac g2t^2+v_0t$ (as in Example~\ref{ex:e8} with $g$ in place of $9.8$). The peak is at $t=\frac{v_0}g$ with height $\frac{v_0^2}{2g}$; the landing time is $\frac{2v_0}g$ ($s=t\left(v_0-\frac g2t\right)=0$). Earth: peak at $\frac{14.7}{9.8}=1.5$ s, height $\frac{14.7^2}{19.6}=11.025$ m, landing at $3$ s. Mars: peak at $\frac{14.7}{3.7}\approx3.97$ s, height $\frac{14.7^2}{7.4}\approx29.2$ m, landing at about $7.95$ s. The height is inversely proportional to $g$: Mars' $g$ is smaller by the factor $\frac{3.7}{9.8}$, so the stone goes $\frac{9.8}{3.7}\approx2.65$ times higher.
-%@ b10 | Q(147,10)/Q(98,10) == Q(3,2) and Q(147,10)**2/Q(196,10) == Q(21609,1960) and Q(21609,1960) == Q(11025,1000) and abs((Q(147,10)**2/Q(74,10)).evalf(30)-Q(292,10)) < Q(1,10) and abs((Q(98,10)/Q(37,10)).evalf(30)-Q(265,100)) < Q(1,100) | so the stone goes $\frac{9.8}{3.7}\approx2.65$ times higher.
+\textbf{Solution.} \emph{Asked:} peak time and height and landing time on each planet, and a comparison.
+
+\emph{Why this method.} Solve once with a general $g>0$, then substitute the two values. Here $v_0=14.7>0$ and $s_0=0$.
+
+\medskip\emph{Step 1 (integrate).} $s''=-g$, $s'(0)=v_0$, $s(0)=0$ give
+\[
+s'(t)=-gt+v_0,\qquad s(t)=-\frac g2t^2+v_0t .
+\]
+%@ b10-s | simplify(diff(-a*t**2/2+b*t,t,2)+a) == 0 and diff(-a*t**2/2+b*t,t).subs(t,0) == b | v_0,\qquad s(t)=-\frac g2t^2+v_0t .
+
+\emph{Step 2 (general results).}
+\begin{align*}
+s'(t)=0&\ \Rightarrow\ t=\frac{v_0}g &&\text{(peak time)}\\
+s\!\left(\frac{v_0}g\right)&=-\frac{v_0^2}{2g}+\frac{v_0^2}g=\frac{v_0^2}{2g} &&\text{(peak height)}\\
+s=t\left(v_0-\frac g2t\right)=0&\ \Rightarrow\ t=\frac{2v_0}g &&\text{(landing)}
+\end{align*}
+%@ b10-g | simplify(-a/2*(b/a)**2+b*(b/a) - b**2/(2*a)) == 0 | \ t=\frac{2v_0}g &&\text{(landing)}
+
+\emph{Step 3 (Earth, $g=9.8$).} Peak at $\frac{14.7}{9.8}=1.5$ s, height $\frac{14.7^2}{19.6}=11.025$ m, landing at $3$ s.
+%@ b10-e | Q(147,10)/Q(98,10) == Q(3,2) and Q(147,10)**2/Q(196,10) == Q(11025,1000) | {19.6}=11.025$ m, landing at $3$ s.
+
+\emph{Step 4 (Mars, $g=3.7$).} Peak at $\frac{14.7}{3.7}\approx3.97$ s, height $\frac{14.7^2}{7.4}\approx29.2$ m, landing at about $7.95$ s.
+%@ b10-m | abs((Q(147,10)/Q(37,10)).evalf(30)-Q(397,100)) < Q(1,100) and abs((2*Q(147,10)/Q(37,10)).evalf(30)-Q(795,100)) < Q(1,100) | 29.2$ m, landing at about $7.95$ s.
+
+\emph{Interval.} $0\le t\le 2v_0/g$: $[0,3]$ on Earth, about $[0,7.95]$ on Mars.
+
+\emph{Conclusion.} The height is inversely proportional to $g$, so on Mars the stone goes $\frac{9.8}{3.7}\approx2.65$ times higher and also stays aloft that many times longer.
+
+\emph{Check.} $11.025\times2.65\approx29.2$.
+%@ b10 | Q(147,10)/Q(98,10) == Q(3,2) and Q(147,10)**2/Q(196,10) == Q(21609,1960) and Q(21609,1960) == Q(11025,1000) and abs((Q(147,10)**2/Q(74,10)).evalf(30)-Q(292,10)) < Q(1,10) and abs((Q(98,10)/Q(37,10)).evalf(30)-Q(265,100)) < Q(1,100) | .} $11.025\times2.65\approx29.2$.
+\begin{center}
+\begin{tikzpicture}[x=1.2cm,y=0.13cm]
+  \draw[->] (-0.3,0) -- (9,0) node[right] {$t$ (s)};
+  \draw[->] (0,-2) -- (0,35) node[above] {$s$ (m)};
+  \draw[very thick,blue!70!black,domain=0:3,samples=40,variable=\t] plot ({\t},{-4.9*\t*\t+14.7*\t});
+  \draw[very thick,red!70!black,domain=0:7.9459,samples=60,variable=\t] plot ({\t},{-1.85*\t*\t+14.7*\t});
+  \fill (1.5,11.025) circle (1.6pt) node[below,font=\small] {$(1.5,11.0)$};
+%@ g-b10-a | -Q(49,10)*Q(3,2)**2+Q(147,10)*Q(3,2) == Q(11025,1000) | [below,font=\small] {$(1.5,11.0)$};
+  \fill (3.973,29.2) circle (1.6pt) node[above,font=\small] {$(3.97,29.2)$};
+%@ g-b10-b | abs((Q(147,10)**2/Q(74,10)).evalf(30)-Q(292,10)) < Q(1,10) | above,font=\small] {$(3.97,29.2)$};
+  \fill (3,0) circle (1.6pt) node[below,font=\small] {$3$};
+%@ g-b10-c | -Q(49,10)*9+Q(147,10)*3 == 0 | 6pt) node[below,font=\small] {$3$};
+  \fill (7.9459,0) circle (1.6pt) node[below,font=\small] {$7.95$};
+%@ g-b10-d | abs((2*Q(147,10)/Q(37,10)).evalf(30)-Q(79459,10000)) < Q(1,1000) | ) node[below,font=\small] {$7.95$};
+  \node[font=\small,blue!70!black] at (1.5,4) {Earth};
+  \node[font=\small,red!70!black] at (6.9,21) {Mars};
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} The same launch on Earth and on Mars.}
+\end{center}
 \end{exmp}
 
 \subsection*{Group 6: Models checked by substitution}
@@ -518,15 +1427,113 @@ A rover throws a stone upward at $14.7$ m/s from the ground on Earth ($g=9.8$) a
 \begin{exmp}{Newton's law of cooling}{b11}
 The temperature $T(t)$ of a cup of coffee in a room at $A=22^\circ$C obeys $T'=-k(T-A)$. (a) Verify that $T(t)=(T_0-A)e^{-kt}+A$ solves it with $T(0)=T_0$. (b) With $T_0=90$ and $k=0.1$ per minute, when does the coffee reach $40^\circ$C?
 
-\textbf{Solution.} (a) $T'(t)=-k(T_0-A)e^{-kt}$ and $-k(T-A)=-k(T_0-A)e^{-kt}$: equal. And $T(0)=T_0-A+A=T_0$. (b) $T(t)=68e^{-0.1t}+22=40$ gives $e^{-0.1t}=\frac{18}{68}=\frac9{34}$, so $t=10\ln\frac{34}9\approx13.3$ minutes. As $t\to\infty$, $T\to22$.
-%@ b11 | simplify(diff((a-b)*exp(-k*t)+b,t) + k*((a-b)*exp(-k*t)+b-b)) == 0 and Q(18,68) == Q(9,34) and abs((10*log(Q(34,9))).evalf(30)-Q(133,10)) < Q(1,10) and 68*exp(-Q(1,10)*10*log(Q(34,9)))+22 == 40 | so $t=10\ln\frac{34}9\approx13.3$ minutes. As $t\to\infty$, $T\to22$.
+\textbf{Solution.} \emph{Asked:} a verification, and the time (min) at which the coffee is at $40^\circ$C.
+
+\emph{Why this method.} The formula is given, so we substitute; then an exponential equation is solved with a logarithm. \emph{Hypotheses:} $k>0$ is constant; $T_0-A$ may have either sign; $t\ge0$.
+
+\medskip\emph{(a) Step 1 (left side).}
+\[
+T'(t)=(T_0-A)\cdot(-k)e^{-kt}+0=-k(T_0-A)e^{-kt}.
+\]
+
+\emph{Step 2 (right side).}
+\[
+-k(T-A)=-k\bigl((T_0-A)e^{-kt}+A-A\bigr)=-k(T_0-A)e^{-kt}.
+\]
+The sides are equal. \emph{Step 3 (condition).} $T(0)=(T_0-A)\cdot1+A=T_0$.
+%@ b11-v | simplify(diff((a-b)*exp(-k*t)+b,t) + k*((a-b)*exp(-k*t)+b-b)) == 0 | ).} $T(0)=(T_0-A)\cdot1+A=T_0$.
+
+\emph{(b) Step 4.} With $T_0=90$, $A=22$, $k=0.1$: $T(t)=68e^{-0.1t}+22$.
+\begin{align*}
+68e^{-0.1t}+22&=40\\
+e^{-0.1t}&=\frac{18}{68}=\frac9{34} &&\text{(subtract $22$, divide by $68$)}\\
+t&=-10\ln\frac9{34}=10\ln\frac{34}9\approx13.3 &&\text{(take $\ln$)}
+\end{align*}
+%@ b11 | simplify(diff((a-b)*exp(-k*t)+b,t) + k*((a-b)*exp(-k*t)+b-b)) == 0 and Q(18,68) == Q(9,34) and abs((10*log(Q(34,9))).evalf(30)-Q(133,10)) < Q(1,10) and 68*exp(-Q(1,10)*10*log(Q(34,9)))+22 == 40 | }9\approx13.3 &&\text{(take $\ln$)}
+
+\emph{Interval.} $t\ge0$ (the formula itself solves the equation for all $t$).
+
+\emph{Conclusion.} The coffee reaches $40^\circ$C after about $13.3$ minutes; as $t\to\infty$, $T\to22^\circ$C, the room temperature.
+
+\emph{Check.} $T'(0)=-0.1\cdot68=-6.8^\circ$C per minute: it cools fastest at the start.
+%@ b11-chk | -Q(1,10)*68 == -Q(68,10) and limit(68*exp(-t/10)+22,t,oo) == 22 | 8^\circ$C per minute: it cools fastest at the start.
+\begin{center}
+\begin{tikzpicture}[x=0.27cm,y=0.05cm]
+  \draw[->] (-1,0) -- (37,0) node[right] {$t$ (min)};
+  \draw[->] (0,-4) -- (0,105) node[above] {$T$};
+  \draw[thin,dashed,gray] (0,22) -- (35,22);
+  \draw[very thick,blue!70!black,domain=0:35,samples=60,variable=\t] plot ({\t},{68*exp(-0.1*\t)+22});
+  \draw[thin,dashed,gray] (13.29,0) -- (13.29,40);
+  \fill (0,90) circle (1.7pt) node[left,font=\small] {$90$};
+%@ g-b11-a | 68*exp(0)+22 == 90 | 7pt) node[left,font=\small] {$90$};
+  \fill (13.29,40) circle (1.7pt) node[above right,font=\small] {$(13.3,40)$};
+%@ g-b11-b | 68*exp(-log(Q(34,9)))+22 == 40 | right,font=\small] {$(13.3,40)$};
+  \node[font=\small,below] at (33,21) {$22$};
+%@ g-b11-c | limit(68*exp(-t/10)+22,t,oo) == 22 | font=\small,below] at (33,21) {$22$};
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} Cooling from $90^\circ$C toward the room temperature.}
+\end{center}
 \end{exmp}
 
 \begin{exmp}{Logistic growth}{b12}
 Show that $P(t)=\dfrac{400}{1+7e^{-0.3t}}$ solves $P'=0.3P\left(1-\dfrac P{400}\right)$, and find $P(0)$, the time at which $P=200$, and the largest value of $P'$.
 
-\textbf{Solution.} Let $E=e^{-0.3t}$, so $E'=-0.3E$. Then $P=400(1+7E)^{-1}$ and $P'=-400(1+7E)^{-2}\cdot7E'=\dfrac{840E}{(1+7E)^2}$. On the other side, $1-\frac P{400}=1-\frac1{1+7E}=\frac{7E}{1+7E}$, so $0.3P\left(1-\frac P{400}\right)=0.3\cdot\frac{400}{1+7E}\cdot\frac{7E}{1+7E}=\frac{840E}{(1+7E)^2}$. Equal. Next, $P(0)=\frac{400}{1+7}=50$. $P=200$ when $1+7E=2$, so $E=\frac17$ and $t=\frac{\ln7}{0.3}\approx6.49$. The growth rate $0.3P(1-P/400)$ is a downward parabola in $P$ with zeros at $0$ and $400$, so its largest value is at $P=200$: $0.3\cdot200\cdot\frac12=30$, reached at $t\approx6.49$.
-%@ b12 | simplify(diff(400/(1+7*exp(-Q(3,10)*t)),t) - Q(3,10)*(400/(1+7*exp(-Q(3,10)*t)))*(1-(400/(1+7*exp(-Q(3,10)*t)))/400)) == 0 and 400/(1+7*exp(0)) == 50 and abs((log(7)/Q(3,10)).evalf(30)-Q(649,100)) < Q(1,100) and Q(3,10)*200*(1-Q(1,2)) == 30 | so its largest value is at $P=200$: $0.3\cdot200\cdot\frac12=30$, reached at $t\approx6.49$.
+\textbf{Solution.} \emph{Asked:} a verification, $P(0)$, the time when $P=200$, and the largest growth rate.
+
+\emph{Why this method.} The formula is given, so we substitute. We name $E=e^{-0.3t}$ to keep the algebra short. \emph{Hypotheses:} $E>0$, so $1+7E>1$ and $P$ is defined for all $t$, with $0<P<400$.
+
+\medskip\emph{Step 1 (left side).}
+\begin{align*}
+E'&=-0.3E &&\text{(Chain Rule)}\\
+P&=400(1+7E)^{-1}\\
+P'&=-400(1+7E)^{-2}\cdot7E' &&\text{(Chain Rule)}\\
+&=\frac{-400\cdot7\cdot(-0.3E)}{(1+7E)^2}=\frac{840E}{(1+7E)^2}
+\end{align*}
+%@ b12-l | 400*7*Q(3,10) == 840 | E)}{(1+7E)^2}=\frac{840E}{(1+7E)^2}
+
+\emph{Step 2 (right side).}
+\begin{align*}
+1-\frac P{400}&=1-\frac1{1+7E}=\frac{7E}{1+7E} &&\text{(common denominator)}\\
+0.3P\left(1-\frac P{400}\right)&=0.3\cdot\frac{400}{1+7E}\cdot\frac{7E}{1+7E}=\frac{840E}{(1+7E)^2}
+\end{align*}
+The sides agree.
+%@ b12-r | simplify(Q(3,10)*(400/(1+7*x))*(7*x/(1+7*x)) - 840*x/(1+7*x)**2) == 0 | The sides agree.
+
+\emph{Step 3 (values).}
+\begin{align*}
+P(0)&=\frac{400}{1+7}=50\\
+P=200&\iff 1+7E=2\iff E=\tfrac17\\
+e^{-0.3t}=\tfrac17&\iff t=\frac{\ln7}{0.3}\approx6.49
+\end{align*}
+%@ b12-v | Integer(400)/(1+7) == 50 and abs((log(7)/Q(3,10)).evalf(30)-Q(649,100)) < Q(1,100) | &\iff t=\frac{\ln7}{0.3}\approx6.49
+
+\emph{Step 4 (largest $P'$).} $P'=0.3P\left(1-\frac P{400}\right)$ is a downward parabola in $P$ with zeros $0$ and $400$, so its maximum is at the midpoint $P=200$:
+\[
+0.3\cdot200\cdot\tfrac12=30,\quad\text{reached at }t\approx6.49 .
+\]
+%@ b12 | simplify(diff(400/(1+7*exp(-Q(3,10)*t)),t) - Q(3,10)*(400/(1+7*exp(-Q(3,10)*t)))*(1-(400/(1+7*exp(-Q(3,10)*t)))/400)) == 0 and 400/(1+7*exp(0)) == 50 and abs((log(7)/Q(3,10)).evalf(30)-Q(649,100)) < Q(1,100) and Q(3,10)*200*(1-Q(1,2)) == 30 | quad\text{reached at }t\approx6.49 .
+
+\emph{Interval.} $(-\infty,\infty)$; as a population model, $t\ge0$.
+
+\emph{Conclusion.} $P(0)=50$, $P=200$ at $t\approx6.49$, and the largest growth rate is $30$ (individuals per unit of time).
+
+\emph{Check.} $P'(0)=0.3\cdot50\cdot(1-\frac18)=13.125$, less than the maximum $30$, and $840/8^2=13.125$.
+%@ b12-chk | Q(3,10)*50*(1-Q(1,8)) == Q(13125,1000) and Q(840,64) == Q(13125,1000) | maximum $30$, and $840/8^2=13.125$.
+\begin{center}
+\begin{tikzpicture}[x=0.38cm,y=0.011cm]
+  \draw[->] (-0.8,0) -- (26,0) node[right] {$t$};
+  \draw[->] (0,-20) -- (0,460) node[above] {$P$};
+  \draw[thin,dashed,gray] (0,400) -- (25,400);
+  \draw[very thick,blue!70!black,domain=0:25,samples=70,variable=\t] plot ({\t},{400/(1+7*exp(-0.3*\t))});
+  \fill (0,50) circle (1.7pt) node[left,font=\small] {$50$};
+%@ g-b12-a | Integer(400)/(1+7) == 50 | 7pt) node[left,font=\small] {$50$};
+  \fill (6.486,200) circle (1.7pt) node[right,font=\small] {$(6.49,200)$};
+%@ g-b12-b | 400/(1+7*exp(-Q(3,10)*(log(7)/Q(3,10)))) == 200 | [right,font=\small] {$(6.49,200)$};
+  \node[font=\small,above] at (22,400) {$400$};
+%@ g-b12-c | limit(400/(1+7*exp(-3*t/10)),t,oo) == 400 | =\small,above] at (22,400) {$400$};
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} Logistic growth; the curve is steepest at the height $200$.}
+\end{center}
 \end{exmp}
 
 \subsection*{Group 7: Proofs}
@@ -535,18 +1542,70 @@ Show that $P(t)=\dfrac{400}{1+7e^{-0.3t}}$ solves $P'=0.3P\left(1-\dfrac P{400}\
 Prove: if $y_1,y_2$ both solve $y''+p(t)\,y'+q(t)\,y=0$ on an interval $I$, then so does $3y_1-2y_2$. Check with $y''+9y=0$, $y_1=\cos3t$, $y_2=\sin3t$.
 
 \textbf{Plan.} Write the equation as $L[y]=0$ and use the sum and constant-multiple rules.
-\textbf{Proof.} Let $y=3y_1-2y_2$. Then $y'=3y_1'-2y_2'$ and $y''=3y_1''-2y_2''$. So $y''+py'+qy=3\left(y_1''+py_1'+qy_1\right)-2\left(y_2''+py_2'+qy_2\right)=3\cdot0-2\cdot0=0$ on $I$.
-\emph{Check.} $y=3\cos3t-2\sin3t$: $y''=-27\cos3t+18\sin3t=-9y$, so $y''+9y=0$. \emph{Common mistake:} the same argument does not work for $y''+y^2=0$, because $(3y_1-2y_2)^2\ne3y_1^2-2y_2^2$.
-%@ b13 | simplify(diff(3*cos(3*t)-2*sin(3*t),t,2)+9*(3*cos(3*t)-2*sin(3*t))) == 0 and simplify(diff(3*cos(3*t)-2*sin(3*t),t,2) - (-27*cos(3*t)+18*sin(3*t))) == 0 | because $(3y_1-2y_2)^2\ne3y_1^2-2y_2^2$.
+
+\textbf{Proof.} \emph{Step 1 (what is given).} $y_1,y_2$ are twice differentiable on $I$, and for $i=1,2$: $y_i''+p\,y_i'+q\,y_i=0$ on $I$.
+
+\emph{Step 2 (differentiate).} Let $y=3y_1-2y_2$. By the sum and constant-multiple rules, $y'=3y_1'-2y_2'$ and $y''=3y_1''-2y_2''$.
+
+\emph{Step 3 (substitute and regroup).}
+\begin{align*}
+y''+py'+qy&=(3y_1''-2y_2'')+p(3y_1'-2y_2')+q(3y_1-2y_2)\\
+&=3\left(y_1''+py_1'+qy_1\right)-2\left(y_2''+py_2'+qy_2\right) &&\text{(collect $y_1$ and $y_2$)}\\
+&=3\cdot0-2\cdot0=0 &&\text{(Step 1)}
+\end{align*}
+
+\emph{Conclusion.} $y=3y_1-2y_2$ is a solution on $I$.
+
+\emph{Check.} For $y''+9y=0$, take $y=3\cos3t-2\sin3t$:
+\begin{align*}
+y'&=-9\sin3t-6\cos3t\\
+y''&=-27\cos3t+18\sin3t=-9y
+\end{align*}
+so $y''+9y=0$.
+%@ b13 | simplify(diff(3*cos(3*t)-2*sin(3*t),t,2)+9*(3*cos(3*t)-2*sin(3*t))) == 0 and simplify(diff(3*cos(3*t)-2*sin(3*t),t,2) - (-27*cos(3*t)+18*sin(3*t))) == 0 | so $y''+9y=0$.
+\emph{Common mistake:} the same argument does not work for $y''+y^2=0$, because $(3y_1-2y_2)^2\ne3y_1^2-2y_2^2$. For example, with $y_1=y_2=1$ the left side is $1$ and also the right side is $1$, but with $y_1=1$, $y_2=2$ they are $1$ and $-5$.
+%@ b13-m | (3*1-2*2)**2 == 1 and 3*1**2-2*2**2 == -5 | =1$, $y_2=2$ they are $1$ and $-5$.
 \end{exmp}
 
 \begin{exmp}{Solutions of $y'''=0$ (use an earlier theorem)}{b14}
 Prove that every solution of $y'''=0$ on $(-\infty,\infty)$ is a polynomial of degree at most $2$. Find the solution with $y(1)=2$, $y'(1)=-1$, $y''(1)=6$.
 
 \textbf{Plan.} Show that for any prescribed values the polynomial family contains a solution, then use the uniqueness in Theorem~\ref{thm:nth}.
-\textbf{Proof.} Let $y$ be any solution and put $b_0=y(1)$, $b_1=y'(1)$, $b_2=y''(1)$. The polynomial $P(t)=b_0+b_1(t-1)+\frac{b_2}2(t-1)^2$ satisfies $P'''=0$, $P(1)=b_0$, $P'(1)=b_1$, $P''(1)=b_2$. So $P$ and $y$ solve the same IVP with $f=0$ (continuous on $(-\infty,\infty)$), and by the uniqueness in Theorem~\ref{thm:nth}, $y=P$.
-\emph{The IVP:} $P(t)=2-(t-1)+3(t-1)^2=3t^2-7t+6$. \emph{Check:} $P(1)=3-7+6=2$, $P'(t)=6t-7$ gives $P'(1)=-1$, $P''=6$.
-%@ b14 | expand(2-(t-1)+3*(t-1)**2-(3*t**2-7*t+6)) == 0 and (3*t**2-7*t+6).subs(t,1) == 2 and diff(3*t**2-7*t+6,t).subs(t,1) == -1 and diff(3*t**2-7*t+6,t,2) == 6 and diff(3*t**2-7*t+6,t,3) == 0 | \emph{Check:} $P(1)=3-7+6=2$, $P'(t)=6t-7$ gives $P'(1)=-1$, $P''=6$.
+
+\textbf{Proof.} \emph{Step 1 (name the data).} Let $y$ be any solution of $y'''=0$ on $(-\infty,\infty)$ and put $b_0=y(1)$, $b_1=y'(1)$, $b_2=y''(1)$.
+
+\emph{Step 2 (build a polynomial with the same data).} Let $P(t)=b_0+b_1(t-1)+\frac{b_2}2(t-1)^2$. Then
+\begin{align*}
+P'(t)&=b_1+b_2(t-1),& P''(t)&=b_2,& P'''(t)&=0,
+\end{align*}
+so $P(1)=b_0$, $P'(1)=b_1$, $P''(1)=b_2$.
+
+\emph{Step 3 (uniqueness).} Both $y$ and $P$ solve the IVP $y'''=f(t)$ with $f=0$ (continuous on $(-\infty,\infty)$) and data $b_0,b_1,b_2$ at $t_0=1$. By Theorem~\ref{thm:nth} there is only one solution, so $y=P$: a polynomial of degree at most $2$.
+
+\emph{Step 4 (the particular solution).} With $b_0=2$, $b_1=-1$, $b_2=6$:
+\begin{align*}
+P(t)&=2-(t-1)+3(t-1)^2\\
+&=2-t+1+3t^2-6t+3=3t^2-7t+6
+\end{align*}
+
+\emph{Check.} $P(1)=3-7+6=2$, $P'(t)=6t-7$ gives $P'(1)=-1$, $P''=6$.
+%@ b14 | expand(2-(t-1)+3*(t-1)**2-(3*t**2-7*t+6)) == 0 and (3*t**2-7*t+6).subs(t,1) == 2 and diff(3*t**2-7*t+6,t).subs(t,1) == -1 and diff(3*t**2-7*t+6,t,2) == 6 and diff(3*t**2-7*t+6,t,3) == 0 | t)=6t-7$ gives $P'(1)=-1$, $P''=6$.
+\emph{Common mistake:} checking that $P$ solves $y'''=0$ is not enough; it does not show that there is no \emph{other} solution. That is the job of Step 3.
+\begin{center}
+\begin{tikzpicture}[x=2.4cm,y=0.55cm]
+  \draw[->] (-0.4,0) -- (2.9,0) node[right] {$t$};
+  \draw[->] (0,-0.5) -- (0,8.3) node[above] {$y$};
+  \draw[very thick,blue!70!black,domain=0:2.5,samples=50,variable=\t] plot ({\t},{3*\t*\t-7*\t+6});
+  \draw[thick,red!70!black] (0.4,2.6) -- (1.6,1.4);
+  \fill (1,2) circle (1.7pt) node[above,font=\small] {$(1,2)$};
+%@ g-b14-p | 3-7+6 == 2 | ) node[above,font=\small] {$(1,2)$};
+  \fill (0,6) circle (1.5pt) node[left,font=\small] {$6$};
+%@ g-b14-q | 0-0+6 == 6 | .5pt) node[left,font=\small] {$6$};
+  \node[font=\small,red!70!black,below] at (1.6,1.4) {slope $-1$};
+%@ g-b14-s | 6-7 == -1 | ,below] at (1.6,1.4) {slope $-1$};
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} $P(t)=3t^2-7t+6$ with its tangent line at $t=1$.}
+\end{center}
 \end{exmp}
 
 % ---------------------------------------------------------------------
@@ -554,22 +1613,69 @@ Prove that every solution of $y'''=0$ on $(-\infty,\infty)$ is a polynomial of d
 
 \begin{description}
 
-  \item[Knowledge Check \ref{kc:kcord}.] (i) Order $2$, linear. (ii) Order $1$, linear (the right side $y+t^2$ is first degree in $y$). (iii) Order $3$, nonlinear (the product $y\,y'$).
+  \item[Knowledge Check \ref{kc:kcord}.] We find the highest derivative and then compare with the linear form of Definition~\ref{def:de}.
+  \begin{itemize}[nosep]
+    \item (i) $y''+t\,y'=e^{-t}$: highest derivative $y''$, so order $2$; the coefficients $1$ and $t$ and the right side depend on $t$ only: \emph{linear} (there is no term in $y$ itself, which is allowed).
+    \item (ii) $y'=y+t^2$: order $1$; rearranged, $y'-y=t^2$: \emph{linear}. The square is on $t$, not on $y$.
+    \item (iii) $y'''=y\,y'$: order $3$; the product $y\,y'$ makes it \emph{nonlinear}.
+  \end{itemize}
 
-  \item[Knowledge Check \ref{kc:kciv}.] $y=-48e^{-t/4}+C$ and $y(0)=-48+C=-5$ give $C=43$: $y(t)=43-48e^{-t/4}$. As $t\to\infty$, $y\to43$ from below (since $-48e^{-t/4}<0$).
-%@ ans-kc2 | ANT(43-48*exp(-x/4), 12*exp(-x/4), [Q(1,2),Q(3,1)]) == 0 and 43-48 == -5 and limit(43-48*exp(-x/4), x, oo) == 43 | $y\to43$ from below (since $-48e^{-t/4}<0$).
+  \item[Knowledge Check \ref{kc:kciv}.] The general solution is that of Example~\ref{ex:e5}(a), $y=-48e^{-t/4}+C$. The condition gives $y(0)=-48+C=-5$, so $C=43$:
+  \[
+  y(t)=43-48e^{-t/4},\qquad -\infty<t<\infty .
+  \]
+  As $t\to\infty$, $e^{-t/4}\to0$, so $y\to43$, from below since $-48e^{-t/4}<0$. \emph{Check:} $y'=12e^{-t/4}$ and $y(0)=43-48=-5$.
+%@ ans-kc2 | ANT(43-48*exp(-x/4), 12*exp(-x/4), [Q(1,2),Q(3,1)]) == 0 and 43-48 == -5 and limit(43-48*exp(-x/4), x, oo) == 43 | y'=12e^{-t/4}$ and $y(0)=43-48=-5$.
 
-  \item[Knowledge Check \ref{kc:kcdom}.] $y=3t+3t^{2/3}+C$ and $y(-8)=-24+3\cdot4+C=-12+C=10$ give $C=22$: $y(t)=3t+3t^{2/3}+22$. The initial point $-8$ lies in $(-\infty,0)$, and $y'$ is undefined at $t=0$, so the domain is $(-\infty,0)$ (it is the left branch).
-%@ ans-kc3 | ANT(3*x+3*(-x)**Q(2,3)+22, 3-2*(-x)**Q(-1,3), [Q(-1,2),Q(-8,1)]) == 0 and 3*(-8)+3*4+22 == 10 | so the domain is $(-\infty,0)$ (it is the left branch).
+  \item[Knowledge Check \ref{kc:kcdom}.] Integrating as in Example~\ref{ex:e6}(a), $y=3t+3t^{2/3}+C$. Here $(-8)^{2/3}=(\sqrt[3]{-8})^2=(-2)^2=4$, so $y(-8)=-24+12+C=10$ and $C=22$:
+  \[
+  y(t)=3t+3t^{2/3}+22,\qquad -\infty<t<0 .
+  \]
+  The initial point $-8$ lies in $(-\infty,0)$, and $y'$ is undefined at $t=0$, so the domain is $(-\infty,0)$: this is a \emph{left} branch. \emph{Check:} $y'=3+2t^{-1/3}$, and $y(-8)=-24+12+22=10$.
+%@ ans-kc3 | ANT(3*x+3*(-x)**Q(2,3)+22, 3-2*(-x)**Q(-1,3), [Q(-1,2),Q(-8,1)]) == 0 and 3*(-8)+3*4+22 == 10 | ^{-1/3}$, and $y(-8)=-24+12+22=10$.
 
-  \item[Pause and think \ref{think:thgap}.] Yes: on $t<0$ the derivative is $\frac1{t^2}$, and on $t>0$ it is $\frac1{t^2}$, so $y'=\frac1{t^2}$ at every $t\ne0$. The constants may differ because there is no connection between the two pieces: the proof of Theorem~\ref{thm:anti}(a) uses the Mean Value Theorem between two points of the domain, which needs the whole segment between them to lie in the domain. On $(-\infty,0)\cup(0,\infty)$ two points on opposite sides do not have that. So the theorem is stated on an interval; on a union of intervals, the constant is chosen separately on each.
-%@ ans-th1 | diff(-1/t+4,t) == 1/t**2 and diff(-1/t-7,t) == 1/t**2 | So the theorem is stated on an interval; on a union of intervals, the constant is chosen separately on each.
+  \item[Pause and think \ref{think:thgap}.] \emph{Yes.} On $t<0$ the derivative of $-\frac1t+C_1$ is $\frac1{t^2}$, and on $t>0$ the derivative of $-\frac1t+C_2$ is also $\frac1{t^2}$. So $y'=\frac1{t^2}$ at every $t\ne0$, whatever the two constants are.
+%@ ans-th1 | diff(-1/t+4,t) == 1/t**2 and diff(-1/t-7,t) == 1/t**2 | 0$, whatever the two constants are.
+  Why the interval matters: in Step~2 of the proof of Theorem~\ref{thm:anti} the Mean Value Theorem is applied on the whole segment $[t_1,t_2]$. If $t_1<0<t_2$, that segment contains $0$, where $y-F$ is not even defined. So the difference $y-F$ need not be the same constant on the two sides. On a union of intervals, the constant is chosen separately on each.
+  \begin{center}
+\begin{tikzpicture}[x=1.2cm,y=0.5cm]
+  \draw[->] (-3.3,0) -- (3.5,0) node[right] {$t$};
+  \draw[->] (0,-4.5) -- (0,4.8) node[above] {$y$};
+  \draw[very thick,blue!70!black,domain=-3:-0.34,samples=60,variable=\t] plot ({\t},{-1/\t+1});
+  \draw[very thick,red!70!black,domain=0.34:3,samples=60,variable=\t] plot ({\t},{-1/\t-1});
+  \fill (-1,2) circle (1.6pt) node[above left,font=\small] {$(-1,2)$};
+%@ g-th1-a | -Integer(1)/(-1)+1 == 2 | above left,font=\small] {$(-1,2)$};
+  \fill (1,-2) circle (1.6pt) node[below right,font=\small] {$(1,-2)$};
+%@ g-th1-b | -Integer(1)/1-1 == -2 | below right,font=\small] {$(1,-2)$};
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} $C_1=1$ on the left and $C_2=-1$ on the right: one equation, two unrelated pieces.}
+  \end{center}
 
-  \item[Pause and think \ref{think:thnl}.] $2y_1=\frac2{1-t}$ has $(2y_1)'=\frac2{(1-t)^2}$ but $(2y_1)^2=\frac4{(1-t)^2}$: not equal, so $2y_1$ is not a solution. In the proof of Theorem~\ref{thm:lin}(a) the step ``multiply the identity by $p_j$ and add'' works because $L$ is built from $y$ and its derivatives to the first power. For $y'=y^2$ the right side is $(cy_1)^2=c^2y_1^2$, not $c\,y_1^2$: the constant multiple does not come out unchanged, and (a) fails.
-%@ ans-th2 | simplify(diff(2/(1-t),t) - 2/(1-t)**2) == 0 and simplify((2/(1-t))**2 - 4/(1-t)**2) == 0 | not equal, so $2y_1$ is not a solution. In the proof of Theorem~\ref{thm:lin}(a) the step
+  \item[Pause and think \ref{think:thnl}.] \emph{No, $2y_1$ is not a solution.} With $2y_1=\frac2{1-t}$:
+  \[
+  (2y_1)'=\frac2{(1-t)^2},\qquad (2y_1)^2=\frac4{(1-t)^2}.
+  \]
+  These differ for every $t<1$. In the proof of Theorem~\ref{thm:lin} (Step~2) the constant passes through $L$ because $L$ contains $y$ and its derivatives only to the first power. For $y'=y^2$ the derivative gives $(cy_1)'=c\,y_1'$, but the right side gives $(cy_1)^2=c^2y_1^2$, not $c\,y_1^2$; these agree only for $c=0$ or $c=1$.
+%@ ans-th2 | simplify(diff(2/(1-t),t) - 2/(1-t)**2) == 0 and simplify((2/(1-t))**2 - 4/(1-t)**2) == 0 | these agree only for $c=0$ or $c=1$.
 
-  \item[Pause and think \ref{think:thuniq}.] No. Theorem~\ref{thm:anti}(b) is about equations $y'=f(t)$ whose right side does not depend on $y$; here $F(t,y)=3y^{2/3}$ depends on $y$. The existence and uniqueness theorem asks for a ``well-behaved'' $F$. The function $y^{2/3}$ has the derivative $\frac23y^{-1/3}$, which is infinite at $y=0$: the slope of the direction field changes too violently there, and a solution can leave $y=0$ at any moment (for example $y=0$ for $t\le c$ and $y=(t-c)^3$ for $t>c$).
-%@ ans-th3 | all(diff((t-1)**3,t).subs(t,v) == 3*((v-1)**6)**Q(1,3) for v in (Q(1,2),Q(-3,1),Q(5,1))) | at any moment (for example $y=0$ for $t\le c$ and $y=(t-c)^3$ for $t>c$).
+  \item[Pause and think \ref{think:thuniq}.] \emph{No contradiction.} Theorem~\ref{thm:anti}(b) is about equations $y'=f(t)$, whose right side does not depend on $y$; here $F(t,y)=3y^{2/3}$ depends on $y$. The existence and uniqueness theorem asks for a well-behaved $F$. The derivative of $3y^{2/3}$ with respect to $y$ is $2y^{-1/3}$, which grows without bound as $y\to0$: the hypothesis fails exactly on the line $y=0$. There a solution can leave $y=0$ at any moment: for any $c\ge0$, the function that is $0$ for $t\le c$ and $(t-c)^3$ for $t>c$ solves the IVP (both one-sided derivatives at $c$ are $0$).
+%@ ans-th3 | all(diff((t-1)**3,t).subs(t,v) == 3*((v-1)**6)**Q(1,3) for v in (Q(1,2),Q(-3,1),Q(5,1))) | -sided derivatives at $c$ are $0$).
+  \begin{center}
+\begin{tikzpicture}[x=2.2cm,y=0.45cm]
+  \draw[->] (-0.3,0) -- (2.6,0) node[right] {$t$};
+  \draw[->] (0,-0.6) -- (0,8.8) node[above] {$y$};
+  \draw[very thick,blue!70!black,domain=0:2,samples=50,variable=\t] plot ({\t},{\t*\t*\t});
+  \draw[very thick,red!70!black,domain=1:2.3,samples=40,variable=\t] plot ({\t},{(\t-1)*(\t-1)*(\t-1)});
+  \draw[very thick,black] (0,0) -- (2.4,0);
+  \fill (0,0) circle (1.7pt) node[below left,font=\small] {$(0,0)$};
+%@ g-th3-a | 0**3 == 0 | [below left,font=\small] {$(0,0)$};
+  \fill (1,0) circle (1.6pt) node[below,font=\small] {$c=1$};
+%@ g-th3-b | (1-1)**3 == 0 | pt) node[below,font=\small] {$c=1$};
+  \node[font=\small,blue!70!black,left] at (1.75,5.4) {$t^3$};
+  \node[font=\small,red!70!black,right] at (2.2,1.6) {$(t-1)^3$};
+\end{tikzpicture}\\*[4pt]
+{\small \emph{Figure.} Several solutions through $(0,0)$: the zero solution, $t^3$, and one that waits until $t=1$.}
+  \end{center}
 
 \end{description}
 
